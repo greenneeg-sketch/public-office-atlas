@@ -1,5 +1,5 @@
 import { isDate, officeholdersOn } from './catalog.js';
-import { assemblyOn, historySources } from './assembly-members.js';
+import { assemblyOn, datedMembership, historySources } from './assembly-members.js';
 
 const root = new URL('../', import.meta.url);
 const normalize = value => (value ?? '').normalize('NFKC').toLowerCase();
@@ -98,7 +98,6 @@ export function createPeopleApi(catalog, roster, baseUrl) {
       const officeDate = date || catalog.asOf;
       const assembly = assemblyOn(roster, date, !date);
       const people = new Map();
-      const memberships = new Map((assembly.memberships ?? []).map(record => [record.memberId, record]));
 
       function getPerson(id, name) {
         if (!people.has(id)) {
@@ -116,9 +115,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
       for (const member of assembly.members) {
         const person = getPerson(member.id, member.name);
         person.assemblyMemberId = member.id;
-        const record = memberships.get(member.id);
-        const sources = assembly.isCurrent ? [roster.sources.official, roster.sources.data, roster.sources.crossCheck]
-          : historySources(roster, (assembly.archive || record).sourceIds);
+        const { record, sources } = datedMembership(roster, assembly, member);
         person.membership = {
           title: '국회의원', country: 'KR', assembly: roster.assembly, date: assembly.date,
           party: member.party, district: member.district, committee: member.committee ?? null,

@@ -8,6 +8,9 @@ on:
     paths:
       - '.github/workflows/assembly-observations.yml'
       - 'scripts/*assembly*.js'
+      - 'data/assembly-members.json'
+      - 'src/assembly-members.js'
+      - 'src/people-api.js'
 
 permissions:
   contents: write
@@ -28,7 +31,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify comparison rules
-        run: node --test scripts/assembly-observations.test.js
+        run: node --test scripts/*.test.js
       - name: Open archive branch
         id: archive
         shell: bash

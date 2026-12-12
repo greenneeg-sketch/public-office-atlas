@@ -558,12 +558,56 @@
       "title": "더불어민주당 · 12월 11일 최고위원회의",
       "url": "https://theminjoo.kr/main/sub/news/view.php?brd=230&post=1225100&search=&sno=0"
     },
+    "assembly22Term": {
+      "title": "국회도서관 · 제22대 국회 임기",
+      "url": "https://ampos.nanet.go.kr/activityAssemblyThListInner.do"
+    },
+    "kimJongminElection": {
+      "title": "중앙선거관리위원회 · 김종민 후보 제22대 총선 선거공보",
+      "url": "https://policy.nec.go.kr/plc/common/downloadFile.do?requestedFileName=003_100153027_20240402_2.pdf&requestedFullPath=20240410%2FPDF%2FPBINFO_PUB%2F5101%2F003_100153027_20240402_2.pdf"
+    },
+    "kimJongminDeparture": {
+      "title": "뉴시스 · 김종민 의원의 새로운미래 탈당 발표 및 당 입장",
+      "url": "https://www.newsis.com/view/NISX20240901_0002870584",
+      "datedOn": "2024-09-01"
+    },
+    "kimJongminNatv": {
+      "title": "국회방송 · 무소속 김종민 의원 인터뷰",
+      "url": "https://www.youtube.com/watch?v=zr_PVSPjGe0",
+      "datedOn": "2024-09-10"
+    },
+    "kimJongminNanet": {
+      "title": "국회도서관 · 김종민 의원 현 소속·정당 이력",
+      "url": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899587"
+    },
     "peoplePowerFloor": {
       "title": "국민의힘 · 정점식 원내대표·임이자 정책위의장 보도자료",
       "url": "https://www.peoplepowerparty.kr/news/comment_view/BBSDD0001/117487"
     }
   },
   "memberships": [
+    {
+      "memberId": "m058",
+      "name": "김종민",
+      "party": "새로운미래",
+      "district": "세종특별자치시갑",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2024-09-01",
+      "sourceIds": ["kimJongminElection", "assembly22Term", "kimJongminNanet", "kimJongminDeparture"]
+    },
+    {
+      "memberId": "m058",
+      "name": "김종민",
+      "party": "무소속",
+      "district": "세종특별자치시갑",
+      "startsOn": "2024-09-01",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": ["kimJongminDeparture", "kimJongminNatv", "kimJongminNanet", "roster"],
+      "partyChange": {
+        "label": "새로운미래 탈당",
+        "sourceIds": ["kimJongminDeparture", "kimJongminNatv", "kimJongminNanet"]
+      }
+    },
     {
       "memberId": "m022",
       "name": "김남국",

@@ -94,3 +94,11 @@ const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
 - 새로 나타난 이름, 명부에서 빠진 이름, 정당·선거구 변경에는 이전과 이후의 값과 출처를 담습니다. 동명이인 변경에는 식별 필요 표시를 붙입니다. 날짜는 명부에서 관측한 기준일입니다.
 - 두 출처가 다르거나 오래된 자료, 응답 오류가 나오면 실행 요약과 JSON에 검토 이유가 표시됩니다. 공개 명부에 반영할 때는 국회 원문으로 실제 변경일과 인물 식별을 확인합니다.
 - 실행 기록의 Summary와 `assembly-roster-report` 파일에서 결과를 확인할 수 있습니다. Actions에서 수동으로도 실행할 수 있습니다.
+
+### 검토한 국회의원 당적 변경 등록
+
+1. 자동 대조의 **공개 명부 반영 검토**에서 변경 전후를 비교합니다. 국회 프로필·국회도서관 기록으로 인물과 선거구를 확인하고, 당시 발표나 회의록에서 실제 변경일을 확인합니다.
+2. `data/assembly-members.json`의 `history.memberships`에서 이전 소속은 `endsBefore`, 이후 소속은 `startsOn`에 같은 변경일을 사용합니다. 이후 기록의 `partyChange`에 사유와 변경일 근거(`sourceIds`)를 넣습니다. 현재까지 이어지는 구간은 확인한 날짜까지만 `lastVerifiedOn`에 기록합니다. 현재 소속도 달라졌으면 확인한 기준일에 맞춰 최신 명부를 함께 갱신합니다.
+3. `node --test scripts/*.test.js`로 경계 날짜와 출처를 확인한 뒤 변경을 반영합니다. 인물 상세의 **당적 변경**에서 변경 전날과 변경일 조회를 열 수 있습니다.
+
+첫 공개 사례는 김종민 의원(세종갑)의 2024년 9월 1일 새로운미래 탈당입니다. [변경 전날 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-08-31#assembly-members) · [변경일 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-09-01#assembly-members)

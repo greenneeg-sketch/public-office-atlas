@@ -61,11 +61,17 @@ if (report.status === 'matched') {
   lines.push(`자료 기준일 ${report.snapshot.date} · ${report.snapshot.members.length}명`,
     `이전 대조일 ${report.comparedWith} · 공개 명부 기준일 ${report.publishedAsOf}`,
     `새로 관측한 차이 ${report.changes.length}건 · 공개 명부와의 차이 ${report.differencesFromPublished.length}건`, '');
-  for (const change of report.changes.slice(0, 20)) {
-    if (change.type === 'identity_review') lines.push(`- ${change.name} 동명이인 식별 필요`);
-    else lines.push(`- ${row(change.before)} → ${row(change.after)}`);
+  for (const [title, changes] of [['이번에 관측한 변동', report.changes],
+    ['공개 명부 반영 검토', report.differencesFromPublished]]) {
+    if (!changes.length) continue;
+    lines.push(`### ${title}`, '');
+    for (const change of changes.slice(0, 20)) {
+      if (change.type === 'identity_review') lines.push(`- ${change.name} 동명이인 식별 필요`);
+      else lines.push(`- ${row(change.before)} → ${row(change.after)}`);
+    }
+    if (changes.length > 20) lines.push('- 나머지 항목은 JSON에 기록했습니다.');
+    lines.push('');
   }
-  if (report.changes.length > 20) lines.push('- 나머지 항목은 JSON에 기록했습니다.');
   if (recorded) lines.push('', '관측 기록 ' + recorded);
 } else {
   lines.push('', '검토 필요', ...report.reasons.map(reason => '- ' + reason));

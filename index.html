@@ -96,7 +96,8 @@
     import { isDate, officeholdersOn } from "./src/catalog.js";
     import { assemblyPhoto, createPeopleApi } from "./src/people-api.js";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
-    import { createAssemblyDirectory, element, historyForMember, historySources, memberPortrait } from "./src/assembly-members.js";
+    import { createAssemblyDirectory, datedMembership, element, historyForMember, historySources, memberPortrait,
+      partyChangesForMember } from "./src/assembly-members.js";
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
@@ -115,7 +116,10 @@
     const resetDate = document.querySelector('#reset-date');
     const dateError = document.querySelector('#date-error');
     const assemblyMembersById = new Map();
-    const scope = new URLSearchParams(window.location.search).get('scope');
+    const params = new URLSearchParams(location.search);
+    const scope = params.get('scope');
+    search.value = params.get('q') ?? '';
+    if (isDate(params.get('date') ?? '')) date.value = params.get('date');
     const scopeRoots = { executive: ['executive'], assembly: ['legislature'],
       judiciary: ['judiciary', 'constitutional-court'], world: ['world-leaders'] };
     const rootIds = Object.hasOwn(scopeRoots, scope) ? scopeRoots[scope] : null;
@@ -300,6 +304,28 @@
     function showAssemblyHistory(snapshot, memberId) {
       const records = historyForMember(snapshot, memberId);
       if (!records.length) return;
+      const changes = partyChangesForMember(snapshot, memberId);
+      if (changes.length) {
+        const block = element('section', '', profile, 'evidence-block');
+        element('h3', '당적 변경', block);
+        const list = element('ul', '', block);
+        for (const change of changes) {
+          const item = element('li', '', list);
+          element('strong', `${change.from} → ${change.to}`, item);
+          element('p', `${change.effectiveOn} 적용 · ${change.label}`, item, 'muted');
+          const before = new Date(`${change.effectiveOn}T00:00:00Z`);
+          before.setUTCDate(before.getUTCDate() - 1);
+          const dates = element('ul', '', item);
+          for (const [label, day] of [['변경 전', before.toISOString().slice(0, 10)], ['변경일', change.effectiveOn]]) {
+            const filters = new URLSearchParams({ scope: 'assembly', q: records[0].name, date: day });
+            element('a', `${label} ${day} 조회`, element('li', '', dates)).href = `./?${filters}#assembly-members`;
+          }
+          const sources = element('ul', '', item);
+          for (const source of change.sources) {
+            element('a', source.title, element('li', '', sources)).href = source.url;
+          }
+        }
+      }
       const block = element('section', '', profile, 'evidence-block');
       element('h3', '의원·당직 이력', block);
       const history = element('ul', '', block);
@@ -346,14 +372,12 @@
           : [snapshot.leadership.sources[leader.sourceId]];
         evidence('당직 근거', sources);
       }
-      if (member && context.isCurrent) {
-        evidence('의원 정보 출처', [
-          { title: '대한민국 국회 · ' + member.name + ' 의원 공식 프로필', url: member.profileUrl },
-          snapshot.sources.data, snapshot.sources.crossCheck, snapshot.sources.official
-        ]);
-      } else if (member) {
-        const record = context.archive || context.memberships.find(record => record.memberId === member.id);
-        if (record) evidence('과거 명부 근거', historySources(snapshot, record.sourceIds));
+      if (member) {
+        const { sources } = datedMembership(snapshot, context, member);
+        if (context.isCurrent && member.profileUrl) sources.unshift({
+          title: '대한민국 국회 · ' + member.name + ' 의원 공식 프로필', url: member.profileUrl
+        });
+        if (sources.length) evidence(context.isCurrent ? '의원 정보 출처' : '과거 명부 근거', sources);
       }
       if (photo?.portrait) evidence('사진 출처', memberPhotoSources(photo, snapshot));
       showAssemblyHistory(snapshot, member?.id ?? leader?.memberId);
@@ -533,6 +557,12 @@
         organizations: catalog.organizations,
         offices: officeholdersOn(catalog, requestedDate)
       };
+      const url = new URL(location.href);
+      if (latest) url.searchParams.delete('date');
+      else url.searchParams.set('date', requestedDate);
+      if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+      else url.searchParams.delete('q');
+      if (url.href !== location.href) history.replaceState(null, '', url);
       render();
     }
 

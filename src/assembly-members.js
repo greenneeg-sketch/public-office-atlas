@@ -39,6 +39,25 @@ export function historyForMember(snapshot, memberId) {
     .sort((a, b) => b.startsOn.localeCompare(a.startsOn));
 }
 
+export function partyChangesForMember(snapshot, memberId) {
+  const records = (snapshot.history?.memberships ?? []).filter(record => record.memberId === memberId);
+  return records.filter(record => record.partyChange).flatMap(after => {
+    const before = records.find(record => record.endsBefore === after.startsOn && record.party !== after.party);
+    if (!before) return [];
+    return [{ from: before.party, to: after.party, effectiveOn: after.startsOn,
+      label: after.partyChange.label, sources: historySources(snapshot, after.partyChange.sourceIds) }];
+  }).sort((a, b) => b.effectiveOn.localeCompare(a.effectiveOn));
+}
+
+export function datedMembership(snapshot, assembly, member) {
+  const record = assembly.memberships.find(entry => entry.memberId === member.id
+    && entry.party === member.party && entry.district === member.district);
+  const sources = assembly.isCurrent ? [snapshot.sources.official, snapshot.sources.data, snapshot.sources.crossCheck]
+    : assembly.archive ? historySources(snapshot, assembly.archive.sourceIds) : [];
+  if (record) sources.push(...historySources(snapshot, record.sourceIds));
+  return { record, sources: [...new Map(sources.map(source => [source.url, source])).values()] };
+}
+
 export function assemblyOn(snapshot, date, latest) {
   if (!snapshot) return { members: [], roles: [] };
   const isCurrent = latest || date === snapshot.asOf;
