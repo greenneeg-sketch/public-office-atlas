@@ -1,4 +1,9 @@
 const PAGE_SIZE = 24;
+const PROPORTIONAL = '비례대표';
+
+function districtRegion(district) {
+  return district.startsWith('세종특별자치시') ? '세종' : district.split(/\s+/u)[0];
+}
 
 export function element(tag, text, parent, className) {
   const node = document.createElement(tag);
@@ -21,6 +26,8 @@ export function memberPortrait(member, layout, className) {
 
 export function createAssemblyDirectory(root, snapshot, openMember) {
   const party = root.querySelector('#assembly-party');
+  const region = root.querySelector('#assembly-region');
+  const district = root.querySelector('#assembly-district');
   const note = root.querySelector('#assembly-members-note');
   const cards = root.querySelector('#assembly-member-cards');
   const navigation = root.querySelector('#assembly-members-pagination');
@@ -30,12 +37,31 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   let page = 0;
   let view;
   let matches = [];
+  const districtsByRegion = new Map();
 
   if (snapshot) {
     const parties = [...new Set(snapshot.members.map(member => member.party))].sort((a, b) =>
       a.localeCompare(b, 'ko')
     );
     for (const name of parties) element('option', name, party).value = name;
+    for (const member of snapshot.members) {
+      const key = districtRegion(member.district);
+      if (!districtsByRegion.has(key)) districtsByRegion.set(key, new Set());
+      districtsByRegion.get(key).add(member.district);
+    }
+    const sortedRegions = [...districtsByRegion.keys()].filter(key => key !== PROPORTIONAL)
+      .sort((a, b) => a.localeCompare(b, 'ko'));
+    if (districtsByRegion.has(PROPORTIONAL)) sortedRegions.push(PROPORTIONAL);
+    for (const key of sortedRegions) element('option', key, region).value = key;
+  }
+
+  function updateDistrictOptions() {
+    district.replaceChildren();
+    element('option', '전체 지역구', district).value = '';
+    district.value = '';
+    if (region.value === PROPORTIONAL) return;
+    const districts = [...(districtsByRegion.get(region.value) ?? [])].sort((a, b) => a.localeCompare(b, 'ko'));
+    for (const name of districts) element('option', name, district).value = name;
   }
 
   function renderPage() {
@@ -65,10 +91,14 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
       const searchable = ['국회', '국회의원', member.name, member.party, member.district, member.committee]
         .join(' ').toLowerCase();
       return (!party.value || member.party === party.value)
+        && (!region.value || districtRegion(member.district) === region.value)
+        && (!district.value || member.district === district.value)
         && terms.every(term => searchable.includes(term));
     }) : [];
     root.hidden = !assemblyOnly && (!terms.length || !matches.length);
     party.disabled = !canUseSnapshot;
+    region.disabled = !canUseSnapshot;
+    district.disabled = !canUseSnapshot || !region.value || region.value === PROPORTIONAL;
     if (!snapshot) {
       note.textContent = '국회의원 명부를 불러오지 못했습니다.';
     } else if (!canUseSnapshot) {
@@ -79,9 +109,15 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     renderPage();
   }
 
-  party.addEventListener('change', () => {
+  function filterChanged() {
     page = 0;
     refresh();
+  }
+  party.addEventListener('change', filterChanged);
+  district.addEventListener('change', filterChanged);
+  region.addEventListener('change', () => {
+    updateDistrictOptions();
+    filterChanged();
   });
   previous.addEventListener('click', () => {
     page -= 1;
