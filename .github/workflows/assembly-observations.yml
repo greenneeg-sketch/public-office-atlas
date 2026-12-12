@@ -11,6 +11,7 @@ on:
       - 'data/assembly-members.json'
       - 'src/assembly-members.js'
       - 'src/people-api.js'
+      - 'src/editing-record.js'
 
 permissions:
   contents: write

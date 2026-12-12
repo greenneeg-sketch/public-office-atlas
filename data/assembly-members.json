@@ -506,6 +506,28 @@
       "title": "연합뉴스 · 6·3 재·보궐선거 당선자 명단",
       "url": "https://www.yna.co.kr/amp/view/AKR20260604168500001"
     },
+    "yangProfile": {
+      "title": "국회도서관 · 양문석 제22대 국회의원 기록",
+      "url": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899951"
+    },
+    "yangCourt": {
+      "title": "대법원 · 양문석 의원직 상실형 확정(2025도12988)",
+      "url": "https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=2&searchOption=&searchWord=&seqnum=6057"
+    },
+    "yangDeparture": {
+      "title": "연합뉴스 · 3월 12일 양문석 의원직 상실 보도",
+      "url": "https://www.yna.co.kr/view/AKR20260312092252004",
+      "datedOn": "2026-03-12"
+    },
+    "ansanByElection": {
+      "title": "연합뉴스 · 6월 4일 안산시갑 김남국 당선 보도",
+      "url": "https://www.yna.co.kr/view/AKR20260604010200061",
+      "datedOn": "2026-06-04"
+    },
+    "byElectionTerm": {
+      "title": "국가법령정보센터 · 공직선거법 제14조 임기 개시",
+      "url": "https://www.law.go.kr/법령/공직선거법/제14조"
+    },
     "speaker": {
       "title": "국회도서관 · 조정식 국회의장 선출과 당적 이탈",
       "url": "https://nsp.nanet.go.kr/trend/latest/detail.do?latestTrendControlNo=TREN0000004141&listChk=list"
@@ -585,7 +607,41 @@
       "url": "https://www.peoplepowerparty.kr/news/comment_view/BBSDD0001/117487"
     }
   },
+  "people": [
+    {
+      "id": "former-22-3OQ8273H",
+      "name": "양문석",
+      "profileUrl": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899951",
+      "photo": {
+        "url": "https://www.assembly.go.kr/static/portal/img/openassm/new/d998c51131e74bd189b37209e57182f7.png",
+        "credit": "대한민국 국회 공개 프로필 사진",
+        "source": {
+          "title": "대한민국 국회 · 양문석 의원 사진 원본",
+          "url": "https://www.assembly.go.kr/static/portal/img/openassm/new/d998c51131e74bd189b37209e57182f7.png"
+        }
+      }
+    }
+  ],
+  "vacancies": [
+    {
+      "district": "경기 안산시갑",
+      "startsOn": "2026-03-12",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 의원직 상실",
+      "sourceIds": ["yangCourt", "yangDeparture", "nec", "ansanByElection", "byElectionTerm"]
+    }
+  ],
   "memberships": [
+    {
+      "memberId": "former-22-3OQ8273H",
+      "name": "양문석",
+      "party": "더불어민주당",
+      "district": "경기 안산시갑",
+      "label": "2026-03-12 의원직 상실",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-03-12",
+      "sourceIds": ["yangProfile", "assembly22Term", "yangCourt", "yangDeparture"]
+    },
     {
       "memberId": "m058",
       "name": "김종민",
@@ -613,12 +669,13 @@
       "name": "김남국",
       "party": "더불어민주당",
       "district": "경기 안산시갑",
-      "label": "6·3 재·보궐선거 당선",
+      "label": "6·3 재·보궐선거 당선으로 2026-06-04 재임 시작",
       "startsOn": "2026-06-04",
       "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "nec",
-        "winners",
+        "ansanByElection",
+        "byElectionTerm",
         "roster"
       ]
     },

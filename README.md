@@ -102,3 +102,9 @@ const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
 3. `node --test scripts/*.test.js`로 경계 날짜와 출처를 확인한 뒤 변경을 반영합니다. 인물 상세의 **당적 변경**에서 변경 전날과 변경일 조회를 열 수 있습니다.
 
 첫 공개 사례는 김종민 의원(세종갑)의 2024년 9월 1일 새로운미래 탈당입니다. [변경 전날 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-08-31#assembly-members) · [변경일 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-09-01#assembly-members)
+
+### 선거구 재임·공석 조회
+
+국회 검색에서 지역구 이름과 날짜로 해당 날짜의 의원 또는 확인된 공석을 조회합니다. 첫 사례인 **경기 안산시갑**은 2026년 3월 11일까지 양문석 의원, 3월 12일부터 6월 3일까지 공석, 6월 4일부터 김남국 의원으로 표시합니다. 전환일은 변동 이후 상태로 조회합니다. 시간까지 확인해야 하는 영상은 원문에서 사건·결정 시각을 확인합니다.
+
+확인된 공석만 `history.vacancies`에 기록합니다. 시작일·종료일과 출처를 등록하고 앞뒤 의원의 `history.memberships` 경계 날짜를 맞춥니다. API는 일치하는 공석을 `meta.assemblyVacancies`에 기간·사유·출처와 함께 반환합니다. 공석은 사람 수에 포함하지 않습니다. 의원 카드의 **선거구 재임 이력**에서 다른 시점을 열 수 있습니다.

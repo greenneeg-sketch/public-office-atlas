@@ -1,5 +1,5 @@
 import { isDate, officeholdersOn } from './catalog.js';
-import { assemblyOn, datedMembership, historySources } from './assembly-members.js';
+import { assemblyOn, assemblyPeople, datedMembership, districtSearchText, historySources } from './assembly-members.js';
 
 const root = new URL('../', import.meta.url);
 const normalize = value => (value ?? '').normalize('NFKC').toLowerCase();
@@ -45,6 +45,7 @@ function catalogPhoto(person, baseUrl) {
 }
 
 export function assemblyPhoto(member, roster, baseUrl) {
+  if (member?.photo) return catalogPhoto(member, baseUrl);
   if (!member?.portrait) return null;
   const { asset, column, row } = member.portrait;
   const { columns, rows, cellWidth, cellHeight } = roster.portraitLayout;
@@ -72,7 +73,8 @@ function rank(person, q) {
   const tokens = normalize(q).trim().split(/\s+/u).map(compact).filter(Boolean);
   const membership = person.membership;
   const names = [person.name, person.nativeName, ...(person.aliases ?? [])];
-  const personFields = [...names, membership?.title, membership?.party, membership?.district, membership?.committee];
+  const personFields = [...names, membership?.title, membership?.party, membership?.committee,
+    ...(membership ? [districtSearchText(membership.district)] : [])];
   const roleFields = role => [role.title, role.organization, role.country, ...(role.aliases ?? []), role.status?.label];
   if (names.some(name => compact(name) === query)) return 3;
   if (person.roles.some(role => roleFields(role).some(field => compact(field) === query))) return 2;
@@ -82,7 +84,7 @@ function rank(person, q) {
 
 export function createPeopleApi(catalog, roster, baseUrl) {
   const organizations = new Map(catalog.organizations.map(org => [org.id, org]));
-  const portraits = new Map((roster?.members ?? []).map(member => [member.id, member]));
+  const assemblyMembers = assemblyPeople(roster);
   const maxDate = roster?.asOf > catalog.asOf ? roster.asOf : catalog.asOf;
 
   return {
@@ -101,7 +103,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
 
       function getPerson(id, name) {
         if (!people.has(id)) {
-          const portrait = portraits.get(id);
+          const portrait = assemblyMembers.get(id);
           people.set(id, {
             id, name, catalogId: null, assemblyMemberId: portrait?.id ?? null,
             profileUrl: portrait?.profileUrl ?? null,
@@ -119,7 +121,8 @@ export function createPeopleApi(catalog, roster, baseUrl) {
         person.membership = {
           title: '국회의원', country: 'KR', assembly: roster.assembly, date: assembly.date,
           party: member.party, district: member.district, committee: member.committee ?? null,
-          term: record ? termDates(record) : null, sources
+          term: record ? termDates(record) : null, sources,
+          ...(record?.label ? { termNote: record.label } : {})
         };
       }
 
@@ -172,6 +175,11 @@ export function createPeopleApi(catalog, roster, baseUrl) {
         .sort((a, b) => b.score - a.score || a.person.name.localeCompare(b.person.name, 'ko')
           || a.person.id.localeCompare(b.person.id));
       const offset = (page - 1) * limit;
+      const assemblyVacancies = id ? [] : assembly.vacancies.filter(record => normalize(q).split(/\s+/u)
+        .every(token => compact(`국회 국회의원 공석 ${districtSearchText(record.district)}`).includes(compact(token))))
+        .map(({ district, startsOn, endsBefore, reason, sourceIds }) => ({
+          district, startsOn, endsBefore, reason, sources: historySources(roster, sourceIds)
+        }));
       return {
         data: results.slice(offset, offset + limit).map(result => result.person),
         meta: {
@@ -179,6 +187,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
           officesAsOf: catalog.asOf, officesDate: officeDate,
           assemblyAsOf: roster?.asOf ?? null, assemblyDate: assembly.date ?? null,
           assemblyCoverage: !roster ? 'unavailable' : assembly.isCurrent ? 'current' : assembly.archive ? 'archived' : 'partial',
+          assemblyVacancies,
           demo: catalog.demo, page, limit, total: results.length,
           nextPage: offset + limit < results.length ? page + 1 : null
         }

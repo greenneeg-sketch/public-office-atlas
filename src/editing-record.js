@@ -50,6 +50,7 @@ export function editingMemo(record) {
   if (membership) {
     const affiliation = [membership.party, membership.district, membership.committee].filter(Boolean).join(' · ');
     lines.push('의원 정보 (' + membership.date + ') ' + affiliation);
+    if (membership.termNote) lines.push(membership.termNote);
   }
 
   const sources = new Map([...reference.sources, ...(reference.status?.sources ?? []),

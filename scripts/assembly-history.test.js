@@ -53,3 +53,44 @@ test('김종민 search uses the party on the selected day and keeps photo and so
   assert.match(memo, /의원 정보 \(2024-08-31\) 새로운미래/);
   assert.ok(memo.includes(change.sources[0].url));
 });
+
+test('reviewed vacancies connect the terms on either side without overlapping a member', () => {
+  for (const { district, startsOn, endsBefore, sourceIds } of roster.history.vacancies) {
+    assert.ok(isDate(startsOn) && isDate(endsBefore) && startsOn < endsBefore);
+    assert.ok(sourceIds.length);
+    for (const id of sourceIds) assert.equal(new URL(roster.history.sources[id].url).protocol, 'https:');
+    const terms = roster.history.memberships.filter(record => record.district === district);
+    assert.equal(terms.filter(record => record.endsBefore === startsOn).length, 1);
+    assert.equal(terms.filter(record => record.startsOn === endsBefore).length, 1);
+    const day = new Date(startsOn + 'T00:00:00Z');
+    for (; day.toISOString().slice(0, 10) < endsBefore; day.setUTCDate(day.getUTCDate() + 1)) {
+      const result = assemblyOn(roster, day.toISOString().slice(0, 10), false);
+      assert.equal(result.members.filter(member => member.district === district).length, 0);
+      assert.equal(result.vacancies.filter(record => record.district === district).length, 1);
+    }
+  }
+});
+
+test('안산갑 lookup returns predecessor, vacancy, and successor at the date boundaries', () => {
+  const search = date => api.search({ q: '안산갑', date });
+  const select = result => [result.data.map(person => person.name), result.meta.assemblyVacancies.length];
+  assert.deepEqual(select(search('2024-05-29')), [[], 0]);
+  assert.deepEqual(select(search('2026-03-11')), [['양문석'], 0]);
+  assert.deepEqual(select(search('2026-03-12')), [[], 1]);
+  assert.deepEqual(select(search('2026-06-03')), [[], 1]);
+  assert.deepEqual(select(search('2026-06-04')), [['김남국'], 0]);
+  assert.deepEqual(select(search()), [['김남국'], 0]);
+  assert.deepEqual(select(api.search({ q: '김종민', date: '2026-03-12' })), [['김종민'], 0]);
+
+  const [predecessor] = search('2026-03-11').data;
+  assert.match(predecessor.photo.originalUrl, /^https:\/\/www\.assembly\.go\.kr\//);
+  assert.ok(predecessor.profileUrl);
+  const memo = editingMemo(createEditingRecord(api, { id: predecessor.id, date: '2026-03-11' }));
+  assert.match(memo, /2026-03-12 전까지/);
+  assert.match(memo, /2026-03-12 의원직 상실/);
+  assert.ok(memo.includes(roster.history.sources.yangCourt.url));
+  assert.equal(createEditingRecord(api, { id: predecessor.id, date: '2026-03-12' }), null);
+  const next = editingMemo(createEditingRecord(api, { id: 'm022', date: '2026-06-04' }));
+  assert.match(next, /2026-06-04 재임 시작/);
+  assert.ok(next.includes(roster.history.sources.nec.url));
+});

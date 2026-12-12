@@ -96,8 +96,8 @@
     import { isDate, officeholdersOn } from "./src/catalog.js";
     import { assemblyPhoto, createPeopleApi } from "./src/people-api.js";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
-    import { createAssemblyDirectory, datedMembership, element, historyForMember, historySources, memberPortrait,
-      partyChangesForMember } from "./src/assembly-members.js";
+    import { appendDistrictHistory, assemblyLookupUrl, createAssemblyDirectory, datedMembership, element,
+      historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js";
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
@@ -317,8 +317,7 @@
           before.setUTCDate(before.getUTCDate() - 1);
           const dates = element('ul', '', item);
           for (const [label, day] of [['변경 전', before.toISOString().slice(0, 10)], ['변경일', change.effectiveOn]]) {
-            const filters = new URLSearchParams({ scope: 'assembly', q: records[0].name, date: day });
-            element('a', `${label} ${day} 조회`, element('li', '', dates)).href = `./?${filters}#assembly-members`;
+            element('a', `${label} ${day} 조회`, element('li', '', dates)).href = assemblyLookupUrl(records[0].name, day);
           }
           const sources = element('ul', '', item);
           for (const source of change.sources) {
@@ -346,15 +345,15 @@
     function showMember(member, snapshot, leader, context, photo, trigger) {
       const title = leader?.title ?? '제' + snapshot.assembly + '대 국회의원';
       const identity = profileIdentity(leader?.name ?? member.name, title);
-      if (photo?.portrait) {
+      const photoRecord = assemblyPhoto(photo, snapshot, siteBase);
+      if (photoRecord) {
         identity.prepend(memberPortrait(photo, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
-        const credit = context.isCurrent ? '사진 대한민국 국회 · 제공 이글아이'
-          : '인물 참고 사진 · 촬영일 미확인 · 대한민국 국회, 제공 이글아이';
+        const credit = (context.isCurrent ? '사진 ' : '인물 참고 사진 · 촬영일 미확인 · ') + photoRecord.credit;
         element('p', credit, profile, 'muted photo-credit');
       }
       const id = member?.id ?? leader.memberId ?? `party:${leader.party}:${leader.name}`;
       addEditingActions(createEditingRecord(peopleApi, {
-        id, date: context.date, partyRole: leader, photo: assemblyPhoto(photo, snapshot, siteBase)
+        id, date: context.date, partyRole: leader, photo: photoRecord
       }));
       const facts = element('dl', '', profile, 'profile-facts');
       for (const [label, value] of [
@@ -373,13 +372,15 @@
         evidence('당직 근거', sources);
       }
       if (member) {
-        const { sources } = datedMembership(snapshot, context, member);
+        const { record, sources } = datedMembership(snapshot, context, member);
+        if (record?.label) element('p', record.label, profile, 'muted');
         if (context.isCurrent && member.profileUrl) sources.unshift({
           title: '대한민국 국회 · ' + member.name + ' 의원 공식 프로필', url: member.profileUrl
         });
         if (sources.length) evidence(context.isCurrent ? '의원 정보 출처' : '과거 명부 근거', sources);
       }
-      if (photo?.portrait) evidence('사진 출처', memberPhotoSources(photo, snapshot));
+      if (photoRecord) evidence('사진 출처', photo.portrait ? memberPhotoSources(photo, snapshot) : photoRecord.sources);
+      if (member?.district) appendDistrictHistory(profile, snapshot, member.district);
       showAssemblyHistory(snapshot, member?.id ?? leader?.memberId);
       openDetail(trigger);
     }

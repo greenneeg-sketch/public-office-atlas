@@ -5,6 +5,20 @@ function districtRegion(district) {
   return district.startsWith('세종특별자치시') ? '세종' : district.split(/\s+/u)[0];
 }
 
+export function districtSearchText(district) {
+  return district + ' ' + district.replace(/(?:시|구|군)(?=[갑을병정무기경신임계]$)/u, '');
+}
+
+export function assemblyLookupUrl(query, date) {
+  const params = new URLSearchParams({ scope: 'assembly', q: query, date });
+  return `./?${params}#assembly-members`;
+}
+
+export function assemblyPeople(snapshot) {
+  return new Map([...(snapshot?.history?.people ?? []), ...(snapshot?.members ?? [])]
+    .map(person => [person.id, person]));
+}
+
 export function element(tag, text, parent, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -14,6 +28,13 @@ export function element(tag, text, parent, className) {
 }
 
 export function memberPortrait(member, layout, className) {
+  if (member.photo) {
+    const image = element('img', '', null, className);
+    image.src = member.photo.asset ?? member.photo.url;
+    image.alt = member.name + ' 의원 사진';
+    image.addEventListener('error', () => { image.hidden = true; }, { once: true });
+    return image;
+  }
   const portrait = element('span', '', null, className);
   portrait.setAttribute('role', 'img');
   portrait.setAttribute('aria-label', member.name + ' 의원 사진');
@@ -30,6 +51,26 @@ function includesDate(record, date) {
 
 export function historySources(snapshot, sourceIds) {
   return sourceIds.map(id => snapshot.history.sources[id]);
+}
+
+export function appendDistrictHistory(parent, snapshot, district) {
+  const history = snapshot.history;
+  const vacancies = (history?.vacancies ?? []).filter(record => record.district === district);
+  if (!vacancies.length) return;
+  const section = element('section', '', parent, 'evidence-block');
+  element('h3', '선거구 재임 이력', section);
+  const list = element('ul', '', section);
+  const members = history.memberships.filter(record => record.district === district);
+  for (const vacancy of vacancies) {
+    const previous = members.find(record => record.endsBefore === vacancy.startsOn);
+    const next = members.find(record => record.startsOn === vacancy.endsBefore);
+    for (const [name, record] of [[previous?.name, previous], ['공석', vacancy], [next?.name, next]]) {
+      if (!record) continue;
+      const item = element('li', '', list);
+      const link = element('a', `${record.startsOn} · ${name}`, item);
+      link.href = assemblyLookupUrl(district, record.startsOn);
+    }
+  }
 }
 
 export function historyForMember(snapshot, memberId) {
@@ -59,12 +100,13 @@ export function datedMembership(snapshot, assembly, member) {
 }
 
 export function assemblyOn(snapshot, date, latest) {
-  if (!snapshot) return { members: [], roles: [] };
+  if (!snapshot) return { members: [], roles: [], vacancies: [] };
   const isCurrent = latest || date === snapshot.asOf;
   const selectedDate = isCurrent ? snapshot.asOf : date;
   const history = snapshot.history;
   const archive = !isCurrent && history?.rosters.find(record => includesDate(record, selectedDate));
   const memberships = (history?.memberships ?? []).filter(record => includesDate(record, selectedDate));
+  const vacancies = (history?.vacancies ?? []).filter(record => includesDate(record, selectedDate));
   const confirmed = memberships.map(({ memberId, name, party, district }) => ({ id: memberId, name, party, district }));
   const members = isCurrent ? snapshot.members : (archive?.members ?? confirmed);
   const hasCurrentRoles = selectedDate === snapshot.leadership?.asOf;
@@ -72,7 +114,7 @@ export function assemblyOn(snapshot, date, latest) {
     ? Object.entries(snapshot.leadership.parties).flatMap(([party, records]) =>
       records.map(record => ({ ...record, party })))
     : (history?.roles ?? []).filter(record => includesDate(record, selectedDate));
-  return { date: selectedDate, isCurrent, archive, members, memberships, roles };
+  return { date: selectedDate, isCurrent, archive, members, memberships, roles, vacancies };
 }
 
 export function createAssemblyDirectory(root, snapshot, openMember) {
@@ -80,6 +122,8 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   const region = root.querySelector('#assembly-region');
   const district = root.querySelector('#assembly-district');
   const note = root.querySelector('#assembly-members-note');
+  const vacancyResults = element('div', '', null);
+  note.after(vacancyResults);
   const leadership = root.querySelector('#assembly-party-leadership');
   const leadershipTitle = root.querySelector('#assembly-party-leadership-title');
   const leadershipCards = root.querySelector('#assembly-party-leadership-cards');
@@ -94,7 +138,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   let matches = [];
   const districtsByRegion = new Map();
   let dated;
-  const peopleById = new Map(snapshot?.members.map(member => [member.id, member]));
+  const peopleById = assemblyPeople(snapshot);
 
   if (snapshot) {
     const knownMembers = [...snapshot.members, ...(snapshot.history?.memberships ?? []),
@@ -128,7 +172,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     const button = element('button', '', item, 'member-card');
     button.type = 'button';
     const photo = peopleById.get(member?.id ?? leader?.memberId);
-    if (photo?.portrait) button.append(memberPortrait(photo, snapshot.portraitLayout, 'member-portrait'));
+    if (photo?.portrait || photo?.photo) button.append(memberPortrait(photo, snapshot.portraitLayout, 'member-portrait'));
     const details = element('span', '', button, 'member-card-details');
     if (leader) element('span', leader.title, details, 'member-role');
     element('strong', leader?.name ?? member.name, details);
@@ -136,6 +180,20 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     if (member?.district) element('span', member.district, details, 'muted');
     const context = dated;
     button.addEventListener('click', () => openMember(member, snapshot, leader, context, photo, button));
+  }
+
+  function renderVacancies(vacancies) {
+    vacancyResults.replaceChildren();
+    for (const record of vacancies) {
+      const section = element('section', '', vacancyResults, 'evidence-block');
+      element('h3', `${record.district} · 공석`, section);
+      element('p', `${record.startsOn}부터 ${record.endsBefore} 전까지 · ${record.reason}`, section, 'muted');
+      const sources = element('ul', '', section);
+      for (const source of historySources(snapshot, record.sourceIds)) {
+        element('a', source.title, element('li', '', sources)).href = source.url;
+      }
+      appendDistrictHistory(section, snapshot, record.district);
+    }
   }
 
   function renderPage() {
@@ -163,8 +221,11 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     const rosterMatches = dated.members.filter(member =>
       (!party.value || member.party === party.value)
         && withinDistrict(member)
-        && includesQuery('국회', '국회의원', member.name, member.party, member.district, member.committee)
+        && includesQuery('국회', '국회의원', member.name, member.party, districtSearchText(member.district), member.committee)
     );
+    const vacancies = party.value ? [] : dated.vacancies.filter(record => withinDistrict(record)
+      && includesQuery('국회', '국회의원', '공석', districtSearchText(record.district)));
+    renderVacancies(vacancies);
     const membersById = new Map(dated.members.map(member => [member.id, member]));
     const partyRoles = party.value ? dated.roles.filter(role => role.party === party.value)
       : terms.length ? dated.roles : [];
@@ -179,7 +240,8 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     leadershipTitle.textContent = party.value ? party.value + ' 지도부' : '정당 지도부';
     leadershipCards.replaceChildren();
     for (const { role, member } of leaders) addCard(leadershipCards, member, role);
-    const hasResults = Boolean(rosterCount || leaders.length);
+    const resultCount = rosterCount || leaders.length || vacancies.length;
+    const hasResults = Boolean(resultCount);
     root.hidden = !assemblyOnly && (!terms.length || !hasResults);
     party.disabled = !snapshot;
     region.disabled = !snapshot;
@@ -202,7 +264,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     }
     if (empty) empty.hidden = hasResults || !snapshot;
     renderPage();
-    return rosterCount || leaders.length;
+    return resultCount;
   }
 
   function filterChanged() {
