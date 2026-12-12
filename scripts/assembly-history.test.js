@@ -131,19 +131,25 @@ test('the presidency and the previous Assembly seat share one identity at the ha
 });
 
 test('법사위원장 lookup follows the Assembly decision dates and exports the selected term', () => {
-  for (const [date, name] of [['2025-08-05', '이춘석'], ['2025-08-20', '이춘석'],
+  for (const [date, name] of [['2024-06-10', '정청래'], ['2025-06-26', '정청래'],
+    ['2025-06-27', '이춘석'], ['2025-08-05', '이춘석'], ['2025-08-20', '이춘석'],
     ['2025-08-21', '추미애'], ['2026-03-23', '추미애'], ['2026-03-30', '추미애'],
     ['2026-03-31', '서영교'], ['2026-06-30', '서영교']]) {
     const result = api.search({ q: '법사위원장', date });
     assert.deepEqual(result.data.map(person => person.name), [name]);
     const record = createEditingRecord(api, { id: result.data[0].id, date, officeId: 'legislation-judiciary-chair' });
     assert.ok(record.reference.sources.length);
+    assert.ok(record.photo?.imageUrl, date);
     assert.ok(editingMemo(record).includes(name));
+    if (name === '정청래') {
+      assert.match(editingMemo(record), /2025-06-27 본회의 사임 처리/);
+    }
     if (name === '추미애') {
       assert.equal(record.photo.capturedOn, '2026-07-27');
       assert.match(editingMemo(record), /2026-03-31 본회의 사임 처리/);
     }
   }
+  assert.equal(api.search({ q: '법사위원장', date: '2024-06-09' }).data.length, 0);
   assert.equal(api.search({ q: '법사위원장', date: '2026-06-01' }).data.length, 0);
 });
 

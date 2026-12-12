@@ -725,6 +725,15 @@
       "assemblyMemberId": "m032"
     },
     {
+      "id": "jung-chung-rae",
+      "name": "정청래",
+      "photo": null,
+      "relatedSourceIds": [
+        "law-chair-june-2024"
+      ],
+      "assemblyMemberId": "m218"
+    },
+    {
       "id": "lee-choon-suk",
       "name": "이춘석",
       "photo": null,
@@ -1666,6 +1675,17 @@
         "standing-chair-term"
       ],
       "label": "제22대 전반기 보궐선출"
+    },
+    {
+      "officeId": "legislation-judiciary-chair",
+      "personId": "jung-chung-rae",
+      "startsOn": "2024-06-10",
+      "endsOn": "2025-06-26",
+      "sourceIds": [
+        "law-chair-june-2024",
+        "law-chair-june-2025-resignation"
+      ],
+      "label": "제22대 전반기 선출 · 2025-06-27 본회의 사임 처리"
     },
     {
       "officeId": "legislation-judiciary-chair",
@@ -2790,6 +2810,20 @@
       "title": "대한민국 국회 · 박찬대 사진과 이용 조건",
       "url": "https://commons.wikimedia.org/wiki/File:Park_Chan-dae%27s_Portrait_(2024).jpg",
       "datedOn": "2024-10-04"
+    },
+    {
+      "id": "law-chair-june-2024",
+      "kind": "article",
+      "title": "중앙일보 · 정청래 법사위원장 등 11개 상임위원장 선출",
+      "url": "https://www.joongang.co.kr/article/25255390",
+      "datedOn": "2024-06-10"
+    },
+    {
+      "id": "law-chair-june-2025-resignation",
+      "kind": "article",
+      "title": "세계일보 · 정청래 법사위원장 사임 및 이춘석 선출",
+      "url": "https://2026.segye.com/newsView/20250627513112",
+      "datedOn": "2025-06-27"
     },
     {
       "id": "law-chair-june-2025",
