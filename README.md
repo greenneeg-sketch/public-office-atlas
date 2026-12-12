@@ -101,7 +101,7 @@ const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
 2. `data/assembly-members.json`의 `history.memberships`에서 이전 소속은 `endsBefore`, 이후 소속은 `startsOn`에 같은 변경일을 사용합니다. 이후 기록의 `partyChange`에 사유와 변경일 근거(`sourceIds`)를 넣습니다. 현재까지 이어지는 구간은 확인한 날짜까지만 `lastVerifiedOn`에 기록합니다. 현재 소속도 달라졌으면 확인한 기준일에 맞춰 최신 명부를 함께 갱신합니다.
 3. `node --test scripts/*.test.js`로 경계 날짜와 출처를 확인한 뒤 변경을 반영합니다. 인물 상세의 **당적 변경**에서 변경 전날과 변경일 조회를 열 수 있습니다.
 
-첫 공개 사례는 김종민 의원(세종갑)의 2024년 9월 1일 새로운미래 탈당입니다. [변경 전날 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-08-31#assembly-members) · [변경일 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-09-01#assembly-members)
+제22대 국회 당적 변경은 전수 등록했습니다. 김종민 새로운미래 탈당(2024년 9월 1일), 김상욱 국민의힘 탈당(2025년 5월 8일)과 더불어민주당 입당(2025년 5월 18일), 우원식·조정식 국회의장 당적 이탈과 우원식 자동 복당(2026년 5월 30일), 손솔·최혁진 더불어민주당 제명 의결(2025년 6월 13일)과 손솔 진보당 복당(2025년 6월 16일), 이춘석 탈당(2025년 8월 5일), 강선우 탈당(2026년 1월 1일), 김병기 탈당(2026년 1월 19일), 장경태 탈당(2026년 3월 20일)입니다. 제명 의결·윤리심판원 결정일과 실제 당적 상실일이 다르면 실제 효력이 발생한 날짜를 변경일로 쓰고, 사후 조치는 라벨에 병기합니다. 첫 공개 사례는 김종민 의원(세종갑)의 2024년 9월 1일 새로운미래 탈당입니다. [변경 전날 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-08-31#assembly-members) · [변경일 조회](https://greenneeg-sketch.github.io/public-office-atlas/?scope=assembly&q=%EA%B9%80%EC%A2%85%EB%AF%BC&date=2024-09-01#assembly-members)
 
 ### 선거구 재임·공석 조회
 

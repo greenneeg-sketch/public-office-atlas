@@ -671,6 +671,46 @@
     "necByElectionSchedule": {
       "title": "중앙선거관리위원회 · 재·보궐선거 실시사유 확정상황",
       "url": "https://info.nec.go.kr/m/system/jsp_mobile.xhtml?page=etc/etc_byelection"
+    },
+    "wooReturn": {
+      "title": "뉴스핌 · 우원식 의장 임기 종료 후 민주당 자동 복당",
+      "url": "https://www.newspim.com/news/view/20260528000542",
+      "datedOn": "2026-05-28"
+    },
+    "proportionalSuccession": {
+      "title": "연합뉴스 · 손솔·최혁진 비례대표 승계",
+      "url": "https://www.yna.co.kr/view/AKR20250609128151001",
+      "datedOn": "2025-06-09"
+    },
+    "proportionalExpulsion": {
+      "title": "연합뉴스 · 민주당 의원총회 손솔·최혁진 제명 의결",
+      "url": "https://www.yna.co.kr/view/AKR20250613117700001",
+      "datedOn": "2025-06-13"
+    },
+    "sonSolReturn": {
+      "title": "파이낸셜뉴스 · 손솔 진보당 복당",
+      "url": "https://www.fnnews.com/ampNews/202506161807346975",
+      "datedOn": "2025-06-16"
+    },
+    "leeChunSeokLeave": {
+      "title": "연합뉴스 · 이춘석 더불어민주당 탈당",
+      "url": "https://www.yna.co.kr/view/AKR20250805166251001?input=1215m",
+      "datedOn": "2025-08-05"
+    },
+    "kangSunWooLeave": {
+      "title": "연합뉴스 · 강선우 탈당과 제명급 징계 확인",
+      "url": "https://www.yna.co.kr/amp/view/AKR20260101055551001",
+      "datedOn": "2026-01-01"
+    },
+    "kimByungKeeLeave": {
+      "title": "연합뉴스 · 김병기 더불어민주당 탈당",
+      "url": "https://www.yna.co.kr/view/AKR20260119100352001",
+      "datedOn": "2026-01-19"
+    },
+    "jangKyungTaeLeave": {
+      "title": "연합뉴스 · 장경태 더불어민주당 탈당",
+      "url": "https://www.yna.co.kr/view/AKR20260320032200001",
+      "datedOn": "2026-03-20"
     }
   },
   "people": [
@@ -1530,6 +1570,254 @@
         "label": "더불어민주당 입당",
         "sourceIds": [
           "kimSangwookJoin"
+        ]
+      }
+    }
+,
+    {
+      "memberId": "m144",
+      "name": "우원식",
+      "party": "더불어민주당",
+      "district": "서울 노원구갑",
+      "label": "국회의장 선출일의 당적",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2024-06-06",
+      "sourceIds": [
+        "wooReturn"
+      ]
+    },
+    {
+      "memberId": "m144",
+      "name": "우원식",
+      "party": "무소속",
+      "district": "서울 노원구갑",
+      "startsOn": "2024-06-06",
+      "endsBefore": "2026-05-30",
+      "sourceIds": [
+        "wooReturn"
+      ],
+      "partyChange": {
+        "label": "국회의장 선출 다음 날 당적 이탈",
+        "sourceIds": [
+          "wooReturn"
+        ]
+      }
+    },
+    {
+      "memberId": "m144",
+      "name": "우원식",
+      "party": "더불어민주당",
+      "district": "서울 노원구갑",
+      "startsOn": "2026-05-30",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": [
+        "wooReturn",
+        "roster"
+      ],
+      "partyChange": {
+        "label": "의장 임기 종료 후 자동 복당",
+        "sourceIds": [
+          "wooReturn",
+          "roster"
+        ]
+      }
+    },
+    {
+      "memberId": "p022",
+      "name": "손솔",
+      "party": "더불어민주당",
+      "district": "비례대표",
+      "label": "비례대표 승계",
+      "startsOn": "2025-06-09",
+      "endsBefore": "2025-06-13",
+      "sourceIds": [
+        "proportionalSuccession"
+      ]
+    },
+    {
+      "memberId": "p022",
+      "name": "손솔",
+      "party": "무소속",
+      "district": "비례대표",
+      "startsOn": "2025-06-13",
+      "endsBefore": "2025-06-16",
+      "sourceIds": [
+        "proportionalExpulsion"
+      ],
+      "partyChange": {
+        "label": "더불어민주당 의원총회 제명 의결",
+        "sourceIds": [
+          "proportionalExpulsion"
+        ]
+      }
+    },
+    {
+      "memberId": "p022",
+      "name": "손솔",
+      "party": "진보당",
+      "district": "비례대표",
+      "startsOn": "2025-06-16",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": [
+        "sonSolReturn",
+        "roster"
+      ],
+      "partyChange": {
+        "label": "진보당 복당",
+        "sourceIds": [
+          "sonSolReturn",
+          "roster"
+        ]
+      }
+    },
+    {
+      "memberId": "p043",
+      "name": "최혁진",
+      "party": "더불어민주당",
+      "district": "비례대표",
+      "label": "비례대표 승계",
+      "startsOn": "2025-06-09",
+      "endsBefore": "2025-06-13",
+      "sourceIds": [
+        "proportionalSuccession"
+      ]
+    },
+    {
+      "memberId": "p043",
+      "name": "최혁진",
+      "party": "무소속",
+      "district": "비례대표",
+      "startsOn": "2025-06-13",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": [
+        "proportionalExpulsion",
+        "roster"
+      ],
+      "partyChange": {
+        "label": "더불어민주당 의원총회 제명 의결",
+        "sourceIds": [
+          "proportionalExpulsion",
+          "roster"
+        ]
+      }
+    },
+    {
+      "memberId": "m191",
+      "name": "이춘석",
+      "party": "더불어민주당",
+      "district": "전북 익산시갑",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2025-08-05",
+      "sourceIds": [
+        "leeChunSeokLeave"
+      ]
+    },
+    {
+      "memberId": "m191",
+      "name": "이춘석",
+      "party": "무소속",
+      "district": "전북 익산시갑",
+      "startsOn": "2025-08-05",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": [
+        "leeChunSeokLeave",
+        "roster"
+      ],
+      "partyChange": {
+        "label": "자진 탈당",
+        "sourceIds": [
+          "leeChunSeokLeave",
+          "roster"
+        ]
+      }
+    },
+    {
+      "memberId": "m005",
+      "name": "강선우",
+      "party": "더불어민주당",
+      "district": "서울 강서구갑",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-01-01",
+      "sourceIds": [
+        "kangSunWooLeave"
+      ]
+    },
+    {
+      "memberId": "m005",
+      "name": "강선우",
+      "party": "무소속",
+      "district": "서울 강서구갑",
+      "startsOn": "2026-01-01",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": [
+        "kangSunWooLeave",
+        "roster"
+      ],
+      "partyChange": {
+        "label": "탈당 · 제명급 징계 사유 확인",
+        "sourceIds": [
+          "kangSunWooLeave",
+          "roster"
+        ]
+      }
+    },
+    {
+      "memberId": "m032",
+      "name": "김병기",
+      "party": "더불어민주당",
+      "district": "서울 동작구갑",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-01-19",
+      "sourceIds": [
+        "kimByungKeeLeave"
+      ]
+    },
+    {
+      "memberId": "m032",
+      "name": "김병기",
+      "party": "무소속",
+      "district": "서울 동작구갑",
+      "startsOn": "2026-01-19",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": [
+        "kimByungKeeLeave",
+        "roster"
+      ],
+      "partyChange": {
+        "label": "자진 탈당 · 사후 제명 조치",
+        "sourceIds": [
+          "kimByungKeeLeave",
+          "roster"
+        ]
+      }
+    },
+    {
+      "memberId": "m201",
+      "name": "장경태",
+      "party": "더불어민주당",
+      "district": "서울 동대문구을",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-03-20",
+      "sourceIds": [
+        "jangKyungTaeLeave"
+      ]
+    },
+    {
+      "memberId": "m201",
+      "name": "장경태",
+      "party": "무소속",
+      "district": "서울 동대문구을",
+      "startsOn": "2026-03-20",
+      "lastVerifiedOn": "2026-12-12",
+      "sourceIds": [
+        "jangKyungTaeLeave",
+        "roster"
+      ],
+      "partyChange": {
+        "label": "탈당",
+        "sourceIds": [
+          "jangKyungTaeLeave",
+          "roster"
         ]
       }
     }

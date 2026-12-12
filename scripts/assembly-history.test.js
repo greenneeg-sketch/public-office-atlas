@@ -269,3 +269,23 @@ test('June 2026 by-election districts connect predecessors, vacancies, and succe
   assert.equal(gangneung.meta.assemblyVacancies[0].lastVerifiedOn, '2026-12-12');
   assert.deepEqual(api.search({ q: '강릉', date: '2026-07-15' }).data.map(person => person.name), ['권성동']);
 });
+
+test('party-change lookup follows departure, expulsion, and return dates', () => {
+  const cases = [
+    ['우원식', '2024-06-05', '더불어민주당'], ['우원식', '2024-06-06', '무소속'],
+    ['우원식', '2026-05-29', '무소속'], ['우원식', '2026-05-30', '더불어민주당'],
+    ['손솔', '2025-06-12', '더불어민주당'], ['손솔', '2025-06-13', '무소속'],
+    ['손솔', '2025-06-15', '무소속'], ['손솔', '2025-06-16', '진보당'],
+    ['최혁진', '2025-06-12', '더불어민주당'], ['최혁진', '2025-06-13', '무소속'],
+    ['이춘석', '2025-08-04', '더불어민주당'], ['이춘석', '2025-08-05', '무소속'],
+    ['강선우', '2025-12-31', '더불어민주당'], ['강선우', '2026-01-01', '무소속'],
+    ['김병기', '2026-01-18', '더불어민주당'], ['김병기', '2026-01-19', '무소속'],
+    ['장경태', '2026-03-19', '더불어민주당'], ['장경태', '2026-03-20', '무소속']
+  ];
+  for (const [name, date, party] of cases) {
+    const [person] = api.search({ q: name, date }).data;
+    assert.equal(person?.name, name, `${name} ${date}`);
+    assert.equal(person.membership.party, party, `${name} ${date}`);
+    assert.ok(person.photo?.imageUrl, `${name} photo ${date}`);
+  }
+});
