@@ -11,7 +11,7 @@ export function officeholdersOn(catalog, date) {
   const people = new Map(catalog.people.map(person => [person.id, person]));
   const resolveSources = ids => ids.map(id => sources.get(id)).filter(Boolean);
   const applicableRecords = catalog.terms.filter(term =>
-    term.startsOn <= date && date <= (term.electionOnly ? catalog.asOf : term.endsOn ?? term.lastVerifiedOn)
+    (term.startsOn ?? term.firstVerifiedOn) <= date && date <= (term.electionOnly ? catalog.asOf : term.endsOn ?? term.lastVerifiedOn)
   );
 
   return catalog.offices.map(office => {
@@ -30,7 +30,8 @@ export function officeholdersOn(catalog, date) {
           source: sources.get(person.photo.sourceId) ?? null
         },
         term: {
-          startsOn: term.startsOn,
+          startsOn: term.startsOn ?? null,
+          ...(term.firstVerifiedOn ? { firstVerifiedOn: term.firstVerifiedOn } : {}),
           endsOn: term.endsOn,
           lastVerifiedOn: term.lastVerifiedOn,
           electionOnly: term.electionOnly ?? false,

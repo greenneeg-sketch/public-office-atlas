@@ -29,7 +29,7 @@ export function editingMemo(record) {
   const { person, reference, membership, photo } = record;
   const title = reference.kind === 'membership'
     ? `제${reference.assembly}대 국회의원`
-    : [reference.organization, reference.title].join(' ');
+    : reference.title.startsWith(reference.organization) ? reference.title : [reference.organization, reference.title].join(' ');
   const lines = [person.name + ' | ' + title, '조회 기준일 ' + record.date];
   if (person.nativeName) lines.push('원어 이름 ' + person.nativeName);
   if (record.demo) lines.push('예시 데이터');
@@ -38,6 +38,7 @@ export function editingMemo(record) {
     lines.push('선출 기록 · 재임 별도 확인');
   }
   const term = reference.term;
+  if (term?.firstVerifiedOn) lines.push('등록 근거의 첫 확인일 ' + term.firstVerifiedOn);
   if (term?.startsOn && reference.verification !== 'election_only') {
     const end = term.endsBefore ? term.endsBefore + ' 전까지'
       : term.endsOn ?? (term.lastVerifiedOn ? term.lastVerifiedOn + '까지 확인' : null);

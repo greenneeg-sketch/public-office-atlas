@@ -20,6 +20,7 @@ function pageValue(value, field, fallback, maximum) {
 function termDates(record) {
   return {
     startsOn: record.startsOn ?? null,
+    ...(record.firstVerifiedOn ? { firstVerifiedOn: record.firstVerifiedOn } : {}),
     endsOn: record.endsOn ?? null,
     endsBefore: record.endsBefore ?? null,
     lastVerifiedOn: record.lastVerifiedOn ?? null
