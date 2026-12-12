@@ -31,6 +31,7 @@ export function officeholdersOn(catalog, date) {
         },
         term: {
           startsOn: term.startsOn ?? null,
+          label: term.label ?? null,
           ...(term.firstVerifiedOn ? { firstVerifiedOn: term.firstVerifiedOn } : {}),
           endsOn: term.endsOn,
           lastVerifiedOn: term.lastVerifiedOn,

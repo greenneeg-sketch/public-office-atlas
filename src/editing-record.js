@@ -38,6 +38,7 @@ export function editingMemo(record) {
     lines.push('선출 기록 · 재임 별도 확인');
   }
   const term = reference.term;
+  if (term?.label) lines.push(term.label);
   if (term?.firstVerifiedOn) lines.push('등록 근거의 첫 확인일 ' + term.firstVerifiedOn);
   if (term?.startsOn && reference.verification !== 'election_only') {
     const end = term.endsBefore ? term.endsBefore + ' 전까지'

@@ -140,6 +140,7 @@
     let assemblyDirectory;
     let assemblyRoster;
     let peopleApi;
+    let committeeCatalog;
     const siteBase = new URL('./', location.href);
     let detailTrigger;
     detail.addEventListener('close', () => {
@@ -248,7 +249,8 @@
         const portrait = element('div');
         image(person.photo, person.name, 112, portrait);
         identity.prepend(portrait);
-        element('p', '사진 ' + person.photo.credit, profile, 'muted photo-credit');
+        const credit = person.photo.capturedOn && person.photo.capturedOn > directory.date ? '인물 참고 사진 · ' : '사진 ';
+        element('p', credit + person.photo.credit, profile, 'muted photo-credit');
         if (person.photo.capturedOn) element('p', '촬영일 ' + person.photo.capturedOn, profile, 'muted photo-credit');
       }
       addEditingActions(createEditingRecord(peopleApi, {
@@ -275,6 +277,19 @@
       if (person.term.status) {
         element('dt', '직책 상태', facts);
         element('dd', person.term.status.label + ' · ' + person.term.status.startsOn + '부터', facts);
+      }
+      if (person.term.label) element('p', person.term.label, profile, 'muted');
+      if (office.showHistory) {
+        const block = element('section', '', profile, 'evidence-block');
+        element('h3', '위원장 재임 이력', block);
+        const list = element('ul', '', block);
+        for (const term of committeeCatalog.terms.filter(term => term.officeId === office.id)
+          .sort((a, b) => b.startsOn.localeCompare(a.startsOn))) {
+          const person = committeeCatalog.people.find(person => person.id === term.personId);
+          const row = element('li', '', list);
+          element('a', `${term.startsOn} · ${person.name}`, row).href = assemblyLookupUrl(office.title, term.startsOn);
+          element('p', term.endsOn ? term.endsOn + '까지' : term.lastVerifiedOn + '까지 확인', row, 'muted');
+        }
       }
       const photoSources = person.photo ? [person.photo.source].filter(Boolean) : member ? memberPhotoSources(member, assemblyRoster) : [];
       evidence('사진 출처', photoSources);
@@ -487,7 +502,7 @@
         const orgNames = [...parents, org.name];
         const offices = officesAt(org, null, orgNames);
         if (offices.children.length) {
-          if (isCommitteeGroup) element('p', '제22대 국회 후반기 위원장입니다. 이름이나 사진을 누르면 선출일, 마지막 재임 확인일과 근거를 볼 수 있습니다.', body, 'muted');
+          if (isCommitteeGroup) element('p', '조회 날짜에 확인된 위원장입니다. 이름이나 사진을 누르면 재임 기간과 근거를 볼 수 있습니다.', body, 'muted');
           body.append(offices);
         }
         const children = directory.organizations.filter(row => row.parentId === org.id)
@@ -589,6 +604,7 @@
       ]);
       if (!response.ok) throw new Error('목록 조회 실패');
       const catalog = await response.json();
+      committeeCatalog = catalog;
       assemblyRoster = roster;
       peopleApi = createPeopleApi(catalog, roster, siteBase);
       assemblyMembersById = assemblyPeople(roster);

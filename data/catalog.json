@@ -296,6 +296,7 @@
       "id": "legislation-judiciary-chair",
       "organizationId": "assembly-committees",
       "title": "법제사법위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "법사위",
@@ -698,6 +699,31 @@
     }
   ],
   "people": [
+    {
+      "id": "lee-choon-suk",
+      "name": "이춘석",
+      "photo": null,
+      "relatedSourceIds": [
+        "law-chair-june-2025"
+      ],
+      "assemblyMemberId": "m191"
+    },
+    {
+      "id": "choo-mi-ae",
+      "name": "추미애",
+      "profileUrl": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1802292",
+      "relatedSourceIds": [
+        "law-chair-august-2025"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC_%EC%B6%94%EB%AF%B8%EC%95%A0.jpg",
+        "sourceId": "choo-reference-photo",
+        "credit": "국토교통부 · 위키미디어 공용",
+        "capturedOn": "2026-07-27",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
     {
       "id": "lee-jae-myung",
       "name": "이재명",
@@ -1583,6 +1609,39 @@
     }
   ],
   "terms": [
+    {
+      "officeId": "legislation-judiciary-chair",
+      "personId": "lee-choon-suk",
+      "startsOn": "2025-06-27",
+      "endsOn": "2025-08-20",
+      "sourceIds": [
+        "law-chair-june-2025",
+        "law-chair-august-2025"
+      ],
+      "label": "2025-08-05 사임 의사 발표 · 2025-08-21 본회의 사임 처리"
+    },
+    {
+      "officeId": "legislation-judiciary-chair",
+      "personId": "choo-mi-ae",
+      "startsOn": "2025-08-21",
+      "endsOn": "2026-03-30",
+      "sourceIds": [
+        "law-chair-august-2025",
+        "law-chair-march-2026"
+      ],
+      "label": "2026-03-23 사임 의사 발표 · 2026-03-31 본회의 사임 처리"
+    },
+    {
+      "officeId": "legislation-judiciary-chair",
+      "personId": "seo-young-kyo",
+      "startsOn": "2026-03-31",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "law-chair-march-2026",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 보궐선출"
+    },
     {
       "officeId": "president",
       "personId": "lee-jae-myung",
@@ -2638,6 +2697,40 @@
     }
   ],
   "sources": [
+    {
+      "id": "law-chair-june-2025",
+      "kind": "article",
+      "title": "연합뉴스 · 이춘석 법사위원장 보궐선출",
+      "url": "https://www.yna.co.kr/amp/view/AKR20250627125251001",
+      "datedOn": "2025-06-27"
+    },
+    {
+      "id": "law-chair-august-2025",
+      "kind": "official",
+      "title": "국회방송 · 제428회 제1차 본회의 이춘석 사임안 및 추미애 선출",
+      "url": "https://www.youtube.com/watch?v=DdxQ4o24IkE",
+      "datedOn": "2025-08-21"
+    },
+    {
+      "id": "law-chair-march-2026",
+      "kind": "official",
+      "title": "국회방송 · 제433회 제3차 본회의 추미애 사임안 및 서영교 선출",
+      "url": "https://www.youtube.com/watch?v=DL60EF3c9B4",
+      "datedOn": "2026-03-31"
+    },
+    {
+      "id": "standing-chair-term",
+      "kind": "official",
+      "title": "국가법령정보센터 · 국회법 상임위원 및 위원장 임기",
+      "url": "https://www.law.go.kr/법령/국회법/제41조"
+    },
+    {
+      "id": "choo-reference-photo",
+      "kind": "official",
+      "title": "국토교통부 · 추미애 참고 사진과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC_%EC%B6%94%EB%AF%B8%EC%95%A0.jpg",
+      "datedOn": "2026-07-27"
+    },
     {
       "id": "lee-jae-myung-photo",
       "kind": "photo",
