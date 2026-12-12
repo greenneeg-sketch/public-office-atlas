@@ -27,6 +27,13 @@
     article h2 { margin: 0 0 .9rem; font-size: 1.25rem; }
     article h3 { font-size: 1rem; margin: 1rem 0 .5rem; }
     .search-help { margin: 0 0 1rem; color: #506378; font-size: .95rem; line-height: 1.55; }
+    .scopes { display: flex; gap: .6rem; margin: 0 0 1rem; }
+    .scopes a { padding: .35rem .75rem; border-radius: .35rem; background: white; border: 1px solid #b7c8d9; text-decoration: none; }
+    .scopes a[aria-current="page"] { background: #203e5b; color: white; border-color: #203e5b; }
+    #chart.assembly-only { grid-template-columns: 1fr; }
+    #chart.assembly-only details > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .6rem; }
+    #chart.assembly-only details > ul > li { margin-top: 0; }
+    summary { margin: 1rem 0 .45rem; cursor: pointer; font-weight: 650; }
     ul { padding-left: 0; list-style: none; }
     ul ul { border-left: 1px solid #b3c6da; padding-left: .85rem; margin: .55rem 0 .1rem .45rem; }
     li + li { margin-top: .6rem; }
@@ -57,6 +64,10 @@
     <p>조직도에서 인물과 직책을 찾고 사진과 재임 근거를 확인합니다.</p>
   </header>
   <main>
+    <nav class="scopes" aria-label="보기 범위">
+      <a href="./" id="scope-all">전체 기관</a>
+      <a href="./?scope=assembly" id="scope-assembly">국회</a>
+    </nav>
     <p id="search-help" class="search-help">날짜를 비워 두면 가장 최근에 확인한 명단을 검색합니다. 이름이나 사진을 누르면 사진의 원문과 직책 근거를 볼 수 있습니다.</p>
     <form id="search-form" class="filters" role="search" aria-label="공직 인물 검색" aria-describedby="search-help">
       <div class="query">
@@ -82,6 +93,9 @@
     const chart = document.querySelector('#chart');
     const detail = document.querySelector('#detail');
     const profile = document.querySelector('#profile');
+    const assemblyOnly = new URLSearchParams(window.location.search).get('scope') === 'assembly';
+    document.querySelector(assemblyOnly ? '#scope-assembly' : '#scope-all').setAttribute('aria-current', 'page');
+    chart.classList.toggle('assembly-only', assemblyOnly);
     let directory;
 
     function element(tag, text, parent, className) {
@@ -127,9 +141,14 @@
       element('dd', organization.name, facts);
       element('dt', '직책', facts);
       element('dd', office.title, facts);
-      element('dt', '재임 기간', facts);
-      const end = person.term.endsOn ?? person.term.lastVerifiedOn + '까지 재직 확인';
-      element('dd', person.term.startsOn + ' ~ ' + end, facts);
+      if (person.term.electionOnly) {
+        element('dt', '선출일', facts);
+        element('dd', person.term.startsOn + ' · 현재 재임 별도 확인', facts);
+      } else {
+        element('dt', '재임 기간', facts);
+        const end = person.term.endsOn ?? person.term.lastVerifiedOn + '까지 재직 확인';
+        element('dd', person.term.startsOn + ' ~ ' + end, facts);
+      }
       if (person.term.status) {
         element('dt', '직책 상태', facts);
         element('dd', person.term.status.label + ' · ' + person.term.status.startsOn + '부터', facts);
@@ -155,24 +174,26 @@
       const query = search.value.trim().toLowerCase();
       const matches = (...values) => values.some(value => value.toLowerCase().includes(query));
 
-      function officesAt(org, parentId) {
+      function officesAt(org, parentId, orgNames) {
         const list = element('ul');
         for (const office of directory.offices.filter(row => row.organizationId === org.id && row.parentId === parentId)) {
-          const children = officesAt(org, office.id);
-          const byOffice = matches(org.name, office.title);
-          const holders = office.holders.filter(person => byOffice || matches(person.name));
-          if (!byOffice && !holders.length && !children.children.length) continue;
+          const children = officesAt(org, office.id, orgNames);
+          const byOffice = matches(...orgNames, office.title, ...(office.aliases ?? []));
+          const people = [...office.holders, ...office.electionRecords];
+          const matchingPeople = people.filter(person => byOffice || matches(person.name));
+          if (!byOffice && !matchingPeople.length && !children.children.length) continue;
           const item = element('li', '', list);
           const box = element('div', '', item, 'office');
           element('strong', office.title, box);
-          if (!office.holders.length) element('p', '이 날짜에 등록된 인물 없음', box, 'muted');
-          for (const person of holders) {
+          if (!people.length) element('p', '이 날짜에 등록된 인물 없음', box, 'muted');
+          for (const person of matchingPeople) {
             const button = element('button', '', box, 'person');
             button.type = 'button';
             if (person.photo) image(person.photo, person.name, 42, button);
             const text = element('span', '', button);
             element('span', person.name, text);
             if (person.term.status) element('span', person.term.status.label, text, 'term-status');
+            if (person.term.electionOnly) element('span', '선출 기록', text, 'term-status');
             button.addEventListener('click', () => showPerson(person, office, org));
             if (person.photo?.credit) element('p', '사진 ' + person.photo.credit, box, 'muted photo-credit');
           }
@@ -181,19 +202,32 @@
         return list;
       }
 
-      function organizationCard(org, level) {
-        const body = element(level === 2 ? 'article' : 'section');
-        element('h' + Math.min(level, 6), org.name, body);
-        const offices = officesAt(org, null);
-        if (offices.children.length) body.append(offices);
+      function organizationCard(org, level, parents = []) {
+        const isCommitteeGroup = org.kind === 'committee-group';
+        const body = element(isCommitteeGroup ? 'details' : level === 2 ? 'article' : 'section');
+        if (isCommitteeGroup) body.open = assemblyOnly || Boolean(query);
+        element(isCommitteeGroup ? 'summary' : 'h' + Math.min(level, 6), org.name, body);
+        const orgNames = [...parents, org.name];
+        const offices = officesAt(org, null, orgNames);
+        if (offices.children.length) {
+          if (isCommitteeGroup) element('p', '제22대 국회 후반기 위원장 선출 기록입니다. 현재 재임 여부는 공식 자료에서 확인할 수 있습니다.', body, 'muted');
+          body.append(offices);
+        }
         for (const child of directory.organizations.filter(row => row.parentId === org.id)) {
-          const section = organizationCard(child, level + 1);
+          const section = organizationCard(child, level + 1, orgNames);
           if (section) body.append(section);
         }
-        if (body.children.length > 1 || matches(org.name)) return body;
+        if (body.children.length > 1 || matches(...orgNames)) {
+          if (org.id === 'legislature') {
+            const links = element('p', '', body, 'muted');
+            element('a', '국회의원 공식 명부', links).href = 'https://www.assembly.go.kr/portal/cnts/cntsCont/dataA.do?cntsDivCd=NAAS&menuNo=600137&tabIdx=1';
+          }
+          return body;
+        }
       }
 
       for (const org of directory.organizations.filter(row => row.parentId === null)) {
+        if (assemblyOnly && org.id !== 'legislature') continue;
         const card = organizationCard(org, 2);
         if (card) chart.append(card);
       }

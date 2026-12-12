@@ -13,7 +13,7 @@
       "id": "legislature",
       "country": "KR",
       "kind": "legislature",
-      "name": "입법부",
+      "name": "국회 · 입법부",
       "parentId": null
     },
     {
@@ -50,6 +50,13 @@
       "kind": "party",
       "name": "국민의힘",
       "parentId": "parties"
+    },
+    {
+      "id": "assembly-committees",
+      "country": "KR",
+      "kind": "committee-group",
+      "name": "상임위원회·예산결산특별위원회",
+      "parentId": "legislature"
     }
   ],
   "offices": [
@@ -100,6 +107,191 @@
       "organizationId": "people-power-party",
       "title": "당대표",
       "parentId": null
+    },
+    {
+      "id": "deputy-speaker",
+      "organizationId": "legislature",
+      "title": "국회부의장",
+      "parentId": "speaker"
+    },
+    {
+      "id": "house-steering-chair",
+      "organizationId": "assembly-committees",
+      "title": "국회운영위원장",
+      "parentId": null,
+      "aliases": [
+        "운영위",
+        "운영위원장"
+      ]
+    },
+    {
+      "id": "legislation-judiciary-chair",
+      "organizationId": "assembly-committees",
+      "title": "법제사법위원장",
+      "parentId": null,
+      "aliases": [
+        "법사위",
+        "법사위원장"
+      ]
+    },
+    {
+      "id": "national-policy-chair",
+      "organizationId": "assembly-committees",
+      "title": "정무위원장",
+      "parentId": null,
+      "aliases": [
+        "정무위"
+      ]
+    },
+    {
+      "id": "finance-planning-chair",
+      "organizationId": "assembly-committees",
+      "title": "재정경제기획위원장",
+      "parentId": null,
+      "aliases": [
+        "재경위",
+        "재경위원장"
+      ]
+    },
+    {
+      "id": "education-chair",
+      "organizationId": "assembly-committees",
+      "title": "교육위원장",
+      "parentId": null,
+      "aliases": [
+        "교육위"
+      ]
+    },
+    {
+      "id": "science-ict-chair",
+      "organizationId": "assembly-committees",
+      "title": "과학기술정보방송통신위원장",
+      "parentId": null,
+      "aliases": [
+        "과방위",
+        "과방위원장"
+      ]
+    },
+    {
+      "id": "foreign-affairs-chair",
+      "organizationId": "assembly-committees",
+      "title": "외교통일위원장",
+      "parentId": null,
+      "aliases": [
+        "외통위",
+        "외통위원장"
+      ]
+    },
+    {
+      "id": "defense-chair",
+      "organizationId": "assembly-committees",
+      "title": "국방위원장",
+      "parentId": null,
+      "aliases": [
+        "국방위"
+      ]
+    },
+    {
+      "id": "public-administration-chair",
+      "organizationId": "assembly-committees",
+      "title": "행정안전위원장",
+      "parentId": null,
+      "aliases": [
+        "행안위",
+        "행안위원장"
+      ]
+    },
+    {
+      "id": "culture-tourism-chair",
+      "organizationId": "assembly-committees",
+      "title": "문화체육관광위원장",
+      "parentId": null,
+      "aliases": [
+        "문체위",
+        "문체위원장"
+      ]
+    },
+    {
+      "id": "agriculture-oceans-chair",
+      "organizationId": "assembly-committees",
+      "title": "농림축산식품해양수산위원장",
+      "parentId": null,
+      "aliases": [
+        "농해수위",
+        "농해수위원장"
+      ]
+    },
+    {
+      "id": "trade-smes-chair",
+      "organizationId": "assembly-committees",
+      "title": "산업통상자원중소벤처기업위원장",
+      "parentId": null,
+      "aliases": [
+        "산자위",
+        "산자위원장",
+        "산중위"
+      ]
+    },
+    {
+      "id": "health-welfare-chair",
+      "organizationId": "assembly-committees",
+      "title": "보건복지위원장",
+      "parentId": null,
+      "aliases": [
+        "복지위",
+        "복지위원장"
+      ]
+    },
+    {
+      "id": "climate-labor-chair",
+      "organizationId": "assembly-committees",
+      "title": "기후에너지환경노동위원장",
+      "parentId": null,
+      "aliases": [
+        "기후노동위",
+        "기노위",
+        "환노위"
+      ]
+    },
+    {
+      "id": "land-transport-chair",
+      "organizationId": "assembly-committees",
+      "title": "국토교통위원장",
+      "parentId": null,
+      "aliases": [
+        "국토위",
+        "국토위원장"
+      ]
+    },
+    {
+      "id": "intelligence-chair",
+      "organizationId": "assembly-committees",
+      "title": "정보위원장",
+      "parentId": null,
+      "aliases": [
+        "정보위"
+      ]
+    },
+    {
+      "id": "gender-family-chair",
+      "organizationId": "assembly-committees",
+      "title": "성평등가족위원장",
+      "parentId": null,
+      "aliases": [
+        "성평등가족위",
+        "여가위"
+      ]
+    },
+    {
+      "id": "budget-accounts-chair",
+      "organizationId": "assembly-committees",
+      "title": "예산결산특별위원장",
+      "parentId": null,
+      "aliases": [
+        "예결위",
+        "예결특위",
+        "예결위원장"
+      ]
     }
   ],
   "people": [
@@ -222,6 +414,188 @@
       "relatedSourceIds": [
         "jang-election-news"
       ]
+    },
+    {
+      "id": "nam-in-soon",
+      "name": "남인순",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nam_In-soon%27s_Portrait_%282026.11%29.jpg",
+        "asset": "./assets/nam-in-soon.jpg",
+        "sourceId": "nam-in-soon-photo",
+        "credit": "대한민국 국회",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      },
+      "relatedSourceIds": [
+        "assembly-deputies-news",
+        "nam-in-soon-december"
+      ]
+    },
+    {
+      "id": "park-duk-hyum",
+      "name": "박덕흠",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Park_Duk-hyum_Official_Portrait.png",
+        "asset": "./assets/park-duk-hyum.png",
+        "sourceId": "park-duk-hyum-photo",
+        "credit": "대한민국 국회",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      },
+      "relatedSourceIds": [
+        "assembly-deputies-news"
+      ]
+    },
+    {
+      "id": "han-byung-do",
+      "name": "한병도",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "seo-young-kyo",
+      "name": "서영교",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "you-dong-soo",
+      "name": "유동수",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "jo-seung-rae",
+      "name": "조승래",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/South_Korean_politician_%EC%A1%B0%EC%8A%B9%EB%9E%98.jpg",
+        "asset": "./assets/jo-seung-rae.jpg",
+        "sourceId": "jo-seung-rae-photo",
+        "credit": "Rickinasia",
+        "rights": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "kim-hee-jung",
+      "name": "김희정",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-july-election"
+      ]
+    },
+    {
+      "id": "song-ki-heon",
+      "name": "송기헌",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "song-seok-jun",
+      "name": "송석준",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-july-election"
+      ]
+    },
+    {
+      "id": "jin-sung-joon",
+      "name": "진성준",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "kim-young-jin",
+      "name": "김영진",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "lee-jae-jung",
+      "name": "이재정",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "seo-sam-seok",
+      "name": "서삼석",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "kim-sung-won",
+      "name": "김성원",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-july-election"
+      ]
+    },
+    {
+      "id": "lee-man-hee",
+      "name": "이만희",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-july-election"
+      ]
+    },
+    {
+      "id": "kim-jung-ho",
+      "name": "김정호",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
+    },
+    {
+      "id": "yoo-eui-dong",
+      "name": "유의동",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-july-election"
+      ]
+    },
+    {
+      "id": "lee-yang-soo",
+      "name": "이양수",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-july-election"
+      ]
+    },
+    {
+      "id": "kim-jung-jae",
+      "name": "김정재",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-july-final-election"
+      ]
+    },
+    {
+      "id": "lee-kwang-jae",
+      "name": "이광재",
+      "photo": null,
+      "relatedSourceIds": [
+        "assembly-june-election"
+      ]
     }
   ],
   "terms": [
@@ -323,6 +697,256 @@
         "jang-first-anniversary",
         "jang-december"
       ]
+    },
+    {
+      "officeId": "deputy-speaker",
+      "personId": "nam-in-soon",
+      "startsOn": "2026-06-05",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "assembly-deputies-formal",
+        "nam-in-soon-december"
+      ]
+    },
+    {
+      "officeId": "deputy-speaker",
+      "personId": "park-duk-hyum",
+      "startsOn": "2026-06-05",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "assembly-deputies-formal",
+        "park-duk-hyum-record"
+      ]
+    },
+    {
+      "officeId": "house-steering-chair",
+      "personId": "han-byung-do",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "house-steering-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "legislation-judiciary-chair",
+      "personId": "seo-young-kyo",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "legislation-judiciary-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "national-policy-chair",
+      "personId": "you-dong-soo",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "national-policy-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "finance-planning-chair",
+      "personId": "jo-seung-rae",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "finance-planning-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "education-chair",
+      "personId": "kim-hee-jung",
+      "startsOn": "2026-07-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-07-23",
+      "sourceIds": [
+        "assembly-july-sittings",
+        "assembly-july-election"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "science-ict-chair",
+      "personId": "song-ki-heon",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "science-ict-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "foreign-affairs-chair",
+      "personId": "song-seok-jun",
+      "startsOn": "2026-07-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-07-23",
+      "sourceIds": [
+        "assembly-july-sittings",
+        "assembly-july-election",
+        "foreign-affairs-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "defense-chair",
+      "personId": "jin-sung-joon",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "defense-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "public-administration-chair",
+      "personId": "kim-young-jin",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "public-administration-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "culture-tourism-chair",
+      "personId": "lee-jae-jung",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election",
+        "culture-tourism-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "agriculture-oceans-chair",
+      "personId": "seo-sam-seok",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "trade-smes-chair",
+      "personId": "kim-sung-won",
+      "startsOn": "2026-07-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-07-23",
+      "sourceIds": [
+        "assembly-july-sittings",
+        "assembly-july-election"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "health-welfare-chair",
+      "personId": "lee-man-hee",
+      "startsOn": "2026-07-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-07-23",
+      "sourceIds": [
+        "assembly-july-sittings",
+        "assembly-july-election"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "climate-labor-chair",
+      "personId": "kim-jung-ho",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "land-transport-chair",
+      "personId": "yoo-eui-dong",
+      "startsOn": "2026-07-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-07-23",
+      "sourceIds": [
+        "assembly-july-sittings",
+        "assembly-july-election",
+        "land-transport-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "intelligence-chair",
+      "personId": "lee-yang-soo",
+      "startsOn": "2026-07-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-07-23",
+      "sourceIds": [
+        "assembly-july-sittings",
+        "assembly-july-election",
+        "intelligence-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "gender-family-chair",
+      "personId": "kim-jung-jae",
+      "startsOn": "2026-07-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-07-30",
+      "sourceIds": [
+        "assembly-july-sittings",
+        "assembly-july-final-election",
+        "gender-family-directory"
+      ],
+      "electionOnly": true
+    },
+    {
+      "officeId": "budget-accounts-chair",
+      "personId": "lee-kwang-jae",
+      "startsOn": "2026-06-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-06-30",
+      "sourceIds": [
+        "assembly-june-sitting",
+        "assembly-june-election"
+      ],
+      "electionOnly": true
     }
   ],
   "sources": [
@@ -528,6 +1152,174 @@
       "title": "국민의힘 · 12월 11일 당대표 일정",
       "url": "https://www.peoplepowerparty.kr/news/issue_photo_view/117616?page=1",
       "note": "국민의힘이 12월 11일 장동혁 당대표의 참석을 기록한 자료입니다."
+    },
+    {
+      "id": "assembly-deputies-news",
+      "kind": "article",
+      "title": "연합뉴스 · 제22대 후반기 국회 의장단 선출",
+      "url": "https://www.yna.co.kr/view/AKR20260605119800001",
+      "note": "6월 5일 본회의에서 남인순·박덕흠 의원을 국회부의장으로 선출했습니다."
+    },
+    {
+      "id": "assembly-deputies-formal",
+      "kind": "official",
+      "title": "국회보 · 후반기 국회의장단 선출",
+      "url": "https://dl.nanet.go.kr/SearchDetailView.do?cn=KINX2026090519&sysid=openapi",
+      "note": "국회사무처가 발행한 국회보의 의장단 선출 기록입니다."
+    },
+    {
+      "id": "nam-in-soon-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Nam_In-soon%27s_Portrait_%282026.11%29.jpg",
+      "note": "2026년 11월 대한민국 국회가 공개한 사진에서 남인순 부의장 부분을 발췌했습니다."
+    },
+    {
+      "id": "nam-in-soon-december",
+      "kind": "article",
+      "title": "BBS · 12월 8일 남인순 국회부의장 인터뷰",
+      "url": "https://www.bbs.or.kr/HOME2/?ACT=RADIO&BoardGubun=INTERVIEW&BoardTitle=%EC%9D%B8%ED%84%B0%EB%B7%B0%EC%A0%84%EB%AC%B8&BoardType=BBSI_BOARD_NOTICE&DETAIL=VIEW&IDX=90720&MODE=CONTENTS&MenuIDX=&Page=1&ProgramCode=96",
+      "note": "12월 8일 방송에서 남인순 부의장의 직책을 확인할 수 있습니다."
+    },
+    {
+      "id": "park-duk-hyum-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Duk-hyum_Official_Portrait.png",
+      "note": "국회 제22대 의원 홈페이지에서 공개한 박덕흠 의원의 인물 사진입니다."
+    },
+    {
+      "id": "park-duk-hyum-record",
+      "kind": "official",
+      "title": "국회기록원 · 국회 주요 연혁",
+      "url": "https://www.nara.go.kr/assemblyHistory/searchMajorChronologyAjax.do",
+      "note": "후반기 박덕흠 국회부의장의 의원외교 활동을 기록했습니다."
+    },
+    {
+      "id": "assembly-june-sitting",
+      "kind": "official",
+      "title": "국회 의사중계 · 2026년 6월 본회의 일정",
+      "url": "https://assembly.webcast.go.kr/schedule.asp?month=06&today=1&year=2026",
+      "note": "6월 30일 회의는 제436회 임시회 제4차 본회의입니다."
+    },
+    {
+      "id": "assembly-july-sittings",
+      "kind": "official",
+      "title": "국회 의사중계 · 2026년 7월 본회의 일정",
+      "url": "https://assembly.webcast.go.kr/schedule.asp?month=07&today=1&year=2026",
+      "note": "7월 23일과 30일 회의는 제437회 임시회 제2·3차 본회의입니다."
+    },
+    {
+      "id": "assembly-june-election",
+      "kind": "article",
+      "title": "연합뉴스 · 6월 30일 위원장 선거 결과",
+      "url": "https://www.yna.co.kr/view/AKR20260630186051001",
+      "note": "6월 30일 본회의에서 상임위원장 10명과 예산결산특별위원장을 선출했습니다."
+    },
+    {
+      "id": "assembly-july-election",
+      "kind": "article",
+      "title": "연합뉴스 · 7월 23일 위원장 선거 결과",
+      "url": "https://www.yna.co.kr/view/AKR20260723147251001",
+      "note": "7월 23일 본회의에서 상임위원장 6명을 선출했습니다."
+    },
+    {
+      "id": "assembly-july-final-election",
+      "kind": "article",
+      "title": "뉴시스 · 후반기 원 구성 마무리",
+      "url": "https://www.newsis.com/view/NISI20260730_0021383176",
+      "note": "7월 30일 본회의의 성평등가족위원장 선출과 18개 위원장 선출 결과를 정리했습니다."
+    },
+    {
+      "id": "house-steering-directory",
+      "kind": "official",
+      "title": "국회도서관 · 국회운영위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22024",
+      "note": "국회도서관 국회의원 정책자료의 국회운영위원회 상세 페이지입니다."
+    },
+    {
+      "id": "legislation-judiciary-directory",
+      "kind": "official",
+      "title": "국회도서관 · 법제사법위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22041",
+      "note": "국회도서관 국회의원 정책자료의 법제사법위원회 상세 페이지입니다."
+    },
+    {
+      "id": "national-policy-directory",
+      "kind": "official",
+      "title": "국회도서관 · 정무위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22026",
+      "note": "국회도서관 국회의원 정책자료의 정무위원회 상세 페이지입니다."
+    },
+    {
+      "id": "jo-seung-rae-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Korean_politician_%EC%A1%B0%EC%8A%B9%EB%9E%98.jpg",
+      "note": "2023년 5월 17일 대전 행사에서 촬영한 조승래 의원 사진입니다."
+    },
+    {
+      "id": "finance-planning-directory",
+      "kind": "official",
+      "title": "국회도서관 · 재정경제기획위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22027",
+      "note": "국회도서관 국회의원 정책자료의 재정경제기획위원회 상세 페이지입니다."
+    },
+    {
+      "id": "science-ict-directory",
+      "kind": "official",
+      "title": "국회도서관 · 과학기술정보방송통신위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22029",
+      "note": "국회도서관 국회의원 정책자료의 과학기술정보방송통신위원회 상세 페이지입니다."
+    },
+    {
+      "id": "foreign-affairs-directory",
+      "kind": "official",
+      "title": "국회도서관 · 외교통일위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22030",
+      "note": "국회도서관 국회의원 정책자료의 외교통일위원회 상세 페이지입니다."
+    },
+    {
+      "id": "defense-directory",
+      "kind": "official",
+      "title": "국회도서관 · 국방위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22031",
+      "note": "국회도서관 국회의원 정책자료의 국방위원회 상세 페이지입니다."
+    },
+    {
+      "id": "public-administration-directory",
+      "kind": "official",
+      "title": "국회도서관 · 행정안전위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22032",
+      "note": "국회도서관 국회의원 정책자료의 행정안전위원회 상세 페이지입니다."
+    },
+    {
+      "id": "culture-tourism-directory",
+      "kind": "official",
+      "title": "국회도서관 · 문화체육관광위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22033",
+      "note": "국회도서관 국회의원 정책자료의 문화체육관광위원회 상세 페이지입니다."
+    },
+    {
+      "id": "land-transport-directory",
+      "kind": "official",
+      "title": "국회도서관 · 국토교통위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22038",
+      "note": "국회도서관 국회의원 정책자료의 국토교통위원회 상세 페이지입니다."
+    },
+    {
+      "id": "intelligence-directory",
+      "kind": "official",
+      "title": "국회도서관 · 정보위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22039",
+      "note": "국회도서관 국회의원 정책자료의 정보위원회 상세 페이지입니다."
+    },
+    {
+      "id": "gender-family-directory",
+      "kind": "official",
+      "title": "국회도서관 · 성평등가족위원회",
+      "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22040",
+      "note": "국회도서관 국회의원 정책자료의 성평등가족위원회 상세 페이지입니다."
     }
   ]
 }

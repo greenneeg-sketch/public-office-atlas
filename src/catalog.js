@@ -10,13 +10,12 @@ export function officeholdersOn(catalog, date) {
   const sources = new Map(catalog.sources.map(source => [source.id, source]));
   const people = new Map(catalog.people.map(person => [person.id, person]));
   const resolveSources = ids => ids.map(id => sources.get(id)).filter(Boolean);
-  const activeTerms = catalog.terms.filter(term =>
-    term.startsOn <= date && date <= (term.endsOn ?? term.lastVerifiedOn)
+  const applicableRecords = catalog.terms.filter(term =>
+    term.startsOn <= date && date <= (term.electionOnly ? catalog.asOf : term.endsOn ?? term.lastVerifiedOn)
   );
 
-  return catalog.offices.map(office => ({
-    ...office,
-    holders: activeTerms.filter(term => term.officeId === office.id).map(term => {
+  return catalog.offices.map(office => {
+    const records = applicableRecords.filter(term => term.officeId === office.id).map(term => {
       const person = people.get(term.personId);
       const status = term.status && term.status.startsOn <= date ? term.status : null;
       return {
@@ -30,6 +29,7 @@ export function officeholdersOn(catalog, date) {
           startsOn: term.startsOn,
           endsOn: term.endsOn,
           lastVerifiedOn: term.lastVerifiedOn,
+          electionOnly: term.electionOnly ?? false,
           sources: resolveSources(term.sourceIds),
           status: status && {
             label: status.label,
@@ -39,6 +39,11 @@ export function officeholdersOn(catalog, date) {
         },
         relatedSources: resolveSources(person.relatedSourceIds)
       };
-    })
-  }));
+    });
+    return {
+      ...office,
+      holders: records.filter(record => !record.term.electionOnly),
+      electionRecords: records.filter(record => record.term.electionOnly)
+    };
+  });
 }
