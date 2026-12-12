@@ -14,11 +14,14 @@
     main { max-width: 74.5rem; margin: auto; padding: 1.5rem 1.25rem 3rem; }
     .filters, #chart { display: grid; gap: 1rem; }
     .filters { grid-template-columns: minmax(0, 1fr) minmax(9rem, 13rem); align-items: end; }
+    .query { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: end; }
     #chart { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
     label { display: grid; gap: .45rem; font-weight: 650; }
     input, button { font: inherit; }
     input { min-width: 0; width: 100%; padding: .7rem .8rem; background: white; border: 1px solid #a7b8c8; color: inherit; border-radius: .4rem; }
     button { cursor: pointer; }
+    .search-button { padding: .7rem 1.15rem; border: 1px solid #203e5b; border-radius: .4rem; background: #203e5b; color: white; font-weight: 650; }
+    .search-button:hover { background: #2d5275; }
     :focus-visible { outline: 3px solid #2765aa; outline-offset: 3px; }
     article { background: white; border: 1px solid #d5dfe9; border-radius: .65rem; padding: 1.1rem; }
     article h2 { margin: 0 0 .9rem; font-size: 1.25rem; }
@@ -53,10 +56,13 @@
     <p>조직도에서 인물과 직책을 찾고 사진과 재임 근거를 확인합니다.</p>
   </header>
   <main>
-    <div class="filters">
-      <label>이름·직책·기관 검색 <input id="search" type="search" placeholder="예: 국회의장"></label>
+    <form id="search-form" class="filters" role="search" aria-label="공직 인물 검색">
+      <div class="query">
+        <label>이름·직책·기관 검색 <input id="search" type="search" placeholder="예: 국회의장"></label>
+        <button class="search-button" type="submit">검색</button>
+      </div>
       <label>조회 날짜 <input id="date" type="date"></label>
-    </div>
+    </form>
     <p id="status" role="status"></p>
     <section id="chart" aria-label="기관별 조직도"></section>
   </main>
@@ -68,6 +74,7 @@
     import { isDate, officeholdersOn } from "./src/catalog.js";
 
     const search = document.querySelector('#search');
+    const searchForm = document.querySelector('#search-form');
     const date = document.querySelector('#date');
     const status = document.querySelector('#status');
     const chart = document.querySelector('#chart');
@@ -215,6 +222,10 @@
     }
 
     search.addEventListener('input', render);
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      render();
+    });
     status.textContent = '조직도를 불러오는 중입니다.';
     try {
       const response = await fetch('./data/catalog.json');
