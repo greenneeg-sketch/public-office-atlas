@@ -24,7 +24,7 @@ jobs:
       ARCHIVE_REF: refs/heads/assembly-observations
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Verify comparison rules
@@ -70,7 +70,7 @@ jobs:
           git -C "$ARCHIVE_PATH" push origin "HEAD:$ARCHIVE_REF"
       - name: Upload the comparison report
         if: always() && steps.compare.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: assembly-roster-report
           path: ${{ runner.temp }}/assembly-report/
