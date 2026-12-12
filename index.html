@@ -129,7 +129,7 @@
   </dialog>
   <script type="module">
     import { isDate, officeholdersOn } from "./src/catalog.js";
-    import { createAssemblyDirectory, element, memberPortrait } from "./src/assembly-members.js";
+    import { createAssemblyDirectory, element, historyForMember, historySources, memberPortrait } from "./src/assembly-members.js";
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
@@ -222,36 +222,65 @@
       if (verified) evidence('재임 확인 근거', person.term.verificationSources);
       if (person.term.status) evidence('직책 상태 근거', person.term.status.sources);
       evidence('관련 기사', person.relatedSources);
+      if (member) showAssemblyHistory(assemblyRoster, member.id);
       detail.showModal();
     }
 
-    function showMember(member, snapshot, leader) {
+    function showAssemblyHistory(snapshot, memberId) {
+      const records = historyForMember(snapshot, memberId);
+      if (!records.length) return;
+      element('h3', '의원·당직 이력', profile);
+      const history = element('ul', '', profile);
+      for (const record of records) {
+        const row = element('li', '', history);
+        const description = record.title ?? record.district + ' 국회의원';
+        element('strong', record.party + ' · ' + description, row);
+        const end = record.endsBefore ? record.endsBefore + ' 전까지' : record.lastVerifiedOn + '까지 확인';
+        element('p', record.startsOn + ' ~ ' + end, row, 'muted');
+        if (record.label) element('p', record.label, row);
+        const sources = element('ul', '', row);
+        for (const source of historySources(snapshot, record.sourceIds)) {
+          element('a', source.title, element('li', '', sources)).href = source.url;
+        }
+      }
+    }
+
+    function showMember(member, snapshot, leader, context, photo) {
       profile.replaceChildren();
       element('h2', leader?.name ?? member.name, profile).id = 'person-name';
-      if (member) {
-        profile.append(memberPortrait(member, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
-        element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
+      if (photo?.portrait) {
+        profile.append(memberPortrait(photo, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
+        const credit = context.isCurrent ? '사진 대한민국 국회 · 제공 이글아이'
+          : '인물 참고 사진 · 촬영일 미확인 · 대한민국 국회, 제공 이글아이';
+        element('p', credit, profile, 'muted photo-credit');
       }
       const facts = element('dl', '', profile);
       for (const [label, value] of [
         ['정당 직책', leader?.title],
-        ['국회', member ? '제' + snapshot.assembly + '대 국회의원' : '원외 인사'],
-        ['정당', leader?.party ?? member.party], ['선거구', member?.district],
-        ['소속 위원회', member?.committee], ['명부 기준일', member ? snapshot.asOf : null],
-        ['당직 확인 기준일', leader ? snapshot.leadership.asOf : null]
+        ['국회', member ? '제' + snapshot.assembly + '대 국회의원' : context.isCurrent ? '원외 인사' : null],
+        ['정당', leader?.party ?? member?.party], ['선거구', member?.district],
+        ['소속 위원회', member?.committee], ['조회 기준일', context.date]
       ]) {
         if (!value) continue;
         element('dt', label, facts);
         element('dd', value, facts);
       }
-      if (leader) evidence('당직 근거', [snapshot.leadership.sources[leader.sourceId]]);
-      if (member) {
+      if (leader) {
+        const sources = leader.sourceIds ? historySources(snapshot, leader.sourceIds)
+          : [snapshot.leadership.sources[leader.sourceId]];
+        evidence('당직 근거', sources);
+      }
+      if (member && context.isCurrent) {
         evidence('의원 정보 출처', [
           { title: '대한민국 국회 · ' + member.name + ' 의원 공식 프로필', url: member.profileUrl },
           snapshot.sources.data, snapshot.sources.crossCheck, snapshot.sources.official
         ]);
-        evidence('사진 출처', memberPhotoSources(member, snapshot));
+      } else if (member) {
+        const record = context.archive || context.memberships.find(record => record.memberId === member.id);
+        if (record) evidence('과거 명부 근거', historySources(snapshot, record.sourceIds));
       }
+      if (photo?.portrait) evidence('사진 출처', memberPhotoSources(photo, snapshot));
+      showAssemblyHistory(snapshot, member?.id ?? leader?.memberId);
       detail.showModal();
     }
 
