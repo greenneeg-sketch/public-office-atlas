@@ -40,8 +40,12 @@
     .member-filters { display: flex; flex-wrap: wrap; gap: .6rem; }
     .member-filters label { display: flex; align-items: center; max-width: 100%; }
     .member-tools select { min-width: 0; max-width: min(65vw, 18rem); font: inherit; border: 1px solid #a7b8c8; border-radius: .4rem; padding: .4rem; background: white; color: inherit; }
-    #assembly-member-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; }
-    #assembly-member-cards > li { min-width: 0; margin: 0; }
+    .member-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; }
+    .member-cards > li { min-width: 0; margin: 0; }
+    #assembly-party-leadership { margin-top: 1rem; padding: 1rem; border: 1px solid #c6d7e7; border-radius: .55rem; background: #eef5fb; }
+    #assembly-party-leadership-title { margin: 0; font-size: 1.05rem; }
+    #assembly-party-leadership-cards { margin-bottom: 0; }
+    .member-role { color: #265573; font-size: .8rem; font-weight: 700; }
     .member-card { display: flex; align-items: center; gap: .65rem; width: 100%; height: 100%; padding: .5rem; text-align: left; background: #f7faff; border: 1px solid #dce6f0; border-radius: .4rem; color: #15568d; }
     .member-card:hover { background: #eaf2fa; }
     .member-card-details { display: grid; gap: .15rem; }
@@ -107,7 +111,11 @@
         </div>
       </div>
       <p id="assembly-members-note" class="muted" role="status"></p>
-      <ul id="assembly-member-cards"></ul>
+      <section id="assembly-party-leadership" aria-labelledby="assembly-party-leadership-title" hidden>
+        <h3 id="assembly-party-leadership-title">정당 지도부</h3>
+        <ul id="assembly-party-leadership-cards" class="member-cards"></ul>
+      </section>
+      <ul id="assembly-member-cards" class="member-cards"></ul>
       <nav id="assembly-members-pagination" class="member-pages" aria-label="의원 목록 페이지" hidden>
         <button type="button" id="assembly-members-previous">이전 페이지</button>
         <span id="assembly-members-page" aria-live="polite"></span>
@@ -214,26 +222,33 @@
       detail.showModal();
     }
 
-    function showMember(member, snapshot) {
+    function showMember(member, snapshot, leader) {
       profile.replaceChildren();
-      element('h2', member.name, profile).id = 'person-name';
-      profile.append(memberPortrait(member, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
-      element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
+      element('h2', leader?.name ?? member.name, profile).id = 'person-name';
+      if (member) {
+        profile.append(memberPortrait(member, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
+        element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
+      }
       const facts = element('dl', '', profile);
       for (const [label, value] of [
-        ['직책', '제' + snapshot.assembly + '대 국회의원'],
-        ['정당', member.party], ['선거구', member.district],
-        ['소속 위원회', member.committee], ['명부 기준일', snapshot.asOf]
+        ['정당 직책', leader?.title],
+        ['국회', member ? '제' + snapshot.assembly + '대 국회의원' : '원외 인사'],
+        ['정당', leader?.party ?? member.party], ['선거구', member?.district],
+        ['소속 위원회', member?.committee], ['명부 기준일', member ? snapshot.asOf : null],
+        ['당직 확인 기준일', leader ? snapshot.leadership.asOf : null]
       ]) {
         if (!value) continue;
         element('dt', label, facts);
         element('dd', value, facts);
       }
-      evidence('의원 정보 출처', [
-        { title: '대한민국 국회 · ' + member.name + ' 의원 공식 프로필', url: member.profileUrl },
-        snapshot.sources.data, snapshot.sources.crossCheck, snapshot.sources.official
-      ]);
-      evidence('사진 출처', memberPhotoSources(member, snapshot));
+      if (leader) evidence('당직 근거', [snapshot.leadership.sources[leader.sourceId]]);
+      if (member) {
+        evidence('의원 정보 출처', [
+          { title: '대한민국 국회 · ' + member.name + ' 의원 공식 프로필', url: member.profileUrl },
+          snapshot.sources.data, snapshot.sources.crossCheck, snapshot.sources.official
+        ]);
+        evidence('사진 출처', memberPhotoSources(member, snapshot));
+      }
       detail.showModal();
     }
 

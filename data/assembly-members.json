@@ -3,6 +3,179 @@
 "assembly": 22,
 "sources": {"data": {"title": "이글아이 · 현직 국회의원 공개 API", "url": "https://korean-eyes.com/api/v1/members"}, "crossCheck": {"title": "모두의정치 · 대한민국 국회 현직 명부 대조", "url": "https://modupoly.com/members/"}, "official": {"title": "국회사무처 · 국회의원 정보 통합 API", "url": "https://www.data.go.kr/data/15126133/openapi.do"}, "rights": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}},
 "portraitLayout": {"columns": 6, "rows": 5},
+"leadership": {
+  "asOf": "2026-12-12",
+  "sources": {
+    "democratic": {
+      "title": "더불어민주당 · 12월 11일 최고위원회의",
+      "url": "https://theminjoo.kr/main/sub/news/view.php?brd=230&post=1225100&search=&sno=0"
+    },
+    "democraticAppointments": {
+      "title": "더불어민주당 · 정책위의장·사무총장 인선",
+      "url": "https://theminjoo.kr/main/sub/news/view.php?brd=230&post=1219739&search=&sno=0"
+    },
+    "peoplePowerChair": {
+      "title": "국민의힘 · 12월 11일 당대표 및 지도부 일정",
+      "url": "https://www.peoplepowerparty.kr/news/issue_photo_view/117616"
+    },
+    "peoplePowerFloor": {
+      "title": "국민의힘 · 정점식 원내대표·임이자 정책위의장 보도자료",
+      "url": "https://www.peoplepowerparty.kr/news/comment_view/BBSDD0001/117487"
+    },
+    "innovation": {
+      "title": "조국혁신당 · 12월 7일 최고위원회",
+      "url": "https://rebuildingkoreaparty.kr/news/press-release/10005"
+    },
+    "progressiveChair": {
+      "title": "진보당 · 제20차 최고위원회의 김종훈 당대표 발언",
+      "url": "https://www.jinboparty.com/pages/?b=B_1_125&bn=19048&m=read&p=315"
+    },
+    "progressiveFloor": {
+      "title": "진보당 · 제84차 의원총회 원내대표 발언",
+      "url": "https://www.jinboparty.com/pages/?b=B_1_125&bn=19061&m=read&p=315"
+    },
+    "reformChair": {
+      "title": "개혁신당 · 중앙당 인물 소개",
+      "url": "https://reformparty.kr/sub/people"
+    },
+    "reformFloor": {
+      "title": "개혁신당 · 비상대책위원장과 원내대표 보도자료",
+      "url": "https://reformparty.kr/news/press"
+    },
+    "basicIncome": {
+      "title": "기본소득당 · 12월 11일 당대표·원내대표 일정",
+      "url": "https://basicincomeparty.kr/bikr/press/9709"
+    },
+    "socialDemocratic": {
+      "title": "사회민주당 · 당대표·원내대표 회의 기록",
+      "url": "https://samindang.kr/news/notice/489"
+    }
+  },
+  "parties": {
+    "더불어민주당": [
+      {
+        "title": "당대표",
+        "name": "김민석",
+        "memberId": "m031",
+        "sourceId": "democratic"
+      },
+      {
+        "title": "원내대표",
+        "name": "한병도",
+        "memberId": "m245",
+        "sourceId": "democratic"
+      },
+      {
+        "title": "정책위의장",
+        "name": "권칠승",
+        "memberId": "m016",
+        "sourceId": "democraticAppointments"
+      },
+      {
+        "title": "사무총장",
+        "name": "한정애",
+        "memberId": "m246",
+        "sourceId": "democraticAppointments"
+      }
+    ],
+    "국민의힘": [
+      {
+        "title": "당대표",
+        "name": "장동혁",
+        "memberId": "m202",
+        "sourceId": "peoplePowerChair"
+      },
+      {
+        "title": "원내대표",
+        "name": "정점식",
+        "memberId": "m215",
+        "sourceId": "peoplePowerFloor"
+      },
+      {
+        "title": "정책위의장",
+        "name": "임이자",
+        "memberId": "m198",
+        "sourceId": "peoplePowerFloor"
+      },
+      {
+        "title": "사무총장",
+        "name": "정희용",
+        "memberId": "m220",
+        "sourceId": "peoplePowerChair"
+      }
+    ],
+    "조국혁신당": [
+      {
+        "title": "당대표",
+        "name": "신장식",
+        "memberId": "p023",
+        "sourceId": "innovation"
+      },
+      {
+        "title": "원내대표",
+        "name": "김준형",
+        "memberId": "p012",
+        "sourceId": "innovation"
+      }
+    ],
+    "진보당": [
+      {
+        "title": "당대표",
+        "name": "김종훈",
+        "memberId": null,
+        "sourceId": "progressiveChair"
+      },
+      {
+        "title": "원내대표",
+        "name": "윤종오",
+        "memberId": "m156",
+        "sourceId": "progressiveFloor"
+      }
+    ],
+    "개혁신당": [
+      {
+        "title": "비상대책위원장",
+        "name": "이기인",
+        "memberId": null,
+        "sourceId": "reformChair"
+      },
+      {
+        "title": "원내대표",
+        "name": "천하람",
+        "memberId": "p040",
+        "sourceId": "reformFloor"
+      }
+    ],
+    "기본소득당": [
+      {
+        "title": "당대표",
+        "name": "오준호",
+        "memberId": null,
+        "sourceId": "basicIncome"
+      },
+      {
+        "title": "원내대표",
+        "name": "용혜인",
+        "memberId": "p026",
+        "sourceId": "basicIncome"
+      }
+    ],
+    "사회민주당": [
+      {
+        "title": "당대표",
+        "name": "송치용",
+        "memberId": null,
+        "sourceId": "socialDemocratic"
+      },
+      {
+        "title": "원내대표",
+        "name": "한창민",
+        "memberId": "p045",
+        "sourceId": "socialDemocratic"
+      }
+    ]
+  }
+},
 "members": [
   {"id":"p001","name":"강경숙","party":"조국혁신당","district":"비례대표","committee":"교육위원회","profileUrl":"https://www.assembly.go.kr/members/22nd/KANGKYUNGSOOK/","photoUrl":"https://korean-eyes.com/api/member-photo/p001","assemblyPhotoUrl":"https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/68f83caf0c9e4546b1694ead863f45ce.jpg","portrait":{"asset":"./assets/assembly/portraits-01.jpg","row":0,"column":0}},
   {"id":"m001","name":"강대식","party":"국민의힘","district":"대구 동구군위군을","committee":"국토교통위원회","profileUrl":"https://www.assembly.go.kr/members/22nd/KANGDAESIK/","photoUrl":"https://korean-eyes.com/api/member-photo/m001","assemblyPhotoUrl":"https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d1fe9f0902d84f0ba74f721d3298be7f.png","portrait":{"asset":"./assets/assembly/portraits-01.jpg","row":0,"column":1}},

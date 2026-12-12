@@ -29,6 +29,9 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   const region = root.querySelector('#assembly-region');
   const district = root.querySelector('#assembly-district');
   const note = root.querySelector('#assembly-members-note');
+  const leadership = root.querySelector('#assembly-party-leadership');
+  const leadershipTitle = root.querySelector('#assembly-party-leadership-title');
+  const leadershipCards = root.querySelector('#assembly-party-leadership-cards');
   const cards = root.querySelector('#assembly-member-cards');
   const navigation = root.querySelector('#assembly-members-pagination');
   const previous = root.querySelector('#assembly-members-previous');
@@ -38,6 +41,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   let view;
   let matches = [];
   const districtsByRegion = new Map();
+  const membersById = new Map(snapshot?.members.map(member => [member.id, member]));
 
   if (snapshot) {
     const parties = [...new Set(snapshot.members.map(member => member.party))].sort((a, b) =>
@@ -64,6 +68,18 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     for (const name of districts) element('option', name, district).value = name;
   }
 
+  function addCard(list, member, leader) {
+    const item = element('li', '', list);
+    const button = element('button', '', item, 'member-card');
+    button.type = 'button';
+    if (member) button.append(memberPortrait(member, snapshot.portraitLayout, 'member-portrait'));
+    const details = element('span', '', button, 'member-card-details');
+    if (leader) element('span', leader.title, details, 'member-role');
+    element('strong', leader?.name ?? member.name, details);
+    element('span', member ? member.party + ' · ' + member.district : '원외 인사', details, 'muted');
+    button.addEventListener('click', () => openMember(member, snapshot, leader));
+  }
+
   function renderPage() {
     cards.replaceChildren();
     const totalPages = Math.ceil(matches.length / PAGE_SIZE);
@@ -72,14 +88,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     next.disabled = page + 1 >= totalPages;
     pageLabel.textContent = `${page + 1} / ${totalPages}`;
     for (const member of matches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)) {
-      const item = element('li', '', cards);
-      const button = element('button', '', item, 'member-card');
-      button.type = 'button';
-      button.append(memberPortrait(member, snapshot.portraitLayout, 'member-portrait'));
-      const details = element('span', '', button, 'member-card-details');
-      element('strong', member.name, details);
-      element('span', member.party + ' · ' + member.district, details, 'muted');
-      button.addEventListener('click', () => openMember(member, snapshot));
+      addCard(cards, member);
     }
   }
 
@@ -87,15 +96,32 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     const { query, date, latest, assemblyOnly } = view;
     const canUseSnapshot = snapshot && (latest || date === snapshot.asOf);
     const terms = query.toLowerCase().trim().split(/\s+/u).filter(Boolean);
-    matches = canUseSnapshot ? snapshot.members.filter(member => {
-      const searchable = ['국회', '국회의원', member.name, member.party, member.district, member.committee]
-        .join(' ').toLowerCase();
-      return (!party.value || member.party === party.value)
-        && (!region.value || districtRegion(member.district) === region.value)
-        && (!district.value || member.district === district.value)
-        && terms.every(term => searchable.includes(term));
-    }) : [];
-    root.hidden = !assemblyOnly && (!terms.length || !matches.length);
+    const includesQuery = (...values) => {
+      const searchable = values.join(' ').toLowerCase();
+      return terms.every(term => searchable.includes(term));
+    };
+    const withinDistrict = member => (!region.value || (member && districtRegion(member.district) === region.value))
+      && (!district.value || member?.district === district.value);
+    const rosterMatches = canUseSnapshot ? snapshot.members.filter(member =>
+      (!party.value || member.party === party.value)
+        && withinDistrict(member)
+        && includesQuery('국회', '국회의원', member.name, member.party, member.district, member.committee)
+    ) : [];
+    const canUseLeadership = canUseSnapshot && snapshot.leadership && (latest || date === snapshot.leadership.asOf);
+    const partyRoles = canUseLeadership ? snapshot.leadership.parties[party.value] ?? [] : [];
+    const leaders = partyRoles.map(role => ({ role, member: membersById.get(role.memberId) }))
+      .filter(({ role, member }) => withinDistrict(member)
+        && includesQuery(member ? '국회 국회의원' : '원외 인사', party.value, role.title, role.name,
+          member?.district, member?.committee));
+    const pinnedIds = new Set(leaders.flatMap(({ member }) => member ? [member.id] : []));
+    const rosterCount = new Set([...rosterMatches.map(member => member.id), ...pinnedIds]).size;
+    matches = rosterMatches.filter(member => !pinnedIds.has(member.id));
+    leadership.hidden = !leaders.length;
+    leadershipTitle.textContent = party.value + ' 지도부';
+    leadershipCards.replaceChildren();
+    for (const { role, member } of leaders) addCard(leadershipCards, member, { ...role, party: party.value });
+    const hasResults = Boolean(rosterCount || leaders.length);
+    root.hidden = !assemblyOnly && (!terms.length || !hasResults);
     party.disabled = !canUseSnapshot;
     region.disabled = !canUseSnapshot;
     district.disabled = !canUseSnapshot || !region.value || region.value === PROPORTIONAL;
@@ -104,9 +130,10 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     } else if (!canUseSnapshot) {
       note.textContent = `${snapshot.asOf} 기준 명부를 등록했습니다. 날짜를 비우면 최신 명부를 볼 수 있습니다.`;
     } else {
-      note.textContent = `${matches.length}명 / 전체 ${snapshot.members.length}명 · ${snapshot.asOf} 기준 · 사진 대한민국 국회, 제공 이글아이`;
+      note.textContent = `의원 ${rosterCount}명 / 전체 ${snapshot.members.length}명 · ${snapshot.asOf} 기준 · 사진 대한민국 국회, 제공 이글아이`;
     }
     renderPage();
+    return rosterCount || leaders.length;
   }
 
   function filterChanged() {
@@ -132,8 +159,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     update(filters) {
       if (view?.query !== filters.query || view?.date !== filters.date || view?.latest !== filters.latest) page = 0;
       view = filters;
-      refresh();
-      return matches.length;
+      return refresh();
     },
     hide() {
       root.hidden = true;
