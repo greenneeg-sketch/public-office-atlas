@@ -33,6 +33,7 @@ const server = http.createServer((request, response) => {
     return send(response, 200, json, JSON.stringify({
       date,
       demo: catalog.demo,
+      asOf: catalog.asOf,
       organizations: catalog.organizations,
       offices: officeholdersOn(catalog, date)
     }));

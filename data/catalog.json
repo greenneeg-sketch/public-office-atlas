@@ -1,29 +1,525 @@
 {
-  "demo": true,
+  "demo": false,
+  "asOf": "2026-12-11",
   "organizations": [
-    { "id": "executive", "country": "KR", "kind": "executive", "name": "행정부", "parentId": null },
-    { "id": "legislature", "country": "KR", "kind": "legislature", "name": "입법부", "parentId": null },
-    { "id": "judiciary", "country": "KR", "kind": "judiciary", "name": "사법부", "parentId": null },
-    { "id": "constitutional-court", "country": "KR", "kind": "constitutional-court", "name": "헌법재판소", "parentId": null },
-    { "id": "party", "country": "KR", "kind": "party", "name": "정당", "parentId": null }
+    {
+      "id": "executive",
+      "country": "KR",
+      "kind": "executive",
+      "name": "행정부",
+      "parentId": null
+    },
+    {
+      "id": "legislature",
+      "country": "KR",
+      "kind": "legislature",
+      "name": "입법부",
+      "parentId": null
+    },
+    {
+      "id": "judiciary",
+      "country": "KR",
+      "kind": "judiciary",
+      "name": "사법부",
+      "parentId": null
+    },
+    {
+      "id": "constitutional-court",
+      "country": "KR",
+      "kind": "constitutional-court",
+      "name": "헌법재판소",
+      "parentId": null
+    },
+    {
+      "id": "parties",
+      "country": "KR",
+      "kind": "party-group",
+      "name": "정당",
+      "parentId": null
+    },
+    {
+      "id": "democratic-party",
+      "country": "KR",
+      "kind": "party",
+      "name": "더불어민주당",
+      "parentId": "parties"
+    },
+    {
+      "id": "people-power-party",
+      "country": "KR",
+      "kind": "party",
+      "name": "국민의힘",
+      "parentId": "parties"
+    }
   ],
   "offices": [
-    { "id": "president", "organizationId": "executive", "title": "대통령", "parentId": null },
-    { "id": "prime-minister", "organizationId": "executive", "title": "국무총리", "parentId": "president" },
-    { "id": "speaker", "organizationId": "legislature", "title": "국회의장", "parentId": null },
-    { "id": "chief-justice", "organizationId": "judiciary", "title": "대법원장", "parentId": null },
-    { "id": "constitutional-president", "organizationId": "constitutional-court", "title": "헌법재판소장", "parentId": null },
-    { "id": "party-leader", "organizationId": "party", "title": "당대표", "parentId": null }
+    {
+      "id": "president",
+      "organizationId": "executive",
+      "title": "대통령",
+      "parentId": null
+    },
+    {
+      "id": "prime-minister",
+      "organizationId": "executive",
+      "title": "국무총리",
+      "parentId": "president"
+    },
+    {
+      "id": "speaker",
+      "organizationId": "legislature",
+      "title": "국회의장",
+      "parentId": null
+    },
+    {
+      "id": "chief-justice",
+      "organizationId": "judiciary",
+      "title": "대법원장",
+      "parentId": null
+    },
+    {
+      "id": "acting-chief-justice",
+      "organizationId": "judiciary",
+      "title": "대법원장 권한대행",
+      "parentId": null
+    },
+    {
+      "id": "constitutional-president",
+      "organizationId": "constitutional-court",
+      "title": "헌법재판소장",
+      "parentId": null
+    },
+    {
+      "id": "democratic-party-leader",
+      "organizationId": "democratic-party",
+      "title": "당대표",
+      "parentId": null
+    },
+    {
+      "id": "people-power-party-leader",
+      "organizationId": "people-power-party",
+      "title": "당대표",
+      "parentId": null
+    }
   ],
   "people": [
-    { "id": "demo-1", "name": "예시 인물 가", "photo": null, "relatedSourceIds": [] },
-    { "id": "demo-2", "name": "예시 인물 나", "photo": null, "relatedSourceIds": [] },
-    { "id": "demo-3", "name": "예시 인물 다", "photo": null, "relatedSourceIds": [] }
+    {
+      "id": "lee-jae-myung",
+      "name": "이재명",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/President_Lee_Jae_Myung_20260306.jpg",
+        "sourceId": "lee-jae-myung-photo",
+        "credit": "Republic of Korea / 대한민국 청와대",
+        "rights": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "relatedSourceIds": [
+        "lee-inauguration-news"
+      ]
+    },
+    {
+      "id": "han-seong-sook",
+      "name": "한성숙",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Prime_Minister_Han_Seong-sook_20260707.jpg",
+        "sourceId": "han-seong-sook-photo",
+        "credit": "대한민국 국회",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      },
+      "relatedSourceIds": [
+        "han-appointment-news"
+      ]
+    },
+    {
+      "id": "cho-jeong-sik",
+      "name": "조정식",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Speaker_Cho_Jeong-sik_20261002.jpg",
+        "sourceId": "cho-jeong-sik-photo",
+        "credit": "대한민국 국회",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      },
+      "relatedSourceIds": [
+        "cho-election-news"
+      ]
+    },
+    {
+      "id": "jo-hee-dae",
+      "name": "조희대",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png",
+        "sourceId": "jo-hee-dae-photo",
+        "credit": "대한민국 대법원",
+        "rights": "대법원 저작권보호정책 · 출처 표시",
+        "licenseUrl": "https://people.scourt.go.kr/portal/popup/jeojak_pop.html"
+      },
+      "relatedSourceIds": [
+        "jo-suspension"
+      ]
+    },
+    {
+      "id": "cheon-dae-yeop",
+      "name": "천대엽",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Chun_Dae-yup%27s_portrait.jpg",
+        "sourceId": "cheon-dae-yeop-photo",
+        "credit": "대한민국 대법원",
+        "rights": "대법원 저작권보호정책 · 출처 표시",
+        "licenseUrl": "https://people.scourt.go.kr/portal/popup/jeojak_pop.html"
+      },
+      "relatedSourceIds": [
+        "cheon-meeting"
+      ]
+    },
+    {
+      "id": "kim-sang-hwan",
+      "name": "김상환",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Kim_Sang-hwan%27s_Official_Portrait_%282025.8%29.png",
+        "sourceId": "kim-sang-hwan-photo",
+        "credit": "대한민국 헌법재판소",
+        "rights": "헌법재판소 공개 사진 · 출처 표시",
+        "licenseUrl": null
+      },
+      "relatedSourceIds": [
+        "kim-sang-hwan-appointment"
+      ]
+    },
+    {
+      "id": "kim-min-seok",
+      "name": "김민석",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kim_Min-seok%27s_Portrait_%282026.8.7%29.jpg",
+        "sourceId": "kim-min-seok-photo",
+        "credit": "델리민주 [더불어민주당]",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "relatedSourceIds": [
+        "kim-min-seok-news"
+      ]
+    },
+    {
+      "id": "jang-dong-hyeok",
+      "name": "장동혁",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png",
+        "sourceId": "jang-dong-hyeok-photo",
+        "credit": "국민의힘TV",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "relatedSourceIds": [
+        "jang-election-news"
+      ]
+    }
   ],
   "terms": [
-    { "officeId": "president", "personId": "demo-1", "startsOn": "2025-01-01", "endsOn": "2025-12-31", "lastVerifiedOn": "2025-12-31", "sourceIds": [] },
-    { "officeId": "president", "personId": "demo-2", "startsOn": "2026-01-01", "endsOn": null, "lastVerifiedOn": "2026-12-12", "sourceIds": [] },
-    { "officeId": "speaker", "personId": "demo-3", "startsOn": "2026-06-01", "endsOn": null, "lastVerifiedOn": "2026-12-12", "sourceIds": [] }
+    {
+      "officeId": "president",
+      "personId": "lee-jae-myung",
+      "startsOn": "2025-06-04",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "lee-inauguration-news",
+        "lee-profile"
+      ]
+    },
+    {
+      "officeId": "prime-minister",
+      "personId": "han-seong-sook",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "han-appointment-news",
+        "han-inauguration",
+        "han-december"
+      ]
+    },
+    {
+      "officeId": "speaker",
+      "personId": "cho-jeong-sik",
+      "startsOn": "2026-06-05",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "cho-election",
+        "cho-december"
+      ]
+    },
+    {
+      "officeId": "chief-justice",
+      "personId": "jo-hee-dae",
+      "startsOn": "2023-12-08",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "jo-profile",
+        "jo-appointment"
+      ],
+      "status": {
+        "label": "직무정지",
+        "startsOn": "2026-12-10",
+        "sourceIds": [
+          "jo-suspension"
+        ]
+      }
+    },
+    {
+      "officeId": "acting-chief-justice",
+      "personId": "cheon-dae-yeop",
+      "startsOn": "2026-12-10",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "cheon-profile",
+        "jo-suspension",
+        "cheon-meeting"
+      ]
+    },
+    {
+      "officeId": "constitutional-president",
+      "personId": "kim-sang-hwan",
+      "startsOn": "2025-07-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "kim-sang-hwan-appointment",
+        "kim-sang-hwan-inauguration",
+        "kim-sang-hwan-recent"
+      ]
+    },
+    {
+      "officeId": "democratic-party-leader",
+      "personId": "kim-min-seok",
+      "startsOn": "2026-08-17",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "kim-min-seok-election",
+        "kim-min-seok-news"
+      ]
+    },
+    {
+      "officeId": "people-power-party-leader",
+      "personId": "jang-dong-hyeok",
+      "startsOn": "2025-08-26",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "jang-election-news",
+        "jang-first-anniversary",
+        "jang-december"
+      ]
+    }
   ],
-  "sources": []
+  "sources": [
+    {
+      "id": "lee-jae-myung-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:President_Lee_Jae_Myung_20260306.jpg",
+      "note": "2026년 3월 6일 국무회의 사진에서 발췌한 이미지입니다. 원본은 사진 설명에 연결되어 있습니다."
+    },
+    {
+      "id": "lee-inauguration-news",
+      "kind": "article",
+      "title": "정책브리핑 · 제21대 대통령 임기 개시",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148943945",
+      "note": "중앙선관위의 당선 결정과 임기 개시 시각을 설명합니다."
+    },
+    {
+      "id": "lee-profile",
+      "kind": "official",
+      "title": "청와대 · 이재명 대통령 공식 소개",
+      "url": "https://en.president.go.kr/president",
+      "note": "청와대 공식 인물 소개에서 대통령 직책과 약력을 확인할 수 있습니다."
+    },
+    {
+      "id": "han-seong-sook-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Han_Seong-sook_20260707.jpg",
+      "note": "2026년 7월 7일 국회의장과 국무총리 접견 사진에서 한성숙 총리 부분을 발췌한 이미지입니다."
+    },
+    {
+      "id": "han-appointment-news",
+      "kind": "article",
+      "title": "YTN · 한성숙 국무총리 업무 시작",
+      "url": "https://www.ytn.co.kr/_ln/0101_202607010938026675",
+      "note": "한성숙 총리가 2026년 7월 1일 공식 업무를 시작했다고 보도했습니다."
+    },
+    {
+      "id": "han-inauguration",
+      "kind": "official",
+      "title": "국무총리비서실 · 제50대 한성숙 국무총리 취임사",
+      "url": "https://www.opm.go.kr/opm/prime/speech.do?articleNo=162700&mode=view",
+      "note": "7월 2일 취임식에서 발표한 취임사입니다."
+    },
+    {
+      "id": "han-december",
+      "kind": "official",
+      "title": "정책브리핑 · 12월 9일 국가기후위기대응위원회",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792954",
+      "note": "한성숙 국무총리가 12월 9일 회의를 주재했습니다."
+    },
+    {
+      "id": "cho-jeong-sik-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Speaker_Cho_Jeong-sik_20261002.jpg",
+      "note": "2026년 10월 2일 국회 공개 사진에서 조정식 국회의장 부분을 발췌한 이미지입니다."
+    },
+    {
+      "id": "cho-election-news",
+      "kind": "article",
+      "title": "연합뉴스 · 제22대 국회 후반기 국회의장 선출",
+      "url": "https://www.yna.co.kr/view/AKR20260605100200001",
+      "note": "2026년 6월 5일 국회 본회의에서 조정식 의원을 국회의장으로 선출했다고 보도했습니다."
+    },
+    {
+      "id": "cho-election",
+      "kind": "official",
+      "title": "국회도서관 · 제22대 국회 후반기 국회의장 선출",
+      "url": "https://nsp.nanet.go.kr/trend/latest/detail.do?latestTrendControlNo=TREN0000004141&listChk=list",
+      "note": "국회의장 선출 날짜와 본회의 결과를 정리한 국회도서관 자료입니다."
+    },
+    {
+      "id": "cho-december",
+      "kind": "article",
+      "title": "MBC · 12월 11일 국회의장실 현장",
+      "url": "https://www.youtube.com/watch?v=gbcHKqEDbQU",
+      "note": "조정식 국회의장 재임 중 국회의장실 현장을 보도했습니다."
+    },
+    {
+      "id": "jo-hee-dae-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png",
+      "note": "2023년 12월 11일 대법원장 취임식 공개 사진에서 발췌한 이미지입니다."
+    },
+    {
+      "id": "jo-suspension",
+      "kind": "article",
+      "title": "뉴시스 · 탄핵소추의결서 송달과 직무정지",
+      "url": "https://files.newsis.com/view/NISX20261210_0003904442",
+      "note": "2026년 12월 10일 19시 9분 의결서 송달로 직무가 정지됐다고 보도했습니다."
+    },
+    {
+      "id": "jo-profile",
+      "kind": "official",
+      "title": "대법원 · 조희대 대법원장 약력",
+      "url": "https://www.scourt.go.kr/supreme/composition/chief/profile/index.html",
+      "note": "대법원장 약력과 2023년 12월 취임을 확인할 수 있습니다."
+    },
+    {
+      "id": "jo-appointment",
+      "kind": "article",
+      "title": "연합뉴스 · 조희대 대법원장 임명장 수여",
+      "url": "https://www.yna.co.kr/view/AKR20231208137300001",
+      "note": "2023년 12월 8일 대법원장 임명장 수여를 보도했습니다."
+    },
+    {
+      "id": "cheon-dae-yeop-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Chun_Dae-yup%27s_portrait.jpg",
+      "note": "대법원이 공개한 천대엽 대법관의 인물 사진입니다."
+    },
+    {
+      "id": "cheon-meeting",
+      "kind": "article",
+      "title": "연합뉴스 · 천대엽 권한대행 대법관회의 소집",
+      "url": "https://www.yna.co.kr/view/AKR20261211126500004",
+      "note": "12월 11일 천대엽 대법원장 권한대행이 대법관회의를 소집했다고 보도했습니다."
+    },
+    {
+      "id": "cheon-profile",
+      "kind": "official",
+      "title": "대법원 · 천대엽 대법관 약력",
+      "url": "https://www.scourt.go.kr/supreme/news/ChfJusticeListAction.work?gubun=705&top=Y",
+      "note": "대법원 공식 명단에서 천대엽 대법관의 이름과 임명 이력을 확인할 수 있습니다."
+    },
+    {
+      "id": "kim-sang-hwan-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Kim_Sang-hwan%27s_Official_Portrait_%282025.8%29.png",
+      "note": "헌법재판소가 공개한 소장 공식 사진입니다. 이용 조건은 사진 원문에 표시되어 있습니다."
+    },
+    {
+      "id": "kim-sang-hwan-appointment",
+      "kind": "article",
+      "title": "MBC · 김상환 헌법재판소장 임명안 재가",
+      "url": "https://imnews.imbc.com/news/2025/politics/article/6738841_36711.html",
+      "note": "2025년 7월 23일 임명안 재가를 보도했습니다. 이튿날 헌법재판소에서 취임식이 열렸습니다."
+    },
+    {
+      "id": "kim-sang-hwan-inauguration",
+      "kind": "official",
+      "title": "헌법재판소 · 김상환 헌법재판소장 취임",
+      "url": "https://ccourt.go.kr/site/kor/ex/bbs/View.do?bcIdx=4258841&cbIdx=1127",
+      "note": "2025년 7월 24일 소장 취임식을 기록한 헌법재판소 공식 자료입니다."
+    },
+    {
+      "id": "kim-sang-hwan-recent",
+      "kind": "official",
+      "title": "헌법재판소 · 12월 10일 포토뉴스",
+      "url": "https://www.ccourt.go.kr/site/kor/ex/bbs/View.do?bcIdx=4269326&cbIdx=1129",
+      "note": "12월 10일 공식 일정에서 김상환 헌법재판소장 직책을 확인할 수 있습니다."
+    },
+    {
+      "id": "kim-min-seok-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Kim_Min-seok%27s_Portrait_%282026.8.7%29.jpg",
+      "note": "2026년 8월 7일 더불어민주당 유튜브 영상에서 발췌한 이미지입니다."
+    },
+    {
+      "id": "kim-min-seok-news",
+      "kind": "article",
+      "title": "MBC · 더불어민주당 대표에 김민석 선출",
+      "url": "https://imnews.imbc.com/replay/2026/nwdesk/article/6845298_37005.html",
+      "note": "2026년 8월 17일 전당대회 당대표 선거 결과를 보도했습니다."
+    },
+    {
+      "id": "kim-min-seok-election",
+      "kind": "official",
+      "title": "더불어민주당 · 제3차 정기전국전당원대회 선거 결과",
+      "url": "https://theminjoo.kr/main/sub/news/view.php?brd=1&post=1219700&search=&sno=0",
+      "note": "더불어민주당 중앙당선거관리위원회가 발표한 당대표 선거 결과입니다."
+    },
+    {
+      "id": "jang-dong-hyeok-photo",
+      "kind": "photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png",
+      "note": "2026년 5월 11일 국민의힘TV 영상에서 발췌한 이미지입니다."
+    },
+    {
+      "id": "jang-election-news",
+      "kind": "article",
+      "title": "연합뉴스 · 국민의힘 당대표 결선 결과",
+      "url": "https://www.yna.co.kr/view/AKR20250826088651001",
+      "note": "2025년 8월 26일 장동혁 후보가 당대표로 선출됐다고 보도했습니다."
+    },
+    {
+      "id": "jang-first-anniversary",
+      "kind": "official",
+      "title": "국민의힘 · 장동혁 당대표 취임 1주년 기자회견",
+      "url": "https://www.peoplepowerparty.kr/news/comment_view_all/115335?gubun_list=all&page=1",
+      "note": "국민의힘이 공개한 당대표 취임 1주년 기자회견 자료입니다."
+    },
+    {
+      "id": "jang-december",
+      "kind": "official",
+      "title": "국민의힘 · 12월 11일 당대표 일정",
+      "url": "https://www.peoplepowerparty.kr/news/issue_photo_view/117616?page=1",
+      "note": "국민의힘이 12월 11일 장동혁 당대표의 참석을 기록한 자료입니다."
+    }
+  ]
 }

@@ -18,6 +18,7 @@ export function officeholdersOn(catalog, date) {
     ...office,
     holders: activeTerms.filter(term => term.officeId === office.id).map(term => {
       const person = people.get(term.personId);
+      const status = term.status && term.status.startsOn <= date ? term.status : null;
       return {
         id: person.id,
         name: person.name,
@@ -29,7 +30,12 @@ export function officeholdersOn(catalog, date) {
           startsOn: term.startsOn,
           endsOn: term.endsOn,
           lastVerifiedOn: term.lastVerifiedOn,
-          sources: resolveSources(term.sourceIds)
+          sources: resolveSources(term.sourceIds),
+          status: status && {
+            label: status.label,
+            startsOn: status.startsOn,
+            sources: resolveSources(status.sourceIds)
+          }
         },
         relatedSources: resolveSources(person.relatedSourceIds)
       };
