@@ -1,0 +1,38 @@
+export function isDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
+export function officeholdersOn(catalog, date) {
+  if (!isDate(date)) throw new RangeError('date must be a valid YYYY-MM-DD date');
+
+  const sources = new Map(catalog.sources.map(source => [source.id, source]));
+  const people = new Map(catalog.people.map(person => [person.id, person]));
+  const resolveSources = ids => ids.map(id => sources.get(id)).filter(Boolean);
+  const activeTerms = catalog.terms.filter(term =>
+    term.startsOn <= date && date <= (term.endsOn ?? term.lastVerifiedOn)
+  );
+
+  return catalog.offices.map(office => ({
+    ...office,
+    holders: activeTerms.filter(term => term.officeId === office.id).map(term => {
+      const person = people.get(term.personId);
+      return {
+        id: person.id,
+        name: person.name,
+        photo: person.photo && {
+          ...person.photo,
+          source: sources.get(person.photo.sourceId) ?? null
+        },
+        term: {
+          startsOn: term.startsOn,
+          endsOn: term.endsOn,
+          lastVerifiedOn: term.lastVerifiedOn,
+          sources: resolveSources(term.sourceIds)
+        },
+        relatedSources: resolveSources(person.relatedSourceIds)
+      };
+    })
+  }));
+}

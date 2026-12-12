@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공직 인물 지도</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17283b; background: #f1f4f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #152b43; color: white; padding: 3.5rem max(1.25rem, calc((100vw - 72rem) / 2)); }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.065em; }
+    header p { margin: .6rem 0 0; color: #d8e5f2; }
+    main { max-width: 74.5rem; margin: auto; padding: 1.5rem 1.25rem 3rem; }
+    .filters, #chart { display: grid; gap: 1rem; }
+    .filters { grid-template-columns: minmax(0, 1fr) minmax(9rem, 13rem); align-items: end; }
+    #chart { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    label { display: grid; gap: .45rem; font-weight: 650; }
+    input, button { font: inherit; }
+    input { min-width: 0; width: 100%; padding: .7rem .8rem; background: white; border: 1px solid #a7b8c8; color: inherit; border-radius: .4rem; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #2765aa; outline-offset: 3px; }
+    article { background: white; border: 1px solid #d5dfe9; border-radius: .65rem; padding: 1.1rem; }
+    article h2 { margin: 0 0 .9rem; font-size: 1.25rem; }
+    article h3 { font-size: 1rem; margin: 1rem 0 .5rem; }
+    ul { padding-left: 0; list-style: none; }
+    ul ul { border-left: 1px solid #b3c6da; padding-left: .85rem; margin: .55rem 0 .1rem .45rem; }
+    li + li { margin-top: .6rem; }
+    .office { border: 1px solid #dce6f0; border-radius: .4rem; padding: .7rem; background: #f7faff; }
+    .person { display: flex; align-items: center; gap: .65rem; margin-top: .35rem; padding: .15rem 0; border: 0; color: #15568d; background: transparent; text-align: left; text-decoration: underline; }
+    .muted, #status { color: #506378; }
+    .muted { margin: .35rem 0 0; font-size: .9rem; }
+    #status { font-size: .95rem; min-height: 1.5rem; }
+    dialog { width: min(100% - 2rem, 36rem); max-height: calc(100% - 2rem); border: 0; border-radius: .65rem; padding: 1.5rem; color: inherit; box-shadow: 0 12px 56px #182b4960; }
+    dialog::backdrop { background: #12263999; }
+    dialog form { display: flex; justify-content: flex-end; }
+    dialog button { background: #eef4fa; border: 1px solid #a7b8c8; border-radius: .3rem; padding: .35rem .7rem; color: inherit; }
+    dialog h2 { margin: .25rem 0; }
+    dl { display: grid; gap: .5rem 1rem; grid-template-columns: auto 1fr; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    img { object-fit: cover; border-radius: .3rem; }
+    a { color: #15568d; }
+    @media (max-width: 48rem) { #chart { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 34rem) { #chart, .filters { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>공직 인물 지도</h1>
+    <p>조직도에서 인물과 직책을 찾고 사진과 재임 근거를 확인합니다.</p>
+  </header>
+  <main>
+    <div class="filters">
+      <label>이름·직책·기관 검색 <input id="search" type="search" placeholder="예: 국회의장"></label>
+      <label>조회 날짜 <input id="date" type="date" value="2026-12-12"></label>
+    </div>
+    <p id="status" role="status"></p>
+    <section id="chart" aria-label="기관별 조직도"></section>
+  </main>
+  <dialog id="detail" aria-labelledby="person-name">
+    <form method="dialog"><button>닫기</button></form>
+    <div id="profile"></div>
+  </dialog>
+  <script type="module">
+    const search = document.querySelector('#search');
+    const date = document.querySelector('#date');
+    const status = document.querySelector('#status');
+    const chart = document.querySelector('#chart');
+    const detail = document.querySelector('#detail');
+    const profile = document.querySelector('#profile');
+    let directory;
+    let pending;
+
+    function element(tag, text, parent, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      parent?.append(node);
+      return node;
+    }
+
+    function image(photo, name, size, parent) {
+      const img = element('img', '', parent);
+      img.src = photo.url;
+      img.alt = name + ' 공식 프로필 사진';
+      img.width = size;
+      img.height = size;
+    }
+
+    function evidence(title, sources) {
+      element('h3', title, profile);
+      if (!sources.length) {
+        element('p', '등록된 출처 없음', profile, 'muted');
+        return;
+      }
+      const list = element('ul', '', profile);
+      for (const source of sources) {
+        const item = element('li', '', list);
+        const link = element('a', source.title, item);
+        link.href = source.url;
+        if (source.note) element('p', source.note, item, 'muted');
+      }
+    }
+
+    function showPerson(person, office, organization) {
+      profile.replaceChildren();
+      element('h2', person.name, profile).id = 'person-name';
+      if (person.photo) image(person.photo, person.name, 112, profile);
+      const facts = element('dl', '', profile);
+      element('dt', '기관', facts);
+      element('dd', organization.name, facts);
+      element('dt', '직책', facts);
+      element('dd', office.title, facts);
+      element('dt', '재임 기간', facts);
+      const end = person.term.endsOn ?? person.term.lastVerifiedOn + '까지 재직 확인';
+      element('dd', person.term.startsOn + ' ~ ' + end, facts);
+      evidence('사진 출처', person.photo?.source ? [person.photo.source] : []);
+      if (person.photo?.rights) element('p', person.photo.rights, profile, 'muted');
+      evidence('직책 근거', person.term.sources);
+      evidence('관련 기사', person.relatedSources);
+      detail.showModal();
+    }
+
+    function render() {
+      if (!directory) return;
+      chart.replaceChildren();
+      const query = search.value.trim().toLowerCase();
+      const matches = (...values) => values.some(value => value.toLowerCase().includes(query));
+
+      function officesAt(org, parentId) {
+        const list = element('ul');
+        for (const office of directory.offices.filter(row => row.organizationId === org.id && row.parentId === parentId)) {
+          const children = officesAt(org, office.id);
+          const byOffice = matches(org.name, office.title);
+          const holders = office.holders.filter(person => byOffice || matches(person.name));
+          if (!byOffice && !holders.length && !children.children.length) continue;
+          const item = element('li', '', list);
+          const box = element('div', '', item, 'office');
+          element('strong', office.title, box);
+          if (!office.holders.length) element('p', '이 날짜에 확인된 인물 없음', box, 'muted');
+          for (const person of holders) {
+            const button = element('button', '', box, 'person');
+            button.type = 'button';
+            if (person.photo) image(person.photo, person.name, 42, button);
+            element('span', person.name, button);
+            button.addEventListener('click', () => showPerson(person, office, org));
+          }
+          if (children.children.length) item.append(children);
+        }
+        return list;
+      }
+
+      function organizationCard(org, level) {
+        const body = element(level === 2 ? 'article' : 'section');
+        element('h' + Math.min(level, 6), org.name, body);
+        const offices = officesAt(org, null);
+        if (offices.children.length) body.append(offices);
+        for (const child of directory.organizations.filter(row => row.parentId === org.id)) {
+          const section = organizationCard(child, level + 1);
+          if (section) body.append(section);
+        }
+        if (body.children.length > 1 || matches(org.name)) return body;
+      }
+
+      for (const org of directory.organizations.filter(row => row.parentId === null)) {
+        const card = organizationCard(org, 2);
+        if (card) chart.append(card);
+      }
+      const demo = directory.demo ? '예시 데이터입니다. ' : '';
+      status.textContent = demo + (chart.children.length ? directory.date + ' 기준' : '검색 결과가 없습니다.');
+    }
+
+    async function load() {
+      pending?.abort();
+      directory = undefined;
+      chart.replaceChildren();
+      if (!date.value) {
+        status.textContent = '조회 날짜를 선택해 주세요.';
+        return;
+      }
+      pending = new AbortController();
+      const { signal } = pending;
+      status.textContent = '조직도를 불러오는 중입니다.';
+      try {
+        const response = await fetch('/api/officeholders?date=' + encodeURIComponent(date.value), { signal });
+        if (!response.ok) throw new Error('목록 조회 실패');
+        const result = await response.json();
+        if (signal.aborted) return;
+        directory = result;
+        render();
+      } catch (error) {
+        if (!signal.aborted) status.textContent = '조직도를 불러오지 못했습니다.';
+      }
+    }
+
+    search.addEventListener('input', render);
+    date.addEventListener('change', load);
+    load();
+  </script>
+</body>
+</html>

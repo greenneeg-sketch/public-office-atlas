@@ -1,0 +1,29 @@
+{
+  "demo": true,
+  "organizations": [
+    { "id": "executive", "country": "KR", "kind": "executive", "name": "행정부", "parentId": null },
+    { "id": "legislature", "country": "KR", "kind": "legislature", "name": "입법부", "parentId": null },
+    { "id": "judiciary", "country": "KR", "kind": "judiciary", "name": "사법부", "parentId": null },
+    { "id": "constitutional-court", "country": "KR", "kind": "constitutional-court", "name": "헌법재판소", "parentId": null },
+    { "id": "party", "country": "KR", "kind": "party", "name": "정당", "parentId": null }
+  ],
+  "offices": [
+    { "id": "president", "organizationId": "executive", "title": "대통령", "parentId": null },
+    { "id": "prime-minister", "organizationId": "executive", "title": "국무총리", "parentId": "president" },
+    { "id": "speaker", "organizationId": "legislature", "title": "국회의장", "parentId": null },
+    { "id": "chief-justice", "organizationId": "judiciary", "title": "대법원장", "parentId": null },
+    { "id": "constitutional-president", "organizationId": "constitutional-court", "title": "헌법재판소장", "parentId": null },
+    { "id": "party-leader", "organizationId": "party", "title": "당대표", "parentId": null }
+  ],
+  "people": [
+    { "id": "demo-1", "name": "예시 인물 가", "photo": null, "relatedSourceIds": [] },
+    { "id": "demo-2", "name": "예시 인물 나", "photo": null, "relatedSourceIds": [] },
+    { "id": "demo-3", "name": "예시 인물 다", "photo": null, "relatedSourceIds": [] }
+  ],
+  "terms": [
+    { "officeId": "president", "personId": "demo-1", "startsOn": "2025-01-01", "endsOn": "2025-12-31", "lastVerifiedOn": "2025-12-31", "sourceIds": [] },
+    { "officeId": "president", "personId": "demo-2", "startsOn": "2026-01-01", "endsOn": null, "lastVerifiedOn": "2026-12-12", "sourceIds": [] },
+    { "officeId": "speaker", "personId": "demo-3", "startsOn": "2026-06-01", "endsOn": null, "lastVerifiedOn": "2026-12-12", "sourceIds": [] }
+  ],
+  "sources": []
+}
