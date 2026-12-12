@@ -308,6 +308,7 @@
       "id": "national-policy-chair",
       "organizationId": "assembly-committees",
       "title": "정무위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "정무위"
@@ -317,6 +318,7 @@
       "id": "finance-planning-chair",
       "organizationId": "assembly-committees",
       "title": "재정경제기획위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "재경위",
@@ -327,6 +329,7 @@
       "id": "education-chair",
       "organizationId": "assembly-committees",
       "title": "교육위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "교육위"
@@ -336,6 +339,7 @@
       "id": "science-ict-chair",
       "organizationId": "assembly-committees",
       "title": "과학기술정보방송통신위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "과방위",
@@ -346,6 +350,7 @@
       "id": "foreign-affairs-chair",
       "organizationId": "assembly-committees",
       "title": "외교통일위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "외통위",
@@ -356,6 +361,7 @@
       "id": "defense-chair",
       "organizationId": "assembly-committees",
       "title": "국방위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "국방위"
@@ -365,6 +371,7 @@
       "id": "public-administration-chair",
       "organizationId": "assembly-committees",
       "title": "행정안전위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "행안위",
@@ -375,6 +382,7 @@
       "id": "culture-tourism-chair",
       "organizationId": "assembly-committees",
       "title": "문화체육관광위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "문체위",
@@ -385,6 +393,7 @@
       "id": "agriculture-oceans-chair",
       "organizationId": "assembly-committees",
       "title": "농림축산식품해양수산위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "농해수위",
@@ -395,6 +404,7 @@
       "id": "trade-smes-chair",
       "organizationId": "assembly-committees",
       "title": "산업통상자원중소벤처기업위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "산자위",
@@ -406,6 +416,7 @@
       "id": "health-welfare-chair",
       "organizationId": "assembly-committees",
       "title": "보건복지위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "복지위",
@@ -416,6 +427,7 @@
       "id": "climate-labor-chair",
       "organizationId": "assembly-committees",
       "title": "기후에너지환경노동위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "기후노동위",
@@ -427,6 +439,7 @@
       "id": "land-transport-chair",
       "organizationId": "assembly-committees",
       "title": "국토교통위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "국토위",
@@ -437,6 +450,7 @@
       "id": "intelligence-chair",
       "organizationId": "assembly-committees",
       "title": "정보위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "정보위"
@@ -446,6 +460,7 @@
       "id": "gender-family-chair",
       "organizationId": "assembly-committees",
       "title": "성평등가족위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "성평등가족위",
@@ -456,6 +471,7 @@
       "id": "budget-accounts-chair",
       "organizationId": "assembly-committees",
       "title": "예산결산특별위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "예결위",
@@ -732,6 +748,191 @@
         "law-chair-june-2024"
       ],
       "assemblyMemberId": "m218"
+    },
+    {
+      "id": "yoon-han-hong",
+      "name": "윤한홍",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-people-power"
+      ],
+      "assemblyMemberId": "m158"
+    },
+    {
+      "id": "song-eon-seok",
+      "name": "송언석",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-people-power"
+      ],
+      "assemblyMemberId": "m127"
+    },
+    {
+      "id": "lim-lee-ja",
+      "name": "임이자",
+      "photo": null,
+      "relatedSourceIds": [
+        "finance-chair-july-2025"
+      ],
+      "assemblyMemberId": "m198"
+    },
+    {
+      "id": "kim-young-ho",
+      "name": "김영호",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m045"
+    },
+    {
+      "id": "choi-min-hee",
+      "name": "최민희",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m239"
+    },
+    {
+      "id": "kim-seok-ki",
+      "name": "김석기",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-people-power"
+      ],
+      "assemblyMemberId": "m035"
+    },
+    {
+      "id": "sung-il-jong",
+      "name": "성일종",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-people-power"
+      ],
+      "assemblyMemberId": "m122"
+    },
+    {
+      "id": "shin-jeong-hoon",
+      "name": "신정훈",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m133"
+    },
+    {
+      "id": "kwon-chil-seung",
+      "name": "권칠승",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-march-2026"
+      ],
+      "assemblyMemberId": "m016"
+    },
+    {
+      "id": "kim-kyo-heung",
+      "name": "김교흥",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2025"
+      ],
+      "assemblyMemberId": "m018"
+    },
+    {
+      "id": "eo-ki-gu",
+      "name": "어기구",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m140"
+    },
+    {
+      "id": "lee-cheol-gyu",
+      "name": "이철규",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-people-power"
+      ],
+      "assemblyMemberId": "m190"
+    },
+    {
+      "id": "park-ju-min",
+      "name": "박주민",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m100"
+    },
+    {
+      "id": "so-byung-hoon",
+      "name": "소병훈",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-march-2026"
+      ],
+      "assemblyMemberId": "m123"
+    },
+    {
+      "id": "ahn-ho-young",
+      "name": "안호영",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m138"
+    },
+    {
+      "id": "maeng-sung-kyu",
+      "name": "맹성규",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m074"
+    },
+    {
+      "id": "shin-sung-beom",
+      "name": "신성범",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-people-power"
+      ],
+      "assemblyMemberId": "m132"
+    },
+    {
+      "id": "lee-in-seon",
+      "name": "이인선",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-people-power"
+      ],
+      "assemblyMemberId": "m179"
+    },
+    {
+      "id": "park-jeung",
+      "name": "박정",
+      "photo": null,
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "assemblyMemberId": "m096"
+    },
+    {
+      "id": "chun-jae-soo",
+      "name": "전재수",
+      "relatedSourceIds": [
+        "chairs-june-2024-democratic"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Chun_Jae-soo%27s_Portrait_%282026.5%29.png",
+        "sourceId": "chun-jae-soo-photo",
+        "credit": "델리민주 더불어민주당 · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "id": "lee-choon-suk",
@@ -1879,6 +2080,17 @@
     },
     {
       "officeId": "national-policy-chair",
+      "personId": "yoon-han-hong",
+      "startsOn": "2024-06-27",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-people-power",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
+    },
+    {
+      "officeId": "national-policy-chair",
       "personId": "you-dong-soo",
       "startsOn": "2026-06-30",
       "endsOn": null,
@@ -1894,6 +2106,28 @@
         "national-policy-chair-meeting-index",
         "national-policy-directory"
       ]
+    },
+    {
+      "officeId": "finance-planning-chair",
+      "personId": "song-eon-seok",
+      "startsOn": "2024-06-27",
+      "endsOn": "2025-07-09",
+      "sourceIds": [
+        "chairs-june-2024-people-power",
+        "finance-chair-july-2025"
+      ],
+      "label": "기획재정위원장으로 선출 · 2025-06-16 원내대표 취임 · 2025-07-10 본회의 사임 처리"
+    },
+    {
+      "officeId": "finance-planning-chair",
+      "personId": "lim-lee-ja",
+      "startsOn": "2025-07-10",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "finance-chair-july-2025",
+        "standing-chair-term"
+      ],
+      "label": "기획재정위원장으로 보궐선출"
     },
     {
       "officeId": "finance-planning-chair",
@@ -1915,6 +2149,17 @@
     },
     {
       "officeId": "education-chair",
+      "personId": "kim-young-ho",
+      "startsOn": "2024-06-10",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
+    },
+    {
+      "officeId": "education-chair",
       "personId": "kim-hee-jung",
       "startsOn": "2026-07-23",
       "endsOn": null,
@@ -1929,6 +2174,17 @@
         "education-chair-meeting-minutes",
         "education-chair-meeting-index"
       ]
+    },
+    {
+      "officeId": "science-ict-chair",
+      "personId": "choi-min-hee",
+      "startsOn": "2024-06-10",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
     },
     {
       "officeId": "science-ict-chair",
@@ -1950,6 +2206,17 @@
     },
     {
       "officeId": "foreign-affairs-chair",
+      "personId": "kim-seok-ki",
+      "startsOn": "2024-06-27",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-people-power",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
+    },
+    {
+      "officeId": "foreign-affairs-chair",
       "personId": "song-seok-jun",
       "startsOn": "2026-07-23",
       "endsOn": null,
@@ -1965,6 +2232,17 @@
         "foreign-affairs-chair-meeting-index",
         "foreign-affairs-directory"
       ]
+    },
+    {
+      "officeId": "defense-chair",
+      "personId": "sung-il-jong",
+      "startsOn": "2024-06-27",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-people-power",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
     },
     {
       "officeId": "defense-chair",
@@ -1986,6 +2264,28 @@
     },
     {
       "officeId": "public-administration-chair",
+      "personId": "shin-jeong-hoon",
+      "startsOn": "2024-06-10",
+      "endsOn": "2026-03-30",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "chairs-march-2026"
+      ],
+      "label": "2026-03-24 사임 의사 표명 · 2026-03-31 본회의 사임 처리"
+    },
+    {
+      "officeId": "public-administration-chair",
+      "personId": "kwon-chil-seung",
+      "startsOn": "2026-03-31",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-march-2026",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 보궐선출"
+    },
+    {
+      "officeId": "public-administration-chair",
       "personId": "kim-young-jin",
       "startsOn": "2026-06-30",
       "endsOn": null,
@@ -2001,6 +2301,28 @@
         "public-administration-chair-meeting-index",
         "public-administration-directory"
       ]
+    },
+    {
+      "officeId": "culture-tourism-chair",
+      "personId": "chun-jae-soo",
+      "startsOn": "2024-06-10",
+      "endsOn": "2025-06-26",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "chairs-june-2025"
+      ],
+      "label": "해양수산부 장관 후보 지명 · 2025-06-27 본회의 사임 처리"
+    },
+    {
+      "officeId": "culture-tourism-chair",
+      "personId": "kim-kyo-heung",
+      "startsOn": "2025-06-27",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2025",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 보궐선출"
     },
     {
       "officeId": "culture-tourism-chair",
@@ -2022,6 +2344,17 @@
     },
     {
       "officeId": "agriculture-oceans-chair",
+      "personId": "eo-ki-gu",
+      "startsOn": "2024-06-10",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
+    },
+    {
+      "officeId": "agriculture-oceans-chair",
       "personId": "seo-sam-seok",
       "startsOn": "2026-06-30",
       "endsOn": null,
@@ -2036,6 +2369,17 @@
         "agriculture-oceans-chair-meeting-minutes",
         "agriculture-oceans-chair-meeting-index"
       ]
+    },
+    {
+      "officeId": "trade-smes-chair",
+      "personId": "lee-cheol-gyu",
+      "startsOn": "2024-06-27",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-people-power",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
     },
     {
       "officeId": "trade-smes-chair",
@@ -2056,6 +2400,28 @@
     },
     {
       "officeId": "health-welfare-chair",
+      "personId": "park-ju-min",
+      "startsOn": "2024-06-10",
+      "endsOn": "2026-03-30",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "chairs-march-2026"
+      ],
+      "label": "2026-03-30 사임 의사 표명 · 2026-03-31 본회의 사임 처리"
+    },
+    {
+      "officeId": "health-welfare-chair",
+      "personId": "so-byung-hoon",
+      "startsOn": "2026-03-31",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-march-2026",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 보궐선출"
+    },
+    {
+      "officeId": "health-welfare-chair",
       "personId": "lee-man-hee",
       "startsOn": "2026-07-23",
       "endsOn": null,
@@ -2073,6 +2439,28 @@
     },
     {
       "officeId": "climate-labor-chair",
+      "personId": "ahn-ho-young",
+      "startsOn": "2024-06-10",
+      "endsOn": "2026-04-05",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "climate-chair-april-2026"
+      ],
+      "label": "환경노동위원장으로 선출 · 2026-04-01 사임계 제출 · 2026-04-06 본회의 사임 처리"
+    },
+    {
+      "officeId": "climate-labor-chair",
+      "personId": "kim-jung-ho",
+      "startsOn": "2026-04-06",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "climate-chair-april-2026",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 보궐선출"
+    },
+    {
+      "officeId": "climate-labor-chair",
       "personId": "kim-jung-ho",
       "startsOn": "2026-06-30",
       "endsOn": null,
@@ -2087,6 +2475,17 @@
         "climate-labor-chair-meeting-minutes",
         "climate-labor-chair-meeting-index"
       ]
+    },
+    {
+      "officeId": "land-transport-chair",
+      "personId": "maeng-sung-kyu",
+      "startsOn": "2024-06-10",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
     },
     {
       "officeId": "land-transport-chair",
@@ -2108,6 +2507,17 @@
     },
     {
       "officeId": "intelligence-chair",
+      "personId": "shin-sung-beom",
+      "startsOn": "2024-06-27",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-people-power",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 선출"
+    },
+    {
+      "officeId": "intelligence-chair",
       "personId": "lee-yang-soo",
       "startsOn": "2026-07-23",
       "endsOn": null,
@@ -2126,6 +2536,17 @@
     },
     {
       "officeId": "gender-family-chair",
+      "personId": "lee-in-seon",
+      "startsOn": "2024-06-27",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "chairs-june-2024-people-power",
+        "standing-chair-term"
+      ],
+      "label": "여성가족위원장으로 선출"
+    },
+    {
+      "officeId": "gender-family-chair",
       "personId": "kim-jung-jae",
       "startsOn": "2026-07-30",
       "endsOn": null,
@@ -2141,6 +2562,40 @@
         "gender-family-chair-meeting-index",
         "gender-family-directory"
       ]
+    },
+    {
+      "officeId": "budget-accounts-chair",
+      "personId": "park-jeung",
+      "startsOn": "2024-06-10",
+      "endsOn": "2025-05-29",
+      "sourceIds": [
+        "chairs-june-2024-democratic",
+        "budget-chair-term-2025"
+      ],
+      "label": "예산결산특별위원장 1년 임기 만료"
+    },
+    {
+      "officeId": "budget-accounts-chair",
+      "personId": "han-byung-do",
+      "startsOn": "2025-06-27",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-01-04",
+      "sourceIds": [
+        "chairs-june-2025",
+        "budget-chair-jan-2026"
+      ],
+      "label": "2026-01-04 사퇴 선언 · 공식 사임 처리일 미확인"
+    },
+    {
+      "officeId": "budget-accounts-chair",
+      "personId": "jin-sung-joon",
+      "startsOn": "2026-03-12",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "budget-chair-march-2026",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 보궐선출"
     },
     {
       "officeId": "budget-accounts-chair",
@@ -2810,6 +3265,75 @@
       "title": "대한민국 국회 · 박찬대 사진과 이용 조건",
       "url": "https://commons.wikimedia.org/wiki/File:Park_Chan-dae%27s_Portrait_(2024).jpg",
       "datedOn": "2024-10-04"
+    },
+    {
+      "id": "chairs-june-2024-democratic",
+      "kind": "article",
+      "title": "연합뉴스 · 11개 상임위원장 단독 선출",
+      "url": "https://www.fnnews.com/ampNews/202406102308173945",
+      "datedOn": "2024-06-10"
+    },
+    {
+      "id": "chairs-june-2024-people-power",
+      "kind": "article",
+      "title": "뉴스1 · 국민의힘 몫 상임위원장 선출로 전반기 원구성 완료",
+      "url": "https://www.fnnews.com/ampNews/202406271603190208",
+      "datedOn": "2024-06-27"
+    },
+    {
+      "id": "finance-chair-july-2025",
+      "kind": "article",
+      "title": "뉴시스 · 임이자 기획재정위원장 선출",
+      "url": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20250710_0003246929",
+      "datedOn": "2025-07-10"
+    },
+    {
+      "id": "chairs-june-2025",
+      "kind": "article",
+      "title": "뉴시스 · 법사·예결·문체·운영위원장 사임 및 선출",
+      "url": "https://mobile.newsis.com/view/NISX20250627_0003230391",
+      "datedOn": "2025-06-27"
+    },
+    {
+      "id": "budget-chair-term-2025",
+      "kind": "article",
+      "title": "이데일리 · 예산결산특별위원장 1년 임기 만료로 공석",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=04437846642205656&mediaCodeNo=257",
+      "datedOn": "2025-06-26"
+    },
+    {
+      "id": "budget-chair-jan-2026",
+      "kind": "article",
+      "title": "파이낸셜뉴스 · 한병도 예산결산특별위원장 사퇴 선언",
+      "url": "https://www.fnnews.com/ampNews/202601041042042844",
+      "datedOn": "2026-01-04"
+    },
+    {
+      "id": "budget-chair-march-2026",
+      "kind": "article",
+      "title": "연합뉴스 · 진성준 예산결산특별위원장 보궐선출",
+      "url": "https://www.yna.co.kr/amp/view/AKR20260312120200001",
+      "datedOn": "2026-03-12"
+    },
+    {
+      "id": "chairs-march-2026",
+      "kind": "article",
+      "title": "연합뉴스 · 행안위원장 권칠승·복지위원장 소병훈 선출",
+      "url": "https://www.yna.co.kr/view/AKR20260331151000001",
+      "datedOn": "2026-03-31"
+    },
+    {
+      "id": "climate-chair-april-2026",
+      "kind": "article",
+      "title": "뉴스1 · 김정호 기후에너지환경노동위원장 보궐선출",
+      "url": "https://www.news1.kr/politics/assembly/6126726",
+      "datedOn": "2026-04-06"
+    },
+    {
+      "id": "chun-jae-soo-photo",
+      "kind": "official",
+      "title": "위키미디어 공용 · 전재수 사진과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Chun_Jae-soo%27s_Portrait_(2026.5).png"
     },
     {
       "id": "law-chair-june-2024",

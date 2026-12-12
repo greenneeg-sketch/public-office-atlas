@@ -175,3 +175,49 @@ test('운영위원장 lookup follows election and resignation decision dates and
     assert.equal(api.search({ q: '운영위원장', date }).data.length, 0, date);
   }
 });
+
+test('전반기 상임·특별위원장 lookup follows election, resignation, and expiry dates', () => {
+  const cases = [
+    ['정무위원장', 'national-policy-chair', '2024-06-27', '윤한홍'],
+    ['정무위원장', 'national-policy-chair', '2026-05-29', '윤한홍'],
+    ['재경위원장', 'finance-planning-chair', '2025-07-09', '송언석'],
+    ['재경위원장', 'finance-planning-chair', '2025-07-10', '임이자'],
+    ['교육위원장', 'education-chair', '2024-06-10', '김영호'],
+    ['과방위원장', 'science-ict-chair', '2026-05-29', '최민희'],
+    ['외통위원장', 'foreign-affairs-chair', '2024-06-27', '김석기'],
+    ['국방위원장', 'defense-chair', '2024-06-27', '성일종'],
+    ['행안위원장', 'public-administration-chair', '2026-03-30', '신정훈'],
+    ['행안위원장', 'public-administration-chair', '2026-03-31', '권칠승'],
+    ['문체위원장', 'culture-tourism-chair', '2025-06-26', '전재수'],
+    ['문체위원장', 'culture-tourism-chair', '2025-06-27', '김교흥'],
+    ['농해수위원장', 'agriculture-oceans-chair', '2024-06-10', '어기구'],
+    ['산자위원장', 'trade-smes-chair', '2026-05-29', '이철규'],
+    ['복지위원장', 'health-welfare-chair', '2026-03-30', '박주민'],
+    ['복지위원장', 'health-welfare-chair', '2026-03-31', '소병훈'],
+    ['기후에너지환경노동위원장', 'climate-labor-chair', '2026-04-05', '안호영'],
+    ['기후에너지환경노동위원장', 'climate-labor-chair', '2026-04-06', '김정호'],
+    ['국토위원장', 'land-transport-chair', '2024-06-10', '맹성규'],
+    ['정보위원장', 'intelligence-chair', '2024-06-27', '신성범'],
+    ['성평등가족위원장', 'gender-family-chair', '2024-06-27', '이인선'],
+    ['예결위원장', 'budget-accounts-chair', '2025-05-29', '박정'],
+    ['예결위원장', 'budget-accounts-chair', '2025-06-27', '한병도'],
+    ['예결위원장', 'budget-accounts-chair', '2026-01-04', '한병도'],
+    ['예결위원장', 'budget-accounts-chair', '2026-03-12', '진성준'],
+    ['예결위원장', 'budget-accounts-chair', '2026-05-29', '진성준']
+  ];
+  for (const [q, officeId, date, name] of cases) {
+    const result = api.search({ q, date });
+    assert.deepEqual(result.data.map(person => person.name), [name], `${q} ${date}`);
+    const record = createEditingRecord(api, { id: result.data[0].id, date, officeId });
+    assert.ok(record.reference.sources.length, `${q} ${date}`);
+    assert.ok(record.photo?.imageUrl, `${q} ${date}`);
+    assert.ok(editingMemo(record).includes(name), `${q} ${date}`);
+    if (name === '한병도' && date === '2026-01-04') {
+      assert.match(editingMemo(record), /공식 사임 처리일 미확인/);
+    }
+  }
+  for (const [q, date] of [['정무위원장', '2024-06-26'], ['교육위원장', '2026-06-01'],
+    ['예결위원장', '2025-06-01'], ['예결위원장', '2026-01-05'], ['예결위원장', '2026-03-11']]) {
+    assert.equal(api.search({ q, date }).data.length, 0, `${q} ${date}`);
+  }
+});
