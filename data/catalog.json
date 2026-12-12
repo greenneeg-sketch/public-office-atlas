@@ -111,7 +111,8 @@
         "sourceId": "lee-jae-myung-photo",
         "credit": "Republic of Korea / 대한민국 청와대",
         "rights": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "asset": "./assets/lee-jae-myung.jpg"
       },
       "relatedSourceIds": [
         "lee-inauguration-news"
@@ -125,7 +126,8 @@
         "sourceId": "han-seong-sook-photo",
         "credit": "대한민국 국회",
         "rights": "공공누리 제1유형",
-        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "asset": "./assets/han-seong-sook.jpg"
       },
       "relatedSourceIds": [
         "han-appointment-news"
@@ -139,7 +141,8 @@
         "sourceId": "cho-jeong-sik-photo",
         "credit": "대한민국 국회",
         "rights": "공공누리 제1유형",
-        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "asset": "./assets/cho-jeong-sik.jpg"
       },
       "relatedSourceIds": [
         "cho-election-news"
@@ -153,7 +156,8 @@
         "sourceId": "jo-hee-dae-photo",
         "credit": "대한민국 대법원",
         "rights": "대법원 저작권보호정책 · 출처 표시",
-        "licenseUrl": "https://people.scourt.go.kr/portal/popup/jeojak_pop.html"
+        "licenseUrl": "https://people.scourt.go.kr/portal/popup/jeojak_pop.html",
+        "asset": "./assets/jo-hee-dae.png"
       },
       "relatedSourceIds": [
         "jo-suspension"
@@ -167,7 +171,8 @@
         "sourceId": "cheon-dae-yeop-photo",
         "credit": "대한민국 대법원",
         "rights": "대법원 저작권보호정책 · 출처 표시",
-        "licenseUrl": "https://people.scourt.go.kr/portal/popup/jeojak_pop.html"
+        "licenseUrl": "https://people.scourt.go.kr/portal/popup/jeojak_pop.html",
+        "asset": "./assets/cheon-dae-yeop.jpg"
       },
       "relatedSourceIds": [
         "cheon-meeting"
@@ -181,7 +186,8 @@
         "sourceId": "kim-sang-hwan-photo",
         "credit": "대한민국 헌법재판소",
         "rights": "헌법재판소 공개 사진 · 출처 표시",
-        "licenseUrl": null
+        "licenseUrl": null,
+        "asset": "./assets/kim-sang-hwan.png"
       },
       "relatedSourceIds": [
         "kim-sang-hwan-appointment"
@@ -195,7 +201,8 @@
         "sourceId": "kim-min-seok-photo",
         "credit": "델리민주 [더불어민주당]",
         "rights": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "asset": "./assets/kim-min-seok.jpg"
       },
       "relatedSourceIds": [
         "kim-min-seok-news"
@@ -209,7 +216,8 @@
         "sourceId": "jang-dong-hyeok-photo",
         "credit": "국민의힘TV",
         "rights": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "asset": "./assets/jang-dong-hyeok.png"
       },
       "relatedSourceIds": [
         "jang-election-news"

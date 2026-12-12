@@ -12,6 +12,14 @@ for (const file of staticFiles.values()) {
   file.body = await readFile(new URL(file.path, import.meta.url));
 }
 const catalog = JSON.parse(staticFiles.get('/data/catalog.json').body);
+for (const person of catalog.people) {
+  const asset = person.photo?.asset;
+  if (!asset || !/^\.\/assets\/[a-z0-9-]+\.(jpg|png)$/.test(asset)) continue;
+  staticFiles.set(asset.slice(1), {
+    type: asset.endsWith('.png') ? 'image/png' : 'image/jpeg',
+    body: await readFile(new URL('.' + asset, import.meta.url))
+  });
+}
 
 function send(response, status, type, body) {
   response.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
@@ -26,7 +34,7 @@ const server = http.createServer((request, response) => {
   const file = staticFiles.get(url.pathname);
   if (file) return send(response, 200, file.type, file.body);
   if (url.pathname === '/api/officeholders') {
-    const date = url.searchParams.get('date');
+    const date = url.searchParams.get('date') || catalog.asOf;
     if (!isDate(date)) {
       return send(response, 400, json, JSON.stringify({ error: '조회 날짜를 확인해 주세요.' }));
     }
