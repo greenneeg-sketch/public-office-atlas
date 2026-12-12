@@ -528,6 +528,33 @@
       "title": "국가법령정보센터 · 공직선거법 제14조 임기 개시",
       "url": "https://www.law.go.kr/법령/공직선거법/제14조"
     },
+    "june2025Departures": {
+      "title": "제426회 국회 본회의 회의록 사본 · 6월 4일 의원직 종료 보고",
+      "url": "https://www.scribd.com/document/894925804",
+      "datedOn": "2025-06-05"
+    },
+    "june2026ElectionReport": {
+      "title": "대한민국 국회 · 제436회 본회의 6월 4일 당선인 통지 보고",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=56790&type=view",
+      "datedOn": "2026-06-05"
+    },
+    "leeAssemblyProfile": {
+      "title": "국회도서관 · 이재명 제22대 국회의원 기록",
+      "url": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899870"
+    },
+    "leePresidentialElection": {
+      "title": "대한민국 정책브리핑 · 6월 4일 대통령 당선 결정과 임기 개시",
+      "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148943945",
+      "datedOn": "2025-06-04"
+    },
+    "kangAssemblyProfile": {
+      "title": "국회도서관 · 강훈식 제22대 국회의원 기록",
+      "url": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899586"
+    },
+    "kangDeparture": {
+      "title": "참여연대 열려라국회 · 강훈식 아산을 임기와 6월 4일 사직",
+      "url": "https://watch.peoplepower21.org/Member?member_seq=1005"
+    },
     "speaker": {
       "title": "국회도서관 · 조정식 국회의장 선출과 당적 이탈",
       "url": "https://nsp.nanet.go.kr/trend/latest/detail.do?latestTrendControlNo=TREN0000004141&listChk=list"
@@ -609,6 +636,38 @@
   },
   "people": [
     {
+      "id": "lee-jae-myung",
+      "name": "이재명",
+      "profileUrl": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899870",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Lee_Jae-myung%27s_Portrait_%282024.2%29.jpg",
+        "credit": "대한민국 국회 · 위키미디어 공용",
+        "capturedOn": "2024-02-01",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": {
+          "title": "대한민국 국회 · 이재명 사진 및 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Lee_Jae-myung%27s_Portrait_(2024.2).jpg"
+        }
+      }
+    },
+    {
+      "id": "kang-hoon-sik",
+      "name": "강훈식",
+      "profileUrl": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899586",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Kang_Hoon-sik_20260609.jpg",
+        "credit": "대한민국 국회 · 위키미디어 공용",
+        "capturedOn": "2026-06-09",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": {
+          "title": "대한민국 국회 · 강훈식 사진 및 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Kang_Hoon-sik_20260609.jpg"
+        }
+      }
+    },
+    {
       "id": "former-22-3OQ8273H",
       "name": "양문석",
       "profileUrl": "https://ampos.nanet.go.kr/activityCongressDetail.do?congress_no=G1899951",
@@ -629,9 +688,43 @@
       "endsBefore": "2026-06-04",
       "reason": "전임 의원의 의원직 상실",
       "sourceIds": ["yangCourt", "yangDeparture", "nec", "ansanByElection", "byElectionTerm"]
+    },
+    {
+      "district": "인천 계양구을",
+      "startsOn": "2025-06-04",
+      "endsBefore": "2026-06-04",
+      "reason": "이재명 대통령 당선으로 의원 재임 종료",
+      "sourceIds": ["leePresidentialElection", "june2025Departures", "nec", "june2026ElectionReport", "byElectionTerm"]
+    },
+    {
+      "district": "충남 아산시을",
+      "startsOn": "2025-06-04",
+      "endsBefore": "2026-06-04",
+      "reason": "강훈식 의원 사직",
+      "sourceIds": ["june2025Departures", "kangDeparture", "nec", "june2026ElectionReport", "byElectionTerm"]
     }
   ],
   "memberships": [
+    {
+      "memberId": "lee-jae-myung",
+      "name": "이재명",
+      "party": "더불어민주당",
+      "district": "인천 계양구을",
+      "label": "2025-06-04 대통령 당선으로 의원 재임 종료",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2025-06-04",
+      "sourceIds": ["leeAssemblyProfile", "assembly22Term", "leePresidentialElection", "june2025Departures"]
+    },
+    {
+      "memberId": "kang-hoon-sik",
+      "name": "강훈식",
+      "party": "더불어민주당",
+      "district": "충남 아산시을",
+      "label": "2025-06-04 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2025-06-04",
+      "sourceIds": ["kangAssemblyProfile", "assembly22Term", "june2025Departures", "kangDeparture"]
+    },
     {
       "memberId": "former-22-3OQ8273H",
       "name": "양문석",
@@ -684,11 +777,12 @@
       "name": "김남준",
       "party": "더불어민주당",
       "district": "인천 계양구을",
-      "label": "6·3 재·보궐선거 당선",
+      "label": "6·3 보궐선거 당선으로 2026-06-04 재임 시작",
       "startsOn": "2026-06-04",
       "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "nec",
+        "june2026ElectionReport",
         "winners",
         "roster"
       ]
@@ -838,11 +932,12 @@
       "name": "전은수",
       "party": "더불어민주당",
       "district": "충남 아산시을",
-      "label": "6·3 재·보궐선거 당선",
+      "label": "6·3 보궐선거 당선으로 2026-06-04 재임 시작",
       "startsOn": "2026-06-04",
       "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "nec",
+        "june2026ElectionReport",
         "winners",
         "roster"
       ]

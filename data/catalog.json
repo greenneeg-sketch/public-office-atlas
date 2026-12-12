@@ -701,6 +701,7 @@
     {
       "id": "lee-jae-myung",
       "name": "이재명",
+      "assemblyMemberId": "lee-jae-myung",
       "photo": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/President_Lee_Jae_Myung_20260306.jpg",
         "sourceId": "lee-jae-myung-photo",

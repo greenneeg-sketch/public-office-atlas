@@ -94,3 +94,38 @@ test('안산갑 lookup returns predecessor, vacancy, and successor at the date b
   assert.match(next, /2026-06-04 재임 시작/);
   assert.ok(next.includes(roster.history.sources.nec.url));
 });
+
+test('계양을 and 아산을 show the two separate June 4 vacancies and their successors', () => {
+  for (const [q, previous, next] of [['계양을', '이재명', '김남준'], ['아산을', '강훈식', '전은수']]) {
+    const before = api.search({ q, date: '2025-06-03' });
+    assert.deepEqual(before.data.map(person => person.name), [previous]);
+    const [person] = before.data;
+    assert.ok(person.photo.capturedOn);
+    assert.equal(person.membership.term.endsBefore, '2025-06-04');
+    for (const date of ['2025-06-04', '2026-06-03']) {
+      const { data, meta } = api.search({ q, date });
+      assert.equal(data.length, 0);
+      assert.equal(meta.assemblyVacancies.length, 1);
+      assert.equal(meta.assemblyVacancies[0].startsOn, '2025-06-04');
+      assert.equal(meta.assemblyVacancies[0].endsBefore, '2026-06-04');
+    }
+    for (const date of ['2026-06-04', '']) {
+      const after = api.search({ q, date });
+      assert.deepEqual(after.data.map(person => person.name), [next]);
+      assert.equal(after.meta.assemblyVacancies.length, 0);
+      assert.ok(after.data[0].membership.sources.some(source => source.url === roster.history.sources.june2026ElectionReport.url));
+    }
+  }
+});
+
+test('the presidency and the previous Assembly seat share one identity at the handover', () => {
+  const id = 'lee-jae-myung';
+  const before = api.search({ id, date: '2025-06-03' });
+  const after = api.search({ id, date: '2025-06-04' });
+  assert.equal(before.data.length, 1);
+  assert.equal(after.data.length, 1);
+  assert.equal(before.data[0].membership.district, '인천 계양구을');
+  assert.equal(before.data[0].photo.capturedOn, '2024-02-01');
+  assert.equal(after.data[0].membership, null);
+  assert.ok(after.data[0].roles.some(role => role.id === 'president'));
+});

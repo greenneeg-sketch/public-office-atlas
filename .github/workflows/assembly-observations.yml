@@ -9,6 +9,7 @@ on:
       - '.github/workflows/assembly-observations.yml'
       - 'scripts/*assembly*.js'
       - 'data/assembly-members.json'
+      - 'data/catalog.json'
       - 'src/assembly-members.js'
       - 'src/people-api.js'
       - 'src/editing-record.js'

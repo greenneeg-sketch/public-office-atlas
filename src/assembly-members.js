@@ -10,7 +10,8 @@ export function districtSearchText(district) {
 }
 
 export function assemblyLookupUrl(query, date) {
-  const params = new URLSearchParams({ scope: 'assembly', q: query, date });
+  const params = new URLSearchParams({ scope: 'assembly', q: query });
+  if (date) params.set('date', date);
   return `./?${params}#assembly-members`;
 }
 
@@ -122,6 +123,13 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   const region = root.querySelector('#assembly-region');
   const district = root.querySelector('#assembly-district');
   const note = root.querySelector('#assembly-members-note');
+  const historyIndex = element('details', '', null, 'district-history-index');
+  const historyDistricts = [...new Set((snapshot?.history?.vacancies ?? []).map(record => record.district))]
+    .sort((a, b) => a.localeCompare(b, 'ko'));
+  element('summary', `재임·공석 이력이 있는 지역구 (${historyDistricts.length})`, historyIndex);
+  const historyList = element('ul', '', historyIndex);
+  const historyLinks = historyDistricts.map(name => element('a', name, element('li', '', historyList)));
+  note.before(historyIndex);
   const vacancyResults = element('div', '', null);
   note.after(vacancyResults);
   const leadership = root.querySelector('#assembly-party-leadership');
@@ -211,6 +219,8 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   function refresh() {
     const { query, date, latest, assemblyOnly } = view;
     dated = assemblyOn(snapshot, date, latest);
+    historyIndex.hidden = !assemblyOnly || Boolean(query) || !historyLinks.length;
+    for (const link of historyLinks) link.href = assemblyLookupUrl(link.textContent, latest ? '' : dated.date);
     const terms = query.toLowerCase().trim().split(/\s+/u).filter(Boolean);
     const includesQuery = (...values) => {
       const searchable = values.join(' ').toLowerCase();

@@ -127,6 +127,10 @@ img.member-portrait { object-fit: cover; }
 .member-tools { display: grid; gap: .8rem; }
 .member-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
 .member-filters select { font-size: .88rem; }
+.district-history-index { margin-top: .65rem; font-size: .88rem; }
+.district-history-index summary { min-height: 44px; padding: .63rem 0; cursor: pointer; font-weight: 650; }
+.district-history-index ul { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+.district-history-index a { display: inline-block; padding: .55rem 0; }
 #assembly-members-note { margin: .7rem 0; }
 .member-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: .4rem; }
 .member-card { height: 100%; min-height: 73px; border-color: var(--line); }
