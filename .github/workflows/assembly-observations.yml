@@ -1,0 +1,78 @@
+name: 국회의원 명부 대조
+on:
+  schedule:
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/assembly-observations.yml'
+      - 'scripts/*assembly*.js'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: assembly-observations
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      ARCHIVE_REF: refs/heads/assembly-observations
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify comparison rules
+        run: node --test scripts/assembly-observations.test.js
+      - name: Open archive branch
+        id: archive
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/assembly-archive"
+          if git ls-remote --exit-code --heads origin "$ARCHIVE_REF" >/dev/null; then
+            git fetch --no-tags origin "$ARCHIVE_REF"
+            git worktree add --detach "$archive" FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git worktree add --detach "$archive" HEAD
+            git -C "$archive" switch --orphan assembly-observations
+          fi
+          echo "path=$archive" >> "$GITHUB_OUTPUT"
+      - name: Check public rosters
+        id: compare
+        shell: bash
+        env:
+          ARCHIVE_PATH: ${{ steps.archive.outputs.path }}
+        run: |
+          set +e
+          node scripts/check-assembly-roster.js --archive "$ARCHIVE_PATH" --report "$RUNNER_TEMP/assembly-report"
+          status=$?
+          set -e
+          if [ -f "$RUNNER_TEMP/assembly-report/summary.md" ]; then
+            cat "$RUNNER_TEMP/assembly-report/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$status"
+      - name: Save matching observations to the archive branch
+        if: steps.compare.outcome == 'success'
+        env:
+          ARCHIVE_PATH: ${{ steps.archive.outputs.path }}
+        run: |
+          if [ -z "$(git -C "$ARCHIVE_PATH" status --porcelain)" ]; then exit 0; fi
+          git -C "$ARCHIVE_PATH" add -- observations
+          git -C "$ARCHIVE_PATH" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Record cross-checked National Assembly roster'
+          git -C "$ARCHIVE_PATH" push origin "HEAD:$ARCHIVE_REF"
+      - name: Upload the comparison report
+        if: always() && steps.compare.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: assembly-roster-report
+          path: ${{ runner.temp }}/assembly-report/
+          retention-days: 30
+          if-no-files-found: error
