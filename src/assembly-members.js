@@ -65,6 +65,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   const leadershipTitle = root.querySelector('#assembly-party-leadership-title');
   const leadershipCards = root.querySelector('#assembly-party-leadership-cards');
   const cards = root.querySelector('#assembly-member-cards');
+  const empty = root.querySelector('#assembly-empty');
   const navigation = root.querySelector('#assembly-members-pagination');
   const previous = root.querySelector('#assembly-members-previous');
   const next = root.querySelector('#assembly-members-next');
@@ -112,10 +113,10 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     const details = element('span', '', button, 'member-card-details');
     if (leader) element('span', leader.title, details, 'member-role');
     element('strong', leader?.name ?? member.name, details);
-    const subtitle = member ? member.party + ' · ' + member.district : (dated.isCurrent ? '원외 인사' : leader.party);
-    element('span', subtitle, details, 'muted');
+    element('span', member?.party ?? (dated.isCurrent ? '원외 인사' : leader.party), details, 'muted');
+    if (member?.district) element('span', member.district, details, 'muted');
     const context = dated;
-    button.addEventListener('click', () => openMember(member, snapshot, leader, context, photo));
+    button.addEventListener('click', () => openMember(member, snapshot, leader, context, photo, button));
   }
 
   function renderPage() {
@@ -180,6 +181,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
         record.startsOn + ' ~ ' + record.lastVerifiedOn);
       if (ranges.length) note.append(' · 전체 명부 제공 기간 ' + ranges.join(', '));
     }
+    empty.hidden = hasResults || !snapshot;
     renderPage();
     return rosterCount || leaders.length;
   }
