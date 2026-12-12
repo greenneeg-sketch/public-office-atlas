@@ -632,6 +632,45 @@
     "peoplePowerFloor": {
       "title": "국민의힘 · 정점식 원내대표·임이자 정책위의장 보도자료",
       "url": "https://www.peoplepowerparty.kr/news/comment_view/BBSDD0001/117487"
+    },
+    "june2026Resignations": {
+      "title": "연합뉴스 · 지자체장 출마 의원 사직과 재보선 14곳",
+      "url": "https://www.yna.co.kr/view/AKR20260429088700001",
+      "datedOn": "2026-04-29"
+    },
+    "plenaryReport435": {
+      "title": "대한민국 국회 · 제435회 본회의 4월 30일 사직·궐원 통지 보고",
+      "url": "https://w3.assembly.go.kr/vod/main/player.do?menu=1&mc=10&ct1=22&ct2=435&ct3=01&no=659082",
+      "datedOn": "2026-05-07"
+    },
+    "shinCourt": {
+      "title": "연합뉴스 · 신영대 의원직 상실",
+      "url": "https://www.yna.co.kr/view/AKR20260108071951004",
+      "datedOn": "2026-01-08"
+    },
+    "leeByeongjinCourt": {
+      "title": "연합뉴스 · 이병진 의원 당선무효",
+      "url": "https://www.yna.co.kr/amp/view/AKR20260108063052004",
+      "datedOn": "2026-01-08"
+    },
+    "kimSangwookLeave": {
+      "title": "연합뉴스TV · 김상욱 국민의힘 탈당 선언",
+      "url": "https://m.yonhapnewstv.co.kr/news/AKR20250508110248905",
+      "datedOn": "2025-05-08"
+    },
+    "kimSangwookJoin": {
+      "title": "이데일리 · 김상욱 더불어민주당 공식 입당",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=01302166642170232&mediaCodeNo=257",
+      "datedOn": "2025-05-18"
+    },
+    "gangneungByElection": {
+      "title": "연합뉴스 · 강릉 보궐선거 예비후보 등록 시작",
+      "url": "https://www.yna.co.kr/view/AKR20261208139900062",
+      "datedOn": "2026-12-08"
+    },
+    "necByElectionSchedule": {
+      "title": "중앙선거관리위원회 · 재·보궐선거 실시사유 확정상황",
+      "url": "https://info.nec.go.kr/m/system/jsp_mobile.xhtml?page=etc/etc_byelection"
     }
   },
   "people": [
@@ -680,6 +719,144 @@
         }
       }
     }
+,
+    {
+      "id": "wi-seong-gon",
+      "name": "위성곤",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%EC%9C%84%EC%84%B1%EA%B3%A4_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90.jpg/500px-%EC%9C%84%EC%84%B1%EA%B3%A4_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90.jpg",
+        "credit": "KCTV제주방송 · 위키미디어 공용",
+        "rights": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": {
+          "title": "위키미디어 공용 · 위성곤 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%9C%84%EC%84%B1%EA%B3%A4_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90.jpg"
+        }
+      }
+    },
+    {
+      "id": "shin-yeong-dae",
+      "name": "신영대",
+      "profileUrl": "https://www.assembly.go.kr/members/22nd/SHINYEONGDAE"
+    },
+    {
+      "id": "kim-sang-wook",
+      "name": "김상욱",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Kim_Sang-wook_%28politician%29%2C_February_10%2C_2025.jpg",
+        "credit": "William Gallo · VOA · 위키미디어 공용",
+        "capturedOn": "2025-02-10",
+        "rights": "퍼블릭 도메인",
+        "source": {
+          "title": "위키미디어 공용 · 김상욱 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Kim_Sang-wook_(politician),_February_10,_2025.jpg"
+        }
+      }
+    },
+    {
+      "id": "lee-won-taeg",
+      "name": "이원택",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Lee_Won-taeg%27s_Portrait_%282026.5%29.png/500px-Lee_Won-taeg%27s_Portrait_%282026.5%29.png",
+        "credit": "델리민주 더불어민주당 · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": {
+          "title": "위키미디어 공용 · 이원택 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Lee_Won-taeg%27s_Portrait_(2026.5).png"
+        }
+      }
+    },
+    {
+      "id": "park-chan-dae",
+      "name": "박찬대",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Park_Chan-dae%27s_Portrait_%282024%29.jpg",
+        "credit": "대한민국 국회 · 위키미디어 공용",
+        "capturedOn": "2024-10-04",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": {
+          "title": "위키미디어 공용 · 박찬대 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Park_Chan-dae%27s_Portrait_(2024).jpg"
+        }
+      }
+    },
+    {
+      "id": "lee-byeong-jin",
+      "name": "이병진"
+    },
+    {
+      "id": "park-soo-hyun",
+      "name": "박수현",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Park_Soo-hyun_20170516.jpg/500px-Park_Soo-hyun_20170516.jpg",
+        "credit": "Korea.net · 위키미디어 공용",
+        "capturedOn": "2017-05-16",
+        "source": {
+          "title": "위키미디어 공용 · 박수현 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Park_Soo-hyun_20170516.jpg"
+        }
+      }
+    },
+    {
+      "id": "choo-mi-ae",
+      "name": "추미애",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Choo_Mi-ae%27s_Portrait_%282026.5%29.png",
+        "credit": "델리민주 더불어민주당 · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": {
+          "title": "위키미디어 공용 · 추미애 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Choo_Mi-ae%27s_Portrait_(2026.5).png"
+        }
+      }
+    },
+    {
+      "id": "choo-kyung-ho",
+      "name": "추경호",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/%EC%B6%94%EA%B2%BD%ED%98%B8_%EB%B6%80%EC%B4%9D%EB%A6%AC_%EC%98%88%EB%B0%A9_%EB%B0%9B%EC%95%84_001_%28cropped%29.jpg",
+        "credit": "대한민국 국회 · 위키미디어 공용",
+        "capturedOn": "2022-05-10",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": {
+          "title": "위키미디어 공용 · 추경호 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%B6%94%EA%B2%BD%ED%98%B8_%EB%B6%80%EC%B4%9D%EB%A6%AC_%EC%98%88%EB%B0%A9_%EB%B0%9B%EC%95%84_001_(cropped).jpg"
+        }
+      }
+    },
+    {
+      "id": "min-hyung-bae",
+      "name": "민형배",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Min_Hyung-bae%27s_Portrait_%282026.7.1%29.jpg/500px-Min_Hyung-bae%27s_Portrait_%282026.7.1%29.jpg",
+        "credit": "전남광주통합특별시 · 위키미디어 공용",
+        "capturedOn": "2026-07-01",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": {
+          "title": "위키미디어 공용 · 민형배 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Min_Hyung-bae%27s_Portrait_(2026.7.1).jpg"
+        }
+      }
+    },
+    {
+      "id": "chun-jae-soo",
+      "name": "전재수",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Chun_Jae-soo%27s_Portrait_%282026.5%29.png",
+        "credit": "델리민주 더불어민주당 · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": {
+          "title": "위키미디어 공용 · 전재수 사진과 이용 조건",
+          "url": "https://commons.wikimedia.org/wiki/File:Chun_Jae-soo%27s_Portrait_(2026.5).png"
+        }
+      }
+    }
   ],
   "vacancies": [
     {
@@ -702,6 +879,159 @@
       "endsBefore": "2026-06-04",
       "reason": "강훈식 의원 사직",
       "sourceIds": ["june2025Departures", "kangDeparture", "nec", "june2026ElectionReport", "byElectionTerm"]
+    }
+,
+    {
+      "district": "제주 서귀포시",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 제주특별자치도지사 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "전북 군산시김제시부안군갑",
+      "startsOn": "2026-01-08",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 당선무효로 의원직 상실",
+      "sourceIds": [
+        "shinCourt",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "전북 군산시김제시부안군을",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 전북특별자치도지사 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "인천 연수구갑",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 인천광역시장 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "경기 평택시을",
+      "startsOn": "2026-01-08",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 당선무효로 의원직 상실",
+      "sourceIds": [
+        "leeByeongjinCourt",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "충남 공주시부여군청양군",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 충청남도지사 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "경기 하남시갑",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 경기도지사 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "대구 달성군",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 대구광역시장 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "광주 광산구을",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 전남광주통합특별시장 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "부산 북구갑",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 부산광역시장 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "울산 남구갑",
+      "startsOn": "2026-04-30",
+      "endsBefore": "2026-06-04",
+      "reason": "전임 의원의 울산광역시장 출마 사직",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "district": "강원 강릉시",
+      "startsOn": "2026-07-16",
+      "lastVerifiedOn": "2026-12-12",
+      "reason": "권성동 의원직 상실 · 2027-04-07 보궐선거 예정",
+      "sourceIds": [
+        "kweonEnd",
+        "gangneungByElection",
+        "necByElectionSchedule"
+      ]
     }
   ],
   "memberships": [
@@ -994,6 +1324,214 @@
         "termLaw",
         "kweonEnd"
       ]
+    }
+,
+    {
+      "memberId": "wi-seong-gon",
+      "name": "위성곤",
+      "party": "더불어민주당",
+      "district": "제주 서귀포시",
+      "label": "제주특별자치도지사 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "shin-yeong-dae",
+      "name": "신영대",
+      "party": "더불어민주당",
+      "district": "전북 군산시김제시부안군갑",
+      "label": "2026-01-08 당선무효로 의원직 상실",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-01-08",
+      "sourceIds": [
+        "shinCourt",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "lee-won-taeg",
+      "name": "이원택",
+      "party": "더불어민주당",
+      "district": "전북 군산시김제시부안군을",
+      "label": "전북특별자치도지사 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "park-chan-dae",
+      "name": "박찬대",
+      "party": "더불어민주당",
+      "district": "인천 연수구갑",
+      "label": "인천광역시장 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "lee-byeong-jin",
+      "name": "이병진",
+      "party": "더불어민주당",
+      "district": "경기 평택시을",
+      "label": "2026-01-08 당선무효로 의원직 상실",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-01-08",
+      "sourceIds": [
+        "leeByeongjinCourt",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "park-soo-hyun",
+      "name": "박수현",
+      "party": "더불어민주당",
+      "district": "충남 공주시부여군청양군",
+      "label": "충청남도지사 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "choo-mi-ae",
+      "name": "추미애",
+      "party": "더불어민주당",
+      "district": "경기 하남시갑",
+      "label": "경기도지사 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "choo-kyung-ho",
+      "name": "추경호",
+      "party": "국민의힘",
+      "district": "대구 달성군",
+      "label": "대구광역시장 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "min-hyung-bae",
+      "name": "민형배",
+      "party": "더불어민주당",
+      "district": "광주 광산구을",
+      "label": "전남광주통합특별시장 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "chun-jae-soo",
+      "name": "전재수",
+      "party": "더불어민주당",
+      "district": "부산 북구갑",
+      "label": "부산광역시장 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "june2026Resignations",
+        "plenaryReport435",
+        "nec",
+        "winners",
+        "byElectionTerm"
+      ]
+    },
+    {
+      "memberId": "kim-sang-wook",
+      "name": "김상욱",
+      "party": "국민의힘",
+      "district": "울산 남구갑",
+      "startsOn": "2024-05-30",
+      "endsBefore": "2025-05-08",
+      "sourceIds": [
+        "kimSangwookLeave"
+      ]
+    },
+    {
+      "memberId": "kim-sang-wook",
+      "name": "김상욱",
+      "party": "무소속",
+      "district": "울산 남구갑",
+      "startsOn": "2025-05-08",
+      "endsBefore": "2025-05-18",
+      "sourceIds": [
+        "kimSangwookLeave",
+        "kimSangwookJoin"
+      ],
+      "partyChange": {
+        "label": "국민의힘 탈당",
+        "sourceIds": [
+          "kimSangwookLeave"
+        ]
+      }
+    },
+    {
+      "memberId": "kim-sang-wook",
+      "name": "김상욱",
+      "party": "더불어민주당",
+      "district": "울산 남구갑",
+      "label": "울산광역시장 출마를 위해 2026-04-30 의원직 사직",
+      "startsOn": "2025-05-18",
+      "endsBefore": "2026-04-30",
+      "sourceIds": [
+        "kimSangwookJoin",
+        "june2026Resignations",
+        "plenaryReport435"
+      ],
+      "partyChange": {
+        "label": "더불어민주당 입당",
+        "sourceIds": [
+          "kimSangwookJoin"
+        ]
+      }
     }
   ],
   "roles": [

@@ -178,8 +178,9 @@ export function createPeopleApi(catalog, roster, baseUrl) {
       const offset = (page - 1) * limit;
       const assemblyVacancies = id ? [] : assembly.vacancies.filter(record => normalize(q).split(/\s+/u)
         .every(token => compact(`국회 국회의원 공석 ${districtSearchText(record.district)}`).includes(compact(token))))
-        .map(({ district, startsOn, endsBefore, reason, sourceIds }) => ({
-          district, startsOn, endsBefore, reason, sources: historySources(roster, sourceIds)
+        .map(({ district, startsOn, endsBefore, lastVerifiedOn, reason, sourceIds }) => ({
+          district, startsOn, endsBefore: endsBefore ?? null, lastVerifiedOn: lastVerifiedOn ?? null,
+          reason, sources: historySources(roster, sourceIds)
         }));
       return {
         data: results.slice(offset, offset + limit).map(result => result.person),

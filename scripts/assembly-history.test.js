@@ -55,15 +55,17 @@ test('김종민 search uses the party on the selected day and keeps photo and so
 });
 
 test('reviewed vacancies connect the terms on either side without overlapping a member', () => {
-  for (const { district, startsOn, endsBefore, sourceIds } of roster.history.vacancies) {
-    assert.ok(isDate(startsOn) && isDate(endsBefore) && startsOn < endsBefore);
+  for (const { district, startsOn, endsBefore, lastVerifiedOn, sourceIds } of roster.history.vacancies) {
+    const through = endsBefore ?? lastVerifiedOn;
+    assert.ok(isDate(startsOn) && isDate(through) && startsOn <= through);
     assert.ok(sourceIds.length);
     for (const id of sourceIds) assert.equal(new URL(roster.history.sources[id].url).protocol, 'https:');
     const terms = roster.history.memberships.filter(record => record.district === district);
     assert.equal(terms.filter(record => record.endsBefore === startsOn).length, 1);
-    assert.equal(terms.filter(record => record.startsOn === endsBefore).length, 1);
+    if (endsBefore) assert.equal(terms.filter(record => record.startsOn === endsBefore).length, 1);
     const day = new Date(startsOn + 'T00:00:00Z');
-    for (; day.toISOString().slice(0, 10) < endsBefore; day.setUTCDate(day.getUTCDate() + 1)) {
+    for (; day.toISOString().slice(0, 10) <= through
+      && (!endsBefore || day.toISOString().slice(0, 10) < endsBefore); day.setUTCDate(day.getUTCDate() + 1)) {
       const result = assemblyOn(roster, day.toISOString().slice(0, 10), false);
       assert.equal(result.members.filter(member => member.district === district).length, 0);
       assert.equal(result.vacancies.filter(record => record.district === district).length, 1);
@@ -220,4 +222,50 @@ test('전반기 상임·특별위원장 lookup follows election, resignation, an
     ['예결위원장', '2025-06-01'], ['예결위원장', '2026-01-05'], ['예결위원장', '2026-03-11']]) {
     assert.equal(api.search({ q, date }).data.length, 0, `${q} ${date}`);
   }
+});
+
+test('June 2026 by-election districts connect predecessors, vacancies, and successors', () => {
+  const cases = [
+    ['서귀포', '위성곤', '2026-04-30', '김성범'],
+    ['군산시김제시부안군갑', '신영대', '2026-01-08', '김의겸'],
+    ['울산 남구갑', '김상욱', '2026-04-30', '김태규'],
+    ['군산시김제시부안군을', '이원택', '2026-04-30', '박지원'],
+    ['연수갑', '박찬대', '2026-04-30', '송영길'],
+    ['평택을', '이병진', '2026-01-08', '유의동'],
+    ['공주', '박수현', '2026-04-30', '윤용근'],
+    ['하남갑', '추미애', '2026-04-30', '이광재'],
+    ['달성군', '추경호', '2026-04-30', '이진숙'],
+    ['광산을', '민형배', '2026-04-30', '임문영'],
+    ['부산 북구갑', '전재수', '2026-04-30', '한동훈']
+  ];
+  const dayBefore = date => new Date(Date.parse(date + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
+  for (const [q, previous, vacancyStart, next] of cases) {
+    const before = api.search({ q, date: dayBefore(vacancyStart) });
+    assert.deepEqual(before.data.map(person => person.name), [previous], `${q} before`);
+    assert.equal(before.meta.assemblyVacancies.length, 0, `${q} before vacancy`);
+    for (const date of [vacancyStart, '2026-06-03']) {
+      const during = api.search({ q, date });
+      assert.equal(during.data.length, 0, `${q} ${date}`);
+      assert.equal(during.meta.assemblyVacancies.length, 1, `${q} ${date} vacancy`);
+      assert.equal(during.meta.assemblyVacancies[0].startsOn, vacancyStart);
+      assert.equal(during.meta.assemblyVacancies[0].endsBefore, '2026-06-04');
+    }
+    const after = api.search({ q, date: '2026-06-04' });
+    assert.deepEqual(after.data.map(person => person.name), [next], `${q} after`);
+  }
+  // 김상욱 party changes: 국민의힘 → 무소속 (2025-05-08) → 더불어민주당 (2025-05-18)
+  for (const [date, party] of [['2025-05-07', '국민의힘'], ['2025-05-08', '무소속'],
+    ['2025-05-17', '무소속'], ['2025-05-18', '더불어민주당'], ['2026-04-29', '더불어민주당']]) {
+    const [person] = api.search({ q: '김상욱', date }).data;
+    assert.equal(person.membership.party, party, `김상욱 ${date}`);
+    assert.ok(person.photo?.imageUrl, `김상욱 photo ${date}`);
+  }
+  // 강릉 vacancy is still open at the latest verified date
+  const gangneung = api.search({ q: '강릉', date: '2026-12-12' });
+  assert.equal(gangneung.data.length, 0);
+  assert.equal(gangneung.meta.assemblyVacancies.length, 1);
+  assert.equal(gangneung.meta.assemblyVacancies[0].startsOn, '2026-07-16');
+  assert.equal(gangneung.meta.assemblyVacancies[0].endsBefore, null);
+  assert.equal(gangneung.meta.assemblyVacancies[0].lastVerifiedOn, '2026-12-12');
+  assert.deepEqual(api.search({ q: '강릉', date: '2026-07-15' }).data.map(person => person.name), ['권성동']);
 });

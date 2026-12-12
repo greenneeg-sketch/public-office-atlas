@@ -195,7 +195,9 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     for (const record of vacancies) {
       const section = element('section', '', vacancyResults, 'evidence-block');
       element('h3', `${record.district} · 공석`, section);
-      element('p', `${record.startsOn}부터 ${record.endsBefore} 전까지 · ${record.reason}`, section, 'muted');
+      element('p', record.endsBefore
+        ? `${record.startsOn}부터 ${record.endsBefore} 전까지 · ${record.reason}`
+        : `${record.startsOn}부터 ${record.lastVerifiedOn}까지 공석 확인 · ${record.reason}`, section, 'muted');
       const sources = element('ul', '', section);
       for (const source of historySources(snapshot, record.sourceIds)) {
         element('a', source.title, element('li', '', sources)).href = source.url;
