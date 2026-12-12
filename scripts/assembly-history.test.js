@@ -146,3 +146,26 @@ test('법사위원장 lookup follows the Assembly decision dates and exports the
   }
   assert.equal(api.search({ q: '법사위원장', date: '2026-06-01' }).data.length, 0);
 });
+
+test('운영위원장 lookup follows election and resignation decision dates and exports the selected term', () => {
+  for (const [date, name] of [['2024-06-10', '박찬대'], ['2025-06-26', '박찬대'],
+    ['2025-06-27', '김병기'], ['2026-01-08', '김병기'],
+    ['2026-01-15', '한병도'], ['2026-05-29', '한병도'], ['2026-06-30', '한병도']]) {
+    const result = api.search({ q: '운영위원장', date });
+    assert.deepEqual(result.data.map(person => person.name), [name], date);
+    const record = createEditingRecord(api, { id: result.data[0].id, date, officeId: 'house-steering-chair' });
+    assert.ok(record.reference.sources.length, date);
+    assert.ok(record.photo?.imageUrl, date);
+    assert.ok(editingMemo(record).includes(name), date);
+    if (name === '박찬대') {
+      assert.equal(record.photo.capturedOn, '2024-10-04');
+      assert.match(editingMemo(record), /2025-06-27 본회의 사임 처리/);
+    }
+    if (name === '김병기') {
+      assert.match(editingMemo(record), /2026-01-09 의장 허가/);
+    }
+  }
+  for (const date of ['2024-06-09', '2026-01-09', '2026-01-14', '2026-06-01']) {
+    assert.equal(api.search({ q: '운영위원장', date }).data.length, 0, date);
+  }
+});

@@ -286,6 +286,7 @@
       "id": "house-steering-chair",
       "organizationId": "assembly-committees",
       "title": "국회운영위원장",
+      "showHistory": true,
       "parentId": null,
       "aliases": [
         "운영위",
@@ -699,6 +700,30 @@
     }
   ],
   "people": [
+    {
+      "id": "park-chan-dae",
+      "name": "박찬대",
+      "relatedSourceIds": [
+        "steering-chair-june-2024"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Park_Chan-dae%27s_Portrait_%282024%29.jpg",
+        "sourceId": "park-chan-dae-photo",
+        "credit": "대한민국 국회 · 위키미디어 공용",
+        "capturedOn": "2024-10-04",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "id": "kim-byung-kee",
+      "name": "김병기",
+      "photo": null,
+      "relatedSourceIds": [
+        "steering-chair-june-2025"
+      ],
+      "assemblyMemberId": "m032"
+    },
     {
       "id": "lee-choon-suk",
       "name": "이춘석",
@@ -1609,6 +1634,39 @@
     }
   ],
   "terms": [
+    {
+      "officeId": "house-steering-chair",
+      "personId": "park-chan-dae",
+      "startsOn": "2024-06-10",
+      "endsOn": "2025-06-26",
+      "sourceIds": [
+        "steering-chair-june-2024",
+        "steering-chair-june-2025"
+      ],
+      "label": "제22대 전반기 선출 · 2025-06-27 본회의 사임 처리"
+    },
+    {
+      "officeId": "house-steering-chair",
+      "personId": "kim-byung-kee",
+      "startsOn": "2025-06-27",
+      "endsOn": "2026-01-08",
+      "sourceIds": [
+        "steering-chair-june-2025",
+        "steering-chair-jan-2026-resignation"
+      ],
+      "label": "2026-01-08 사임서 제출 · 2026-01-09 의장 허가"
+    },
+    {
+      "officeId": "house-steering-chair",
+      "personId": "han-byung-do",
+      "startsOn": "2026-01-15",
+      "endsOn": "2026-05-29",
+      "sourceIds": [
+        "steering-chair-jan-2026-election",
+        "standing-chair-term"
+      ],
+      "label": "제22대 전반기 보궐선출"
+    },
     {
       "officeId": "legislation-judiciary-chair",
       "personId": "lee-choon-suk",
@@ -2697,6 +2755,42 @@
     }
   ],
   "sources": [
+    {
+      "id": "steering-chair-june-2024",
+      "kind": "article",
+      "title": "뉴스1 · 박찬대 운영위원장 등 11개 상임위원장 선출",
+      "url": "https://www.news1.kr/politics/assembly/5442826",
+      "datedOn": "2024-06-10"
+    },
+    {
+      "id": "steering-chair-june-2025",
+      "kind": "article",
+      "title": "뉴시스 · 박찬대 운영위원장 사임 및 김병기 선출",
+      "url": "https://mobile.newsis.com/view/NISX20250627_0003230391",
+      "datedOn": "2025-06-27"
+    },
+    {
+      "id": "steering-chair-jan-2026-resignation",
+      "kind": "official",
+      "title": "국회 의안정보시스템 · 국회운영위원장(김병기) 사임의 건",
+      "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2P6R0C1Q0N8T1S7I4G1E0G5P3M7J4",
+      "datedOn": "2026-01-09",
+      "note": "의안번호 2215927. 2026년 1월 8일 사임서가 제출되고 1월 9일 의장 허가로 원안 가결됐습니다."
+    },
+    {
+      "id": "steering-chair-jan-2026-election",
+      "kind": "official",
+      "title": "국회회의록 · 제431회 제1차 본회의 한병도 운영위원장 보궐선거",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=56171&type=view",
+      "datedOn": "2026-01-15"
+    },
+    {
+      "id": "park-chan-dae-photo",
+      "kind": "official",
+      "title": "대한민국 국회 · 박찬대 사진과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Chan-dae%27s_Portrait_(2024).jpg",
+      "datedOn": "2024-10-04"
+    },
     {
       "id": "law-chair-june-2025",
       "kind": "article",
