@@ -743,228 +743,318 @@
       "personId": "han-byung-do",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "house-steering-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "house-steering-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "house-steering-chair-meeting-minutes",
+        "house-steering-chair-meeting-index",
+        "house-steering-directory"
+      ]
     },
     {
       "officeId": "legislation-judiciary-chair",
       "personId": "seo-young-kyo",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "legislation-judiciary-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "legislation-judiciary-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "legislation-judiciary-chair-meeting-minutes",
+        "legislation-judiciary-chair-meeting-index",
+        "legislation-judiciary-directory"
+      ]
     },
     {
       "officeId": "national-policy-chair",
       "personId": "you-dong-soo",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "national-policy-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "national-policy-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "national-policy-chair-meeting-minutes",
+        "national-policy-chair-meeting-index",
+        "national-policy-directory"
+      ]
     },
     {
       "officeId": "finance-planning-chair",
       "personId": "jo-seung-rae",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "finance-planning-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "finance-planning-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "finance-planning-chair-meeting-minutes",
+        "finance-planning-chair-meeting-index",
+        "finance-planning-directory"
+      ]
     },
     {
       "officeId": "education-chair",
       "personId": "kim-hee-jung",
       "startsOn": "2026-07-23",
       "endsOn": null,
-      "lastVerifiedOn": "2026-07-23",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-july-sittings",
         "assembly-july-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "education-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "education-chair-meeting-minutes",
+        "education-chair-meeting-index"
+      ]
     },
     {
       "officeId": "science-ict-chair",
       "personId": "song-ki-heon",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "science-ict-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "science-ict-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "science-ict-chair-meeting-minutes",
+        "science-ict-chair-meeting-index",
+        "science-ict-directory"
+      ]
     },
     {
       "officeId": "foreign-affairs-chair",
       "personId": "song-seok-jun",
       "startsOn": "2026-07-23",
       "endsOn": null,
-      "lastVerifiedOn": "2026-07-23",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-july-sittings",
-        "assembly-july-election",
-        "foreign-affairs-directory"
+        "assembly-july-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "foreign-affairs-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "foreign-affairs-chair-meeting-minutes",
+        "foreign-affairs-chair-meeting-index",
+        "foreign-affairs-directory"
+      ]
     },
     {
       "officeId": "defense-chair",
       "personId": "jin-sung-joon",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "defense-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "defense-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "defense-chair-meeting-minutes",
+        "defense-chair-meeting-index",
+        "defense-directory"
+      ]
     },
     {
       "officeId": "public-administration-chair",
       "personId": "kim-young-jin",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "public-administration-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "public-administration-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "public-administration-chair-meeting-minutes",
+        "public-administration-chair-meeting-index",
+        "public-administration-directory"
+      ]
     },
     {
       "officeId": "culture-tourism-chair",
       "personId": "lee-jae-jung",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
-        "assembly-june-election",
-        "culture-tourism-directory"
+        "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "culture-tourism-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "culture-tourism-chair-meeting-minutes",
+        "culture-tourism-chair-meeting-index",
+        "culture-tourism-directory"
+      ]
     },
     {
       "officeId": "agriculture-oceans-chair",
       "personId": "seo-sam-seok",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
         "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "agriculture-oceans-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "agriculture-oceans-chair-meeting-minutes",
+        "agriculture-oceans-chair-meeting-index"
+      ]
     },
     {
       "officeId": "trade-smes-chair",
       "personId": "kim-sung-won",
       "startsOn": "2026-07-23",
       "endsOn": null,
-      "lastVerifiedOn": "2026-07-23",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-july-sittings",
         "assembly-july-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "trade-smes-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "trade-smes-chair-meeting-minutes",
+        "trade-smes-chair-meeting-index"
+      ]
     },
     {
       "officeId": "health-welfare-chair",
       "personId": "lee-man-hee",
       "startsOn": "2026-07-23",
       "endsOn": null,
-      "lastVerifiedOn": "2026-07-23",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-july-sittings",
         "assembly-july-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "health-welfare-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "health-welfare-chair-meeting-minutes",
+        "health-welfare-chair-meeting-index"
+      ]
     },
     {
       "officeId": "climate-labor-chair",
       "personId": "kim-jung-ho",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
         "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "climate-labor-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "climate-labor-chair-meeting-minutes",
+        "climate-labor-chair-meeting-index"
+      ]
     },
     {
       "officeId": "land-transport-chair",
       "personId": "yoo-eui-dong",
       "startsOn": "2026-07-23",
       "endsOn": null,
-      "lastVerifiedOn": "2026-07-23",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-july-sittings",
-        "assembly-july-election",
-        "land-transport-directory"
+        "assembly-july-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "land-transport-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "land-transport-chair-meeting-minutes",
+        "land-transport-chair-meeting-index",
+        "land-transport-directory"
+      ]
     },
     {
       "officeId": "intelligence-chair",
       "personId": "lee-yang-soo",
       "startsOn": "2026-07-23",
       "endsOn": null,
-      "lastVerifiedOn": "2026-07-23",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-july-sittings",
-        "assembly-july-election",
-        "intelligence-directory"
+        "assembly-july-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "intelligence-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "intelligence-chair-meeting-minutes",
+        "intelligence-chair-meeting-index",
+        "intelligence-directory"
+      ]
     },
     {
       "officeId": "gender-family-chair",
       "personId": "kim-jung-jae",
       "startsOn": "2026-07-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-07-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-july-sittings",
-        "assembly-july-final-election",
-        "gender-family-directory"
+        "assembly-july-final-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "gender-family-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "gender-family-chair-meeting-minutes",
+        "gender-family-chair-meeting-index",
+        "gender-family-directory"
+      ]
     },
     {
       "officeId": "budget-accounts-chair",
       "personId": "lee-kwang-jae",
       "startsOn": "2026-06-30",
       "endsOn": null,
-      "lastVerifiedOn": "2026-06-30",
+      "lastVerifiedOn": "2026-12-12",
       "sourceIds": [
         "assembly-june-sitting",
         "assembly-june-election"
       ],
-      "electionOnly": true
+      "verificationSourceIds": [
+        "budget-accounts-chair-current-roster",
+        "assembly-committee-roster-cross-check",
+        "budget-accounts-chair-meeting-minutes",
+        "budget-accounts-chair-meeting-index"
+      ]
     }
   ],
   "sources": [
@@ -1338,6 +1428,445 @@
       "title": "국회도서관 · 성평등가족위원회",
       "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22040",
       "note": "국회도서관 국회의원 정책자료의 성평등가족위원회 상세 페이지입니다."
+    },
+    {
+      "id": "assembly-committee-roster-cross-check",
+      "kind": "reference",
+      "title": "국회 DALKAK · 위원회별 위원장 명부 대조",
+      "url": "https://congress.dalkak.kr/",
+      "note": "공개 위원회 명부에 기재된 위원장 이름을 대조한 출처입니다."
+    },
+    {
+      "id": "house-steering-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 국회운영위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EA%B5%AD%ED%9A%8C%EC%9A%B4%EC%98%81%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 한병도 위원장으로 표시됩니다."
+    },
+    {
+      "id": "house-steering-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 국회운영위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57851&type=view",
+      "datedOn": "2026-11-26",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "house-steering-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 국회운영위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57851/",
+      "datedOn": "2026-11-26",
+      "note": "한병도 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "legislation-judiciary-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 법제사법위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EB%B2%95%EC%A0%9C%EC%82%AC%EB%B2%95%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 서영교 위원장으로 표시됩니다."
+    },
+    {
+      "id": "legislation-judiciary-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 법제사법위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57857&type=view",
+      "datedOn": "2026-11-27",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "legislation-judiciary-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 법제사법위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57857/",
+      "datedOn": "2026-11-27",
+      "note": "서영교 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "national-policy-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 정무위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EC%A0%95%EB%AC%B4%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 유동수 위원장으로 표시됩니다."
+    },
+    {
+      "id": "national-policy-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 정무위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57820&type=view",
+      "datedOn": "2026-12-03",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "national-policy-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 정무위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57820/",
+      "datedOn": "2026-12-03",
+      "note": "유동수 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "finance-planning-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 재정경제기획위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EC%9E%AC%EC%A0%95%EA%B2%BD%EC%A0%9C%EA%B8%B0%ED%9A%8D%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 조승래 위원장으로 표시됩니다."
+    },
+    {
+      "id": "finance-planning-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 재정경제기획위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57817&type=view",
+      "datedOn": "2026-11-30",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "finance-planning-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 재정경제기획위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57817/",
+      "datedOn": "2026-11-30",
+      "note": "조승래 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "education-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 교육위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EA%B5%90%EC%9C%A1%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 김희정 위원장으로 표시됩니다."
+    },
+    {
+      "id": "education-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 교육위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57824&type=view",
+      "datedOn": "2026-12-02",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "education-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 교육위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57824/",
+      "datedOn": "2026-12-02",
+      "note": "김희정 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "science-ict-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 과학기술정보방송통신위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A0%95%EB%B3%B4%EB%B0%A9%EC%86%A1%ED%86%B5%EC%8B%A0%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 송기헌 위원장으로 표시됩니다."
+    },
+    {
+      "id": "science-ict-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 과학기술정보방송통신위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57822&type=view",
+      "datedOn": "2026-12-02",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "science-ict-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 과학기술정보방송통신위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57822/",
+      "datedOn": "2026-12-02",
+      "note": "송기헌 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "foreign-affairs-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 외교통일위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EC%99%B8%EA%B5%90%ED%86%B5%EC%9D%BC%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 송석준 위원장으로 표시됩니다."
+    },
+    {
+      "id": "foreign-affairs-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 외교통일위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57868&type=view",
+      "datedOn": "2026-12-03",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "foreign-affairs-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 외교통일위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57868/",
+      "datedOn": "2026-12-03",
+      "note": "송석준 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "defense-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 국방위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EA%B5%AD%EB%B0%A9%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 진성준 위원장으로 표시됩니다."
+    },
+    {
+      "id": "defense-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 국방위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57814&type=view",
+      "datedOn": "2026-11-26",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "defense-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 국방위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57814/",
+      "datedOn": "2026-11-26",
+      "note": "진성준 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "public-administration-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 행정안전위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%ED%96%89%EC%A0%95%EC%95%88%EC%A0%84%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 김영진 위원장으로 표시됩니다."
+    },
+    {
+      "id": "public-administration-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 행정안전위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57821&type=view",
+      "datedOn": "2026-12-02",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "public-administration-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 행정안전위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57821/",
+      "datedOn": "2026-12-02",
+      "note": "김영진 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "culture-tourism-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 문화체육관광위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EB%AC%B8%ED%99%94%EC%B2%B4%EC%9C%A1%EA%B4%80%EA%B4%91%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 이재정 위원장으로 표시됩니다."
+    },
+    {
+      "id": "culture-tourism-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 문화체육관광위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57734&type=view",
+      "datedOn": "2026-11-11",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "culture-tourism-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 문화체육관광위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57734/",
+      "datedOn": "2026-11-11",
+      "note": "이재정 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "agriculture-oceans-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 농림축산식품해양수산위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EB%86%8D%EB%A6%BC%EC%B6%95%EC%82%B0%EC%8B%9D%ED%92%88%ED%95%B4%EC%96%91%EC%88%98%EC%82%B0%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 서삼석 위원장으로 표시됩니다."
+    },
+    {
+      "id": "agriculture-oceans-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 농림축산식품해양수산위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57706&type=view",
+      "datedOn": "2026-11-11",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "agriculture-oceans-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 농림축산식품해양수산위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57706/",
+      "datedOn": "2026-11-11",
+      "note": "서삼석 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "trade-smes-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 산업통상자원중소벤처기업위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EC%82%B0%EC%97%85%ED%86%B5%EC%83%81%EC%9E%90%EC%9B%90%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 김성원 위원장으로 표시됩니다."
+    },
+    {
+      "id": "trade-smes-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 산업통상자원중소벤처기업위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57815&type=view",
+      "datedOn": "2026-11-26",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "trade-smes-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 산업통상자원중소벤처기업위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57815/",
+      "datedOn": "2026-11-26",
+      "note": "김성원 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "health-welfare-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 보건복지위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EB%B3%B4%EA%B1%B4%EB%B3%B5%EC%A7%80%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 이만희 위원장으로 표시됩니다."
+    },
+    {
+      "id": "health-welfare-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 보건복지위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57741&type=view",
+      "datedOn": "2026-11-13",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "health-welfare-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 보건복지위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57741/",
+      "datedOn": "2026-11-13",
+      "note": "이만희 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "climate-labor-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 기후에너지환경노동위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EA%B8%B0%ED%9B%84%EC%97%90%EB%84%88%EC%A7%80%ED%99%98%EA%B2%BD%EB%85%B8%EB%8F%99%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 김정호 위원장으로 표시됩니다."
+    },
+    {
+      "id": "climate-labor-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 기후에너지환경노동위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57806&type=view",
+      "datedOn": "2026-11-30",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "climate-labor-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 기후에너지환경노동위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57806/",
+      "datedOn": "2026-11-30",
+      "note": "김정호 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "land-transport-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 국토교통위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 유의동 위원장으로 표시됩니다."
+    },
+    {
+      "id": "land-transport-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 국토교통위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57826&type=view",
+      "datedOn": "2026-12-03",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "land-transport-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 국토교통위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57826/",
+      "datedOn": "2026-12-03",
+      "note": "유의동 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "intelligence-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 정보위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EC%A0%95%EB%B3%B4%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 이양수 위원장으로 표시됩니다."
+    },
+    {
+      "id": "intelligence-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 정보위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57861&type=view",
+      "datedOn": "2026-12-01",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "intelligence-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 정보위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57861/",
+      "datedOn": "2026-12-01",
+      "note": "이양수 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "gender-family-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 성평등가족위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EC%84%B1%ED%8F%89%EB%93%B1%EA%B0%80%EC%A1%B1%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 김정재 위원장으로 표시됩니다."
+    },
+    {
+      "id": "gender-family-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 성평등가족위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57862&type=view",
+      "datedOn": "2026-12-02",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "gender-family-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 성평등가족위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57862/",
+      "datedOn": "2026-12-02",
+      "note": "김정재 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "budget-accounts-chair-current-roster",
+      "kind": "reference",
+      "title": "이글아이 · 예산결산특별위원회 위원장 명부",
+      "url": "https://korean-eyes.com/committee/%EC%98%88%EC%82%B0%EA%B2%B0%EC%82%B0%ED%8A%B9%EB%B3%84%EC%9C%84%EC%9B%90%ED%9A%8C",
+      "datedOn": "2026-12-12",
+      "note": "국회사무처 공개 자료를 집계한 위원회 명부에서 이광재 위원장으로 표시됩니다."
+    },
+    {
+      "id": "budget-accounts-chair-meeting-minutes",
+      "kind": "official",
+      "title": "국회회의록 · 예산결산특별위원회 전체회의 원문",
+      "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=57865&type=view",
+      "datedOn": "2026-12-02",
+      "note": "공개 회의록의 발언자 직책과 이름을 확인할 수 있습니다."
+    },
+    {
+      "id": "budget-accounts-chair-meeting-index",
+      "kind": "reference",
+      "title": "국회 한 장 · 예산결산특별위원회 회의록 발언자",
+      "url": "https://assembly.datapopcorn.ai/minutes/57865/",
+      "datedOn": "2026-12-02",
+      "note": "이광재 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
     }
   ]
 }

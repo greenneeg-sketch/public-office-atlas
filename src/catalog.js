@@ -32,6 +32,7 @@ export function officeholdersOn(catalog, date) {
           lastVerifiedOn: term.lastVerifiedOn,
           electionOnly: term.electionOnly ?? false,
           sources: resolveSources(term.sourceIds),
+          verificationSources: resolveSources(term.verificationSourceIds ?? []),
           status: status && {
             label: status.label,
             startsOn: status.startsOn,
