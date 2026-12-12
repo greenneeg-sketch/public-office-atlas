@@ -452,7 +452,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m245"
     },
     {
       "id": "seo-young-kyo",
@@ -460,7 +461,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m117"
     },
     {
       "id": "you-dong-soo",
@@ -468,7 +470,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m146"
     },
     {
       "id": "jo-seung-rae",
@@ -483,7 +486,8 @@
       },
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m223"
     },
     {
       "id": "kim-hee-jung",
@@ -491,7 +495,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-july-election"
-      ]
+      ],
+      "assemblyMemberId": "m070"
     },
     {
       "id": "song-ki-heon",
@@ -499,7 +504,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m125"
     },
     {
       "id": "song-seok-jun",
@@ -507,7 +513,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-july-election"
-      ]
+      ],
+      "assemblyMemberId": "m126"
     },
     {
       "id": "jin-sung-joon",
@@ -515,7 +522,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m234"
     },
     {
       "id": "kim-young-jin",
@@ -523,7 +531,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m044"
     },
     {
       "id": "lee-jae-jung",
@@ -531,7 +540,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m183"
     },
     {
       "id": "seo-sam-seok",
@@ -539,7 +549,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m116"
     },
     {
       "id": "kim-sung-won",
@@ -547,7 +558,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-july-election"
-      ]
+      ],
+      "assemblyMemberId": "m038"
     },
     {
       "id": "lee-man-hee",
@@ -555,7 +567,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-july-election"
-      ]
+      ],
+      "assemblyMemberId": "m167"
     },
     {
       "id": "kim-jung-ho",
@@ -563,7 +576,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m057"
     },
     {
       "id": "yoo-eui-dong",
@@ -571,7 +585,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-july-election"
-      ]
+      ],
+      "assemblyMemberId": "m149"
     },
     {
       "id": "lee-yang-soo",
@@ -579,7 +594,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-july-election"
-      ]
+      ],
+      "assemblyMemberId": "m174"
     },
     {
       "id": "kim-jung-jae",
@@ -587,7 +603,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-july-final-election"
-      ]
+      ],
+      "assemblyMemberId": "m056"
     },
     {
       "id": "lee-kwang-jae",
@@ -595,7 +612,8 @@
       "photo": null,
       "relatedSourceIds": [
         "assembly-june-election"
-      ]
+      ],
+      "assemblyMemberId": "m164"
     }
   ],
   "terms": [

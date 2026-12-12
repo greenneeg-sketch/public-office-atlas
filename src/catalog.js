@@ -21,6 +21,7 @@ export function officeholdersOn(catalog, date) {
       return {
         id: person.id,
         name: person.name,
+        assemblyMemberId: person.assemblyMemberId ?? null,
         photo: person.photo && {
           ...person.photo,
           source: sources.get(person.photo.sourceId) ?? null
