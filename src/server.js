@@ -10,7 +10,8 @@ const staticFiles = new Map([
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }],
-  ['/src/people-api.js', { path: './people-api.js', type: 'text/javascript; charset=utf-8' }]
+  ['/src/people-api.js', { path: './people-api.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/editing-record.js', { path: './editing-record.js', type: 'text/javascript; charset=utf-8' }]
 ]);
 for (const file of staticFiles.values()) {
   file.body = await readFile(new URL(file.path, import.meta.url));

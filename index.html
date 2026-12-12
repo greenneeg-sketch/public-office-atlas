@@ -71,6 +71,10 @@
     dialog form { display: flex; justify-content: flex-end; }
     dialog button { background: #eef4fa; border: 1px solid #a7b8c8; border-radius: .3rem; padding: .35rem .7rem; color: inherit; }
     dialog h2 { margin: .25rem 0; }
+    .editing-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; }
+    .editing-status:empty { display: none; }
+    .editing-memo { display: block; width: 100%; margin: .5rem 0; min-height: 8rem; font: inherit; }
+    .editing-memo[hidden] { display: none; }
     dl { display: grid; gap: .5rem 1rem; grid-template-columns: auto 1fr; }
     dt { font-weight: 650; }
     dd { margin: 0; }
@@ -129,6 +133,8 @@
   </dialog>
   <script type="module">
     import { isDate, officeholdersOn } from "./src/catalog.js";
+    import { assemblyPhoto, createPeopleApi } from "./src/people-api.js";
+    import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
     import { createAssemblyDirectory, element, historyForMember, historySources, memberPortrait } from "./src/assembly-members.js";
 
     const search = document.querySelector('#search');
@@ -147,6 +153,8 @@
     let directory;
     let assemblyDirectory;
     let assemblyRoster;
+    let peopleApi;
+    const siteBase = new URL('./', location.href);
 
     function image(photo, name, size, parent) {
       const img = element('img', '', parent);
@@ -180,9 +188,53 @@
       ];
     }
 
+    function addEditingActions(record) {
+      if (!record) return;
+      const actions = element('div', '', profile, 'editing-actions');
+      const copy = element('button', '편집 메모 복사', actions);
+      const download = element('button', '편집 자료 JSON 저장', actions);
+      copy.type = download.type = 'button';
+      const feedback = element('p', '', profile, 'muted editing-status');
+      feedback.setAttribute('role', 'status');
+      const memo = element('textarea', '', profile, 'editing-memo');
+      memo.setAttribute('aria-label', '편집 메모');
+      memo.readOnly = true;
+      memo.hidden = true;
+
+      copy.addEventListener('click', async () => {
+        const text = editingMemo(record);
+        try {
+          await navigator.clipboard.writeText(text);
+          memo.hidden = true;
+          feedback.textContent = '편집 메모를 복사했습니다.';
+        } catch {
+          feedback.textContent = '선택된 메모를 복사해 주세요.';
+          memo.value = text;
+          memo.hidden = false;
+          memo.focus();
+          memo.select();
+        }
+      });
+
+      download.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(record, null, 2) + '\n'], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = element('a', '', profile);
+        link.href = url;
+        link.download = editingFilename(record);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        feedback.textContent = '편집 자료 파일 저장을 요청했습니다.';
+      });
+    }
+
     function showPerson(person, office, organization, member) {
       profile.replaceChildren();
       element('h2', person.name, profile).id = 'person-name';
+      addEditingActions(createEditingRecord(peopleApi, {
+        id: person.id, date: directory.date, officeId: office.id
+      }));
       if (member && !person.photo) {
         profile.append(memberPortrait(member, assemblyRoster.portraitLayout, 'member-portrait member-portrait-large'));
         element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
@@ -248,6 +300,10 @@
     function showMember(member, snapshot, leader, context, photo) {
       profile.replaceChildren();
       element('h2', leader?.name ?? member.name, profile).id = 'person-name';
+      const id = member?.id ?? leader.memberId ?? `party:${leader.party}:${leader.name}`;
+      addEditingActions(createEditingRecord(peopleApi, {
+        id, date: context.date, partyRole: leader, photo: assemblyPhoto(photo, snapshot, siteBase)
+      }));
       if (photo?.portrait) {
         profile.append(memberPortrait(photo, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
         const credit = context.isCurrent ? '사진 대한민국 국회 · 제공 이글아이'
@@ -396,6 +452,7 @@
       if (!response.ok) throw new Error('목록 조회 실패');
       const catalog = await response.json();
       assemblyRoster = roster;
+      peopleApi = createPeopleApi(catalog, roster, siteBase);
       for (const member of roster?.members ?? []) assemblyMembersById.set(member.id, member);
       const maxDate = roster?.asOf > catalog.asOf ? roster.asOf : catalog.asOf;
       date.max = maxDate;

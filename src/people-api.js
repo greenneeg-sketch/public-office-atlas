@@ -43,7 +43,7 @@ function catalogPhoto(person, baseUrl) {
   };
 }
 
-function assemblyPhoto(member, roster, baseUrl) {
+export function assemblyPhoto(member, roster, baseUrl) {
   if (!member?.portrait) return null;
   const { asset, column, row } = member.portrait;
   const { columns, rows, cellWidth, cellHeight } = roster.portraitLayout;
@@ -80,8 +80,8 @@ function rank(person, q) {
 
 export function createPeopleApi(catalog, roster, baseUrl) {
   const organizations = new Map(catalog.organizations.map(org => [org.id, org]));
-  const portraits = new Map(roster.members.map(member => [member.id, member]));
-  const maxDate = [catalog.asOf, roster.asOf].sort().at(-1);
+  const portraits = new Map((roster?.members ?? []).map(member => [member.id, member]));
+  const maxDate = roster?.asOf > catalog.asOf ? roster.asOf : catalog.asOf;
 
   return {
     search({ q = '', id = '', date = '', page, limit } = {}) {
@@ -96,7 +96,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
       const officeDate = date || catalog.asOf;
       const assembly = assemblyOn(roster, date, !date);
       const people = new Map();
-      const memberships = new Map(assembly.memberships.map(record => [record.memberId, record]));
+      const memberships = new Map((assembly.memberships ?? []).map(record => [record.memberId, record]));
 
       function getPerson(id, name) {
         if (!people.has(id)) {
@@ -175,8 +175,8 @@ export function createPeopleApi(catalog, roster, baseUrl) {
         meta: {
           requestedDate: date || null,
           officesAsOf: catalog.asOf, officesDate: officeDate,
-          assemblyAsOf: roster.asOf, assemblyDate: assembly.date,
-          assemblyCoverage: assembly.isCurrent ? 'current' : assembly.archive ? 'archived' : 'partial',
+          assemblyAsOf: roster?.asOf ?? null, assemblyDate: assembly.date ?? null,
+          assemblyCoverage: !roster ? 'unavailable' : assembly.isCurrent ? 'current' : assembly.archive ? 'archived' : 'partial',
           demo: catalog.demo, page, limit, total: results.length,
           nextPage: offset + limit < results.length ? page + 1 : null
         }
