@@ -328,6 +328,7 @@
     {
       "id": "cho-jeong-sik",
       "name": "조정식",
+      "assemblyMemberId": "m227",
       "photo": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Speaker_Cho_Jeong-sik_20261002.jpg",
         "sourceId": "cho-jeong-sik-photo",
@@ -388,6 +389,7 @@
     {
       "id": "kim-min-seok",
       "name": "김민석",
+      "assemblyMemberId": "m031",
       "photo": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kim_Min-seok%27s_Portrait_%282026.8.7%29.jpg",
         "sourceId": "kim-min-seok-photo",
@@ -403,6 +405,7 @@
     {
       "id": "jang-dong-hyeok",
       "name": "장동혁",
+      "assemblyMemberId": "m202",
       "photo": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png",
         "sourceId": "jang-dong-hyeok-photo",
@@ -418,6 +421,7 @@
     {
       "id": "nam-in-soon",
       "name": "남인순",
+      "assemblyMemberId": "m072",
       "photo": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nam_In-soon%27s_Portrait_%282026.11%29.jpg",
         "asset": "./assets/nam-in-soon.jpg",
@@ -434,6 +438,7 @@
     {
       "id": "park-duk-hyum",
       "name": "박덕흠",
+      "assemblyMemberId": "m084",
       "photo": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Park_Duk-hyum_Official_Portrait.png",
         "asset": "./assets/park-duk-hyum.png",

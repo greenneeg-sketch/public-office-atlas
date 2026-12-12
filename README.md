@@ -41,3 +41,33 @@ GitHub Pages는 저장소 루트의 `index.html`과 상대 경로의 JSON·JavaS
 - 최신 명부를 갱신할 때 기존 의원 ID를 유지합니다. 과거 명부의 이름, 정당, 선거구는 해당 날짜 범위의 기록에 함께 보존합니다.
 - 이력은 날짜 단위입니다. `startsOn`은 적용 첫날이며, `endsBefore`는 변경 당일로 기간에서 제외합니다. 종료일이 확인되지 않은 이력에는 포함되는 마지막 확인일 `lastVerifiedOn`을 기록합니다.
 - 당적·선거구·의원직 상태가 바뀌면 기존 기간을 닫고 확인된 새 상태를 별도 기록으로 추가합니다. 당직도 선출·사퇴·직무대행 기간과 출처를 보존합니다. 날짜별 명부를 서로 대조할 수 있는 기간에만 전체 명부로 표시합니다.
+
+## 영상편집 에이전트에서 인물 조회
+
+로컬에서 `npm start`로 서버를 실행하면 `GET /api/v1/people`을 사용할 수 있습니다.
+
+```sh
+curl -G 'http://127.0.0.1:3000/api/v1/people' \
+  --data-urlencode 'q=국회의장' \
+  --data-urlencode 'date=2026-06-05'
+```
+
+| 매개변수 | 동작 |
+| --- | --- |
+| `q` | 이름, 직책, 기관, 정당, 선거구, 위원회로 검색합니다. 정확히 일치하는 이름과 직책이 먼저 나옵니다. |
+| `id` | 이전 검색에서 받은 인물 ID로 조회합니다. |
+| `date` | 한국 날짜 `YYYY-MM-DD`를 사용합니다. 생략하면 자료별 최신 확인 명단을 조회합니다. |
+| `page`, `limit` | 기본 1페이지에 20명을 반환하며, 페이지당 최대 100명입니다. |
+
+공개 GitHub Pages의 JavaScript 모듈에서는 같은 검색을 브라우저에서 실행할 수 있습니다. 모듈과 자료는 공개 주소에서 불러옵니다.
+
+```js
+import { loadPeopleApi } from 'https://greenneeg-sketch.github.io/public-office-atlas/src/people-api.js';
+
+const atlas = await loadPeopleApi();
+const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
+```
+
+- `data[]`에는 인물 ID, 의원 정보인 `membership`, 직책 목록인 `roles`, 사진과 출처가 들어 있습니다. 동명이인은 ID와 선거구로 구별합니다. `roles[].verification`의 `election_only`는 선출만 확인된 기록입니다. 직책과 의원 정보에는 각각의 기준일과 출처가 있습니다.
+- `photo`에는 원본 URL, 표시용 사진 URL, 초상 출처, 제공자 표기, 이용 조건 링크가 들어 있습니다. 의원 사진의 `photo.sprite`에는 사이트에 보존된 이미지와 픽셀 좌표가 있어 해당 얼굴만 잘라 쓸 수 있습니다. 사진이 없거나 촬영일을 모르면 해당 값은 `null`입니다.
+- `meta`의 `officesDate`와 `assemblyDate`는 각 자료에 적용한 조회 날짜입니다. `assemblyCoverage`는 최신 전체 명부 `current`, 과거 전체 명부 `archived`, 확인된 일부 이력 `partial` 중 하나입니다. `total`과 `nextPage`로 다음 페이지를 확인할 수 있습니다. 잘못된 HTTP 조회 조건에는 400 응답이 반환됩니다.

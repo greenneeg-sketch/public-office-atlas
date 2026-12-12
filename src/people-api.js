@@ -1,0 +1,197 @@
+import { isDate, officeholdersOn } from './catalog.js';
+import { assemblyOn, historySources } from './assembly-members.js';
+
+const root = new URL('../', import.meta.url);
+const normalize = value => (value ?? '').normalize('NFKC').toLowerCase();
+const compact = value => normalize(value).replace(/[\s\p{P}]+/gu, '');
+
+function requireQuery(condition, field, message) {
+  if (!condition) throw new RangeError(field + ' · ' + message);
+}
+
+function pageValue(value, field, fallback, maximum) {
+  if (value == null) return fallback;
+  const number = Number(value);
+  requireQuery(/^\d+$/.test(String(value)) && Number.isSafeInteger(number)
+    && number > 0 && number <= maximum, field, '허용 범위의 양의 정수를 입력해 주세요.');
+  return number;
+}
+
+function termDates(record) {
+  return {
+    startsOn: record.startsOn ?? null,
+    endsOn: record.endsOn ?? null,
+    endsBefore: record.endsBefore ?? null,
+    lastVerifiedOn: record.lastVerifiedOn ?? null
+  };
+}
+
+function uniqueSources(sources) {
+  return [...new Map(sources.filter(source => source?.url).map(source => [source.url, source])).values()];
+}
+
+function catalogPhoto(person, baseUrl) {
+  const photo = person.photo;
+  if (!photo) return null;
+  return {
+    imageUrl: photo.asset ? new URL(photo.asset, baseUrl).href : photo.url,
+    originalUrl: photo.url,
+    credit: photo.credit,
+    license: { label: photo.rights, url: photo.licenseUrl },
+    capturedOn: photo.capturedOn ?? null,
+    sources: uniqueSources([photo.source])
+  };
+}
+
+function assemblyPhoto(member, roster, baseUrl) {
+  if (!member?.portrait) return null;
+  const { asset, column, row } = member.portrait;
+  const { columns, rows, cellWidth, cellHeight } = roster.portraitLayout;
+  return {
+    imageUrl: member.photoUrl,
+    originalUrl: member.assemblyPhotoUrl,
+    credit: '대한민국 국회 · 제공 이글아이',
+    license: { label: roster.sources.rights.title, url: roster.sources.rights.url },
+    capturedOn: null,
+    sources: [
+      { title: '이글아이 · 표시 사진', url: member.photoUrl },
+      { title: '대한민국 국회 · 공개 프로필 사진', url: member.assemblyPhotoUrl }
+    ],
+    sprite: {
+      url: new URL(asset, baseUrl).href, column, row, columns, rows,
+      crop: cellWidth && cellHeight
+        ? { x: column * cellWidth, y: row * cellHeight, width: cellWidth, height: cellHeight } : null
+    }
+  };
+}
+
+function rank(person, q) {
+  if (!q) return 0;
+  const query = compact(q);
+  const tokens = normalize(q).trim().split(/\s+/u).map(compact).filter(Boolean);
+  const membership = person.membership;
+  const personFields = [person.name, membership?.title, membership?.party, membership?.district, membership?.committee];
+  const roleFields = role => [role.title, role.organization, ...(role.aliases ?? []), role.status?.label];
+  if (compact(person.name) === query) return 3;
+  if (person.roles.some(role => roleFields(role).some(field => compact(field) === query))) return 2;
+  const groups = [personFields, ...person.roles.map(role => [...personFields, ...roleFields(role)])];
+  return groups.some(fields => tokens.every(token => fields.some(field => compact(field).includes(token)))) ? 1 : 0;
+}
+
+export function createPeopleApi(catalog, roster, baseUrl) {
+  const organizations = new Map(catalog.organizations.map(org => [org.id, org]));
+  const portraits = new Map(roster.members.map(member => [member.id, member]));
+  const maxDate = [catalog.asOf, roster.asOf].sort().at(-1);
+
+  return {
+    search({ q = '', id = '', date = '', page, limit } = {}) {
+      q = q.trim();
+      id = id.trim();
+      requireQuery(q.length <= 120 && (!q || compact(q)), 'q', '이름 또는 직책을 120자 이내로 입력해 주세요.');
+      requireQuery(id.length <= 160, 'id', '인물 ID가 너무 깁니다.');
+      requireQuery(!date || (isDate(date) && date <= maxDate), 'date', '등록된 최신 기준일 이내의 YYYY-MM-DD 날짜를 입력해 주세요.');
+      page = pageValue(page, 'page', 1, 10000);
+      limit = pageValue(limit, 'limit', 20, 100);
+
+      const officeDate = date || catalog.asOf;
+      const assembly = assemblyOn(roster, date, !date);
+      const people = new Map();
+      const memberships = new Map(assembly.memberships.map(record => [record.memberId, record]));
+
+      function getPerson(id, name) {
+        if (!people.has(id)) {
+          const portrait = portraits.get(id);
+          people.set(id, {
+            id, name, catalogId: null, assemblyMemberId: portrait?.id ?? null,
+            profileUrl: portrait?.profileUrl ?? null,
+            membership: null, roles: [],
+            photo: assemblyPhoto(portrait, roster, baseUrl), relatedSources: []
+          });
+        }
+        return people.get(id);
+      }
+
+      for (const member of assembly.members) {
+        const person = getPerson(member.id, member.name);
+        person.assemblyMemberId = member.id;
+        const record = memberships.get(member.id);
+        const sources = assembly.isCurrent ? [roster.sources.official, roster.sources.data, roster.sources.crossCheck]
+          : historySources(roster, (assembly.archive || record).sourceIds);
+        person.membership = {
+          title: '국회의원', assembly: roster.assembly, date: assembly.date,
+          party: member.party, district: member.district, committee: member.committee ?? null,
+          term: record ? termDates(record) : null, sources
+        };
+      }
+
+      for (const office of officeholdersOn(catalog, officeDate)) {
+        const organization = organizations.get(office.organizationId);
+        for (const entry of [...office.holders, ...office.electionRecords]) {
+          const person = getPerson(entry.assemblyMemberId ?? entry.id, entry.name);
+          person.catalogId = entry.id;
+          person.assemblyMemberId ??= entry.assemblyMemberId;
+          person.photo = catalogPhoto(entry, baseUrl) ?? person.photo;
+          person.relatedSources = entry.relatedSources;
+          person.roles.push({
+            id: office.id, kind: organization.kind === 'party' ? 'party' : 'office',
+            title: office.title, organization: organization.name, aliases: office.aliases ?? [],
+            date: officeDate, verification: entry.term.electionOnly ? 'election_only' : 'verified',
+            term: termDates(entry.term), status: entry.term.status,
+            sources: uniqueSources([...entry.term.sources, ...entry.term.verificationSources])
+          });
+        }
+      }
+
+      for (const role of assembly.roles) {
+        const person = getPerson(role.memberId ?? `party:${role.party}:${role.name}`, role.name);
+        person.assemblyMemberId ??= role.memberId ?? null;
+        const sources = role.sourceIds ? historySources(roster, role.sourceIds) : [roster.leadership.sources[role.sourceId]];
+        const existing = person.roles.find(item => item.kind === 'party'
+          && item.title === role.title && item.organization === role.party);
+        if (existing && existing.verification === 'verified') {
+          existing.sources = uniqueSources([...existing.sources, ...sources]);
+          if (existing.date < assembly.date) {
+            existing.date = assembly.date;
+            if (!existing.term.endsOn && !existing.term.endsBefore) existing.term.lastVerifiedOn = assembly.date;
+          }
+          continue;
+        }
+        person.roles.push({
+          id: null, kind: 'party', title: role.title, organization: role.party, aliases: [],
+          date: assembly.date, verification: 'verified', term: termDates(role), status: null,
+          sources: uniqueSources(sources)
+        });
+      }
+
+      const results = [...people.values()]
+        .filter(person => !id || [person.id, person.catalogId, person.assemblyMemberId].includes(id))
+        .map(person => ({ person, score: rank(person, q) }))
+        .filter(result => !q || result.score > 0)
+        .sort((a, b) => b.score - a.score || a.person.name.localeCompare(b.person.name, 'ko')
+          || a.person.id.localeCompare(b.person.id));
+      const offset = (page - 1) * limit;
+      return {
+        data: results.slice(offset, offset + limit).map(result => result.person),
+        meta: {
+          requestedDate: date || null,
+          officesAsOf: catalog.asOf, officesDate: officeDate,
+          assemblyAsOf: roster.asOf, assemblyDate: assembly.date,
+          assemblyCoverage: assembly.isCurrent ? 'current' : assembly.archive ? 'archived' : 'partial',
+          demo: catalog.demo, page, limit, total: results.length,
+          nextPage: offset + limit < results.length ? page + 1 : null
+        }
+      };
+    }
+  };
+}
+
+export async function loadPeopleApi(baseUrl = root) {
+  const base = new URL(baseUrl);
+  const load = async path => {
+    const response = await fetch(new URL(path, base));
+    if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + path + ' · HTTP ' + response.status);
+    return response.json();
+  };
+  const [catalog, roster] = await Promise.all([load('data/catalog.json'), load('data/assembly-members.json')]);
+  return createPeopleApi(catalog, roster, base);
+}

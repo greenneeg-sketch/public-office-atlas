@@ -183,7 +183,7 @@
     function showPerson(person, office, organization, member) {
       profile.replaceChildren();
       element('h2', person.name, profile).id = 'person-name';
-      if (member) {
+      if (member && !person.photo) {
         profile.append(memberPortrait(member, assemblyRoster.portraitLayout, 'member-portrait member-portrait-large'));
         element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
       } else if (person.photo) {
@@ -207,9 +207,9 @@
         element('dt', '직책 상태', facts);
         element('dd', person.term.status.label + ' · ' + person.term.status.startsOn + '부터', facts);
       }
-      const photoSources = member ? memberPhotoSources(member, assemblyRoster) : [person.photo?.source].filter(Boolean);
+      const photoSources = person.photo ? [person.photo.source].filter(Boolean) : member ? memberPhotoSources(member, assemblyRoster) : [];
       evidence('사진 출처', photoSources);
-      if (!member && person.photo?.rights) {
+      if (person.photo?.rights) {
         const rights = element('p', '', profile, 'muted');
         if (person.photo.licenseUrl) {
           element('a', person.photo.rights, rights).href = person.photo.licenseUrl;
@@ -306,7 +306,7 @@
             const button = element('button', '', box, 'person');
             button.type = 'button';
             const member = assemblyMembersById.get(person.assemblyMemberId);
-            if (member) {
+            if (member && !person.photo) {
               button.append(memberPortrait(member, assemblyRoster.portraitLayout, 'member-portrait'));
             } else if (person.photo) {
               image(person.photo, person.name, 42, button);
@@ -317,7 +317,7 @@
             if (person.term.electionOnly) element('span', '선출 기록', text, 'term-status');
             if (person.term.verificationSources?.length) element('span', '재임 확인', text, 'member-role term-status');
             button.addEventListener('click', () => showPerson(person, office, org, member));
-            const credit = member ? '대한민국 국회 · 제공 이글아이' : person.photo?.credit;
+            const credit = person.photo?.credit ?? (member ? '대한민국 국회 · 제공 이글아이' : null);
             if (credit) element('p', '사진 ' + credit, box, 'muted photo-credit');
           }
           if (children.children.length) item.append(children);

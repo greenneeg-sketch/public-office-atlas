@@ -2,7 +2,7 @@
 "asOf": "2026-12-12",
 "assembly": 22,
 "sources": {"data": {"title": "이글아이 · 현직 국회의원 공개 API", "url": "https://korean-eyes.com/api/v1/members"}, "crossCheck": {"title": "모두의정치 · 대한민국 국회 현직 명부 대조", "url": "https://modupoly.com/members/"}, "official": {"title": "국회사무처 · 국회의원 정보 통합 API", "url": "https://www.data.go.kr/data/15126133/openapi.do"}, "rights": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}},
-"portraitLayout": {"columns": 6, "rows": 5},
+"portraitLayout": {"columns": 6, "rows": 5, "cellWidth": 120, "cellHeight": 150},
 "leadership": {
   "asOf": "2026-12-12",
   "sources": {

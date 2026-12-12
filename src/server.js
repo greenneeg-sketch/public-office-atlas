@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { isDate, officeholdersOn } from './catalog.js';
+import { createPeopleApi } from './people-api.js';
 
 const json = 'application/json; charset=utf-8';
 const staticFiles = new Map([
@@ -8,7 +9,8 @@ const staticFiles = new Map([
   ['/data/assembly-members.json', { path: '../data/assembly-members.json', type: json }],
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
-  ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }]
+  ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/people-api.js', { path: './people-api.js', type: 'text/javascript; charset=utf-8' }]
 ]);
 for (const file of staticFiles.values()) {
   file.body = await readFile(new URL(file.path, import.meta.url));
@@ -37,6 +39,7 @@ function send(response, status, type, body) {
   response.end(body);
 }
 
+let peopleApi;
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (request.method !== 'GET') {
@@ -44,6 +47,19 @@ const server = http.createServer((request, response) => {
   }
   const file = staticFiles.get(url.pathname);
   if (file) return send(response, 200, file.type, file.body);
+  if (url.pathname === '/api/v1/people') {
+    const query = Object.fromEntries(['q', 'id', 'date', 'page', 'limit']
+      .filter(key => url.searchParams.has(key)).map(key => [key, url.searchParams.get(key)]));
+    try {
+      return send(response, 200, json, JSON.stringify(peopleApi.search(query)));
+    } catch (error) {
+      const status = error instanceof RangeError ? 400 : 500;
+      const code = status === 400 ? 'invalid_query' : 'internal_error';
+      const message = status === 400 ? error.message : '인물 조회 중 오류가 발생했습니다.';
+      if (status === 500) console.error(error);
+      return send(response, status, json, JSON.stringify({ error: { code, message } }));
+    }
+  }
   if (url.pathname === '/api/officeholders') {
     const date = url.searchParams.get('date') || catalog.asOf;
     if (!isDate(date)) {
@@ -61,5 +77,7 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(process.env.PORT ?? 3000, '127.0.0.1', () => {
-  console.log('공직 인물 지도 — http://localhost:' + server.address().port);
+  const base = 'http://127.0.0.1:' + server.address().port + '/';
+  peopleApi = createPeopleApi(catalog, roster, base);
+  console.log('공직 인물 지도 — ' + base);
 });
