@@ -34,6 +34,23 @@
     #chart.assembly-only details > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .6rem; }
     #chart.assembly-only details > ul > li { margin-top: 0; }
     summary { margin: 1rem 0 .45rem; cursor: pointer; font-weight: 650; }
+    #assembly-members { margin-top: 1.25rem; padding: 1.2rem; background: white; border: 1px solid #d5dfe9; border-radius: .65rem; }
+    #assembly-members h2 { margin: 0; font-size: 1.3rem; }
+    .member-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+    .member-tools label { display: flex; align-items: center; }
+    .member-tools select { font: inherit; border: 1px solid #a7b8c8; border-radius: .4rem; padding: .4rem; background: white; color: inherit; }
+    #assembly-member-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; }
+    #assembly-member-cards > li { min-width: 0; margin: 0; }
+    .member-card { display: flex; align-items: center; gap: .65rem; width: 100%; height: 100%; padding: .5rem; text-align: left; background: #f7faff; border: 1px solid #dce6f0; border-radius: .4rem; color: #15568d; }
+    .member-card:hover { background: #eaf2fa; }
+    .member-card-details { display: grid; gap: .15rem; }
+    .member-card-details .muted { margin: 0; }
+    .member-portrait { display: inline-block; width: 3rem; aspect-ratio: 4 / 5; flex: 0 0 auto; border-radius: .3rem; background-repeat: no-repeat; }
+    .member-portrait-large { width: 7.5rem; }
+    .member-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .65rem; }
+    .member-pages button { background: #eef4fa; border: 1px solid #a7b8c8; border-radius: .3rem; padding: .35rem .7rem; color: inherit; }
+    .member-pages button:disabled { opacity: .55; cursor: default; }
+    .member-pages[hidden] { display: none; }
     ul { padding-left: 0; list-style: none; }
     ul ul { border-left: 1px solid #b3c6da; padding-left: .85rem; margin: .55rem 0 .1rem .45rem; }
     li + li { margin-top: .6rem; }
@@ -67,6 +84,7 @@
     <nav class="scopes" aria-label="보기 범위">
       <a href="./" id="scope-all">전체 기관</a>
       <a href="./?scope=assembly" id="scope-assembly">국회</a>
+      <a href="#assembly-members" id="scope-members" hidden>국회의원 전체 보기</a>
     </nav>
     <p id="search-help" class="search-help">날짜를 비워 두면 가장 최근에 확인한 명단을 검색합니다. 이름이나 사진을 누르면 사진의 원문과 직책 근거를 볼 수 있습니다.</p>
     <form id="search-form" class="filters" role="search" aria-label="공직 인물 검색" aria-describedby="search-help">
@@ -78,6 +96,19 @@
     </form>
     <p id="status" role="status"></p>
     <section id="chart" aria-label="기관별 조직도"></section>
+    <section id="assembly-members" aria-labelledby="assembly-members-title" hidden>
+      <div class="member-tools">
+        <h2 id="assembly-members-title">제22대 국회의원</h2>
+        <label>정당 <select id="assembly-party"><option value="">전체 정당</option></select></label>
+      </div>
+      <p id="assembly-members-note" class="muted" role="status"></p>
+      <ul id="assembly-member-cards"></ul>
+      <nav id="assembly-members-pagination" class="member-pages" aria-label="의원 목록 페이지" hidden>
+        <button type="button" id="assembly-members-previous">이전 페이지</button>
+        <span id="assembly-members-page" aria-live="polite"></span>
+        <button type="button" id="assembly-members-next">다음 페이지</button>
+      </nav>
+    </section>
   </main>
   <dialog id="detail" aria-labelledby="person-name">
     <form method="dialog"><button>닫기</button></form>
@@ -85,6 +116,7 @@
   </dialog>
   <script type="module">
     import { isDate, officeholdersOn } from "./src/catalog.js";
+    import { createAssemblyDirectory, element, memberPortrait } from "./src/assembly-members.js";
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
@@ -93,18 +125,13 @@
     const chart = document.querySelector('#chart');
     const detail = document.querySelector('#detail');
     const profile = document.querySelector('#profile');
+    const members = document.querySelector('#assembly-members');
     const assemblyOnly = new URLSearchParams(window.location.search).get('scope') === 'assembly';
     document.querySelector(assemblyOnly ? '#scope-assembly' : '#scope-all').setAttribute('aria-current', 'page');
+    document.querySelector('#scope-members').hidden = !assemblyOnly;
     chart.classList.toggle('assembly-only', assemblyOnly);
     let directory;
-
-    function element(tag, text, parent, className) {
-      const node = document.createElement(tag);
-      if (text) node.textContent = text;
-      if (className) node.className = className;
-      parent?.append(node);
-      return node;
-    }
+    let assemblyDirectory;
 
     function image(photo, name, size, parent) {
       const img = element('img', '', parent);
@@ -165,6 +192,33 @@
       evidence('직책 근거', person.term.sources);
       if (person.term.status) evidence('직책 상태 근거', person.term.status.sources);
       evidence('관련 기사', person.relatedSources);
+      detail.showModal();
+    }
+
+    function showMember(member, snapshot) {
+      profile.replaceChildren();
+      element('h2', member.name, profile).id = 'person-name';
+      profile.append(memberPortrait(member, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
+      element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
+      const facts = element('dl', '', profile);
+      for (const [label, value] of [
+        ['직책', '제' + snapshot.assembly + '대 국회의원'],
+        ['정당', member.party], ['선거구', member.district],
+        ['소속 위원회', member.committee], ['명부 기준일', snapshot.asOf]
+      ]) {
+        if (!value) continue;
+        element('dt', label, facts);
+        element('dd', value, facts);
+      }
+      evidence('의원 정보 출처', [
+        { title: '대한민국 국회 · ' + member.name + ' 의원 공식 프로필', url: member.profileUrl },
+        snapshot.sources.data, snapshot.sources.crossCheck, snapshot.sources.official
+      ]);
+      evidence('사진 출처', [
+        { title: '이글아이 · 표시한 사진의 원본', url: member.photoUrl },
+        { title: '대한민국 국회 · 공개 프로필 사진', url: member.assemblyPhotoUrl },
+        snapshot.sources.rights
+      ]);
       detail.showModal();
     }
 
@@ -235,20 +289,22 @@
       const selection = directory.latest
         ? '최신 등록 명단 · ' + directory.date + ' 확인'
         : directory.date + ' 조회 · 자료 확인 기준일 ' + directory.asOf;
-      status.textContent = demo + (chart.children.length ? '' : '검색 결과가 없습니다. ') + selection;
+      const memberCount = assemblyDirectory.update({ query, date: directory.date, latest: directory.latest, assemblyOnly });
+      status.textContent = demo + (chart.children.length || memberCount ? '' : '검색 결과가 없습니다. ') + selection;
     }
 
-    function load(catalog) {
+    function load(catalog, maxDate) {
       directory = undefined;
       chart.replaceChildren();
+      assemblyDirectory.hide();
       const latest = date.value === '';
       const requestedDate = latest ? catalog.asOf : date.value;
       if (date.validity.badInput || !isDate(requestedDate)) {
         status.textContent = '올바른 조회 날짜를 입력해 주세요.';
         return;
       }
-      if (requestedDate > catalog.asOf) {
-        status.textContent = '자료 확인 기준일인 ' + catalog.asOf + '까지 조회할 수 있습니다.';
+      if (requestedDate > maxDate) {
+        status.textContent = '등록된 최신 자료 기준일인 ' + maxDate + '까지 조회할 수 있습니다.';
         return;
       }
       directory = {
@@ -265,16 +321,21 @@
     search.addEventListener('input', render);
     status.textContent = '조직도를 불러오는 중입니다.';
     try {
-      const response = await fetch('./data/catalog.json');
+      const [response, roster] = await Promise.all([
+        fetch('./data/catalog.json'),
+        fetch('./data/assembly-members.json').then(result => result.ok ? result.json() : null).catch(() => null)
+      ]);
       if (!response.ok) throw new Error('목록 조회 실패');
       const catalog = await response.json();
-      date.max = catalog.asOf;
+      const maxDate = roster?.asOf > catalog.asOf ? roster.asOf : catalog.asOf;
+      date.max = maxDate;
+      assemblyDirectory = createAssemblyDirectory(members, roster, showMember);
       searchForm.addEventListener('submit', event => {
         event.preventDefault();
-        load(catalog);
+        load(catalog, maxDate);
       });
-      date.addEventListener('change', () => load(catalog));
-      load(catalog);
+      date.addEventListener('change', () => load(catalog, maxDate));
+      load(catalog, maxDate);
     } catch {
       status.textContent = '조직도를 불러오지 못했습니다.';
     }
