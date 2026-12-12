@@ -27,10 +27,12 @@
     article h2 { margin: 0 0 .9rem; font-size: 1.25rem; }
     article h3 { font-size: 1rem; margin: 1rem 0 .5rem; }
     .search-help { margin: 0 0 1rem; color: #506378; font-size: .95rem; line-height: 1.55; }
-    .scopes { display: flex; gap: .6rem; margin: 0 0 1rem; }
+    .scopes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; }
     .scopes a { padding: .35rem .75rem; border-radius: .35rem; background: white; border: 1px solid #b7c8d9; text-decoration: none; }
     .scopes a[aria-current="page"] { background: #203e5b; color: white; border-color: #203e5b; }
-    #chart.assembly-only { grid-template-columns: 1fr; }
+    #chart.assembly-only, #chart.world-only { grid-template-columns: 1fr; }
+    .world-countries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; }
+    .world-countries h3 { margin-top: 0; }
     #chart.assembly-only details > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .6rem; }
     #chart.assembly-only details > ul > li { margin-top: 0; }
     summary { margin: 1rem 0 .45rem; cursor: pointer; font-weight: 650; }
@@ -93,6 +95,7 @@
     <nav class="scopes" aria-label="보기 범위">
       <a href="./" id="scope-all">전체 기관</a>
       <a href="./?scope=assembly" id="scope-assembly">국회</a>
+      <a href="./?scope=world" id="scope-world">해외 지도자</a>
       <a href="#assembly-members" id="scope-members" hidden>국회의원 전체 보기</a>
     </nav>
     <p id="search-help" class="search-help">날짜를 비워 두면 가장 최근에 확인한 명단을 검색합니다. 이름이나 사진을 누르면 사진의 원문과 직책 근거를 볼 수 있습니다.</p>
@@ -146,10 +149,14 @@
     const profile = document.querySelector('#profile');
     const members = document.querySelector('#assembly-members');
     const assemblyMembersById = new Map();
-    const assemblyOnly = new URLSearchParams(window.location.search).get('scope') === 'assembly';
-    document.querySelector(assemblyOnly ? '#scope-assembly' : '#scope-all').setAttribute('aria-current', 'page');
+    const scope = new URLSearchParams(window.location.search).get('scope');
+    const assemblyOnly = scope === 'assembly';
+    const worldOnly = scope === 'world';
+    document.querySelector(assemblyOnly ? '#scope-assembly' : worldOnly ? '#scope-world' : '#scope-all')
+      .setAttribute('aria-current', 'page');
     document.querySelector('#scope-members').hidden = !assemblyOnly;
     chart.classList.toggle('assembly-only', assemblyOnly);
+    chart.classList.toggle('world-only', worldOnly);
     let directory;
     let assemblyDirectory;
     let assemblyRoster;
@@ -232,6 +239,7 @@
     function showPerson(person, office, organization, member) {
       profile.replaceChildren();
       element('h2', person.name, profile).id = 'person-name';
+      if (person.nativeName) element('p', person.nativeName, profile, 'muted');
       addEditingActions(createEditingRecord(peopleApi, {
         id: person.id, date: directory.date, officeId: office.id
       }));
@@ -241,9 +249,10 @@
       } else if (person.photo) {
         image(person.photo, person.name, 112, profile);
         element('p', '사진 ' + person.photo.credit, profile, 'muted photo-credit');
+        if (person.photo.capturedOn) element('p', '촬영일 ' + person.photo.capturedOn, profile, 'muted photo-credit');
       }
       const facts = element('dl', '', profile);
-      element('dt', '기관', facts);
+      element('dt', organization.country === 'KR' ? '기관' : '국가', facts);
       element('dd', organization.name, facts);
       element('dt', '직책', facts);
       element('dd', office.title, facts);
@@ -270,10 +279,12 @@
         }
       }
       const verified = Boolean(person.term.verificationSources?.length);
-      evidence(verified ? '선출 근거' : '직책 근거', person.term.sources);
+      evidence(verified ? (organization.country === 'KR' ? '선출 근거' : '선출·취임 근거') : '직책 근거', person.term.sources);
       if (verified) evidence('재임 확인 근거', person.term.verificationSources);
       if (person.term.status) evidence('직책 상태 근거', person.term.status.sources);
-      evidence('관련 기사', person.relatedSources);
+      if (person.profileUrl) element('a', '공식 프로필', element('p', '', profile)).href = person.profileUrl;
+      const related = person.relatedSources.filter(source => source.url !== person.profileUrl);
+      if (!person.profileUrl || related.length) evidence(person.profileUrl ? '관련 자료' : '관련 기사', related);
       if (member) showAssemblyHistory(assemblyRoster, member.id);
       detail.showModal();
     }
@@ -343,8 +354,10 @@
     function render() {
       if (!directory) return;
       chart.replaceChildren();
-      const query = search.value.trim().toLowerCase();
-      const matches = (...values) => values.some(value => value.toLowerCase().includes(query));
+      const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, '');
+      const query = search.value.trim();
+      const key = normalize(query);
+      const matches = (...values) => values.some(value => normalize(value).includes(key));
 
       function officesAt(org, parentId, orgNames) {
         const list = element('ul');
@@ -352,7 +365,7 @@
           const children = officesAt(org, office.id, orgNames);
           const byOffice = matches(...orgNames, office.title, ...(office.aliases ?? []));
           const people = [...office.holders, ...office.electionRecords];
-          const matchingPeople = people.filter(person => byOffice || matches(person.name));
+          const matchingPeople = people.filter(person => byOffice || matches(person.name, person.nativeName ?? '', ...(person.aliases ?? [])));
           if (!byOffice && !matchingPeople.length && !children.children.length) continue;
           const item = element('li', '', list);
           const box = element('div', '', item, 'office');
@@ -392,9 +405,12 @@
           if (isCommitteeGroup) element('p', '제22대 국회 후반기 위원장입니다. 이름이나 사진을 누르면 선출일, 마지막 재임 확인일과 근거를 볼 수 있습니다.', body, 'muted');
           body.append(offices);
         }
-        for (const child of directory.organizations.filter(row => row.parentId === org.id)) {
-          const section = organizationCard(child, level + 1, orgNames);
-          if (section) body.append(section);
+        const children = directory.organizations.filter(row => row.parentId === org.id)
+          .map(child => organizationCard(child, level + 1, orgNames)).filter(Boolean);
+        if (org.kind === 'world-group' && children.length) {
+          element('div', '', body, 'world-countries').append(...children);
+        } else {
+          body.append(...children);
         }
         if (body.children.length > 1 || matches(...orgNames)) {
           if (org.id === 'legislature') {
@@ -407,6 +423,7 @@
 
       for (const org of directory.organizations.filter(row => row.parentId === null)) {
         if (assemblyOnly && org.id !== 'legislature') continue;
+        if (worldOnly && org.kind !== 'world-group') continue;
         const card = organizationCard(org, 2);
         if (card) chart.append(card);
       }
@@ -414,7 +431,7 @@
       const selection = directory.latest
         ? '최신 등록 명단 · ' + directory.date + ' 확인'
         : directory.date + ' 기준 조회';
-      const memberCount = assemblyDirectory.update({ query, date: directory.date, latest: directory.latest, assemblyOnly });
+      const memberCount = worldOnly ? 0 : assemblyDirectory.update({ query, date: directory.date, latest: directory.latest, assemblyOnly });
       status.textContent = demo + (chart.children.length || memberCount ? '' : '검색 결과가 없습니다. ') + selection;
     }
 

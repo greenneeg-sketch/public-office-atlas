@@ -21,6 +21,9 @@ export function officeholdersOn(catalog, date) {
       return {
         id: person.id,
         name: person.name,
+        ...(person.nativeName ? { nativeName: person.nativeName } : {}),
+        ...(person.aliases ? { aliases: person.aliases } : {}),
+        ...(person.profileUrl ? { profileUrl: person.profileUrl } : {}),
         assemblyMemberId: person.assemblyMemberId ?? null,
         photo: person.photo && {
           ...person.photo,

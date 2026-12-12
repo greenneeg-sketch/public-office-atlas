@@ -57,6 +57,34 @@
       "kind": "committee-group",
       "name": "상임위원회·예산결산특별위원회",
       "parentId": "legislature"
+    },
+    {
+      "id": "world-leaders",
+      "country": null,
+      "kind": "world-group",
+      "name": "해외 지도자",
+      "parentId": null
+    },
+    {
+      "id": "us-government",
+      "country": "US",
+      "kind": "executive",
+      "name": "미국",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "jp-government",
+      "country": "JP",
+      "kind": "executive",
+      "name": "일본",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "cn-government",
+      "country": "CN",
+      "kind": "executive",
+      "name": "중국",
+      "parentId": "world-leaders"
     }
   ],
   "offices": [
@@ -291,6 +319,44 @@
         "예결위",
         "예결특위",
         "예결위원장"
+      ]
+    },
+    {
+      "id": "us-president",
+      "organizationId": "us-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "미국 대통령",
+        "미 대통령",
+        "미국 대통령직",
+        "President of the United States"
+      ]
+    },
+    {
+      "id": "jp-prime-minister",
+      "organizationId": "jp-government",
+      "title": "총리",
+      "parentId": null,
+      "aliases": [
+        "일본 총리",
+        "일본 내각총리대신",
+        "내각총리대신",
+        "Prime Minister of Japan",
+        "内閣総理大臣"
+      ]
+    },
+    {
+      "id": "cn-president",
+      "organizationId": "cn-government",
+      "title": "국가주석",
+      "parentId": null,
+      "aliases": [
+        "중국 국가주석",
+        "중국 주석",
+        "중국 국가 주석",
+        "Chinese President",
+        "中华人民共和国主席"
       ]
     }
   ],
@@ -619,6 +685,78 @@
         "assembly-june-election"
       ],
       "assemblyMemberId": "m164"
+    },
+    {
+      "id": "donald-trump",
+      "name": "도널드 트럼프",
+      "nativeName": "Donald J. Trump",
+      "aliases": [
+        "Donald Trump",
+        "Trump",
+        "도널드 존 트럼프",
+        "트럼프"
+      ],
+      "profileUrl": "https://www.whitehouse.gov/administration/donald-j-trump/",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
+        "sourceId": "donald-trump-photo",
+        "credit": "Daniel Torok · 미국 백악관",
+        "rights": "미국 연방정부 저작물 · 미국에서 퍼블릭 도메인",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/",
+        "asset": "./assets/donald-trump.jpg",
+        "capturedOn": "2025-06-02"
+      },
+      "relatedSourceIds": [
+        "donald-trump-profile"
+      ]
+    },
+    {
+      "id": "takaichi-sanae",
+      "name": "다카이치 사나에",
+      "nativeName": "高市早苗",
+      "aliases": [
+        "Sanae Takaichi",
+        "Takaichi Sanae",
+        "다카이치",
+        "타카이치 사나에",
+        "高市"
+      ],
+      "profileUrl": "https://japan.kantei.go.jp/105/meibo/daijin/takaichi_sanae.html",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Sanae_Takaichi_portrait.png",
+        "sourceId": "takaichi-sanae-photo",
+        "credit": "일본 내각홍보실 (内閣広報室)",
+        "rights": "일본 공공데이터 라이선스 1.0",
+        "licenseUrl": "https://japan.kantei.go.jp/policies/terms_e.html",
+        "asset": "./assets/takaichi-sanae.png"
+      },
+      "relatedSourceIds": [
+        "takaichi-sanae-profile"
+      ]
+    },
+    {
+      "id": "xi-jinping",
+      "name": "시진핑",
+      "nativeName": "习近平",
+      "aliases": [
+        "Xi Jinping",
+        "习近平",
+        "習近平"
+      ],
+      "profileUrl": "https://english.www.gov.cn/news/topnews/202303/10/content_WS640b5070c6d0a757729e7f51.html",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Xi_Jinping_-_2026_%2855063342986%29_%28cropped%29.jpg",
+        "sourceId": "xi-jinping-photo",
+        "credit": "Janna Laine · 주중 핀란드 대사관 (인물 부분 자름)",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "asset": "./assets/xi-jinping.jpg",
+        "capturedOn": "2026-01-27"
+      },
+      "relatedSourceIds": [
+        "xi-jinping-profile",
+        "xi-jinping-photo-original"
+      ]
     }
   ],
   "terms": [
@@ -1059,6 +1197,60 @@
         "assembly-committee-roster-cross-check",
         "budget-accounts-chair-meeting-minutes",
         "budget-accounts-chair-meeting-index"
+      ]
+    },
+    {
+      "officeId": "us-president",
+      "personId": "donald-trump",
+      "startsOn": "2025-01-20",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "donald-trump-sworn"
+      ],
+      "verificationSourceIds": [
+        "donald-trump-profile",
+        "china-us-december"
+      ]
+    },
+    {
+      "officeId": "jp-prime-minister",
+      "personId": "takaichi-sanae",
+      "startsOn": "2025-10-21",
+      "endsOn": "2026-02-17",
+      "lastVerifiedOn": "2026-02-17",
+      "sourceIds": [
+        "takaichi-sanae-first"
+      ],
+      "verificationSourceIds": [
+        "takaichi-sanae-first"
+      ]
+    },
+    {
+      "officeId": "jp-prime-minister",
+      "personId": "takaichi-sanae",
+      "startsOn": "2026-02-18",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "takaichi-sanae-second"
+      ],
+      "verificationSourceIds": [
+        "takaichi-sanae-profile",
+        "takaichi-sanae-december"
+      ]
+    },
+    {
+      "officeId": "cn-president",
+      "personId": "xi-jinping",
+      "startsOn": "2023-03-10",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "xi-jinping-elected"
+      ],
+      "verificationSourceIds": [
+        "china-us-december"
       ]
     }
   ],
@@ -1872,6 +2064,81 @@
       "url": "https://assembly.datapopcorn.ai/minutes/57865/",
       "datedOn": "2026-12-02",
       "note": "이광재 위원장이 발언자로 표시되며 국회 회의록 원문이 연결되어 있습니다."
+    },
+    {
+      "id": "donald-trump-profile",
+      "title": "미국 백악관 · 도널드 트럼프 공식 프로필",
+      "url": "https://www.whitehouse.gov/administration/donald-j-trump/"
+    },
+    {
+      "id": "donald-trump-sworn",
+      "title": "미국 백악관 · 제47대 대통령 취임 선서",
+      "url": "https://www.whitehouse.gov/videos/donald-j-trump-sworn-in-as-the-47th-president-of-the-united-states/",
+      "datedOn": "2025-01-20"
+    },
+    {
+      "id": "donald-trump-photo",
+      "title": "백악관역사협회 · Daniel Torok 공식 초상 사진",
+      "url": "https://www.whitehousehistory.org/photos/fotoware?id=98C2FE007C41419E+B15460D3A2735610",
+      "datedOn": "2025-06-02"
+    },
+    {
+      "id": "takaichi-sanae-profile",
+      "title": "일본 총리관저 · 제105대 총리 공식 프로필",
+      "url": "https://japan.kantei.go.jp/105/meibo/daijin/takaichi_sanae.html"
+    },
+    {
+      "id": "takaichi-sanae-first",
+      "title": "일본 총리관저 · 제104대 총리 재임 기록",
+      "url": "https://japan.kantei.go.jp/past_cabinet/104.html",
+      "datedOn": "2025-10-21"
+    },
+    {
+      "id": "takaichi-sanae-second",
+      "title": "일본 총리관저 · 제105대 총리 지명",
+      "url": "https://japan.kantei.go.jp/105/actions/202602/_00001.html",
+      "datedOn": "2026-02-18"
+    },
+    {
+      "id": "takaichi-sanae-december",
+      "title": "일본 총리관저 · 12월 11일 총리 기자회견",
+      "url": "https://www.kantei.go.jp/jp/105/actions/202612/11kaiken.html",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "takaichi-sanae-photo",
+      "title": "위키미디어 공용 · 일본 총리관저 제104대 프로필 사진",
+      "url": "https://commons.wikimedia.org/wiki/File:Sanae_Takaichi_portrait.png"
+    },
+    {
+      "id": "xi-jinping-profile",
+      "title": "중국 국무원 · 시진핑 공식 약력",
+      "url": "https://english.www.gov.cn/news/topnews/202303/10/content_WS640b5070c6d0a757729e7f51.html",
+      "datedOn": "2023-03-10"
+    },
+    {
+      "id": "xi-jinping-elected",
+      "title": "중국 국무원 · 국가주석 선출",
+      "url": "https://english.www.gov.cn/news/topnews/202303/10/content_WS640a9f49c6d0a757729e7ee1.html",
+      "datedOn": "2023-03-10"
+    },
+    {
+      "id": "china-us-december",
+      "title": "중국 외교부 · 시진핑 국가주석과 트럼프 미국 대통령 직책 확인",
+      "url": "https://www.mfa.gov.cn/mfa_eng/xw/wsrc/202612/t20261211_12077755.html",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "xi-jinping-photo",
+      "title": "위키미디어 공용 · 핀란드 정부 사진에서 시진핑 부분을 자른 이미지",
+      "url": "https://commons.wikimedia.org/wiki/File:Xi_Jinping_-_2026_(55063342986)_(cropped).jpg",
+      "datedOn": "2026-01-27"
+    },
+    {
+      "id": "xi-jinping-photo-original",
+      "title": "핀란드 정부 · 2026년 1월 27일 회담 사진 원본",
+      "url": "https://www.flickr.com/photos/finnishgovernment/55063342986/",
+      "datedOn": "2026-01-27"
     }
   ]
 }

@@ -14,7 +14,10 @@ export function createEditingRecord(api, selection) {
     schemaVersion: 1,
     date: reference.date,
     demo: meta.demo,
-    person: { id: person.id, name: person.name, profileUrl: person.profileUrl },
+    person: {
+      id: person.id, name: person.name, profileUrl: person.profileUrl,
+      ...(person.nativeName ? { nativeName: person.nativeName } : {})
+    },
     reference,
     membership,
     photo: Object.hasOwn(selection, 'photo') ? selection.photo : person.photo,
@@ -28,6 +31,7 @@ export function editingMemo(record) {
     ? `제${reference.assembly}대 국회의원`
     : [reference.organization, reference.title].join(' ');
   const lines = [person.name + ' | ' + title, '조회 기준일 ' + record.date];
+  if (person.nativeName) lines.push('원어 이름 ' + person.nativeName);
   if (record.demo) lines.push('예시 데이터');
 
   if (reference.verification === 'election_only') {

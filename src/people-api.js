@@ -70,9 +70,10 @@ function rank(person, q) {
   const query = compact(q);
   const tokens = normalize(q).trim().split(/\s+/u).map(compact).filter(Boolean);
   const membership = person.membership;
-  const personFields = [person.name, membership?.title, membership?.party, membership?.district, membership?.committee];
-  const roleFields = role => [role.title, role.organization, ...(role.aliases ?? []), role.status?.label];
-  if (compact(person.name) === query) return 3;
+  const names = [person.name, person.nativeName, ...(person.aliases ?? [])];
+  const personFields = [...names, membership?.title, membership?.party, membership?.district, membership?.committee];
+  const roleFields = role => [role.title, role.organization, role.country, ...(role.aliases ?? []), role.status?.label];
+  if (names.some(name => compact(name) === query)) return 3;
   if (person.roles.some(role => roleFields(role).some(field => compact(field) === query))) return 2;
   const groups = [personFields, ...person.roles.map(role => [...personFields, ...roleFields(role)])];
   return groups.some(fields => tokens.every(token => fields.some(field => compact(field).includes(token)))) ? 1 : 0;
@@ -118,7 +119,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
         const sources = assembly.isCurrent ? [roster.sources.official, roster.sources.data, roster.sources.crossCheck]
           : historySources(roster, (assembly.archive || record).sourceIds);
         person.membership = {
-          title: '국회의원', assembly: roster.assembly, date: assembly.date,
+          title: '국회의원', country: 'KR', assembly: roster.assembly, date: assembly.date,
           party: member.party, district: member.district, committee: member.committee ?? null,
           term: record ? termDates(record) : null, sources
         };
@@ -130,11 +131,14 @@ export function createPeopleApi(catalog, roster, baseUrl) {
           const person = getPerson(entry.assemblyMemberId ?? entry.id, entry.name);
           person.catalogId = entry.id;
           person.assemblyMemberId ??= entry.assemblyMemberId;
+          if (entry.nativeName) person.nativeName = entry.nativeName;
+          if (entry.aliases) person.aliases = entry.aliases;
+          if (entry.profileUrl) person.profileUrl = entry.profileUrl;
           person.photo = catalogPhoto(entry, baseUrl) ?? person.photo;
           person.relatedSources = entry.relatedSources;
           person.roles.push({
             id: office.id, kind: organization.kind === 'party' ? 'party' : 'office',
-            title: office.title, organization: organization.name, aliases: office.aliases ?? [],
+            title: office.title, organization: organization.name, country: organization.country, aliases: office.aliases ?? [],
             date: officeDate, verification: entry.term.electionOnly ? 'election_only' : 'verified',
             term: termDates(entry.term), status: entry.term.status,
             sources: uniqueSources([...entry.term.sources, ...entry.term.verificationSources])
@@ -157,7 +161,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
           continue;
         }
         person.roles.push({
-          id: null, kind: 'party', title: role.title, organization: role.party, aliases: [],
+          id: null, kind: 'party', title: role.title, organization: role.party, country: 'KR', aliases: [],
           date: assembly.date, verification: 'verified', term: termDates(role), status: null,
           sources: uniqueSources(sources)
         });
