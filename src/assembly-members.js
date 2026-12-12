@@ -181,7 +181,7 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
         record.startsOn + ' ~ ' + record.lastVerifiedOn);
       if (ranges.length) note.append(' · 전체 명부 제공 기간 ' + ranges.join(', '));
     }
-    empty.hidden = hasResults || !snapshot;
+    if (empty) empty.hidden = hasResults || !snapshot;
     renderPage();
     return rosterCount || leaders.length;
   }
