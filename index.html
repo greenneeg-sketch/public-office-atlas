@@ -691,9 +691,9 @@ const kaiju = new THREE.Group();
   jaw.scale.set(1, .45, 1); jaw.position.set(0, -.72, .5); head.add(jaw);
   const mouth = box(.78, .3, .5, 0xb02020, 0, -.52, .62); head.add(mouth);
   for (let i = 0; i < 7; i++) {
-    const t1 = new THREE.Mesh(new THREE.ConeGeometry(.07, .22, 5), clawM);
+    const t1 = new THREE.Mesh(new THREE.ConeGeometry(.09, .3, 5), clawM);
     t1.rotation.x = Math.PI; t1.position.set(-.36 + i * .12, -.42, .88); head.add(t1);
-    const t2 = new THREE.Mesh(new THREE.ConeGeometry(.06, .18, 5), clawM);
+    const t2 = new THREE.Mesh(new THREE.ConeGeometry(.08, .24, 5), clawM);
     t2.position.set(-.3 + i * .1, -.66, .86); head.add(t2);
   }
   for (const sx of [-.38, .38]) {
@@ -726,7 +726,7 @@ const kaiju = new THREE.Group();
     const hand = new THREE.Mesh(new THREE.SphereGeometry(.36, 9, 7), skin);
     hand.position.set(0, -1.05, .18); arm.add(hand);
     for (let c = 0; c < 3; c++) {
-      const claw = new THREE.Mesh(new THREE.ConeGeometry(.11, .42, 5), clawM);
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(.14, .55, 5), clawM);
       claw.rotation.x = Math.PI * .75;
       claw.position.set(-.22 + c * .22, -1.28, .42); arm.add(claw);
     }
@@ -739,7 +739,7 @@ const kaiju = new THREE.Group();
     thigh.scale.set(.9, 1.15, 1); thigh.position.y = -.62; leg.add(thigh);
     const foot = box(.95, .34, 1.35, 0x35423a, 0, -1.38, .35); leg.add(foot);
     for (let c = 0; c < 3; c++) {
-      const claw = new THREE.Mesh(new THREE.ConeGeometry(.15, .5, 5), clawM);
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(.19, .65, 5), clawM);
       claw.rotation.x = Math.PI / 2;
       claw.position.set(-.32 + c * .32, -1.42, 1.12); leg.add(claw);
     }
