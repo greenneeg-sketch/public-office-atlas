@@ -631,7 +631,7 @@ function updateUfo(t) {
     const k = Math.min(1, (t - f.start) / 5);
     ufo.position.lerpVectors(f.from, f.hover, ease(k));
     ufo.position.y += Math.sin(k * Math.PI * 4) * .25;
-    beam.scale.set(.35, .35, .35); beam.material.opacity = .14;
+    beam.scale.set(.35, .35, .35); beam.position.y = -.75; beam.material.opacity = .14;
     if (k >= 1) { f.phase = 'beam'; f.start = t; }
   } else if (f.phase === 'beam') {
     const k = Math.min(1, (t - f.start) / 2.6);
@@ -639,6 +639,7 @@ function updateUfo(t) {
     ufo.position.x += Math.sin(t * 22) * .03;
     const grow = ease(k);
     beam.scale.set(.35 + grow * 2.6, .35 + grow * 2.2, .35 + grow * 2.6);
+    beam.position.y = -.3 - beam.scale.y * 1.3;   // 빔 윗끝을 본체 밑에 고정
     beam.material.opacity = .14 + grow * .34;
     const g = f.target.group;
     if (g.visible) {
