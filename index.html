@@ -148,7 +148,7 @@ import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 
 const BUILDINGS = [
-  { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, query: '대통령', org: '행정부',
+  { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
     roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리'],
     sections: [{ title: '장관', query: '장관', limit: 24 }] },
   { id: 'assembly', name: '국회의사당', sub: '입법부', x: -9, z: 4.5, query: '국회의장', org: '국회' },
@@ -358,14 +358,87 @@ function blueTileRoof(width, depth, height) {
   }
   return group;
 }
-function flag(group, x, y, z) {
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.5, 8), mat(0x9aa5a1));
-  pole.position.set(x, y + .75, z); group.add(pole);
-  const cloth = box(.52, .34, .02, 0xffffff, x + .28, y + 1.28, z); group.add(cloth);
-  const taegeuk = new THREE.Mesh(new THREE.CircleGeometry(.1, 20), mat(0xcd2e3a));
-  taegeuk.position.set(x + .28, y + 1.28, z + .02); group.add(taegeuk);
-  const blue = new THREE.Mesh(new THREE.CircleGeometry(.1, 20, Math.PI, Math.PI), mat(0x0047a0));
-  blue.position.copy(taegeuk.position); blue.position.z += .005; group.add(blue);
+// 대한민국국기법 시행령 제6조의 깃면 비례와 작도 방식.
+function drawTaegeukgi(ctx, width, height) {
+  const diameter = height / 2;
+  const radius = diameter / 2;
+  const diagonal = Math.atan2(height, width);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, width, height);
+  ctx.save();
+  ctx.translate(width / 2, height / 2);
+  ctx.save();
+  ctx.rotate(diagonal);
+  ctx.fillStyle = '#0047a0';
+  ctx.beginPath();
+  ctx.arc(0, 0, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 대각선 위의 큰 반원과 방향이 서로 다른 두 작은 반원.
+  ctx.fillStyle = '#cd2e3a';
+  ctx.beginPath();
+  ctx.arc(0, 0, radius, Math.PI, Math.PI * 2);
+  ctx.arc(radius / 2, 0, radius / 2, 0, -Math.PI, true);
+  ctx.arc(-radius / 2, 0, radius / 2, 0, Math.PI);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  const barLength = diameter / 2;
+  const barHeight = diameter / 12;
+  const space = diameter / 24;
+  const offset = radius + diameter / 4 + diameter / 6;
+  const trigrams = [
+    [diagonal - Math.PI, [false, false, false]], // 건: 왼쪽 위
+    [-diagonal, [true, false, true]],            // 감: 오른쪽 위
+    [Math.PI - diagonal, [false, true, false]], // 리: 왼쪽 아래
+    [diagonal, [true, true, true]]              // 곤: 오른쪽 아래
+  ];
+  ctx.fillStyle = '#000';
+  for (const [angle, brokenBars] of trigrams) {
+    ctx.save();
+    ctx.translate(Math.cos(angle) * offset, Math.sin(angle) * offset);
+    ctx.rotate(angle + Math.PI / 2);
+    brokenBars.forEach((broken, i) => {
+      const y = (i - 1) * (barHeight + space) - barHeight / 2;
+      if (broken) {
+        const half = (barLength - space) / 2;
+        ctx.fillRect(-barLength / 2, y, half, barHeight);
+        ctx.fillRect(space / 2, y, half, barHeight);
+      } else {
+        ctx.fillRect(-barLength / 2, y, barLength, barHeight);
+      }
+    });
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+const taegeukgi = canvasTexture(drawTaegeukgi, 768, 512, 1, 1);
+const flagFabric = new THREE.MeshBasicMaterial({ map: taegeukgi, side: THREE.DoubleSide, toneMapped: false });
+function koreanFlag(group, x, y, z) {
+  const width = .75;
+  const height = width * 2 / 3;
+  const poleHeight = 1.56;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.018, .023, poleHeight, 12), mat(0xa5afb0));
+  pole.position.set(x, y + poleHeight / 2, z);
+  const poleTop = new THREE.Mesh(new THREE.SphereGeometry(height / 20, 12, 8), mat(0xc9a34d));
+  poleTop.scale.y = 1.24;
+  poleTop.position.set(x, y + poleHeight + .015, z);
+
+  const fabric = new THREE.PlaneGeometry(width, height, 24, 8);
+  const vertices = fabric.attributes.position;
+  for (let i = 0; i < vertices.count; i++) {
+    const u = fabric.attributes.uv.getX(i);
+    const v = fabric.attributes.uv.getY(i);
+    vertices.setY(i, vertices.getY(i) - .043 * u * u);
+    vertices.setZ(i, u * .055 * Math.sin(u * Math.PI * 3 - v * .7));
+  }
+  fabric.computeVertexNormals();
+  const cloth = new THREE.Mesh(fabric, flagFabric);
+  cloth.name = '태극기';
+  cloth.position.set(x + .012 + width / 2, y + poleHeight - .054 - height / 2, z);
+  group.add(pole, poleTop, cloth);
 }
 
 // 단청 띠 텍스처
@@ -467,7 +540,7 @@ function blueHouse() {
   stairs(g, 1.9, 3, 1.8);
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.5);
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
-  flag(g, 0, 3.1, -.45);
+  koreanFlag(g, 0, 3.1, -.45);
   return g;
 }
 
@@ -495,7 +568,7 @@ function assemblyHall() {
   finial.position.set(0, 4.28, -.35); g.add(finial);
   stairs(g, 3.0, 3, 1.55);
   hedge(g, 4.2, -2.4, 2.4); hedge(g, 4.2, 2.4, 2.4);
-  flag(g, -3.1, .28, 1.8); flag(g, 3.1, .28, 1.8);
+  koreanFlag(g, -3.1, .28, 1.8); koreanFlag(g, 3.1, .28, 1.8);
   return g;
 }
 // A repeating window bay keeps the office facades legible at the map's scale.
