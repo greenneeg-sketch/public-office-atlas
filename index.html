@@ -1756,33 +1756,41 @@ function bindMapZoom(svg) {
     zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
   }, { passive: false });
   const pointers = new Map();
-  let gesture = null, moved = false, suppressClick = false;
+  let gesture = null, dragged = false;
+  const capturePointer = id => {
+    try { svg.setPointerCapture(id); } catch {}
+  };
   const point = e => {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
     return p.matrixTransform(svg.getScreenCTM().inverse());
   };
   const startGesture = () => {
     const pts = [...pointers.values()];
-    moved = false;
     if (pts.length > 1) {
       const [a, b] = pts;
       gesture = { kind: 'pinch', ids: [a.id, b.id], scale, tx, ty,
         distance: Math.hypot(b.x - a.x, b.y - a.y), center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
     } else if (pts.length === 1) {
-      const p = pts[0]; gesture = { kind: 'pan', id: p.id, x: p.x, y: p.y, tx, ty };
+      const p = pts[0]; gesture = { kind: 'pan', ...p, tx, ty };
     }
   };
   svg.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const p = point(e);
-    pointers.set(e.pointerId, { id: e.pointerId, x: p.x, y: p.y });
-    try { svg.setPointerCapture(e.pointerId); } catch {}
+    if (!pointers.size) dragged = false;
+    pointers.set(e.pointerId, { id: e.pointerId, x: p.x, y: p.y, clientX: e.clientX, clientY: e.clientY });
+    // Keep taps targeted at the map path. Capture only when a map gesture starts.
+    if (pointers.size > 1) {
+      dragged = true;
+      for (const id of pointers.keys()) capturePointer(id);
+    }
     startGesture();
   });
   svg.addEventListener('pointermove', e => {
     if (!pointers.has(e.pointerId) || !gesture) return;
     const p = point(e), current = pointers.get(e.pointerId);
     current.x = p.x; current.y = p.y;
+    current.clientX = e.clientX; current.clientY = e.clientY;
     if (gesture.kind === 'pinch') {
       const [a, b] = gesture.ids.map(id => pointers.get(id));
       if (!a || !b) return;
@@ -1797,25 +1805,29 @@ function bindMapZoom(svg) {
         if (scale === 1) { tx = 0; ty = 0; }
         apply();
       }
-      moved = true;
     } else if (gesture.id === e.pointerId) {
+      if (!dragged) {
+        if (Math.hypot(e.clientX - gesture.clientX, e.clientY - gesture.clientY) < 6) return;
+        dragged = true;
+        capturePointer(e.pointerId);
+      }
       const dx = p.x - gesture.x, dy = p.y - gesture.y;
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
       tx = gesture.tx + dx; ty = gesture.ty + dy; apply();
     }
   });
   const end = e => {
     if (!pointers.has(e.pointerId)) return;
     pointers.delete(e.pointerId);
-    if (moved) suppressClick = true;
     if (pointers.size) startGesture(); else gesture = null;
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
+  svg.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse' && !svg.hasPointerCapture(e.pointerId)) end(e);
+  });
   svg.addEventListener('click', e => {
-    if (!suppressClick) return;
+    if (!dragged || e.detail === 0) return;
     e.stopPropagation(); e.preventDefault();
-    suppressClick = false;
   }, { capture: true });
   const wrap = svg.parentElement;
   const bar = document.createElement('div');
@@ -1832,22 +1844,31 @@ function bindMapZoom(svg) {
   });
 }
 
+function municipalityMembers(members, region, name) {
+  if (region === '세종') return members;
+  // The boundary dataset still uses Incheon's former district name.
+  const area = region === '인천' && name === '남구' ? '미추홀구' : name;
+  const city = area.match(/^(.+?시)(.+구)$/)?.[1];
+  const cityDistrict = city ? new RegExp(`^${city}[갑을병정무기경신임계]?$`) : null;
+  return members.filter(({ district }) => {
+    const label = district.slice(region.length).trim();
+    return label.includes(area) || cityDistrict?.test(label);
+  });
+}
+
 async function showProvince(region) {
+  const previousCard = panel.firstElementChild;
   if (!districtMapCache) {
-    try { districtMapCache = await (await fetch('./data/district-map.json', { cache: 'no-cache' })).json(); }
-    catch { return showRegion(region); }
+    try {
+      const response = await fetch('./data/district-map.json', { cache: 'no-cache' });
+      if (response.ok) districtMapCache = await response.json();
+    } catch {}
   }
-  const areas = districtMapCache[PROVINCE_CODE[region]] ?? [];
+  if (current?.id !== 'assembly' || previousCard !== panel.firstElementChild) return;
+  const areas = districtMapCache?.[PROVINCE_CODE[region]] ?? [];
+  if (!areas.length) return showRegion(region);
   const members = membersOnDate().filter(m => regionOf(m) === region);
-  const muniMembers = name => {
-    const gu = name.match(/(.+시)(.+구)$/);
-    const stem = name.replace(/(특별자치시|특별자치도|시|군|구)$/, '');
-    return members.filter(m => m.district.includes(name) || (stem.length >= 2 && m.district.includes(stem))
-      || (gu && m.district.includes(gu[1]) && m.district.includes(gu[2]))
-      || (gu && m.district.startsWith(region + ' ' + gu[1])));
-  };
-  const colorOf = name => {
-    const ms = muniMembers(name);
+  const colorOf = ms => {
     if (!ms.length) return '#cfd8d3';
     const blue = ms.filter(m => m.party === '더불어민주당').length;
     const red = ms.filter(m => m.party === '국민의힘').length;
@@ -1873,9 +1894,9 @@ async function showProvince(region) {
   const vb = `${bx0 - pad} ${by0 - pad} ${vbW + pad * 2} ${vbH + pad * 2}`;
   const fontPx = ((vbW + pad * 2) / 27).toFixed(2);
   const paths = areas.map(a => {
-    const ms = muniMembers(a.n);
+    const ms = municipalityMembers(members, region, a.n);
     const label = ms.length ? `${a.n} · ${ms.map(m => `${m.name}(${m.party})`).join(', ')}` : a.n;
-    return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
+    return `<path d="${a.d}" fill="${colorOf(ms)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
   }).join('');
   const shortName = n => n.replace(/^.+시(?=.+구$)/, '').replace(/(시|군|구)$/, '');
   const labels = areas.filter(a => a.a > 1.2 || areas.length === 1).map(a =>
@@ -1893,9 +1914,7 @@ async function showProvince(region) {
   backTo = () => showProvince(region);
 }
 function showMuni(region, name) {
-  const stem = name.replace(/(특별자치시|특별자치도|시|군|구)$/, '');
-  const members = membersOnDate().filter(m => regionOf(m) === region
-    && (m.district.includes(name) || (stem.length >= 2 && m.district.includes(stem))))
+  const members = municipalityMembers(membersOnDate().filter(m => regionOf(m) === region), region, name)
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← ${esc(region)} 지도로</button>
     <h2>${esc(region)} ${esc(name)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
