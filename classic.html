@@ -94,7 +94,7 @@
     <div id="profile"></div>
   </dialog>
   <script type="module">
-    import { isDate, officeholdersOn } from "./src/catalog.js";
+    import { isDate, latestOfficeDate, officeholdersOn } from "./src/catalog.js";
     import { assemblyPhoto, createPeopleApi } from "./src/people-api.js";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
@@ -255,7 +255,7 @@
         if (person.photo.capturedOn) element('p', '촬영일 ' + person.photo.capturedOn, profile, 'muted photo-credit');
       }
       addEditingActions(createEditingRecord(peopleApi, {
-        id: person.id, date: directory.date, officeId: office.id
+        id: person.id, date: directory.latest ? undefined : directory.date, officeId: office.id
       }));
       const facts = element('dl', '', profile, 'profile-facts');
       element('dt', organization.country === 'KR' ? '기관' : '국가', facts);
@@ -577,7 +577,7 @@
         latest,
         demo: catalog.demo,
         organizations: catalog.organizations,
-        offices: officeholdersOn(catalog, requestedDate)
+        offices: officeholdersOn(catalog, requestedDate, latest)
       };
       const url = new URL(location.href);
       if (latest) url.searchParams.delete('date');
@@ -609,7 +609,8 @@
       assemblyRoster = roster;
       peopleApi = createPeopleApi(catalog, roster, siteBase);
       assemblyMembersById = assemblyPeople(roster);
-      const maxDate = roster?.asOf > catalog.asOf ? roster.asOf : catalog.asOf;
+      const officeAsOf = latestOfficeDate(catalog);
+      const maxDate = roster?.asOf > officeAsOf ? roster.asOf : officeAsOf;
       date.max = maxDate;
       assemblyDirectory = createAssemblyDirectory(members, roster, showMember);
       searchForm.addEventListener('submit', event => {

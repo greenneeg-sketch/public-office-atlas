@@ -66,7 +66,8 @@ const server = http.createServer((request, response) => {
     }
   }
   if (url.pathname === '/api/officeholders') {
-    const date = url.searchParams.get('date') || catalog.asOf;
+    const requestedDate = url.searchParams.get('date');
+    const date = requestedDate || catalog.asOf;
     if (!isDate(date)) {
       return send(response, 400, json, JSON.stringify({ error: '조회 날짜를 확인해 주세요.' }));
     }
@@ -75,7 +76,7 @@ const server = http.createServer((request, response) => {
       demo: catalog.demo,
       asOf: catalog.asOf,
       organizations: catalog.organizations,
-      offices: officeholdersOn(catalog, date)
+      offices: officeholdersOn(catalog, date, !requestedDate)
     }));
   }
   send(response, 404, json, JSON.stringify({ error: '페이지를 찾을 수 없습니다.' }));

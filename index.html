@@ -133,18 +133,21 @@ const BUILDINGS = [
   { id: 'supreme', name: '대법원', sub: '사법부', x: 7.5, z: 5.5, query: '대법원장 권한대행', org: '대법원',
     roles: ['대법원장 권한대행', '법원행정처장'],
     sections: [{ title: '대법관', query: '대법관', limit: 14 }] },
-  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.4, z: -9.6, query: '헌법재판소장', org: '헌법재판소',
+  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.8, z: -6.7, query: '헌법재판소장', org: '헌법재판소',
     roles: ['헌법재판소장'],
     sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] },
   { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, org: '미국 행정부',
     roles: [{ id: 'donald-trump', label: '대통령' }, { id: 'jd-vance', label: '부통령' }] }
 ];
 const US_DEPARTMENTS = [
-  ['국무부', 'state.gov'], ['재무부', 'treasury.gov'], ['국방부', 'defense.gov'],
-  ['법무부', 'justice.gov'], ['내무부', 'doi.gov'], ['농무부', 'usda.gov'],
-  ['상무부', 'commerce.gov'], ['노동부', 'dol.gov'], ['보건복지부', 'hhs.gov'],
-  ['주택도시개발부', 'hud.gov'], ['교통부', 'transportation.gov'], ['에너지부', 'energy.gov'],
-  ['교육부', 'ed.gov'], ['보훈부', 'va.gov'], ['국토안보부', 'dhs.gov']
+  ['state', '국무부', 'www.state.gov'], ['treasury', '재무부', 'home.treasury.gov'],
+  ['defense', '국방부', 'www.defense.gov'], ['justice', '법무부', 'www.justice.gov'],
+  ['interior', '내무부', 'www.doi.gov'], ['agriculture', '농무부', 'www.usda.gov'],
+  ['commerce', '상무부', 'www.commerce.gov'], ['labor', '노동부', 'www.dol.gov'],
+  ['health', '보건복지부', 'www.hhs.gov'], ['housing', '주택도시개발부', 'www.hud.gov'],
+  ['transportation', '교통부', 'www.transportation.gov'], ['energy', '에너지부', 'www.energy.gov'],
+  ['education', '교육부', 'www.ed.gov'], ['veterans', '보훈부', 'www.va.gov'],
+  ['homeland', '국토안보부', 'www.dhs.gov']
 ];
 const domesticBuildings = BUILDINGS.filter(building => building.id !== 'whitehouse');
 const REGIONS = [ // [이름, 열, 행]
@@ -530,7 +533,7 @@ const ring = new THREE.Mesh(new THREE.RingGeometry(2.95, 3.25, 48),
   new THREE.MeshBasicMaterial({ color: 0x075f52, side: THREE.DoubleSide }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; scene.add(ring);
 for (const [x, z, h, r, c] of [[-13,-9,5.5,5,0x7fae94],[-6,-11,7,6,0x6b9c82],[1,-12,6,6.5,0x7fae94],
-  [8,-11,7.5,6,0x63937b],[14,-9,5,5,0x7fae94]]) {
+  [8,-16.5,7.5,6,0x63937b],[17,-13,5,5,0x7fae94]]) {
   const mtn = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mat(c));
   mtn.position.set(x, h / 2 - .3, z); scene.add(mtn);
   const cap = new THREE.Mesh(new THREE.ConeGeometry(r * .32, h * .3, 7), mat(0xf4f8f6));
@@ -587,7 +590,7 @@ for (let i = 0; i < 90; i++) {
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
   scene.add(tree(x, z, .7 + rand() * .8));
 }
-for (const [x, z, r] of [[-15, -8, 3.4], [13, -6, 4], [-15, 8, 3.6], [14, 9, 3.2], [0, -11, 4.4]]) {
+for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-15, 8, 3.6], [14, 9, 3.2], [0, -11, 4.4]]) {
   const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12), mat(0x8fbf9e));
   hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; scene.add(hill);
 }
@@ -1199,6 +1202,19 @@ function closePanel() {
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
   homeView();
 }
+function usCabinetCards() {
+  const results = atlas.search(searchOpts({ q: '장관', limit: 100 })).data;
+  const byOffice = new Map(results.flatMap(person => person.roles
+    .filter(role => role.id?.startsWith('us-cabinet-'))
+    .map(role => [role.id, { person, role }])));
+  const heading = '<div class="section-title">연방 행정부 15개 부처</div>';
+  return heading + '<div class="people">' + US_DEPARTMENTS.map(([id, name, domain]) => {
+    const entry = byOffice.get('us-cabinet-' + id);
+    const agency = `<a href="https://${domain}/" target="_blank" rel="noopener">${name} 공식 사이트</a>`;
+    return `<div>${entry ? personCard(entry.person, entry.role.title, entry.role)
+      : '<span>해당 날짜 자료 없음</span>'}<br>${agency}</div>`;
+  }).join('') + '</div>';
+}
 function selectBuilding(b, moveCamera = true) {
   current = b; backTo = null; openPanel();
   if (moveCamera) flyTo(new THREE.Vector3(b.x, 1.1, b.z), 11.5, .95);
@@ -1219,18 +1235,17 @@ function selectBuilding(b, moveCamera = true) {
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
     <div class="people">${people.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></div>
     ${(b.sections ?? []).map(sec => {
-      const list = atlas.search(searchOpts({ q: sec.query, limit: sec.limit })).data
-        .flatMap(person => person.roles.filter(role => roleMatches(role, sec.query))
+      const list = atlas.search(searchOpts({ q: sec.query, limit: 100 })).data
+        .flatMap(person => person.roles.filter(role => role.country === 'KR' && roleMatches(role, sec.query))
           .filter(role => !people.some(entry => entry.person.id === person.id && entry.role.id === role.id))
-          .map(role => ({ person, role })));
+          .map(role => ({ person, role }))).slice(0, sec.limit);
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}
     ${b.id === 'whitehouse' ? `<div class="section-title">대통령실과 내각</div>
       <ul><li><a href="https://www.whitehouse.gov/administration/" target="_blank" rel="noopener">대통령실·백악관 공식 조직</a></li>
       <li><a href="https://www.whitehouse.gov/administration/cabinet/" target="_blank" rel="noopener">내각 구성원 공식 명단</a></li></ul>
-      <div class="section-title">연방 행정부 15개 부처</div>
-      <ul>${US_DEPARTMENTS.map(([name, domain]) => `<li><a href="https://www.${domain}/" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>
+      ${usCabinetCards()}
       <p><a href="https://www.usa.gov/branches-of-government" target="_blank" rel="noopener">미국 연방정부 구조</a> ·
       <a href="https://www.usa.gov/agency-index" target="_blank" rel="noopener">기관 공식 목록</a></p>` : ''}
     </section>`;

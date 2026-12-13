@@ -1,4 +1,4 @@
-import { isDate, officeholdersOn } from './catalog.js';
+import { isDate, latestOfficeDate, officeholdersOn } from './catalog.js';
 import { assemblyOn, assemblyPeople, datedMembership, districtSearchText, historySources } from './assembly-members.js';
 
 const root = new URL('../', import.meta.url);
@@ -86,7 +86,8 @@ function rank(person, q) {
 export function createPeopleApi(catalog, roster, baseUrl) {
   const organizations = new Map(catalog.organizations.map(org => [org.id, org]));
   const assemblyMembers = assemblyPeople(roster);
-  const maxDate = roster?.asOf > catalog.asOf ? roster.asOf : catalog.asOf;
+  const officeAsOf = latestOfficeDate(catalog);
+  const maxDate = roster?.asOf > officeAsOf ? roster.asOf : officeAsOf;
 
   return {
     search({ q = '', id = '', date = '', page, limit } = {}) {
@@ -127,7 +128,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
         };
       }
 
-      for (const office of officeholdersOn(catalog, officeDate)) {
+      for (const office of officeholdersOn(catalog, officeDate, !date)) {
         const organization = organizations.get(office.organizationId);
         for (const entry of [...office.holders, ...office.electionRecords]) {
           const person = getPerson(entry.assemblyMemberId ?? entry.id, entry.name);
@@ -141,7 +142,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
           person.roles.push({
             id: office.id, kind: organization.kind === 'party' ? 'party' : 'office',
             title: office.title, organization: organization.name, country: organization.country, aliases: office.aliases ?? [],
-            date: officeDate, verification: entry.term.electionOnly ? 'election_only' : 'verified',
+            date: office.date, verification: entry.term.electionOnly ? 'election_only' : 'verified',
             term: termDates(entry.term), status: entry.term.status,
             sources: uniqueSources([...entry.term.sources, ...entry.term.verificationSources])
           });

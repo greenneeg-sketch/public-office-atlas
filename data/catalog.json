@@ -348,7 +348,161 @@
   ],
   "offices": [
     {
+      "id": "us-cabinet-state",
+      "organizationId": "us-government",
+      "title": "국무부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 국무부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-treasury",
+      "organizationId": "us-government",
+      "title": "재무부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 재무부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-defense",
+      "organizationId": "us-government",
+      "title": "국방부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 국방부 장관",
+        "미국 전쟁부 장관",
+        "Secretary of War",
+        "Secretary of Defense"
+      ]
+    },
+    {
+      "id": "us-cabinet-justice",
+      "organizationId": "us-government",
+      "title": "법무부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 법무부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-interior",
+      "organizationId": "us-government",
+      "title": "내무부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 내무부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-agriculture",
+      "organizationId": "us-government",
+      "title": "농무부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 농무부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-commerce",
+      "organizationId": "us-government",
+      "title": "상무부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 상무부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-labor",
+      "organizationId": "us-government",
+      "title": "노동부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 노동부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-health",
+      "organizationId": "us-government",
+      "title": "보건복지부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 보건복지부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-housing",
+      "organizationId": "us-government",
+      "title": "주택도시개발부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 주택도시개발부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-transportation",
+      "organizationId": "us-government",
+      "title": "교통부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 교통부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-energy",
+      "organizationId": "us-government",
+      "title": "에너지부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 에너지부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-education",
+      "organizationId": "us-government",
+      "title": "교육부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 교육부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-veterans",
+      "organizationId": "us-government",
+      "title": "보훈부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 보훈부 장관"
+      ]
+    },
+    {
+      "id": "us-cabinet-homeland",
+      "organizationId": "us-government",
+      "title": "국토안보부 장관",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "aliases": [
+        "미국 국토안보부 장관"
+      ]
+    },
+    {
       "id": "us-vice-president",
+      "asOf": "2026-12-13",
       "organizationId": "us-government",
       "title": "부통령",
       "parentId": null,
@@ -610,6 +764,7 @@
     },
     {
       "id": "us-president",
+      "asOf": "2026-12-13",
       "organizationId": "us-government",
       "title": "대통령",
       "parentId": null,
@@ -1033,6 +1188,246 @@
     }
   ],
   "people": [
+    {
+      "id": "marco-rubio",
+      "name": "마코 루비오",
+      "nativeName": "Marco Rubio",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Marco-Rubio.jpeg?w=907",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "scott-bessent",
+      "name": "스콧 베선트",
+      "nativeName": "Scott Bessent",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Scott-Bessent.jpeg?w=855",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "pete-hegseth",
+      "name": "피트 헤그세스",
+      "nativeName": "Pete Hegseth",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Pete-Hegseth.jpeg?w=927",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "todd-blanche",
+      "name": "토드 블랜치",
+      "nativeName": "Todd Blanche",
+      "profileUrl": "https://www.justice.gov/ag/staff-profile/meet-attorney-general",
+      "relatedSourceIds": [
+        "us-cabinet-justice-profile"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/Todd-Blanche.jpg",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "doug-burgum",
+      "name": "더그 버검",
+      "nativeName": "Doug Burgum",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Doug-Burgum.jpeg?w=800",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "brooke-rollins",
+      "name": "브룩 롤린스",
+      "nativeName": "Brooke Rollins",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Brooke-Rollins.jpeg?w=960",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "howard-lutnick",
+      "name": "하워드 러트닉",
+      "nativeName": "Howard Lutnick",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-commerce-profile"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Howard-Lutnick.jpeg?w=927",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "keith-sonderling",
+      "name": "키스 손덜링",
+      "nativeName": "Keith Sonderling",
+      "profileUrl": "https://www.dol.gov/agencies/osec/keith-sonderling",
+      "relatedSourceIds": [
+        "us-cabinet-labor-profile"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/Keith-Sonderling.jpg",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "robert-f-kennedy-jr",
+      "name": "로버트 F. 케네디 주니어",
+      "nativeName": "Robert F. Kennedy Jr.",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Robert-F-Kennedy-Jr.jpeg?w=901",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "scott-turner",
+      "name": "스콧 터너",
+      "nativeName": "Scott Turner",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Scott-Turner.jpeg",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "sean-duffy",
+      "name": "숀 더피",
+      "nativeName": "Sean Duffy",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Sean-Duffy.jpeg?w=956",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "chris-wright",
+      "name": "크리스 라이트",
+      "nativeName": "Chris Wright",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Chris-Wright.jpeg?w=960",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "linda-mcmahon",
+      "name": "린다 맥마흔",
+      "nativeName": "Linda McMahon",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Linda-McMahon.jpg",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "doug-collins",
+      "name": "더그 콜린스",
+      "nativeName": "Doug Collins",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/02/Doug-Collins.jpeg",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
+    {
+      "id": "markwayne-mullin",
+      "name": "마크웨인 멀린",
+      "nativeName": "Markwayne Mullin",
+      "profileUrl": "https://www.whitehouse.gov/administration/cabinet/",
+      "relatedSourceIds": [
+        "us-cabinet-roster"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/Markwayne-Mullin.jpg",
+        "sourceId": "us-cabinet-roster",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
     {
       "id": "jd-vance",
       "name": "JD 밴스",
@@ -2583,11 +2978,182 @@
   ],
   "terms": [
     {
+      "officeId": "us-cabinet-state",
+      "personId": "marco-rubio",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-treasury",
+      "personId": "scott-bessent",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-defense",
+      "personId": "pete-hegseth",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-justice",
+      "personId": "todd-blanche",
+      "startsOn": "2026-08-10",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-justice-profile"
+      ],
+      "verificationSourceIds": [
+        "us-cabinet-roster"
+      ]
+    },
+    {
+      "officeId": "us-cabinet-interior",
+      "personId": "doug-burgum",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-agriculture",
+      "personId": "brooke-rollins",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-commerce",
+      "personId": "howard-lutnick",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-commerce-profile"
+      ],
+      "verificationSourceIds": [
+        "us-cabinet-roster"
+      ]
+    },
+    {
+      "officeId": "us-cabinet-labor",
+      "personId": "keith-sonderling",
+      "startsOn": "2026-10-02",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-labor-profile"
+      ],
+      "verificationSourceIds": [
+        "us-cabinet-roster"
+      ]
+    },
+    {
+      "officeId": "us-cabinet-health",
+      "personId": "robert-f-kennedy-jr",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-housing",
+      "personId": "scott-turner",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-transportation",
+      "personId": "sean-duffy",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-energy",
+      "personId": "chris-wright",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-education",
+      "personId": "linda-mcmahon",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-veterans",
+      "personId": "doug-collins",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "us-cabinet-homeland",
+      "personId": "markwayne-mullin",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "us-cabinet-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
       "officeId": "us-vice-president",
       "personId": "jd-vance",
       "startsOn": "2025-01-20",
       "endsOn": null,
-      "lastVerifiedOn": "2026-12-11",
+      "lastVerifiedOn": "2026-12-13",
       "sourceIds": [
         "jd-vance-sworn"
       ],
@@ -3370,7 +3936,7 @@
       "personId": "donald-trump",
       "startsOn": "2025-01-20",
       "endsOn": null,
-      "lastVerifiedOn": "2026-12-11",
+      "lastVerifiedOn": "2026-12-13",
       "sourceIds": [
         "donald-trump-sworn"
       ],
@@ -4225,6 +4791,31 @@
     }
   ],
   "sources": [
+    {
+      "id": "us-cabinet-roster",
+      "kind": "official",
+      "title": "미국 백악관 · 내각 명단과 공식 사진",
+      "url": "https://www.whitehouse.gov/administration/cabinet/",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "us-cabinet-justice-profile",
+      "kind": "official",
+      "title": "법무부 장관 · 부처 공식 프로필",
+      "url": "https://www.justice.gov/ag/staff-profile/meet-attorney-general"
+    },
+    {
+      "id": "us-cabinet-commerce-profile",
+      "kind": "official",
+      "title": "미국 상무부 · 하워드 러트닉 장관 의회 증언",
+      "url": "https://www.commerce.gov/sites/default/files/2026-02/2.10.2026%20Howard%20Lutnick%20Testimony_0.pdf#page=1"
+    },
+    {
+      "id": "us-cabinet-labor-profile",
+      "kind": "official",
+      "title": "노동부 장관 · 부처 공식 프로필",
+      "url": "https://www.dol.gov/agencies/osec/keith-sonderling"
+    },
     {
       "id": "jd-vance-sworn",
       "kind": "official",
