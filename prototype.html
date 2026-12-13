@@ -44,7 +44,7 @@
   .tile span { font-size: 12px; opacity: .85; }
   .tile .bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 7px; background: #fff; }
   .tile .bar i { display: block; height: 100%; }
-  .bldg-btn { font: inherit; font-size: 13px; font-weight: 700; color: #075f52; background: #fff;
+  .bldg-btn { white-space: nowrap; font: inherit; font-size: 13px; font-weight: 700; color: #075f52; background: #fff;
     border: 1.5px solid #075f52; border-radius: 999px; padding: 5px 13px; cursor: pointer; }
   .bldg-btn[aria-pressed="true"] { background: #075f52; color: #fff; }
   .section-title { text-align: center; color: #4d6266; font-size: 13px; font-weight: 700; margin: 18px 0 10px; }
@@ -70,7 +70,7 @@
   <a href="./">기존 화면으로</a>
   <label style="font-size:14px;color:#4d6266">기준일 <input type="date" id="date" style="font:inherit;padding:4px 8px;border:1px solid #9fc6ba;border-radius:8px"></label>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
-  <form id="search" style="display:flex;gap:6px">
+  <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
     <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
       style="font:inherit;padding:6px 12px;border:1.5px solid #9fc6ba;border-radius:999px;min-width:150px">
     <button class="bldg-btn" type="submit">검색</button>
@@ -123,10 +123,10 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 24, 14),
 scene.add(sky);
 const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
 let camTarget = new THREE.Vector3(0, 1.2, 0), camPos = new THREE.Vector3(0, 6.5, 19);
-const homeDistance = () => sceneEl.clientWidth < sceneEl.clientHeight ? 30 : 19;
+const homeDistance = () => Math.max(19, Math.min(34, 17 / Math.max(.45, sceneEl.clientWidth / sceneEl.clientHeight)));
 camera.position.copy(camPos);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, 1.15));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8));
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -216,15 +216,8 @@ function tiledRoof(w, d, h, color, ridgeColor, texture) {
   const main = g.children[0];
   // 처마 끝 곡선 느낌의 얇은 판
   const eave = box(w * 1.04, .07, d * 1.08, ridgeColor, 0, -h / 2 + .02, 0); g.add(eave);
-  // 기와 골 (앞면 세로 줄)
-  const ribs = Math.max(7, Math.round(w * 4));
-  for (let i = 0; i < ribs; i++) {
-    const x = -w / 2 + w * i / (ribs - 1);
-    const rib = box(.045, h * 1.02, .045, ridgeColor, x * .82, 0, d * .30);
-    rib.rotation.x = Math.atan2(d / 2, h) - .12; g.add(rib);
-  }
   // 용마루
-  g.add(box(w * .52, .11, .16, ridgeColor, 0, h / 2 + .02, 0));
+  g.add(box(w * .46, .1, .15, ridgeColor, 0, h / 2 - .03, 0));
   return g;
 }
 function flag(group, x, y, z) {
@@ -285,7 +278,7 @@ function pediment(group, width, height, y, z, color = 0xe9e2d2) {
 }
 function hedge(group, w, x, z) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(.5, 14, 10), mat(0x3e7d5b));
-  m.scale.set(w, .55, .7); m.position.set(x, .26, z); group.add(m);
+  m.scale.set(w, .95, .85); m.position.set(x, .4, z); group.add(m);
 }
 function stoneLantern(group, x, z) {
   const g = new THREE.Group();
@@ -596,11 +589,13 @@ function showMap() {
   panel.innerHTML = `<section class="card"><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
     <div class="map">${tiles.join('')}</div>
-    <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span></button></p>
+    <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px;min-width:180px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span>${bar('비례대표')}</button></p>
     ${[['의장단', ['국회의장', '국회부의장']], ['위원회 위원장', ['위원장']]].map(([title, queries]) => {
       const seen = new Set(), list = queries.flatMap(q =>
         atlas.search(searchOpts({ q, limit: 30 })).data)
-        .filter(p => !seen.has(p.id) && seen.add(p.id));
+        .filter(p => !seen.has(p.id) && seen.add(p.id))
+        .filter(p => title !== '위원회 위원장' ||
+          p.roles?.some(r => r.organization.startsWith('상임위원회')));
       return `<div class="section-title">${title} ${list.length}명</div>
         <div class="people">${list.map(p => personCard(p, p.roles?.[0]?.title ?? '')).join('')}</div>`;
     }).join('')}</section>`;
