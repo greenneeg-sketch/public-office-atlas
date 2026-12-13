@@ -122,7 +122,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadPeopleApi } from './src/people-api.js';
-import { rosterOn } from './src/assembly-members.js';
+import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 
 const BUILDINGS = [
@@ -1067,37 +1067,47 @@ let selectedDate = '';
 const dateInput = document.querySelector('#date');
 dateInput.addEventListener('change', () => {
   selectedDate = dateInput.value;
-  if (current) selectBuilding(current, false);
+  if (backTo === showSearch) showSearch();
+  else if (current) selectBuilding(current, false);
 });
 const searchOpts = extra => selectedDate ? { ...extra, date: selectedDate } : extra;
-const membersOnDate = () => selectedDate
-  ? (rosterOn(roster.history, selectedDate) ?? roster.members) : roster.members;
+const membersOnDate = () => assemblyOn(roster, selectedDate, !selectedDate).members;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const regionOf = m => m.district.startsWith('세종') ? '세종' : m.district.split(/\s+/)[0];
 
-function personCard(p, sub) {
-  return `<button class="person" data-person="${esc(p.id)}">
+const compactLabel = value => value.normalize('NFKC').replace(/\s+/gu, '').toLowerCase();
+const roleMatches = (role, query) => [role.title, ...(role.aliases ?? [])]
+  .some(label => compactLabel(label).includes(compactLabel(query)));
+const exactRole = (person, query) => person.roles.find(role =>
+  [role.title, ...(role.aliases ?? [])].some(label => compactLabel(label) === compactLabel(query)));
+
+function personCard(p, sub, role = null) {
+  const roleIndex = role ? p.roles.indexOf(role) : -1;
+  return `<button class="person" data-person="${esc(p.id)}" data-role-index="${roleIndex}">
     ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="">` : '<img alt="">'}
     <b>${esc(p.name)}</b><span>${esc(sub)}</span></button>`;
 }
 panel.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePanel(); });
 function bindPeople(scope) {
   scope.querySelectorAll('[data-person]').forEach(el =>
-    el.addEventListener('click', () => showPerson(el.dataset.person)));
+    el.addEventListener('click', () => showPerson(el.dataset.person, Number(el.dataset.roleIndex))));
 }
-function showPerson(id) {
+function showPerson(id, roleIndex) {
   const { data } = atlas.search(searchOpts({ id }));
   const p = data[0]; if (!p) return;
-  const role = p.roles?.[0], mem = p.membership;
+  const role = p.roles[roleIndex];
+  const mem = p.membership;
+  if (roleIndex === -1 ? !mem : !role) return;
   const title = role ? `${role.organization} ${role.title}` : mem ? `${mem.district} · ${mem.party}` : '';
-  const term = role?.term ?? mem?.term;
-  const sourceList = [...new Map([...(role?.sources ?? []), ...(mem?.sources ?? []),
+  const term = role ? role.term : mem.term;
+  const sourceList = [...new Map([...(role?.sources ?? mem?.sources ?? []),
     ...(p.photo?.sources ?? [])].map(source => [source.url, source])).values()];
   const classicParams = new URLSearchParams({ q: p.name });
   if (selectedDate) classicParams.set('date', selectedDate);
   const record = createEditingRecord(atlas, {
     id: p.id, ...(selectedDate ? { date: selectedDate } : {}),
-    ...(role?.id ? { officeId: role.id } : {})
+    ...(role?.id ? { officeId: role.id }
+      : role ? { partyRole: { party: role.organization, title: role.title } } : {})
   });
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
     <div class="detail">
@@ -1105,7 +1115,7 @@ function showPerson(id) {
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
       <dl>
         ${term?.startsOn ? `<dt>임기 시작</dt><dd>${esc(term.startsOn)}</dd>` : ''}
-        ${(p.roles ?? []).length > 1 ? `<dt>직책</dt><dd>${p.roles.map(r => esc(r.organization + ' ' + r.title)).join('<br>')}</dd>` : ''}
+        ${record ? `<dt>조회 기준일</dt><dd>${esc(record.date)}</dd>` : ''}
         ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}
         ${p.photo ? `<dt>촬영일</dt><dd>${esc(p.photo.capturedOn ?? '미확인')} · 인물 참고 사진</dd>` : ''}
         ${sourceList.length ? `<dt>근거</dt><dd>${sourceList.map(source => `<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a>`).join('<br>')}</dd>` : ''}
@@ -1157,16 +1167,26 @@ function selectBuilding(b, moveCamera = true) {
   ring.visible = true; ring.position.set(b.x, .03, b.z);
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', String(x === b));
   if (b.id === 'assembly') return showMap();
-  const people = (b.roles ?? [b.query]).flatMap(q => atlas.search(searchOpts(typeof q === 'string' ? { q, limit: 1 } : { id: q.id })).data);
+  const people = (b.roles ?? [b.query]).flatMap(query => {
+    const options = typeof query === 'string' ? { q: query, limit: 30 } : { id: query.id };
+    const title = typeof query === 'string' ? query : query.label;
+    const entries = atlas.search(searchOpts(options)).data;
+    return entries.flatMap(person => {
+      const role = exactRole(person, title);
+      return role ? [{ person, role }] : [];
+    }).slice(0, 1);
+  });
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
-    <div class="people">${people.map((p, i) => personCard(p, typeof b.roles?.[i] === 'string' ? b.roles[i] : b.roles?.[i]?.label ?? '')).join('')}</div></div>
+    <div class="people">${people.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></div>
     ${(b.sections ?? []).map(sec => {
       const list = atlas.search(searchOpts({ q: sec.query, limit: sec.limit })).data
-        .filter(p => !people.some(x => x.id === p.id));
+        .flatMap(person => person.roles.filter(role => roleMatches(role, sec.query))
+          .filter(role => !people.some(entry => entry.person.id === person.id && entry.role.id === role.id))
+          .map(role => ({ person, role })));
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
-        <div class="people">${list.map(p => personCard(p, p.roles?.[0]?.title ?? '')).join('')}</div>`;
+        <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}</section>`;
   bindPeople(panel);
 }
@@ -1223,13 +1243,12 @@ function showMap() {
     <span><i style="background:hsl(4 72% 42%)"></i>야당(국민의힘) 우세</span><span>진할수록 격차 큼</span></div>
     <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px;min-width:180px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span>${bar('비례대표')}</button></p>
     ${[['의장단', ['국회의장', '국회부의장']], ['위원회 위원장', ['위원장']]].map(([title, queries]) => {
-      const seen = new Set(), list = queries.flatMap(q =>
-        atlas.search(searchOpts({ q, limit: 30 })).data)
-        .filter(p => !seen.has(p.id) && seen.add(p.id))
-        .filter(p => title !== '위원회 위원장' ||
-          p.roles?.some(r => r.organization.startsWith('상임위원회')));
+      const list = queries.flatMap(q => atlas.search(searchOpts({ q, limit: 100 })).data
+        .flatMap(person => person.roles.filter(role => title === '위원회 위원장'
+          ? role.organization.startsWith('상임위원회') && roleMatches(role, q)
+          : exactRole(person, q) === role).map(role => ({ person, role }))));
       return `<div class="section-title">${title} ${list.length}명</div>
-        <div class="people">${list.map(p => personCard(p, p.roles?.[0]?.title ?? '')).join('')}</div>`;
+        <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}</section>`;
   bindPeople(panel);
   bindMapZoom(panel.querySelector('svg.korea-map'));
@@ -1399,18 +1418,26 @@ function showRegion(region) {
   backTo = () => showRegion(region);
   bindPeople(panel);
 }
-document.querySelector('#search').addEventListener('submit', e => {
-  e.preventDefault();
+function showSearch() {
   const q = document.querySelector('#search-q').value.trim();
   if (!q) return;
   const { data, meta } = atlas.search(searchOpts({ q, limit: 24 }));
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>“${esc(q)}” 검색 결과 ${meta.total}명</h2>
     <div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>
-    <div class="people">${data.map(p => personCard(p,
-      p.roles?.[0] ? `${p.roles[0].organization} ${p.roles[0].title}`
-        : p.membership ? `${p.membership.district} · ${p.membership.party}` : '')).join('')
+    <div class="people">${data.map(person => {
+      const role = exactRole(person, q) ?? person.roles.find(role => roleMatches(role, q))
+        ?? person.roles[0];
+      const member = person.membership;
+      const label = role ? `${role.organization} ${role.title}`
+        : member ? `${member.district} · ${member.party}` : '';
+      return personCard(person, label, role);
+    }).join('')
       || '<p>결과가 없습니다.</p>'}</div></section>`;
-  backTo = null; bindPeople(panel); openPanel();
+  backTo = showSearch; bindPeople(panel); openPanel();
+}
+document.querySelector('#search').addEventListener('submit', event => {
+  event.preventDefault();
+  showSearch();
 });
 panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
   <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
