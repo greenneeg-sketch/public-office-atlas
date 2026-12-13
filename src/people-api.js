@@ -188,7 +188,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
         meta: {
           apiVersion: 'v1',
           requestedDate: date || null,
-          officesAsOf: catalog.asOf, officesDate: officeDate,
+          officesAsOf: officeAsOf, officesDate: officeDate,
           assemblyAsOf: roster?.asOf ?? null, assemblyDate: assembly.date ?? null,
           assemblyCoverage: !roster ? 'unavailable' : assembly.isCurrent ? 'current' : assembly.archive ? 'archived' : 'partial',
           assemblyVacancies,
