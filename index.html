@@ -651,7 +651,7 @@ function updateUfo(t) {
         // 국회의사당이 부서지면 그 안에서 로봇 등장
         destroyBuilding(f.target, 11000);
         robot.visible = true;
-        robot.position.set(f.target.x + 2.4, -3.4, f.target.z + 1.6);
+        robot.position.set(f.target.x, -3.4, f.target.z);
         robot.rotation.set(0, .5, 0);
         robotEvent = { start: t };
       } else destroyBuilding(f.target);
@@ -830,17 +830,17 @@ const robot = new THREE.Group();
   }
   const crest = box(.12, .5, .5, 0xd83a34, 0, .55, -.05); head.add(crest);
   robot.add(head);
-  for (const sx of [-1.25, 1.25]) {                              // 어깨+팔
-    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(.52, 16, 12), blue);
+  for (const sx of [-1.02, 1.02]) {                              // 어깨+팔
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(.36, 16, 12), blue);
     shoulder.position.set(sx, 4.35, 0); robot.add(shoulder);
     const arm = new THREE.Group(); arm.position.set(sx, 4.3, 0);
     arm.name = sx < 0 ? 'rarmL' : 'rarmR';
-    const upper = new THREE.Mesh(new THREE.CylinderGeometry(.3, .26, 1.25, 12), white);
-    upper.position.y = -.65; arm.add(upper);
-    const fore = new THREE.Mesh(new THREE.CylinderGeometry(.36, .42, 1.15, 12), blue);
-    fore.position.y = -1.8; arm.add(fore);
-    const fist = new THREE.Mesh(new THREE.SphereGeometry(.42, 14, 12), dark);
-    fist.position.y = -2.55; arm.add(fist);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(.2, .17, 1.0, 12), white);
+    upper.position.y = -.52; arm.add(upper);
+    const fore = new THREE.Mesh(new THREE.CylinderGeometry(.23, .27, .95, 12), blue);
+    fore.position.y = -1.45; arm.add(fore);
+    const fist = new THREE.Mesh(new THREE.SphereGeometry(.27, 14, 12), dark);
+    fist.position.y = -2.05; arm.add(fist);
     robot.add(arm);
   }
   for (const sx of [-.48, .48]) {                                // 다리
@@ -856,16 +856,16 @@ const robot = new THREE.Group();
   robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
   // 세련된 디테일: 발광 바이저, 가슴 코어, 어깨 핀
-  const visor = box(.52, .1, .06, 0x111111, 0, 3.62, .34);
+  const visor = box(.52, .1, .06, 0x111111, 0, 5.12, .46);
   visor.material = new THREE.MeshStandardMaterial({ color: 0x0a1420, emissive: 0x38e1ff, emissiveIntensity: 2.2 });
   robot.add(visor);
   const core = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .08, 24),
     new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffd23e, emissiveIntensity: 2.4 }));
-  core.rotation.x = Math.PI / 2; core.position.set(0, 2.95, .42); robot.add(core);
+  core.rotation.x = Math.PI / 2; core.position.set(0, 4.05, .6); robot.add(core);
   for (const sx of [-1, 1]) {
     const fin = new THREE.Mesh(new THREE.ConeGeometry(.16, 1.1, 4), mat(0xd83a34));
-    fin.position.set(sx * 1.05, 3.55, -.1); fin.rotation.z = sx * -.5; robot.add(fin);
-    const stripe = box(.08, .9, .05, 0x2e6fd8, sx * .32, 2.2, .36); robot.add(stripe);
+    fin.position.set(sx * .95, 4.75, -.1); fin.rotation.z = sx * -.5; robot.add(fin);
+    const stripe = box(.08, .9, .05, 0x2e6fd8, sx * .32, 3.3, .52); robot.add(stripe);
   }
 robot.visible = false; robot.scale.setScalar(.8); scene.add(robot);
 // 국회의사당 좌/우 반쪽 (클리핑 평면)
@@ -969,7 +969,7 @@ function noiseTexture(base, fleck, n = 2600, size = 256) {
       o.material = new THREE.MeshStandardMaterial({ map: panelTex, roughness: .32, metalness: .45 });
     }
   });
-  for (const sx of [-1.25, 1.25]) {
+  for (const sx of [-1.02, 1.02]) {
     const joint = new THREE.Mesh(new THREE.TorusGeometry(.34, .1, 10, 20),
       new THREE.MeshStandardMaterial({ color: 0x2b343a, roughness: .5, metalness: .6 }));
     joint.position.set(sx, 3.55, 0); joint.rotation.x = Math.PI / 2; robot.add(joint);
