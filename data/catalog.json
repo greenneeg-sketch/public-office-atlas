@@ -5408,7 +5408,14 @@
    "profileUrl": "https://www.mafra.go.kr/home/5374/subview.do",
    "relatedSourceIds": [
     "agriculture-vice-minister-record"
-   ]
+   ],
+   "photo": {
+    "url": "https://mafra.go.kr/sites/home/images/new/contents/boss-img3.png",
+    "sourceId": "kim-jong-gu-photo",
+    "credit": "농림축산식품부",
+    "rights": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "hyun-su-yeop",
@@ -13227,6 +13234,11 @@
    "id": "kr-person-24-photo",
    "title": "위키미디어 공용 · 사진 원문과 이용 조건",
    "url": "https://commons.wikimedia.org/wiki/File%3ABae_Jin-gyo_Portrait_National_Assembly.jpg"
+  },
+  {
+   "id": "kim-jong-gu-photo",
+   "title": "농림축산식품부 · 차관 프로필 사진과 공공누리 표시",
+   "url": "https://mafra.go.kr/home/5374/subview.do"
   }
  ]
 }
