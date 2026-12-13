@@ -5314,7 +5314,15 @@
    "profileUrl": "https://www.mofa.go.kr/www/wpge/m_4168/contents.do",
    "relatedSourceIds": [
     "foreign-affairs-vice-minister-1-record"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Park_Yoon-joo_20261126.jpg",
+    "sourceId": "park-yoon-joo-photo",
+    "credit": "대한민국 외교부 · 위키미디어 공용",
+    "rights": "공공누리 제1유형",
+    "capturedOn": "2026-11-26",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "kim-jin-a",
@@ -5720,7 +5728,14 @@
    "name": "정을호",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Jeong_Eul-ho_portrait_%28cropped%29.png",
+    "sourceId": "kr-person-17-photo",
+    "credit": "대한민국 국회 · 위키미디어 공용",
+    "rights": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "kr-person-18",
@@ -5748,7 +5763,15 @@
    "name": "김성완",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/%EA%B9%80%EC%84%B1%EC%99%84_20260603.png",
+    "sourceId": "kr-person-21-photo",
+    "credit": "OBS라디오 · 위키미디어 공용",
+    "rights": "CC BY 4.0",
+    "capturedOn": "2026-06-03",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
   },
   {
    "id": "kr-person-22",
@@ -5769,7 +5792,14 @@
    "name": "배진교",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Bae_Jin-gyo_Portrait_National_Assembly.jpg",
+    "sourceId": "kr-person-24-photo",
+    "credit": "대한민국 국회 · 위키미디어 공용",
+    "rights": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "kr-person-25",
@@ -5916,91 +5946,193 @@
    "name": "오세훈",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Oh_Se-hoon_2023.jpg",
+    "sourceId": "kr-person-45-photo",
+    "credit": "타이베이시정부 · 위키미디어 공용",
+    "rights": "저작자 표시(타이베이시정부)",
+    "capturedOn": "2023-09-25"
+   }
   },
   {
    "id": "kr-person-46",
    "name": "민형배",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Min_Hyung-bae%27s_Portrait_%282026.7.1%29.jpg",
+    "sourceId": "kr-person-46-photo",
+    "credit": "전남광주통합특별시 · 위키미디어 공용",
+    "rights": "공공누리 제1유형",
+    "capturedOn": "2026-07-01",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "kr-person-47",
    "name": "추경호",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Choo_Kyung-ho%27s_Portrait_%282024.5%29.png",
+    "sourceId": "kr-person-47-photo",
+    "credit": "국민의힘TV · 위키미디어 공용",
+    "rights": "CC BY 3.0",
+    "capturedOn": "2024-05-21",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   }
   },
   {
    "id": "kr-person-48",
    "name": "허태정",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/%ED%97%88%ED%83%9C%EC%A0%95_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%EC%9E%A5.jpg",
+    "sourceId": "kr-person-48-photo",
+    "credit": "대한민국 국회 · 위키미디어 공용",
+    "rights": "공공누리 제1유형",
+    "capturedOn": "2020-07-07",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "kr-person-49",
    "name": "김상욱",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Kim_Sang-wook_%28politician%29.jpg",
+    "sourceId": "kr-person-49-photo",
+    "credit": "William Gallo/VOA · 위키미디어 공용",
+    "rights": "퍼블릭 도메인",
+    "capturedOn": "2025-02-10"
+   }
   },
   {
    "id": "kr-person-50",
    "name": "조상호",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cho_Sang-ho%27s_Portrait_%282026.5%29.jpg",
+    "sourceId": "kr-person-50-photo",
+    "credit": "델리민주 · 위키미디어 공용",
+    "rights": "CC BY 4.0",
+    "capturedOn": "2026-05-17",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
   },
   {
    "id": "kr-person-51",
    "name": "우상호",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Woo_Sang-ho%27s_Portrait_%282025.6%29.png",
+    "sourceId": "kr-person-51-photo",
+    "credit": "위키미디어 공용",
+    "rights": "CC BY 3.0",
+    "capturedOn": "2025-06-10",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   }
   },
   {
    "id": "kr-person-52",
    "name": "신용한",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Shin_Yong-han%27s_Portrait_%282026.5%29.png",
+    "sourceId": "kr-person-52-photo",
+    "credit": "델리민주 · 위키미디어 공용",
+    "rights": "CC BY 4.0",
+    "capturedOn": "2026-05-12",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
   },
   {
    "id": "kr-person-53",
    "name": "박수현",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Park_Soo-hyun_20170516.jpg",
+    "sourceId": "kr-person-53-photo",
+    "credit": "대한민국 청와대 · 위키미디어 공용",
+    "rights": "CC BY-SA 2.0",
+    "capturedOn": "2017-05-16",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
   },
   {
    "id": "kr-person-54",
    "name": "이원택",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Lee_Won-taeg%27s_Portrait_%282026.5%29.png",
+    "sourceId": "kr-person-54-photo",
+    "credit": "델리민주 · 위키미디어 공용",
+    "rights": "CC BY 4.0",
+    "capturedOn": "2026-05-19",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
   },
   {
    "id": "kr-person-55",
    "name": "이철우",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Lee_Cheol-woo_%EC%9D%B4%EC%B2%A0%EC%9A%B0.png",
+    "sourceId": "kr-person-55-photo",
+    "credit": "경상북도청 · 위키미디어 공용",
+    "rights": "CC BY 3.0",
+    "capturedOn": "2023-01-30",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   }
   },
   {
    "id": "kr-person-56",
    "name": "박완수",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Park_Wan-su_%2853237197353%29.jpg",
+    "sourceId": "kr-person-56-photo",
+    "credit": "Maryland GovPics · 위키미디어 공용",
+    "rights": "CC BY 2.0",
+    "capturedOn": "2023-10-05",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+   }
   },
   {
    "id": "kr-person-57",
    "name": "위성곤",
    "relatedSourceIds": [
     "governors-election-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/%EC%9C%84%EC%84%B1%EA%B3%A4_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90.jpg",
+    "sourceId": "kr-person-57-photo",
+    "credit": "KCTV제주방송 · 위키미디어 공용",
+    "rights": "CC BY 3.0",
+    "capturedOn": "2023-02-17",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   }
   },
   {
    "id": "kp-person",
@@ -12995,6 +13127,106 @@
    "id": "kp-person-extra-2-photo",
    "title": "위키미디어 공용 · 사진 원문과 이용 조건",
    "url": "https://commons.wikimedia.org/wiki/File:Ri_Son-gwon.jpg"
+  },
+  {
+   "id": "kr-person-45-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3AOh_Se-hoon_2023.jpg",
+   "datedOn": "2023-09-25"
+  },
+  {
+   "id": "kr-person-46-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3AMin_Hyung-bae%27s_Portrait_%282026.7.1%29.jpg",
+   "datedOn": "2026-07-01"
+  },
+  {
+   "id": "kr-person-47-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3AChoo_Kyung-ho%27s_Portrait_%282024.5%29.png",
+   "datedOn": "2024-05-21"
+  },
+  {
+   "id": "kr-person-48-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3A%ED%97%88%ED%83%9C%EC%A0%95_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%EC%9E%A5.jpg",
+   "datedOn": "2020-07-07"
+  },
+  {
+   "id": "kr-person-49-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3AKim_Sang-wook_%28politician%29.jpg",
+   "datedOn": "2025-02-10"
+  },
+  {
+   "id": "kr-person-50-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3ACho_Sang-ho%27s_Portrait_%282026.5%29.jpg",
+   "datedOn": "2026-05-17"
+  },
+  {
+   "id": "kr-person-51-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3AWoo_Sang-ho%27s_Portrait_%282025.6%29.png",
+   "datedOn": "2025-06-10"
+  },
+  {
+   "id": "kr-person-52-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3AShin_Yong-han%27s_Portrait_%282026.5%29.png",
+   "datedOn": "2026-05-12"
+  },
+  {
+   "id": "kr-person-53-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3APark_Soo-hyun_20170516.jpg",
+   "datedOn": "2017-05-16"
+  },
+  {
+   "id": "kr-person-54-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3ALee_Won-taeg%27s_Portrait_%282026.5%29.png",
+   "datedOn": "2026-05-19"
+  },
+  {
+   "id": "kr-person-55-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3ALee_Cheol-woo_%EC%9D%B4%EC%B2%A0%EC%9A%B0.png",
+   "datedOn": "2023-01-30"
+  },
+  {
+   "id": "kr-person-56-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3APark_Wan-su_%2853237197353%29.jpg",
+   "datedOn": "2023-10-05"
+  },
+  {
+   "id": "kr-person-57-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3A%EC%9C%84%EC%84%B1%EA%B3%A4_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90.jpg",
+   "datedOn": "2023-02-17"
+  },
+  {
+   "id": "park-yoon-joo-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3APark_Yoon-joo_20261126.jpg",
+   "datedOn": "2026-11-26"
+  },
+  {
+   "id": "kr-person-17-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3AJeong_Eul-ho_portrait_%28cropped%29.png"
+  },
+  {
+   "id": "kr-person-21-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3A%EA%B9%80%EC%84%B1%EC%99%84_20260603.png",
+   "datedOn": "2026-06-03"
+  },
+  {
+   "id": "kr-person-24-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File%3ABae_Jin-gyo_Portrait_National_Assembly.jpg"
   }
  ]
 }
