@@ -576,7 +576,7 @@
       }
       resultsTitle.textContent = query ? '검색 결과' : overview ? '기관별 주요 인물' : assemblyOnly ? '의원과 위원회' : '기관별 조직도';
       const selection = directory.latest
-        ? '기관별 최신 확인 자료 · 최대 ' + latestOfficeDate(catalog)
+        ? '기관별 최신 확인 자료 · 최대 ' + directory.maxDate
         : directory.date + ' 기준 조회';
       status.textContent = (directory.demo ? '예시 데이터 · ' : '') + selection;
     }
@@ -607,6 +607,7 @@
       }
       directory = {
         date: requestedDate,
+        maxDate,
         latest,
         demo: catalog.demo,
         organizations: catalog.organizations,
