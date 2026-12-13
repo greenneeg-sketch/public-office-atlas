@@ -36,8 +36,10 @@
     background: rgba(19,46,54,.78); color: #eaf5f0; font-size: 13px; margin: 0; padding: 8px 16px;
     border-radius: 999px; backdrop-filter: blur(6px); white-space: nowrap; max-width: 94vw;
     overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-  #panel { position: fixed; z-index: 18; top: 76px; right: 14px; width: min(702px, calc(100vw - 28px));
-    max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain;
+  #panel { --panel-top: calc(var(--header-height, 66px) + 10px); --panel-bottom: 14px;
+    position: fixed; z-index: 18; top: var(--panel-top); right: 14px; width: min(702px, calc(100vw - 28px));
+    max-height: max(0px, calc(100dvh - var(--panel-top) - var(--panel-bottom)));
+    overflow-y: auto; overscroll-behavior: contain;
     opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985); pointer-events: none;
     transition: opacity .35s ease, transform .35s ease; scrollbar-width: thin; }
   #panel.open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
@@ -49,7 +51,7 @@
     border-radius: 50%; font-size: 15px; cursor: pointer; color: #fff;
     box-shadow: 0 4px 14px rgba(19,46,54,.35); }
   @media (max-width: 640px) {
-    #panel { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; max-height: 92dvh; }
+    #panel { --panel-bottom: 10px; top: auto; bottom: var(--panel-bottom); left: 10px; right: 10px; width: auto; }
     header h1 { font-size: 18px; } header p { display: none; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
@@ -181,6 +183,13 @@ const REGIONS = [ // [이름, 열, 행]
 
 const sceneEl = document.querySelector('#scene');
 const panel = document.querySelector('#panel');
+const header = document.querySelector('header');
+// The toolbar can wrap onto several rows after the viewport or fonts change.
+const syncPanelHeight = () => {
+  panel.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+};
+syncPanelHeight();
+new ResizeObserver(syncPanelHeight).observe(header, { box: 'border-box' });
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
