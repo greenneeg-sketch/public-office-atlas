@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parseArgs } from 'node:util';
-import { parseEyes, parseModu, publishedRoster, reviewObservation, sources } from './assembly-observations.js';
+import { parseEyes, parseModu, publishedRoster, reviewIssue, reviewObservation, sources } from './assembly-observations.js';
 
 const { values } = parseArgs({ options: {
   archive: { type: 'string' }, report: { type: 'string' },
@@ -77,8 +77,14 @@ if (report.status === 'matched') {
   lines.push('', '검토 필요', ...report.reasons.map(reason => '- ' + reason));
 }
 lines.push('', ...Object.values(sources).map(source => `- [${source.name}](${source.url})`));
+const issue = reviewIssue(report);
+if (issue) lines.push('', '검토 이슈를 생성하거나 기존 이슈에 댓글을 남깁니다: ' + issue.title);
 await mkdir(values.report, { recursive: true });
 await writeFile(join(values.report, 'report.json'), JSON.stringify({ ...report, recorded }, null, 2) + '\n');
 await writeFile(join(values.report, 'summary.md'), lines.join('\n') + '\n');
+if (issue) {
+  await writeFile(join(values.report, 'issue-title.txt'), issue.title + '\n');
+  await writeFile(join(values.report, 'issue.md'), issue.body + '\n');
+}
 console.log(lines.join('\n'));
 if (report.status !== 'matched') process.exitCode = 1;

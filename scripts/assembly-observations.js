@@ -151,3 +151,46 @@ export function reviewObservation(eyes, modu, previous, published, checkedAt) {
     snapshot
   };
 }
+
+function changeLine(change) {
+  if (change.type === 'identity_review') return `- ${change.name} 동명이인 식별 필요`;
+  const row = member => member ? [member.name, member.party, member.district].join(' · ') : '명단에 없음';
+  const link = change.after?.url ?? change.before?.url;
+  return `- ${row(change.before)} → ${row(change.after)}${link ? ` ([프로필](${link}))` : ''}`;
+}
+
+// Returns null when nothing needs a human review; otherwise the GitHub issue
+// title/body the workflow posts (creating or commenting on the open issue).
+export function reviewIssue(report) {
+  const differences = report.status === 'matched' ? report.differencesFromPublished : [];
+  if (report.status === 'matched' && !differences.length) return null;
+  const lines = [
+    '자동 명단 대조에서 검토가 필요한 변동이 발견됐습니다.',
+    '',
+    `- 실행 시각: ${report.checkedAt}`,
+    `- 자료 기준일: 이글아이 ${report.sourceDates?.eyes ?? '확인 불가'} · 모두의정치 ${report.sourceDates?.modu ?? '확인 불가'}`
+  ];
+  if (report.status === 'matched') {
+    lines.push(`- 공개 명부 기준일: ${report.publishedAsOf}`,
+      `- 공개 명부와의 차이: ${differences.length}건`, '', '### 변경 후보', '',
+      ...differences.slice(0, 50).map(changeLine));
+    if (differences.length > 50) lines.push('- 나머지 항목은 보고서 아티팩트의 JSON에 기록했습니다.');
+  } else {
+    lines.push('', '### 검토 사유', '', ...report.reasons.map(reason => '- ' + reason));
+    if (report.sourceDifferences?.length) {
+      lines.push('', '### 두 명단의 차이', '', ...report.sourceDifferences.slice(0, 50).map(changeLine));
+    }
+  }
+  lines.push('', '### 검토 체크리스트', '',
+    '- [ ] 실제 변동일 확인 (관측일·발표일·처리일 구분)',
+    '- [ ] 공식 근거 확보 (국회 프로필·회의록·선관위·보도)',
+    '- [ ] 공개 데이터 반영 (기존 인물 ID·과거 기록 보존)',
+    '- [ ] 경계 날짜 테스트와 공개 사이트 확인',
+    '- [ ] `docs/change-reviews.md`에 검토 기록 추가',
+    '',
+    '반영이 끝나면 이 이슈를 닫아 주세요. 같은 변동이 다시 관측되면 새 이슈 대신 이 이슈에 댓글이 달립니다.');
+  return {
+    title: `[명단 검토] ${report.koreaDate ?? report.checkedAt.slice(0, 10)} 국회의원 명부 변동 검토`,
+    body: lines.join('\n')
+  };
+}

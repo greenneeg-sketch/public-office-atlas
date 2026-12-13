@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compareRosters, parseEyes, parseModu, reviewObservation } from './assembly-observations.js';
+import { compareRosters, parseEyes, parseModu, reviewIssue, reviewObservation } from './assembly-observations.js';
 
 const first = { name: '가나', party: '가당', district: '광주 서구갑' };
 const second = { name: '다라', party: '나당', district: '서울 중구' };
@@ -60,4 +60,23 @@ test('rejects incomplete or duplicate upstream records', () => {
   assert.throws(() => parseEyes({ generatedAt: '2026-12-13', members: sample.slice(1), count: 250 }), /의원 수/);
   assert.throws(() => parseEyes({ generatedAt: '2026-12-13', members: [...sample.slice(1), sample[1]], count: 250 }), /중복/);
   assert.throws(() => parseModu('<html>명단을 불러올 수 없음</html>'), /기준일/);
+});
+
+test('review issue is raised only when a human must check a change', () => {
+  const roster = data([first, second]);
+  const quiet = reviewObservation(roster, roster, roster, roster, koreaEvening);
+  assert.equal(reviewIssue(quiet), null);
+
+  const changed = data([{ ...first, party: '나당', url: 'https://example.com/1' }, second]);
+  const report = reviewObservation(changed, changed, roster, roster, koreaEvening);
+  const issue = reviewIssue(report);
+  assert.match(issue.title, /2026-12-13/);
+  assert.match(issue.body, /가나 · 가당/);
+  assert.match(issue.body, /가나 · 나당/);
+  assert.match(issue.body, /검토 체크리스트/);
+  assert.match(issue.body, /change-reviews\.md/);
+
+  const conflict = reviewObservation(roster, changed, roster, roster, koreaEvening);
+  assert.equal(conflict.status, 'review_required');
+  assert.match(reviewIssue(conflict).body, /검토 사유/);
 });
