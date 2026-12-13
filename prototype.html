@@ -29,10 +29,10 @@
     overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
   #panel { position: fixed; z-index: 18; top: 76px; right: 14px; width: min(540px, calc(100vw - 28px));
     max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain;
-    opacity: 0; transform: translateY(14px) scale(.985); pointer-events: none;
+    opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985); pointer-events: none;
     transition: opacity .35s ease, transform .35s ease; scrollbar-width: thin; }
-  #panel.open { opacity: 1; transform: none; pointer-events: auto; }
-  .card { background: rgba(255,255,255,.82); backdrop-filter: blur(14px) saturate(1.25);
+  #panel.open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  .card { background: rgba(255,255,255,.88); backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25);
     border: 1px solid rgba(255,255,255,.65); border-radius: 20px; padding: 18px;
     box-shadow: 0 18px 50px rgba(19,46,54,.28); }
   .card .close { position: sticky; top: 0; float: right; z-index: 5;
@@ -154,11 +154,11 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 24, 14),
     fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float t = clamp(vP.y / 34.0 + .18, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }' }));
 scene.add(sky);
 const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
-camera.position.set(0, 17, 19);
+camera.position.set(0, 19, 21);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .06;
 controls.target.set(-1, .8, 0);
-controls.minDistance = 5; controls.maxDistance = 42;
+controls.minDistance = 5; controls.maxDistance = 55;
 controls.maxPolarAngle = Math.PI * .46; controls.minPolarAngle = Math.PI * .08;
 let fly = null;
 function flyTo(target, distance, polar = .9) {
@@ -168,7 +168,8 @@ function flyTo(target, distance, polar = .9) {
     fromP: camera.position.clone(), toP: target.clone().add(dir.multiplyScalar(distance)), t: 0 };
 }
 const homeView = () => flyTo(new THREE.Vector3(-1, .8, 0),
-  sceneEl.clientWidth < sceneEl.clientHeight ? 34 : 26, .72);
+  sceneEl.clientWidth < sceneEl.clientHeight ? 40 : 27, .72);
+if (innerWidth < innerHeight) camera.position.set(0, 30, 27);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8));
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
