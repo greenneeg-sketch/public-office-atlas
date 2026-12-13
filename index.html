@@ -269,22 +269,63 @@ function stairs(group, width, steps, z, color = 0xd8d2c2) {
   for (let i = 0; i < steps; i++)
     group.add(box(width - i * .18, .09, .3, color, 0, .045 + i * .09, z + (steps - i) * .17));
 }
-function tiledRoof(w, d, h, color, ridgeColor, texture) {
-  const g = new THREE.Group();
-  const layers = 4;
-  for (let i = 0; i < layers; i++) {
-    const t = i / layers, t2 = (i + 1) / layers;
-    const seg = roof(w * (1 - t * .62), d * (1 - t * .62), h / layers * 1.25, color);
-    if (texture) seg.material = new THREE.MeshStandardMaterial({ map: texture, roughness: .7 });
-    seg.position.y = -h / 2 + h * (t + t2) / 2;
-    g.add(seg);
+function blueTileRoof(width, depth, height) {
+  const group = new THREE.Group();
+  const ridgeHalfWidth = width * .31;
+  const gableEdge = .56;
+  const hipProfile = t => {
+    const slope = Math.max(0, (t - gableEdge) / (1 - gableEdge));
+    return slope * slope * (3 - 2 * slope);
+  };
+  const roofPoint = (along, t, side) => {
+    const halfWidth = THREE.MathUtils.lerp(ridgeHalfWidth, width / 2, hipProfile(t));
+    const cornerLift = height * .15 * Math.pow(Math.abs(along), 5) * t * t;
+    const y = height * (.5 - (1 - Math.pow(1 - t, 1.65))) + cornerLift;
+    return new THREE.Vector3(along * halfWidth, y, side * depth * t / 2);
+  };
+  const tile = new THREE.MeshStandardMaterial({
+    map: texBlueTile, color: 0x9fb8d4, roughness: .81, side: THREE.DoubleSide
+  });
+  const gable = new THREE.MeshStandardMaterial({ color: 0xb9b8af, side: THREE.DoubleSide });
+  function surface(point, material) {
+    const geometry = new THREE.PlaneGeometry(1, 1, 28, 18);
+    const vertices = geometry.attributes.position;
+    const uv = geometry.attributes.uv;
+    for (let i = 0; i < vertices.count; i++) {
+      const p = point(uv.getX(i) * 2 - 1, uv.getY(i));
+      vertices.setXYZ(i, p.x, p.y, p.z);
+    }
+    geometry.computeVertexNormals();
+    group.add(new THREE.Mesh(geometry, material));
   }
-  const main = g.children[0];
-  // 처마 끝 곡선 느낌의 얇은 판
-  const eave = box(w * 1.04, .07, d * 1.08, ridgeColor, 0, -h / 2 + .02, 0); g.add(eave);
-  // 용마루
-  g.add(box(w * .46, .1, .15, ridgeColor, 0, h / 2 - .03, 0));
-  return g;
+  for (const sign of [-1, 1]) {
+    surface((along, t) => roofPoint(along, t, sign), tile);
+    surface((along, t) => {
+      const edge = roofPoint(sign, gableEdge + (1 - gableEdge) * t, 1);
+      edge.z *= along;
+      return edge;
+    }, tile);
+    surface((along, t) => {
+      const edge = roofPoint(sign, t * gableEdge, 1);
+      edge.z *= along;
+      return edge;
+    }, gable);
+  }
+  const trimMaterial = mat(0x254767);
+  const seam = points => {
+    const curve = new THREE.CatmullRomCurve3(points);
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, width * .005, 6, false), trimMaterial));
+  };
+  seam([-1, -.75, 0, .75, 1].map(x =>
+    new THREE.Vector3(x * ridgeHalfWidth, height / 2 + height * (.035 + .10 * Math.pow(x, 6)), 0)));
+  for (const side of [-1, 1]) {
+    seam(Array.from({ length: 13 }, (_, i) => roofPoint(i / 6 - 1, 1, side)));
+    seam(Array.from({ length: 13 }, (_, i) => roofPoint(side, 1, 1).setZ(depth * (i / 6 - 1) / 2)));
+    for (const end of [-1, 1]) {
+      seam(Array.from({ length: 13 }, (_, i) => roofPoint(end, i / 12, side)));
+    }
+  }
+  return group;
 }
 function flag(group, x, y, z) {
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.5, 8), mat(0x9aa5a1));
@@ -377,15 +418,12 @@ function blueHouse() {
   g.add(box(4.85, .3, 2.55, 0xe9e2d2, 0, 1.95, -.45));           // 공포층(밝은 회백)
   for (let i = 0; i < 13; i++)                                   // 공포 살대
     g.add(box(.09, .3, .09, 0xcfc8b4, -2.16 + i * .36, 1.95, .85));
-  const r = tiledRoof(5.9, 3.5, 1.05, 0x2a7d8c, 0x1d5f6e, texBlueTile);
+  const r = blueTileRoof(5.7, 3.25, 1.03);
   r.position.set(0, 2.62, -.45); g.add(r);
-  for (const sx of [-1.55, 1.55]) {
-    const ch = box(.15, .36, .18, 0x1d5f6e, sx, 3.22, -.45); ch.rotation.z = sx > 0 ? -.3 : .3; g.add(ch);
-  }
   for (const sx of [-3.15, 3.15]) {                              // 좌우 별채(단층, 낮게)
     g.add(texturedBox(1.6, .85, 1.7, texStone, sx, .68, -.25));
     glassWindow(g, 3, 1, 1.05, .72, 0, .62, .26, .45);
-    const sr = tiledRoof(2.05, 2.15, .62, 0x2a7d8c, 0x1d5f6e, texBlueTile);
+    const sr = blueTileRoof(2.05, 2.15, .60);
     sr.position.set(sx, 1.42, -.25); g.add(sr);
   }
   // 현관 포치: 흰 기둥 + 작은 청기와 지붕 (사진의 핵심)
@@ -393,7 +431,7 @@ function blueHouse() {
   columns(g, 4, 1.45, 1.25, 1.5, 0xf5f1e6);
   door(g, .72, 1.0, .85, .78, 0x4a3a2a);
   g.add(box(2.05, .16, 1.3, 0xe9e2d2, 0, 1.66, 1.05));
-  const hr = tiledRoof(2.35, 1.6, .55, 0x2a7d8c, 0x1d5f6e, texBlueTile);
+  const hr = blueTileRoof(2.30, 1.55, .46);
   hr.position.set(0, 2.0, 1.05); g.add(hr);
   stairs(g, 1.9, 3, 1.8);
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.5);
@@ -532,7 +570,7 @@ for (const [x, z, s] of [[-11,-2,1.2],[-5.2,-2.6,1],[-.2,-3,1.3],[4.8,-2.6,1],[1
 const ring = new THREE.Mesh(new THREE.RingGeometry(2.95, 3.25, 48),
   new THREE.MeshBasicMaterial({ color: 0x075f52, side: THREE.DoubleSide }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; scene.add(ring);
-for (const [x, z, h, r, c] of [[-13,-9,5.5,5,0x7fae94],[-6,-11,7,6,0x6b9c82],[1,-12,6,6.5,0x7fae94],
+for (const [x, z, h, r, c] of [[-15,-13.6,5.5,5,0x7fae94],[-7,-15.5,7,6,0x6b9c82],[1,-12,6,6.5,0x7fae94],
   [8,-16.5,7.5,6,0x63937b],[17,-13,5,5,0x7fae94]]) {
   const mtn = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mat(c));
   mtn.position.set(x, h / 2 - .3, z); scene.add(mtn);
