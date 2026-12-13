@@ -1985,7 +1985,15 @@
       "id": "lee-yong-cheol",
       "name": "이용철",
       "relatedSourceIds": [],
-      "profileUrl": "https://www.moj.go.kr/bbs/moj/182/612749/artclView.do"
+      "profileUrl": "https://www.moj.go.kr/bbs/moj/182/612749/artclView.do",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Lee_Yong-chul%27s_portrait.jpg",
+        "sourceId": "lee-yong-cheol-photo",
+        "credit": "대한민국 국회 · 위키미디어 공용",
+        "capturedOn": "2026-12-04",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
     },
     {
       "id": "kang-shin-chul",
@@ -2056,7 +2064,15 @@
       "id": "kim-jung-kwan",
       "name": "김정관",
       "relatedSourceIds": [],
-      "profileUrl": "https://www.motir.go.kr/"
+      "profileUrl": "https://www.motir.go.kr/",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Kim_Jung-kwan%27s_portrait_%282026.07%29.jpg",
+        "sourceId": "kim-jung-kwan-photo",
+        "credit": "대한민국 국회 · 위키미디어 공용",
+        "capturedOn": "2026-07-01",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
     },
     {
       "id": "jung-eun-kyeong",
@@ -5813,6 +5829,18 @@
       "title": "위키미디어 공용 · 사진 원문과 이용 조건",
       "url": "https://commons.wikimedia.org/wiki/File:2_February_2026,_Addis_Ababa,_Ethiopia_-_Foreign_Secretary_Yvette_Cooper_meets_Chairperson_of_the_African_Union_Commission,_Mahmoud_Ali_Youssouf_-_3.jpg",
       "datedOn": "2026-02-02"
+    },
+    {
+      "id": "lee-yong-cheol-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Lee_Yong-chul%27s_portrait.jpg",
+      "datedOn": "2026-12-04"
+    },
+    {
+      "id": "kim-jung-kwan-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Kim_Jung-kwan%27s_portrait_(2026.07).jpg",
+      "datedOn": "2026-07-01"
     }
   ]
 }
