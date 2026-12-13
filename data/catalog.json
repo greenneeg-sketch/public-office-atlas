@@ -3488,6 +3488,149 @@
     "north-korea-government-chart-2026"
    ],
    "vacant": true
+  },
+  {
+   "id": "national-security-director",
+   "organizationId": "executive",
+   "title": "국가안보실장",
+   "parentId": "president",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "national-security-deputy-1",
+   "organizationId": "executive",
+   "title": "국가안보실 제1차장",
+   "parentId": "national-security-director",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "national-security-deputy-2",
+   "organizationId": "executive",
+   "title": "국가안보실 제2차장",
+   "parentId": "national-security-director",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "national-security-deputy-3",
+   "organizationId": "executive",
+   "title": "국가안보실 제3차장",
+   "parentId": "national-security-director",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "crisis-management-center-director",
+   "organizationId": "executive",
+   "title": "국가위기관리센터장",
+   "parentId": "national-security-director",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "security-strategy-secretary",
+   "organizationId": "executive",
+   "title": "안보전략비서관",
+   "parentId": "national-security-deputy-1",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "defense-secretary",
+   "organizationId": "executive",
+   "title": "국방비서관",
+   "parentId": "national-security-deputy-1",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "foreign-policy-secretary",
+   "organizationId": "executive",
+   "title": "외교정책비서관",
+   "parentId": "national-security-deputy-2",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "unification-policy-secretary",
+   "organizationId": "executive",
+   "title": "통일정책비서관",
+   "parentId": "national-security-deputy-2",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "economic-security-secretary",
+   "organizationId": "executive",
+   "title": "경제안보비서관",
+   "parentId": "national-security-deputy-3",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "cyber-security-secretary",
+   "organizationId": "executive",
+   "title": "사이버안보비서관",
+   "parentId": "national-security-deputy-3",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "presidential-security-director",
+   "organizationId": "executive",
+   "title": "대통령경호처장",
+   "parentId": "president",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "presidential-security-deputy",
+   "organizationId": "executive",
+   "title": "대통령경호처차장",
+   "parentId": "presidential-security-director",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "national-security-office-roster"
+   ]
   }
  ],
  "people": [
@@ -6714,6 +6857,105 @@
    "name": "최근영",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
+   ]
+  },
+  {
+   "id": "wi-seong-rak",
+   "name": "위성락",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Wi_Sung-lac_20260401.jpg",
+    "sourceId": "wi-seong-rak-photo",
+    "credit": "대한민국 정부 · 위키미디어 공용",
+    "rights": "CC BY-SA 4.0",
+    "capturedOn": "2026-04-01",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  },
+  {
+   "id": "kang-geon-jak",
+   "name": "강건작",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "im-woong-soon",
+   "name": "임웅순",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "song-gi-ho",
+   "name": "송기호",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "lee-jae-seop",
+   "name": "이재섭",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "jo-hyeon-woo",
+   "name": "조현우",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "kwak-tae-sin",
+   "name": "곽태신",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "choi-hee-deok",
+   "name": "최희덕",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "jeong-dae-jin",
+   "name": "정대진",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "kim-seong-yeol",
+   "name": "김성열",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "kim-hwi-gang",
+   "name": "김휘강",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "hwang-in-kwon",
+   "name": "황인권",
+   "relatedSourceIds": [
+    "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "park-gwan-cheon",
+   "name": "박관천",
+   "relatedSourceIds": [
+    "national-security-office-roster"
    ]
   }
  ],
@@ -11103,6 +11345,149 @@
    "verificationSourceIds": [
     "jo-yong-won-nkinfo"
    ]
+  },
+  {
+   "officeId": "national-security-director",
+   "personId": "wi-seong-rak",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-06-04"
+  },
+  {
+   "officeId": "national-security-deputy-1",
+   "personId": "kang-geon-jak",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-06-21"
+  },
+  {
+   "officeId": "national-security-deputy-2",
+   "personId": "im-woong-soon",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "national-security-deputy-3",
+   "personId": "song-gi-ho",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-06-21"
+  },
+  {
+   "officeId": "crisis-management-center-director",
+   "personId": "lee-jae-seop",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "security-strategy-secretary",
+   "personId": "jo-hyeon-woo",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "defense-secretary",
+   "personId": "kwak-tae-sin",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "foreign-policy-secretary",
+   "personId": "choi-hee-deok",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "unification-policy-secretary",
+   "personId": "jeong-dae-jin",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "economic-security-secretary",
+   "personId": "kim-seong-yeol",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "cyber-security-secretary",
+   "personId": "kim-hwi-gang",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "presidential-security-director",
+   "personId": "hwang-in-kwon",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-06-04"
+  },
+  {
+   "officeId": "presidential-security-deputy",
+   "personId": "park-gwan-cheon",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "national-security-office-roster"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
   }
  ],
  "sources": [
@@ -13270,6 +13655,20 @@
    "title": "통일부 북한정보포털 · 조용원 인물 정보",
    "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=45158",
    "note": "2026년 6월 최고인민회의 상임위원장에서 소환되고 당 조직지도부장으로 임명된 기록과 현재 직책을 확인했습니다."
+  },
+  {
+   "id": "national-security-office-roster",
+   "kind": "official",
+   "title": "청와대 · 국가안보실 조직과 인사 (정책브리핑 임명 발표)",
+   "url": "https://www.korea.kr/briefing/presidentView.do?newsId=148966868&pWise=sub&pWiseSub=C3",
+   "datedOn": "2026-06-21",
+   "note": "2026년 6월 21일 제1차장 강건작·제3차장 송기호 임명 발표와 현재 조직 구성을 확인했습니다."
+  },
+  {
+   "id": "wi-seong-rak-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Wi_Sung-lac_20260401.jpg",
+   "datedOn": "2026-04-01"
   }
  ]
 }
