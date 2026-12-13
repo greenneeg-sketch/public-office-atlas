@@ -619,6 +619,144 @@ function updateUfo(t) {
   }
 }
 
+// 가끔 나타나는 거대한 괴수
+const kaiju = new THREE.Group();
+{
+  const skin = new THREE.MeshStandardMaterial({ color: 0x3d4a42, roughness: .9 });
+  const belly = new THREE.MeshStandardMaterial({ color: 0x8a9a8c, roughness: .9 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.25, 20, 16), skin);
+  body.scale.set(.95, 1.35, 1.05); body.position.y = 2.5; kaiju.add(body);
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(.95, 18, 14), belly);
+  chest.scale.set(.8, 1.25, .7); chest.position.set(0, 2.35, .55); kaiju.add(chest);
+  const head = new THREE.Group(); head.position.set(0, 4.45, .35); head.name = 'head';
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(.62, 18, 14), skin);
+  skull.scale.set(.85, .8, 1.15); head.add(skull);
+  head.add(box(.62, .34, .85, 0x46544a, 0, -.12, .62));
+  head.add(box(.56, .14, .8, 0x5a6a5e, 0, -.38, .58));
+  for (let i = 0; i < 7; i++) {
+    const tooth = new THREE.Mesh(new THREE.ConeGeometry(.045, .16, 6), mat(0xf5f1e6));
+    tooth.rotation.x = Math.PI; tooth.position.set(-.24 + i * .08, -.32, .95); head.add(tooth);
+  }
+  for (const sx of [-.34, .34]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffd23e, emissive: 0xff9d00, emissiveIntensity: 1.4 }));
+    eye.position.set(sx, .14, .48); head.add(eye);
+    head.add(box(.3, .1, .3, 0x2f3a33, sx, .3, .45));
+  }
+  kaiju.add(head);
+  for (let i = 0; i < 7; i++) {
+    const plate = new THREE.Mesh(new THREE.ConeGeometry(.3 - i * .02, .85 - i * .06, 4),
+      new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2e9fd8, emissiveIntensity: .9, roughness: .4 }));
+    plate.scale.z = .35;
+    plate.position.set(0, 4.15 - i * .52, -.85 - Math.sin(i * .5) * .18);
+    plate.rotation.x = -.35; kaiju.add(plate);
+  }
+  for (const sx of [-1.05, 1.05]) {
+    const arm = new THREE.Group(); arm.position.set(sx, 3.35, .25);
+    arm.name = sx < 0 ? 'armL' : 'armR';
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(.3, .24, 1.5, 12), skin);
+    upper.position.y = -.7; arm.add(upper);
+    for (let c = 0; c < 3; c++) {
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(.07, .34, 6), mat(0xf5f1e6));
+      claw.rotation.x = Math.PI * .8;
+      claw.position.set(-.16 + c * .16, -1.5, .18); arm.add(claw);
+    }
+    arm.rotation.z = sx < 0 ? .35 : -.35; kaiju.add(arm);
+  }
+  for (const sx of [-.62, .62]) {
+    const leg = new THREE.Group(); leg.position.set(sx, 1.55, 0);
+    leg.name = sx < 0 ? 'legL' : 'legR';
+    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(.48, .38, 1.5, 14), skin);
+    thigh.position.y = -.72; leg.add(thigh);
+    leg.add(box(.72, .3, 1.15, 0x35423a, 0, -1.42, .28));
+    for (let c = 0; c < 3; c++) {
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(.09, .4, 6), mat(0xf5f1e6));
+      claw.rotation.x = Math.PI / 2;
+      claw.position.set(-.24 + c * .24, -1.48, .95); leg.add(claw);
+    }
+    kaiju.add(leg);
+  }
+  for (let i = 0; i < 6; i++) {
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(.42 - i * .06, .36 - i * .06, 1.05, 12), skin);
+    seg.rotation.x = Math.PI / 2 - .12;
+    seg.position.set(0, 1.7 - i * .16, -1.0 - i * .92);
+    seg.name = 'tail' + i; kaiju.add(seg);
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(.16, .45, 4),
+      new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2e9fd8, emissiveIntensity: .8 }));
+    spike.scale.z = .35; spike.position.set(0, 2.12 - i * .16, -1.0 - i * .92);
+    kaiju.add(spike);
+  }
+  kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
+}
+kaiju.visible = false; scene.add(kaiju);
+let kaijuEvent = null, nextKaijuAt = 24 + Math.random() * 20;
+function destroyBuilding(target, delay = 4200) {
+  const g = target.group;
+  g.visible = false; g.scale.setScalar(1); g.position.x = target.x;
+  burstDebris(target.x, target.z);
+  setTimeout(() => {
+    g.visible = true; g.scale.setScalar(.2);
+    const t0 = performance.now();
+    const growBack = () => {
+      const kk = Math.min(1, (performance.now() - t0) / 900);
+      const e = 1 + 2.7 * Math.pow(kk - 1, 3) + 1.7 * Math.pow(kk - 1, 2);
+      g.scale.setScalar(Math.max(.2, e));
+      if (kk < 1) requestAnimationFrame(growBack); else g.scale.setScalar(1);
+    };
+    growBack();
+  }, delay);
+}
+function updateKaiju(t) {
+  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight) {
+    const target = BUILDINGS[Math.floor(Math.random() * BUILDINGS.length)];
+    kaijuEvent = { start: t, phase: 'rise', target,
+      from: new THREE.Vector3(target.x + 7, -5.4, target.z + 5),
+      stand: new THREE.Vector3(target.x + 3.4, 0, target.z + 2.6) };
+    kaiju.visible = true;
+    kaiju.lookAt(target.x, 0, target.z);
+  }
+  if (!kaijuEvent) return;
+  const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
+  const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
+  const armR = kaiju.getObjectByName('armR'), head = kaiju.getObjectByName('head');
+  if (f.phase === 'rise') {
+    const k = Math.min(1, (t - f.start) / 3.2);
+    kaiju.position.lerpVectors(f.from, new THREE.Vector3(f.from.x, 0, f.from.z), ease(k));
+    if (k >= 1) { f.phase = 'walk'; f.start = t; }
+  } else if (f.phase === 'walk') {
+    const k = Math.min(1, (t - f.start) / 4.2);
+    kaiju.position.lerpVectors(
+      new THREE.Vector3(f.from.x, Math.abs(Math.sin(t * 5)) * .14, f.from.z),
+      new THREE.Vector3(f.stand.x, Math.abs(Math.sin(t * 5)) * .14, f.stand.z), k);
+    legL.rotation.x = Math.sin(t * 5) * .5; legR.rotation.x = -Math.sin(t * 5) * .5;
+    kaiju.lookAt(f.target.x, 0, f.target.z);
+    if (k >= 1) { f.phase = 'smash'; f.start = t; legL.rotation.x = legR.rotation.x = 0; }
+  } else if (f.phase === 'smash') {
+    const k = Math.min(1, (t - f.start) / 2.4);
+    armR.rotation.x = -Math.sin(Math.min(1, k * 1.15) * Math.PI) * 2.1;
+    head.rotation.x = -Math.sin(k * Math.PI) * .35;
+    const g = f.target.group;
+    if (k > .45 && g.visible) {
+      g.position.x = f.target.x + Math.sin(t * 30) * .06;
+      g.scale.y = 1 - (k - .45) * .5;
+    }
+    if (k >= 1 && !f.destroyed) {
+      f.destroyed = true; destroyBuilding(f.target);
+      f.phase = 'leave'; f.start = t; armR.rotation.x = 0; head.rotation.x = 0;
+    }
+  } else {
+    const k = Math.min(1, (t - f.start) / 4.5);
+    kaiju.position.lerpVectors(f.stand,
+      new THREE.Vector3(f.stand.x + 9, -5.6, f.stand.z + 7), ease(k));
+    legL.rotation.x = Math.sin(t * 5) * .45; legR.rotation.x = -Math.sin(t * 5) * .45;
+    if (k >= 1) { kaijuEvent = null; kaiju.visible = false; nextKaijuAt = t + 34 + Math.random() * 40; }
+  }
+  for (let i = 0; i < 6; i++) {
+    const seg = kaiju.getObjectByName('tail' + i);
+    if (seg) seg.position.x = Math.sin(t * 2.2 - i * .7) * .14 * i;
+  }
+}
+
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -631,7 +769,7 @@ const clock = new THREE.Clock();
     camera.position.lerpVectors(fly.fromP, fly.toP, e);
     if (fly.t >= 1) fly = null;
   }
-  updateUfo(t);
+  updateUfo(t); updateKaiju(t);
   controls.update();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
