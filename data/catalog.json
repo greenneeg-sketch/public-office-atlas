@@ -2938,6 +2938,534 @@
       "structureSourceIds": [
         "north-korea-org-chart-2026"
       ]
+    },
+    {
+      "id": "nk-sac-first-vice-chair",
+      "organizationId": "state-affairs-commission",
+      "title": "제1부위원장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-sac-vice-chair",
+      "organizationId": "state-affairs-commission",
+      "title": "부위원장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-sac-member",
+      "organizationId": "state-affairs-commission",
+      "title": "위원",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-spa-standing-committee",
+      "organizationId": "supreme-peoples-assembly",
+      "title": "최고인민회의 상임위원회",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-spa-vice-chair",
+      "organizationId": "supreme-peoples-assembly",
+      "title": "부의장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-spa-standing-secretary",
+      "organizationId": "supreme-peoples-assembly",
+      "title": "상임위원회 서기장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-premier",
+      "organizationId": "cabinet-nk",
+      "title": "내각 총리",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-first-vice-premier",
+      "organizationId": "cabinet-nk",
+      "title": "제1부총리",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-vice-premier",
+      "organizationId": "cabinet-nk",
+      "title": "부총리",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-1",
+      "organizationId": "cabinet-nk",
+      "title": "외무상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-2",
+      "organizationId": "cabinet-nk",
+      "title": "사회안전상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-3",
+      "organizationId": "cabinet-nk",
+      "title": "내각사무국장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-4",
+      "organizationId": "cabinet-nk",
+      "title": "금속공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-5",
+      "organizationId": "cabinet-nk",
+      "title": "화학공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-6",
+      "organizationId": "cabinet-nk",
+      "title": "전력공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-7",
+      "organizationId": "cabinet-nk",
+      "title": "석탄공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-8",
+      "organizationId": "cabinet-nk",
+      "title": "철도상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-9",
+      "organizationId": "cabinet-nk",
+      "title": "육해운상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-10",
+      "organizationId": "cabinet-nk",
+      "title": "채취공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-11",
+      "organizationId": "cabinet-nk",
+      "title": "자원개발상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-12",
+      "organizationId": "cabinet-nk",
+      "title": "임업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-13",
+      "organizationId": "cabinet-nk",
+      "title": "기계공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-14",
+      "organizationId": "cabinet-nk",
+      "title": "원자력공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-15",
+      "organizationId": "cabinet-nk",
+      "title": "제2경제위원장 겸 선박공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-16",
+      "organizationId": "cabinet-nk",
+      "title": "정보산업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-17",
+      "organizationId": "cabinet-nk",
+      "title": "건설건재공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-18",
+      "organizationId": "cabinet-nk",
+      "title": "국가건설감독상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-19",
+      "organizationId": "cabinet-nk",
+      "title": "경공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-20",
+      "organizationId": "cabinet-nk",
+      "title": "지방공업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-21",
+      "organizationId": "cabinet-nk",
+      "title": "수산상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-22",
+      "organizationId": "cabinet-nk",
+      "title": "재정상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-23",
+      "organizationId": "cabinet-nk",
+      "title": "노동상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-24",
+      "organizationId": "cabinet-nk",
+      "title": "대외경제상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-25",
+      "organizationId": "cabinet-nk",
+      "title": "국가과학기술위원장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-26",
+      "organizationId": "cabinet-nk",
+      "title": "국가과학원장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-27",
+      "organizationId": "cabinet-nk",
+      "title": "국토환경보호상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-28",
+      "organizationId": "cabinet-nk",
+      "title": "도시경영상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-29",
+      "organizationId": "cabinet-nk",
+      "title": "재해방지상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-30",
+      "organizationId": "cabinet-nk",
+      "title": "양곡관리상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-31",
+      "organizationId": "cabinet-nk",
+      "title": "상업상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-32",
+      "organizationId": "cabinet-nk",
+      "title": "교육상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-33",
+      "organizationId": "cabinet-nk",
+      "title": "보건상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-34",
+      "organizationId": "cabinet-nk",
+      "title": "문화상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-35",
+      "organizationId": "cabinet-nk",
+      "title": "체육상",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-36",
+      "organizationId": "cabinet-nk",
+      "title": "중앙은행 총재",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-cabinet-ministry-37",
+      "organizationId": "cabinet-nk",
+      "title": "중앙통계국장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-supreme-court-president",
+      "organizationId": "judicial-organs-nk",
+      "title": "최고재판소 소장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-supreme-prosecutor-general",
+      "organizationId": "judicial-organs-nk",
+      "title": "최고검찰소 소장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
     }
   ],
   "people": [
@@ -5449,14 +5977,16 @@
       "id": "kp-person-2",
       "name": "박태성",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-3",
       "name": "조용원",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
@@ -5470,7 +6000,8 @@
       "id": "kp-person-5",
       "name": "정경택",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
@@ -5484,7 +6015,8 @@
       "id": "kp-person-7",
       "name": "김성남",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
@@ -5498,14 +6030,16 @@
       "id": "kp-person-9",
       "name": "리히용",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-10",
       "name": "주창일",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
@@ -5533,35 +6067,40 @@
       "id": "kp-person-14",
       "name": "최선희",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-15",
       "name": "김성기",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-16",
       "name": "김덕훈",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-17",
       "name": "박정근",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-18",
       "name": "김재룡",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
@@ -5596,21 +6135,24 @@
       "id": "kp-person-23",
       "name": "전현철",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-24",
       "name": "박훈",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-25",
       "name": "리철만",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
@@ -5624,21 +6166,24 @@
       "id": "kp-person-27",
       "name": "리창대",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-28",
       "name": "방두섭",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
       "id": "kp-person-29",
       "name": "김철원",
       "relatedSourceIds": [
-        "north-korea-org-chart-2026"
+        "north-korea-org-chart-2026",
+        "north-korea-government-chart-2026"
       ]
     },
     {
@@ -5653,6 +6198,293 @@
       "name": "김정관",
       "relatedSourceIds": [
         "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-1",
+      "name": "김형식",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-2",
+      "name": "리선권",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-3",
+      "name": "고길선",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-4",
+      "name": "리경일",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-5",
+      "name": "김창석",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-6",
+      "name": "전승국",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-7",
+      "name": "김금철",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-8",
+      "name": "김광남",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-9",
+      "name": "김선명",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-10",
+      "name": "김유일",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-11",
+      "name": "리영철",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-12",
+      "name": "김하규",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-13",
+      "name": "조정룡",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-14",
+      "name": "리상도",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-15",
+      "name": "권성환",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-16",
+      "name": "한영호",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-17",
+      "name": "리광남",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-18",
+      "name": "왕창욱",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-19",
+      "name": "김광일",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-20",
+      "name": "주용일",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-21",
+      "name": "서종진",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-22",
+      "name": "양기성",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-23",
+      "name": "리용근",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-24",
+      "name": "김철범",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-25",
+      "name": "윤성철",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-26",
+      "name": "리명국",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-27",
+      "name": "진금송",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-28",
+      "name": "윤정호",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-29",
+      "name": "김성빈",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-30",
+      "name": "김승진",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-31",
+      "name": "양영진",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-32",
+      "name": "김선일",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-33",
+      "name": "김철남",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-34",
+      "name": "김광진",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-35",
+      "name": "김영식",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-36",
+      "name": "김두원",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-37",
+      "name": "현은철",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-38",
+      "name": "김일국",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-39",
+      "name": "백민광",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-40",
+      "name": "리철산",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-extra-41",
+      "name": "최근영",
+      "relatedSourceIds": [
+        "north-korea-government-chart-2026"
       ]
     }
   ],
@@ -9196,6 +10028,838 @@
       "verificationSourceIds": [
         "north-korea-org-chart-2026"
       ]
+    },
+    {
+      "officeId": "nk-sac-first-vice-chair",
+      "personId": "kp-person-3",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-vice-chair",
+      "personId": "kp-person-2",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-18",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-9",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-5",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-7",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-10",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-14",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-15",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-16",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-27",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-28",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-sac-member",
+      "personId": "kp-person-29",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-spa-vice-chair",
+      "personId": "kp-person-extra-1",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-spa-vice-chair",
+      "personId": "kp-person-extra-2",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-spa-standing-secretary",
+      "personId": "kp-person-extra-3",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-premier",
+      "personId": "kp-person-2",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-first-vice-premier",
+      "personId": "kp-person-16",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-vice-premier",
+      "personId": "kp-person-17",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-vice-premier",
+      "personId": "kp-person-23",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-vice-premier",
+      "personId": "kp-person-24",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-vice-premier",
+      "personId": "kp-person-extra-4",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-vice-premier",
+      "personId": "kp-person-extra-5",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-vice-premier",
+      "personId": "kp-person-extra-6",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-vice-premier",
+      "personId": "kp-person-25",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-1",
+      "personId": "kp-person-14",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-2",
+      "personId": "kp-person-28",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-3",
+      "personId": "kp-person-extra-7",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-4",
+      "personId": "kp-person-extra-8",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-5",
+      "personId": "kp-person-extra-9",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-6",
+      "personId": "kp-person-extra-10",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-7",
+      "personId": "kp-person-extra-11",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-8",
+      "personId": "kp-person-extra-12",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-9",
+      "personId": "kp-person-extra-13",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-10",
+      "personId": "kp-person-extra-14",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-11",
+      "personId": "kp-person-extra-15",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-12",
+      "personId": "kp-person-extra-16",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-13",
+      "personId": "kp-person-extra-17",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-14",
+      "personId": "kp-person-extra-18",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-15",
+      "personId": "kp-person-extra-19",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-16",
+      "personId": "kp-person-extra-20",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-17",
+      "personId": "kp-person-extra-21",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-18",
+      "personId": "kp-person-extra-22",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-19",
+      "personId": "kp-person-extra-23",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-20",
+      "personId": "kp-person-extra-24",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-21",
+      "personId": "kp-person-extra-25",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-22",
+      "personId": "kp-person-extra-26",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-23",
+      "personId": "kp-person-extra-27",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-24",
+      "personId": "kp-person-extra-28",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-25",
+      "personId": "kp-person-extra-29",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-26",
+      "personId": "kp-person-extra-30",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-27",
+      "personId": "kp-person-extra-31",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-28",
+      "personId": "kp-person-extra-32",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-29",
+      "personId": "kp-person-extra-33",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-30",
+      "personId": "kp-person-extra-34",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-31",
+      "personId": "kp-person-extra-35",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-32",
+      "personId": "kp-person-extra-11",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-33",
+      "personId": "kp-person-extra-36",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-34",
+      "personId": "kp-person-extra-37",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-35",
+      "personId": "kp-person-extra-38",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-36",
+      "personId": "kp-person-extra-39",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-cabinet-ministry-37",
+      "personId": "kp-person-extra-40",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-supreme-court-president",
+      "personId": "kp-person-extra-41",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-supreme-prosecutor-general",
+      "personId": "kp-person-29",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-government-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-government-chart-2026"
+      ]
     }
   ],
   "sources": [
@@ -11193,6 +12857,13 @@
       "title": "국가법령정보센터 · 지방자치법 제108조 지방자치단체장의 임기",
       "url": "https://www.law.go.kr/LSW/lsInfoP.do?ancNo=21447&ancYd=20260305&efYd=20260701&lsiSeq=284005",
       "datedOn": "2026-07-01"
+    },
+    {
+      "id": "north-korea-government-chart-2026",
+      "kind": "official",
+      "title": "통일부 북한정보포털 · 2026년 북한 국가기구 권력기구도",
+      "url": "https://nkinfo.unikorea.go.kr/nkp/pge/ps/jung.do?menuId=PO009",
+      "datedOn": "2026-06"
     }
   ]
 }
