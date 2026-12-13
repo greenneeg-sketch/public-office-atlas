@@ -728,14 +728,15 @@ const kaiju = new THREE.Group();
     kaiju.add(leg);
   }
   for (let i = 0; i < 6; i++) {
-    const seg = new THREE.Mesh(new THREE.CylinderGeometry(.42 - i * .06, .36 - i * .06, 1.05, 12), skin);
-    seg.rotation.x = Math.PI / 2 - .12;
+    const seg = new THREE.Group();
     seg.position.set(0, 1.7 - i * .16, -1.0 - i * .92);
-    seg.name = 'tail' + i; kaiju.add(seg);
+    seg.name = 'tail' + i;
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.42 - i * .06, .36 - i * .06, 1.05, 12), skin);
+    body.rotation.x = Math.PI / 2 - .12; seg.add(body);
     const spike = new THREE.Mesh(new THREE.ConeGeometry(.16, .45, 4),
       new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2e9fd8, emissiveIntensity: .8 }));
-    spike.scale.z = .35; spike.position.set(0, 2.12 - i * .16, -1.0 - i * .92);
-    kaiju.add(spike);
+    spike.scale.z = .35; spike.position.y = .42; seg.add(spike);
+    kaiju.add(seg);
   }
   kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
