@@ -63,6 +63,7 @@
   .korea-map path:hover, .korea-map ellipse:hover { filter: brightness(1.18) saturate(1.2); }
   .korea-map text { pointer-events: none; font-weight: 800; fill: #fff; text-anchor: middle;
     paint-order: stroke; stroke: rgba(19,46,54,.55); stroke-width: 2.6px; stroke-linejoin: round; }
+  .province-map { height: auto; max-height: 96dvh; }
   .map-zoom-bar { display: flex; gap: 6px; justify-content: flex-end; margin: 4px 0; }
   .map-zoom-bar button { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid #9fc6ba;
     background: #fff; font-size: 18px; font-weight: 800; color: #075f52; cursor: pointer; }
@@ -1240,7 +1241,12 @@ async function showProvince(region) {
   }
   const areas = districtMapCache[PROVINCE_CODE[region]] ?? [];
   const members = membersOnDate().filter(m => regionOf(m) === region);
-  const muniMembers = name => members.filter(m => m.district.includes(name));
+  const muniMembers = name => {
+    const gu = name.match(/(.+시)(.+구)$/);
+    return members.filter(m => m.district.includes(name)
+      || (gu && m.district.includes(gu[1]) && m.district.includes(gu[2]))
+      || (gu && m.district.startsWith(region + ' ' + gu[1])));
+  };
   const colorOf = name => {
     const ms = muniMembers(name);
     if (!ms.length) return '#cfd8d3';
@@ -1251,19 +1257,20 @@ async function showProvince(region) {
     return '#b9a7d9';
   };
   const xs = areas.map(a => a.x), ys = areas.map(a => a.y);
-  const pad = 4;
+  const pad = 7;
   const vb = `${Math.min(...xs) - pad} ${Math.min(...ys) - pad} ${Math.max(...xs) - Math.min(...xs) + pad * 2} ${Math.max(...ys) - Math.min(...ys) + pad * 2}`;
   const paths = areas.map(a => {
     const ms = muniMembers(a.n);
     const label = ms.length ? `${a.n} · ${ms.map(m => `${m.name}(${m.party})`).join(', ')}` : a.n;
     return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
   }).join('');
-  const labels = areas.map(a =>
-    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:1.05px;pointer-events:none;stroke-width:.45px">${esc(a.n.replace(/(시|군|구)$/, ''))}</text>`).join('');
+  const shortName = n => n.replace(/^.+시(?=.+구$)/, '').replace(/(시|군|구)$/, '');
+  const labels = areas.filter(a => a.a > 1.1).map(a =>
+    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:.95px;pointer-events:none;stroke-width:.4px">${esc(shortName(a.n))}</text>`).join('');
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2>
     <div class="sub">시·군·구별 여야 색상 — 파란색 민주당 우세, 빨간색 국민의힘 우세. 지역을 누르면 의원이 나옵니다</div>
-    <svg class="korea-map" viewBox="${vb}" role="img" aria-label="${esc(region)} 지도"><g class="zoomable">${paths}${labels}</g></svg>
+    <svg class="korea-map province-map" viewBox="${vb}" role="img" aria-label="${esc(region)} 지도"><g class="zoomable">${paths}${labels}</g></svg>
     <p style="text-align:center"><button class="tile" id="all-members" style="padding:10px 22px;min-width:200px"><b>${esc(region)} 의원 전체 보기</b></button></p></section>`;
   panel.querySelector('#back').addEventListener('click', showMap);
   panel.querySelector('#all-members').addEventListener('click', () => showRegion(region));
