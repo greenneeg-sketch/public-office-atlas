@@ -11,6 +11,8 @@ const staticFiles = new Map([
   ['/data/assembly-members.json', { path: '../data/assembly-members.json', type: json }],
   ['/data/district-map.json', { path: '../data/district-map.json', type: json }],
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
+  ['/assets/favicon.png', { path: '../assets/favicon.png', type: 'image/png' }],
+  ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }],

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공직 인물 지도</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -17,6 +18,14 @@
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 0; color: #4d6266; font-size: 14px; }
   header a { color: #075f52; font-weight: 600; }
+  .bridge-guide { margin: 12px 0; padding: 0; list-style: none; }
+  .bridge-guide li { display: grid; grid-template-columns: 10px minmax(0, 130px) 1fr; align-items: center;
+    gap: 8px; padding: 8px 0; border-bottom: 1px solid #d9e7e2; font-size: 13px; }
+  .bridge-view { justify-self: start; padding: 3px 0; border: 0; background: transparent; color: #075f52;
+    font: inherit; font-weight: 750; text-align: left; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .bridge-view:focus-visible { outline: 2px solid #075f52; outline-offset: 3px; }
+  .bridge-guide i { width: 9px; height: 9px; border: 1px solid #60736f; border-radius: 2px; }
+  .bridge-source { display: inline-block; margin: 8px 0 0 8px; color: #075f52; font-size: 13px; }
   #scene { position: fixed; inset: 0; }
   #scene canvas { display: block; touch-action: none; }
   .label { position: absolute; transform: translate(-50%,-100%); background: #132e36; color: #fff;
@@ -117,19 +126,21 @@
   <a href="./classic.html">인물·조직도</a>
   <label style="font-size:14px;color:#4d6266">기준일 <input type="date" id="date" style="font:inherit;padding:4px 8px;border:1px solid #9fc6ba;border-radius:8px"></label>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <button type="button" class="bldg-btn" id="hangang-guide">한강 다리</button>
   <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
     <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
       style="font:inherit;padding:6px 12px;border:1.5px solid #9fc6ba;border-radius:999px;min-width:150px">
     <button class="bldg-btn" type="submit">검색</button>
   </form>
 </header>
-<div id="scene" aria-label="청와대, 국회의사당, 대법원, 헌법재판소 3D 건물"></div>
+<div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다</p>
 <main id="panel"></main>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
 import { loadPeopleApi } from './src/people-api.js?v=20261213';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
@@ -689,11 +700,26 @@ riverShape.closePath();
 const river = new THREE.Mesh(new THREE.ShapeGeometry(riverShape, 24),
   new THREE.MeshStandardMaterial({ color: 0x4d9fc4, roughness: .25, metalness: .15, transparent: true, opacity: .92 }));
 river.rotation.x = -Math.PI / 2; river.position.y = .015; river.receiveShadow = true; scene.add(river);
-// 다리
-for (const bx of [-9, 1.5, 10]) {
-  const bridge = box(1.1, .16, 5.6, 0xd8d2c2, bx, .32, -.6); bridge.castShadow = true; scene.add(bridge);
-  for (const dz of [-2.2, 0, 2.2]) scene.add(box(.28, .7, .28, 0xb9b2a0, bx, -.05, -.6 + dz));
+// 강의 윤곽으로 각 교량의 길이와 괴수의 물길을 맞춘다.
+const riverOutline = riverShape.getPoints(32);
+function riverBanks(x) {
+  const crossings = [];
+  for (let i = 1; i < riverOutline.length; i++) {
+    const a = riverOutline[i - 1], b = riverOutline[i];
+    if (x < Math.min(a.x, b.x) || x >= Math.max(a.x, b.x)) continue;
+    crossings.push(-THREE.MathUtils.lerp(a.y, b.y, (x - a.x) / (b.x - a.x)));
+  }
+  return [Math.min(...crossings), Math.max(...crossings)];
 }
+const bridges = hangangBridges.map(spec => {
+  const bridge = createHangangBridge(spec, ...riverBanks(spec.x));
+  scene.add(bridge.group);
+  return bridge;
+});
+const riverCenter = x => {
+  const [near, far] = riverBanks(x);
+  return (near + far) / 2;
+};
 // 도로
 for (const [w, d, x, z, ry] of [[30, .9, 0, -4.6, 0], [30, .9, 0, 2.6, 0], [.9, 15, -4, -4, 0],
   [.9, 13, 6, 3.5, 0], [.9, 12, -13, 1, 0], [16, .8, 2, 8.6, 0]]) {
@@ -926,6 +952,7 @@ const kaiju = new THREE.Group();
 }
 kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
 let robotEvent = null;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
 function destroyBuilding(target, delay = 4200) {
   const g = target.group;
@@ -943,12 +970,33 @@ function destroyBuilding(target, delay = 4200) {
     growBack();
   }, delay);
 }
-function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight) {
-    kaijuEvent = { start: t, phase: 'rise',
-      from: new THREE.Vector3(-14, -5.6, 0.8) };
-    kaiju.visible = true;
+function startKaiju(time) {
+  resetHangangBridges(bridges);
+  const x = -14;
+  kaijuEvent = { start: time, phase: 'rise', previousX: x,
+    from: new THREE.Vector3(x, -5.6, riverCenter(x)) };
+  kaiju.position.copy(kaijuEvent.from);
+  kaiju.rotation.z = 0;
+  kaiju.visible = true;
+  const play = document.querySelector('#play-hangang');
+  if (play) {
+    play.disabled = true;
+    play.textContent = '괴수 연출 재생 중';
   }
+}
+function finishKaiju(time) {
+  resetHangangBridges(bridges);
+  kaijuEvent = null;
+  kaiju.visible = false;
+  nextKaijuAt = time + 14 + Math.random() * 18;
+  const play = document.querySelector('#play-hangang');
+  if (play) {
+    play.disabled = false;
+    play.textContent = '괴수 연출 재생';
+  }
+}
+function updateKaiju(t) {
+  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
@@ -960,9 +1008,12 @@ function updateKaiju(t) {
     kaiju.rotation.y = Math.PI / 2;
     if (k >= 1) { f.phase = 'roam'; f.start = t; }
   } else if (f.phase === 'roam') {
-    const k = (t - f.start) / 42;                       // 솟아오른 자리(-14)에서 이어서 왕복
+    const k = Math.min(1, (t - f.start) / 28);
     const x = -14 * Math.cos(k * Math.PI * 2);
-    const z = 0.8 + Math.sin(k * Math.PI * 4) * 1.0;
+    const z = riverCenter(x) + Math.sin(k * Math.PI * 4) * .39;
+    const outboundX = k < .5 ? x : 14;
+    animateHangangBridges(bridges, f.previousX, outboundX, t);
+    f.previousX = outboundX;
     const dx = Math.sin(k * Math.PI * 2);               // 진행 방향 부호
     const speed = Math.abs(dx);                         // 양끝에서 느려짐
     f.step = (f.step ?? 0) + Math.min(.05, t - (f.lastT ?? t)) * (1.2 + speed * 2.6);
@@ -984,7 +1035,8 @@ function updateKaiju(t) {
     const k = Math.min(1, (t - f.start) / 3.4);
     kaiju.position.lerpVectors(f.sinkFrom,
       new THREE.Vector3(f.sinkFrom.x, -5.8, f.sinkFrom.z), ease(k));
-    if (k >= 1) { kaijuEvent = null; kaiju.visible = false; nextKaijuAt = t + 14 + Math.random() * 18; }
+    animateHangangBridges(bridges, f.previousX, f.previousX, t);
+    if (k >= 1) finishKaiju(t);
   }
   for (let i = 0; i < 6; i++) {
     const seg = kaiju.getObjectByName('tail' + i);
@@ -1208,7 +1260,8 @@ const clock = new THREE.Clock();
   try { updateUfo(t); } catch (e) { ufoFlight = null; ufo.visible = false; }
   try { updateRobot(t); } catch (e) { robotEvent = null; robot.visible = false; }
   try { updateKaiju(t); } catch (e) {
-    kaijuEvent = null; kaiju.visible = false; robot.visible = false;
+    finishKaiju(t);
+    robot.visible = false;
     try { joinAssembly(); } catch (_) {}
     nextKaijuAt = t + 20;
   }
@@ -1323,6 +1376,35 @@ function closePanel() {
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
   homeView();
 }
+document.querySelector('#hangang-guide').addEventListener('click', () => {
+  current = null;
+  backTo = null;
+  ring.visible = false;
+  for (const building of BUILDINGS) building.button.setAttribute('aria-pressed', 'false');
+  panel.innerHTML = `<section class="card">
+    <button class="close" data-close aria-label="닫기">✕</button>
+    <h2>한강 다리</h2>
+    <p class="sub">서쪽에서 동쪽 순으로 주요 교량의 형태를 재현했습니다.</p>
+    <ol class="bridge-guide">${bridges.map((bridge, index) => `<li><i style="background:#${bridge.color.toString(16).padStart(6, '0')}" aria-hidden="true"></i>
+      <button type="button" class="bridge-view" data-bridge="${index}">${esc(bridge.name)}</button>
+      <span>${esc(bridge.description)}</span></li>`).join('')}</ol>
+    <button type="button" class="bldg-btn" id="play-hangang" ${kaijuEvent ? 'disabled' : ''}>${kaijuEvent ? '괴수 연출 재생 중' : '괴수 연출 재생'}</button>
+    <a class="bridge-source" href="https://news.seoul.go.kr/safe/archives/29950" target="_blank" rel="noopener">서울시 교량 자료</a>
+    </section>`;
+  openPanel();
+  for (const link of panel.querySelectorAll('[data-bridge]')) {
+    link.addEventListener('click', () => {
+      const bridge = bridges[Number(link.dataset.bridge)];
+      closePanel();
+      flyTo(new THREE.Vector3(bridge.x, .55, bridge.group.position.z), 8, .86);
+    });
+  }
+  panel.querySelector('#play-hangang').addEventListener('click', () => {
+    if (kaijuEvent) return;
+    closePanel();
+    startKaiju(clock.getElapsedTime());
+  });
+});
 function usCabinetCards() {
   const results = atlas.search(searchOpts({ q: '장관', limit: 100 })).data;
   const byOffice = new Map(results.flatMap(person => person.roles
