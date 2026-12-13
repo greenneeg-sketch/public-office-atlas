@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공직 인물 지도 · 3D 프로토타입</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    background: linear-gradient(#dcefe8, #f2f5f3 55%); color: #192d34; overflow-x: hidden; }
+  header { padding: 18px 20px 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 0; color: #4d6266; font-size: 14px; }
+  header a { color: #075f52; font-weight: 600; }
+  #scene { position: relative; height: min(58vh, 520px); }
+  #scene canvas { display: block; touch-action: none; }
+  .label { position: absolute; transform: translate(-50%,-100%); background: #132e36; color: #fff;
+    padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; pointer-events: none;
+    white-space: nowrap; box-shadow: 0 4px 14px rgba(19,46,54,.35); }
+  .label small { display: block; font-weight: 500; font-size: 11px; color: #bfe3d8; text-align: center; }
+  #hint { text-align: center; color: #4d6266; font-size: 13px; margin: 2px 0 10px; }
+  #panel { max-width: 960px; margin: 0 auto 40px; padding: 0 16px; }
+  .card { background: #fff; border: 1px solid #d4e0dc; border-radius: 16px; padding: 18px;
+    box-shadow: 0 10px 30px rgba(19,46,54,.10); }
+  .card h2 { margin: 0 0 4px; font-size: 20px; }
+  .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
+  .org { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .node { background: #e3f2ec; border: 1.5px solid #075f52; color: #075f52; font-weight: 700;
+    border-radius: 12px; padding: 8px 16px; font-size: 14px; }
+  .stem { width: 2px; height: 18px; background: #9fc6ba; }
+  .people { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .person { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 104px;
+    background: #fff; border: 1px solid #d4e0dc; border-radius: 14px; padding: 10px 6px; cursor: pointer;
+    font: inherit; color: inherit; }
+  .person:hover, .person:focus-visible { border-color: #075f52; outline: none; }
+  .person img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: #e3f2ec; }
+  .person b { font-size: 14px; }
+  .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
+  .map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 560px; margin: 0 auto; }
+  .tile { border: 1.5px solid #9fc6ba; background: #e3f2ec; border-radius: 14px; padding: 12px 4px;
+    text-align: center; cursor: pointer; font: inherit; color: #132e36; }
+  .tile:hover, .tile:focus-visible { background: #075f52; color: #fff; outline: none; }
+  .tile b { display: block; font-size: 15px; }
+  .tile span { font-size: 12px; opacity: .85; }
+  .tile.empty { visibility: hidden; }
+  .back { background: none; border: none; color: #075f52; font: inherit; font-weight: 700;
+    cursor: pointer; padding: 0 0 10px; }
+  .detail { display: flex; gap: 16px; flex-wrap: wrap; }
+  .detail img { width: 140px; height: 175px; object-fit: cover; border-radius: 12px; background: #e3f2ec; }
+  .detail dl { margin: 0; font-size: 14px; line-height: 1.9; }
+  .detail dt { float: left; clear: left; width: 76px; color: #4d6266; }
+  .detail dd { margin-left: 84px; }
+  .detail a { color: #075f52; }
+  @media (max-width: 560px) { .map { gap: 5px; } .tile b { font-size: 13px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<header>
+  <h1>공직 인물 지도</h1>
+  <p>3D 프로토타입 · 건물을 클릭해 보세요</p>
+  <a href="./">기존 화면으로</a>
+</header>
+<div id="scene" aria-label="청와대, 국회의사당, 대법원, 헌법재판소 3D 건물"></div>
+<p id="hint">드래그하면 돌아가고, 건물을 클릭하면 조직도와 인물이 열립니다. 국회의사당은 지도부터 열려요.</p>
+<main id="panel"></main>
+
+<script type="module">
+import * as THREE from 'three';
+import { loadPeopleApi } from './src/people-api.js';
+
+const BUILDINGS = [
+  { id: 'bluehouse', name: '청와대', sub: '행정부', x: -7.5, query: '대통령', org: '행정부',
+    roles: ['대통령', '국무총리', '외교부 장관', '행정안전부 장관'] },
+  { id: 'assembly', name: '국회의사당', sub: '입법부', x: -2.5, query: '국회의장', org: '국회' },
+  { id: 'supreme', name: '대법원', sub: '사법부', x: 2.5, query: '대법원장 권한대행', org: '대법원',
+    roles: ['대법원장 권한대행', '법원행정처장'] },
+  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.5, query: '헌법재판소장', org: '헌법재판소',
+    roles: ['헌법재판소장'] }
+];
+const REGIONS = [ // [이름, 열, 행]
+  ['강원', 3, 0], ['인천', 0, 1], ['서울', 1, 1], ['경기', 2, 1],
+  ['충남', 1, 2], ['충북', 2, 2], ['경북', 3, 2], ['세종', 1, 3], ['대전', 2, 3], ['대구', 3, 3],
+  ['전북', 1, 4], ['경남', 3, 4], ['울산', 4, 4], ['광주', 1, 5], ['부산', 4, 5],
+  ['전남', 1, 6], ['제주', 1, 7]
+];
+
+const sceneEl = document.querySelector('#scene');
+const panel = document.querySelector('#panel');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+sceneEl.append(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xe6f2ec, 26, 46);
+const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
+let camTarget = new THREE.Vector3(0, 1.2, 0), camPos = new THREE.Vector3(0, 6.5, 19);
+camera.position.copy(camPos);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(8, 14, 8); scene.add(sun);
+
+const mat = color => new THREE.MeshStandardMaterial({ color, roughness: .75 });
+function box(w, h, d, color, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+  m.position.set(x, y, z); return m;
+}
+function roof(w, d, h, color) { // hip-roof-ish pyramid, stretched
+  const m = new THREE.Mesh(new THREE.ConeGeometry(1, h, 4), mat(color));
+  m.rotation.y = Math.PI / 4; m.scale.set(w / Math.SQRT2, 1, d / Math.SQRT2); return m;
+}
+function columns(group, count, width, height, z, color = 0xf4f1e8) {
+  for (let i = 0; i < count; i++) {
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, height, 10), mat(color));
+    c.position.set(-width / 2 + width * i / (count - 1), height / 2, z); group.add(c);
+  }
+}
+function blueHouse() {
+  const g = new THREE.Group();
+  g.add(box(3.6, 1.1, 1.8, 0xf7f3ea, 0, .55));
+  const r = roof(4.3, 2.5, 1.15, 0x1d6f8e); r.position.y = 1.68; g.add(r);
+  g.add(box(1.2, .7, 1.2, 0xf7f3ea, -2.2, .35, .3), box(1.2, .7, 1.2, 0xf7f3ea, 2.2, .35, .3));
+  const r2 = roof(1.6, 1.6, .6, 0x1d6f8e); r2.position.set(-2.2, 1, .3); g.add(r2);
+  const r3 = r2.clone(); r3.position.x = 2.2; g.add(r3);
+  return g;
+}
+function assemblyHall() {
+  const g = new THREE.Group();
+  g.add(box(4.2, 1.5, 2, 0xe9e2d2, 0, .75));
+  columns(g, 9, 3.8, 1.5, 1.02);
+  g.add(box(4.4, .28, 2.3, 0xd9cfb6, 0, 1.64));
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(.95, 1.05, .55, 24), mat(0xe9e2d2));
+  drum.position.y = 2.05; g.add(drum);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(.98, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+    mat(0x3f8f7a));
+  dome.position.y = 2.32; g.add(dome);
+  return g;
+}
+function supremeCourt() {
+  const g = new THREE.Group();
+  g.add(box(2.2, 3.4, 1.8, 0xdfe5e2, 0, 1.7));
+  g.add(box(2.5, .3, 2.1, 0x8fa8a0, 0, 3.55));
+  for (let i = 0; i < 5; i++) g.add(box(1.7, .34, .06, 0x35565e, 0, .7 + i * .62, .93));
+  g.add(box(1.1, 1.6, 1.4, 0xcfd9d4, -1.7, .8), box(1.1, 1.6, 1.4, 0xcfd9d4, 1.7, .8));
+  return g;
+}
+function constitutionalCourt() {
+  const g = new THREE.Group();
+  g.add(box(3.4, 1.2, 1.9, 0xf3ead9, 0, .6));
+  columns(g, 7, 3, 1.2, .97, 0xb5533c);
+  const r = roof(4.1, 2.6, .95, 0x46586a); r.position.y = 1.68; g.add(r);
+  g.add(box(4.2, .16, .3, 0x8a4a38, 0, 1.24, 1.05));
+  return g;
+}
+const builders = { bluehouse: blueHouse, assembly: assemblyHall, supreme: supremeCourt, constitutional: constitutionalCourt };
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(15, 48), mat(0xbcd9c9));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; scene.add(ground);
+const pickables = [], labels = [];
+for (const b of BUILDINGS) {
+  const g = builders[b.id]();
+  g.position.x = b.x; g.userData.building = b;
+  g.traverse(o => { o.userData.building = b; if (o.isMesh) pickables.push(o); });
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, 0); scene.add(plaza, g);
+  b.group = g;
+  const el = document.createElement('div');
+  el.className = 'label'; el.innerHTML = `${b.name}<small>${b.sub}</small>`;
+  sceneEl.append(el); labels.push({ el, b });
+}
+function resize() {
+  const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let angle = 0, dragging = false, moved = 0, lastX = 0;
+const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; });
+addEventListener('pointermove', e => {
+  if (!dragging) return;
+  moved += Math.abs(e.clientX - lastX);
+  angle = THREE.MathUtils.clamp(angle + (e.clientX - lastX) * .004, -.55, .55);
+  lastX = e.clientX;
+});
+addEventListener('pointerup', e => {
+  if (!dragging) return; dragging = false;
+  if (moved > 6 || e.target !== renderer.domElement) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  pointer.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(pointer, camera);
+  const hit = ray.intersectObjects(pickables)[0];
+  if (hit) selectBuilding(hit.object.userData.building);
+});
+const clock = new THREE.Clock();
+(function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  for (const b of BUILDINGS) b.group.position.y = Math.sin(t * 1.1 + b.x) * .05;
+  const desired = new THREE.Vector3(camPos.x + Math.sin(angle) * 19, camPos.y, Math.cos(angle) * 19 * (camPos.z / 19));
+  camera.position.lerp(desired, .06);
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+  for (const { el, b } of labels) {
+    const v = new THREE.Vector3(b.x, 4.1, 0).project(camera);
+    el.style.left = (v.x * .5 + .5) * sceneEl.clientWidth + 'px';
+    el.style.top = (-v.y * .5 + .5) * sceneEl.clientHeight + 'px';
+  }
+})();
+
+const atlas = await loadPeopleApi(new URL('./', location.href));
+const roster = await (await fetch('./data/assembly-members.json')).json();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const regionOf = m => m.district.startsWith('세종') ? '세종' : m.district.split(/\s+/)[0];
+
+function personCard(p, sub) {
+  return `<button class="person" data-person="${esc(p.id)}">
+    ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="">` : '<img alt="">'}
+    <b>${esc(p.name)}</b><span>${esc(sub)}</span></button>`;
+}
+function bindPeople(scope) {
+  scope.querySelectorAll('[data-person]').forEach(el =>
+    el.addEventListener('click', () => showPerson(el.dataset.person)));
+}
+function showPerson(id) {
+  const { data } = atlas.search({ id });
+  const p = data[0]; if (!p) return;
+  const role = p.roles?.[0], mem = p.membership;
+  const title = role ? `${role.organization} ${role.title}` : mem ? `${mem.district} · ${mem.party}` : '';
+  const term = role?.term ?? mem?.term;
+  const src = (role?.sources ?? mem?.sources ?? [])[0];
+  panel.innerHTML = `<section class="card"><button class="back" id="back">← 돌아가기</button>
+    <div class="detail">
+      ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진">` : ''}
+      <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
+      <dl>
+        ${term?.startsOn ? `<dt>임기 시작</dt><dd>${esc(term.startsOn)}</dd>` : ''}
+        ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}
+        ${src ? `<dt>근거</dt><dd><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a></dd>` : ''}
+        <dt>자세히</dt><dd><a href="./?q=${encodeURIComponent(p.name)}">기존 화면에서 보기</a></dd>
+      </dl></div>
+    </div></section>`;
+  panel.querySelector('#back').addEventListener('click', () => selectBuilding(current, false));
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+let current = null;
+function selectBuilding(b, moveCamera = true) {
+  current = b;
+  if (moveCamera) { camTarget.set(b.x, 1.4, 0); camPos.set(b.x * .55, 4.6, 13); }
+  if (b.id === 'assembly') return showMap();
+  const people = (b.roles ?? [b.query]).flatMap(q => atlas.search({ q, limit: 1 }).data);
+  panel.innerHTML = `<section class="card"><h2>${esc(b.name)}</h2>
+    <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
+    <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
+    <div class="people">${people.map((p, i) => personCard(p, b.roles?.[i] ?? '')).join('')}</div></div></section>`;
+  bindPeople(panel);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showMap() {
+  const counts = {};
+  for (const m of roster.members) counts[regionOf(m)] = (counts[regionOf(m)] ?? 0) + 1;
+  const tiles = [];
+  for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) {
+    const r = REGIONS.find(([, c, rw]) => c === col && rw === row);
+    tiles.push(r ? `<button class="tile" data-region="${r[0]}"><b>${r[0]}</b><span>${counts[r[0]] ?? 0}명</span></button>`
+      : '<div class="tile empty"></div>');
+  }
+  panel.innerHTML = `<section class="card"><h2>국회의사당</h2>
+    <div class="sub">지역별 국회의원 수 · 전체 ${roster.members.length}명 (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
+    <div class="map">${tiles.join('')}</div>
+    <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span></button></p></section>`;
+  panel.querySelectorAll('[data-region]').forEach(el =>
+    el.addEventListener('click', () => showRegion(el.dataset.region)));
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showRegion(region) {
+  const members = roster.members.filter(m => regionOf(m) === region)
+    .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
+  panel.innerHTML = `<section class="card"><button class="back" id="back">← 지도로</button>
+    <h2>${esc(region)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
+    <div class="people">${members.map(m => personCard(
+      { id: m.id, name: m.name, photo: { imageUrl: m.photoUrl } },
+      `${m.district} · ${m.party}`)).join('')}</div></section>`;
+  panel.querySelector('#back').addEventListener('click', showMap);
+  bindPeople(panel);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+panel.innerHTML = `<section class="card"><h2>건물을 클릭해 보세요</h2>
+  <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
+</script>
+</body>
+</html>
