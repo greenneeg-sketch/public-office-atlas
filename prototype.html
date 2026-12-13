@@ -70,6 +70,11 @@
   <a href="./">기존 화면으로</a>
   <label style="font-size:14px;color:#4d6266">기준일 <input type="date" id="date" style="font:inherit;padding:4px 8px;border:1px solid #9fc6ba;border-radius:8px"></label>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <form id="search" style="display:flex;gap:6px">
+    <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
+      style="font:inherit;padding:6px 12px;border:1.5px solid #9fc6ba;border-radius:999px;min-width:150px">
+    <button class="bldg-btn" type="submit">검색</button>
+  </form>
 </header>
 <div id="scene" aria-label="청와대, 국회의사당, 대법원, 헌법재판소 3D 건물"></div>
 <p id="hint">드래그하면 돌아가고, 건물을 클릭하면 조직도와 인물이 열립니다. 국회의사당은 지도부터 열려요.</p>
@@ -273,6 +278,7 @@ function showPerson(id) {
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
       <dl>
         ${term?.startsOn ? `<dt>임기 시작</dt><dd>${esc(term.startsOn)}</dd>` : ''}
+        ${(p.roles ?? []).length > 1 ? `<dt>직책</dt><dd>${p.roles.map(r => esc(r.organization + ' ' + r.title)).join('<br>')}</dd>` : ''}
         ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}
         ${src ? `<dt>근거</dt><dd><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a></dd>` : ''}
         <dt>자세히</dt><dd><a href="./?q=${encodeURIComponent(p.name)}">기존 화면에서 보기</a></dd>
@@ -332,7 +338,15 @@ function showMap() {
   panel.innerHTML = `<section class="card"><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
     <div class="map">${tiles.join('')}</div>
-    <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span></button></p></section>`;
+    <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span></button></p>
+    ${[['의장단', ['국회의장', '국회부의장']], ['위원회 위원장', ['위원장']]].map(([title, queries]) => {
+      const seen = new Set(), list = queries.flatMap(q =>
+        atlas.search(searchOpts({ q, limit: 30 })).data)
+        .filter(p => !seen.has(p.id) && seen.add(p.id));
+      return `<div class="section-title">${title} ${list.length}명</div>
+        <div class="people">${list.map(p => personCard(p, p.roles?.[0]?.title ?? '')).join('')}</div>`;
+    }).join('')}</section>`;
+  bindPeople(panel);
   panel.querySelectorAll('[data-region]').forEach(el =>
     el.addEventListener('click', () => showRegion(el.dataset.region)));
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -350,6 +364,20 @@ function showRegion(region) {
   bindPeople(panel);
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+document.querySelector('#search').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = document.querySelector('#search-q').value.trim();
+  if (!q) return;
+  const { data, meta } = atlas.search(searchOpts({ q, limit: 24 }));
+  panel.innerHTML = `<section class="card"><h2>“${esc(q)}” 검색 결과 ${meta.total}명</h2>
+    <div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>
+    <div class="people">${data.map(p => personCard(p,
+      p.roles?.[0] ? `${p.roles[0].organization} ${p.roles[0].title}`
+        : p.membership ? `${p.membership.district} · ${p.membership.party}` : '')).join('')
+      || '<p>결과가 없습니다.</p>'}</div></section>`;
+  backTo = null; bindPeople(panel);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 panel.innerHTML = `<section class="card"><h2>건물을 클릭해 보세요</h2>
   <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
 </script>
