@@ -40,8 +40,8 @@
     position: fixed; z-index: 18; top: var(--panel-top); right: 14px; width: min(702px, calc(100vw - 28px));
     max-height: max(0px, calc(100dvh - var(--panel-top) - var(--panel-bottom)));
     overflow-y: auto; overscroll-behavior: contain;
-    opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985); pointer-events: none;
-    transition: opacity .35s ease, transform .35s ease; scrollbar-width: thin; }
+    opacity: 0; visibility: hidden; transform: translateY(14px) scale(.98); pointer-events: none;
+    transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out); scrollbar-width: thin; }
   #panel.open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   .card { background: rgba(255,255,255,.88); backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25);
     border: 1px solid rgba(255,255,255,.65); border-radius: 20px; padding: 18px;
@@ -136,6 +136,31 @@
   .editing-actions button { padding: 10px 14px; }
   #editing-status { width: 100%; font-size: 14px; }
   @media (max-width: 560px) { .map { gap: 5px; } .tile b { font-size: 13px; } }
+
+  /* emil-design-eng polish */
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
+  .bldg-btn, .person, .tile, .label, .card .close, .back, .map-zoom-bar button, .executive-role {
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+  .bldg-btn:active, .person:active, .tile:active, .card .close:active, .back:active,
+  .map-zoom-bar button:active, .executive-role:active { transform: scale(0.97); }
+  .label:active { transform: translate(-50%,-100%) scale(0.96); }
+  @media (hover: hover) and (pointer: fine) {
+    .person:hover, .tile:hover { transform: translateY(-2px); }
+    .bldg-btn:hover { background: #e3f2ec; }
+    .bldg-btn[aria-pressed="true"]:hover { background: #075f52; }
+  }
+  #search-q { transition: border-color 150ms ease, box-shadow 150ms ease; outline: none; }
+  #search-q:focus { border-color: #075f52 !important; box-shadow: 0 0 0 3px rgba(7,95,82,.18); }
+  .people .person { animation: person-in 260ms var(--ease-out) both; }
+  .people .person:nth-child(2) { animation-delay: 30ms; } .people .person:nth-child(3) { animation-delay: 55ms; }
+  .people .person:nth-child(4) { animation-delay: 75ms; } .people .person:nth-child(5) { animation-delay: 90ms; }
+  .people .person:nth-child(6) { animation-delay: 105ms; } .people .person:nth-child(n+7) { animation-delay: 120ms; }
+  @keyframes person-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  @media (prefers-reduced-motion: reduce) {
+    #panel { transition: opacity 200ms ease; transform: none; }
+    .people .person { animation: none; }
+    .bldg-btn:active, .person:active, .tile:active { transform: none; }
+  }
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",

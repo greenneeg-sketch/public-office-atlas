@@ -26,7 +26,10 @@ body { margin: 0; }
 body:has(dialog[open]) { overflow: hidden; }
 button, input, select, textarea { font: inherit; }
 button, summary { cursor: pointer; }
-button, input, select, textarea, .scope-link { transition: background-color 150ms, border-color 150ms, color 150ms; }
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+button, input, select, textarea, .scope-link { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+button:active, .scope-link:active { transform: scale(0.97); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(7,95,82,.18); }
 :focus-visible { outline: 3px solid #1b7461; outline-offset: 3px; }
 a { color: var(--accent); text-underline-offset: .2em; }
 :where(p, ul, dl) { margin: 0; }
