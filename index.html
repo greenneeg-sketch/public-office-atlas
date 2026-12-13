@@ -1909,7 +1909,14 @@ function showSearch() {
 }
 document.querySelector('#search').addEventListener('submit', event => {
   event.preventDefault();
+  document.querySelector('#search-q').blur(); // 키보드 닫아 결과 패널이 보이게
   showSearch();
+});
+// 입력하는 즉시 결과 표시 (버튼을 눌러도 변화가 없다는 피드백 대응)
+let searchTimer;
+document.querySelector('#search-q').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(showSearch, 350);
 });
 panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
   <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 · 백악관 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
