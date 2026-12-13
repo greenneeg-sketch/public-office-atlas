@@ -57,7 +57,7 @@
   .person img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
   .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
-  .korea-map { width: 100%; height: min(83dvh, 832px); display: block; margin: 0 auto; }
+  .korea-map { width: 100%; height: min(96dvh, 1080px); display: block; margin: 0 auto; }
   .korea-map path, .korea-map ellipse { stroke: rgba(255,255,255,.9); stroke-width: 1.6; cursor: pointer;
     transition: filter .15s; }
   .korea-map path:hover, .korea-map ellipse:hover { filter: brightness(1.18) saturate(1.2); }
@@ -1174,7 +1174,7 @@ async function showProvince(region) {
     return '#b9a7d9';
   };
   const xs = areas.map(a => a.x), ys = areas.map(a => a.y);
-  const pad = 16;
+  const pad = 4;
   const vb = `${Math.min(...xs) - pad} ${Math.min(...ys) - pad} ${Math.max(...xs) - Math.min(...xs) + pad * 2} ${Math.max(...ys) - Math.min(...ys) + pad * 2}`;
   const paths = areas.map(a => {
     const ms = muniMembers(a.n);
