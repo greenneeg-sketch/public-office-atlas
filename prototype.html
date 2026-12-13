@@ -6,22 +6,41 @@
 <title>공직 인물 지도 · 3D 프로토타입</title>
 <style>
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body { margin: 0; font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    background: linear-gradient(#dcefe8, #f2f5f3 55%); color: #192d34; overflow-x: hidden; }
-  header { padding: 18px 20px 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+    color: #192d34; overflow: hidden; }
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding: 12px 16px;
+    display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+    background: linear-gradient(rgba(242,245,243,.88), rgba(242,245,243,0));
+    pointer-events: none; }
+  header > * { pointer-events: auto; }
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 0; color: #4d6266; font-size: 14px; }
   header a { color: #075f52; font-weight: 600; }
-  #scene { position: relative; height: min(58vh, 520px); }
+  #scene { position: fixed; inset: 0; }
   #scene canvas { display: block; touch-action: none; }
   .label { position: absolute; transform: translate(-50%,-100%); background: #132e36; color: #fff;
     padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; pointer-events: none;
     white-space: nowrap; box-shadow: 0 4px 14px rgba(19,46,54,.35); }
   .label small { display: block; font-weight: 500; font-size: 11px; color: #bfe3d8; text-align: center; }
-  #hint { text-align: center; color: #4d6266; font-size: 13px; margin: 2px 0 10px; }
-  #panel { max-width: 960px; margin: 0 auto 40px; padding: 0 16px; }
-  .card { background: #fff; border: 1px solid #d4e0dc; border-radius: 16px; padding: 18px;
-    box-shadow: 0 10px 30px rgba(19,46,54,.10); }
+  #hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 15;
+    background: rgba(19,46,54,.78); color: #eaf5f0; font-size: 13px; margin: 0; padding: 8px 16px;
+    border-radius: 999px; backdrop-filter: blur(6px); white-space: nowrap; max-width: 94vw;
+    overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  #panel { position: fixed; z-index: 18; top: 76px; right: 14px; width: min(440px, calc(100vw - 28px));
+    max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain;
+    opacity: 0; transform: translateY(14px) scale(.985); pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease; scrollbar-width: thin; }
+  #panel.open { opacity: 1; transform: none; pointer-events: auto; }
+  .card { background: rgba(255,255,255,.82); backdrop-filter: blur(14px) saturate(1.25);
+    border: 1px solid rgba(255,255,255,.65); border-radius: 20px; padding: 18px;
+    box-shadow: 0 18px 50px rgba(19,46,54,.28); }
+  .card .close { float: right; background: rgba(19,46,54,.08); border: none; width: 30px; height: 30px;
+    border-radius: 50%; font-size: 15px; cursor: pointer; color: #132e36; }
+  @media (max-width: 640px) {
+    #panel { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; max-height: 56dvh; }
+    header h1 { font-size: 18px; } header p { display: none; }
+  }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
   .org { display: flex; flex-direction: column; align-items: center; gap: 0; }
@@ -29,15 +48,15 @@
     border-radius: 12px; padding: 8px 16px; font-size: 14px; }
   .stem { width: 2px; height: 18px; background: #9fc6ba; }
   .people { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .person { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 104px;
-    background: #fff; border: 1px solid #d4e0dc; border-radius: 14px; padding: 10px 6px; cursor: pointer;
+  .person { background: rgba(255,255,255,.75); display: flex; flex-direction: column; align-items: center; gap: 4px; width: 104px;
+    border: 1px solid rgba(159,198,186,.7); border-radius: 14px; padding: 10px 6px; cursor: pointer;
     font: inherit; color: inherit; }
   .person:hover, .person:focus-visible { border-color: #075f52; outline: none; }
   .person img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
   .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
   .map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 560px; margin: 0 auto; }
-  .tile { border: 1.5px solid #9fc6ba; background: #e3f2ec; border-radius: 14px; padding: 12px 4px;
+  .tile { border: 1.5px solid rgba(159,198,186,.9); background: rgba(227,242,236,.85); border-radius: 14px; padding: 12px 4px;
     text-align: center; cursor: pointer; font: inherit; color: #132e36; }
   .tile:hover, .tile:focus-visible { background: #075f52; color: #fff; outline: none; }
   .tile b { display: block; font-size: 15px; }
@@ -60,7 +79,8 @@
   @media (max-width: 560px) { .map { gap: 5px; } .tile b { font-size: 13px; } }
 </style>
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
 </script>
 </head>
 <body>
@@ -77,23 +97,24 @@
   </form>
 </header>
 <div id="scene" aria-label="청와대, 국회의사당, 대법원, 헌법재판소 3D 건물"></div>
-<p id="hint">드래그하면 돌아가고, 건물을 클릭하면 조직도와 인물이 열립니다. 국회의사당은 지도부터 열려요.</p>
+<p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다</p>
 <main id="panel"></main>
 
 <script type="module">
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadPeopleApi } from './src/people-api.js';
 import { rosterOn } from './src/assembly-members.js';
 
 const BUILDINGS = [
-  { id: 'bluehouse', name: '청와대', sub: '행정부', x: -7.5, query: '대통령', org: '행정부',
+  { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, query: '대통령', org: '행정부',
     roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리'],
     sections: [{ title: '장관', query: '장관', limit: 24 }] },
-  { id: 'assembly', name: '국회의사당', sub: '입법부', x: -2.5, query: '국회의장', org: '국회' },
-  { id: 'supreme', name: '대법원', sub: '사법부', x: 2.5, query: '대법원장 권한대행', org: '대법원',
+  { id: 'assembly', name: '국회의사당', sub: '입법부', x: -9, z: 4.5, query: '국회의장', org: '국회' },
+  { id: 'supreme', name: '대법원', sub: '사법부', x: 7.5, z: 5.5, query: '대법원장 권한대행', org: '대법원',
     roles: ['대법원장 권한대행', '법원행정처장'],
     sections: [{ title: '대법관', query: '대법관', limit: 14 }] },
-  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.5, query: '헌법재판소장', org: '헌법재판소',
+  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 3.5, z: -7, query: '헌법재판소장', org: '헌법재판소',
     roles: ['헌법재판소장'],
     sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] }
 ];
@@ -122,9 +143,21 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 24, 14),
     fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float t = clamp(vP.y / 34.0 + .18, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }' }));
 scene.add(sky);
 const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
-let camTarget = new THREE.Vector3(0, 1.2, 0), camPos = new THREE.Vector3(0, 6.5, 19);
-const homeDistance = () => Math.max(19, Math.min(34, 17 / Math.max(.45, sceneEl.clientWidth / sceneEl.clientHeight)));
-camera.position.copy(camPos);
+camera.position.set(0, 17, 19);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .06;
+controls.target.set(-1, .8, 0);
+controls.minDistance = 5; controls.maxDistance = 42;
+controls.maxPolarAngle = Math.PI * .46; controls.minPolarAngle = Math.PI * .08;
+let fly = null;
+function flyTo(target, distance, polar = .9) {
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  dir.y = Math.max(dir.y, Math.cos(polar)); dir.normalize();
+  fly = { fromT: controls.target.clone(), toT: target.clone(),
+    fromP: camera.position.clone(), toP: target.clone().add(dir.multiplyScalar(distance)), t: 0 };
+}
+const homeView = () => flyTo(new THREE.Vector3(-1, .8, 0),
+  sceneEl.clientWidth < sceneEl.clientHeight ? 34 : 26, .72);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8));
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
@@ -428,7 +461,7 @@ for (const [x, y, z, s] of [[-10,7.5,-8,1],[-2,8.6,-10,1.4],[6,7.8,-9,1.1],[12,8
   }
   cloud.position.set(x, y, z); cloud.scale.setScalar(s); scene.add(cloud);
 }
-const path = box(24, .04, 1.1, 0xe3dcc6, 0, .02, 3.1); path.receiveShadow = true; scene.add(path);
+
 for (const x of [-10, -5, 0, 5, 10]) {
   const lamp = new THREE.Group();
   const post = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, 1.15, 8), mat(0x35565e));
@@ -436,17 +469,51 @@ for (const x of [-10, -5, 0, 5, 10]) {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10),
     new THREE.MeshStandardMaterial({ color: 0xfff2c4, emissive: 0xffdf8a, emissiveIntensity: .55 }));
   bulb.position.y = 1.24; lamp.add(bulb);
-  lamp.position.set(x, 0, 3.85); scene.add(lamp);
+  lamp.position.set(x * 1.7, 0, 3.3); scene.add(lamp);
 }
-const ground = new THREE.Mesh(new THREE.CircleGeometry(15, 48), mat(0xbcd9c9));
+const ground = new THREE.Mesh(new THREE.CircleGeometry(26, 56), mat(0xa9cfb6));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; ground.receiveShadow = true; scene.add(ground);
+// 한강
+const riverShape = new THREE.Shape();
+riverShape.moveTo(-27, -2.6);
+riverShape.bezierCurveTo(-14, -4.2, -6, -.6, 2, -2.2);
+riverShape.bezierCurveTo(10, -3.8, 18, -1.2, 27, -2.8);
+riverShape.lineTo(27, 1.6);
+riverShape.bezierCurveTo(16, .2, 8, 2.6, 0, 1.2);
+riverShape.bezierCurveTo(-9, -.4, -18, 2.2, -27, .8);
+riverShape.closePath();
+const river = new THREE.Mesh(new THREE.ShapeGeometry(riverShape, 24),
+  new THREE.MeshStandardMaterial({ color: 0x4d9fc4, roughness: .25, metalness: .15, transparent: true, opacity: .92 }));
+river.rotation.x = -Math.PI / 2; river.position.y = .015; river.receiveShadow = true; scene.add(river);
+// 다리
+for (const bx of [-9, 1.5, 10]) {
+  const bridge = box(1.1, .16, 5.6, 0xd8d2c2, bx, .32, -.6); bridge.castShadow = true; scene.add(bridge);
+  for (const dz of [-2.2, 0, 2.2]) scene.add(box(.28, .7, .28, 0xb9b2a0, bx, -.05, -.6 + dz));
+}
+// 도로
+for (const [w, d, x, z, ry] of [[30, .9, 0, -4.6, 0], [30, .9, 0, 2.6, 0], [.9, 15, -4, -4, 0],
+  [.9, 13, 6, 3.5, 0], [.9, 12, -13, 1, 0], [16, .8, 2, 8.6, 0]]) {
+  const road = box(w, .035, d, 0xcfd4cd, x, .02, z); road.rotation.y = ry; road.receiveShadow = true; scene.add(road);
+}
+// 흩어진 나무·공원
+let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 90; i++) {
+  const x = (rand() - .5) * 42, z = (rand() - .5) * 30;
+  if (Math.abs(z + .7) < 2.6) continue;                       // 강 위 제외
+  if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
+  scene.add(tree(x, z, .7 + rand() * .8));
+}
+for (const [x, z, r] of [[-15, -8, 3.4], [13, -6, 4], [-15, 8, 3.6], [14, 9, 3.2], [0, -11, 4.4]]) {
+  const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12), mat(0x8fbf9e));
+  hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; scene.add(hill);
+}
 const pickables = [], labels = [];
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
-  g.position.x = b.x; g.userData.building = b;
+  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? .35 : b.id === 'supreme' ? -.3 : .12; g.userData.building = b;
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
-  plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, 0); plaza.receiveShadow = true; scene.add(plaza, g);
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; scene.add(plaza, g);
   b.group = g;
   const el = document.createElement('div');
   el.className = 'label'; el.innerHTML = `${b.name}<small>${b.sub}</small>`;
@@ -458,18 +525,12 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
-let angle = 0, dragging = false, moved = 0, lastX = 0;
-const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
-renderer.domElement.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; });
-addEventListener('pointermove', e => {
-  if (!dragging) return;
-  moved += Math.abs(e.clientX - lastX);
-  angle = THREE.MathUtils.clamp(angle + (e.clientX - lastX) * .004, -.55, .55);
-  lastX = e.clientX;
-});
-addEventListener('pointerup', e => {
-  if (!dragging) return; dragging = false;
-  if (moved > 6 || e.target !== renderer.domElement) return;
+let downAt = null;
+renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!downAt) return;
+  const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null;
+  if (moved > 7) return;
   const r = renderer.domElement.getBoundingClientRect();
   pointer.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(pointer, camera);
@@ -480,14 +541,20 @@ const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
-  for (const b of BUILDINGS) b.group.position.y = Math.sin(t * 1.1 + b.x) * .05;
-  const dist = camPos.z === 19 ? homeDistance() : camPos.z;
-  const desired = new THREE.Vector3(camPos.x + Math.sin(angle) * dist, camPos.y, Math.cos(angle) * dist);
-  camera.position.lerp(desired, .06);
-  camera.lookAt(camTarget);
+  for (const b of BUILDINGS) b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;
+  if (fly) {
+    fly.t = Math.min(1, fly.t + .022);
+    const e = 1 - Math.pow(1 - fly.t, 3);
+    controls.target.lerpVectors(fly.fromT, fly.toT, e);
+    camera.position.lerpVectors(fly.fromP, fly.toP, e);
+    if (fly.t >= 1) fly = null;
+  }
+  controls.update();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
-    const v = new THREE.Vector3(b.x, 4.1, 0).project(camera);
+    const v = new THREE.Vector3(b.x, 4.6, b.z).project(camera);
+    const behind = v.z > 1;
+    el.style.display = behind ? 'none' : '';
     el.style.left = (v.x * .5 + .5) * sceneEl.clientWidth + 'px';
     el.style.top = (-v.y * .5 + .5) * sceneEl.clientHeight + 'px';
   }
@@ -512,6 +579,7 @@ function personCard(p, sub) {
     ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="">` : '<img alt="">'}
     <b>${esc(p.name)}</b><span>${esc(sub)}</span></button>`;
 }
+panel.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePanel(); });
 function bindPeople(scope) {
   scope.querySelectorAll('[data-person]').forEach(el =>
     el.addEventListener('click', () => showPerson(el.dataset.person)));
@@ -523,7 +591,7 @@ function showPerson(id) {
   const title = role ? `${role.organization} ${role.title}` : mem ? `${mem.district} · ${mem.party}` : '';
   const term = role?.term ?? mem?.term;
   const src = (role?.sources ?? mem?.sources ?? [])[0];
-  panel.innerHTML = `<section class="card"><button class="back" id="back">← 돌아가기</button>
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
     <div class="detail">
       ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진">` : ''}
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
@@ -536,7 +604,6 @@ function showPerson(id) {
       </dl></div>
     </div></section>`;
   panel.querySelector('#back').addEventListener('click', () => backTo ? backTo() : selectBuilding(current, false));
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 let current = null, backTo = null;
@@ -547,14 +614,20 @@ for (const b of BUILDINGS) {
   btn.addEventListener('click', () => selectBuilding(b));
   b.button = btn; buttonsEl.append(btn);
 }
+function openPanel() { panel.classList.add('open'); panel.scrollTop = 0; }
+function closePanel() {
+  panel.classList.remove('open'); current = null; ring.visible = false;
+  for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
+  homeView();
+}
 function selectBuilding(b, moveCamera = true) {
-  current = b; backTo = null;
-  ring.visible = true; ring.position.x = b.x;
+  current = b; backTo = null; openPanel();
+  if (moveCamera) flyTo(new THREE.Vector3(b.x, 1.1, b.z), 11.5, .95);
+  ring.visible = true; ring.position.set(b.x, .03, b.z);
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', String(x === b));
-  if (moveCamera) { camTarget.set(b.x, 1.4, 0); camPos.set(b.x * .55, 4.6, 13); }
   if (b.id === 'assembly') return showMap();
   const people = (b.roles ?? [b.query]).flatMap(q => atlas.search(searchOpts(typeof q === 'string' ? { q, limit: 1 } : { id: q.id })).data);
-  panel.innerHTML = `<section class="card"><h2>${esc(b.name)}</h2>
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
     <div class="people">${people.map((p, i) => personCard(p, typeof b.roles?.[i] === 'string' ? b.roles[i] : b.roles?.[i]?.label ?? '')).join('')}</div></div>
@@ -565,7 +638,6 @@ function selectBuilding(b, moveCamera = true) {
         <div class="people">${list.map(p => personCard(p, p.roles?.[0]?.title ?? '')).join('')}</div>`;
     }).join('')}</section>`;
   bindPeople(panel);
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function showMap() {
   const counts = {};
@@ -586,7 +658,7 @@ function showMap() {
     tiles.push(r ? `<button class="tile" data-region="${r[0]}"><b>${r[0]}</b><span>${counts[r[0]] ?? 0}명</span>${bar(r[0])}</button>`
       : '<div class="tile empty"></div>');
   }
-  panel.innerHTML = `<section class="card"><h2>국회의사당</h2>
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
     <div class="map">${tiles.join('')}</div>
     <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px;min-width:180px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span>${bar('비례대표')}</button></p>
@@ -602,12 +674,11 @@ function showMap() {
   bindPeople(panel);
   panel.querySelectorAll('[data-region]').forEach(el =>
     el.addEventListener('click', () => showRegion(el.dataset.region)));
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function showRegion(region) {
   const members = membersOnDate().filter(m => regionOf(m) === region)
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
-  panel.innerHTML = `<section class="card"><button class="back" id="back">← 지도로</button>
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
     <div class="people">${members.map(m => personCard(
       { id: m.id, name: m.name, photo: { imageUrl: m.photoUrl ?? roster.members.find(x => x.id === m.id)?.photoUrl } },
@@ -615,23 +686,21 @@ function showRegion(region) {
   panel.querySelector('#back').addEventListener('click', showMap);
   backTo = () => showRegion(region);
   bindPeople(panel);
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 document.querySelector('#search').addEventListener('submit', e => {
   e.preventDefault();
   const q = document.querySelector('#search-q').value.trim();
   if (!q) return;
   const { data, meta } = atlas.search(searchOpts({ q, limit: 24 }));
-  panel.innerHTML = `<section class="card"><h2>“${esc(q)}” 검색 결과 ${meta.total}명</h2>
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>“${esc(q)}” 검색 결과 ${meta.total}명</h2>
     <div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>
     <div class="people">${data.map(p => personCard(p,
       p.roles?.[0] ? `${p.roles[0].organization} ${p.roles[0].title}`
         : p.membership ? `${p.membership.district} · ${p.membership.party}` : '')).join('')
       || '<p>결과가 없습니다.</p>'}</div></section>`;
-  backTo = null; bindPeople(panel);
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  backTo = null; bindPeople(panel); openPanel();
 });
-panel.innerHTML = `<section class="card"><h2>건물을 클릭해 보세요</h2>
+panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
   <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
 </script>
 </body>
