@@ -749,82 +749,42 @@ function destroyBuilding(target, delay = 4200) {
 }
 function updateKaiju(t) {
   if (!kaijuEvent && t > nextKaijuAt && !ufoFlight) {
-    const target = BUILDINGS.find(b => b.id === 'assembly');
-    kaijuEvent = { start: t, phase: 'rise', target,
-      from: new THREE.Vector3(-3.5, -5.6, 0.6),   // 한강에서 등장
-      stand: new THREE.Vector3(target.x + 3.4, 0, target.z + 2.6) };
+    kaijuEvent = { start: t, phase: 'rise',
+      from: new THREE.Vector3(-14, -5.6, 0.8) };
     kaiju.visible = true;
-    kaiju.lookAt(target.x, 0, target.z);
   }
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
-  const armR = kaiju.getObjectByName('armR'), head = kaiju.getObjectByName('head');
+  const armL = kaiju.getObjectByName('armL'), armR = kaiju.getObjectByName('armR');
+  const head = kaiju.getObjectByName('head');
   if (f.phase === 'rise') {
-    const k = Math.min(1, (t - f.start) / 3.2);
-    kaiju.position.lerpVectors(f.from, new THREE.Vector3(f.from.x, 0, f.from.z), ease(k));
-    if (k >= 1) { f.phase = 'walk'; f.start = t; }
-  } else if (f.phase === 'walk') {
-    const k = Math.min(1, (t - f.start) / 6.0);
-    kaiju.position.lerpVectors(
-      new THREE.Vector3(f.from.x, Math.abs(Math.sin(t * 5)) * .14, f.from.z),
-      new THREE.Vector3(f.stand.x, Math.abs(Math.sin(t * 5)) * .14, f.stand.z), k);
-    legL.rotation.x = Math.sin(t * 5) * .5; legR.rotation.x = -Math.sin(t * 5) * .5;
-    kaiju.lookAt(f.target.x, 0, f.target.z);
-    if (k >= 1) { f.phase = 'smash'; f.start = t; legL.rotation.x = legR.rotation.x = 0; }
-  } else if (f.phase === 'smash') {
-    // 국회의사당이 반으로 갈라지고 로봇 등장
-    if (!f.split) {
-      f.split = true; f.halves = splitAssembly();
-      robot.visible = true;
-      robot.position.set(f.target.x, -5.6, f.target.z);
-      robot.lookAt(kaiju.position.x, -5.6, kaiju.position.z);
-    }
     const k = Math.min(1, (t - f.start) / 3.4);
-    const open = ease(Math.min(1, k * 1.6)) * 3.4;
-    for (const half of f.halves)
-      half.position.x = f.target.x + half.userData.side * open;
-    robot.position.y = -5.6 + ease(Math.max(0, k - .25) / .75) * 5.6;
-    armR.rotation.x = -Math.sin(Math.min(1, k * 1.4) * Math.PI) * 1.6;
-    if (k >= 1) { f.phase = 'fight'; f.start = t; }
-  } else if (f.phase === 'fight') {
-    const k = Math.min(1, (t - f.start) / 6.5);
-    const rarmR = robot.getObjectByName('rarmR'), rarmL = robot.getObjectByName('rarmL');
-    const rlegR = robot.getObjectByName('rlegR');
-    // 로봇 펀치·킥, 괴수 반격과 비틀거림
-    rarmR.rotation.x = -Math.max(0, Math.sin(t * 3.4)) * 1.9;
-    rarmL.rotation.x = -Math.max(0, Math.sin(t * 3.4 + Math.PI)) * 1.9;
-    rlegR.rotation.x = -Math.max(0, Math.sin(t * 1.7 + 1)) * 1.1;
-    robot.position.y = Math.abs(Math.sin(t * 3.4)) * .18;
-    armR.rotation.x = -Math.max(0, Math.sin(t * 2.6 + 2)) * 1.7;
-    head.rotation.x = Math.sin(t * 5) * .12;
-    kaiju.position.x = f.stand.x + Math.sin(t * 3.4) * .22 + k * 1.6;
-    kaiju.rotation.z = Math.sin(t * 3.4) * .045;
-    if (k >= 1) {
-      f.phase = 'leave'; f.start = t;
-      rarmR.rotation.x = rarmL.rotation.x = rlegR.rotation.x = 0;
-      robot.position.y = 0; kaiju.rotation.z = 0;
-      burstDebris(kaiju.position.x, kaiju.position.z);
-    }
-  } else if (f.phase === 'leave') {
-    const k = Math.min(1, (t - f.start) / 4.5);
-    kaiju.position.lerpVectors(
-      new THREE.Vector3(f.stand.x + 1.6, 0, f.stand.z),
-      new THREE.Vector3(-3.5, -5.6, 0.6), ease(k));
-    legL.rotation.x = Math.sin(t * 5) * .45; legR.rotation.x = -Math.sin(t * 5) * .45;
-    // 로봇은 건물 안으로 복귀, 건물 합체
-    const rk = ease(Math.min(1, Math.max(0, k - .25) / .6));
-    robot.position.y = -rk * 5.6;
-    if (f.halves) for (const half of f.halves)
-      half.position.x = f.target.x + half.userData.side * 3.4 * (1 - rk);
-    if (k >= 1) {
-      kaijuEvent = null; kaiju.visible = false; robot.visible = false;
-      joinAssembly(); nextKaijuAt = t + 22 + Math.random() * 24;
-    }
+    kaiju.position.lerpVectors(f.from, new THREE.Vector3(f.from.x, -.9, f.from.z), ease(k));
+    kaiju.rotation.y = Math.PI / 2;
+    if (k >= 1) { f.phase = 'roam'; f.start = t; }
+  } else if (f.phase === 'roam') {
+    const k = (t - f.start) / 42;                       // 한강을 왕복하며 돌아다님
+    const x = Math.sin(k * Math.PI * 2) * 15;
+    const z = 0.8 + Math.sin(k * Math.PI * 6) * 1.1;
+    const dx = Math.cos(k * Math.PI * 2);
+    kaiju.position.set(x, -.9 + Math.abs(Math.sin(t * 2.6)) * .16, z);
+    kaiju.rotation.y = dx >= 0 ? Math.PI / 2 : -Math.PI / 2;
+    legL.rotation.x = Math.sin(t * 2.6) * .45;
+    legR.rotation.x = -Math.sin(t * 2.6) * .45;
+    armL.rotation.x = Math.sin(t * 2.6) * .3;
+    armR.rotation.x = -Math.sin(t * 2.6) * .3;
+    head.rotation.x = Math.max(0, Math.sin(t * .55)) > .96 ? -.4 : Math.sin(t * 1.3) * .06; // 가끔 포효
+    if (k >= 1) { f.phase = 'sink'; f.start = t; f.sinkFrom = kaiju.position.clone(); }
+  } else {
+    const k = Math.min(1, (t - f.start) / 3.4);
+    kaiju.position.lerpVectors(f.sinkFrom,
+      new THREE.Vector3(f.sinkFrom.x, -5.8, f.sinkFrom.z), ease(k));
+    if (k >= 1) { kaijuEvent = null; kaiju.visible = false; nextKaijuAt = t + 14 + Math.random() * 18; }
   }
   for (let i = 0; i < 6; i++) {
     const seg = kaiju.getObjectByName('tail' + i);
-    if (seg) seg.position.x = Math.sin(t * 2.2 - i * .7) * .14 * i;
+    if (seg) seg.position.x = Math.sin(t * 2.4 - i * .7) * .16 * i;
   }
 }
 
