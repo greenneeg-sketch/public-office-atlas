@@ -1268,16 +1268,30 @@ async function showProvince(region) {
     return '#b9a7d9';
   };
   const xs = areas.map(a => a.x), ys = areas.map(a => a.y);
-  const pad = 7;
-  const vb = `${Math.min(...xs) - pad} ${Math.min(...ys) - pad} ${Math.max(...xs) - Math.min(...xs) + pad * 2} ${Math.max(...ys) - Math.min(...ys) + pad * 2}`;
+  // 실제 경계 좌표로 viewBox 계산 (먼 섬은 중심 범위 밖이라 제외)
+  const cx0 = Math.min(...xs), cx1 = Math.max(...xs), cy0 = Math.min(...ys), cy1 = Math.max(...ys);
+  const mx = Math.max((cx1 - cx0) * .45, 7), my = Math.max((cy1 - cy0) * .45, 7);
+  let bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9;
+  for (const a of areas) {
+    const nums = a.d.match(/-?\d+\.?\d*/g).map(Number);
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      const px = nums[i], py = nums[i + 1];
+      if (px < cx0 - mx || px > cx1 + mx || py < cy0 - my || py > cy1 + my) continue;
+      if (px < bx0) bx0 = px; if (px > bx1) bx1 = px;
+      if (py < by0) by0 = py; if (py > by1) by1 = py;
+    }
+  }
+  const vbW = bx1 - bx0, vbH = by1 - by0, pad = Math.max(vbW, vbH) * .04;
+  const vb = `${bx0 - pad} ${by0 - pad} ${vbW + pad * 2} ${vbH + pad * 2}`;
+  const fontPx = ((vbW + pad * 2) / 27).toFixed(2);
   const paths = areas.map(a => {
     const ms = muniMembers(a.n);
     const label = ms.length ? `${a.n} · ${ms.map(m => `${m.name}(${m.party})`).join(', ')}` : a.n;
     return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
   }).join('');
   const shortName = n => n.replace(/^.+시(?=.+구$)/, '').replace(/(시|군|구)$/, '');
-  const labels = areas.filter(a => a.a > 1.2).map(a =>
-    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:${((Math.max(...xs)-Math.min(...xs))/19).toFixed(2)}px;pointer-events:none;stroke-width:.3px">${esc(shortName(a.n))}</text>`).join('');
+  const labels = areas.filter(a => a.a > 1.2 || areas.length === 1).map(a =>
+    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:${fontPx}px;pointer-events:none;stroke-width:${(fontPx*.12).toFixed(2)}px">${esc(shortName(a.n))}</text>`).join('');
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2>
     <div class="sub">시·군·구별 여야 색상 — 파란색 민주당 우세, 빨간색 국민의힘 우세. 지역을 누르면 의원이 나옵니다</div>
