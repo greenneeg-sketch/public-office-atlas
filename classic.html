@@ -18,6 +18,9 @@
       <nav class="scopes" aria-label="기관">
         <a class="scope-link" href="./classic.html" id="scope-all">전체 기관</a>
         <a class="scope-link" href="./classic.html?scope=executive" id="scope-executive">행정부</a>
+        <a class="scope-link" href="./classic.html?scope=governors" id="scope-governors">시·도지사</a>
+        <a class="scope-link" href="./classic.html?scope=north-korea" id="scope-north-korea">북한 권력기구</a>
+        <a class="scope-link" href="./classic.html?scope=nis" id="scope-nis">국가정보원</a>
         <a class="scope-link" href="./classic.html?scope=assembly" id="scope-assembly">국회</a>
         <a class="scope-link" href="./classic.html?scope=judiciary" id="scope-judiciary">사법부</a>
         <a class="scope-link" href="./classic.html?scope=world" id="scope-world">해외 지도자</a>
@@ -96,8 +99,8 @@
     <div id="profile"></div>
   </dialog>
   <script type="module">
-    import { isDate, latestOfficeDate, officeholdersOn } from "./src/catalog.js?v=20261213";
-    import { assemblyPhoto, createPeopleApi } from "./src/people-api.js?v=20261213";
+    import { isDate, latestOfficeDate, officeholdersOn } from "./src/catalog.js?v=executive-directory";
+    import { assemblyPhoto, createPeopleApi } from "./src/people-api.js?v=executive-directory";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
       historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=directory-nav";
@@ -123,7 +126,7 @@
     const scope = params.get('scope');
     search.value = params.get('q') ?? '';
     if (isDate(params.get('date') ?? '')) date.value = params.get('date');
-    const scopeRoots = { executive: ['executive'], assembly: ['legislature'],
+    const scopeRoots = { executive: ['executive'], governors: ['local-governors'], 'north-korea': ['north-korea'], assembly: ['legislature'], nis: ['national-intelligence'],
       judiciary: ['judiciary', 'constitutional-court'], world: ['world-leaders'], whitehouse: ['us-government'] };
     const rootIds = Object.hasOwn(scopeRoots, scope) ? scopeRoots[scope] : null;
     const assemblyOnly = scope === 'assembly';
@@ -264,6 +267,10 @@
       element('dd', organization.name, facts);
       element('dt', '직책', facts);
       element('dd', office.title, facts);
+      if (organization.kind === 'local-government' && person.term.label) {
+        element('dt', '정당', facts);
+        element('dd', person.term.label, facts);
+      }
       if (person.term.electionOnly) {
         element('dt', '선출일', facts);
         element('dd', person.term.startsOn + ' · 현재 재임 별도 확인', facts);
@@ -421,6 +428,9 @@
       }
       const text = element('span', '', button, 'person-text');
       element('span', person.name, text, 'person-name');
+      if (directory.latest && office.structureFrom && office.date < directory.date) {
+        element('span', '확인 ' + office.date, text, 'overview-role');
+      }
       if (roleLabel) element('span', roleLabel, text, 'overview-role');
       const markers = element('span', '', text, 'person-status');
       if (person.term.status) element('span', person.term.status.label, markers, 'term-status term-alert');
@@ -431,6 +441,9 @@
     function renderOverview() {
       const sections = [
         ['행정부', 'executive', ['president', 'prime-minister', 'finance-minister']],
+        ['시·도지사', 'governors', ['local-governor-seoul','local-governor-jeonnam-gwangju','local-governor-busan','local-governor-daegu','local-governor-incheon','local-governor-daejeon','local-governor-ulsan','local-governor-sejong','local-governor-gyeonggi','local-governor-gangwon','local-governor-chungbuk','local-governor-chungnam','local-governor-jeonbuk','local-governor-gyeongbuk','local-governor-gyeongnam','local-governor-jeju']],
+        ['북한 권력기구', 'north-korea', ['nk-party-general-secretary']],
+        ['국가정보원', 'nis', ['nis-director']],
         ['국회', 'assembly', ['speaker', 'deputy-speaker']],
         ['사법부', 'judiciary', ['chief-justice', 'acting-chief-justice', 'constitutional-president']],
         ['해외 지도자', 'world', ['us-president', 'jp-prime-minister', 'cn-president']],
@@ -454,7 +467,8 @@
         const list = element('ul', '', card, 'overview-list');
         for (const { office, person } of entries) {
           const org = organizations.get(office.organizationId);
-          const label = title === '정당' || title === '해외 지도자' ? org.name + ' ' + office.title : office.title;
+          const label = ['정당', '해외 지도자', '시·도지사', '북한 권력기구'].includes(title)
+            ? org.name + ' ' + office.title : office.title;
           addOfficePerson(element('li', '', list), person, office, org, label);
         }
       }
@@ -495,7 +509,14 @@
           const item = element('li', '', list, 'office-row');
           const box = element('div', '', item, 'office');
           element('strong', office.title, box, 'office-title');
-          if (!people.length) element('p', '이 날짜에 등록된 인물 없음', box, 'muted');
+          if (!people.length) {
+            element('p', '이 날짜에 확인된 인물 자료 없음', box, 'muted');
+            for (const source of office.structureSources ?? []) {
+              const link = element('a', '직책 근거 · ' + source.title, box, 'org-link');
+              link.href = source.url;
+              link.dataset.officeSource = '';
+            }
+          }
           const group = people.length > 3 ? element('div', '', box, 'office-people') : box;
           for (const person of matchingPeople) addOfficePerson(group, person, office, org);
           if (children.children.length) item.append(children);
@@ -509,9 +530,11 @@
         if (isCommitteeGroup) body.open = Boolean(query);
         if (level === 2) body.classList.add('org-panel');
         element(isCommitteeGroup ? 'summary' : 'h' + Math.min(level + 1, 6), org.name, body);
-        const orgNames = [...parents, org.name];
+        const orgNames = [...parents, org.name, ...(org.aliases ?? [])];
         if (org.id === 'us-government') orgNames.push('백악관');
         const offices = officesAt(org, null, orgNames);
+        if (org.id === 'local-governors') element('p', '제9회 지방선거(2026년 6월 3일) 시·도지사 당선인 16명입니다. 광주와 전남은 통합특별시장 한 명으로 표시합니다.', body, 'muted');
+        if (org.id === 'north-korea') element('p', '통일부 북한정보포털에 공개된 기구와 확인 가능한 인물을 표시합니다. 북한의 인사 정보는 발표 시점과 확인 가능한 자료에 따라 달라질 수 있습니다.', body, 'muted');
         if (offices.children.length) {
           if (isCommitteeGroup) element('p', '조회 날짜에 확인된 위원장입니다. 이름이나 사진을 누르면 재임 기간과 근거를 볼 수 있습니다.', body, 'muted');
           body.append(offices);
@@ -545,7 +568,7 @@
         }
       }
       const memberCount = rootIds && !assemblyOnly ? 0 : assemblyDirectory.update({ query, date: directory.date, latest: directory.latest, assemblyOnly });
-      const hasOffice = Boolean(chart.querySelector('.person'));
+      const hasOffice = Boolean(chart.querySelector('.person, [data-office-source]'));
       chart.hidden = !hasOffice && !assemblyOnly;
       if (!hasOffice && !memberCount && !assemblyOnly) {
         if (query) showEmpty('검색 결과가 없습니다.', '이름이나 직책을 다르게 입력해 보세요.', '검색어 지우기', 'query');

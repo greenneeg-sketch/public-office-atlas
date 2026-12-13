@@ -91,6 +91,19 @@
     border: 1.5px solid #075f52; border-radius: 999px; padding: 5px 13px; cursor: pointer; }
   .bldg-btn[aria-pressed="true"] { background: #075f52; color: #fff; }
   .section-title { text-align: center; color: #4d6266; font-size: 13px; font-weight: 700; margin: 18px 0 10px; }
+  .executive-roles { margin-top: 1rem; }
+  .executive-roles details { margin-top: 6px; border: 1px solid #bed5cd; border-radius: 10px; background: #f6faf7; }
+  .executive-roles summary { padding: 12px; color: #075f52; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .executive-roles ul { margin: 0; padding: 0 0 0 15px; list-style: none; }
+  .executive-roles details > ul { padding: 0 12px 12px; }
+  .executive-roles li { margin-top: 6px; }
+  .executive-role { width: 100%; font: inherit; font-size: 13px; text-align: left; color: inherit;
+    border: 0; border-radius: 5px; padding: 7px 8px; background: #e8f3ee; cursor: pointer; }
+  .executive-role img { width: 30px; height: 38px; object-fit: cover; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+  .executive-role small { margin-left: 5px; color: #465e5a; }
+  .executive-roles li ul { border-left: 1px solid #bed5cd; margin-top: 6px; }
+  .executive-role-empty { display: block; padding: 4px 8px; font-size: 13px; color: #465e5a; }
+  .executive-role-empty a { color: #075f52; text-underline-offset: .2em; }
   .official-sources { margin: 18px 0 0; padding: 0 12px; border: 1px solid #bed5cd; border-radius: 10px;
     background: #eff7f3; color: #375a53; font-size: 13px; }
   .official-sources summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
@@ -143,14 +156,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
-import { loadPeopleApi } from './src/people-api.js?v=20261213';
+import { createPeopleApi } from './src/people-api.js?v=executive-directory';
+import { officeholdersOn } from './src/catalog.js?v=executive-directory';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
-    roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리'],
-    sections: [{ title: '장관', query: '장관', limit: 24 }] },
+    roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리'] },
   { id: 'assembly', name: '국회의사당', sub: '입법부', x: -9, z: 4.5, query: '국회의장', org: '국회' },
   { id: 'supreme', name: '대법원', sub: '사법부', x: 7.5, z: 5.5, labelHeight: 6.2, focusHeight: 2.4,
     buildingSource: 'https://www.scourt.go.kr/supreme/building/overview/index.html', query: '대법원장 권한대행', org: '대법원',
@@ -1358,8 +1371,12 @@ const clock = new THREE.Clock();
   }
 })();
 
-const atlas = await loadPeopleApi(new URL('./', location.href));
-const roster = await (await fetch('./data/assembly-members.json')).json();
+const [catalog, roster] = await Promise.all(['catalog', 'assembly-members'].map(async name => {
+  const response = await fetch('./data/' + name + '.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + name);
+  return response.json();
+}));
+const atlas = createPeopleApi(catalog, roster, new URL('./', location.href));
 let selectedDate = '';
 const dateInput = document.querySelector('#date');
 dateInput.addEventListener('change', () => {
@@ -1487,6 +1504,40 @@ document.querySelector('#hangang-guide').addEventListener('click', () => {
     startKaiju(clock.getElapsedTime());
   });
 });
+function executiveChart() {
+  const offices = officeholdersOn(catalog, selectedDate || catalog.asOf, !selectedDate);
+  const rootId = 'executive';
+  const relevant = catalog.organizations.filter(org => org.id === rootId || org.parentId === rootId);
+
+  function rows(organizationId, parentId) {
+    return offices.filter(office => office.organizationId === organizationId && office.parentId === parentId
+      && office.id !== 'prime-minister').map(office => {
+      const entries = office.holders.flatMap(holder => {
+        const person = atlas.search(searchOpts({ id: holder.assemblyMemberId ?? holder.id })).data[0];
+        const roleIndex = person?.roles.findIndex(role => role.id === office.id) ?? -1;
+        return roleIndex < 0 ? [] : [`<button type="button" class="executive-role" data-person="${esc(person.id)}"
+          data-role-index="${roleIndex}">
+          ${person.photo?.imageUrl ? `<img src="${esc(person.photo.imageUrl)}" alt="" loading="lazy">` : ''}
+          ${esc(office.title)} · <strong>${esc(person.name)}</strong>
+          ${!selectedDate && office.structureFrom && office.date < catalog.asOf ? `<small>확인 ${esc(office.date)}</small>` : ''}</button>`];
+      });
+      const source = office.structureSources?.[0];
+      const missing = `<span class="executive-role-empty">${esc(office.title)} · 인물 자료 없음
+        ${source ? ` <a href="${esc(source.url)}" target="_blank" rel="noopener">직책 근거</a>` : ''}</span>`;
+      const children = rows(organizationId, office.id);
+      return `<li>${entries.length ? entries.join('') : missing}${children ? `<ul>${children}</ul>` : ''}</li>`;
+    }).join('');
+  }
+  const sections = relevant.map(org => {
+    const root = org.id === rootId;
+    const roles = rows(org.id, root ? 'president' : null);
+    return roles ? `<details><summary>${esc(root ? '청와대 비서실' : org.name)}</summary><ul>${roles}</ul></details>` : '';
+  }).join('');
+  const params = new URLSearchParams({ scope: 'executive' });
+  if (selectedDate) params.set('date', selectedDate);
+  return `<div class="executive-roles"><h3 class="section-title">부처 및 소속 기관</h3>${sections}</div>
+    <a class="building-reference" href="./classic.html?${esc(params)}">행정부 전체 조직도 보기</a>`;
+}
 function usCabinetCards() {
   const results = atlas.search(searchOpts({ q: '장관', limit: 100 })).data;
   const byOffice = new Map(results.flatMap(person => person.roles
@@ -1539,6 +1590,7 @@ function selectBuilding(b, moveCamera = true) {
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}
+    ${b.id === 'bluehouse' ? executiveChart() : ''}
     ${b.buildingSource ? `<a class="building-reference" href="${esc(b.buildingSource)}" target="_blank" rel="noopener">공식 청사 사진·안내</a>` : ''}
     ${b.id === 'whitehouse' ? `${usCabinetCards()}
       <a class="building-reference" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">백악관 인물·조직도에서 보기</a>
@@ -1637,41 +1689,68 @@ function bindMapZoom(svg) {
     e.preventDefault();
     zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
   }, { passive: false });
-  let drag = null, pinch = null;
+  const pointers = new Map();
+  let gesture = null, moved = false, suppressClick = false;
+  const point = e => {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  };
+  const startGesture = () => {
+    const pts = [...pointers.values()];
+    moved = false;
+    if (pts.length > 1) {
+      const [a, b] = pts;
+      gesture = { kind: 'pinch', ids: [a.id, b.id], scale, tx, ty,
+        distance: Math.hypot(b.x - a.x, b.y - a.y), center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+    } else if (pts.length === 1) {
+      const p = pts[0]; gesture = { kind: 'pan', id: p.id, x: p.x, y: p.y, tx, ty };
+    }
+  };
   svg.addEventListener('pointerdown', e => {
-    if (drag && drag.id !== e.pointerId) {
-      pinch = { a: drag, b: { id: e.pointerId, x: e.clientX, y: e.clientY },
-        dist: Math.hypot(e.clientX - drag.x, e.clientY - drag.y), scale };
-    } else drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx, ty, moved: false };
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const p = point(e);
+    pointers.set(e.pointerId, { id: e.pointerId, x: p.x, y: p.y });
+    try { svg.setPointerCapture(e.pointerId); } catch {}
+    startGesture();
   });
   svg.addEventListener('pointermove', e => {
-    if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) {
-      const other = e.pointerId === pinch.a.id ? pinch.b : pinch.a;
-      const dist = Math.hypot(e.clientX - other.x, e.clientY - other.y);
-      if (pinch.dist > 0) zoomAt((e.clientX + other.x) / 2, (e.clientY + other.y) / 2,
-        (pinch.scale * dist / pinch.dist) / scale);
-      return;
+    if (!pointers.has(e.pointerId) || !gesture) return;
+    const p = point(e), current = pointers.get(e.pointerId);
+    current.x = p.x; current.y = p.y;
+    if (gesture.kind === 'pinch') {
+      const [a, b] = gesture.ids.map(id => pointers.get(id));
+      if (!a || !b) return;
+      const distance = Math.hypot(b.x - a.x, b.y - a.y);
+      if (gesture.distance > 0) {
+        const center = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const next = Math.min(9, Math.max(1, gesture.scale * distance / gesture.distance));
+        const ratio = next / gesture.scale;
+        tx = center.x - (gesture.center.x - gesture.tx) * ratio;
+        ty = center.y - (gesture.center.y - gesture.ty) * ratio;
+        scale = next;
+        if (scale === 1) { tx = 0; ty = 0; }
+        apply();
+      }
+      moved = true;
+    } else if (gesture.id === e.pointerId) {
+      const dx = p.x - gesture.x, dy = p.y - gesture.y;
+      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+      tx = gesture.tx + dx; ty = gesture.ty + dy; apply();
     }
-    if (!drag || e.pointerId !== drag.id || scale === 1) return;
-    const rect = svg.getBoundingClientRect();
-    const vb = svg.viewBox.baseVal;
-    const dx = (e.clientX - drag.x) / rect.width * vb.width;
-    const dy = (e.clientY - drag.y) / rect.height * vb.height;
-    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6) drag.moved = true;
-    tx = drag.tx + dx; ty = drag.ty + dy; apply();
   });
   const end = e => {
-    if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) pinch = null;
-    if (drag && e.pointerId === drag.id) {
-      if (drag.moved) { // 드래그 후 클릭 방지
-        svg.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); },
-          { capture: true, once: true });
-      }
-      drag = null;
-    }
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (moved) suppressClick = true;
+    if (pointers.size) startGesture(); else gesture = null;
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
+  svg.addEventListener('click', e => {
+    if (!suppressClick) return;
+    e.stopPropagation(); e.preventDefault();
+    suppressClick = false;
+  }, { capture: true });
   const wrap = svg.parentElement;
   const bar = document.createElement('div');
   bar.className = 'map-zoom-bar';

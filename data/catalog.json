@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-13",
   "organizations": [
     {
       "id": "executive",
@@ -344,6 +344,250 @@
       "kind": "executive",
       "name": "아프리카연합",
       "parentId": "world-leaders"
+    },
+    {
+      "id": "national-intelligence",
+      "country": "KR",
+      "kind": "executive",
+      "name": "국가정보원",
+      "parentId": "executive",
+      "aliases": [
+        "국정원"
+      ]
+    },
+    {
+      "id": "local-governors",
+      "country": "KR",
+      "kind": "local-government-group",
+      "name": "시·도지사",
+      "parentId": null,
+      "aliases": [
+        "광역단체장",
+        "지방정부"
+      ]
+    },
+    {
+      "id": "local-seoul",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "서울특별시",
+      "parentId": "local-governors",
+      "aliases": [
+        "서울특별시"
+      ]
+    },
+    {
+      "id": "local-jeonnam-gwangju",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "전남광주통합특별시",
+      "parentId": "local-governors",
+      "aliases": [
+        "전남광주시"
+      ]
+    },
+    {
+      "id": "local-busan",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "부산광역시",
+      "parentId": "local-governors",
+      "aliases": [
+        "부산광역시"
+      ]
+    },
+    {
+      "id": "local-daegu",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "대구광역시",
+      "parentId": "local-governors",
+      "aliases": [
+        "대구광역시"
+      ]
+    },
+    {
+      "id": "local-incheon",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "인천광역시",
+      "parentId": "local-governors",
+      "aliases": [
+        "인천광역시"
+      ]
+    },
+    {
+      "id": "local-daejeon",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "대전광역시",
+      "parentId": "local-governors",
+      "aliases": [
+        "대전광역시"
+      ]
+    },
+    {
+      "id": "local-ulsan",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "울산광역시",
+      "parentId": "local-governors",
+      "aliases": [
+        "울산광역시"
+      ]
+    },
+    {
+      "id": "local-sejong",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "세종특별자치시",
+      "parentId": "local-governors",
+      "aliases": [
+        "세종시"
+      ]
+    },
+    {
+      "id": "local-gyeonggi",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "경기도",
+      "parentId": "local-governors",
+      "aliases": [
+        "경기도"
+      ]
+    },
+    {
+      "id": "local-gangwon",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "강원특별자치도",
+      "parentId": "local-governors",
+      "aliases": [
+        "강원도"
+      ]
+    },
+    {
+      "id": "local-chungbuk",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "충청북도",
+      "parentId": "local-governors",
+      "aliases": [
+        "충청북도"
+      ]
+    },
+    {
+      "id": "local-chungnam",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "충청남도",
+      "parentId": "local-governors",
+      "aliases": [
+        "충청남도"
+      ]
+    },
+    {
+      "id": "local-jeonbuk",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "전북특별자치도",
+      "parentId": "local-governors",
+      "aliases": [
+        "전북도"
+      ]
+    },
+    {
+      "id": "local-gyeongbuk",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "경상북도",
+      "parentId": "local-governors",
+      "aliases": [
+        "경상북도"
+      ]
+    },
+    {
+      "id": "local-gyeongnam",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "경상남도",
+      "parentId": "local-governors",
+      "aliases": [
+        "경상남도"
+      ]
+    },
+    {
+      "id": "local-jeju",
+      "country": "KR",
+      "kind": "local-government",
+      "name": "제주특별자치도",
+      "parentId": "local-governors",
+      "aliases": [
+        "제주도"
+      ]
+    },
+    {
+      "id": "north-korea",
+      "country": "KP",
+      "kind": "government",
+      "name": "북한 권력기구",
+      "parentId": null,
+      "aliases": [
+        "북한",
+        "조선민주주의인민공화국",
+        "북한 조직도"
+      ]
+    },
+    {
+      "id": "workers-party",
+      "country": "KP",
+      "kind": "government",
+      "name": "조선노동당",
+      "parentId": "north-korea",
+      "aliases": [
+        "노동당"
+      ]
+    },
+    {
+      "id": "state-affairs-commission",
+      "country": "KP",
+      "kind": "government",
+      "name": "국무위원회",
+      "parentId": "north-korea",
+      "aliases": [
+        "국가위원회"
+      ]
+    },
+    {
+      "id": "supreme-peoples-assembly",
+      "country": "KP",
+      "kind": "government",
+      "name": "최고인민회의",
+      "parentId": "north-korea",
+      "aliases": [
+        "북한 입법부"
+      ]
+    },
+    {
+      "id": "cabinet-nk",
+      "country": "KP",
+      "kind": "government",
+      "name": "내각",
+      "parentId": "north-korea",
+      "aliases": [
+        "북한 정부"
+      ]
+    },
+    {
+      "id": "judicial-organs-nk",
+      "country": "KP",
+      "kind": "government",
+      "name": "사법기관",
+      "parentId": "north-korea",
+      "aliases": [
+        "최고재판소",
+        "최고검찰소"
+      ]
     }
   ],
   "offices": [
@@ -1184,6 +1428,1499 @@
         "아프리카연합 집행위원장",
         "AU 집행위원장",
         "Chairperson of the African Union Commission"
+      ]
+    },
+    {
+      "id": "finance-vice-minister-1",
+      "organizationId": "finance",
+      "title": "제1차관",
+      "parentId": "finance-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "finance-vice-profiles"
+      ],
+      "aliases": [
+        "재정경제부 제1차관",
+        "1차관",
+        "재정경제부 1차관",
+        "재정경제부 차관"
+      ]
+    },
+    {
+      "id": "finance-vice-minister-2",
+      "organizationId": "finance",
+      "title": "제2차관",
+      "parentId": "finance-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "finance-vice-profiles"
+      ],
+      "aliases": [
+        "재정경제부 제2차관",
+        "2차관",
+        "재정경제부 2차관",
+        "재정경제부 차관"
+      ]
+    },
+    {
+      "id": "science-vice-minister-1",
+      "organizationId": "science",
+      "title": "제1차관",
+      "parentId": "science-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "science-vice-minister-1-record"
+      ],
+      "aliases": [
+        "과학기술정보통신부 제1차관",
+        "1차관",
+        "과학기술정보통신부 1차관",
+        "과학기술정보통신부 차관"
+      ]
+    },
+    {
+      "id": "science-vice-minister-2",
+      "organizationId": "science",
+      "title": "제2차관",
+      "parentId": "science-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "science-vice-minister-2-record"
+      ],
+      "aliases": [
+        "과학기술정보통신부 제2차관",
+        "2차관",
+        "과학기술정보통신부 2차관",
+        "과학기술정보통신부 차관"
+      ]
+    },
+    {
+      "id": "education-vice-minister",
+      "organizationId": "education",
+      "title": "차관",
+      "parentId": "education-minister",
+      "asOf": "2026-12-07",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "education-vice-minister-record"
+      ],
+      "aliases": [
+        "교육부 차관"
+      ]
+    },
+    {
+      "id": "foreign-affairs-vice-minister-1",
+      "organizationId": "foreign-affairs",
+      "title": "제1차관",
+      "parentId": "foreign-affairs-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "foreign-affairs-vice-minister-1-record"
+      ],
+      "aliases": [
+        "외교부 제1차관",
+        "1차관",
+        "외교부 1차관",
+        "외교부 차관"
+      ]
+    },
+    {
+      "id": "foreign-affairs-vice-minister-2",
+      "organizationId": "foreign-affairs",
+      "title": "제2차관",
+      "parentId": "foreign-affairs-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "foreign-affairs-vice-minister-2-record"
+      ],
+      "aliases": [
+        "외교부 제2차관",
+        "2차관",
+        "외교부 2차관",
+        "외교부 차관"
+      ]
+    },
+    {
+      "id": "unification-vice-minister",
+      "organizationId": "unification",
+      "title": "차관",
+      "parentId": "unification-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "unification-vice-minister-record"
+      ],
+      "aliases": [
+        "통일부 차관"
+      ]
+    },
+    {
+      "id": "justice-vice-minister",
+      "organizationId": "justice",
+      "title": "차관",
+      "parentId": "justice-minister",
+      "asOf": "2026-12-02",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "justice-vice-minister-record"
+      ],
+      "aliases": [
+        "법무부 차관"
+      ]
+    },
+    {
+      "id": "defense-vice-minister",
+      "organizationId": "defense",
+      "title": "차관",
+      "parentId": "defense-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "defense-vice-minister-record"
+      ],
+      "aliases": [
+        "국방부 차관"
+      ]
+    },
+    {
+      "id": "interior-vice-minister",
+      "organizationId": "interior",
+      "title": "차관",
+      "parentId": "interior-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "interior-vice-minister-record"
+      ],
+      "aliases": [
+        "행정안전부 차관"
+      ]
+    },
+    {
+      "id": "veterans-vice-minister",
+      "organizationId": "veterans",
+      "title": "차관",
+      "parentId": "veterans-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "veterans-vice-minister-record"
+      ],
+      "aliases": [
+        "국가보훈부 차관"
+      ]
+    },
+    {
+      "id": "culture-vice-minister-1",
+      "organizationId": "culture",
+      "title": "제1차관",
+      "parentId": "culture-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "culture-vice-minister-1-record"
+      ],
+      "aliases": [
+        "문화체육관광부 제1차관",
+        "1차관",
+        "문화체육관광부 1차관",
+        "문화체육관광부 차관"
+      ]
+    },
+    {
+      "id": "culture-vice-minister-2",
+      "organizationId": "culture",
+      "title": "제2차관",
+      "parentId": "culture-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "culture-vice-minister-2-record"
+      ],
+      "aliases": [
+        "문화체육관광부 제2차관",
+        "2차관",
+        "문화체육관광부 2차관",
+        "문화체육관광부 차관"
+      ]
+    },
+    {
+      "id": "agriculture-vice-minister",
+      "organizationId": "agriculture",
+      "title": "차관",
+      "parentId": "agriculture-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "agriculture-vice-minister-record"
+      ],
+      "aliases": [
+        "농림축산식품부 차관"
+      ]
+    },
+    {
+      "id": "industry-vice-minister",
+      "organizationId": "industry",
+      "title": "차관",
+      "parentId": "industry-minister",
+      "asOf": "2026-12-11",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "industry-vice-appointed"
+      ],
+      "aliases": [
+        "산업통상부 차관"
+      ]
+    },
+    {
+      "id": "health-vice-minister-1",
+      "organizationId": "health",
+      "title": "제1차관",
+      "parentId": "health-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "health-vice-minister-1-record"
+      ],
+      "aliases": [
+        "보건복지부 제1차관",
+        "1차관",
+        "보건복지부 1차관",
+        "보건복지부 차관"
+      ]
+    },
+    {
+      "id": "health-vice-minister-2",
+      "organizationId": "health",
+      "title": "제2차관",
+      "parentId": "health-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "health-vice-minister-2-record"
+      ],
+      "aliases": [
+        "보건복지부 제2차관",
+        "2차관",
+        "보건복지부 2차관",
+        "보건복지부 차관"
+      ]
+    },
+    {
+      "id": "climate-vice-minister-1",
+      "organizationId": "climate",
+      "title": "제1차관",
+      "parentId": "climate-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "climate-vice-minister-1-record"
+      ],
+      "aliases": [
+        "기후에너지환경부 제1차관",
+        "1차관",
+        "기후에너지환경부 1차관",
+        "기후에너지환경부 차관"
+      ]
+    },
+    {
+      "id": "climate-vice-minister-2",
+      "organizationId": "climate",
+      "title": "제2차관",
+      "parentId": "climate-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "climate-vice-minister-2-record"
+      ],
+      "aliases": [
+        "기후에너지환경부 제2차관",
+        "2차관",
+        "기후에너지환경부 2차관",
+        "기후에너지환경부 차관"
+      ]
+    },
+    {
+      "id": "labor-vice-minister",
+      "organizationId": "labor",
+      "title": "차관",
+      "parentId": "labor-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "labor-vice-minister-record"
+      ],
+      "aliases": [
+        "고용노동부 차관"
+      ]
+    },
+    {
+      "id": "gender-vice-minister",
+      "organizationId": "gender",
+      "title": "차관",
+      "parentId": "gender-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "gender-vice-minister-record"
+      ],
+      "aliases": [
+        "성평등가족부 차관"
+      ]
+    },
+    {
+      "id": "land-vice-minister-1",
+      "organizationId": "land",
+      "title": "제1차관",
+      "parentId": "land-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "land-vice-minister-1-record"
+      ],
+      "aliases": [
+        "국토교통부 제1차관",
+        "1차관",
+        "국토교통부 1차관",
+        "국토교통부 차관"
+      ]
+    },
+    {
+      "id": "land-vice-minister-2",
+      "organizationId": "land",
+      "title": "제2차관",
+      "parentId": "land-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "land-vice-minister-2-record"
+      ],
+      "aliases": [
+        "국토교통부 제2차관",
+        "2차관",
+        "국토교통부 2차관",
+        "국토교통부 차관"
+      ]
+    },
+    {
+      "id": "oceans-vice-minister",
+      "organizationId": "oceans",
+      "title": "차관",
+      "parentId": "oceans-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "oceans-vice-minister-record"
+      ],
+      "aliases": [
+        "해양수산부 차관"
+      ]
+    },
+    {
+      "id": "smes-vice-minister-1",
+      "organizationId": "smes",
+      "title": "제1차관",
+      "parentId": "smes-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "smes-vice-minister-1-record"
+      ],
+      "aliases": [
+        "중소벤처기업부 제1차관",
+        "1차관",
+        "중소벤처기업부 1차관",
+        "중소벤처기업부 차관"
+      ]
+    },
+    {
+      "id": "smes-vice-minister-2",
+      "organizationId": "smes",
+      "title": "제2차관",
+      "parentId": "smes-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "government-organization-202610",
+        "smes-vice-minister-2-record"
+      ],
+      "aliases": [
+        "중소벤처기업부 제2차관",
+        "2차관",
+        "중소벤처기업부 2차관",
+        "중소벤처기업부 차관"
+      ]
+    },
+    {
+      "id": "budget-vice-minister",
+      "organizationId": "budget",
+      "title": "차관",
+      "parentId": "budget-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "budget-organization-chart",
+        "budget-vice-minister-record"
+      ],
+      "aliases": [
+        "기획예산처 차관"
+      ]
+    },
+    {
+      "id": "presidential-chief-of-staff",
+      "organizationId": "executive",
+      "title": "대통령비서실장",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-12-13",
+      "structureSourceIds": [
+        "president-office-chart"
+      ],
+      "aliases": [
+        "청와대 비서실장"
+      ]
+    },
+    {
+      "id": "presidential-secretary-1",
+      "organizationId": "executive",
+      "title": "제1부속실장",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-12-13",
+      "structureSourceIds": [
+        "president-office-chart"
+      ],
+      "aliases": [
+        "1부속실장",
+        "부속비서실장",
+        "부속실장"
+      ]
+    },
+    {
+      "id": "presidential-secretary-2",
+      "organizationId": "executive",
+      "title": "제2부속실장",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-12-13",
+      "structureSourceIds": [
+        "president-office-chart"
+      ],
+      "aliases": [
+        "2부속실장",
+        "부속비서실장",
+        "부속실장"
+      ]
+    },
+    {
+      "id": "interior-minister-chief-of-staff",
+      "organizationId": "interior",
+      "title": "장관 비서실장",
+      "parentId": "interior-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-12-13",
+      "structureSourceIds": [
+        "interior-minister-secretariat-roster"
+      ],
+      "aliases": [
+        "장관실장",
+        "부속비서실장"
+      ]
+    },
+    {
+      "id": "land-minister-secretary",
+      "organizationId": "land",
+      "title": "장관실 수행 비서관",
+      "parentId": "land-minister",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-12-13",
+      "structureSourceIds": [
+        "land-minister-secretariat-directory"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "nis-director",
+      "organizationId": "national-intelligence",
+      "title": "국가정보원장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "nis-act-202610",
+        "nis-director-profile"
+      ],
+      "aliases": [
+        "국정원장",
+        "국정원 원장"
+      ]
+    },
+    {
+      "id": "nis-1",
+      "organizationId": "national-intelligence",
+      "title": "제1차장",
+      "parentId": "nis-director",
+      "asOf": "2026-10-29",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "nis-act-202610",
+        "nis-audit-20261029"
+      ],
+      "aliases": [
+        "국정원 제1차장",
+        "1차장"
+      ]
+    },
+    {
+      "id": "nis-2",
+      "organizationId": "national-intelligence",
+      "title": "제2차장",
+      "parentId": "nis-director",
+      "asOf": "2026-10-29",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "nis-act-202610",
+        "nis-audit-20261029"
+      ],
+      "aliases": [
+        "국정원 제2차장",
+        "2차장"
+      ]
+    },
+    {
+      "id": "nis-3",
+      "organizationId": "national-intelligence",
+      "title": "제3차장",
+      "parentId": "nis-director",
+      "asOf": "2026-10-29",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "nis-act-202610",
+        "nis-audit-20261029"
+      ],
+      "aliases": [
+        "국정원 제3차장",
+        "3차장"
+      ]
+    },
+    {
+      "id": "nis-planning",
+      "organizationId": "national-intelligence",
+      "title": "기획조정실장",
+      "parentId": "nis-director",
+      "asOf": "2026-10-29",
+      "structureFrom": "2026-10-02",
+      "structureSourceIds": [
+        "nis-act-202610",
+        "nis-audit-20261029"
+      ],
+      "aliases": [
+        "국정원 기조실장",
+        "기조실장"
+      ]
+    },
+    {
+      "id": "presidential-policy-chief",
+      "organizationId": "executive",
+      "title": "정책실장",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-political-senior",
+      "organizationId": "executive",
+      "title": "정무수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-communications-senior",
+      "organizationId": "executive",
+      "title": "홍보소통수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-listening-senior",
+      "organizationId": "executive",
+      "title": "경청통합수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-civil-affairs-senior",
+      "organizationId": "executive",
+      "title": "민정수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-hr-senior",
+      "organizationId": "executive",
+      "title": "인사수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-finance-advisor",
+      "organizationId": "executive",
+      "title": "재정기획보좌관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-economy-senior",
+      "organizationId": "executive",
+      "title": "경제성장수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-social-senior",
+      "organizationId": "executive",
+      "title": "사회수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-ai-senior",
+      "organizationId": "executive",
+      "title": "AI미래기획수석비서관",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "presidential-secretary-general",
+      "organizationId": "executive",
+      "title": "대통령비서실장",
+      "parentId": "president",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-office-chart",
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-general-affairs",
+      "organizationId": "executive",
+      "title": "총무비서관",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-protocol",
+      "organizationId": "executive",
+      "title": "의전비서관",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-speech",
+      "organizationId": "executive",
+      "title": "연설비서관",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-situation",
+      "organizationId": "executive",
+      "title": "국정상황실장",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-management",
+      "organizationId": "executive",
+      "title": "관리비서관",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-youth",
+      "organizationId": "executive",
+      "title": "청년미래비서관",
+      "parentId": "presidential-chief-of-staff",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-political",
+      "organizationId": "executive",
+      "title": "정무비서관",
+      "parentId": "presidential-political-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-political-planning",
+      "organizationId": "executive",
+      "title": "정무기획비서관",
+      "parentId": "presidential-political-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-publicity-planning",
+      "organizationId": "executive",
+      "title": "홍보기획비서관",
+      "parentId": "presidential-communications-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-national-publicity",
+      "organizationId": "executive",
+      "title": "국정홍보비서관",
+      "parentId": "presidential-communications-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-spokesperson",
+      "organizationId": "executive",
+      "title": "대변인",
+      "parentId": "presidential-communications-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-overseas-press",
+      "organizationId": "executive",
+      "title": "해외언론비서관",
+      "parentId": "presidential-communications-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-press-center",
+      "organizationId": "executive",
+      "title": "춘추관장",
+      "parentId": "presidential-communications-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-public-listening",
+      "organizationId": "executive",
+      "title": "국민경청비서관",
+      "parentId": "presidential-listening-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-public-conflict",
+      "organizationId": "executive",
+      "title": "공공갈등조정비서관",
+      "parentId": "presidential-listening-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-civil-affairs",
+      "organizationId": "executive",
+      "title": "민정비서관",
+      "parentId": "presidential-civil-affairs-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-integrity",
+      "organizationId": "executive",
+      "title": "공직기강비서관",
+      "parentId": "presidential-civil-affairs-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-legal",
+      "organizationId": "executive",
+      "title": "법무비서관",
+      "parentId": "presidential-civil-affairs-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-judicial-reform",
+      "organizationId": "executive",
+      "title": "사법제도비서관",
+      "parentId": "presidential-civil-affairs-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-human-resources",
+      "organizationId": "executive",
+      "title": "인사비서관",
+      "parentId": "presidential-hr-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-balanced-hr",
+      "organizationId": "executive",
+      "title": "균형인사제도비서관",
+      "parentId": "presidential-hr-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-national-agenda",
+      "organizationId": "executive",
+      "title": "국정과제비서관",
+      "parentId": "presidential-policy-chief",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-economic-growth",
+      "organizationId": "executive",
+      "title": "성장경제비서관",
+      "parentId": "presidential-economy-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-industry-policy",
+      "organizationId": "executive",
+      "title": "산업정책비서관",
+      "parentId": "presidential-economy-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-agriculture",
+      "organizationId": "executive",
+      "title": "농림축산비서관",
+      "parentId": "presidential-economy-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-smes",
+      "organizationId": "executive",
+      "title": "중소벤처비서관",
+      "parentId": "presidential-economy-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-marine",
+      "organizationId": "executive",
+      "title": "해양수산비서관",
+      "parentId": "presidential-economy-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-health",
+      "organizationId": "executive",
+      "title": "보건복지비서관",
+      "parentId": "presidential-social-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-labor",
+      "organizationId": "executive",
+      "title": "노동비서관",
+      "parentId": "presidential-social-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-education",
+      "organizationId": "executive",
+      "title": "교육비서관",
+      "parentId": "presidential-social-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-gender",
+      "organizationId": "executive",
+      "title": "성평등가족비서관",
+      "parentId": "presidential-social-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-ai-policy",
+      "organizationId": "executive",
+      "title": "국가AI정책비서관",
+      "parentId": "presidential-ai-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-population",
+      "organizationId": "executive",
+      "title": "인구정책비서관",
+      "parentId": "presidential-ai-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "secretary-climate",
+      "organizationId": "executive",
+      "title": "기후에너지환경비서관",
+      "parentId": "presidential-ai-senior",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-06-04",
+      "structureSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "local-governor-seoul",
+      "organizationId": "local-seoul",
+      "title": "시장",
+      "aliases": [
+        "국민의힘",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-jeonnam-gwangju",
+      "organizationId": "local-jeonnam-gwangju",
+      "title": "통합특별시장",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-busan",
+      "organizationId": "local-busan",
+      "title": "시장",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-daegu",
+      "organizationId": "local-daegu",
+      "title": "시장",
+      "aliases": [
+        "국민의힘",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-incheon",
+      "organizationId": "local-incheon",
+      "title": "시장",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-daejeon",
+      "organizationId": "local-daejeon",
+      "title": "시장",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-ulsan",
+      "organizationId": "local-ulsan",
+      "title": "시장",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-sejong",
+      "organizationId": "local-sejong",
+      "title": "시장",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-gyeonggi",
+      "organizationId": "local-gyeonggi",
+      "title": "도지사",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-gangwon",
+      "organizationId": "local-gangwon",
+      "title": "도지사",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-chungbuk",
+      "organizationId": "local-chungbuk",
+      "title": "도지사",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-chungnam",
+      "organizationId": "local-chungnam",
+      "title": "도지사",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-jeonbuk",
+      "organizationId": "local-jeonbuk",
+      "title": "도지사",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-gyeongbuk",
+      "organizationId": "local-gyeongbuk",
+      "title": "도지사",
+      "aliases": [
+        "국민의힘",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-gyeongnam",
+      "organizationId": "local-gyeongnam",
+      "title": "도지사",
+      "aliases": [
+        "국민의힘",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "local-governor-jeju",
+      "organizationId": "local-jeju",
+      "title": "도지사",
+      "aliases": [
+        "더불어민주당",
+        "시도지사",
+        "광역단체장"
+      ],
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "id": "nk-party-general-secretary",
+      "organizationId": "workers-party",
+      "title": "총비서",
+      "parentId": "nk-party-central-committee",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-party-central-military-chair",
+      "organizationId": "workers-party",
+      "title": "당중앙군사위원회 위원장",
+      "parentId": "nk-party-central-military",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-party-politburo-standing",
+      "organizationId": "workers-party",
+      "title": "정치국 상무위원",
+      "parentId": "nk-party-political-bureau",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-party-central-military-deputy",
+      "organizationId": "workers-party",
+      "title": "당중앙군사위원회 부위원장",
+      "parentId": "nk-party-central-military",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-state-affairs-chair",
+      "organizationId": "state-affairs-commission",
+      "title": "국무위원회 위원장",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-03-22",
+      "structureSourceIds": [
+        "north-korea-state-org-2026"
+      ]
+    },
+    {
+      "id": "nk-party-politburo-member",
+      "organizationId": "workers-party",
+      "title": "정치국 위원",
+      "parentId": "nk-party-political-bureau",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-party-politburo-candidate",
+      "organizationId": "workers-party",
+      "title": "정치국 후보위원",
+      "parentId": "nk-party-political-bureau",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-party-central-committee",
+      "organizationId": "workers-party",
+      "title": "당중앙위원회",
+      "parentId": null,
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-party-political-bureau",
+      "organizationId": "workers-party",
+      "title": "정치국",
+      "parentId": "nk-party-central-committee",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "nk-party-central-military",
+      "organizationId": "workers-party",
+      "title": "당중앙군사위원회",
+      "parentId": "nk-party-central-committee",
+      "asOf": "2026-12-13",
+      "structureFrom": "2026-02-24",
+      "structureSourceIds": [
+        "north-korea-org-chart-2026"
       ]
     }
   ],
@@ -2974,6 +4711,933 @@
         "mahmoud-ali-youssouf-december"
       ],
       "profileUrl": "https://au.int/en/cpauc6"
+    },
+    {
+      "id": "kwon-dae-young",
+      "name": "권대영",
+      "profileUrl": "https://mofe.go.kr/mi/vcmnstr/his.do",
+      "relatedSourceIds": [
+        "finance-vice-profiles"
+      ]
+    },
+    {
+      "id": "hur-jang",
+      "name": "허장",
+      "profileUrl": "https://mofe.go.kr/mi/vcmnstr/his.do",
+      "relatedSourceIds": [
+        "finance-vice-profiles"
+      ]
+    },
+    {
+      "id": "koo-hyuk-chae",
+      "name": "구혁채",
+      "profileUrl": "https://www.msit.go.kr/user/mnstrSchdl/firstVcmnstr.do?mId=135&mPid=132&sCode=user",
+      "relatedSourceIds": [
+        "science-vice-minister-1-record"
+      ]
+    },
+    {
+      "id": "ryu-je-myung",
+      "name": "류제명",
+      "profileUrl": "https://www.msit.go.kr/user/mnstrSchdl/scdVcmnstr.do?mId=136&mPid=132&sCode=user",
+      "relatedSourceIds": [
+        "science-vice-minister-2-record"
+      ]
+    },
+    {
+      "id": "choi-eun-ok",
+      "name": "최은옥",
+      "profileUrl": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792598",
+      "relatedSourceIds": [
+        "education-vice-minister-record"
+      ]
+    },
+    {
+      "id": "park-yoon-joo",
+      "name": "박윤주",
+      "profileUrl": "https://www.mofa.go.kr/www/wpge/m_4168/contents.do",
+      "relatedSourceIds": [
+        "foreign-affairs-vice-minister-1-record"
+      ]
+    },
+    {
+      "id": "kim-jin-a",
+      "name": "김진아",
+      "profileUrl": "https://www.mofa.go.kr/www/wpge/m_4169/contents.do",
+      "relatedSourceIds": [
+        "foreign-affairs-vice-minister-2-record"
+      ]
+    },
+    {
+      "id": "kim-nam-jung",
+      "name": "김남중",
+      "profileUrl": "https://www.unikorea.go.kr/web/unikorea/contents/ViceMinister_introduce",
+      "relatedSourceIds": [
+        "unification-vice-minister-record"
+      ]
+    },
+    {
+      "id": "seo-jeong-min",
+      "name": "서정민",
+      "profileUrl": "https://www.korea.kr/briefing/presidentView.do?newsId=148976941",
+      "relatedSourceIds": [
+        "justice-vice-minister-record"
+      ]
+    },
+    {
+      "id": "lee-doo-hee",
+      "name": "이두희",
+      "profileUrl": "https://www.mnd.go.kr/mnd/334/subview.do",
+      "relatedSourceIds": [
+        "defense-vice-minister-record"
+      ]
+    },
+    {
+      "id": "kim-min-jae-mois",
+      "name": "김민재",
+      "profileUrl": "https://www.mois.go.kr/mns/sub/a02/firstProfile/screen.do",
+      "relatedSourceIds": [
+        "interior-vice-minister-record"
+      ]
+    },
+    {
+      "id": "kang-yoon-jin",
+      "name": "강윤진",
+      "profileUrl": "https://sinam.mpva.go.kr/mpva/contents.do?key=240",
+      "relatedSourceIds": [
+        "veterans-vice-minister-record"
+      ]
+    },
+    {
+      "id": "kim-young-su-mcst",
+      "name": "김영수",
+      "profileUrl": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp",
+      "relatedSourceIds": [
+        "culture-vice-minister-1-record"
+      ],
+      "photo": {
+        "url": "https://www.mcst.go.kr/attachFiles/introCourt/minister/intro/1755137946309.jpg",
+        "sourceId": "culture-vice-minister-1-record",
+        "credit": "문화체육관광부",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/license.do"
+      }
+    },
+    {
+      "id": "kim-dae-hyun",
+      "name": "김대현",
+      "profileUrl": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp?pTab=03",
+      "relatedSourceIds": [
+        "culture-vice-minister-2-record"
+      ],
+      "photo": {
+        "url": "https://www.mcst.go.kr/attachFiles/introCourt/minister/intro/1755144179294.jpg",
+        "sourceId": "culture-vice-minister-2-record",
+        "credit": "문화체육관광부",
+        "rights": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/license.do"
+      }
+    },
+    {
+      "id": "kim-jong-gu",
+      "name": "김종구",
+      "profileUrl": "https://www.mafra.go.kr/home/5374/subview.do",
+      "relatedSourceIds": [
+        "agriculture-vice-minister-record"
+      ]
+    },
+    {
+      "id": "hyun-su-yeop",
+      "name": "현수엽",
+      "profileUrl": "https://mohw.go.kr/menu.es?mid=a10606010000",
+      "relatedSourceIds": [
+        "health-vice-minister-1-record"
+      ]
+    },
+    {
+      "id": "lee-hyung-hoon",
+      "name": "이형훈",
+      "profileUrl": "https://mw.go.kr/menu.es?mid=a10607010000",
+      "relatedSourceIds": [
+        "health-vice-minister-2-record"
+      ]
+    },
+    {
+      "id": "keum-han-seung",
+      "name": "금한승",
+      "profileUrl": "https://mcee.go.kr/minister/web/index.do?menuId=365",
+      "relatedSourceIds": [
+        "climate-vice-minister-1-record"
+      ]
+    },
+    {
+      "id": "lee-ho-hyeon",
+      "name": "이호현",
+      "profileUrl": "https://www.mcee.go.kr/minister/web/index.do?menuId=401",
+      "relatedSourceIds": [
+        "climate-vice-minister-2-record"
+      ]
+    },
+    {
+      "id": "kwon-chang-jun",
+      "name": "권창준",
+      "profileUrl": "https://www.moel.go.kr/agency/overview/vice/intro.do",
+      "relatedSourceIds": [
+        "labor-vice-minister-record"
+      ]
+    },
+    {
+      "id": "jeong-gu-chang",
+      "name": "정구창",
+      "profileUrl": "https://www.mogef.go.kr/mi/mui/mi_mui_f006.do",
+      "relatedSourceIds": [
+        "gender-vice-minister-record"
+      ]
+    },
+    {
+      "id": "kim-i-tak",
+      "name": "김이탁",
+      "profileUrl": "https://www.molit.go.kr/USR/WPGE0201/m_36414/DTL.jsp",
+      "relatedSourceIds": [
+        "land-vice-minister-1-record"
+      ]
+    },
+    {
+      "id": "jeong-ui-gyeong",
+      "name": "정의경",
+      "profileUrl": "https://molit.go.kr/USR/WPGE0201/m_36415/DTL.jsp",
+      "relatedSourceIds": [
+        "land-vice-minister-2-record"
+      ]
+    },
+    {
+      "id": "nam-jae-heon",
+      "name": "남재헌",
+      "profileUrl": "https://www.mof.go.kr/page/ko/selectPage.do?menuSeq=417&pageSeq=435",
+      "relatedSourceIds": [
+        "oceans-vice-minister-record"
+      ]
+    },
+    {
+      "id": "roh-yong-seok",
+      "name": "노용석",
+      "profileUrl": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20803010000002024122946&siteCd=smba",
+      "relatedSourceIds": [
+        "smes-vice-minister-1-record"
+      ]
+    },
+    {
+      "id": "lee-byeong-gwon",
+      "name": "이병권",
+      "profileUrl": "https://mss.go.kr/site/smba/contents/view.do?menuCd=20806010000002025100128&siteCd=smba",
+      "relatedSourceIds": [
+        "smes-vice-minister-2-record"
+      ]
+    },
+    {
+      "id": "cho-yong-beom",
+      "name": "조용범",
+      "profileUrl": "https://www.mpb.go.kr/web/main/contents/M006-002-001",
+      "relatedSourceIds": [
+        "budget-vice-minister-record"
+      ]
+    },
+    {
+      "id": "im-kwang-hyun",
+      "name": "임광현",
+      "profileUrl": "https://www.president.go.kr/information-disclosure/proactive",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kim-hyun-ji-secretariat",
+      "name": "김현지",
+      "profileUrl": "https://www.president.go.kr/information-disclosure/proactive",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "oh-sang-ho-secretariat",
+      "name": "오상호",
+      "profileUrl": "https://www.president.go.kr/information-disclosure/proactive",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "park-dong-il-industry",
+      "name": "박동일",
+      "profileUrl": "https://www.korea.kr/briefing/presidentView.do?newsId=148973652",
+      "relatedSourceIds": [
+        "industry-vice-appointed",
+        "industry-vice-verified"
+      ]
+    },
+    {
+      "id": "seong-hyeon-mo",
+      "name": "성현모",
+      "profileUrl": "https://www.mois.go.kr/frt/a07/searchStaff.do?mgrDetailFlag=N&orgnzt_id=1741001&selectedTeamId=1741001",
+      "relatedSourceIds": [
+        "interior-minister-secretariat-roster"
+      ]
+    },
+    {
+      "id": "lee-jong-seok-nis",
+      "name": "이종석",
+      "profileUrl": "https://nis.go.kr/ID/1_1.do",
+      "relatedSourceIds": [
+        "nis-director-profile"
+      ]
+    },
+    {
+      "id": "lee-dong-su-nis",
+      "name": "이동수",
+      "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
+      "relatedSourceIds": [
+        "nis-audit-20261029"
+      ]
+    },
+    {
+      "id": "kim-ho-hong-nis",
+      "name": "김호홍",
+      "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
+      "relatedSourceIds": [
+        "nis-audit-20261029"
+      ]
+    },
+    {
+      "id": "kim-chang-seop-nis",
+      "name": "김창섭",
+      "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
+      "relatedSourceIds": [
+        "nis-audit-20261029"
+      ]
+    },
+    {
+      "id": "kim-hee-su-nis",
+      "name": "김희수",
+      "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
+      "relatedSourceIds": [
+        "nis-audit-20261029"
+      ]
+    },
+    {
+      "id": "kr-person",
+      "name": "하준경",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-2",
+      "name": "최인호",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-3",
+      "name": "성기홍",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-4",
+      "name": "전성환",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-5",
+      "name": "한찬식",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-6",
+      "name": "조성주",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-7",
+      "name": "류덕현",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-8",
+      "name": "문신학",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-9",
+      "name": "김경자",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-10",
+      "name": "이해민",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-11",
+      "name": "윤기천",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-12",
+      "name": "권혁기",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-13",
+      "name": "서용민",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-14",
+      "name": "김태근",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-15",
+      "name": "이정도",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-16",
+      "name": "김태원",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-17",
+      "name": "정을호",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-18",
+      "name": "권순정",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-19",
+      "name": "조한상",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-20",
+      "name": "이민주",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-21",
+      "name": "김성완",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-22",
+      "name": "이승원",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-23",
+      "name": "김회승",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-24",
+      "name": "배진교",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-25",
+      "name": "주진우",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-26",
+      "name": "전치영",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-27",
+      "name": "이태형",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-28",
+      "name": "이장형",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-29",
+      "name": "박지영",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-30",
+      "name": "김용채",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-31",
+      "name": "채수경",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-32",
+      "name": "김락중",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-33",
+      "name": "이동진",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-34",
+      "name": "윤성혁",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-35",
+      "name": "이영수",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-36",
+      "name": "이원재",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-37",
+      "name": "이현",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-38",
+      "name": "최영준",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-39",
+      "name": "이옥남",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-40",
+      "name": "김용련",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-41",
+      "name": "이경숙",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-42",
+      "name": "이지수",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-43",
+      "name": "임호근",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-44",
+      "name": "이유진",
+      "relatedSourceIds": [
+        "president-secretariat-roster"
+      ]
+    },
+    {
+      "id": "kr-person-45",
+      "name": "오세훈",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-46",
+      "name": "민형배",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-47",
+      "name": "추경호",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-48",
+      "name": "허태정",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-49",
+      "name": "김상욱",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-50",
+      "name": "조상호",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-51",
+      "name": "우상호",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-52",
+      "name": "신용한",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-53",
+      "name": "박수현",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-54",
+      "name": "이원택",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-55",
+      "name": "이철우",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-56",
+      "name": "박완수",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kr-person-57",
+      "name": "위성곤",
+      "relatedSourceIds": [
+        "governors-election-2026"
+      ]
+    },
+    {
+      "id": "kp-person",
+      "name": "김정은",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-2",
+      "name": "박태성",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-3",
+      "name": "조용원",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-4",
+      "name": "리일환",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-5",
+      "name": "정경택",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-6",
+      "name": "박정천",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-7",
+      "name": "김성남",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-8",
+      "name": "신영일",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-9",
+      "name": "리히용",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-10",
+      "name": "주창일",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-11",
+      "name": "조춘룡",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-12",
+      "name": "안금철",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-13",
+      "name": "김승두",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-14",
+      "name": "최선희",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-15",
+      "name": "김성기",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-16",
+      "name": "김덕훈",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-17",
+      "name": "박정근",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-18",
+      "name": "김재룡",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-19",
+      "name": "유광우",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-20",
+      "name": "김여정",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-21",
+      "name": "박광웅",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-22",
+      "name": "주철규",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-23",
+      "name": "전현철",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-24",
+      "name": "박훈",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-25",
+      "name": "리철만",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-26",
+      "name": "리영길",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-27",
+      "name": "리창대",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-28",
+      "name": "방두섭",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-29",
+      "name": "김철원",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-person-30",
+      "name": "리호림",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "id": "kp-kim-jong-gwan",
+      "name": "김정관",
+      "relatedSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
     }
   ],
   "terms": [
@@ -4788,6 +7452,1734 @@
       "verificationSourceIds": [
         "mahmoud-ali-youssouf-december"
       ]
+    },
+    {
+      "officeId": "finance-vice-minister-1",
+      "personId": "kwon-dae-young",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "finance-vice-profiles"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "finance-vice-minister-2",
+      "personId": "hur-jang",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "finance-vice-profiles"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "science-vice-minister-1",
+      "personId": "koo-hyuk-chae",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "science-vice-minister-1-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "science-vice-minister-2",
+      "personId": "ryu-je-myung",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "science-vice-minister-2-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "education-vice-minister",
+      "personId": "choi-eun-ok",
+      "firstVerifiedOn": "2026-12-07",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-07",
+      "sourceIds": [
+        "education-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "foreign-affairs-vice-minister-1",
+      "personId": "park-yoon-joo",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "foreign-affairs-vice-minister-1-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "foreign-affairs-vice-minister-2",
+      "personId": "kim-jin-a",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "foreign-affairs-vice-minister-2-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "unification-vice-minister",
+      "personId": "kim-nam-jung",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "unification-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "justice-vice-minister",
+      "personId": "seo-jeong-min",
+      "firstVerifiedOn": "2026-12-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-02",
+      "sourceIds": [
+        "justice-vice-minister-record"
+      ],
+      "verificationSourceIds": [
+        "justice-vice-inauguration"
+      ]
+    },
+    {
+      "officeId": "defense-vice-minister",
+      "personId": "lee-doo-hee",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "defense-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "interior-vice-minister",
+      "personId": "kim-min-jae-mois",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "interior-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "veterans-vice-minister",
+      "personId": "kang-yoon-jin",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "veterans-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "culture-vice-minister-1",
+      "personId": "kim-young-su-mcst",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "culture-vice-minister-1-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "culture-vice-minister-2",
+      "personId": "kim-dae-hyun",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "culture-vice-minister-2-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "agriculture-vice-minister",
+      "personId": "kim-jong-gu",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "agriculture-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "health-vice-minister-1",
+      "personId": "hyun-su-yeop",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "health-vice-minister-1-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "health-vice-minister-2",
+      "personId": "lee-hyung-hoon",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "health-vice-minister-2-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "climate-vice-minister-1",
+      "personId": "keum-han-seung",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "climate-vice-minister-1-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "climate-vice-minister-2",
+      "personId": "lee-ho-hyeon",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "climate-vice-minister-2-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "labor-vice-minister",
+      "personId": "kwon-chang-jun",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "labor-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "gender-vice-minister",
+      "personId": "jeong-gu-chang",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "gender-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "land-vice-minister-1",
+      "personId": "kim-i-tak",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "land-vice-minister-1-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "land-vice-minister-2",
+      "personId": "jeong-ui-gyeong",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "land-vice-minister-2-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "oceans-vice-minister",
+      "personId": "nam-jae-heon",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "oceans-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "smes-vice-minister-1",
+      "personId": "roh-yong-seok",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "smes-vice-minister-1-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "smes-vice-minister-2",
+      "personId": "lee-byeong-gwon",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "smes-vice-minister-2-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "budget-vice-minister",
+      "personId": "cho-yong-beom",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "budget-vice-minister-record"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "presidential-chief-of-staff",
+      "personId": "im-kwang-hyun",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "presidential-secretary-1",
+      "personId": "kim-hyun-ji-secretariat",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "presidential-secretary-2",
+      "personId": "oh-sang-ho-secretariat",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "industry-vice-minister",
+      "personId": "park-dong-il-industry",
+      "startsOn": "2026-10-16",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "industry-vice-appointed"
+      ],
+      "verificationSourceIds": [
+        "industry-vice-verified"
+      ]
+    },
+    {
+      "officeId": "interior-minister-chief-of-staff",
+      "personId": "seong-hyeon-mo",
+      "firstVerifiedOn": "2026-12-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "interior-minister-secretariat-roster"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "nis-director",
+      "personId": "lee-jong-seok-nis",
+      "firstVerifiedOn": "2026-10-29",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "nis-director-profile"
+      ],
+      "verificationSourceIds": [
+        "nis-audit-20261029"
+      ]
+    },
+    {
+      "officeId": "nis-1",
+      "personId": "lee-dong-su-nis",
+      "firstVerifiedOn": "2026-10-29",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-10-29",
+      "sourceIds": [
+        "nis-audit-20261029"
+      ],
+      "verificationSourceIds": [
+        "nis-appointed-20250629"
+      ]
+    },
+    {
+      "officeId": "nis-2",
+      "personId": "kim-ho-hong-nis",
+      "firstVerifiedOn": "2026-10-29",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-10-29",
+      "sourceIds": [
+        "nis-audit-20261029"
+      ],
+      "verificationSourceIds": [
+        "nis-appointed-20250629"
+      ]
+    },
+    {
+      "officeId": "nis-3",
+      "personId": "kim-chang-seop-nis",
+      "firstVerifiedOn": "2026-10-29",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-10-29",
+      "sourceIds": [
+        "nis-audit-20261029"
+      ],
+      "verificationSourceIds": []
+    },
+    {
+      "officeId": "nis-planning",
+      "personId": "kim-hee-su-nis",
+      "firstVerifiedOn": "2026-10-29",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-10-29",
+      "sourceIds": [
+        "nis-audit-20261029"
+      ],
+      "verificationSourceIds": [
+        "nis-appointed-20250629"
+      ]
+    },
+    {
+      "officeId": "presidential-policy-chief",
+      "personId": "kr-person",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-political-senior",
+      "personId": "kr-person-2",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-communications-senior",
+      "personId": "kr-person-3",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-listening-senior",
+      "personId": "kr-person-4",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-civil-affairs-senior",
+      "personId": "kr-person-5",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-hr-senior",
+      "personId": "kr-person-6",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-finance-advisor",
+      "personId": "kr-person-7",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-economy-senior",
+      "personId": "kr-person-8",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-social-senior",
+      "personId": "kr-person-9",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-ai-senior",
+      "personId": "kr-person-10",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "presidential-secretary-general",
+      "personId": "im-kwang-hyun",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-general-affairs",
+      "personId": "kr-person-11",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-protocol",
+      "personId": "kr-person-12",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-speech",
+      "personId": "kr-person-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-situation",
+      "personId": "kr-person-14",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-management",
+      "personId": "kr-person-15",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-youth",
+      "personId": "kr-person-16",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-political",
+      "personId": "kr-person-17",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-political-planning",
+      "personId": "kr-person-18",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-publicity-planning",
+      "personId": "kr-person-19",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-national-publicity",
+      "personId": "kr-person-20",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-spokesperson",
+      "personId": "kr-person-21",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-overseas-press",
+      "personId": "kr-person-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-press-center",
+      "personId": "kr-person-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-public-listening",
+      "personId": "kr-person-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-public-conflict",
+      "personId": "kr-person-25",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-civil-affairs",
+      "personId": "kr-person-26",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-integrity",
+      "personId": "kr-person-27",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-legal",
+      "personId": "kr-person-28",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-judicial-reform",
+      "personId": "kr-person-29",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-human-resources",
+      "personId": "kr-person-30",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-balanced-hr",
+      "personId": "kr-person-31",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-national-agenda",
+      "personId": "kr-person-32",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-economic-growth",
+      "personId": "kr-person-33",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-industry-policy",
+      "personId": "kr-person-34",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-agriculture",
+      "personId": "kr-person-35",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-smes",
+      "personId": "kr-person-36",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-marine",
+      "personId": "kr-person-37",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-health",
+      "personId": "kr-person-38",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-labor",
+      "personId": "kr-person-39",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-education",
+      "personId": "kr-person-40",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-gender",
+      "personId": "kr-person-41",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-ai-policy",
+      "personId": "kr-person-42",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-population",
+      "personId": "kr-person-43",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "secretary-climate",
+      "personId": "kr-person-44",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "president-secretariat-roster"
+      ],
+      "verificationSourceIds": [
+        "president-secretariat-roster"
+      ],
+      "firstVerifiedOn": "2026-12-13"
+    },
+    {
+      "officeId": "local-governor-seoul",
+      "personId": "kr-person-45",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "국민의힘",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-jeonnam-gwangju",
+      "personId": "kr-person-46",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-busan",
+      "personId": "chun-jae-soo",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-daegu",
+      "personId": "kr-person-47",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "국민의힘",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-incheon",
+      "personId": "park-chan-dae",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-daejeon",
+      "personId": "kr-person-48",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-ulsan",
+      "personId": "kr-person-49",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-sejong",
+      "personId": "kr-person-50",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-gyeonggi",
+      "personId": "choo-mi-ae",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-gangwon",
+      "personId": "kr-person-51",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-chungbuk",
+      "personId": "kr-person-52",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-chungnam",
+      "personId": "kr-person-53",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-jeonbuk",
+      "personId": "kr-person-54",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-gyeongbuk",
+      "personId": "kr-person-55",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "국민의힘",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-gyeongnam",
+      "personId": "kr-person-56",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "국민의힘",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "local-governor-jeju",
+      "personId": "kr-person-57",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "label": "더불어민주당",
+      "sourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ],
+      "verificationSourceIds": [
+        "governors-election-2026",
+        "local-government-term-law"
+      ]
+    },
+    {
+      "officeId": "nk-party-general-secretary",
+      "personId": "kp-person",
+      "startsOn": "2026-02-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-central-military-chair",
+      "personId": "kp-person",
+      "startsOn": "2026-02-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-standing",
+      "personId": "kp-person",
+      "startsOn": "2026-02-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-standing",
+      "personId": "kp-person-2",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-standing",
+      "personId": "kp-person-3",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-standing",
+      "personId": "kp-person-4",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-central-military-deputy",
+      "personId": "kp-person-5",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-central-military-deputy",
+      "personId": "kp-person-6",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-state-affairs-chair",
+      "personId": "kp-person",
+      "startsOn": "2026-03-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-state-org-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-state-org-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-5",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-7",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-8",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-9",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-10",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-11",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-12",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-kim-jong-gwan",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-13",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-14",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-15",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-16",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-17",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-18",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-6",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-member",
+      "personId": "kp-person-19",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-20",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-21",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-22",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-23",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-24",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-25",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-26",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-27",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-28",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-29",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
+    },
+    {
+      "officeId": "nk-party-politburo-candidate",
+      "personId": "kp-person-30",
+      "startsOn": "2026-02-24",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-13",
+      "sourceIds": [
+        "north-korea-org-chart-2026"
+      ],
+      "verificationSourceIds": [
+        "north-korea-org-chart-2026"
+      ]
     }
   ],
   "sources": [
@@ -6483,6 +10875,307 @@
       "id": "kim-jung-kwan-photo",
       "title": "위키미디어 공용 · 사진 원문과 이용 조건",
       "url": "https://commons.wikimedia.org/wiki/File:Kim_Jung-kwan%27s_portrait_(2026.07).jpg",
+      "datedOn": "2026-07-01"
+    },
+    {
+      "id": "government-organization-202610",
+      "kind": "official",
+      "title": "정부조직법 제29조 · 행정각부 장관 및 차관",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20261002&lsiSeq=285135",
+      "datedOn": "2026-10-02"
+    },
+    {
+      "id": "nis-act-202610",
+      "kind": "official",
+      "title": "국가정보원법 제7조 및 제9조 · 원장·차장·기획조정실장",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261002&lsiSeq=290761&urlMode=lsInfoP",
+      "datedOn": "2026-10-02"
+    },
+    {
+      "id": "nis-audit-20261029",
+      "kind": "media",
+      "title": "연합뉴스 · 국회 정보위원회 국정감사 참석 간부",
+      "url": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
+      "datedOn": "2026-10-29"
+    },
+    {
+      "id": "nis-appointed-20250629",
+      "kind": "official",
+      "title": "대통령실 · 국가정보원 차장과 기획조정실장 임명 브리핑",
+      "url": "https://www.korea.kr/briefing/presidentView.do?newsId=148950960",
+      "datedOn": "2025-06-29"
+    },
+    {
+      "id": "president-office-chart",
+      "kind": "official",
+      "title": "청와대 · 공식 조직도",
+      "url": "https://www.president.go.kr/organization",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "president-secretariat-roster",
+      "kind": "official",
+      "title": "청와대 · 대통령비서실 비서관급 공개 인사",
+      "url": "https://www.president.go.kr/information-disclosure/proactive",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "finance-vice-profiles",
+      "kind": "official",
+      "title": "재정경제부 · 제1차관·제2차관 약력",
+      "url": "https://mofe.go.kr/mi/vcmnstr/his.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "budget-organization-chart",
+      "kind": "official",
+      "title": "기획예산처 · 조직도",
+      "url": "https://www.mpb.go.kr/web/main/org/list",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "science-vice-minister-1-record",
+      "kind": "official",
+      "title": "과학기술정보통신부 · 제1차관 구혁채 공개 자료",
+      "url": "https://www.msit.go.kr/user/mnstrSchdl/firstVcmnstr.do?mId=135&mPid=132&sCode=user",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "science-vice-minister-2-record",
+      "kind": "official",
+      "title": "과학기술정보통신부 · 제2차관 류제명 공개 자료",
+      "url": "https://www.msit.go.kr/user/mnstrSchdl/scdVcmnstr.do?mId=136&mPid=132&sCode=user",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "education-vice-minister-record",
+      "kind": "official",
+      "title": "교육부 · 최은옥 차관(장관 직무대행) 브리핑",
+      "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792598",
+      "datedOn": "2026-12-07"
+    },
+    {
+      "id": "foreign-affairs-vice-minister-1-record",
+      "kind": "official",
+      "title": "외교부 · 제1차관 박윤주 공개 자료",
+      "url": "https://www.mofa.go.kr/www/wpge/m_4168/contents.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "foreign-affairs-vice-minister-2-record",
+      "kind": "official",
+      "title": "외교부 · 제2차관 김진아 공개 자료",
+      "url": "https://www.mofa.go.kr/www/wpge/m_4169/contents.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "unification-vice-minister-record",
+      "kind": "official",
+      "title": "통일부 · 차관 김남중 공개 자료",
+      "url": "https://www.unikorea.go.kr/web/unikorea/contents/ViceMinister_introduce",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "justice-vice-minister-record",
+      "kind": "official",
+      "title": "법무부 · 차관 서정민 공개 자료",
+      "url": "https://www.korea.kr/briefing/presidentView.do?newsId=148976941",
+      "datedOn": "2026-12-01"
+    },
+    {
+      "id": "justice-vice-inauguration",
+      "kind": "official",
+      "title": "법무부 · 서정민 차관 취임사",
+      "url": "https://moj.go.kr/bbs/moj/182/612905/artclView.do",
+      "datedOn": "2026-12-02"
+    },
+    {
+      "id": "defense-vice-minister-record",
+      "kind": "official",
+      "title": "국방부 · 차관 이두희 공개 자료",
+      "url": "https://www.mnd.go.kr/mnd/334/subview.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "interior-vice-minister-record",
+      "kind": "official",
+      "title": "행정안전부 · 차관 김민재 공개 자료",
+      "url": "https://www.mois.go.kr/mns/sub/a02/firstProfile/screen.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "veterans-vice-minister-record",
+      "kind": "official",
+      "title": "국가보훈부 · 차관 강윤진 공개 자료",
+      "url": "https://sinam.mpva.go.kr/mpva/contents.do?key=240",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "culture-vice-minister-1-record",
+      "kind": "official",
+      "title": "문화체육관광부 · 제1차관 김영수 공개 자료",
+      "url": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "culture-vice-minister-2-record",
+      "kind": "official",
+      "title": "문화체육관광부 · 제2차관 김대현 공개 자료",
+      "url": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp?pTab=03",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "agriculture-vice-minister-record",
+      "kind": "official",
+      "title": "농림축산식품부 · 차관 김종구 공개 자료",
+      "url": "https://www.mafra.go.kr/home/5374/subview.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "health-vice-minister-1-record",
+      "kind": "official",
+      "title": "보건복지부 · 제1차관 현수엽 공개 자료",
+      "url": "https://mohw.go.kr/menu.es?mid=a10606010000",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "health-vice-minister-2-record",
+      "kind": "official",
+      "title": "보건복지부 · 제2차관 이형훈 공개 자료",
+      "url": "https://mw.go.kr/menu.es?mid=a10607010000",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "climate-vice-minister-1-record",
+      "kind": "official",
+      "title": "기후에너지환경부 · 제1차관 금한승 공개 자료",
+      "url": "https://mcee.go.kr/minister/web/index.do?menuId=365",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "climate-vice-minister-2-record",
+      "kind": "official",
+      "title": "기후에너지환경부 · 제2차관 이호현 공개 자료",
+      "url": "https://www.mcee.go.kr/minister/web/index.do?menuId=401",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "labor-vice-minister-record",
+      "kind": "official",
+      "title": "고용노동부 · 차관 권창준 공개 자료",
+      "url": "https://www.moel.go.kr/agency/overview/vice/intro.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "gender-vice-minister-record",
+      "kind": "official",
+      "title": "성평등가족부 · 차관 정구창 공개 자료",
+      "url": "https://www.mogef.go.kr/mi/mui/mi_mui_f006.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "land-vice-minister-1-record",
+      "kind": "official",
+      "title": "국토교통부 · 제1차관 김이탁 공개 자료",
+      "url": "https://www.molit.go.kr/USR/WPGE0201/m_36414/DTL.jsp",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "land-vice-minister-2-record",
+      "kind": "official",
+      "title": "국토교통부 · 제2차관 정의경 공개 자료",
+      "url": "https://molit.go.kr/USR/WPGE0201/m_36415/DTL.jsp",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "oceans-vice-minister-record",
+      "kind": "official",
+      "title": "해양수산부 · 차관 남재헌 공개 자료",
+      "url": "https://www.mof.go.kr/page/ko/selectPage.do?menuSeq=417&pageSeq=435",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "smes-vice-minister-1-record",
+      "kind": "official",
+      "title": "중소벤처기업부 · 제1차관 노용석 공개 자료",
+      "url": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20803010000002024122946&siteCd=smba",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "smes-vice-minister-2-record",
+      "kind": "official",
+      "title": "중소벤처기업부 · 제2차관 이병권 공개 자료",
+      "url": "https://mss.go.kr/site/smba/contents/view.do?menuCd=20806010000002025100128&siteCd=smba",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "budget-vice-minister-record",
+      "kind": "official",
+      "title": "기획예산처 · 차관 조용범 공개 자료",
+      "url": "https://www.mpb.go.kr/web/main/contents/M006-002-001",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "industry-vice-appointed",
+      "kind": "official",
+      "title": "청와대 · 산업통상부 차관 박동일 임명",
+      "url": "https://www.korea.kr/briefing/presidentView.do?newsId=148973652",
+      "datedOn": "2026-10-16"
+    },
+    {
+      "id": "industry-vice-verified",
+      "kind": "official",
+      "title": "산업통상부 · 12월 11일 박동일 차관 공개 일정",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793441",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "interior-minister-secretariat-roster",
+      "kind": "official",
+      "title": "행정안전부 · 장관 비서실 업무검색",
+      "url": "https://www.mois.go.kr/frt/a07/searchStaff.do?mgrDetailFlag=N&orgnzt_id=1741001&selectedTeamId=1741001",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "land-minister-secretariat-directory",
+      "kind": "official",
+      "title": "국토교통부 · 장관실 부서별 직원 안내",
+      "url": "https://www.molit.go.kr/USR/deptInfo/m_94/lst.jsp?DEPT_ID=1613001&DEPT_NM=%EC%9E%A5%EA%B4%80",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "nis-director-profile",
+      "kind": "official",
+      "title": "국가정보원 · 이종석 원장 인사말",
+      "url": "https://nis.go.kr/ID/1_1.do",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "governors-election-2026",
+      "kind": "official",
+      "title": "중앙선거관리위원회 · 제9회 전국동시지방선거 시·도지사 개표 결과",
+      "url": "https://www.data.go.kr/data/15162288/fileData.do",
+      "datedOn": "2026-06-03"
+    },
+    {
+      "id": "north-korea-org-chart-2026",
+      "kind": "official",
+      "title": "통일부 북한정보포털 · 2026년 북한 노동당 권력기구도",
+      "url": "https://nkinfo.unikorea.go.kr/nkp/pge/ps/ps.do?menuId=PO009",
+      "datedOn": "2026-08"
+    },
+    {
+      "id": "north-korea-state-org-2026",
+      "kind": "official",
+      "title": "통일부 북한정보포털 · 국가기구와 권력구조",
+      "url": "https://nkinfo.unikorea.go.kr/nkp/pge/view.do?menuId=PO007",
+      "datedOn": "2026-08"
+    },
+    {
+      "id": "local-government-term-law",
+      "kind": "official",
+      "title": "국가법령정보센터 · 지방자치법 제108조 지방자치단체장의 임기",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?ancNo=21447&ancYd=20260305&efYd=20260701&lsiSeq=284005",
       "datedOn": "2026-07-01"
     }
   ]

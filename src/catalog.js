@@ -14,7 +14,7 @@ export function officeholdersOn(catalog, date, latest = false) {
   const sources = new Map(catalog.sources.map(source => [source.id, source]));
   const people = new Map(catalog.people.map(person => [person.id, person]));
   const resolveSources = ids => ids.map(id => sources.get(id)).filter(Boolean);
-  return catalog.offices.map(office => {
+  return catalog.offices.filter(office => !office.structureFrom || office.structureFrom <= (latest ? office.asOf ?? date : date)).map(office => {
     const lookupDate = latest ? office.asOf ?? date : date;
     const records = catalog.terms.filter(term => term.officeId === office.id
       && (term.startsOn ?? term.firstVerifiedOn) <= lookupDate
@@ -54,6 +54,7 @@ export function officeholdersOn(catalog, date, latest = false) {
     return {
       ...office,
       date: lookupDate,
+      ...(office.structureSourceIds ? { structureSources: resolveSources(office.structureSourceIds) } : {}),
       holders: records.filter(record => !record.term.electionOnly),
       electionRecords: records.filter(record => record.term.electionOnly)
     };
