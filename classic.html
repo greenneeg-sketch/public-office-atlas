@@ -494,7 +494,9 @@
 
       function officesAt(org, parentId, orgNames) {
         const list = element('ul', '', null, 'office-list');
-        const offices = directory.offices.filter(row => row.organizationId === org.id && row.parentId === parentId);
+        let offices = directory.offices.filter(row => row.organizationId === org.id && row.parentId === parentId);
+        // 해외 지도자에서는 미국은 대통령만 (내각은 백악관 메뉴에서)
+        if (scope === 'world' && org.id === 'us-government') offices = offices.filter(row => row.id === 'us-president');
         if (org.id === 'us-government') {
           const leadership = { 'us-president': 0, 'us-vice-president': 1 };
           const rank = office => leadership[office.id] ?? 2;
