@@ -5,9 +5,26 @@
 
 ## 호출 방법
 
-두 가지 경로가 같은 검색을 실행합니다.
+세 가지 경로가 같은 검색을 실행합니다. 로컬 편집기에 붙이는 에이전트는 1번이나 2번을 쓰면
+서버와 네트워크 없이 저장소의 JSON 파일만으로 조회할 수 있습니다.
 
-1. **로컬 HTTP API** — 저장소에서 `npm start`로 서버를 실행한 뒤 호출합니다.
+1. **로컬 모듈** — 저장소를 내려받은 뒤 Node.js 22 이상에서 파일 경로로 불러옵니다.
+   자료는 저장소 안의 `data/*.json`을 직접 읽습니다.
+
+   ```js
+   import { loadPeopleApi } from './public-office-atlas/src/people-api.js';
+
+   const atlas = await loadPeopleApi();
+   const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
+   ```
+
+2. **로컬 CLI** — JavaScript가 아닌 에이전트는 명령으로 호출하고 JSON을 받습니다.
+
+   ```sh
+   node scripts/people-search.js --q 국회의장 --date 2026-06-05
+   ```
+
+3. **로컬 HTTP API** — 저장소에서 `npm start`로 서버를 실행한 뒤 호출합니다.
 
    ```sh
    curl -G 'http://127.0.0.1:3000/api/v1/people' \
@@ -15,15 +32,8 @@
      --data-urlencode 'date=2026-06-05'
    ```
 
-2. **공개 JavaScript 모듈** — 서버 없이 GitHub Pages에서 모듈과 자료를 불러옵니다.
-   브라우저와 Node.js 22 이상에서 동작합니다.
-
-   ```js
-   import { loadPeopleApi } from 'https://greenneeg-sketch.github.io/public-office-atlas/src/people-api.js';
-
-   const atlas = await loadPeopleApi();
-   const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
-   ```
+같은 모듈을 GitHub Pages 주소(`https://greenneeg-sketch.github.io/public-office-atlas/src/people-api.js`)에서
+불러오면 브라우저에서도 동작하지만, 그 경우 자료를 네트워크로 받아옵니다.
 
 ## 매개변수
 

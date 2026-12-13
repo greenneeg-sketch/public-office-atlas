@@ -310,3 +310,11 @@ test('G20 leaders resolve on the latest date with photos', () => {
   assert.equal(api.search({ q: '영국 총리', date: '2026-07-19' }).data.length, 0);
   assert.equal(api.search({ q: '영국 총리', date: '2026-07-20' }).data[0].name, '앤디 번햄');
 });
+
+test('people API loads from local files without a server', async () => {
+  const { loadPeopleApi } = await import('../src/people-api.js');
+  const atlas = await loadPeopleApi();
+  const { data, meta } = atlas.search({ q: '영국 총리' });
+  assert.equal(data[0].name, '앤디 번햄');
+  assert.equal(meta.apiVersion, 'v1');
+});

@@ -54,7 +54,7 @@ GitHub Pages는 저장소 루트의 `index.html`과 상대 경로의 JSON·JavaS
 
 ## 영상편집 에이전트에서 인물 조회
 
-응답 구조, 필드 해석 규칙, 조회 패턴은 [`docs/agent-integration.md`](docs/agent-integration.md)에 정리했습니다. 응답의 `meta.apiVersion`으로 구조 버전을 확인할 수 있습니다.
+로컬 편집기에 붙이는 에이전트는 서버와 네트워크 없이 저장소의 JSON만으로 조회할 수 있습니다. Node.js 모듈(`src/people-api.js`의 `loadPeopleApi`)로 불러오거나, CLI(`node scripts/people-search.js --q 국회의장 --date 2026-06-05`)로 호출해 JSON을 받습니다. `npm start` 후 로컬 HTTP API(`GET /api/v1/people`)도 같은 검색을 실행합니다. 응답 구조, 필드 해석 규칙, 조회 패턴은 [`docs/agent-integration.md`](docs/agent-integration.md)에 정리했습니다. 응답의 `meta.apiVersion`으로 구조 버전을 확인할 수 있습니다.
 
 로컬에서 `npm start`로 서버를 실행하면 `GET /api/v1/people`을 사용할 수 있습니다.
 

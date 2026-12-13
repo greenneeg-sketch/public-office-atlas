@@ -201,11 +201,18 @@ export function createPeopleApi(catalog, roster, baseUrl) {
 
 export async function loadPeopleApi(baseUrl = root) {
   const base = new URL(baseUrl);
-  const load = async path => {
-    const response = await fetch(new URL(path, base));
-    if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + path + ' · HTTP ' + response.status);
-    return response.json();
-  };
+  const load = base.protocol === 'file:'
+    ? async path => {
+        const [{ readFile }, { fileURLToPath }] = await Promise.all([
+          import('node:fs/promises'), import('node:url')
+        ]);
+        return JSON.parse(await readFile(fileURLToPath(new URL(path, base)), 'utf8'));
+      }
+    : async path => {
+        const response = await fetch(new URL(path, base));
+        if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + path + ' · HTTP ' + response.status);
+        return response.json();
+      };
   const [catalog, roster] = await Promise.all([load('data/catalog.json'), load('data/assembly-members.json')]);
   return createPeopleApi(catalog, roster, base);
 }
