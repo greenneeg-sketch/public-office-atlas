@@ -1264,8 +1264,8 @@ async function showProvince(region) {
     return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
   }).join('');
   const shortName = n => n.replace(/^.+시(?=.+구$)/, '').replace(/(시|군|구)$/, '');
-  const labels = areas.filter(a => a.a > 3.2).map(a =>
-    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:.6px;pointer-events:none;stroke-width:.28px">${esc(shortName(a.n))}</text>`).join('');
+  const labels = areas.filter(a => a.a > 1.2).map(a =>
+    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:${((Math.max(...xs)-Math.min(...xs))/34).toFixed(2)}px;pointer-events:none;stroke-width:.3px">${esc(shortName(a.n))}</text>`).join('');
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2>
     <div class="sub">시·군·구별 여야 색상 — 파란색 민주당 우세, 빨간색 국민의힘 우세. 지역을 누르면 의원이 나옵니다</div>
