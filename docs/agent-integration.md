@@ -93,7 +93,7 @@ JavaScript 모듈에서는 같은 조건에서 `RangeError`가 발생합니다.
     "requestedDate": "2026-06-05",
     "officesAsOf": "2026-12-11", "officesDate": "2026-06-05",
     "assemblyAsOf": "2026-12-12", "assemblyDate": "2026-06-05",
-    "assemblyCoverage": "partial",
+    "assemblyCoverage": "archived",
     "assemblyVacancies": [],
     "page": 1, "limit": 20, "total": 1, "nextPage": null
   }
@@ -106,7 +106,7 @@ JavaScript 모듈에서는 같은 조건에서 `RangeError`가 발생합니다.
 
 - **인물 식별**: 이름만으로 합치지 마세요. 동명이인은 `id`와 선거구로 구별하고, 한 번 받은 ID는 이후 조회에 그대로 사용하세요. ID는 자료가 갱신돼도 유지됩니다.
 - **기준일**: `membership.date`와 `roles[].date`가 각 기록에 적용된 조회 날짜입니다. `date`를 생략하면 직책 자료와 의원 자료의 기준일이 서로 다를 수 있으니 `meta.officesDate`와 `meta.assemblyDate`를 확인하세요.
-- **명부 범위**: `meta.assemblyCoverage`가 `current`(최신 전체 명부)나 `archived`(과거 전체 명부)일 때만 "그 날짜의 전체 의원"으로 취급하세요. `partial`은 확인된 일부 이력만 있는 구간이라, 결과가 없다고 해서 그 날짜에 의원이 아니었다고 단정하면 안 됩니다.
+- **명부 범위**: `meta.assemblyCoverage`가 `current`(최신 전체 명부)나 `archived`(과거 전체 명부)일 때만 "그 날짜의 전체 의원"으로 취급하세요. `partial`은 확인된 일부 이력만 있는 구간(제22대 개원일 2024-05-30 이전 등)이라, 결과가 없다고 해서 그 날짜에 의원이 아니었다고 단정하면 안 됩니다. 2024-05-30부터 최신 기준일까지는 전체 명부(`archived` 또는 `current`)를 제공합니다.
 - **임기 경계**: `term.endsOn`은 재임 마지막 날(포함), `term.endsBefore`는 그 날짜부터 제외되는 경계입니다. `endsOn`이 `null`이고 `lastVerifiedOn`만 있으면 종료일이 미확정이라 그 날짜까지만 재임이 확인된 것입니다. `firstVerifiedOn`은 시작일이 미확정인 경우 처음 확인된 날짜입니다.
 - **검증 수준**: `roles[].verification`이 `election_only`면 선출까지만 확인된 기록입니다. 재임 중이라고 단정하지 마세요. `status`가 있으면 직무정지·권한대행 같은 상태 표시입니다.
 - **공석**: 선거구 공석은 사람이 아니므로 `data`가 아니라 `meta.assemblyVacancies`에 기간·사유·출처와 함께 나옵니다. 후임이 정해지지 않은 공석은 `endsBefore`가 `null`이고 `lastVerifiedOn`까지 공석이 확인된 것입니다.

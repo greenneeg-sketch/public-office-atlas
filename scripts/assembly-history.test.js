@@ -33,7 +33,7 @@ test('김종민 search uses the party on the selected day and keeps photo and so
   const after = search('2024-09-01');
   const archived = search('2026-11-14');
   const latest = search();
-  assert.equal(before.meta.assemblyCoverage, 'partial');
+  assert.equal(before.meta.assemblyCoverage, 'archived');
   assert.equal(before.data[0].membership.party, '새로운미래');
   assert.equal(before.data[0].membership.term.endsBefore, '2024-09-01');
   assert.equal(after.data[0].membership.party, '무소속');
@@ -293,7 +293,7 @@ test('party-change lookup follows departure, expulsion, and return dates', () =>
 test('people API reports its version for agent integrations', () => {
   const { meta } = api.search({ q: '국회의장', date: '2026-06-05' });
   assert.equal(meta.apiVersion, 'v1');
-  assert.equal(meta.assemblyCoverage, 'partial');
+  assert.equal(meta.assemblyCoverage, 'archived');
 });
 
 test('G20 leaders resolve on the latest date with photos', () => {
@@ -317,4 +317,20 @@ test('people API loads from local files without a server', async () => {
   const { data, meta } = atlas.search({ q: '영국 총리' });
   assert.equal(data[0].name, '앤디 번햄');
   assert.equal(meta.apiVersion, 'v1');
+});
+
+test('full Assembly roster reconstructs back to 2024-05-30', async () => {
+  const { loadPeopleApi } = await import('../src/people-api.js');
+  const atlas = await loadPeopleApi();
+  const counts = [['2024-05-30', 300], ['2024-12-12', 299], ['2025-06-04', 296],
+    ['2025-06-09', 298], ['2026-04-30', 286], ['2026-06-04', 300], ['2026-11-13', 299]];
+  for (const [date, total] of counts) {
+    const { meta } = atlas.search({ q: '국회의원', date, limit: 1 });
+    assert.equal(meta.assemblyCoverage, 'archived', date);
+    assert.equal(meta.total, total, date);
+  }
+  assert.equal(atlas.search({ id: 'cho-kuk', date: '2024-12-11' }).data[0].name, '조국');
+  assert.equal(atlas.search({ id: 'cho-kuk', date: '2024-12-12' }).data.length, 0);
+  assert.equal(atlas.search({ q: '백선희', date: '2024-12-13' }).data[0].name, '백선희');
+  assert.equal(atlas.search({ q: '김종민', date: '2024-08-31' }).data[0].membership.party, '새로운미래');
 });

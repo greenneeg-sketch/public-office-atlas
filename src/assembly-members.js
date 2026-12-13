@@ -100,12 +100,30 @@ export function datedMembership(snapshot, assembly, member) {
   return { record, sources: [...new Map(sources.map(source => [source.url, source])).values()] };
 }
 
+export function rosterOn(history, date) {
+  const base = history?.baseRoster;
+  if (!base || date < base.startsOn) return null;
+  const members = new Map(base.members.map(member => [member.id, { ...member }]));
+  for (const change of history.changes ?? []) {
+    if (change.startsOn > date) continue;
+    if (change.kind === 'leave') members.delete(change.memberId);
+    else if (change.kind === 'join') members.set(change.member.id, { ...change.member });
+    else if (change.kind === 'party' && members.has(change.memberId)) {
+      members.get(change.memberId).party = change.party;
+    }
+  }
+  return [...members.values()];
+}
+
 export function assemblyOn(snapshot, date, latest) {
   if (!snapshot) return { members: [], roles: [], vacancies: [] };
   const isCurrent = latest || date === snapshot.asOf;
   const selectedDate = isCurrent ? snapshot.asOf : date;
   const history = snapshot.history;
-  const archive = !isCurrent && history?.rosters.find(record => includesDate(record, selectedDate));
+  const computed = !isCurrent && rosterOn(history, selectedDate);
+  const archive = !isCurrent && (history?.rosters.find(record => includesDate(record, selectedDate))
+    ?? (computed ? { startsOn: history.baseRoster.startsOn, lastVerifiedOn: snapshot.asOf,
+        sourceIds: history.baseRoster.sourceIds, members: computed } : undefined));
   const memberships = (history?.memberships ?? []).filter(record => includesDate(record, selectedDate));
   const vacancies = (history?.vacancies ?? []).filter(record => includesDate(record, selectedDate));
   const confirmed = memberships.map(({ memberId, name, party, district }) => ({ id: memberId, name, party, district }));
