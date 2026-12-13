@@ -27,7 +27,7 @@
     background: rgba(19,46,54,.78); color: #eaf5f0; font-size: 13px; margin: 0; padding: 8px 16px;
     border-radius: 999px; backdrop-filter: blur(6px); white-space: nowrap; max-width: 94vw;
     overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-  #panel { position: fixed; z-index: 18; top: 76px; right: 14px; width: min(440px, calc(100vw - 28px));
+  #panel { position: fixed; z-index: 18; top: 76px; right: 14px; width: min(540px, calc(100vw - 28px));
     max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain;
     opacity: 0; transform: translateY(14px) scale(.985); pointer-events: none;
     transition: opacity .35s ease, transform .35s ease; scrollbar-width: thin; }
@@ -57,7 +57,7 @@
   .person img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
   .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
-  .korea-map { width: 100%; max-width: 400px; display: block; margin: 0 auto; }
+  .korea-map { width: 100%; max-width: 500px; display: block; margin: 0 auto; }
   .korea-map path, .korea-map ellipse { stroke: rgba(255,255,255,.9); stroke-width: 1.6; cursor: pointer;
     transition: filter .15s; }
   .korea-map path:hover, .korea-map ellipse:hover { filter: brightness(1.18) saturate(1.2); }
@@ -77,8 +77,10 @@
   .bldg-btn[aria-pressed="true"] { background: #075f52; color: #fff; }
   .section-title { text-align: center; color: #4d6266; font-size: 13px; font-weight: 700; margin: 18px 0 10px; }
   .tile.empty { visibility: hidden; }
-  .back { background: none; border: none; color: #075f52; font: inherit; font-weight: 700;
-    cursor: pointer; padding: 0 0 10px; }
+  .back { position: sticky; top: 0; z-index: 5; background: rgba(227,242,236,.94);
+    border: 1.5px solid #075f52; color: #075f52; font: inherit; font-weight: 700; font-size: 13.5px;
+    cursor: pointer; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px;
+    box-shadow: 0 4px 14px rgba(19,46,54,.18); }
   .detail { display: flex; gap: 16px; flex-wrap: wrap; }
   .detail img { width: 140px; height: 175px; object-fit: cover; border-radius: 12px; background: #e3f2ec; }
   .detail dl { margin: 0; font-size: 14px; line-height: 1.9; }
@@ -683,8 +685,8 @@ function showMap() {
   const svgRegions = Object.entries(SHAPES).map(([name, [d, lx, ly]]) => {
     const shape = `<path d="${d}" fill="${regionColor(name)}" data-region="${name}"><title>${name} ${counts[name] ?? 0}명</title></path>`;
     const small = ['서울','인천','세종','대전','광주','대구','울산'].includes(name);
-    return shape + `<text x="${lx}" y="${ly}" font-size="${small ? 8.5 : 11}">${name}</text>` +
-      `<text x="${lx}" y="${ly + (small ? 9 : 12)}" font-size="${small ? 8 : 10}" font-weight="500">${counts[name] ?? 0}</text>`;
+    return shape + `<text x="${lx}" y="${ly}" font-size="${small ? 10 : 13}">${name}</text>` +
+      `<text x="${lx}" y="${ly + (small ? 10.5 : 14)}" font-size="${small ? 9.5 : 12}" font-weight="500">${counts[name] ?? 0}</text>`;
   }).join('');
   const tiles = [];
   for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) {
