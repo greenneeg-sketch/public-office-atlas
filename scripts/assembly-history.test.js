@@ -289,3 +289,9 @@ test('party-change lookup follows departure, expulsion, and return dates', () =>
     assert.ok(person.photo?.imageUrl, `${name} photo ${date}`);
   }
 });
+
+test('people API reports its version for agent integrations', () => {
+  const { meta } = api.search({ q: '국회의장', date: '2026-06-05' });
+  assert.equal(meta.apiVersion, 'v1');
+  assert.equal(meta.assemblyCoverage, 'partial');
+});

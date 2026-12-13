@@ -185,6 +185,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
       return {
         data: results.slice(offset, offset + limit).map(result => result.person),
         meta: {
+          apiVersion: 'v1',
           requestedDate: date || null,
           officesAsOf: catalog.asOf, officesDate: officeDate,
           assemblyAsOf: roster?.asOf ?? null, assemblyDate: assembly.date ?? null,

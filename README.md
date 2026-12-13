@@ -54,6 +54,8 @@ GitHub Pages는 저장소 루트의 `index.html`과 상대 경로의 JSON·JavaS
 
 ## 영상편집 에이전트에서 인물 조회
 
+응답 구조, 필드 해석 규칙, 조회 패턴은 [`docs/agent-integration.md`](docs/agent-integration.md)에 정리했습니다. 응답의 `meta.apiVersion`으로 구조 버전을 확인할 수 있습니다.
+
 로컬에서 `npm start`로 서버를 실행하면 `GET /api/v1/people`을 사용할 수 있습니다.
 
 ```sh
