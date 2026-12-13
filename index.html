@@ -1339,7 +1339,9 @@ async function showProvince(region) {
   backTo = () => showProvince(region);
 }
 function showMuni(region, name) {
-  const members = membersOnDate().filter(m => regionOf(m) === region && m.district.includes(name))
+  const stem = name.replace(/(특별자치시|특별자치도|시|군|구)$/, '');
+  const members = membersOnDate().filter(m => regionOf(m) === region
+    && (m.district.includes(name) || (stem.length >= 2 && m.district.includes(stem))))
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← ${esc(region)} 지도로</button>
     <h2>${esc(region)} ${esc(name)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
