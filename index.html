@@ -149,7 +149,6 @@
   <a href="./classic.html">인물·조직도</a>
   <label style="font-size:14px;color:#4d6266">기준일 <input type="date" id="date" style="font:inherit;padding:4px 8px;border:1px solid #9fc6ba;border-radius:8px"></label>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
-  <button type="button" class="bldg-btn" id="hangang-guide">한강 다리</button>
   <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
     <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
       style="font:inherit;padding:6px 12px;border:1.5px solid #9fc6ba;border-radius:999px;min-width:150px">
@@ -1532,35 +1531,6 @@ function closePanel() {
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
   homeView();
 }
-document.querySelector('#hangang-guide').addEventListener('click', () => {
-  current = null;
-  backTo = null;
-  ring.visible = false;
-  for (const building of BUILDINGS) building.button.setAttribute('aria-pressed', 'false');
-  panel.scrollTop = 0; panel.innerHTML = `<section class="card">
-    <button class="close" data-close aria-label="닫기">✕</button>
-    <h2>한강 다리</h2>
-    <p class="sub">서쪽에서 동쪽 순으로 주요 교량의 형태를 재현했습니다.</p>
-    <ol class="bridge-guide">${bridges.map((bridge, index) => `<li><i style="background:#${bridge.color.toString(16).padStart(6, '0')}" aria-hidden="true"></i>
-      <button type="button" class="bridge-view" data-bridge="${index}">${esc(bridge.name)}</button>
-      <span>${esc(bridge.description)}</span></li>`).join('')}</ol>
-    <button type="button" class="bldg-btn" id="play-hangang" ${kaijuEvent ? 'disabled' : ''}>${kaijuEvent ? '괴수 연출 재생 중' : '괴수 연출 재생'}</button>
-    <a class="bridge-source" href="https://news.seoul.go.kr/safe/archives/29950" target="_blank" rel="noopener">서울시 교량 자료</a>
-    </section>`;
-  openPanel();
-  for (const link of panel.querySelectorAll('[data-bridge]')) {
-    link.addEventListener('click', () => {
-      const bridge = bridges[Number(link.dataset.bridge)];
-      closePanel();
-      flyTo(new THREE.Vector3(bridge.x, .55, bridge.group.position.z), 8, .86);
-    });
-  }
-  panel.querySelector('#play-hangang').addEventListener('click', () => {
-    if (kaijuEvent) return;
-    closePanel();
-    startKaiju(clock.getElapsedTime());
-  });
-});
 function executiveChart() {
   const offices = officeholdersOn(catalog, selectedDate || catalog.asOf, !selectedDate);
   const rootId = 'executive';
