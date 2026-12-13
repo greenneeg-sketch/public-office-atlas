@@ -57,12 +57,15 @@
   .person img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
   .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
-  .korea-map { width: 100%; height: min(96dvh, 1080px); display: block; margin: 0 auto; }
-  .korea-map path, .korea-map ellipse { stroke: rgba(255,255,255,.9); stroke-width: 1.6; cursor: pointer;
+  .korea-map { touch-action: none; background: linear-gradient(180deg,#dceef5,#eef6f1); border-radius: 16px; width: 100%; height: min(96dvh, 1080px); display: block; margin: 0 auto; }
+  .korea-map path, .korea-map ellipse { stroke: rgba(255,255,255,.95); stroke-width: .45; cursor: pointer;
     transition: filter .15s; }
   .korea-map path:hover, .korea-map ellipse:hover { filter: brightness(1.18) saturate(1.2); }
   .korea-map text { pointer-events: none; font-weight: 800; fill: #fff; text-anchor: middle;
     paint-order: stroke; stroke: rgba(19,46,54,.55); stroke-width: 2.6px; stroke-linejoin: round; }
+  .map-zoom-bar { display: flex; gap: 6px; justify-content: flex-end; margin: 4px 0; }
+  .map-zoom-bar button { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid #9fc6ba;
+    background: #fff; font-size: 18px; font-weight: 800; color: #075f52; cursor: pointer; }
   .legend { display: flex; gap: 14px; justify-content: center; font-size: 12.5px; color: #4d6266; margin: 8px 0 2px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .tile { border: 1.5px solid rgba(159,198,186,.9); background: rgba(227,242,236,.85); border-radius: 14px; padding: 12px 4px;
@@ -1135,7 +1138,7 @@ function showMap() {
   }
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
-    <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도">${svgRegions}</svg>
+    <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도"><g class="zoomable">${svgRegions}</g></svg>
     <div class="legend"><span><i style="background:hsl(216 72% 42%)"></i>여당(민주당) 우세</span>
     <span><i style="background:hsl(4 72% 42%)"></i>야당(국민의힘) 우세</span><span>진할수록 격차 큼</span></div>
     <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px;min-width:180px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span>${bar('비례대표')}</button></p>
@@ -1149,6 +1152,7 @@ function showMap() {
         <div class="people">${list.map(p => personCard(p, p.roles?.[0]?.title ?? '')).join('')}</div>`;
     }).join('')}</section>`;
   bindPeople(panel);
+  bindMapZoom(panel.querySelector('svg.korea-map'));
   panel.querySelectorAll('[data-region]').forEach(el =>
     el.addEventListener('click', () => el.dataset.region === '비례대표' ? showRegion(el.dataset.region) : showProvince(el.dataset.region)));
 }
@@ -1156,6 +1160,79 @@ function showMap() {
 const PROVINCE_CODE = { 서울:'11', 부산:'21', 대구:'22', 인천:'23', 광주:'24', 대전:'25', 울산:'26', 세종:'29',
   경기:'31', 강원:'32', 충북:'33', 충남:'34', 전북:'35', 전남:'36', 경북:'37', 경남:'38', 제주:'39' };
 let districtMapCache = null;
+// 지도 확대·이동 (휠/핀치/버튼/드래그)
+function bindMapZoom(svg) {
+  if (!svg) return;
+  const g = svg.querySelector('g.zoomable');
+  if (!g) return;
+  let scale = 1, tx = 0, ty = 0;
+  const apply = () => { g.setAttribute('transform', `translate(${tx} ${ty}) scale(${scale})`); };
+  const zoomAt = (cx, cy, factor) => {
+    const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
+    const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const next = Math.min(9, Math.max(1, scale * factor));
+    const ratio = next / scale;
+    tx = loc.x - (loc.x - tx) * ratio;
+    ty = loc.y - (loc.y - ty) * ratio;
+    scale = next;
+    if (scale === 1) { tx = 0; ty = 0; }
+    apply();
+  };
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+  let drag = null, pinch = null;
+  svg.addEventListener('pointerdown', e => {
+    svg.setPointerCapture(e.pointerId);
+    if (drag && drag.id !== e.pointerId) {
+      pinch = { a: drag, b: { id: e.pointerId, x: e.clientX, y: e.clientY },
+        dist: Math.hypot(e.clientX - drag.x, e.clientY - drag.y), scale };
+    } else drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx, ty, moved: false };
+  });
+  svg.addEventListener('pointermove', e => {
+    if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) {
+      const other = e.pointerId === pinch.a.id ? pinch.b : pinch.a;
+      const dist = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+      if (pinch.dist > 0) zoomAt((e.clientX + other.x) / 2, (e.clientY + other.y) / 2,
+        (pinch.scale * dist / pinch.dist) / scale);
+      return;
+    }
+    if (!drag || e.pointerId !== drag.id || scale === 1) return;
+    const rect = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const dx = (e.clientX - drag.x) / rect.width * vb.width;
+    const dy = (e.clientY - drag.y) / rect.height * vb.height;
+    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6) drag.moved = true;
+    tx = drag.tx + dx; ty = drag.ty + dy; apply();
+  });
+  const end = e => {
+    if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) pinch = null;
+    if (drag && e.pointerId === drag.id) {
+      if (drag.moved) { // 드래그 후 클릭 방지
+        svg.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); },
+          { capture: true, once: true });
+      }
+      drag = null;
+    }
+  };
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', end);
+  const wrap = svg.parentElement;
+  const bar = document.createElement('div');
+  bar.className = 'map-zoom-bar';
+  bar.innerHTML = '<button type="button" data-z="in" aria-label="지도 확대">＋</button>' +
+    '<button type="button" data-z="out" aria-label="지도 축소">－</button>' +
+    '<button type="button" data-z="reset" aria-label="지도 초기화">⟲</button>';
+  wrap.insertBefore(bar, svg);
+  bar.addEventListener('click', e => {
+    const z = e.target.dataset?.z; if (!z) return;
+    const rect = svg.getBoundingClientRect();
+    if (z === 'reset') { scale = 1; tx = 0; ty = 0; apply(); }
+    else zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, z === 'in' ? 1.45 : 1 / 1.45);
+  });
+}
+
 async function showProvince(region) {
   if (!districtMapCache) {
     try { districtMapCache = await (await fetch('./data/district-map.json', { cache: 'no-cache' })).json(); }
@@ -1186,12 +1263,13 @@ async function showProvince(region) {
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2>
     <div class="sub">시·군·구별 여야 색상 — 파란색 민주당 우세, 빨간색 국민의힘 우세. 지역을 누르면 의원이 나옵니다</div>
-    <svg class="korea-map" viewBox="${vb}" role="img" aria-label="${esc(region)} 지도">${paths}${labels}</svg>
+    <svg class="korea-map" viewBox="${vb}" role="img" aria-label="${esc(region)} 지도"><g class="zoomable">${paths}${labels}</g></svg>
     <p style="text-align:center"><button class="tile" id="all-members" style="padding:10px 22px;min-width:200px"><b>${esc(region)} 의원 전체 보기</b></button></p></section>`;
   panel.querySelector('#back').addEventListener('click', showMap);
   panel.querySelector('#all-members').addEventListener('click', () => showRegion(region));
   panel.querySelectorAll('[data-muni]').forEach(el =>
     el.addEventListener('click', () => showMuni(region, el.dataset.muni)));
+  bindMapZoom(panel.querySelector('svg.korea-map'));
   backTo = () => showProvince(region);
 }
 function showMuni(region, name) {
