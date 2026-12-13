@@ -598,10 +598,10 @@ const ufo = new THREE.Group();
   }
   const beam = new THREE.Mesh(new THREE.ConeGeometry(.85, 2.6, 24, 1, true),
     new THREE.MeshBasicMaterial({ color: 0xbff5e2, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false }));
-  beam.position.y = -1.55; ufo.add(beam);
+  beam.position.y = -1.55; beam.name = 'beam'; ufo.add(beam);
 }
 ufo.visible = false; scene.add(ufo);
-let ufoFlight = null, nextUfoAt = 6 + Math.random() * 10;
+let ufoFlight = null, nextUfoAt = 5 + Math.random() * 8;
 function updateUfo(t) {
   if (!ufoFlight && t > nextUfoAt) {
     const dir = Math.random() < .5 ? 1 : -1;
