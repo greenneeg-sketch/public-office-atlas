@@ -657,7 +657,8 @@
         date.focus();
       });
       load(catalog, maxDate);
-    } catch {
+    } catch (error) {
+      console.error('공직 명단을 불러오지 못했습니다.', error);
       status.textContent = '';
       showEmpty('명단을 불러오지 못했습니다.', '연결을 확인하고 다시 시도해 주세요.', '다시 불러오기', 'retry');
     } finally {

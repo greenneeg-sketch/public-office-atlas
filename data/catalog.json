@@ -2571,7 +2571,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-jeonnam-gwangju",
@@ -2587,7 +2588,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-busan",
@@ -2603,7 +2605,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-daegu",
@@ -2619,7 +2622,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-incheon",
@@ -2635,7 +2639,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-daejeon",
@@ -2651,7 +2656,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-ulsan",
@@ -2667,7 +2673,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-sejong",
@@ -2683,7 +2690,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-gyeonggi",
@@ -2699,7 +2707,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-gangwon",
@@ -2715,7 +2724,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-chungbuk",
@@ -2731,7 +2741,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-chungnam",
@@ -2747,7 +2758,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-jeonbuk",
@@ -2763,7 +2775,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-gyeongbuk",
@@ -2779,7 +2792,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-gyeongnam",
@@ -2795,7 +2809,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "local-governor-jeju",
@@ -2811,7 +2826,8 @@
       "structureSourceIds": [
         "governors-election-2026",
         "local-government-term-law"
-      ]
+      ],
+      "parentId": null
     },
     {
       "id": "nk-party-general-secretary",
