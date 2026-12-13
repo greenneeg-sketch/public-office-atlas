@@ -13004,6 +13004,12 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000042248.jpg",
+    "sourceId": "kp-person-7-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
    }
   },
   {
@@ -13083,7 +13089,13 @@
    "name": "안금철",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000020536.jpg",
+    "sourceId": "kp-person-12-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-13",
@@ -13268,6 +13280,12 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000036936.jpg",
+    "sourceId": "kp-person-18-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
    }
   },
   {
@@ -13313,6 +13331,12 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000042249.jpg",
+    "sourceId": "kp-person-20-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
    }
   },
   {
@@ -13333,7 +13357,13 @@
    "name": "주철규",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000024148.jpg",
+    "sourceId": "kp-person-22-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-23",
@@ -13434,6 +13464,12 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000036429.jpg",
+    "sourceId": "kp-person-26-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
    }
   },
   {
@@ -13667,14 +13703,26 @@
    "name": "김유일",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000004828.jpg",
+    "sourceId": "kp-person-extra-10-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-11",
    "name": "리영철",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000001125.jpg",
+    "sourceId": "kp-person-extra-11-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-12",
@@ -13707,14 +13755,26 @@
    "name": "리상도",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000015558.jpg",
+    "sourceId": "kp-person-extra-14-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-15",
    "name": "권성환",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049930.jpg",
+    "sourceId": "kp-person-extra-15-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-16",
@@ -13757,6 +13817,12 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000047803.jpg",
+    "sourceId": "kp-person-extra-18-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
    }
   },
   {
@@ -13791,6 +13857,12 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049875.jpg",
+    "sourceId": "kp-person-extra-20-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
    }
   },
   {
@@ -13798,7 +13870,13 @@
    "name": "서종진",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049871.jpg",
+    "sourceId": "kp-person-extra-21-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-22",
@@ -13812,14 +13890,26 @@
    "name": "리용근",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049984.jpg",
+    "sourceId": "kp-person-extra-23-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-24",
    "name": "김철범",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049918.jpg",
+    "sourceId": "kp-person-extra-24-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-25",
@@ -13852,14 +13942,26 @@
    "name": "진금송",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049876.jpg",
+    "sourceId": "kp-person-extra-27-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-28",
    "name": "윤정호",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000009608.jpg",
+    "sourceId": "kp-person-extra-28-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-29",
@@ -13933,7 +14035,13 @@
    "name": "김광진",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000909.jpg",
+    "sourceId": "kp-person-extra-34-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-35",
@@ -13947,7 +14055,13 @@
    "name": "김두원",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000006624.jpg",
+    "sourceId": "kp-person-extra-36-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-37",
@@ -25881,6 +25995,101 @@
    "id": "kp-person-extra-41-photo",
    "title": "북한정보포털 · 인물 사진 원문",
    "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49900"
+  },
+  {
+   "id": "kp-person-7-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=42248"
+  },
+  {
+   "id": "kp-person-12-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=20536"
+  },
+  {
+   "id": "kp-person-18-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=36936"
+  },
+  {
+   "id": "kp-person-20-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=42249"
+  },
+  {
+   "id": "kp-person-22-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=24148"
+  },
+  {
+   "id": "kp-person-26-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=36429"
+  },
+  {
+   "id": "kp-person-extra-10-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=4828"
+  },
+  {
+   "id": "kp-person-extra-11-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=1125"
+  },
+  {
+   "id": "kp-person-extra-14-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=15558"
+  },
+  {
+   "id": "kp-person-extra-15-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49930"
+  },
+  {
+   "id": "kp-person-extra-18-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=47803"
+  },
+  {
+   "id": "kp-person-extra-20-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49875"
+  },
+  {
+   "id": "kp-person-extra-21-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49871"
+  },
+  {
+   "id": "kp-person-extra-23-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49984"
+  },
+  {
+   "id": "kp-person-extra-24-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49918"
+  },
+  {
+   "id": "kp-person-extra-27-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49876"
+  },
+  {
+   "id": "kp-person-extra-28-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=9608"
+  },
+  {
+   "id": "kp-person-extra-34-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=909"
+  },
+  {
+   "id": "kp-person-extra-36-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=6624"
   }
  ]
 }
