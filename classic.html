@@ -510,7 +510,7 @@
           const box = element('div', '', item, 'office');
           element('strong', office.title, box, 'office-title');
           if (!people.length && !children.children.length) {
-            element('p', '이 날짜에 확인된 인물 자료 없음', box, 'muted');
+            element('p', office.vacant ? '공석' : '이 날짜에 확인된 인물 자료 없음', box, office.vacant ? 'muted term-alert' : 'muted');
             for (const source of office.structureSources ?? []) {
               const link = element('a', '직책 근거 · ' + source.title, box, 'org-link');
               link.href = source.url;
