@@ -42,6 +42,12 @@
   .tile:hover, .tile:focus-visible { background: #075f52; color: #fff; outline: none; }
   .tile b { display: block; font-size: 15px; }
   .tile span { font-size: 12px; opacity: .85; }
+  .tile .bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 7px; background: #fff; }
+  .tile .bar i { display: block; height: 100%; }
+  .bldg-btn { font: inherit; font-size: 13px; font-weight: 700; color: #075f52; background: #fff;
+    border: 1.5px solid #075f52; border-radius: 999px; padding: 5px 13px; cursor: pointer; }
+  .bldg-btn[aria-pressed="true"] { background: #075f52; color: #fff; }
+  .section-title { text-align: center; color: #4d6266; font-size: 13px; font-weight: 700; margin: 18px 0 10px; }
   .tile.empty { visibility: hidden; }
   .back { background: none; border: none; color: #075f52; font: inherit; font-weight: 700;
     cursor: pointer; padding: 0 0 10px; }
@@ -62,6 +68,8 @@
   <h1>공직 인물 지도</h1>
   <p>3D 프로토타입 · 건물을 클릭해 보세요</p>
   <a href="./">기존 화면으로</a>
+  <label style="font-size:14px;color:#4d6266">기준일 <input type="date" id="date" style="font:inherit;padding:4px 8px;border:1px solid #9fc6ba;border-radius:8px"></label>
+  <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
 </header>
 <div id="scene" aria-label="청와대, 국회의사당, 대법원, 헌법재판소 3D 건물"></div>
 <p id="hint">드래그하면 돌아가고, 건물을 클릭하면 조직도와 인물이 열립니다. 국회의사당은 지도부터 열려요.</p>
@@ -70,15 +78,19 @@
 <script type="module">
 import * as THREE from 'three';
 import { loadPeopleApi } from './src/people-api.js';
+import { rosterOn } from './src/assembly-members.js';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -7.5, query: '대통령', org: '행정부',
-    roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리', '외교부 장관', '행정안전부 장관'] },
+    roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리'],
+    sections: [{ title: '장관', query: '장관', limit: 24 }] },
   { id: 'assembly', name: '국회의사당', sub: '입법부', x: -2.5, query: '국회의장', org: '국회' },
   { id: 'supreme', name: '대법원', sub: '사법부', x: 2.5, query: '대법원장 권한대행', org: '대법원',
-    roles: ['대법원장 권한대행', '법원행정처장'] },
+    roles: ['대법원장 권한대행', '법원행정처장'],
+    sections: [{ title: '대법관', query: '대법관', limit: 14 }] },
   { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.5, query: '헌법재판소장', org: '헌법재판소',
-    roles: ['헌법재판소장'] }
+    roles: ['헌법재판소장'],
+    sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] }
 ];
 const REGIONS = [ // [이름, 열, 행]
   ['강원', 3, 0], ['인천', 0, 1], ['서울', 1, 1], ['경기', 2, 1],
@@ -156,6 +168,20 @@ function constitutionalCourt() {
 }
 const builders = { bluehouse: blueHouse, assembly: assemblyHall, supreme: supremeCourt, constitutional: constitutionalCourt };
 
+function tree(x, z, s = 1) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, .5, 8), mat(0x8a6a4a));
+  trunk.position.y = .25; g.add(trunk);
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(.42, 1.1, 10), mat(0x3e7d5b));
+  crown.position.y = 1.05; g.add(crown);
+  g.position.set(x, 0, z); g.scale.setScalar(s); return g;
+}
+for (const [x, z, s] of [[-11,-2,1.2],[-5.2,-2.6,1],[-.2,-3,1.3],[4.8,-2.6,1],[10.8,-2,1.2],
+  [-10.6,2.4,.9],[-4.9,2.8,1.1],[.1,3,.9],[5.1,2.8,1.1],[10.6,2.4,.9],[-7.5,-3.4,.8],[7.5,-3.4,.8]])
+  scene.add(tree(x, z, s));
+const ring = new THREE.Mesh(new THREE.RingGeometry(2.95, 3.25, 48),
+  new THREE.MeshBasicMaterial({ color: 0x075f52, side: THREE.DoubleSide }));
+ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; scene.add(ring);
 const ground = new THREE.Mesh(new THREE.CircleGeometry(15, 48), mat(0xbcd9c9));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; scene.add(ground);
 const pickables = [], labels = [];
@@ -213,6 +239,15 @@ const clock = new THREE.Clock();
 
 const atlas = await loadPeopleApi(new URL('./', location.href));
 const roster = await (await fetch('./data/assembly-members.json')).json();
+let selectedDate = '';
+const dateInput = document.querySelector('#date');
+dateInput.addEventListener('change', () => {
+  selectedDate = dateInput.value;
+  if (current) selectBuilding(current, false);
+});
+const searchOpts = extra => selectedDate ? { ...extra, date: selectedDate } : extra;
+const membersOnDate = () => selectedDate
+  ? (rosterOn(roster.history, selectedDate) ?? roster.members) : roster.members;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const regionOf = m => m.district.startsWith('세종') ? '세종' : m.district.split(/\s+/)[0];
 
@@ -226,7 +261,7 @@ function bindPeople(scope) {
     el.addEventListener('click', () => showPerson(el.dataset.person)));
 }
 function showPerson(id) {
-  const { data } = atlas.search({ id });
+  const { data } = atlas.search(searchOpts({ id }));
   const p = data[0]; if (!p) return;
   const role = p.roles?.[0], mem = p.membership;
   const title = role ? `${role.organization} ${role.title}` : mem ? `${mem.district} · ${mem.party}` : '';
@@ -243,34 +278,59 @@ function showPerson(id) {
         <dt>자세히</dt><dd><a href="./?q=${encodeURIComponent(p.name)}">기존 화면에서 보기</a></dd>
       </dl></div>
     </div></section>`;
-  panel.querySelector('#back').addEventListener('click', () => selectBuilding(current, false));
+  panel.querySelector('#back').addEventListener('click', () => backTo ? backTo() : selectBuilding(current, false));
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-let current = null;
+let current = null, backTo = null;
+const buttonsEl = document.querySelector('#building-buttons');
+for (const b of BUILDINGS) {
+  const btn = document.createElement('button');
+  btn.className = 'bldg-btn'; btn.textContent = b.name; btn.setAttribute('aria-pressed', 'false');
+  btn.addEventListener('click', () => selectBuilding(b));
+  b.button = btn; buttonsEl.append(btn);
+}
 function selectBuilding(b, moveCamera = true) {
-  current = b;
+  current = b; backTo = null;
+  ring.visible = true; ring.position.x = b.x;
+  for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', String(x === b));
   if (moveCamera) { camTarget.set(b.x, 1.4, 0); camPos.set(b.x * .55, 4.6, 13); }
   if (b.id === 'assembly') return showMap();
-  const people = (b.roles ?? [b.query]).flatMap(q => atlas.search(typeof q === 'string' ? { q, limit: 1 } : { id: q.id }).data);
+  const people = (b.roles ?? [b.query]).flatMap(q => atlas.search(searchOpts(typeof q === 'string' ? { q, limit: 1 } : { id: q.id })).data);
   panel.innerHTML = `<section class="card"><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
-    <div class="people">${people.map((p, i) => personCard(p, typeof b.roles?.[i] === 'string' ? b.roles[i] : b.roles?.[i]?.label ?? '')).join('')}</div></div></section>`;
+    <div class="people">${people.map((p, i) => personCard(p, typeof b.roles?.[i] === 'string' ? b.roles[i] : b.roles?.[i]?.label ?? '')).join('')}</div></div>
+    ${(b.sections ?? []).map(sec => {
+      const list = atlas.search(searchOpts({ q: sec.query, limit: sec.limit })).data
+        .filter(p => !people.some(x => x.id === p.id));
+      return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
+        <div class="people">${list.map(p => personCard(p, p.roles?.[0]?.title ?? '')).join('')}</div>`;
+    }).join('')}</section>`;
   bindPeople(panel);
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function showMap() {
   const counts = {};
-  for (const m of roster.members) counts[regionOf(m)] = (counts[regionOf(m)] ?? 0) + 1;
+  const members = membersOnDate();
+  for (const m of members) counts[regionOf(m)] = (counts[regionOf(m)] ?? 0) + 1;
+  const partyColors = { '더불어민주당': '#2e6fd8', '국민의힘': '#d83a34', '조국혁신당': '#1b3a6b',
+    '진보당': '#e6002d', '개혁신당': '#f26522', '기본소득당': '#00b2a9', '사회민주당': '#f5a800', '무소속': '#9aa5a1' };
+  const bar = region => {
+    const byParty = {};
+    for (const m of members) if (regionOf(m) === region) byParty[m.party] = (byParty[m.party] ?? 0) + 1;
+    const total = Object.values(byParty).reduce((a, b) => a + b, 0) || 1;
+    return '<span class="bar">' + Object.entries(byParty).sort((a, b) => b[1] - a[1])
+      .map(([p, n]) => `<i style="width:${n / total * 100}%;background:${partyColors[p] ?? '#c9d4cf'}" title="${p} ${n}명"></i>`).join('') + '</span>';
+  };
   const tiles = [];
   for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) {
     const r = REGIONS.find(([, c, rw]) => c === col && rw === row);
-    tiles.push(r ? `<button class="tile" data-region="${r[0]}"><b>${r[0]}</b><span>${counts[r[0]] ?? 0}명</span></button>`
+    tiles.push(r ? `<button class="tile" data-region="${r[0]}"><b>${r[0]}</b><span>${counts[r[0]] ?? 0}명</span>${bar(r[0])}</button>`
       : '<div class="tile empty"></div>');
   }
   panel.innerHTML = `<section class="card"><h2>국회의사당</h2>
-    <div class="sub">지역별 국회의원 수 · 전체 ${roster.members.length}명 (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
+    <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
     <div class="map">${tiles.join('')}</div>
     <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span></button></p></section>`;
   panel.querySelectorAll('[data-region]').forEach(el =>
@@ -278,14 +338,15 @@ function showMap() {
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function showRegion(region) {
-  const members = roster.members.filter(m => regionOf(m) === region)
+  const members = membersOnDate().filter(m => regionOf(m) === region)
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
   panel.innerHTML = `<section class="card"><button class="back" id="back">← 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
     <div class="people">${members.map(m => personCard(
-      { id: m.id, name: m.name, photo: { imageUrl: m.photoUrl } },
+      { id: m.id, name: m.name, photo: { imageUrl: m.photoUrl ?? roster.members.find(x => x.id === m.id)?.photoUrl } },
       `${m.district} · ${m.party}`)).join('')}</div></section>`;
   panel.querySelector('#back').addEventListener('click', showMap);
+  backTo = () => showRegion(region);
   bindPeople(panel);
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
