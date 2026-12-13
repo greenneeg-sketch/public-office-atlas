@@ -91,6 +91,9 @@
   .detail dt { float: left; clear: left; width: 76px; color: #4d6266; }
   .detail dd { margin-left: 84px; }
   .detail a { color: #075f52; }
+  .editing-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .editing-actions button { padding: 10px 14px; }
+  #editing-status { width: 100%; font-size: 14px; }
   @media (max-width: 560px) { .map { gap: 5px; } .tile b { font-size: 13px; } }
 </style>
 <script type="importmap">
@@ -120,6 +123,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadPeopleApi } from './src/people-api.js';
 import { rosterOn } from './src/assembly-members.js';
+import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, query: '대통령', org: '행정부',
@@ -1087,7 +1091,14 @@ function showPerson(id) {
   const role = p.roles?.[0], mem = p.membership;
   const title = role ? `${role.organization} ${role.title}` : mem ? `${mem.district} · ${mem.party}` : '';
   const term = role?.term ?? mem?.term;
-  const src = (role?.sources ?? mem?.sources ?? [])[0];
+  const sourceList = [...new Map([...(role?.sources ?? []), ...(mem?.sources ?? []),
+    ...(p.photo?.sources ?? [])].map(source => [source.url, source])).values()];
+  const classicParams = new URLSearchParams({ q: p.name });
+  if (selectedDate) classicParams.set('date', selectedDate);
+  const record = createEditingRecord(atlas, {
+    id: p.id, ...(selectedDate ? { date: selectedDate } : {}),
+    ...(role?.id ? { officeId: role.id } : {})
+  });
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
     <div class="detail">
       ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진">` : ''}
@@ -1096,10 +1107,33 @@ function showPerson(id) {
         ${term?.startsOn ? `<dt>임기 시작</dt><dd>${esc(term.startsOn)}</dd>` : ''}
         ${(p.roles ?? []).length > 1 ? `<dt>직책</dt><dd>${p.roles.map(r => esc(r.organization + ' ' + r.title)).join('<br>')}</dd>` : ''}
         ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}
-        ${src ? `<dt>근거</dt><dd><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a></dd>` : ''}
-        <dt>자세히</dt><dd><a href="./?q=${encodeURIComponent(p.name)}">기존 화면에서 보기</a></dd>
+        ${p.photo ? `<dt>촬영일</dt><dd>${esc(p.photo.capturedOn ?? '미확인')} · 인물 참고 사진</dd>` : ''}
+        ${sourceList.length ? `<dt>근거</dt><dd>${sourceList.map(source => `<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a>`).join('<br>')}</dd>` : ''}
+        <dt>자세히</dt><dd><a href="./classic.html?${esc(classicParams)}">기존 화면에서 보기</a></dd>
       </dl></div>
-    </div></section>`;
+    </div>
+    ${record ? '<div class="editing-actions"><button class="tile" id="copy-editing">편집 메모 복사</button><button class="tile" id="save-editing">편집 자료 JSON 저장</button><p id="editing-status" role="status"></p></div>' : ''}
+    </section>`;
+  if (record) {
+    const status = panel.querySelector('#editing-status');
+    panel.querySelector('#copy-editing').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editingMemo(record));
+        status.textContent = '편집 메모를 복사했습니다.';
+      } catch {
+        status.textContent = '복사 권한을 확인하거나 JSON 저장을 이용해 주세요.';
+      }
+    });
+    panel.querySelector('#save-editing').addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2) + '\n'], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = editingFilename(record);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = '편집 자료 저장을 요청했습니다.';
+    });
+  }
   panel.querySelector('#back').addEventListener('click', () => backTo ? backTo() : selectBuilding(current, false));
 }
 
