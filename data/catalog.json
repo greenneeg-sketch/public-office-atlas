@@ -225,6 +225,125 @@
       "kind": "ministry",
       "name": "기획예산처",
       "parentId": "executive"
+    },
+    {
+      "id": "ar-government",
+      "country": "AR",
+      "kind": "executive",
+      "name": "아르헨티나",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "au-government",
+      "country": "AU",
+      "kind": "executive",
+      "name": "호주",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "br-government",
+      "country": "BR",
+      "kind": "executive",
+      "name": "브라질",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "ca-government",
+      "country": "CA",
+      "kind": "executive",
+      "name": "캐나다",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "fr-government",
+      "country": "FR",
+      "kind": "executive",
+      "name": "프랑스",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "de-government",
+      "country": "DE",
+      "kind": "executive",
+      "name": "독일",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "in-government",
+      "country": "IN",
+      "kind": "executive",
+      "name": "인도",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "id-government",
+      "country": "ID",
+      "kind": "executive",
+      "name": "인도네시아",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "it-government",
+      "country": "IT",
+      "kind": "executive",
+      "name": "이탈리아",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "mx-government",
+      "country": "MX",
+      "kind": "executive",
+      "name": "멕시코",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "ru-government",
+      "country": "RU",
+      "kind": "executive",
+      "name": "러시아",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "sa-government",
+      "country": "SA",
+      "kind": "executive",
+      "name": "사우디아라비아",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "za-government",
+      "country": "ZA",
+      "kind": "executive",
+      "name": "남아프리카공화국",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "tr-government",
+      "country": "TR",
+      "kind": "executive",
+      "name": "튀르키예",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "gb-government",
+      "country": "GB",
+      "kind": "executive",
+      "name": "영국",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "eu-institutions",
+      "country": "EU",
+      "kind": "executive",
+      "name": "유럽연합",
+      "parentId": "world-leaders"
+    },
+    {
+      "id": "au-commission",
+      "country": "AU",
+      "kind": "executive",
+      "name": "아프리카연합",
+      "parentId": "world-leaders"
     }
   ],
   "offices": [
@@ -713,6 +832,194 @@
       "title": "기획예산처 장관",
       "parentId": null,
       "aliases": []
+    },
+    {
+      "id": "ar-president",
+      "organizationId": "ar-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "아르헨티나 대통령",
+        "Presidente de la Nación"
+      ]
+    },
+    {
+      "id": "au-prime-minister",
+      "organizationId": "au-government",
+      "title": "총리",
+      "parentId": null,
+      "aliases": [
+        "호주 총리",
+        "Prime Minister of Australia"
+      ]
+    },
+    {
+      "id": "br-president",
+      "organizationId": "br-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "브라질 대통령",
+        "Presidente da República"
+      ]
+    },
+    {
+      "id": "ca-prime-minister",
+      "organizationId": "ca-government",
+      "title": "총리",
+      "parentId": null,
+      "aliases": [
+        "캐나다 총리",
+        "Prime Minister of Canada"
+      ]
+    },
+    {
+      "id": "fr-president",
+      "organizationId": "fr-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "프랑스 대통령",
+        "Président de la République française"
+      ]
+    },
+    {
+      "id": "de-chancellor",
+      "organizationId": "de-government",
+      "title": "연방총리",
+      "parentId": null,
+      "aliases": [
+        "독일 총리",
+        "독일 연방총리",
+        "Bundeskanzler",
+        "Federal Chancellor"
+      ]
+    },
+    {
+      "id": "in-prime-minister",
+      "organizationId": "in-government",
+      "title": "총리",
+      "parentId": null,
+      "aliases": [
+        "인도 총리",
+        "Prime Minister of India"
+      ]
+    },
+    {
+      "id": "id-president",
+      "organizationId": "id-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "인도네시아 대통령",
+        "Presiden Republik Indonesia"
+      ]
+    },
+    {
+      "id": "it-prime-minister",
+      "organizationId": "it-government",
+      "title": "총리",
+      "parentId": null,
+      "aliases": [
+        "이탈리아 총리",
+        "Presidente del Consiglio dei ministri"
+      ]
+    },
+    {
+      "id": "mx-president",
+      "organizationId": "mx-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "멕시코 대통령",
+        "Presidenta de México"
+      ]
+    },
+    {
+      "id": "ru-president",
+      "organizationId": "ru-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "러시아 대통령",
+        "President of the Russian Federation"
+      ]
+    },
+    {
+      "id": "sa-prime-minister",
+      "organizationId": "sa-government",
+      "title": "왕세자 겸 총리",
+      "parentId": null,
+      "aliases": [
+        "사우디 총리",
+        "사우디아라비아 총리",
+        "Crown Prince and Prime Minister"
+      ]
+    },
+    {
+      "id": "za-president",
+      "organizationId": "za-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "남아공 대통령",
+        "남아프리카공화국 대통령",
+        "President of South Africa"
+      ]
+    },
+    {
+      "id": "tr-president",
+      "organizationId": "tr-government",
+      "title": "대통령",
+      "parentId": null,
+      "aliases": [
+        "튀르키예 대통령",
+        "터키 대통령",
+        "President of Türkiye"
+      ]
+    },
+    {
+      "id": "gb-prime-minister",
+      "organizationId": "gb-government",
+      "title": "총리",
+      "parentId": null,
+      "aliases": [
+        "영국 총리",
+        "Prime Minister of the United Kingdom"
+      ]
+    },
+    {
+      "id": "eu-council-president",
+      "organizationId": "eu-institutions",
+      "title": "유럽이사회 의장",
+      "parentId": null,
+      "aliases": [
+        "EU 정상회의 의장",
+        "유럽이사회 상임의장",
+        "President of the European Council"
+      ]
+    },
+    {
+      "id": "eu-commission-president",
+      "organizationId": "eu-institutions",
+      "title": "유럽집행위원장",
+      "parentId": null,
+      "aliases": [
+        "EU 집행위원장",
+        "유럽위원회 위원장",
+        "President of the European Commission"
+      ]
+    },
+    {
+      "id": "au-commission-chair",
+      "organizationId": "au-commission",
+      "title": "집행위원장",
+      "parentId": null,
+      "aliases": [
+        "아프리카연합 집행위원장",
+        "AU 집행위원장",
+        "Chairperson of the African Union Commission"
+      ]
     }
   ],
   "people": [
@@ -1841,6 +2148,395 @@
       "relatedSourceIds": [],
       "profileUrl": "https://www.mpb.go.kr/web/main/main",
       "assemblyMemberId": "m106"
+    },
+    {
+      "id": "javier-milei",
+      "name": "하비에르 밀레이",
+      "nativeName": "Javier Gerardo Milei",
+      "aliases": [
+        "Javier Milei",
+        "Milei",
+        "밀레이"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Retrato_oficial_del_Presidente_Javier_Milei.png",
+        "sourceId": "javier-milei-photo",
+        "credit": "아르헨티나 정부 · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "relatedSourceIds": [
+        "javier-milei-december"
+      ],
+      "profileUrl": "https://www.argentina.gob.ar/presidencia"
+    },
+    {
+      "id": "anthony-albanese",
+      "name": "앤서니 앨버니지",
+      "nativeName": "Anthony Norman Albanese",
+      "aliases": [
+        "Anthony Albanese",
+        "Albanese",
+        "앨버니지"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Anthony_Albanese_portrait_%28re-crop%29.jpg",
+        "sourceId": "anthony-albanese-photo",
+        "credit": "호주 정부 · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "capturedOn": "2022-02-28"
+      },
+      "relatedSourceIds": [
+        "anthony-albanese-december"
+      ],
+      "profileUrl": "https://www.pm.gov.au/your-ministry"
+    },
+    {
+      "id": "lula-da-silva",
+      "name": "루이스 이나시우 룰라 다 시우바",
+      "nativeName": "Luiz Inácio Lula da Silva",
+      "aliases": [
+        "Lula",
+        "룰라"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%282023%E2%80%932027%29.jpg",
+        "sourceId": "lula-da-silva-photo",
+        "credit": "Ricardo Stuckert/PR · 위키미디어 공용",
+        "rights": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "capturedOn": "2023-02-01"
+      },
+      "relatedSourceIds": [
+        "lula-da-silva-december"
+      ],
+      "profileUrl": "https://www.gov.br/planalto/en/composition/biography-president-of-the-republic"
+    },
+    {
+      "id": "mark-carney",
+      "name": "마크 카니",
+      "nativeName": "Mark Joseph Carney",
+      "aliases": [
+        "Mark Carney",
+        "Carney",
+        "카니"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Mark_Carney_Argentina_v_Spain_19_July_2026-303_%283x4_close_up_cropped%29.jpg",
+        "sourceId": "mark-carney-photo",
+        "credit": "Bryan Berlin (WikiPortraits) · 위키미디어 공용",
+        "rights": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "capturedOn": "2026-07-19"
+      },
+      "relatedSourceIds": [
+        "mark-carney-december"
+      ],
+      "profileUrl": "https://www.pm.gc.ca/en/about"
+    },
+    {
+      "id": "emmanuel-macron",
+      "name": "에마뉘엘 마크롱",
+      "nativeName": "Emmanuel Jean-Michel Frédéric Macron",
+      "aliases": [
+        "Emmanuel Macron",
+        "Macron",
+        "마크롱"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Emmanuel_Macron_portrait_%28cropped%29.jpg",
+        "sourceId": "emmanuel-macron-photo",
+        "credit": "Nebojša Tejić / STA · 위키미디어 공용",
+        "rights": "퍼블릭 도메인",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "capturedOn": "2025-10-21"
+      },
+      "relatedSourceIds": [
+        "emmanuel-macron-december"
+      ],
+      "profileUrl": "https://www.elysee.fr/emmanuel-macron"
+    },
+    {
+      "id": "friedrich-merz",
+      "name": "프리드리히 메르츠",
+      "nativeName": "Friedrich Merz",
+      "aliases": [
+        "Merz",
+        "메르츠"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Friedrich_Merz_May_2025.jpg",
+        "sourceId": "friedrich-merz-photo",
+        "credit": "Sandro Halank · 위키미디어 공용",
+        "rights": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "capturedOn": "2025-05-05"
+      },
+      "relatedSourceIds": [
+        "friedrich-merz-december"
+      ],
+      "profileUrl": "https://www.bundeskanzler.de/bk-en/friedrich-merz"
+    },
+    {
+      "id": "narendra-modi",
+      "name": "나렌드라 모디",
+      "nativeName": "Narendra Damodardas Modi",
+      "aliases": [
+        "Narendra Modi",
+        "Modi",
+        "모디"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Narendra_Modi_2025_%28cropped%29.jpg",
+        "sourceId": "narendra-modi-photo",
+        "credit": "Daniel Torok · 미국 백악관 · 위키미디어 공용",
+        "rights": "미국 연방정부 저작물 · 미국에서 퍼블릭 도메인",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/",
+        "capturedOn": "2025-02-13"
+      },
+      "relatedSourceIds": [
+        "narendra-modi-december"
+      ],
+      "profileUrl": "https://www.pmindia.gov.in/en/"
+    },
+    {
+      "id": "prabowo-subianto",
+      "name": "프라보워 수비안토",
+      "nativeName": "Prabowo Subianto Djojohadikusumo",
+      "aliases": [
+        "Prabowo Subianto",
+        "Prabowo",
+        "프라보워"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Prabowo_Subianto_2024_official_portrait.jpg",
+        "sourceId": "prabowo-subianto-photo",
+        "credit": "Darwis Triadi · 인도네시아 국가사무부 · 위키미디어 공용",
+        "rights": "퍼블릭 도메인",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg"
+      },
+      "relatedSourceIds": [
+        "prabowo-subianto-december"
+      ],
+      "profileUrl": "https://www.presidenri.go.id"
+    },
+    {
+      "id": "giorgia-meloni",
+      "name": "조르자 멜로니",
+      "nativeName": "Giorgia Meloni",
+      "aliases": [
+        "Meloni",
+        "멜로니"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Giorgia_Meloni_Official_2024_%28cropped%29.jpg",
+        "sourceId": "giorgia-meloni-photo",
+        "credit": "이탈리아 정부 · 위키미디어 공용",
+        "rights": "CC BY 3.0 IT",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/it/deed.en"
+      },
+      "relatedSourceIds": [
+        "giorgia-meloni-december"
+      ],
+      "profileUrl": "https://www.governo.it/en/president"
+    },
+    {
+      "id": "claudia-sheinbaum",
+      "name": "클라우디아 셰인바움",
+      "nativeName": "Claudia Sheinbaum Pardo",
+      "aliases": [
+        "Claudia Sheinbaum",
+        "Sheinbaum",
+        "셰인바움"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Claudia_Sheinbaum_%282025%29_%28cropped%29.jpg",
+        "sourceId": "claudia-sheinbaum-photo",
+        "credit": "Eneas · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "capturedOn": "2025-08-14"
+      },
+      "relatedSourceIds": [
+        "claudia-sheinbaum-december"
+      ],
+      "profileUrl": "https://www.gob.mx/presidencia"
+    },
+    {
+      "id": "vladimir-putin",
+      "name": "블라디미르 푸틴",
+      "nativeName": "Владимир Владимирович Путин",
+      "aliases": [
+        "Vladimir Putin",
+        "Putin",
+        "푸틴"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Vladimir_Putin_%282026_02_23%29_%28cropped%29.jpg",
+        "sourceId": "vladimir-putin-photo",
+        "credit": "Kremlin.ru · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "capturedOn": "2026-02-23"
+      },
+      "relatedSourceIds": [
+        "vladimir-putin-december"
+      ],
+      "profileUrl": "http://en.kremlin.ru/catalog/persons/54/biography"
+    },
+    {
+      "id": "mohammed-bin-salman",
+      "name": "무함마드 빈 살만",
+      "nativeName": "Mohammed bin Salman bin Abdulaziz Al Saud",
+      "aliases": [
+        "Mohammed bin Salman",
+        "MbS",
+        "빈 살만"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D8%B3%D9%84%D9%85%D8%A7%D9%86_%D8%A8%D9%86_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2_%D8%A2%D9%84_%D8%B3%D8%B9%D9%88%D8%AF_%28%D9%85%D9%82%D8%B5%D9%88%D8%B5%D8%A9%29.jpg",
+        "sourceId": "mohammed-bin-salman-photo",
+        "credit": "Saudi Press Agency · 위키미디어 공용",
+        "rights": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "capturedOn": "2016-06-01"
+      },
+      "relatedSourceIds": [
+        "mohammed-bin-salman-december"
+      ]
+    },
+    {
+      "id": "cyril-ramaphosa",
+      "name": "시릴 라마포사",
+      "nativeName": "Matamela Cyril Ramaphosa",
+      "aliases": [
+        "Cyril Ramaphosa",
+        "Ramaphosa",
+        "라마포사"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/President_of_South_Africa_Cyril_Ramaphosa_%283x4_cropped%29.jpg",
+        "sourceId": "cyril-ramaphosa-photo",
+        "credit": "미국 백악관 · 위키미디어 공용",
+        "rights": "퍼블릭 도메인",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:President_of_South_Africa_Cyril_Ramaphosa_(3x4_cropped).jpg",
+        "capturedOn": "2025-05-21"
+      },
+      "relatedSourceIds": [
+        "cyril-ramaphosa-december"
+      ],
+      "profileUrl": "https://www.thepresidency.gov.za/node/197"
+    },
+    {
+      "id": "recep-tayyip-erdogan",
+      "name": "레제프 타이이프 에르도안",
+      "nativeName": "Recep Tayyip Erdoğan",
+      "aliases": [
+        "Erdogan",
+        "Erdoğan",
+        "에르도안"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Turkish_President_Recep_Tayyip_Erdo%C4%9Fan_in_January_2024_%28cropped%29.jpg",
+        "sourceId": "recep-tayyip-erdogan-photo",
+        "credit": "Rory Arnold / 영국 총리실 · 위키미디어 공용",
+        "rights": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "capturedOn": "2024-01-26"
+      },
+      "relatedSourceIds": [
+        "recep-tayyip-erdogan-december"
+      ]
+    },
+    {
+      "id": "andy-burnham",
+      "name": "앤디 번햄",
+      "nativeName": "Andrew Murray Burnham",
+      "aliases": [
+        "Andy Burnham",
+        "Burnham",
+        "번햄",
+        "버넘"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Prime_Minister_Andy_Burnham_portrait.jpg",
+        "sourceId": "andy-burnham-photo",
+        "credit": "Alecsandra Dragoi / 영국 총리실 · 위키미디어 공용",
+        "rights": "OGL v3.0",
+        "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "capturedOn": "2026-07-22"
+      },
+      "relatedSourceIds": [
+        "andy-burnham-december"
+      ],
+      "profileUrl": "https://www.gov.uk/government/people/andy-burnham"
+    },
+    {
+      "id": "antonio-costa",
+      "name": "안토니우 코스타",
+      "nativeName": "António Luís Santos da Costa",
+      "aliases": [
+        "António Costa",
+        "Antonio Costa",
+        "코스타"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Antonio_Costa_Portrait_2024_%28cropped%29.jpg",
+        "sourceId": "antonio-costa-photo",
+        "credit": "Frédéric Sierakowski · 유럽이사회 © European Union · 위키미디어 공용",
+        "rights": "유럽연합 재사용 조건",
+        "licenseUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011D0833",
+        "capturedOn": "2024-10-07"
+      },
+      "relatedSourceIds": [
+        "antonio-costa-december"
+      ],
+      "profileUrl": "https://www.consilium.europa.eu/en/european-council/president/role/"
+    },
+    {
+      "id": "ursula-von-der-leyen",
+      "name": "우르줄라 폰데어라이엔",
+      "nativeName": "Ursula Gertrud von der Leyen",
+      "aliases": [
+        "Ursula von der Leyen",
+        "von der Leyen",
+        "폰데어라이엔"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Ursula_von_der_Leyen_2024.jpg",
+        "sourceId": "ursula-von-der-leyen-photo",
+        "credit": "Benjamin Brolet / 유럽국민당 · 위키미디어 공용",
+        "rights": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "capturedOn": "2024-03-27"
+      },
+      "relatedSourceIds": [
+        "ursula-von-der-leyen-december"
+      ],
+      "profileUrl": "https://commission.europa.eu/about/organisation/president_en"
+    },
+    {
+      "id": "mahmoud-ali-youssouf",
+      "name": "마흐무드 알리 유수프",
+      "nativeName": "Mahmoud Ali Youssouf",
+      "aliases": [
+        "Mahamoud Ali Youssouf",
+        "Youssouf",
+        "유수프"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/2_February_2026%2C_Addis_Ababa%2C_Ethiopia_-_Foreign_Secretary_Yvette_Cooper_meets_Chairperson_of_the_African_Union_Commission%2C_Mahmoud_Ali_Youssouf_-_3.jpg",
+        "sourceId": "mahmoud-ali-youssouf-photo",
+        "credit": "Russell Watkins / 영국 외무부 · 위키미디어 공용",
+        "rights": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "capturedOn": "2026-02-02"
+      },
+      "relatedSourceIds": [
+        "mahmoud-ali-youssouf-december"
+      ],
+      "profileUrl": "https://au.int/en/cpauc6"
     }
   ],
   "terms": [
@@ -3227,6 +3923,250 @@
         "ministry-cabinet-crosscheck"
       ],
       "firstVerifiedOn": "2026-03-25"
+    },
+    {
+      "officeId": "ar-president",
+      "personId": "javier-milei",
+      "startsOn": "2023-12-10",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "javier-milei-term"
+      ],
+      "verificationSourceIds": [
+        "javier-milei-december"
+      ]
+    },
+    {
+      "officeId": "au-prime-minister",
+      "personId": "anthony-albanese",
+      "startsOn": "2022-05-23",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "anthony-albanese-term"
+      ],
+      "verificationSourceIds": [
+        "anthony-albanese-december"
+      ],
+      "label": "2025년 총선 재선 · 연속 재임"
+    },
+    {
+      "officeId": "br-president",
+      "personId": "lula-da-silva",
+      "startsOn": "2023-01-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "lula-da-silva-term"
+      ],
+      "verificationSourceIds": [
+        "lula-da-silva-december"
+      ],
+      "label": "2026년 대선 4선 확정 · 새 임기 2027-01-05 시작"
+    },
+    {
+      "officeId": "ca-prime-minister",
+      "personId": "mark-carney",
+      "startsOn": "2025-03-14",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "mark-carney-term"
+      ],
+      "verificationSourceIds": [
+        "mark-carney-december"
+      ]
+    },
+    {
+      "officeId": "fr-president",
+      "personId": "emmanuel-macron",
+      "startsOn": "2017-05-14",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "emmanuel-macron-term"
+      ],
+      "verificationSourceIds": [
+        "emmanuel-macron-december"
+      ],
+      "label": "2022년 재선 · 연속 재임"
+    },
+    {
+      "officeId": "de-chancellor",
+      "personId": "friedrich-merz",
+      "startsOn": "2025-05-06",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "friedrich-merz-term"
+      ],
+      "verificationSourceIds": [
+        "friedrich-merz-december"
+      ]
+    },
+    {
+      "officeId": "in-prime-minister",
+      "personId": "narendra-modi",
+      "startsOn": "2024-06-09",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "narendra-modi-term"
+      ],
+      "verificationSourceIds": [
+        "narendra-modi-december"
+      ],
+      "label": "2014년부터 연속 재임 · 3기"
+    },
+    {
+      "officeId": "id-president",
+      "personId": "prabowo-subianto",
+      "startsOn": "2024-10-20",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "prabowo-subianto-term"
+      ],
+      "verificationSourceIds": [
+        "prabowo-subianto-december"
+      ]
+    },
+    {
+      "officeId": "it-prime-minister",
+      "personId": "giorgia-meloni",
+      "startsOn": "2022-10-22",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "giorgia-meloni-term"
+      ],
+      "verificationSourceIds": [
+        "giorgia-meloni-december"
+      ]
+    },
+    {
+      "officeId": "mx-president",
+      "personId": "claudia-sheinbaum",
+      "startsOn": "2024-10-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "claudia-sheinbaum-term"
+      ],
+      "verificationSourceIds": [
+        "claudia-sheinbaum-december"
+      ]
+    },
+    {
+      "officeId": "ru-president",
+      "personId": "vladimir-putin",
+      "startsOn": "2024-05-07",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "vladimir-putin-term"
+      ],
+      "verificationSourceIds": [
+        "vladimir-putin-december"
+      ],
+      "label": "2012년부터 연속 재임 · 5기"
+    },
+    {
+      "officeId": "sa-prime-minister",
+      "personId": "mohammed-bin-salman",
+      "startsOn": "2022-09-27",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "mohammed-bin-salman-term"
+      ],
+      "verificationSourceIds": [
+        "mohammed-bin-salman-december"
+      ],
+      "label": "국가원수는 살만 국왕"
+    },
+    {
+      "officeId": "za-president",
+      "personId": "cyril-ramaphosa",
+      "startsOn": "2024-06-19",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "cyril-ramaphosa-term"
+      ],
+      "verificationSourceIds": [
+        "cyril-ramaphosa-december"
+      ],
+      "label": "2018년부터 연속 재임"
+    },
+    {
+      "officeId": "tr-president",
+      "personId": "recep-tayyip-erdogan",
+      "startsOn": "2023-06-03",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "recep-tayyip-erdogan-term"
+      ],
+      "verificationSourceIds": [
+        "recep-tayyip-erdogan-december"
+      ],
+      "label": "2014년부터 연속 재임"
+    },
+    {
+      "officeId": "gb-prime-minister",
+      "personId": "andy-burnham",
+      "startsOn": "2026-07-20",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "andy-burnham-term"
+      ],
+      "verificationSourceIds": [
+        "andy-burnham-december"
+      ],
+      "label": "키어 스타머 사임 후 취임"
+    },
+    {
+      "officeId": "eu-council-president",
+      "personId": "antonio-costa",
+      "startsOn": "2024-12-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "antonio-costa-term"
+      ],
+      "verificationSourceIds": [
+        "antonio-costa-december"
+      ]
+    },
+    {
+      "officeId": "eu-commission-president",
+      "personId": "ursula-von-der-leyen",
+      "startsOn": "2024-12-01",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "ursula-von-der-leyen-term"
+      ],
+      "verificationSourceIds": [
+        "ursula-von-der-leyen-december"
+      ],
+      "label": "2019년부터 연속 재임 · 2기"
+    },
+    {
+      "officeId": "au-commission-chair",
+      "personId": "mahmoud-ali-youssouf",
+      "startsOn": "2025-03-13",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "mahmoud-ali-youssouf-term"
+      ],
+      "verificationSourceIds": [
+        "mahmoud-ali-youssouf-december"
+      ]
     }
   ],
   "sources": [
@@ -4558,6 +5498,321 @@
       "url": "https://www.moj.go.kr/bbs/moj/182/503045/download.do#page=1",
       "kind": "official",
       "datedOn": "2026-12-10"
+    },
+    {
+      "id": "javier-milei-term",
+      "title": "신화통신 · 하비에르 밀레이 아르헨티나 대통령 취임",
+      "url": "https://english.news.cn/20231211/fbb053d019cb4fe892fb746da14e1ed4/c.html",
+      "datedOn": "2023-12-10"
+    },
+    {
+      "id": "javier-milei-december",
+      "title": "아르헨티나 정부 · 밀레이 대통령 공식 행사",
+      "url": "https://www.argentina.gob.ar/noticias/el-presidente-javier-milei-y-la-ministra-sandra-pettovello-inauguraron-un-nuevo-centro-de",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "javier-milei-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Retrato_oficial_del_Presidente_Javier_Milei.png"
+    },
+    {
+      "id": "anthony-albanese-term",
+      "title": "호주 총리내각부 · 앨버니지 총리 임명장",
+      "url": "https://www.pmc.gov.au/sites/default/files/resource/download/instruments-appointment-2022-05-23.pdf",
+      "datedOn": "2022-05-23"
+    },
+    {
+      "id": "anthony-albanese-december",
+      "title": "Reuters · 앨버니지 총리 AI 기업 CEO 회동",
+      "url": "https://www.channelnewsasia.com/business/australia-pm-meet-ai-ceos-cyberattacks-threatens-economy-6708931",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "anthony-albanese-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Anthony_Albanese_portrait_(re-crop).jpg",
+      "datedOn": "2022-02-28"
+    },
+    {
+      "id": "lula-da-silva-term",
+      "title": "The Hindu · 룰라 브라질 대통령 취임",
+      "url": "https://www.thehindu.com/news/international/brazil-president-lula-inaguration-january-1-2023/article66327945.ece",
+      "datedOn": "2023-01-01"
+    },
+    {
+      "id": "lula-da-silva-december",
+      "title": "브라질 대통령실 · 대통령 취임식 취재 안내",
+      "url": "https://www.gov.br/planalto/en/latest-news/2026/12/press-accreditation-for-the-presidential-inauguration-in-brasilia",
+      "datedOn": "2026-12-07"
+    },
+    {
+      "id": "lula-da-silva-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_(2023%E2%80%932027).jpg",
+      "datedOn": "2023-02-01"
+    },
+    {
+      "id": "mark-carney-term",
+      "title": "캐나다 총리실 · 카니 내각 취임 선서",
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2025/03/14/swearing-30th-canadian-ministry",
+      "datedOn": "2025-03-14"
+    },
+    {
+      "id": "mark-carney-december",
+      "title": "캐나다 총리실 · 카니 총리 공식 발표",
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/09/prime-minister-carney-welcome-prime-minister-singapore-lawrence-wong",
+      "datedOn": "2026-12-09"
+    },
+    {
+      "id": "mark-carney-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Mark_Carney_Argentina_v_Spain_19_July_2026-303_(3x4_close_up_cropped).jpg",
+      "datedOn": "2026-07-19"
+    },
+    {
+      "id": "emmanuel-macron-term",
+      "title": "엘리제궁 · 마크롱 대통령 약력",
+      "url": "https://www.elysee.fr/en/emmanuel-macron"
+    },
+    {
+      "id": "emmanuel-macron-december",
+      "title": "엘리제궁 · 마크롱 대통령 해외영토 방문 일정",
+      "url": "https://www.elysee.fr/emmanuel-macron/deplacement-en-outre-mer",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "emmanuel-macron-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_portrait_(cropped).jpg",
+      "datedOn": "2025-10-21"
+    },
+    {
+      "id": "friedrich-merz-term",
+      "title": "독일 연방총리실 · 메르츠 연방총리 약력",
+      "url": "https://www.bundeskanzler.de/bk-en/federal-chancellery/federal-chancellors-since-1949/friedrich-merz"
+    },
+    {
+      "id": "friedrich-merz-december",
+      "title": "독일 연방총리실 · 메르츠 총리 의회 질의응답",
+      "url": "https://www.bundeskanzler.de/bk-en/news/government-question-time-fc-2464502",
+      "datedOn": "2026-12-09"
+    },
+    {
+      "id": "friedrich-merz-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedrich_Merz_May_2025.jpg",
+      "datedOn": "2025-05-05"
+    },
+    {
+      "id": "narendra-modi-term",
+      "title": "나렌드라 모디 총리 임기",
+      "url": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    },
+    {
+      "id": "narendra-modi-december",
+      "title": "인도 총리실 · 모디 총리 순방 공식 발표",
+      "url": "https://www.pmindia.gov.in/en/news_updates/visit-of-pm-to-the-czech-republic-canada-the-united-states-of-america-and-belgium-10-17-december-2026/",
+      "datedOn": "2026-12-10"
+    },
+    {
+      "id": "narendra-modi-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_2025_(cropped).jpg",
+      "datedOn": "2025-02-13"
+    },
+    {
+      "id": "prabowo-subianto-term",
+      "title": "프라보워 수비안토 대통령 취임식",
+      "url": "https://en.wikipedia.org/wiki/Inauguration_of_Prabowo_Subianto",
+      "datedOn": "2024-10-20"
+    },
+    {
+      "id": "prabowo-subianto-december",
+      "title": "인도네시아 내각사무처 · 프라보워 대통령 연설문",
+      "url": "https://setkab.go.id/en/remarks-of-president-of-the-republic-of-indonesia-on-the-new-asia-forum-2026-held-at-the-mulia-hotel-nusa-dua-bali-province-on-thursday-december-3-2026/",
+      "datedOn": "2026-12-03"
+    },
+    {
+      "id": "prabowo-subianto-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg"
+    },
+    {
+      "id": "giorgia-meloni-term",
+      "title": "이탈리아 정부 · 멜로니 총리 공식 페이지",
+      "url": "https://www.governo.it/en/president"
+    },
+    {
+      "id": "giorgia-meloni-december",
+      "title": "Anadolu · 멜로니 총리 EU 예산 발언",
+      "url": "https://www.aa.com.tr/en/world/italian-premier-says-eu-budget-proposal-unacceptable-agreement-still-far-off/4154081",
+      "datedOn": "2026-12-10"
+    },
+    {
+      "id": "giorgia-meloni-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Giorgia_Meloni_Official_2024_(cropped).jpg"
+    },
+    {
+      "id": "claudia-sheinbaum-term",
+      "title": "신화통신 · 셰인바움 멕시코 대통령 취임",
+      "url": "https://english.news.cn/northamerica/20241002/39f2ee8a941c4c099615b6567e89c7cb/c.html",
+      "datedOn": "2024-10-01"
+    },
+    {
+      "id": "claudia-sheinbaum-december",
+      "title": "멕시코 대통령실 · 셰인바움 대통령 기자회견 속기록",
+      "url": "https://www.gob.mx/presidencia/es/articulos/version-estenografica-conferencia-de-prensa-de-la-presidenta-claudia-sheinbaum-pardo-del-11-de-diciembre-de-2026?idiom=es",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "claudia-sheinbaum-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Claudia_Sheinbaum_(2025)_(cropped).jpg",
+      "datedOn": "2025-08-14"
+    },
+    {
+      "id": "vladimir-putin-term",
+      "title": "Interfax · 푸틴 대통령 취임식",
+      "url": "https://interfax.com/newsroom/top-stories/102063/",
+      "datedOn": "2024-05-07"
+    },
+    {
+      "id": "vladimir-putin-december",
+      "title": "AP · 푸틴 대통령 연말 기자회견",
+      "url": "https://www.wcmu.org/national-world-news/2026-12-10/putin-boasts-about-russias-position-in-ukraine-nuclear-arsenal-in-year-end-news-conference",
+      "datedOn": "2026-12-10"
+    },
+    {
+      "id": "vladimir-putin-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2026_02_23)_(cropped).jpg",
+      "datedOn": "2026-02-23"
+    },
+    {
+      "id": "mohammed-bin-salman-term",
+      "title": "Al Jazeera · 무함마드 빈 살만 총리 임명",
+      "url": "https://www.aljazeera.com/news/2022/9/27/saudis-crown-prince-mohammed-bin-salman-appointed-prime-minister",
+      "datedOn": "2022-09-27"
+    },
+    {
+      "id": "mohammed-bin-salman-december",
+      "title": "SPA · 무함마드 빈 살만 왕세자 공식 보도",
+      "url": "https://www.spa.gov.sa/en/N2745849",
+      "datedOn": "2026-12-08"
+    },
+    {
+      "id": "mohammed-bin-salman-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D8%B3%D9%84%D9%85%D8%A7%D9%86_%D8%A8%D9%86_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2_%D8%A2%D9%84_%D8%B3%D8%B9%D9%88%D8%AF_(%D9%85%D9%82%D8%B5%D9%88%D8%B5%D8%A9).jpg",
+      "datedOn": "2016-06-01"
+    },
+    {
+      "id": "cyril-ramaphosa-term",
+      "title": "SAnews · 라마포사 대통령 취임 선서",
+      "url": "https://www.sanews.gov.za/node/69367",
+      "datedOn": "2024-06-19"
+    },
+    {
+      "id": "cyril-ramaphosa-december",
+      "title": "남아프리카공화국 정부 · 라마포사 대통령 행사",
+      "url": "https://www.gov.za/news/media-advisories/government-activities/president-cyril-ramaphosa-commemorates-30th-anniversary",
+      "datedOn": "2026-12-10"
+    },
+    {
+      "id": "cyril-ramaphosa-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:President_of_South_Africa_Cyril_Ramaphosa_(3x4_cropped).jpg",
+      "datedOn": "2025-05-21"
+    },
+    {
+      "id": "recep-tayyip-erdogan-term",
+      "title": "Al Jazeera · 에르도안 대통령 취임 선서",
+      "url": "https://www.aljazeera.com/news/2023/6/3/turkeys-erdogan-to-be-sworn-in-as-president-to-name-new-cabinet",
+      "datedOn": "2023-06-03"
+    },
+    {
+      "id": "recep-tayyip-erdogan-december",
+      "title": "Anadolu · 에르도안 대통령 사우디 왕세자 통화",
+      "url": "https://www.aa.com.tr/en/turkiye/turkish-president-saudi-crown-prince-discuss-bilateral-ties-regional-developments-in-phone-call/4156895",
+      "datedOn": "2026-12-12"
+    },
+    {
+      "id": "recep-tayyip-erdogan-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Turkish_President_Recep_Tayyip_Erdo%C4%9Fan_in_January_2024_(cropped).jpg",
+      "datedOn": "2024-01-26"
+    },
+    {
+      "id": "andy-burnham-term",
+      "title": "영국 정부 · 총리 공식 페이지",
+      "url": "https://www.gov.uk/government/ministers/prime-minister"
+    },
+    {
+      "id": "andy-burnham-december",
+      "title": "Reuters · 번햄 총리 G20 참석",
+      "url": "https://www.reuters.com/world/europe/britains-burnham-heads-g20-with-ambitious-ai-aims-2026-12-13/",
+      "datedOn": "2026-12-13"
+    },
+    {
+      "id": "andy-burnham-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Andy_Burnham_portrait.jpg",
+      "datedOn": "2026-07-22"
+    },
+    {
+      "id": "antonio-costa-term",
+      "title": "유럽이사회 · 의장 역할과 임기",
+      "url": "https://www.consilium.europa.eu/en/european-council/president/role/"
+    },
+    {
+      "id": "antonio-costa-december",
+      "title": "유럽이사회 · 의장 대변인 성명",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/17-18-december-european-council-statement-by-the-spokesperson-for-the-president-of-the-european-council/",
+      "datedOn": "2026-12-10"
+    },
+    {
+      "id": "antonio-costa-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonio_Costa_Portrait_2024_(cropped).jpg",
+      "datedOn": "2024-10-07"
+    },
+    {
+      "id": "ursula-von-der-leyen-term",
+      "title": "EUR-Lex · 유럽집행위원장 임명 결정 2024/2997",
+      "url": "https://eur-lex.europa.eu/eli/dec/2024/2997/oj/eng",
+      "datedOn": "2024-12-01"
+    },
+    {
+      "id": "ursula-von-der-leyen-december",
+      "title": "유럽집행위원회 · 위원장 공식 페이지",
+      "url": "https://commission.europa.eu/about/organisation/president_en",
+      "datedOn": "2026-12-11"
+    },
+    {
+      "id": "ursula-von-der-leyen-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_2024.jpg",
+      "datedOn": "2024-03-27"
+    },
+    {
+      "id": "mahmoud-ali-youssouf-term",
+      "title": "아프리카연합 · 새 집행부 취임 공식 발표",
+      "url": "https://au.int/en/pressreleases/20250313/new-senior-leadership-african-union-commission-assumes-office",
+      "datedOn": "2025-03-13"
+    },
+    {
+      "id": "mahmoud-ali-youssouf-december",
+      "title": "아프리카연합 · 영국-AUC 고위급 대화 공동성명",
+      "url": "https://au.int/en/pressreleases/20261207/uk-and-auc-high-level-dialogue-2026-joint-statement",
+      "datedOn": "2026-12-07"
+    },
+    {
+      "id": "mahmoud-ali-youssouf-photo",
+      "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+      "url": "https://commons.wikimedia.org/wiki/File:2_February_2026,_Addis_Ababa,_Ethiopia_-_Foreign_Secretary_Yvette_Cooper_meets_Chairperson_of_the_African_Union_Commission,_Mahmoud_Ali_Youssouf_-_3.jpg",
+      "datedOn": "2026-02-02"
     }
   ]
 }

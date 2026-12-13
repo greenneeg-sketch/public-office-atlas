@@ -295,3 +295,18 @@ test('people API reports its version for agent integrations', () => {
   assert.equal(meta.apiVersion, 'v1');
   assert.equal(meta.assemblyCoverage, 'partial');
 });
+
+test('G20 leaders resolve on the latest date with photos', () => {
+  const cases = [
+    ['영국 총리', '앤디 번햄'], ['독일 연방총리', '프리드리히 메르츠'],
+    ['인도 총리', '나렌드라 모디'], ['유럽집행위원장', '우르줄라 폰데어라이엔'],
+    ['아프리카연합 집행위원장', '마흐무드 알리 유수프'], ['브라질 대통령', '루이스 이나시우 룰라 다 시우바']
+  ];
+  for (const [q, name] of cases) {
+    const { data } = api.search({ q });
+    assert.equal(data[0]?.name, name, q);
+    assert.ok(data[0].photo?.imageUrl, q + ' photo');
+  }
+  assert.equal(api.search({ q: '영국 총리', date: '2026-07-19' }).data.length, 0);
+  assert.equal(api.search({ q: '영국 총리', date: '2026-07-20' }).data[0].name, '앤디 번햄');
+});
