@@ -1164,11 +1164,13 @@ function showMap() {
     return dem >= ppp ? `hsl(216 72% ${light}%)` : `hsl(4 72% ${light}%)`;
   };
   const svgLabels = [];
-  const svgRegions = Object.entries(SHAPES).map(([name, [d, lx, ly]]) => {
+  const svgRegions = Object.entries(SHAPES).map(([name, [d, lx0, ly0]]) => { let lx = lx0, ly = ly0;
     const shape = `<path d="${d}" fill="${regionColor(name)}" data-region="${name}"><title>${name} ${counts[name] ?? 0}명</title></path>`;
     const small = ['서울','인천','세종','대전','광주','대구','울산','부산'].includes(name);
+    if (name === '경기') { lx += 14; ly -= 4; }
+    if (name === '충남') { lx -= 6; ly += 10; }
     if (small) {
-      const off = { '세종': [-11, 0], '대전': [10, 2], '서울': [0, -1], '부산': [6, 4] }[name] ?? [0, 0];
+      const off = { '세종': [-13, -6], '대전': [11, 3], '서울': [-4, 0], '부산': [6, 4] }[name] ?? [0, 0];
       svgLabels.push(`<text x="${lx + off[0]}" y="${ly + off[1]}" font-size="8.6" font-weight="800">${name} ${counts[name] ?? 0}</text>`); return shape;
     }
     svgLabels.push(`<text x="${lx}" y="${ly}" font-size="7.6">${name}</text>` +
