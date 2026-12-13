@@ -346,71 +346,66 @@ function door(group, w, h, y, z, color = 0x5a3a28) {
 }
 
 
+
 function blueHouse() {
-  // 실제 본관: 2층 본채 + 좌우 단층 별채(세종실·충무실), 청기와 팔작지붕, 앞 현관채
+  // 사진 기준: 낮고 넓은 청기와 팔작지붕, 밝은 석벽, 흰 기둥 현관 포치, 좌우 낮은 별채
   const g = new THREE.Group();
-  g.add(box(6.4, .3, 3.4, 0xcfc8b4, 0, .15, -.2));              // 넓은 기단
-  balustrade(g, 6.2, .3, 1.42, 0xd8d2c2);                       // 돌란대 난간
-  // 본채 2층
-  g.add(texturedBox(3.9, 1.9, 2.1, texWall, 0, 1.25, -.35));
-  columns(g, 9, 3.55, 1.9, .72, 0x7a5a40);                      // 목재 기둥(단청에 빨강 없음)
-  glassWindow(g, 8, 2, 3.2, .95, .78, .72, .3, .52);            // 문살 창호 2층
-  g.add(texturedBox(4.05, .22, 2.3, texDancheong, 0, 2.3, -.35));
-  const r = tiledRoof(4.9, 3.1, 1.55, 0x1d6f8e, 0x155a74, texBlueTile);
-  r.position.set(0, 3.18, -.35); g.add(r);
-  for (const sx of [-1.28, 1.28]) {                              // 취두
-    const ch = box(.16, .42, .2, 0x155a74, sx, 4.05, -.35); ch.rotation.z = sx > 0 ? -.35 : .35; g.add(ch);
+  g.add(box(7.2, .26, 3.6, 0xd8d2c2, 0, .13, -.2));
+  g.add(texturedBox(4.6, 1.55, 2.3, texStone, 0, 1.04, -.45));   // 본채(낮은 2층)
+  glassWindow(g, 9, 2, 3.9, .72, .62, .72, .3, .44);
+  g.add(box(4.85, .3, 2.55, 0xe9e2d2, 0, 1.95, -.45));           // 공포층(밝은 회백)
+  for (let i = 0; i < 13; i++)                                   // 공포 살대
+    g.add(box(.09, .3, .09, 0xcfc8b4, -2.16 + i * .36, 1.95, .85));
+  const r = tiledRoof(5.9, 3.5, 1.05, 0x2a7d8c, 0x1d5f6e, texBlueTile);
+  r.position.set(0, 2.62, -.45); g.add(r);
+  for (const sx of [-1.55, 1.55]) {
+    const ch = box(.15, .36, .18, 0x1d5f6e, sx, 3.22, -.45); ch.rotation.z = sx > 0 ? -.3 : .3; g.add(ch);
   }
-  // 좌우 단층 별채
-  for (const sx of [-2.85, 2.85]) {
-    g.add(texturedBox(1.7, 1.05, 1.7, texWall, sx, .83, -.1));
-    columns(g, 4, 1.35, 1.05, .78, 0x7a5a40);
-    glassWindow(g, 3, 1, 1.1, .88, 0, .78, .28, .55);
-    const sr = tiledRoof(2.15, 2.15, .85, 0x1d6f8e, 0x155a74, texBlueTile);
-    sr.position.set(sx, 1.78, -.1); g.add(sr);
+  for (const sx of [-3.15, 3.15]) {                              // 좌우 별채(단층, 낮게)
+    g.add(texturedBox(1.6, .85, 1.7, texStone, sx, .68, -.25));
+    glassWindow(g, 3, 1, 1.05, .72, 0, .62, .26, .45);
+    const sr = tiledRoof(2.05, 2.15, .62, 0x2a7d8c, 0x1d5f6e, texBlueTile);
+    sr.position.set(sx, 1.42, -.25); g.add(sr);
   }
-  // 현관채(솟을대문) — 본채 앞 중앙, 낮은 지붕
-  g.add(texturedBox(1.15, .95, .8, texWall, 0, .78, 1.15));
-  door(g, .6, .8, .7, 1.57, 0x4a3423);
-  const hr = tiledRoof(1.55, 1.25, .6, 0x1d6f8e, 0x155a74, texBlueTile);
-  hr.position.set(0, 1.55, 1.15); g.add(hr);
-  stairs(g, 1.6, 3, 1.75);
-  hedge(g, 3.2, -2.2, 2.35); hedge(g, 3.2, 2.2, 2.35);          // 잔디마당 반송 자리
-  stoneLantern(g, -3.4, 2.2); stoneLantern(g, 3.4, 2.2);
-  flag(g, 0, 3.95, -.35);
+  // 현관 포치: 흰 기둥 + 작은 청기와 지붕 (사진의 핵심)
+  g.add(box(1.9, .18, 1.15, 0xe9e2d2, 0, .35, 1.05));
+  columns(g, 4, 1.45, 1.25, 1.5, 0xf5f1e6);
+  door(g, .72, 1.0, .85, .78, 0x4a3a2a);
+  g.add(box(2.05, .16, 1.3, 0xe9e2d2, 0, 1.66, 1.05));
+  const hr = tiledRoof(2.35, 1.6, .55, 0x2a7d8c, 0x1d5f6e, texBlueTile);
+  hr.position.set(0, 2.0, 1.05); g.add(hr);
+  stairs(g, 1.9, 3, 1.8);
+  hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.5);
+  stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
+  flag(g, 0, 3.1, -.45);
   return g;
 }
+
 function assemblyHall() {
+  // 사진 기준: 넓은 평지붕 슬래브, 전면 전체 높이 열주 24개, 중앙 뒤 낮은 녹색 돔
   const g = new THREE.Group();
-  g.add(box(4.9, .3, 2.7, 0xcfc4a8, 0, .15));                 // 기단
-  g.add(texturedBox(4.3, 1.55, 2.1, texStone, 0, 1.07));              // 본체
-  columns(g, 11, 4.0, 1.55, 1.08);                             // 열주
-  glassWindow(g, 9, 1, 3.6, 1.1, 0, 1.06, .24, .9);
-  pediment(g, 3.6, .62, 2.15, 1.18);
-  balustrade(g, 4.3, 2.16, 1.16);
-  door(g, .7, .95, .78, 1.1, 0x4a4234);
-  hedge(g, 3.4, -1.9, 2.0); hedge(g, 3.4, 1.9, 2.0);
-  g.add(box(4.6, .3, 2.45, 0xd9cfb6, 0, 2.0));                // 엔타블러처
-  g.add(box(3.4, .22, 1.9, 0xe2d8c0, 0, 2.26));
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.12, .6, 28), mat(0xe9e2d2));
-  drum.position.y = 2.66; g.add(drum);
-  for (let i = 0; i < 14; i++) {                               // 드럼 창
-    const a = i / 14 * Math.PI * 2;
-    const win = box(.14, .34, .05, 0x46606e, Math.sin(a) * 1.04, 2.66, Math.cos(a) * 1.04);
-    win.rotation.y = a; g.add(win);
+  g.add(box(6.6, .28, 3.2, 0xcfc4a8, 0, .14));
+  g.add(texturedBox(5.9, 1.9, 2.5, texStone, 0, 1.23, -.15));    // 본체 5층 창 격자
+  glassWindow(g, 11, 4, 5.0, .62, .44, 1.12, .3, .32);
+  g.add(box(1.15, 1.7, .1, 0x8a6a4a, 0, 1.15, 1.13));            // 중앙 갈색 패널
+  columns(g, 13, 5.9, 2.15, 1.32, 0xf0ead8);                     // 전면 열주(실제 24개 전면 배치)
+  g.add(box(6.7, .34, 3.3, 0xe6dec9, 0, 2.62, -.05));            // 평지붕 슬래브(넓은 처마)
+  g.add(box(6.85, .1, 3.45, 0xd9cfb6, 0, 2.83, -.05));
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.35, .34, 28), mat(0xe9e2d2));
+  drum.position.set(0, 3.02, -.35); g.add(drum);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1.28, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0x6fae9c, roughness: .5, metalness: .2 }));
+  dome.scale.y = .72; dome.position.set(0, 3.18, -.35); g.add(dome);   // 낮고 넓은 돔
+  for (let i = 0; i < 18; i++) {
+    const a = i / 18 * Math.PI * 2;
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(1.29, .016, 6, 24, Math.PI / 2), mat(0x548a78));
+    rib.scale.y = .72; rib.position.set(0, 3.18, -.35); rib.rotation.y = a; g.add(rib);
   }
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(1.02, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: 0x3f8f7a, roughness: .45, metalness: .25 }));
-  dome.position.y = 2.96; g.add(dome);
-  for (let i = 0; i < 16; i++) {                               // 돔 리브
-    const a = i / 16 * Math.PI * 2;
-    const rib = new THREE.Mesh(new THREE.TorusGeometry(1.03, .018, 6, 24, Math.PI / 2), mat(0x2f7260));
-    rib.position.y = 2.96; rib.rotation.y = a; g.add(rib);
-  }
-  const finial = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .42, 8), mat(0xc9a227));
-  finial.position.y = 4.15; g.add(finial);
-  stairs(g, 2.4, 3, 1.25);
-  flag(g, -2.0, .3, 1.5); flag(g, 2.0, .3, 1.5);
+  const finial = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .5, 8), mat(0xc9a227));
+  finial.position.set(0, 4.28, -.35); g.add(finial);
+  stairs(g, 3.0, 3, 1.55);
+  hedge(g, 4.2, -2.4, 2.4); hedge(g, 4.2, 2.4, 2.4);
+  flag(g, -3.1, .28, 1.8); flag(g, 3.1, .28, 1.8);
   return g;
 }
 function supremeCourt() {
@@ -441,6 +436,9 @@ function constitutionalCourt() {
   const g = new THREE.Group();
   g.add(box(5.2, .34, 3.1, 0xb9b2a0, 0, .17));                   // 기단부
   g.add(texturedBox(4.5, 2.5, 2.4, texStone, 0, 1.59));          // 중앙부 석조
+  const rotunda = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, 2.5, 24),
+    new THREE.MeshStandardMaterial({ map: texStone, roughness: .85 }));
+  rotunda.position.set(0, 1.59, .95); g.add(rotunda);            // 중앙 원형 로툰다
   for (let i = 0; i < 4; i++)                                    // 층 구분 수평띠
     g.add(box(4.62, .07, 2.52, 0xcabfa4, 0, .78 + i * .6, 0));
   glassWindow(g, 9, 4, 3.9, .72, .6, 1.22, .24, .42);            // 수직창 격자
@@ -457,8 +455,8 @@ function constitutionalCourt() {
   const drum = new THREE.Mesh(new THREE.CylinderGeometry(.78, .88, .42, 24), mat(0xe9e2d2));
   drum.position.y = 3.35; g.add(drum);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(.8, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: 0x7d8b84, roughness: .5, metalness: .3 }));
-  dome.position.y = 3.56; g.add(dome);
+    new THREE.MeshStandardMaterial({ color: 0xa89a80, roughness: .55, metalness: .2 }));
+  dome.scale.y = .8; dome.position.y = 3.56; g.add(dome);
   const finial = new THREE.Mesh(new THREE.CylinderGeometry(.025, .045, .4, 8), mat(0xc9a227));
   finial.position.y = 4.5; g.add(finial);
   balustrade(g, 4.5, 3.14, 1.28);
