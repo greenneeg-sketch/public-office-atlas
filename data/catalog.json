@@ -3631,6 +3631,480 @@
    "structureSourceIds": [
     "national-security-office-roster"
    ]
+  },
+  {
+   "id": "audit-chair",
+   "organizationId": "executive",
+   "title": "감사원장",
+   "parentId": "president",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "audit-chair-source"
+   ]
+  },
+  {
+   "id": "nec-chair",
+   "organizationId": "executive",
+   "title": "중앙선거관리위원장",
+   "parentId": "president",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "nec-chair-source"
+   ],
+   "vacant": true
+  },
+  {
+   "id": "nec-acting-chair",
+   "organizationId": "executive",
+   "title": "중앙선거관리위원장 직무대행",
+   "parentId": "president",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "nec-acting-chair-source"
+   ]
+  },
+  {
+   "id": "human-rights-chair",
+   "organizationId": "executive",
+   "title": "국가인권위원장",
+   "parentId": "president",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "human-rights-chair-source"
+   ]
+  },
+  {
+   "id": "gov-coordination-chief",
+   "organizationId": "executive",
+   "title": "국무조정실장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "gov-coordination-chief-source"
+   ]
+  },
+  {
+   "id": "legislation-chief",
+   "organizationId": "executive",
+   "title": "법제처장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "legislation-chief-source"
+   ]
+  },
+  {
+   "id": "ftc-chair",
+   "organizationId": "executive",
+   "title": "공정거래위원장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "ftc-chair-source"
+   ]
+  },
+  {
+   "id": "fsc-chair",
+   "organizationId": "executive",
+   "title": "금융위원장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "fsc-chair-source"
+   ]
+  },
+  {
+   "id": "bmcc-chair",
+   "organizationId": "executive",
+   "title": "방송미디어통신위원장",
+   "parentId": "president",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "bmcc-chair-source"
+   ],
+   "aliases": [
+    "방미통위원장"
+   ]
+  },
+  {
+   "id": "acrc-chair",
+   "organizationId": "executive",
+   "title": "국민권익위원장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "acrc-chair-source"
+   ]
+  },
+  {
+   "id": "pipc-chair",
+   "organizationId": "executive",
+   "title": "개인정보보호위원장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "pipc-chair-source"
+   ]
+  },
+  {
+   "id": "prosecutor-general",
+   "organizationId": "justice",
+   "title": "검찰총장",
+   "parentId": "justice-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "prosecutor-general-source"
+   ],
+   "vacant": true
+  },
+  {
+   "id": "prosecutor-general-acting",
+   "organizationId": "justice",
+   "title": "검찰총장 직무대행",
+   "parentId": "justice-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "prosecutor-general-acting-source"
+   ]
+  },
+  {
+   "id": "police-chief",
+   "organizationId": "interior",
+   "title": "경찰청장",
+   "parentId": "interior-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "police-chief-source"
+   ]
+  },
+  {
+   "id": "nts-chief",
+   "organizationId": "finance",
+   "title": "국세청장",
+   "parentId": "finance-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "nts-chief-source"
+   ]
+  },
+  {
+   "id": "customs-chief",
+   "organizationId": "finance",
+   "title": "관세청장",
+   "parentId": "finance-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "customs-chief-source"
+   ]
+  },
+  {
+   "id": "fire-chief",
+   "organizationId": "interior",
+   "title": "소방청장",
+   "parentId": "interior-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "fire-chief-source"
+   ]
+  },
+  {
+   "id": "coast-guard-chief",
+   "organizationId": "oceans",
+   "title": "해양경찰청장",
+   "parentId": "oceans-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "coast-guard-chief-source"
+   ],
+   "aliases": [
+    "해경청장"
+   ]
+  },
+  {
+   "id": "mfds-chief",
+   "organizationId": "executive",
+   "title": "식품의약품안전처장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "mfds-chief-source"
+   ],
+   "aliases": [
+    "식약처장"
+   ]
+  },
+  {
+   "id": "mma-chief",
+   "organizationId": "defense",
+   "title": "병무청장",
+   "parentId": "defense-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "mma-chief-source"
+   ]
+  },
+  {
+   "id": "pps-chief",
+   "organizationId": "finance",
+   "title": "조달청장",
+   "parentId": "finance-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "pps-chief-source"
+   ]
+  },
+  {
+   "id": "data-chief",
+   "organizationId": "executive",
+   "title": "국가데이터처장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "data-chief-source"
+   ],
+   "aliases": [
+    "통계청장"
+   ]
+  },
+  {
+   "id": "kma-chief",
+   "organizationId": "climate",
+   "title": "기상청장",
+   "parentId": "climate-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "kma-chief-source"
+   ]
+  },
+  {
+   "id": "rda-chief",
+   "organizationId": "agriculture",
+   "title": "농촌진흥청장",
+   "parentId": "agriculture-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "rda-chief-source"
+   ]
+  },
+  {
+   "id": "forest-chief",
+   "organizationId": "agriculture",
+   "title": "산림청장",
+   "parentId": "agriculture-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "forest-chief-source"
+   ]
+  },
+  {
+   "id": "ip-chief",
+   "organizationId": "executive",
+   "title": "지식재산처장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "ip-chief-source"
+   ],
+   "aliases": [
+    "특허청장"
+   ]
+  },
+  {
+   "id": "heritage-chief",
+   "organizationId": "culture",
+   "title": "국가유산청장",
+   "parentId": "culture-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "heritage-chief-source"
+   ],
+   "aliases": [
+    "문화재청장"
+   ]
+  },
+  {
+   "id": "dapa-chief",
+   "organizationId": "defense",
+   "title": "방위사업청장",
+   "parentId": "defense-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "dapa-chief-source"
+   ]
+  },
+  {
+   "id": "oka-chief",
+   "organizationId": "foreign-affairs",
+   "title": "재외동포청장",
+   "parentId": "foreign-affairs-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "oka-chief-source"
+   ]
+  },
+  {
+   "id": "kdca-chief",
+   "organizationId": "health",
+   "title": "질병관리청장",
+   "parentId": "health-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "kdca-chief-source"
+   ]
+  },
+  {
+   "id": "kasa-chief",
+   "organizationId": "science",
+   "title": "우주항공청장",
+   "parentId": "science-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "kasa-chief-source"
+   ]
+  },
+  {
+   "id": "jcs-chair",
+   "organizationId": "defense",
+   "title": "합동참모의장",
+   "parentId": "defense-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "jcs-chair-source"
+   ],
+   "aliases": [
+    "합참의장"
+   ]
+  },
+  {
+   "id": "army-chief",
+   "organizationId": "defense",
+   "title": "육군참모총장",
+   "parentId": "defense-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "army-chief-source"
+   ]
+  },
+  {
+   "id": "navy-chief",
+   "organizationId": "defense",
+   "title": "해군참모총장",
+   "parentId": "defense-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "navy-chief-source"
+   ]
+  },
+  {
+   "id": "airforce-chief",
+   "organizationId": "defense",
+   "title": "공군참모총장",
+   "parentId": "defense-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "airforce-chief-source"
+   ]
+  },
+  {
+   "id": "marines-commander",
+   "organizationId": "defense",
+   "title": "해병대사령관",
+   "parentId": "defense-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "marines-commander-source"
+   ]
+  },
+  {
+   "id": "ambassador-us",
+   "organizationId": "foreign-affairs",
+   "title": "주미대사",
+   "parentId": "foreign-affairs-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "ambassador-us-source"
+   ]
+  },
+  {
+   "id": "ambassador-cn",
+   "organizationId": "foreign-affairs",
+   "title": "주중대사",
+   "parentId": "foreign-affairs-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "ambassador-cn-source"
+   ]
+  },
+  {
+   "id": "ambassador-jp",
+   "organizationId": "foreign-affairs",
+   "title": "주일대사",
+   "parentId": "foreign-affairs-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "ambassador-jp-source"
+   ]
+  },
+  {
+   "id": "ambassador-un",
+   "organizationId": "foreign-affairs",
+   "title": "주유엔대사",
+   "parentId": "foreign-affairs-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "ambassador-un-source"
+   ]
+  },
+  {
+   "id": "ambassador-ru",
+   "organizationId": "foreign-affairs",
+   "title": "주러시아대사",
+   "parentId": "foreign-affairs-minister",
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-12-14",
+   "structureSourceIds": [
+    "ambassador-ru-source"
+   ]
   }
  ],
  "people": [
@@ -6956,6 +7430,279 @@
    "name": "박관천",
    "relatedSourceIds": [
     "national-security-office-roster"
+   ]
+  },
+  {
+   "id": "audit-chair-holder",
+   "name": "김호철",
+   "relatedSourceIds": [
+    "audit-chair-source"
+   ]
+  },
+  {
+   "id": "nec-acting-chair-holder",
+   "name": "위철환",
+   "relatedSourceIds": [
+    "nec-acting-chair-source"
+   ]
+  },
+  {
+   "id": "human-rights-chair-holder",
+   "name": "안창호",
+   "relatedSourceIds": [
+    "human-rights-chair-source"
+   ]
+  },
+  {
+   "id": "gov-coordination-chief-holder",
+   "name": "임기근",
+   "relatedSourceIds": [
+    "gov-coordination-chief-source"
+   ]
+  },
+  {
+   "id": "legislation-chief-holder",
+   "name": "조원철",
+   "relatedSourceIds": [
+    "legislation-chief-source"
+   ]
+  },
+  {
+   "id": "ftc-chair-holder",
+   "name": "주병기",
+   "relatedSourceIds": [
+    "ftc-chair-source"
+   ]
+  },
+  {
+   "id": "fsc-chair-holder",
+   "name": "이억원",
+   "relatedSourceIds": [
+    "fsc-chair-source"
+   ]
+  },
+  {
+   "id": "bmcc-chair-holder",
+   "name": "김종철",
+   "relatedSourceIds": [
+    "bmcc-chair-source"
+   ]
+  },
+  {
+   "id": "acrc-chair-holder",
+   "name": "정일연",
+   "relatedSourceIds": [
+    "acrc-chair-source"
+   ]
+  },
+  {
+   "id": "pipc-chair-holder",
+   "name": "송경희",
+   "relatedSourceIds": [
+    "pipc-chair-source"
+   ]
+  },
+  {
+   "id": "prosecutor-general-acting-holder",
+   "name": "이정현",
+   "relatedSourceIds": [
+    "prosecutor-general-acting-source"
+   ]
+  },
+  {
+   "id": "police-chief-holder",
+   "name": "김종철",
+   "relatedSourceIds": [
+    "police-chief-source"
+   ]
+  },
+  {
+   "id": "nts-chief-holder",
+   "name": "안덕수",
+   "relatedSourceIds": [
+    "nts-chief-source"
+   ]
+  },
+  {
+   "id": "customs-chief-holder",
+   "name": "이종욱",
+   "relatedSourceIds": [
+    "customs-chief-source"
+   ]
+  },
+  {
+   "id": "fire-chief-holder",
+   "name": "최용철",
+   "relatedSourceIds": [
+    "fire-chief-source"
+   ]
+  },
+  {
+   "id": "coast-guard-chief-holder",
+   "name": "하만식",
+   "relatedSourceIds": [
+    "coast-guard-chief-source"
+   ]
+  },
+  {
+   "id": "mfds-chief-holder",
+   "name": "오유경",
+   "relatedSourceIds": [
+    "mfds-chief-source"
+   ]
+  },
+  {
+   "id": "mma-chief-holder",
+   "name": "홍소영",
+   "relatedSourceIds": [
+    "mma-chief-source"
+   ]
+  },
+  {
+   "id": "pps-chief-holder",
+   "name": "백승보",
+   "relatedSourceIds": [
+    "pps-chief-source"
+   ]
+  },
+  {
+   "id": "data-chief-holder",
+   "name": "안형준",
+   "relatedSourceIds": [
+    "data-chief-source"
+   ]
+  },
+  {
+   "id": "kma-chief-holder",
+   "name": "이미선",
+   "relatedSourceIds": [
+    "kma-chief-source"
+   ]
+  },
+  {
+   "id": "rda-chief-holder",
+   "name": "이승돈",
+   "relatedSourceIds": [
+    "rda-chief-source"
+   ]
+  },
+  {
+   "id": "forest-chief-holder",
+   "name": "박은식",
+   "relatedSourceIds": [
+    "forest-chief-source"
+   ]
+  },
+  {
+   "id": "ip-chief-holder",
+   "name": "김용선",
+   "relatedSourceIds": [
+    "ip-chief-source"
+   ]
+  },
+  {
+   "id": "heritage-chief-holder",
+   "name": "허민",
+   "relatedSourceIds": [
+    "heritage-chief-source"
+   ]
+  },
+  {
+   "id": "dapa-chief-holder",
+   "name": "김일동",
+   "relatedSourceIds": [
+    "dapa-chief-source"
+   ]
+  },
+  {
+   "id": "oka-chief-holder",
+   "name": "김경협",
+   "relatedSourceIds": [
+    "oka-chief-source"
+   ]
+  },
+  {
+   "id": "kdca-chief-holder",
+   "name": "임승관",
+   "relatedSourceIds": [
+    "kdca-chief-source"
+   ]
+  },
+  {
+   "id": "kasa-chief-holder",
+   "name": "오태석",
+   "relatedSourceIds": [
+    "kasa-chief-source"
+   ]
+  },
+  {
+   "id": "jcs-chair-holder",
+   "name": "진영승",
+   "relatedSourceIds": [
+    "jcs-chair-source"
+   ]
+  },
+  {
+   "id": "army-chief-holder",
+   "name": "권대원",
+   "relatedSourceIds": [
+    "army-chief-source"
+   ]
+  },
+  {
+   "id": "navy-chief-holder",
+   "name": "김경률",
+   "relatedSourceIds": [
+    "navy-chief-source"
+   ]
+  },
+  {
+   "id": "airforce-chief-holder",
+   "name": "김준호",
+   "relatedSourceIds": [
+    "airforce-chief-source"
+   ]
+  },
+  {
+   "id": "marines-commander-holder",
+   "name": "박성순",
+   "relatedSourceIds": [
+    "marines-commander-source"
+   ]
+  },
+  {
+   "id": "ambassador-us-holder",
+   "name": "강경화",
+   "relatedSourceIds": [
+    "ambassador-us-source"
+   ]
+  },
+  {
+   "id": "ambassador-cn-holder",
+   "name": "노재헌",
+   "relatedSourceIds": [
+    "ambassador-cn-source"
+   ]
+  },
+  {
+   "id": "ambassador-jp-holder",
+   "name": "이혁",
+   "relatedSourceIds": [
+    "ambassador-jp-source"
+   ]
+  },
+  {
+   "id": "ambassador-un-holder",
+   "name": "차지훈",
+   "relatedSourceIds": [
+    "ambassador-un-source"
+   ]
+  },
+  {
+   "id": "ambassador-ru-holder",
+   "name": "이석배",
+   "relatedSourceIds": [
+    "ambassador-ru-source"
    ]
   }
  ],
@@ -11488,6 +12235,435 @@
    ],
    "verificationSourceIds": [],
    "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "audit-chair",
+   "personId": "audit-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "audit-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-12-31"
+  },
+  {
+   "officeId": "nec-acting-chair",
+   "personId": "nec-acting-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "nec-acting-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-06-08"
+  },
+  {
+   "officeId": "human-rights-chair",
+   "personId": "human-rights-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "human-rights-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2024-09-06"
+  },
+  {
+   "officeId": "gov-coordination-chief",
+   "personId": "gov-coordination-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "gov-coordination-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-07-10"
+  },
+  {
+   "officeId": "legislation-chief",
+   "personId": "legislation-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "legislation-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-07-14"
+  },
+  {
+   "officeId": "ftc-chair",
+   "personId": "ftc-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "ftc-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-09-16"
+  },
+  {
+   "officeId": "fsc-chair",
+   "personId": "fsc-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "fsc-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-09-15"
+  },
+  {
+   "officeId": "bmcc-chair",
+   "personId": "bmcc-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "bmcc-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-12-19"
+  },
+  {
+   "officeId": "acrc-chair",
+   "personId": "acrc-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "acrc-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-03-04"
+  },
+  {
+   "officeId": "pipc-chair",
+   "personId": "pipc-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "pipc-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-10-07"
+  },
+  {
+   "officeId": "prosecutor-general-acting",
+   "personId": "prosecutor-general-acting-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "prosecutor-general-acting-source"
+   ],
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-14"
+  },
+  {
+   "officeId": "police-chief",
+   "personId": "police-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "police-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-11-21"
+  },
+  {
+   "officeId": "nts-chief",
+   "personId": "nts-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "nts-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-12-01"
+  },
+  {
+   "officeId": "customs-chief",
+   "personId": "customs-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "customs-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-05-15"
+  },
+  {
+   "officeId": "fire-chief",
+   "personId": "fire-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "fire-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-08-22"
+  },
+  {
+   "officeId": "coast-guard-chief",
+   "personId": "coast-guard-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "coast-guard-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-09-18"
+  },
+  {
+   "officeId": "mfds-chief",
+   "personId": "mfds-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "mfds-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2022-05-27"
+  },
+  {
+   "officeId": "mma-chief",
+   "personId": "mma-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "mma-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-07-14"
+  },
+  {
+   "officeId": "pps-chief",
+   "personId": "pps-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "pps-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-08-14"
+  },
+  {
+   "officeId": "data-chief",
+   "personId": "data-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "data-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-10-01"
+  },
+  {
+   "officeId": "kma-chief",
+   "personId": "kma-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "kma-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-08-18"
+  },
+  {
+   "officeId": "rda-chief",
+   "personId": "rda-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "rda-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-08-15"
+  },
+  {
+   "officeId": "forest-chief",
+   "personId": "forest-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "forest-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-02-28"
+  },
+  {
+   "officeId": "ip-chief",
+   "personId": "ip-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "ip-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-11-03"
+  },
+  {
+   "officeId": "heritage-chief",
+   "personId": "heritage-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "heritage-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-07-17"
+  },
+  {
+   "officeId": "dapa-chief",
+   "personId": "dapa-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "dapa-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-12-10"
+  },
+  {
+   "officeId": "oka-chief",
+   "personId": "oka-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "oka-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-09-10"
+  },
+  {
+   "officeId": "kdca-chief",
+   "personId": "kdca-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "kdca-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-07-14"
+  },
+  {
+   "officeId": "kasa-chief",
+   "personId": "kasa-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "kasa-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-02-03"
+  },
+  {
+   "officeId": "jcs-chair",
+   "personId": "jcs-chair-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "jcs-chair-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-09-30"
+  },
+  {
+   "officeId": "army-chief",
+   "personId": "army-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "army-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-12-03"
+  },
+  {
+   "officeId": "navy-chief",
+   "personId": "navy-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "navy-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-03-25"
+  },
+  {
+   "officeId": "airforce-chief",
+   "personId": "airforce-chief-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "airforce-chief-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-12-03"
+  },
+  {
+   "officeId": "marines-commander",
+   "personId": "marines-commander-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "marines-commander-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2026-12-03"
+  },
+  {
+   "officeId": "ambassador-us",
+   "personId": "ambassador-us-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "ambassador-us-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-10-01"
+  },
+  {
+   "officeId": "ambassador-cn",
+   "personId": "ambassador-cn-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "ambassador-cn-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-10-16"
+  },
+  {
+   "officeId": "ambassador-jp",
+   "personId": "ambassador-jp-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "ambassador-jp-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-09-29"
+  },
+  {
+   "officeId": "ambassador-un",
+   "personId": "ambassador-un-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "ambassador-un-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-09-15"
+  },
+  {
+   "officeId": "ambassador-ru",
+   "personId": "ambassador-ru-holder",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "ambassador-ru-source"
+   ],
+   "verificationSourceIds": [],
+   "startsOn": "2025-10-29"
   }
  ],
  "sources": [
@@ -13669,6 +14845,252 @@
    "title": "위키미디어 공용 · 사진 원문과 이용 조건",
    "url": "https://commons.wikimedia.org/wiki/File:Wi_Sung-lac_20260401.jpg",
    "datedOn": "2026-04-01"
+  },
+  {
+   "id": "audit-chair-source",
+   "title": "감사원장 현직 확인 보도",
+   "url": "https://www.news1.kr/photos/8244584",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "nec-chair-source",
+   "title": "중앙선거관리위원장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261210069500004",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "nec-acting-chair-source",
+   "title": "중앙선거관리위원장 직무대행 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261210069500004",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "human-rights-chair-source",
+   "title": "국가인권위원장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261210106751004",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "gov-coordination-chief-source",
+   "title": "국무조정실장 현직 확인 보도",
+   "url": "https://www.korea.kr/briefing/presidentView.do?newsId=148967973",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "legislation-chief-source",
+   "title": "법제처장 현직 확인 보도",
+   "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792113",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "ftc-chair-source",
+   "title": "공정거래위원장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261207044400002",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "fsc-chair-source",
+   "title": "금융위원장 현직 확인 보도",
+   "url": "https://mobile.newsis.com/photo/NISI20261211_0021564672",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "bmcc-chair-source",
+   "title": "방송미디어통신위원장 현직 확인 보도",
+   "url": "https://www.donga.com/news/amp/all/20261201/135118583/2",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "acrc-chair-source",
+   "title": "국민권익위원장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261209038500001",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "pipc-chair-source",
+   "title": "개인정보보호위원장 현직 확인 보도",
+   "url": "https://m.segye.com/ampView/20261207515051",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "prosecutor-general-source",
+   "title": "검찰총장 현직 확인 보도",
+   "url": "https://m.seoul.co.kr/news/society/2026/12/09/20261209500164",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "prosecutor-general-acting-source",
+   "title": "검찰총장 직무대행 현직 확인 보도",
+   "url": "https://m.seoul.co.kr/news/society/2026/12/09/20261209500164",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "police-chief-source",
+   "title": "경찰청장 현직 확인 보도",
+   "url": "https://ko.wikipedia.org/wiki/대한민국_경찰청장",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "nts-chief-source",
+   "title": "국세청장 현직 확인 보도",
+   "url": "https://ko.wikipedia.org/wiki/대한민국_국세청장",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "customs-chief-source",
+   "title": "관세청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20260515107000001",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "fire-chief-source",
+   "title": "소방청장 현직 확인 보도",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775157&pWise=sub&pWiseSub=C3",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "coast-guard-chief-source",
+   "title": "해양경찰청장 현직 확인 보도",
+   "url": "https://www.kcg.go.kr/kcg/na/ntt/selectNttInfo.do?nttSn=74235",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "mfds-chief-source",
+   "title": "식품의약품안전처장 현직 확인 보도",
+   "url": "https://www.ytn.co.kr/_ln/0103_202612091202462559",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "mma-chief-source",
+   "title": "병무청장 현직 확인 보도",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792991",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "pps-chief-source",
+   "title": "조달청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261210167000003",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "data-chief-source",
+   "title": "국가데이터처장 현직 확인 보도",
+   "url": "https://www.dt.co.kr/article/12099588",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "kma-chief-source",
+   "title": "기상청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/amp/view/PYH20261204122100013",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "rda-chief-source",
+   "title": "농촌진흥청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/PYH20261208155300013?input=yeongnam",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "forest-chief-source",
+   "title": "산림청장 현직 확인 보도",
+   "url": "https://m.ytn.co.kr/news_view.php?key=202612121947510480&s_mcd=0115",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "ip-chief-source",
+   "title": "지식재산처장 현직 확인 보도",
+   "url": "https://kipo.go.kr/ko/kpoBultnDetail.do?menuCd=SCD0200618&ntatcSeq=21167&aprchId=BUT0000029&sysCd=SCD02",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "heritage-chief-source",
+   "title": "국가유산청장 현직 확인 보도",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793293",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "dapa-chief-source",
+   "title": "방위사업청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261210095300001",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "oka-chief-source",
+   "title": "재외동포청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/amp/view/AKR20261210173600371",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "kdca-chief-source",
+   "title": "질병관리청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261211083400530",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "kasa-chief-source",
+   "title": "우주항공청장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/PYH20261209035800013",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "jcs-chair-source",
+   "title": "합동참모의장 현직 확인 보도",
+   "url": "https://mobile.newsis.com/view/NISX20261210_0003903094",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "army-chief-source",
+   "title": "육군참모총장 현직 확인 보도",
+   "url": "https://www.yonhapnewstv.co.kr/news/AKR20261203170036FLK",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "navy-chief-source",
+   "title": "해군참모총장 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20260325030000504",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "airforce-chief-source",
+   "title": "공군참모총장 현직 확인 보도",
+   "url": "https://www.yonhapnewstv.co.kr/news/AKR20261203170036FLK",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "marines-commander-source",
+   "title": "해병대사령관 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20261203092451504",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "ambassador-us-source",
+   "title": "주미대사 현직 확인 보도",
+   "url": "https://www.yna.co.kr/view/AKR20251001056951504?site=mapping_related",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "ambassador-cn-source",
+   "title": "주중대사 현직 확인 보도",
+   "url": "https://www.ytn.co.kr/_ln/0101_202510160802287053",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "ambassador-jp-source",
+   "title": "주일대사 현직 확인 보도",
+   "url": "https://ko.wikipedia.org/wiki/이혁_(외교관)",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "ambassador-un-source",
+   "title": "주유엔대사 현직 확인 보도",
+   "url": "https://m-en.yna.co.kr/view/AEN20250915006500315",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "ambassador-ru-source",
+   "title": "주러시아대사 현직 확인 보도",
+   "url": "https://www.worldkorean.net/news/articleList.html?page=11&total=3914&sc_section_code=&sc_sub_section_code=S2N30&sc_serial_code=&sc_area=&sc_level=&sc_article_type=&sc_view_level=&sc_sdate=&sc_edate=&sc_serial_number=&sc_word=&view_type=sm",
+   "datedOn": "2026-12-14"
   }
  ]
 }
