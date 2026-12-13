@@ -73,7 +73,7 @@ import { loadPeopleApi } from './src/people-api.js';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -7.5, query: '대통령', org: '행정부',
-    roles: ['대통령', '국무총리', '외교부 장관', '행정안전부 장관'] },
+    roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리', '외교부 장관', '행정안전부 장관'] },
   { id: 'assembly', name: '국회의사당', sub: '입법부', x: -2.5, query: '국회의장', org: '국회' },
   { id: 'supreme', name: '대법원', sub: '사법부', x: 2.5, query: '대법원장 권한대행', org: '대법원',
     roles: ['대법원장 권한대행', '법원행정처장'] },
@@ -96,6 +96,7 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xe6f2ec, 26, 46);
 const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
 let camTarget = new THREE.Vector3(0, 1.2, 0), camPos = new THREE.Vector3(0, 6.5, 19);
+const homeDistance = () => sceneEl.clientWidth < sceneEl.clientHeight ? 30 : 19;
 camera.position.copy(camPos);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, 1.15));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -198,7 +199,8 @@ const clock = new THREE.Clock();
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
   for (const b of BUILDINGS) b.group.position.y = Math.sin(t * 1.1 + b.x) * .05;
-  const desired = new THREE.Vector3(camPos.x + Math.sin(angle) * 19, camPos.y, Math.cos(angle) * 19 * (camPos.z / 19));
+  const dist = camPos.z === 19 ? homeDistance() : camPos.z;
+  const desired = new THREE.Vector3(camPos.x + Math.sin(angle) * dist, camPos.y, Math.cos(angle) * dist);
   camera.position.lerp(desired, .06);
   camera.lookAt(camTarget);
   renderer.render(scene, camera);
@@ -250,11 +252,11 @@ function selectBuilding(b, moveCamera = true) {
   current = b;
   if (moveCamera) { camTarget.set(b.x, 1.4, 0); camPos.set(b.x * .55, 4.6, 13); }
   if (b.id === 'assembly') return showMap();
-  const people = (b.roles ?? [b.query]).flatMap(q => atlas.search({ q, limit: 1 }).data);
+  const people = (b.roles ?? [b.query]).flatMap(q => atlas.search(typeof q === 'string' ? { q, limit: 1 } : { id: q.id }).data);
   panel.innerHTML = `<section class="card"><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
-    <div class="people">${people.map((p, i) => personCard(p, b.roles?.[i] ?? '')).join('')}</div></div></section>`;
+    <div class="people">${people.map((p, i) => personCard(p, typeof b.roles?.[i] === 'string' ? b.roles[i] : b.roles?.[i]?.label ?? '')).join('')}</div></div></section>`;
   bindPeople(panel);
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

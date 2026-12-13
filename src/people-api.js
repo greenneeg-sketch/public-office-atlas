@@ -209,7 +209,7 @@ export async function loadPeopleApi(baseUrl = root) {
         return JSON.parse(await readFile(fileURLToPath(new URL(path, base)), 'utf8'));
       }
     : async path => {
-        const response = await fetch(new URL(path, base));
+        const response = await fetch(new URL(path, base), { cache: 'no-cache' });
         if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + path + ' · HTTP ' + response.status);
         return response.json();
       };
