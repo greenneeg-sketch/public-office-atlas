@@ -1487,6 +1487,14 @@ function bindPeople(scope) {
   scope.querySelectorAll('[data-person]').forEach(el =>
     el.addEventListener('click', () => showPerson(el.dataset.person, Number(el.dataset.roleIndex))));
 }
+function ageOf(bornOn) {
+  const base = selectedDate ? new Date(selectedDate) : new Date();
+  if (bornOn.length < 10) return '';
+  const born = new Date(bornOn);
+  let age = base.getFullYear() - born.getFullYear();
+  if (base < new Date(base.getFullYear(), born.getMonth(), born.getDate())) age--;
+  return age >= 0 && age < 130 ? ` (만 ${age}세)` : '';
+}
 function showPerson(id, roleIndex) {
   const { data } = atlas.search(searchOpts({ id }));
   const p = data[0]; if (!p) return;
@@ -1509,6 +1517,10 @@ function showPerson(id, roleIndex) {
       ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진">` : ''}
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
       <dl>
+        ${p.bio?.bornOn ? `<dt>생년월일</dt><dd>${esc(p.bio.bornOn)}${ageOf(p.bio.bornOn)}</dd>` : ''}
+        ${p.bio?.birthPlace ? `<dt>출생지</dt><dd>${esc(p.bio.birthPlace)}</dd>` : ''}
+        ${p.bio?.education?.length ? `<dt>학력</dt><dd>${esc(p.bio.education.join(', '))}</dd>` : ''}
+        ${p.bio?.career?.length ? `<dt>경력</dt><dd>${p.bio.career.map(c => esc(c.title) + (c.from ? ` <span style="color:#4d6266">(${esc(c.from)}${c.to ? '–' + esc(c.to) : '–'})</span>` : '')).join('<br>')}</dd>` : ''}
         ${term?.startsOn ? `<dt>임기 시작</dt><dd>${esc(term.startsOn)}</dd>` : ''}
         ${record ? `<dt>조회 기준일</dt><dd>${esc(record.date)}</dd>` : ''}
         ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}

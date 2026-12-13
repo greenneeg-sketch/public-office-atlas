@@ -138,6 +138,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
           if (entry.nativeName) person.nativeName = entry.nativeName;
           if (entry.aliases) person.aliases = entry.aliases;
           if (entry.profileUrl) person.profileUrl = entry.profileUrl;
+          if (entry.bio) person.bio = entry.bio;
           person.photo = catalogPhoto(entry, baseUrl) ?? person.photo;
           person.relatedSources = entry.relatedSources;
           person.roles.push({
