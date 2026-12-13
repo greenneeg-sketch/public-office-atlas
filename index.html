@@ -87,7 +87,7 @@
     gap: 2px 12px; margin: 0 0 10px; padding: 0; list-style: none; }
   .official-sources a { display: block; padding: 7px 0; color: #075f52; text-underline-offset: .2em; }
   .official-sources :focus-visible { outline: 2px solid #075f52; outline-offset: 3px; }
-  .whitehouse-directory { display: block; width: fit-content; margin: 14px auto 0; color: #075f52;
+  .building-reference { display: block; width: fit-content; margin: 14px auto 0; color: #075f52;
     font-size: 13px; font-weight: 700; text-underline-offset: .2em; }
   .tile.empty { visibility: hidden; }
   .back { position: sticky; top: 0; z-index: 5; background: rgba(227,242,236,.94);
@@ -139,10 +139,12 @@ const BUILDINGS = [
     roles: [{ id: 'lee-jae-myung', label: '대통령' }, '국무총리'],
     sections: [{ title: '장관', query: '장관', limit: 24 }] },
   { id: 'assembly', name: '국회의사당', sub: '입법부', x: -9, z: 4.5, query: '국회의장', org: '국회' },
-  { id: 'supreme', name: '대법원', sub: '사법부', x: 7.5, z: 5.5, query: '대법원장 권한대행', org: '대법원',
+  { id: 'supreme', name: '대법원', sub: '사법부', x: 7.5, z: 5.5, labelHeight: 6.2, focusHeight: 2.4,
+    buildingSource: 'https://www.scourt.go.kr/supreme/building/overview/index.html', query: '대법원장 권한대행', org: '대법원',
     roles: ['대법원장 권한대행', '법원행정처장'],
     sections: [{ title: '대법관', query: '대법관', limit: 14 }] },
-  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.8, z: -6.7, query: '헌법재판소장', org: '헌법재판소',
+  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.8, z: -6.7, labelHeight: 3.72, focusHeight: 1.45,
+    buildingSource: 'https://www.ccourt.go.kr/site/history/02/10203000000002020101203.jsp', query: '헌법재판소장', org: '헌법재판소',
     roles: ['헌법재판소장'],
     sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] },
   { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, org: '미국 행정부',
@@ -476,65 +478,133 @@ function assemblyHall() {
   flag(g, -3.1, .28, 1.8); flag(g, 3.1, .28, 1.8);
   return g;
 }
+// A repeating window bay keeps the office facades legible at the map's scale.
+function courtFacade(group, width, height, cols, rows, x, y, z, rotation = 0, fullHeight = false) {
+  const texture = canvasTexture((ctx, w, h) => {
+    const left = w * .17, right = w * .83;
+    const top = fullHeight ? 0 : h * .16;
+    const bottom = fullHeight ? h : h * .83;
+    ctx.fillStyle = '#dedbd3';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#aaa9a2';
+    ctx.fillRect(left - 3, top, right - left + 6, bottom - top);
+    const glass = ctx.createLinearGradient(0, top, 0, bottom);
+    glass.addColorStop(0, '#394956');
+    glass.addColorStop(1, '#687b84');
+    ctx.fillStyle = glass;
+    ctx.fillRect(left + 3, top, right - left - 6, bottom - top);
+    if (fullHeight) {
+      ctx.fillStyle = '#9aa4a8';
+      ctx.fillRect(left + 3, h * .48, right - left - 6, 4);
+    }
+  }, 64, 64, cols, rows);
+  const facade = new THREE.Mesh(new THREE.PlaneGeometry(width, height),
+    new THREE.MeshStandardMaterial({ map: texture, roughness: .8 }));
+  facade.position.set(x, y, z);
+  facade.rotation.y = rotation;
+  group.add(facade);
+}
+
 function supremeCourt() {
-  const g = new THREE.Group();
-  g.add(box(4.6, .26, 2.5, 0xb9c4be, 0, .13));
-  g.add(texturedBox(2.3, 3.5, 1.9, texStoneGrey, 0, 2.0));                // 중앙 타워
-  for (let i = 0; i < 6; i++) g.add(box(2.42, .09, 2.02, 0x9fb3aa, 0, .62 + i * .56, 0)); // 층 띠
-  glassWindow(g, 4, 6, 1.5, .85, .56, .97, .26, .36);
-  g.add(box(2.6, .34, 2.2, 0x8fa8a0, 0, 3.92));               // 옥상 코니스
-  g.add(box(1.2, .5, 1.1, 0xc7d2cc, 0, 4.32));
-  for (const sx of [-1.85, 1.85]) {                            // 좌우 동
-    g.add(box(1.25, 1.7, 1.55, 0xcfd9d4, sx, 1.1, .1));
-    glassWindow(g, 2, 3, .65, .65, .52, .9, .24, .34);
-    g.add(box(1.42, .16, 1.72, 0x8fa8a0, sx, 2.02, .1));
+  // 서초 청사: 서울 서초동의 본관과 동·서관이 중앙 마당을 감싼다.
+  const group = new THREE.Group();
+  const granite = 0xd6d3cc;
+  const trim = 0xe3dfd4;
+  group.add(box(7.15, .16, 4.9, 0xc2beb3, 0, .08, .3));
+
+  group.add(box(2.94, 4.48, 1.9, granite, 0, 2.40, -.68));
+  courtFacade(group, 2.73, 3.34, 16, 9, 0, 2.79, .277);
+  for (const sign of [-1, 1]) {
+    courtFacade(group, 1.67, 3.55, 8, 10, sign * 1.477, 2.63, -.68, sign * Math.PI / 2);
+    const crownX = sign * .76;
+    group.add(box(1.27, .83, 1.68, trim, crownX, 4.98, -.66));
+    courtFacade(group, 1.13, .59, 7, 1, crownX, 4.94, .188, 0, true);
+    group.add(box(1.28, .17, 1.69, granite, crownX, 5.33, -.66));
   }
-  columns(g, 5, 1.5, 1.0, 1.12, 0xeef2ef);                     // 현관 열주
-  g.add(box(1.9, .16, .5, 0x8fa8a0, 0, 1.32, 1.12));
-  door(g, .66, .9, .75, 1.14, 0x33565e);
-  balustrade(g, 2.3, 3.78, 1.02, 0xdfe5e2);
-  hedge(g, 2.8, -1.8, 1.95); hedge(g, 2.8, 1.8, 1.95);
-  stairs(g, 1.8, 3, 1.3);
-  flag(g, 0, 4.55, 0);
-  return g;
+  group.add(box(.26, .58, 1.59, granite, 0, 4.85, -.66));
+  group.add(box(2.32, 2.94, .26, trim, 0, 2.34, .39));
+  courtFacade(group, 2.18, 2.73, 14, 7, 0, 2.34, .529);
+
+  group.add(box(5.4, 1.33, .95, granite, 0, .825, .08));
+  courtFacade(group, 5.12, .77, 24, 2, 0, 1.04, .563);
+  for (const sign of [-1, 1]) {
+    const x = sign * 2.91;
+    group.add(box(1.13, 1.82, 2.8, granite, x, 1.07, .77));
+    group.add(box(1.16, .19, 2.83, trim, x, 1.90, .77));
+    courtFacade(group, .93, 1.35, 4, 4, x, 1.02, 2.178);
+    courtFacade(group, 2.56, 1.41, 10, 4, x - sign * .573, 1.06, .77, -sign * Math.PI / 2);
+    courtFacade(group, 2.56, 1.41, 10, 4, x + sign * .573, 1.06, .77, sign * Math.PI / 2);
+  }
+  // 직사각형 현관과 앞마당의 원형 조경 및 조형물.
+  group.add(box(1.52, .36, .33, trim, 0, 1.12, .69));
+  for (const x of [-.69, .69]) group.add(box(.16, .82, .33, trim, x, .57, .69));
+  group.add(box(1.15, .76, .05, 0x35434a, 0, .55, .58));
+  const planting = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .13, 32), mat(0x58795a));
+  planting.scale.z = .72;
+  planting.position.set(0, .23, 1.91);
+  group.add(planting);
+  const sculpture = new THREE.Mesh(new THREE.TorusGeometry(.25, .038, 8, 24, Math.PI), mat(0x38484d));
+  sculpture.rotation.z = Math.PI;
+  sculpture.position.set(0, .60, 1.91);
+  group.add(sculpture, box(.055, .57, .085, 0x38484d, 0, .59, 1.91));
+  return group;
 }
 
 function constitutionalCourt() {
-  // 실제 청사: 신고전주의 석조 5층, 평지붕 + 중앙 돔, 상부 수평띠 3선, 수직 기둥·수직창
-  const g = new THREE.Group();
-  g.add(box(7.0, .34, 3.1, 0xb9b2a0, 0, .17));                   // 기단부
-  g.add(texturedBox(6.3, 2.5, 2.4, texStone, 0, 1.59));          // 중앙부 석조
-  const rotunda = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, 2.5, 24),
-    new THREE.MeshStandardMaterial({ map: texStone, roughness: .85 }));
-  rotunda.position.set(0, 1.59, .95); g.add(rotunda);            // 중앙 원형 로툰다
-  for (let i = 0; i < 4; i++)                                    // 층 구분 수평띠
-    g.add(box(6.42, .07, 2.52, 0xcabfa4, 0, .78 + i * .6, 0));
-  glassWindow(g, 13, 4, 5.6, .72, .6, 1.22, .24, .42);            // 수직창 격자
-  columns(g, 11, 5.8, 2.5, 1.28, 0xe9e2d2);                       // 수직 기둥 열주
-  g.add(box(6.6, .3, 2.7, 0xd9cfb6, 0, 2.99));                   // 상단부
-  for (let i = 0; i < 3; i++)                                    // 평등원칙 수평띠 3선
-    g.add(box(6.66, .055, 2.76, 0x8a7a5c, 0, 2.88 + i * .11, 0));
-  // 중앙 현관: 삼권분립 3분할
-  g.add(box(1.7, 1.5, .5, 0xe2d8c0, 0, 1.09, 1.35));
-  columns(g, 4, 1.35, 1.5, 1.62, 0xf3ead9);
-  door(g, .8, 1.1, .9, 1.63, 0x3a4a52);
-  g.add(box(2.0, .18, .72, 0xd9cfb6, 0, 1.93, 1.35));
-  // 옥상 돔 (헌법 최고규범성 상징)
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(.78, .88, .42, 24), mat(0xe9e2d2));
-  drum.position.y = 3.35; g.add(drum);
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(.8, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: 0xa89a80, roughness: .55, metalness: .2 }));
-  dome.scale.y = .8; dome.position.y = 3.56; g.add(dome);
-  const finial = new THREE.Mesh(new THREE.CylinderGeometry(.025, .045, .4, 8), mat(0xc9a227));
-  finial.position.y = 4.5; g.add(finial);
-  balustrade(g, 6.3, 3.14, 1.28);
-  stairs(g, 2.0, 3, 1.8);
-  hedge(g, 4.0, -2.6, 2.3); hedge(g, 4.0, 2.6, 2.3);
-  const pine = tree(4.0, 1.6, 1.5); g.add(pine);                 // 천연기념물 백송
-  stoneLantern(g, -3.9, 2.1);
-  flag(g, -2.9, .34, 1.9);
-  return g;
+  // 재동청사: 앞면의 수직창과 3선 코니스, 옥상 안쪽의 낮은 돔.
+  const group = new THREE.Group();
+  const stone = 0xe3dfd5;
+  const trim = 0xd4cfc4;
+  group.add(box(6.55, .16, 4.35, 0xc4c0b5, 0, .08, .29));
+  group.add(box(5.85, 2.24, 2.15, stone, .19, 1.28, -.49));
+  const front = .585;
+  courtFacade(group, 5.5, 1.36, 15, 1, .19, 1.10, front + .008, 0, true);
+  courtFacade(group, 5.5, 1.50, 15, 3, .19, 1.11, -1.573, Math.PI);
+  for (const sign of [-1, 1]) {
+    courtFacade(group, 1.9, 1.50, 5, 3, .19 + sign * 2.934, 1.11, -.49, sign * Math.PI / 2);
+  }
+  for (let i = 0; i <= 15; i++) {
+    const x = .19 + (i / 15 - .5) * 5.5;
+    group.add(box(.096, 1.42, .09, stone, x, 1.10, front + .044));
+  }
+  group.add(box(5.92, .15, 2.24, trim, .19, .345, -.49));
+  courtFacade(group, 5.5, .28, 15, 1, .19, 1.99, front + .008);
+  for (let i = 0; i < 9; i++) {
+    const x = .19 + (i - 4) * .59;
+    group.add(box(.185, .22, .036, stone, x, 1.99, front + .02));
+    const relief = new THREE.Mesh(new THREE.CircleGeometry(.052, 12), mat(0xbab3a5));
+    relief.position.set(x, 1.99, front + .042);
+    group.add(relief);
+  }
+  for (const y of [1.80, 2.16, 2.38]) group.add(box(5.96, .064, 2.24, trim, .19, y, -.49));
+  balustrade(group, 5.65, 2.42, .52, 0xb8b9ac);
+
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(.61, .66, .13, 24), mat(trim));
+  drum.position.set(.18, 2.47, -.59);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(.62, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x9bb1aa));
+  dome.position.set(.18, 2.53, -.59);
+  dome.scale.y = .48;
+  group.add(drum, dome);
+  for (const x of [-1.99, -1.33, -.71, 1.04, 1.70, 2.32]) {
+    const planting = new THREE.Mesh(new THREE.SphereGeometry(.13, 8, 6), mat(0x647e5f));
+    planting.scale.set(1.4, .66, .78);
+    planting.position.set(x, 2.50, .29);
+    group.add(planting);
+  }
+
+  // 세 칸으로 나뉜 현관 아래의 얇은 차양과 낮은 별관.
+  group.add(box(1.61, .46, .14, 0x414d52, .19, .45, .65));
+  for (const x of [-.59, -.07, .45, .97]) group.add(box(.15, .56, .23, stone, x, .44, .70));
+  group.add(box(1.9, .11, .78, stone, .19, .76, .95));
+  group.add(box(1.10, 1.13, 1.86, 0xc1a897, -2.47, .725, 1.30));
+  courtFacade(group, 1.68, .82, 7, 2, -1.913, .73, 1.30, Math.PI / 2);
+  courtFacade(group, .94, .82, 4, 2, -2.47, .73, 2.237);
+  group.add(box(1.14, .11, 1.91, trim, -2.47, 1.29, 1.30));
+  group.add(box(1.86, .13, .62, trim, .19, .225, 1.82));
+  group.add(box(1.65, .026, .45, 0x83aea9, .19, .304, 1.82));
+  return group;
 }
+
 function whiteHouse() {
   const group = new THREE.Group();
   const limestone = 0xf2efe5;
@@ -660,7 +730,11 @@ for (const b of BUILDINGS) {
 }
 function resize() {
   const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
-  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  const halfView = Math.tan(THREE.MathUtils.degToRad(21)) * Math.max(1, .89 / camera.aspect);
+  camera.fov = Math.min(88, THREE.MathUtils.radToDeg(2 * Math.atan(halfView)));
+  camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
 
@@ -1141,7 +1215,7 @@ const clock = new THREE.Clock();
   controls.update();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
-    const v = new THREE.Vector3(b.x, 4.6, b.z).project(camera);
+    const v = new THREE.Vector3(b.x, b.labelHeight ?? 4.6, b.z).project(camera);
     const behind = v.z > 1;
     el.style.display = behind ? 'none' : '';
     el.style.left = (v.x * .5 + .5) * sceneEl.clientWidth + 'px';
@@ -1276,7 +1350,7 @@ function whiteHouseSources() {
 }
 function selectBuilding(b, moveCamera = true) {
   current = b; backTo = null; openPanel();
-  if (moveCamera) flyTo(new THREE.Vector3(b.x, 1.1, b.z), 11.5, .95);
+  if (moveCamera) flyTo(new THREE.Vector3(b.x, b.focusHeight ?? 1.1, b.z), 11.5, .95);
   ring.visible = true; ring.position.set(b.x, .03, b.z);
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', String(x === b));
   if (b.id === 'assembly') return showMap();
@@ -1301,8 +1375,9 @@ function selectBuilding(b, moveCamera = true) {
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}
+    ${b.buildingSource ? `<a class="building-reference" href="${esc(b.buildingSource)}" target="_blank" rel="noopener">공식 청사 사진·안내</a>` : ''}
     ${b.id === 'whitehouse' ? `${usCabinetCards()}
-      <a class="whitehouse-directory" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">백악관 인물·조직도에서 보기</a>
+      <a class="building-reference" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">백악관 인물·조직도에서 보기</a>
       ${whiteHouseSources()}` : ''}
     </section>`;
   bindPeople(panel);
