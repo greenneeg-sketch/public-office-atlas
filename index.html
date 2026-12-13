@@ -673,69 +673,86 @@ function updateUfo(t) {
 // 가끔 나타나는 거대한 괴수
 const kaiju = new THREE.Group();
 {
-  const skin = new THREE.MeshStandardMaterial({ color: 0x3d4a42, roughness: .9 });
-  const belly = new THREE.MeshStandardMaterial({ color: 0x8a9a8c, roughness: .9 });
-  const body = new THREE.Mesh(new THREE.SphereGeometry(1.25, 20, 16), skin);
-  body.scale.set(.95, 1.35, 1.05); body.position.y = 2.5; kaiju.add(body);
-  const chest = new THREE.Mesh(new THREE.SphereGeometry(.95, 18, 14), belly);
-  chest.scale.set(.8, 1.25, .7); chest.position.set(0, 2.35, .55); kaiju.add(chest);
-  const head = new THREE.Group(); head.position.set(0, 4.45, .35); head.name = 'head';
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(.62, 18, 14), skin);
-  skull.scale.set(.85, .8, 1.15); head.add(skull);
-  head.add(box(.62, .34, .85, 0x46544a, 0, -.12, .62));
-  head.add(box(.56, .14, .8, 0x5a6a5e, 0, -.38, .58));
+  // 참고 사진처럼: 큰 머리, 화난 눈, 넓은 입과 이빨, 짧은 팔·굵은 다리, 큰 발톱 (로우폴리)
+  const skin = new THREE.MeshStandardMaterial({ color: 0x3d4a42, roughness: .9, flatShading: true });
+  const belly = new THREE.MeshStandardMaterial({ color: 0x8a9a8c, roughness: .9, flatShading: true });
+  const clawM = new THREE.MeshStandardMaterial({ color: 0xf0d9a0, roughness: .5, flatShading: true });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.3, 10, 8), skin);
+  body.scale.set(1, 1.25, .95); body.position.y = 2.3; kaiju.add(body);
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(1.0, 10, 8), belly);
+  chest.scale.set(.82, 1.2, .68); chest.position.set(0, 2.15, .55); kaiju.add(chest);
+  const head = new THREE.Group(); head.position.set(0, 4.35, .3); head.name = 'head';
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(.85, 10, 8), skin);
+  skull.scale.set(1, .92, 1); head.add(skull);
+  const snout = new THREE.Mesh(new THREE.SphereGeometry(.55, 9, 7), skin);
+  snout.scale.set(1.05, .62, 1); snout.position.set(0, -.32, .55); head.add(snout);
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(.5, 9, 7), skin);
+  jaw.scale.set(1, .45, 1); jaw.position.set(0, -.72, .5); head.add(jaw);
+  const mouth = box(.78, .3, .5, 0xb02020, 0, -.52, .62); head.add(mouth);
   for (let i = 0; i < 7; i++) {
-    const tooth = new THREE.Mesh(new THREE.ConeGeometry(.045, .16, 6), mat(0xf5f1e6));
-    tooth.rotation.x = Math.PI; tooth.position.set(-.24 + i * .08, -.32, .95); head.add(tooth);
+    const t1 = new THREE.Mesh(new THREE.ConeGeometry(.07, .22, 5), clawM);
+    t1.rotation.x = Math.PI; t1.position.set(-.36 + i * .12, -.42, .88); head.add(t1);
+    const t2 = new THREE.Mesh(new THREE.ConeGeometry(.06, .18, 5), clawM);
+    t2.position.set(-.3 + i * .1, -.66, .86); head.add(t2);
   }
-  for (const sx of [-.34, .34]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8),
-      new THREE.MeshStandardMaterial({ color: 0xffd23e, emissive: 0xff9d00, emissiveIntensity: 1.4 }));
-    eye.position.set(sx, .14, .48); head.add(eye);
-    head.add(box(.3, .1, .3, 0x2f3a33, sx, .3, .45));
+  for (const sx of [-.38, .38]) {
+    const white = new THREE.Mesh(new THREE.SphereGeometry(.17, 10, 8), mat(0xffffff));
+    white.scale.set(1, 1.15, .6); white.position.set(sx, .18, .72); head.add(white);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(.085, 8, 8), mat(0x14181c));
+    pupil.position.set(sx * .92, .14, .86); head.add(pupil);
+    const brow = box(.42, .12, .2, 0x2f3a33, sx, .42, .68);
+    brow.rotation.z = sx < 0 ? -.45 : .45; head.add(brow);
+    const nostril = new THREE.Mesh(new THREE.SphereGeometry(.05, 6, 6), mat(0x222a24));
+    nostril.position.set(sx * .45, -.12, 1.02); head.add(nostril);
+  }
+  for (let i = 0; i < 3; i++) {
+    const crest = new THREE.Mesh(new THREE.ConeGeometry(.16, .4, 4), skin);
+    crest.position.set(0, .82, .25 - i * .3); crest.rotation.x = -.3; head.add(crest);
   }
   kaiju.add(head);
   for (let i = 0; i < 7; i++) {
-    const plate = new THREE.Mesh(new THREE.ConeGeometry(.3 - i * .02, .85 - i * .06, 4),
-      new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2e9fd8, emissiveIntensity: .9, roughness: .4 }));
+    const plate = new THREE.Mesh(new THREE.ConeGeometry(.34 - i * .025, .95 - i * .07, 4),
+      new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2e9fd8, emissiveIntensity: .9, roughness: .4, flatShading: true }));
     plate.scale.z = .35;
-    plate.position.set(0, 4.15 - i * .52, -.85 - Math.sin(i * .5) * .18);
+    plate.position.set(0, 4.0 - i * .5, -.95 - Math.sin(i * .5) * .15);
     plate.rotation.x = -.35; kaiju.add(plate);
   }
-  for (const sx of [-1.05, 1.05]) {
-    const arm = new THREE.Group(); arm.position.set(sx, 3.35, .25);
+  for (const sx of [-1.15, 1.15]) {
+    const arm = new THREE.Group(); arm.position.set(sx, 3.15, .35);
     arm.name = sx < 0 ? 'armL' : 'armR';
-    const upper = new THREE.Mesh(new THREE.CylinderGeometry(.3, .24, 1.5, 12), skin);
-    upper.position.y = -.7; arm.add(upper);
+    const upper = new THREE.Mesh(new THREE.SphereGeometry(.42, 9, 7), skin);
+    upper.scale.set(.85, 1.35, .85); upper.position.y = -.5; arm.add(upper);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(.36, 9, 7), skin);
+    hand.position.set(0, -1.05, .18); arm.add(hand);
     for (let c = 0; c < 3; c++) {
-      const claw = new THREE.Mesh(new THREE.ConeGeometry(.07, .34, 6), mat(0xf5f1e6));
-      claw.rotation.x = Math.PI * .8;
-      claw.position.set(-.16 + c * .16, -1.5, .18); arm.add(claw);
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(.11, .42, 5), clawM);
+      claw.rotation.x = Math.PI * .75;
+      claw.position.set(-.22 + c * .22, -1.28, .42); arm.add(claw);
     }
-    arm.rotation.z = sx < 0 ? .35 : -.35; kaiju.add(arm);
+    arm.rotation.z = sx < 0 ? .3 : -.3; kaiju.add(arm);
   }
-  for (const sx of [-.62, .62]) {
-    const leg = new THREE.Group(); leg.position.set(sx, 1.55, 0);
+  for (const sx of [-.72, .72]) {
+    const leg = new THREE.Group(); leg.position.set(sx, 1.5, 0);
     leg.name = sx < 0 ? 'legL' : 'legR';
-    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(.48, .38, 1.5, 14), skin);
-    thigh.position.y = -.72; leg.add(thigh);
-    leg.add(box(.72, .3, 1.15, 0x35423a, 0, -1.42, .28));
+    const thigh = new THREE.Mesh(new THREE.SphereGeometry(.68, 10, 8), skin);
+    thigh.scale.set(.9, 1.15, 1); thigh.position.y = -.62; leg.add(thigh);
+    const foot = box(.95, .34, 1.35, 0x35423a, 0, -1.38, .35); leg.add(foot);
     for (let c = 0; c < 3; c++) {
-      const claw = new THREE.Mesh(new THREE.ConeGeometry(.09, .4, 6), mat(0xf5f1e6));
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(.15, .5, 5), clawM);
       claw.rotation.x = Math.PI / 2;
-      claw.position.set(-.24 + c * .24, -1.48, .95); leg.add(claw);
+      claw.position.set(-.32 + c * .32, -1.42, 1.12); leg.add(claw);
     }
     kaiju.add(leg);
   }
   for (let i = 0; i < 6; i++) {
     const seg = new THREE.Group();
-    seg.position.set(0, 1.7 - i * .16, -1.0 - i * .92);
+    seg.position.set(0, 1.6 - i * .17, -1.05 - i * .88);
     seg.name = 'tail' + i;
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(.42 - i * .06, .36 - i * .06, 1.05, 12), skin);
-    body.rotation.x = Math.PI / 2 - .12; seg.add(body);
-    const spike = new THREE.Mesh(new THREE.ConeGeometry(.16, .45, 4),
-      new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2e9fd8, emissiveIntensity: .8 }));
-    spike.scale.z = .35; spike.position.y = .42; seg.add(spike);
+    const tbody = new THREE.Mesh(new THREE.CylinderGeometry(.46 - i * .065, .4 - i * .065, 1.0, 9), skin);
+    tbody.rotation.x = Math.PI / 2 - .12; seg.add(tbody);
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(.2, .55, 4),
+      new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2e9fd8, emissiveIntensity: .8, flatShading: true }));
+    spike.scale.z = .35; spike.position.y = .45; seg.add(spike);
     kaiju.add(seg);
   }
   kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
@@ -811,71 +828,70 @@ function updateKaiju(t) {
 // 국회의사당이 반으로 갈라지며 등장하는 로봇
 const robot = new THREE.Group();
 {
+  // 참고 사진처럼: 육중한 어깨 장갑, 작은 머리, 스커트 장갑, 왼팔 실드, 굵은 다리 (색은 기존 흰/파랑/빨강)
   const white = new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: .35, metalness: .35 });
   const blue = new THREE.MeshStandardMaterial({ color: 0x1d4e9e, roughness: .4, metalness: .3 });
   const red = new THREE.MeshStandardMaterial({ color: 0xd83a34, roughness: .4, metalness: .3 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x2b343a, roughness: .6, metalness: .4 });
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.9, 1.0), white);
-  torso.position.y = 3.6; robot.add(torso);
-  const chest = new THREE.Mesh(new THREE.BoxGeometry(1.78, .85, 1.06), blue);
-  chest.position.y = 4.05; robot.add(chest);
-  const emblem = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .1, 24),
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.7, 1.05), white);
+  torso.position.y = 3.75; robot.add(torso);
+  const chest = new THREE.Mesh(new THREE.BoxGeometry(1.9, .9, 1.15), blue);
+  chest.position.y = 4.2; robot.add(chest);
+  for (const sx of [-.55, .55]) {
+    const vent = box(.5, .45, .08, 0x2b343a, sx, 4.2, .6); robot.add(vent);
+  }
+  const emblem = new THREE.Mesh(new THREE.CylinderGeometry(.24, .24, .1, 24),
     new THREE.MeshStandardMaterial({ color: 0xffd23e, emissive: 0xff9d00, emissiveIntensity: .8 }));
-  emblem.rotation.x = Math.PI / 2; emblem.position.set(0, 4.05, .56); robot.add(emblem);
-  const pelvis = new THREE.Mesh(new THREE.BoxGeometry(1.35, .65, .9), red);
-  pelvis.position.y = 2.45; robot.add(pelvis);
+  emblem.rotation.x = Math.PI / 2; emblem.position.set(0, 4.2, .62); robot.add(emblem);
+  const pelvis = new THREE.Mesh(new THREE.BoxGeometry(1.4, .6, .95), red);
+  pelvis.position.y = 2.65; robot.add(pelvis);
+  for (const sx of [-.85, .85]) {                                  // 스커트 장갑
+    const skirt = box(.55, 1.0, 1.05, 0xf2f4f6, sx, 2.35, 0);
+    skirt.rotation.z = sx < 0 ? .14 : -.14; robot.add(skirt);
+  }
+  const frontSkirt = box(.7, .95, .12, 0x1d4e9e, 0, 2.3, .55);
+  frontSkirt.rotation.x = .12; robot.add(frontSkirt);
   const head = new THREE.Group(); head.position.y = 5.05; head.name = 'rhead';
-  const helm = new THREE.Mesh(new THREE.SphereGeometry(.52, 20, 16), white);
-  helm.scale.set(.9, 1, .95); head.add(helm);
-  head.add(box(.62, .3, .2, 0x2b343a, 0, -.08, .42));
-  for (const sx of [-.17, .17]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(.075, 10, 8),
-      new THREE.MeshStandardMaterial({ color: 0xffe28a, emissive: 0xffc93e, emissiveIntensity: 1.8 }));
-    eye.position.set(sx, .02, .5); head.add(eye);
+  const helm = new THREE.Mesh(new THREE.SphereGeometry(.4, 16, 12), white);
+  helm.scale.set(.92, 1, .98); head.add(helm);
+  head.add(box(.52, .34, .24, 0x2b343a, 0, -.16, .3));
+  const visor = box(.44, .09, .06, 0x111111, 0, .06, .38);
+  visor.material = new THREE.MeshStandardMaterial({ color: 0x20060a, emissive: 0xff2a2a, emissiveIntensity: 2.4 });
+  head.add(visor);
+  for (const sx of [-.3, .3]) {
+    const horn = new THREE.Mesh(new THREE.ConeGeometry(.07, .8, 8), red);
+    horn.position.set(sx, .55, .05); horn.rotation.z = sx < 0 ? .5 : -.5; head.add(horn);
+    const fin = box(.06, .5, .42, 0xd83a34, sx * 1.35, .05, -.05); head.add(fin);
   }
-  for (const sx of [-.3, .3]) {                                  // V자 뿔
-    const horn = new THREE.Mesh(new THREE.ConeGeometry(.09, .85, 8), red);
-    horn.position.set(sx, .62, .1); horn.rotation.z = sx < 0 ? .55 : -.55; head.add(horn);
-  }
-  const crest = box(.12, .5, .5, 0xd83a34, 0, .55, -.05); head.add(crest);
   robot.add(head);
-  for (const sx of [-1.02, 1.02]) {                              // 어깨+팔
-    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(.36, 16, 12), blue);
-    shoulder.position.set(sx, 4.35, 0); robot.add(shoulder);
-    const arm = new THREE.Group(); arm.position.set(sx, 4.3, 0);
+  for (const sx of [-1.35, 1.35]) {                               // 어깨 장갑 + 팔
+    const pauldron = new THREE.Mesh(new THREE.SphereGeometry(.62, 14, 10), blue);
+    pauldron.scale.set(1, .92, 1.05); pauldron.position.set(sx, 4.55, 0); robot.add(pauldron);
+    const arm = new THREE.Group(); arm.position.set(sx, 4.35, 0);
     arm.name = sx < 0 ? 'rarmL' : 'rarmR';
-    const upper = new THREE.Mesh(new THREE.CylinderGeometry(.2, .17, 1.0, 12), white);
-    upper.position.y = -.52; arm.add(upper);
-    const fore = new THREE.Mesh(new THREE.CylinderGeometry(.23, .27, .95, 12), blue);
-    fore.position.y = -1.45; arm.add(fore);
-    const fist = new THREE.Mesh(new THREE.SphereGeometry(.27, 14, 12), dark);
-    fist.position.y = -2.05; arm.add(fist);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(.27, .23, 1.05, 12), white);
+    upper.position.y = -.55; arm.add(upper);
+    const fore = new THREE.Mesh(new THREE.BoxGeometry(.62, 1.05, .7), blue);
+    fore.position.y = -1.55; arm.add(fore);
+    const fist = new THREE.Mesh(new THREE.SphereGeometry(.3, 12, 10), dark);
+    fist.position.y = -2.25; arm.add(fist);
     robot.add(arm);
   }
-  for (const sx of [-.48, .48]) {                                // 다리
-    const leg = new THREE.Group(); leg.position.set(sx, 2.15, 0);
+  const shield = box(.14, 2.5, 1.15, 0xf2f4f6, -1.95, 3.1, .1);   // 왼팔 실드
+  shield.rotation.z = .06; robot.add(shield);
+  const shieldTrim = box(.16, 2.5, .18, 0xd83a34, -1.95, 3.1, .62); robot.add(shieldTrim);
+  for (const sx of [-.52, .52]) {                                 // 굵은 다리
+    const leg = new THREE.Group(); leg.position.set(sx, 2.35, 0);
     leg.name = sx < 0 ? 'rlegL' : 'rlegR';
-    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(.38, .32, 1.15, 12), white);
-    thigh.position.y = -.55; leg.add(thigh);
-    const shin = new THREE.Mesh(new THREE.CylinderGeometry(.34, .46, 1.1, 12), blue);
-    shin.position.y = -1.62; leg.add(shin);
-    leg.add(box(.62, .28, 1.05, 0xd83a34, 0, -2.28, .18));
+    const thigh = new THREE.Mesh(new THREE.BoxGeometry(.72, 1.05, .85), white);
+    thigh.position.y = -.52; leg.add(thigh);
+    const shin = new THREE.Mesh(new THREE.BoxGeometry(.85, 1.05, .95), blue);
+    shin.position.y = -1.55; leg.add(shin);
+    leg.add(box(.95, .32, 1.4, 0xd83a34, 0, -2.22, .2));
     robot.add(leg);
   }
   robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
-  // 세련된 디테일: 발광 바이저, 가슴 코어, 어깨 핀
-  const visor = box(.52, .1, .06, 0x111111, 0, 5.12, .46);
-  visor.material = new THREE.MeshStandardMaterial({ color: 0x0a1420, emissive: 0x38e1ff, emissiveIntensity: 2.2 });
-  robot.add(visor);
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .08, 24),
-    new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffd23e, emissiveIntensity: 2.4 }));
-  core.rotation.x = Math.PI / 2; core.position.set(0, 4.05, .6); robot.add(core);
-  for (const sx of [-1, 1]) {
-    const fin = new THREE.Mesh(new THREE.ConeGeometry(.16, 1.1, 4), mat(0xd83a34));
-    fin.position.set(sx * .95, 4.75, -.1); fin.rotation.z = sx * -.5; robot.add(fin);
-    const stripe = box(.08, .9, .05, 0x2e6fd8, sx * .32, 3.3, .52); robot.add(stripe);
-  }
 robot.visible = false; robot.scale.setScalar(.8); scene.add(robot);
 // 국회의사당 좌/우 반쪽 (클리핑 평면)
 renderer.localClippingEnabled = true;
