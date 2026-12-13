@@ -135,8 +135,18 @@ const BUILDINGS = [
     sections: [{ title: '대법관', query: '대법관', limit: 14 }] },
   { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 3.5, z: -7, query: '헌법재판소장', org: '헌법재판소',
     roles: ['헌법재판소장'],
-    sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] }
+    sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] },
+  { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, org: '미국 행정부',
+    roles: [{ id: 'donald-trump', label: '대통령' }, { id: 'jd-vance', label: '부통령' }] }
 ];
+const US_DEPARTMENTS = [
+  ['국무부', 'state.gov'], ['재무부', 'treasury.gov'], ['국방부', 'defense.gov'],
+  ['법무부', 'justice.gov'], ['내무부', 'doi.gov'], ['농무부', 'usda.gov'],
+  ['상무부', 'commerce.gov'], ['노동부', 'dol.gov'], ['보건복지부', 'hhs.gov'],
+  ['주택도시개발부', 'hud.gov'], ['교통부', 'transportation.gov'], ['에너지부', 'energy.gov'],
+  ['교육부', 'ed.gov'], ['보훈부', 'va.gov'], ['국토안보부', 'dhs.gov']
+];
+const domesticBuildings = BUILDINGS.filter(building => building.id !== 'whitehouse');
 const REGIONS = [ // [이름, 열, 행]
   ['강원', 3, 0], ['인천', 0, 1], ['서울', 1, 1], ['경기', 2, 1],
   ['충남', 1, 2], ['충북', 2, 2], ['경북', 3, 2], ['세종', 1, 3], ['대전', 2, 3], ['대구', 3, 3],
@@ -475,7 +485,35 @@ function constitutionalCourt() {
   flag(g, -2.9, .34, 1.9);
   return g;
 }
-const builders = { bluehouse: blueHouse, assembly: assemblyHall, supreme: supremeCourt, constitutional: constitutionalCourt };
+function whiteHouse() {
+  const group = new THREE.Group();
+  const limestone = 0xf2efe5;
+  group.add(box(4.7, 2.1, 2.55, limestone, 0, 1.17, 0));
+  group.add(box(4.95, .2, 2.8, limestone, 0, 2.27, 0));
+  glassWindow(group, 9, 2, 4, .72, .75, 1.29, .24, .44);
+  columns(group, 6, 2.05, 1.78, 1.98, limestone);
+  group.add(box(2.55, .17, .88, limestone, 0, 1.81, 1.70));
+  const pediment = new THREE.Shape();
+  pediment.moveTo(-1.3, 0);
+  pediment.lineTo(1.3, 0);
+  pediment.lineTo(0, .45);
+  pediment.closePath();
+  const gable = new THREE.Mesh(new THREE.ExtrudeGeometry(pediment, { depth: .74, bevelEnabled: false }), mat(limestone));
+  gable.position.set(0, 1.89, 1.28);
+  group.add(gable);
+  stairs(group, 2.5, 3, 2.25, limestone);
+  group.add(box(.035, .85, .035, 0xa1aab0, 0, 2.76, 0));
+  group.add(box(.62, .32, .03, limestone, .31, 3.0, 0));
+  for (let stripe = 0; stripe < 4; stripe++) {
+    group.add(box(.62, .035, .034, 0xb72e3b, .31, 2.88 + stripe * .08, 0));
+  }
+  group.add(box(.25, .17, .041, 0x264774, .13, 3.08, 0));
+  return group;
+}
+const builders = {
+  bluehouse: blueHouse, assembly: assemblyHall, supreme: supremeCourt,
+  constitutional: constitutionalCourt, whitehouse: whiteHouse
+};
 
 function tree(x, z, s = 1) {
   const g = new THREE.Group();
@@ -622,7 +660,7 @@ function updateUfo(t) {
   }
   if (!ufoFlight && t > nextUfoAt && !kaijuEvent) {
     const target = Math.random() < .55 ? BUILDINGS.find(b => b.id === 'assembly')
-      : BUILDINGS[Math.floor(Math.random() * BUILDINGS.length)];
+      : domesticBuildings[Math.floor(Math.random() * domesticBuildings.length)];
     ufoFlight = { start: t, phase: 'approach', target,
       from: new THREE.Vector3(-24, 5.4, target.z - 3),
       hover: new THREE.Vector3(target.x, 6.1, target.z) };
@@ -1187,7 +1225,15 @@ function selectBuilding(b, moveCamera = true) {
           .map(role => ({ person, role })));
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
-    }).join('')}</section>`;
+    }).join('')}
+    ${b.id === 'whitehouse' ? `<div class="section-title">대통령실과 내각</div>
+      <ul><li><a href="https://www.whitehouse.gov/administration/" target="_blank" rel="noopener">대통령실·백악관 공식 조직</a></li>
+      <li><a href="https://www.whitehouse.gov/administration/cabinet/" target="_blank" rel="noopener">내각 구성원 공식 명단</a></li></ul>
+      <div class="section-title">연방 행정부 15개 부처</div>
+      <ul>${US_DEPARTMENTS.map(([name, domain]) => `<li><a href="https://www.${domain}/" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>
+      <p><a href="https://www.usa.gov/branches-of-government" target="_blank" rel="noopener">미국 연방정부 구조</a> ·
+      <a href="https://www.usa.gov/agency-index" target="_blank" rel="noopener">기관 공식 목록</a></p>` : ''}
+    </section>`;
   bindPeople(panel);
 }
 function showMap() {
@@ -1440,7 +1486,7 @@ document.querySelector('#search').addEventListener('submit', event => {
   showSearch();
 });
 panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
-  <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
+  <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 · 백악관 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
 </script>
 </body>
 </html>

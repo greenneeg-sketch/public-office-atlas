@@ -348,6 +348,16 @@
   ],
   "offices": [
     {
+      "id": "us-vice-president",
+      "organizationId": "us-government",
+      "title": "부통령",
+      "parentId": null,
+      "aliases": [
+        "미국 부통령",
+        "Vice President of the United States"
+      ]
+    },
+    {
       "id": "president",
       "organizationId": "executive",
       "title": "대통령",
@@ -1023,6 +1033,22 @@
     }
   ],
   "people": [
+    {
+      "id": "jd-vance",
+      "name": "JD 밴스",
+      "nativeName": "JD Vance",
+      "profileUrl": "https://www.whitehouse.gov/administration/jd-vance/",
+      "relatedSourceIds": [
+        "jd-vance-profile"
+      ],
+      "photo": {
+        "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/Vice-President-JD-Vance-3.jpg",
+        "sourceId": "jd-vance-profile",
+        "credit": "미국 백악관",
+        "rights": "백악관 저작권 안내",
+        "licenseUrl": "https://www.whitehouse.gov/copyright/"
+      }
+    },
     {
       "id": "park-chan-dae",
       "name": "박찬대",
@@ -2556,6 +2582,19 @@
     }
   ],
   "terms": [
+    {
+      "officeId": "us-vice-president",
+      "personId": "jd-vance",
+      "startsOn": "2025-01-20",
+      "endsOn": null,
+      "lastVerifiedOn": "2026-12-11",
+      "sourceIds": [
+        "jd-vance-sworn"
+      ],
+      "verificationSourceIds": [
+        "jd-vance-profile"
+      ]
+    },
     {
       "officeId": "house-steering-chair",
       "personId": "park-chan-dae",
@@ -4186,6 +4225,19 @@
     }
   ],
   "sources": [
+    {
+      "id": "jd-vance-sworn",
+      "kind": "official",
+      "title": "미국 의회 취임위원회 · 제60회 대통령·부통령 취임식",
+      "url": "https://www.inaugural.senate.gov/60th-inaugural-ceremonies/",
+      "datedOn": "2025-01-20"
+    },
+    {
+      "id": "jd-vance-profile",
+      "kind": "official",
+      "title": "미국 백악관 · JD 밴스 부통령 소개와 사진",
+      "url": "https://www.whitehouse.gov/administration/jd-vance/"
+    },
     {
       "id": "steering-chair-june-2024",
       "kind": "article",
