@@ -123,6 +123,7 @@ export function createPeopleApi(catalog, roster, baseUrl) {
         person.membership = {
           title: '국회의원', country: 'KR', assembly: roster.assembly, date: assembly.date,
           party: member.party, district: member.district, committee: member.committee ?? null,
+          committeeRole: member.committeeRole ?? null,
           term: record ? termDates(record) : null, sources,
           ...(record?.label ? { termNote: record.label } : {})
         };
