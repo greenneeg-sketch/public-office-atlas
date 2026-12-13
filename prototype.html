@@ -108,6 +108,10 @@ const sceneEl = document.querySelector('#scene');
 const panel = document.querySelector('#panel');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xe6f2ec, 26, 46);
@@ -117,7 +121,13 @@ const homeDistance = () => sceneEl.clientWidth < sceneEl.clientHeight ? 30 : 19;
 camera.position.copy(camPos);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, 1.15));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-sun.position.set(8, 14, 8); scene.add(sun);
+sun.position.set(9, 15, 7);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -8;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
 
 const mat = color => new THREE.MeshStandardMaterial({ color, roughness: .75 });
 function box(w, h, d, color, x = 0, y = 0, z = 0) {
@@ -134,41 +144,122 @@ function columns(group, count, width, height, z, color = 0xf4f1e8) {
     c.position.set(-width / 2 + width * i / (count - 1), height / 2, z); group.add(c);
   }
 }
+
+function windows(group, cols, rows, width, y0, dy, z, color = 0x2c4a55, w = .22, h = .34) {
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const win = box(w, h, .05, color, cols === 1 ? 0 : -width / 2 + width * c / (cols - 1), y0 + r * dy, z);
+    win.material = new THREE.MeshStandardMaterial({ color, roughness: .25, metalness: .35 });
+    group.add(win);
+  }
+}
+function stairs(group, width, steps, z, color = 0xd8d2c2) {
+  for (let i = 0; i < steps; i++)
+    group.add(box(width - i * .18, .09, .3, color, 0, .045 + i * .09, z + (steps - i) * .17));
+}
+function tiledRoof(w, d, h, color, ridgeColor) {
+  const g = new THREE.Group();
+  const main = roof(w, d, h, color); g.add(main);
+  // 처마 끝 곡선 느낌의 얇은 판
+  const eave = box(w * 1.04, .07, d * 1.08, ridgeColor, 0, -h / 2 + .02, 0); g.add(eave);
+  // 기와 골 (앞면 세로 줄)
+  const ribs = Math.max(7, Math.round(w * 4));
+  for (let i = 0; i < ribs; i++) {
+    const x = -w / 2 + w * i / (ribs - 1);
+    const rib = box(.045, h * 1.02, .045, ridgeColor, x * .82, 0, d * .30);
+    rib.rotation.x = Math.atan2(d / 2, h) - .12; g.add(rib);
+  }
+  // 용마루
+  g.add(box(w * .52, .11, .16, ridgeColor, 0, h / 2 + .02, 0));
+  return g;
+}
+function flag(group, x, y, z) {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.5, 8), mat(0x9aa5a1));
+  pole.position.set(x, y + .75, z); group.add(pole);
+  const cloth = box(.52, .34, .02, 0xffffff, x + .28, y + 1.28, z); group.add(cloth);
+  const taegeuk = new THREE.Mesh(new THREE.CircleGeometry(.1, 20), mat(0xcd2e3a));
+  taegeuk.position.set(x + .28, y + 1.28, z + .02); group.add(taegeuk);
+  const blue = new THREE.Mesh(new THREE.CircleGeometry(.1, 20, Math.PI, Math.PI), mat(0x0047a0));
+  blue.position.copy(taegeuk.position); blue.position.z += .005; group.add(blue);
+}
 function blueHouse() {
   const g = new THREE.Group();
-  g.add(box(3.6, 1.1, 1.8, 0xf7f3ea, 0, .55));
-  const r = roof(4.3, 2.5, 1.15, 0x1d6f8e); r.position.y = 1.68; g.add(r);
-  g.add(box(1.2, .7, 1.2, 0xf7f3ea, -2.2, .35, .3), box(1.2, .7, 1.2, 0xf7f3ea, 2.2, .35, .3));
-  const r2 = roof(1.6, 1.6, .6, 0x1d6f8e); r2.position.set(-2.2, 1, .3); g.add(r2);
-  const r3 = r2.clone(); r3.position.x = 2.2; g.add(r3);
+  g.add(box(4.4, .28, 2.6, 0xcfc8b4, 0, .14));                 // 기단
+  g.add(box(3.7, 1.15, 1.9, 0xf7f3ea, 0, .86));               // 본관
+  columns(g, 8, 3.3, 1.15, .98, 0xa84a36);                     // 붉은 기둥
+  windows(g, 7, 1, 3.0, .92, 0, .97, 0x3a5a66, .3, .55);
+  g.add(box(4.0, .16, 2.2, 0x8a4a38, 0, 1.5));                // 공포층
+  const r = tiledRoof(4.5, 2.7, 1.25, 0x1d6f8e, 0x155a74); r.position.y = 2.2; g.add(r);
+  for (const sx of [-2.45, 2.45]) {                            // 좌우 별관
+    g.add(box(1.35, .8, 1.35, 0xf7f3ea, sx, .55, .35));
+    windows(g, 2, 1, .7, .6, 0, 1.04, 0x3a5a66, .26, .4);
+    const sr = tiledRoof(1.75, 1.75, .68, 0x1d6f8e, 0x155a74);
+    sr.position.set(sx, 1.28, .35); g.add(sr);
+  }
+  stairs(g, 1.7, 3, 1.15);
+  flag(g, 0, 2.75, 0);
   return g;
 }
 function assemblyHall() {
   const g = new THREE.Group();
-  g.add(box(4.2, 1.5, 2, 0xe9e2d2, 0, .75));
-  columns(g, 9, 3.8, 1.5, 1.02);
-  g.add(box(4.4, .28, 2.3, 0xd9cfb6, 0, 1.64));
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(.95, 1.05, .55, 24), mat(0xe9e2d2));
-  drum.position.y = 2.05; g.add(drum);
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(.98, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-    mat(0x3f8f7a));
-  dome.position.y = 2.32; g.add(dome);
+  g.add(box(4.9, .3, 2.7, 0xcfc4a8, 0, .15));                 // 기단
+  g.add(box(4.3, 1.55, 2.1, 0xe9e2d2, 0, 1.07));              // 본체
+  columns(g, 11, 4.0, 1.55, 1.08);                             // 열주
+  windows(g, 9, 1, 3.6, 1.1, 0, 1.06, 0x46606e, .24, .9);
+  g.add(box(4.6, .3, 2.45, 0xd9cfb6, 0, 2.0));                // 엔타블러처
+  g.add(box(3.4, .22, 1.9, 0xe2d8c0, 0, 2.26));
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.12, .6, 28), mat(0xe9e2d2));
+  drum.position.y = 2.66; g.add(drum);
+  for (let i = 0; i < 14; i++) {                               // 드럼 창
+    const a = i / 14 * Math.PI * 2;
+    const win = box(.14, .34, .05, 0x46606e, Math.sin(a) * 1.04, 2.66, Math.cos(a) * 1.04);
+    win.rotation.y = a; g.add(win);
+  }
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1.02, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0x3f8f7a, roughness: .45, metalness: .25 }));
+  dome.position.y = 2.96; g.add(dome);
+  for (let i = 0; i < 16; i++) {                               // 돔 리브
+    const a = i / 16 * Math.PI * 2;
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(1.03, .018, 6, 24, Math.PI / 2), mat(0x2f7260));
+    rib.position.y = 2.96; rib.rotation.y = a; g.add(rib);
+  }
+  const finial = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .42, 8), mat(0xc9a227));
+  finial.position.y = 4.15; g.add(finial);
+  stairs(g, 2.4, 3, 1.25);
+  flag(g, -2.0, .3, 1.5); flag(g, 2.0, .3, 1.5);
   return g;
 }
 function supremeCourt() {
   const g = new THREE.Group();
-  g.add(box(2.2, 3.4, 1.8, 0xdfe5e2, 0, 1.7));
-  g.add(box(2.5, .3, 2.1, 0x8fa8a0, 0, 3.55));
-  for (let i = 0; i < 5; i++) g.add(box(1.7, .34, .06, 0x35565e, 0, .7 + i * .62, .93));
-  g.add(box(1.1, 1.6, 1.4, 0xcfd9d4, -1.7, .8), box(1.1, 1.6, 1.4, 0xcfd9d4, 1.7, .8));
+  g.add(box(4.6, .26, 2.5, 0xb9c4be, 0, .13));
+  g.add(box(2.3, 3.5, 1.9, 0xdfe5e2, 0, 2.0));                // 중앙 타워
+  for (let i = 0; i < 6; i++) g.add(box(2.42, .09, 2.02, 0x9fb3aa, 0, .62 + i * .56, 0)); // 층 띠
+  windows(g, 4, 6, 1.5, .85, .56, .97, 0x2c4a55, .26, .36);
+  g.add(box(2.6, .34, 2.2, 0x8fa8a0, 0, 3.92));               // 옥상 코니스
+  g.add(box(1.2, .5, 1.1, 0xc7d2cc, 0, 4.32));
+  for (const sx of [-1.85, 1.85]) {                            // 좌우 동
+    g.add(box(1.25, 1.7, 1.55, 0xcfd9d4, sx, 1.1, .1));
+    windows(g, 2, 3, .65, .65, .52, .9, 0x2c4a55, .24, .34);
+    g.add(box(1.42, .16, 1.72, 0x8fa8a0, sx, 2.02, .1));
+  }
+  columns(g, 5, 1.5, 1.0, 1.12, 0xeef2ef);                     // 현관 열주
+  g.add(box(1.9, .16, .5, 0x8fa8a0, 0, 1.32, 1.12));
+  stairs(g, 1.8, 3, 1.3);
+  flag(g, 0, 4.55, 0);
   return g;
 }
 function constitutionalCourt() {
   const g = new THREE.Group();
-  g.add(box(3.4, 1.2, 1.9, 0xf3ead9, 0, .6));
-  columns(g, 7, 3, 1.2, .97, 0xb5533c);
-  const r = roof(4.1, 2.6, .95, 0x46586a); r.position.y = 1.68; g.add(r);
-  g.add(box(4.2, .16, .3, 0x8a4a38, 0, 1.24, 1.05));
+  g.add(box(4.3, .28, 2.6, 0xcfc8b4, 0, .14));
+  g.add(box(3.5, 1.25, 2.0, 0xf3ead9, 0, .9));
+  columns(g, 8, 3.15, 1.25, 1.02, 0xb5533c);
+  windows(g, 7, 1, 2.8, .95, 0, 1.01, 0x3a5a66, .28, .6);
+  g.add(box(3.85, .18, 2.3, 0x8a4a38, 0, 1.61));              // 공포층
+  const r = tiledRoof(4.35, 2.75, 1.05, 0x46586a, 0x35465a); r.position.y = 2.22; g.add(r);
+  for (const sx of [-2.15, 2.15]) {                            // 백송 느낌의 소나무 자리 표시 기둥 장식
+    const pine = tree(sx, 1.35, .8); g.add(pine);
+  }
+  stairs(g, 1.8, 3, 1.2);
+  flag(g, 0, 2.7, 0);
   return g;
 }
 const builders = { bluehouse: blueHouse, assembly: assemblyHall, supreme: supremeCourt, constitutional: constitutionalCourt };
@@ -188,14 +279,14 @@ const ring = new THREE.Mesh(new THREE.RingGeometry(2.95, 3.25, 48),
   new THREE.MeshBasicMaterial({ color: 0x075f52, side: THREE.DoubleSide }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; scene.add(ring);
 const ground = new THREE.Mesh(new THREE.CircleGeometry(15, 48), mat(0xbcd9c9));
-ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; scene.add(ground);
+ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; ground.receiveShadow = true; scene.add(ground);
 const pickables = [], labels = [];
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
   g.position.x = b.x; g.userData.building = b;
-  g.traverse(o => { o.userData.building = b; if (o.isMesh) pickables.push(o); });
+  g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
-  plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, 0); scene.add(plaza, g);
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, 0); plaza.receiveShadow = true; scene.add(plaza, g);
   b.group = g;
   const el = document.createElement('div');
   el.className = 'label'; el.innerHTML = `${b.name}<small>${b.sub}</small>`;
