@@ -7607,7 +7607,14 @@
    "name": "이승돈",
    "relatedSourceIds": [
     "rda-chief-source"
-   ]
+   ],
+   "photo": {
+    "url": "https://www.rda.go.kr/inc/img/sub/profile_photo_chungjang_31sti_1.jpg",
+    "sourceId": "rda-chief-holder-photo",
+    "credit": "농촌진흥청",
+    "rights": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "forest-chief-holder",
@@ -7621,7 +7628,14 @@
    "name": "김용선",
    "relatedSourceIds": [
     "ip-chief-source"
-   ]
+   ],
+   "photo": {
+    "url": "https://www.kipo.go.kr/resource/images/profile_pic.jpg?v=2025111301",
+    "sourceId": "ip-chief-holder-photo",
+    "credit": "지식재산처",
+    "rights": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   }
   },
   {
    "id": "heritage-chief-holder",
@@ -15172,6 +15186,16 @@
    "title": "위키미디어 공용 · 사진 원문과 이용 조건",
    "url": "https://commons.wikimedia.org/wiki/File:Oh_Yoo-kyung's_portrait_(2025.09).jpg",
    "datedOn": "2025-09-05"
+  },
+  {
+   "id": "rda-chief-holder-photo",
+   "title": "농촌진흥청 · 기관장 프로필 사진과 공공누리 표시",
+   "url": "https://www.rda.go.kr/board/board.do?mode=html&prgId=idu_drctitrEntry"
+  },
+  {
+   "id": "ip-chief-holder-photo",
+   "title": "지식재산처 · 기관장 프로필 사진과 공공누리 표시",
+   "url": "https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200438"
   }
  ]
 }
