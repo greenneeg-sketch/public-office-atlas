@@ -1163,15 +1163,16 @@ function showMap() {
     const light = 68 - share * 34;                          // 압도할수록 진하게
     return dem >= ppp ? `hsl(216 72% ${light}%)` : `hsl(4 72% ${light}%)`;
   };
+  const svgLabels = [];
   const svgRegions = Object.entries(SHAPES).map(([name, [d, lx, ly]]) => {
     const shape = `<path d="${d}" fill="${regionColor(name)}" data-region="${name}"><title>${name} ${counts[name] ?? 0}명</title></path>`;
     const small = ['서울','인천','세종','대전','광주','대구','울산','부산'].includes(name);
     if (small) {
       const off = { '세종': [-11, 0], '대전': [10, 2], '서울': [0, -1], '부산': [6, 4] }[name] ?? [0, 0];
-      return shape + `<text x="${lx + off[0]}" y="${ly + off[1]}" font-size="8.6" font-weight="800">${name} ${counts[name] ?? 0}</text>`;
+      svgLabels.push(`<text x="${lx + off[0]}" y="${ly + off[1]}" font-size="8.6" font-weight="800">${name} ${counts[name] ?? 0}</text>`); return shape;
     }
-    return shape + `<text x="${lx}" y="${ly}" font-size="7.6">${name}</text>` +
-      `<text x="${lx}" y="${ly + 8}" font-size="7" font-weight="500">${counts[name] ?? 0}</text>`;
+    svgLabels.push(`<text x="${lx}" y="${ly}" font-size="7.6">${name}</text>` +
+      `<text x="${lx}" y="${ly + 8}" font-size="7" font-weight="500">${counts[name] ?? 0}</text>`); return shape;
   }).join('');
   const tiles = [];
   for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) {
@@ -1181,7 +1182,7 @@ function showMap() {
   }
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
-    <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도"><g class="zoomable">${svgRegions}</g></svg>
+    <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도"><g class="zoomable">${svgRegions}${svgLabels.join('')}</g></svg>
     <div class="legend"><span><i style="background:hsl(216 72% 42%)"></i>여당(민주당) 우세</span>
     <span><i style="background:hsl(4 72% 42%)"></i>야당(국민의힘) 우세</span><span>진할수록 격차 큼</span></div>
     <p style="text-align:center"><button class="tile" data-region="비례대표" style="padding:10px 22px;min-width:180px"><b>비례대표</b> <span>${counts['비례대표'] ?? 0}명</span>${bar('비례대표')}</button></p>
