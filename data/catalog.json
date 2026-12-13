@@ -7367,7 +7367,15 @@
    "name": "송기호",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/%EC%86%A1%EA%B8%B0%ED%98%B8_%ED%94%84%EB%A1%9C%ED%95%84_%EC%82%AC%EC%A7%84.jpg",
+    "sourceId": "song-gi-ho-photo",
+    "credit": "Jiyoon.moi · 위키미디어 공용",
+    "rights": "CC BY-SA 4.0",
+    "capturedOn": "2024-03-04",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
   },
   {
    "id": "lee-jae-seop",
@@ -7423,7 +7431,14 @@
    "name": "황인권",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Hwang_In-kwon%27s_portrait_%282025.10%29.jpg",
+    "sourceId": "hwang-in-kwon-photo",
+    "credit": "The White House · 위키미디어 공용",
+    "rights": "퍼블릭 도메인",
+    "capturedOn": "2025-10-29"
+   }
   },
   {
    "id": "park-gwan-cheon",
@@ -7549,7 +7564,15 @@
    "name": "오유경",
    "relatedSourceIds": [
     "mfds-chief-source"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Oh_Yoo-kyung%27s_portrait_%282025.09%29.jpg",
+    "sourceId": "mfds-chief-holder-photo",
+    "credit": "서울의소리 · 위키미디어 공용",
+    "rights": "CC BY 3.0",
+    "capturedOn": "2025-09-05",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   }
   },
   {
    "id": "mma-chief-holder",
@@ -7640,7 +7663,14 @@
    "name": "진영승",
    "relatedSourceIds": [
     "jcs-chair-source"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Jin_Young_Seung_%289822824%29_%28cropped%29.jpg",
+    "sourceId": "jcs-chair-holder-photo",
+    "credit": "U.S. Space Command · 위키미디어 공용",
+    "rights": "퍼블릭 도메인",
+    "capturedOn": "2026-07-16"
+   }
   },
   {
    "id": "army-chief-holder",
@@ -7675,14 +7705,29 @@
    "name": "강경화",
    "relatedSourceIds": [
     "ambassador-us-source"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Kang_Kyung-wha_-_2019_%2848499197706%29_%28cropped%29.jpg",
+    "sourceId": "ambassador-us-holder-photo",
+    "credit": "Amber I. Smith / U.S. Secretary of Defense · 위키미디어 공용",
+    "rights": "CC BY 2.0",
+    "capturedOn": "2019-08-09",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+   }
   },
   {
    "id": "ambassador-cn-holder",
    "name": "노재헌",
    "relatedSourceIds": [
     "ambassador-cn-source"
-   ]
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Ro_Jae-hun_%28cropped%29_01.jpg",
+    "sourceId": "ambassador-cn-holder-photo",
+    "credit": "United States Ambassador to China · 위키미디어 공용",
+    "rights": "퍼블릭 도메인",
+    "capturedOn": "2025-10-24"
+   }
   },
   {
    "id": "ambassador-jp-holder",
@@ -15091,6 +15136,42 @@
    "title": "주러시아대사 현직 확인 보도",
    "url": "https://www.worldkorean.net/news/articleList.html?page=11&total=3914&sc_section_code=&sc_sub_section_code=S2N30&sc_serial_code=&sc_area=&sc_level=&sc_article_type=&sc_view_level=&sc_sdate=&sc_edate=&sc_serial_number=&sc_word=&view_type=sm",
    "datedOn": "2026-12-14"
+  },
+  {
+   "id": "jcs-chair-holder-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Jin_Young_Seung_(9822824)_(cropped).jpg",
+   "datedOn": "2026-07-16"
+  },
+  {
+   "id": "ambassador-us-holder-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Kang_Kyung-wha_-_2019_(48499197706)_(cropped).jpg",
+   "datedOn": "2019-08-09"
+  },
+  {
+   "id": "ambassador-cn-holder-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Ro_Jae-hun_(cropped)_01.jpg",
+   "datedOn": "2025-10-24"
+  },
+  {
+   "id": "song-gi-ho-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:송기호_프로필_사진.jpg",
+   "datedOn": "2024-03-04"
+  },
+  {
+   "id": "hwang-in-kwon-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Hwang_In-kwon's_portrait_(2025.10).jpg",
+   "datedOn": "2025-10-29"
+  },
+  {
+   "id": "mfds-chief-holder-photo",
+   "title": "위키미디어 공용 · 사진 원문과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Oh_Yoo-kyung's_portrait_(2025.09).jpg",
+   "datedOn": "2025-09-05"
   }
  ]
 }
