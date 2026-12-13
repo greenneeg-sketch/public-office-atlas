@@ -35,7 +35,7 @@
     <main class="workspace" id="main" tabindex="-1">
       <header class="workspace-heading">
         <h1 id="workspace-title">공직 인물 검색</h1>
-        <p>보도에 필요한 인물 사진, 당시 직책과 출처를 확인합니다.</p>
+        <p>보도에 필요한 인물 사진, 직책과 출처를 확인합니다.</p>
       </header>
       <div class="search-panel">
         <form id="search-form" class="filters" role="search" aria-label="공직 인물 검색" aria-describedby="search-help" novalidate>
@@ -46,7 +46,7 @@
             <button class="search-button" type="submit">검색</button>
           </div>
         </form>
-        <p id="search-help" class="search-help">최신 등록 명단을 보여줍니다.</p>
+        <p id="search-help" class="search-help">이름·직책·기관으로 검색하면 바로 나옵니다.</p>
         <p id="date-error" class="field-error" role="alert" hidden></p>
       </div>
       <section aria-labelledby="results-title">
@@ -239,6 +239,39 @@
       detail.scrollTop = 0;
     }
 
+    function ageOf(bornOn) {
+      if (!bornOn || bornOn.length < 10) return '';
+      const born = new Date(bornOn);
+      const base = new Date();
+      let age = base.getFullYear() - born.getFullYear();
+      if (base < new Date(base.getFullYear(), born.getMonth(), born.getDate())) age--;
+      return age >= 0 && age < 130 ? ` (만 ${age}세)` : '';
+    }
+
+    function addBioFacts(facts, bio) {
+      if (!bio) return;
+      if (bio.bornOn) {
+        element('dt', '생년월일', facts);
+        element('dd', bio.bornOn + ageOf(bio.bornOn), facts);
+      }
+      if (bio.birthPlace) {
+        element('dt', '출생지', facts);
+        element('dd', bio.birthPlace, facts);
+      }
+      if (bio.education?.length) {
+        element('dt', '학력', facts);
+        element('dd', bio.education.join(', '), facts);
+      }
+      if (bio.career?.length) {
+        element('dt', '경력', facts);
+        const dd = element('dd', '', facts);
+        bio.career.forEach((item, index) => {
+          if (index) dd.append(document.createElement('br'));
+          dd.append(item.title + (item.from ? ` (${item.from}${item.to ? '–' + item.to : '–'})` : ''));
+        });
+      }
+    }
+
     function showPerson(person, office, organization, member, trigger) {
       const identity = profileIdentity(person.name, office.title, person.nativeName);
       if (member && !person.photo) {
@@ -260,6 +293,7 @@
       element('dd', organization.name, facts);
       element('dt', '직책', facts);
       element('dd', office.title, facts);
+      addBioFacts(facts, person.bio);
       if (organization.kind === 'local-government' && person.term.label) {
         element('dt', '정당', facts);
         element('dd', person.term.label, facts);
@@ -387,6 +421,7 @@
         element('dt', label, facts);
         element('dd', value, facts);
       }
+      addBioFacts(facts, peopleApi?.search({ id }).data[0]?.bio);
       if (leader) {
         const sources = leader.sourceIds ? historySources(snapshot, leader.sourceIds)
           : [snapshot.leadership.sources[leader.sourceId]];
@@ -505,7 +540,7 @@
           const box = element('div', '', item, 'office');
           element('strong', office.title, box, 'office-title');
           if (!people.length && !children.children.length) {
-            element('p', office.vacant ? '공석' : '이 날짜에 확인된 인물 자료 없음', box, office.vacant ? 'muted term-alert' : 'muted');
+            element('p', office.vacant ? '공석' : '확인된 인물 자료 없음', box, office.vacant ? 'muted term-alert' : 'muted');
             for (const source of office.structureSources ?? []) {
               const link = element('a', '직책 근거 · ' + source.title, box, 'org-link');
               link.href = source.url;
@@ -567,13 +602,10 @@
       chart.hidden = !hasOffice && !assemblyOnly;
       if (!hasOffice && !memberCount && !assemblyOnly) {
         if (query) showEmpty('검색 결과가 없습니다.', '이름이나 직책을 다르게 입력해 보세요.', '검색어 지우기', 'query');
-        else showEmpty('이 날짜에 등록된 인물이 없습니다.', '다른 날짜를 선택하거나 최신 명단을 확인해 보세요.', '최신 명단 보기', 'date');
+        else showEmpty('등록된 인물이 없습니다.', '검색어를 입력해 보세요.', '검색어 지우기', 'query');
       }
       resultsTitle.textContent = query ? '검색 결과' : overview ? '기관별 주요 인물' : assemblyOnly ? '의원과 위원회' : '기관별 조직도';
-      const selection = directory.latest
-        ? '기관별 최신 확인 자료 · 최대 ' + directory.maxDate
-        : directory.date + ' 기준 조회';
-      status.textContent = (directory.demo ? '예시 데이터 · ' : '') + selection;
+      status.textContent = directory.demo ? '예시 데이터' : '';
     }
 
     function load(catalog, maxDate) {
