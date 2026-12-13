@@ -62,7 +62,7 @@ label, .label { display: grid; gap: .45rem; color: var(--ink); font-size: .88rem
 input, select, textarea { color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: .38rem; min-width: 0; }
 input, select { min-height: 46px; padding: .55rem .7rem; width: 100%; font-size: 1rem; }
 input::placeholder { color: #667876; opacity: 1; }
-input[type="date"] { height: 46px; -webkit-appearance: none; appearance: none; }
+input[type="date"] { height: 46px; max-width: 100%; -webkit-appearance: none; appearance: none; }
 input[aria-invalid="true"] { border-color: #a14428; }
 .field-title { display: flex; align-items: center; gap: .65rem; min-height: 1.75rem; }
 .reset-date { min-height: 28px; border: 0; padding: .13rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; background: transparent; font-size: .8rem; font-weight: 700; }
