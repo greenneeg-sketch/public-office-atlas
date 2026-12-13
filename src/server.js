@@ -7,6 +7,7 @@ const json = 'application/json; charset=utf-8';
 const staticFiles = new Map([
   ['/', { path: '../index.html', type: 'text/html; charset=utf-8' }],
   ['/prototype.html', { path: '../prototype.html', type: 'text/html; charset=utf-8' }],
+  ['/classic.html', { path: '../classic.html', type: 'text/html; charset=utf-8' }],
   ['/data/assembly-members.json', { path: '../data/assembly-members.json', type: json }],
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],
