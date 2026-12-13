@@ -1254,7 +1254,8 @@ async function showProvince(region) {
   const members = membersOnDate().filter(m => regionOf(m) === region);
   const muniMembers = name => {
     const gu = name.match(/(.+시)(.+구)$/);
-    return members.filter(m => m.district.includes(name)
+    const stem = name.replace(/(특별자치시|특별자치도|시|군|구)$/, '');
+    return members.filter(m => m.district.includes(name) || (stem.length >= 2 && m.district.includes(stem))
       || (gu && m.district.includes(gu[1]) && m.district.includes(gu[2]))
       || (gu && m.district.startsWith(region + ' ' + gu[1])));
   };
