@@ -45,15 +45,8 @@
             </label>
             <button class="search-button" type="submit">검색</button>
           </div>
-          <div class="label">
-            <div class="field-title">
-              <label for="date">조회 날짜</label>
-              <button type="button" id="reset-date" class="reset-date" hidden>최신으로</button>
-            </div>
-            <input id="date" type="date" aria-describedby="search-help date-error">
-          </div>
         </form>
-        <p id="search-help" class="search-help">날짜를 비워 두면 최신 등록 명단을 보여줍니다.</p>
+        <p id="search-help" class="search-help">최신 등록 명단을 보여줍니다.</p>
         <p id="date-error" class="field-error" role="alert" hidden></p>
       </div>
       <section aria-labelledby="results-title">
@@ -107,7 +100,7 @@
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
-    const date = document.querySelector('#date');
+    const date = { value: '', validity: {}, max: '', removeAttribute() {}, setAttribute() {}, addEventListener() {} };
     const status = document.querySelector('#status');
     const chart = document.querySelector('#chart');
     const detail = document.querySelector('#detail');
@@ -119,13 +112,13 @@
     const emptyTitle = document.querySelector('#empty-title');
     const emptyHelp = document.querySelector('#empty-help');
     const emptyAction = document.querySelector('#empty-action');
-    const resetDate = document.querySelector('#reset-date');
+    const resetDate = { hidden: true, addEventListener() {}, click() {} };
     const dateError = document.querySelector('#date-error');
     let assemblyMembersById;
     const params = new URLSearchParams(location.search);
     const scope = params.get('scope');
     search.value = params.get('q') ?? '';
-    if (isDate(params.get('date') ?? '')) date.value = params.get('date');
+    date.value = '';
     const scopeRoots = { executive: ['executive'], governors: ['local-governors'], 'north-korea': ['north-korea'], assembly: ['legislature'], nis: ['national-intelligence'],
       judiciary: ['judiciary', 'constitutional-court'], world: ['world-leaders'], whitehouse: ['us-government'] };
     const rootIds = Object.hasOwn(scopeRoots, scope) ? scopeRoots[scope] : null;
@@ -388,7 +381,7 @@
         ['정당 직책', leader?.title],
         ['국회', member ? '제' + snapshot.assembly + '대 국회의원' : context.isCurrent ? '원외 인사' : null],
         ['정당', leader?.party ?? member?.party], ['선거구', member?.district],
-        ['소속 위원회', member?.committee], ['조회 기준일', context.date]
+        ['소속 위원회', member?.committee]
       ]) {
         if (!value) continue;
         element('dt', label, facts);
@@ -538,7 +531,7 @@
         if (org.id === 'local-governors') element('p', '제9회 지방선거(2026년 6월 3일) 시·도지사 당선인 16명입니다. 광주와 전남은 통합특별시장 한 명으로 표시합니다.', body, 'muted');
         if (org.id === 'north-korea') element('p', '통일부 북한정보포털에 공개된 기구와 확인 가능한 인물을 표시합니다. 북한의 인사 정보는 발표 시점과 확인 가능한 자료에 따라 달라질 수 있습니다.', body, 'muted');
         if (offices.children.length) {
-          if (isCommitteeGroup) element('p', '조회 날짜에 확인된 위원장입니다. 이름이나 사진을 누르면 재임 기간과 근거를 볼 수 있습니다.', body, 'muted');
+          if (isCommitteeGroup) element('p', '현재 위원장입니다. 이름이나 사진을 누르면 재임 기간과 근거를 볼 수 있습니다.', body, 'muted');
           body.append(offices);
         }
         const children = directory.organizations.filter(row => row.parentId === org.id)

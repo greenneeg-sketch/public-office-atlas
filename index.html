@@ -172,7 +172,6 @@
   <h1>공직 인물 지도</h1>
   <p>건물을 클릭해 보세요</p>
   <a href="./classic.html">인물·조직도</a>
-  <label style="font-size:14px;color:#4d6266">기준일 <input type="date" id="date" style="font:inherit;padding:4px 8px;border:1px solid #9fc6ba;border-radius:8px"></label>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
   <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
     <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
@@ -1458,13 +1457,7 @@ const [catalog, roster] = await Promise.all(['catalog', 'assembly-members'].map(
   return response.json();
 }));
 const atlas = createPeopleApi(catalog, roster, new URL('./', location.href));
-let selectedDate = '';
-const dateInput = document.querySelector('#date');
-dateInput.addEventListener('change', () => {
-  selectedDate = dateInput.value;
-  if (backTo === showSearch) showSearch();
-  else if (current) selectBuilding(current, false);
-});
+const selectedDate = '';
 const searchOpts = extra => selectedDate ? { ...extra, date: selectedDate } : extra;
 const membersOnDate = () => assemblyOn(roster, selectedDate, !selectedDate).members;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1522,7 +1515,6 @@ function showPerson(id, roleIndex) {
         ${p.bio?.education?.length ? `<dt>학력</dt><dd>${esc(p.bio.education.join(', '))}</dd>` : ''}
         ${p.bio?.career?.length ? `<dt>경력</dt><dd>${p.bio.career.map(c => esc(c.title) + (c.from ? ` <span style="color:#4d6266">(${esc(c.from)}${c.to ? '–' + esc(c.to) : '–'})</span>` : '')).join('<br>')}</dd>` : ''}
         ${term?.startsOn ? `<dt>임기 시작</dt><dd>${esc(term.startsOn)}</dd>` : ''}
-        ${record ? `<dt>조회 기준일</dt><dd>${esc(record.date)}</dd>` : ''}
         ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}
         ${p.photo ? `<dt>촬영일</dt><dd>${esc(p.photo.capturedOn ?? '미확인')} · 인물 참고 사진</dd>` : ''}
         ${sourceList.length ? `<dt>근거</dt><dd>${sourceList.map(source => `<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a>`).join('<br>')}</dd>` : ''}
