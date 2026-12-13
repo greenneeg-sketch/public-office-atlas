@@ -2863,6 +2863,16 @@
    ]
   },
   {
+   "id": "nk-wpk-organization-director",
+   "organizationId": "workers-party",
+   "title": "당 조직지도부장",
+   "parentId": null,
+   "asOf": "2026-12-13",
+   "structureSourceIds": [
+    "jo-yong-won-nkinfo"
+   ]
+  },
+  {
    "id": "nk-party-central-military-deputy",
    "organizationId": "workers-party",
    "title": "당중앙군사위원회 부위원장",
@@ -11079,6 +11089,20 @@
    "verificationSourceIds": [
     "north-korea-government-chart-2026"
    ]
+  },
+  {
+   "officeId": "nk-wpk-organization-director",
+   "personId": "kp-person-3",
+   "startsOn": "2026-06-20",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-13",
+   "label": "2026년 6월 당중앙위원회 전원회의에서 임명",
+   "sourceIds": [
+    "jo-yong-won-nkinfo"
+   ],
+   "verificationSourceIds": [
+    "jo-yong-won-nkinfo"
+   ]
   }
  ],
  "sources": [
@@ -13239,6 +13263,13 @@
    "id": "kim-jong-gu-photo",
    "title": "농림축산식품부 · 차관 프로필 사진과 공공누리 표시",
    "url": "https://mafra.go.kr/home/5374/subview.do"
+  },
+  {
+   "id": "jo-yong-won-nkinfo",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 조용원 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=45158",
+   "note": "2026년 6월 최고인민회의 상임위원장에서 소환되고 당 조직지도부장으로 임명된 기록과 현재 직책을 확인했습니다."
   }
  ]
 }
