@@ -1124,8 +1124,8 @@ function showMap() {
   const svgRegions = Object.entries(SHAPES).map(([name, [d, lx, ly]]) => {
     const shape = `<path d="${d}" fill="${regionColor(name)}" data-region="${name}"><title>${name} ${counts[name] ?? 0}명</title></path>`;
     const small = ['서울','인천','세종','대전','광주','대구','울산'].includes(name);
-    return shape + `<text x="${lx}" y="${ly}" font-size="${small ? 10 : 13}">${name}</text>` +
-      `<text x="${lx}" y="${ly + (small ? 10.5 : 14)}" font-size="${small ? 9.5 : 12}" font-weight="500">${counts[name] ?? 0}</text>`;
+    return shape + `<text x="${lx}" y="${ly}" font-size="${small ? 5 : 6.5}">${name}</text>` +
+      `<text x="${lx}" y="${ly + (small ? 5.5 : 7)}" font-size="${small ? 4.8 : 6}" font-weight="500">${counts[name] ?? 0}</text>`;
   }).join('');
   const tiles = [];
   for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) {
@@ -1179,10 +1179,10 @@ async function showProvince(region) {
   const paths = areas.map(a => {
     const ms = muniMembers(a.n);
     const label = ms.length ? `${a.n} · ${ms.map(m => `${m.name}(${m.party})`).join(', ')}` : a.n;
-    return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.16"><title>${esc(label)}</title></path>`;
+    return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
   }).join('');
   const labels = areas.map(a =>
-    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:2.1px;pointer-events:none;stroke-width:1.1px">${esc(a.n.replace(/(시|군|구)$/, ''))}</text>`).join('');
+    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:1.05px;pointer-events:none;stroke-width:.45px">${esc(a.n.replace(/(시|군|구)$/, ''))}</text>`).join('');
   panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2>
     <div class="sub">시·군·구별 여야 색상 — 파란색 민주당 우세, 빨간색 국민의힘 우세. 지역을 누르면 의원이 나옵니다</div>
