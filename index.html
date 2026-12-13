@@ -647,7 +647,7 @@ function updateUfo(t) {
         // 국회의사당이 부서지면 그 안에서 로봇 등장
         destroyBuilding(f.target, 11000);
         robot.visible = true;
-        robot.position.set(f.target.x, -5.8, f.target.z);
+        robot.position.set(f.target.x + 2.4, -6.4, f.target.z + 1.6);
         robot.rotation.set(0, .5, 0);
         robotEvent = { start: t };
       } else destroyBuilding(f.target);
@@ -851,7 +851,7 @@ const robot = new THREE.Group();
   }
   robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
-robot.visible = false; robot.scale.setScalar(1.3); scene.add(robot);
+robot.visible = false; robot.scale.setScalar(1.55); scene.add(robot);
 // 국회의사당 좌/우 반쪽 (클리핑 평면)
 renderer.localClippingEnabled = true;
 let assemblyHalves = null;
@@ -968,7 +968,7 @@ function updateRobot(t) {
   const rarmR = robot.getObjectByName('rarmR'), rarmL = robot.getObjectByName('rarmL');
   if (k < .22) {                                   // 잔해 속에서 솟아오름
     const e = 1 - Math.pow(1 - k / .22, 3);
-    robot.position.y = -5.8 + e * 5.8;
+    robot.position.y = -6.4 + e * 6.4;
     rarmR.rotation.x = rarmL.rotation.x = -e * 2.6;
   } else if (k < .72) {                            // 승리 포즈, 좌우 둘러보기
     robot.position.y = Math.abs(Math.sin(t * 2.2)) * .14;
@@ -977,7 +977,7 @@ function updateRobot(t) {
     robot.rotation.y = .5 + Math.sin(t * .8) * .45;
   } else if (k < 1) {                              // 다시 내려감 (건물 재건)
     const e = (k - .72) / .28;
-    robot.position.y = -e * e * 5.8;
+    robot.position.y = -e * e * 6.4;
     rarmR.rotation.x = rarmL.rotation.x = -2.6 * (1 - e);
   } else {
     robotEvent = null; robot.visible = false;
@@ -1150,8 +1150,63 @@ function showMap() {
     }).join('')}</section>`;
   bindPeople(panel);
   panel.querySelectorAll('[data-region]').forEach(el =>
-    el.addEventListener('click', () => showRegion(el.dataset.region)));
+    el.addEventListener('click', () => el.dataset.region === '비례대표' ? showRegion(el.dataset.region) : showProvince(el.dataset.region)));
 }
+
+const PROVINCE_CODE = { 서울:'11', 부산:'21', 대구:'22', 인천:'23', 광주:'24', 대전:'25', 울산:'26', 세종:'29',
+  경기:'31', 강원:'32', 충북:'33', 충남:'34', 전북:'35', 전남:'36', 경북:'37', 경남:'38', 제주:'39' };
+let districtMapCache = null;
+async function showProvince(region) {
+  if (!districtMapCache) {
+    try { districtMapCache = await (await fetch('./data/district-map.json', { cache: 'no-cache' })).json(); }
+    catch { return showRegion(region); }
+  }
+  const areas = districtMapCache[PROVINCE_CODE[region]] ?? [];
+  const members = membersOnDate().filter(m => regionOf(m) === region);
+  const muniMembers = name => members.filter(m => m.district.includes(name));
+  const colorOf = name => {
+    const ms = muniMembers(name);
+    if (!ms.length) return '#cfd8d3';
+    const blue = ms.filter(m => m.party === '더불어민주당').length;
+    const red = ms.filter(m => m.party === '국민의힘').length;
+    if (blue > red) return `hsl(216 72% ${62 - blue / ms.length * 24}%)`;
+    if (red > blue) return `hsl(4 72% ${62 - red / ms.length * 24}%)`;
+    return '#b9a7d9';
+  };
+  const xs = areas.map(a => a.x), ys = areas.map(a => a.y);
+  const pad = 16;
+  const vb = `${Math.min(...xs) - pad} ${Math.min(...ys) - pad} ${Math.max(...xs) - Math.min(...xs) + pad * 2} ${Math.max(...ys) - Math.min(...ys) + pad * 2}`;
+  const paths = areas.map(a => {
+    const ms = muniMembers(a.n);
+    const label = ms.length ? `${a.n} · ${ms.map(m => `${m.name}(${m.party})`).join(', ')}` : a.n;
+    return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer"><title>${esc(label)}</title></path>`;
+  }).join('');
+  const labels = areas.map(a =>
+    `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:3.4px;pointer-events:none">${esc(a.n.replace(/(시|군|구)$/, ''))}</text>`).join('');
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
+    <h2>${esc(region)} · ${members.length}명</h2>
+    <div class="sub">시·군·구별 여야 색상 — 파란색 민주당 우세, 빨간색 국민의힘 우세. 지역을 누르면 의원이 나옵니다</div>
+    <svg class="korea-map" viewBox="${vb}" role="img" aria-label="${esc(region)} 지도">${paths}${labels}</svg>
+    <p style="text-align:center"><button class="tile" id="all-members" style="padding:10px 22px;min-width:200px"><b>${esc(region)} 의원 전체 보기</b></button></p></section>`;
+  panel.querySelector('#back').addEventListener('click', showMap);
+  panel.querySelector('#all-members').addEventListener('click', () => showRegion(region));
+  panel.querySelectorAll('[data-muni]').forEach(el =>
+    el.addEventListener('click', () => showMuni(region, el.dataset.muni)));
+  backTo = () => showProvince(region);
+}
+function showMuni(region, name) {
+  const members = membersOnDate().filter(m => regionOf(m) === region && m.district.includes(name))
+    .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← ${esc(region)} 지도로</button>
+    <h2>${esc(region)} ${esc(name)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
+    <div class="people">${members.map(m => personCard(
+      { id: m.id, name: m.name, photo: { imageUrl: m.photoUrl ?? roster.members.find(x => x.id === m.id)?.photoUrl } },
+      `${m.district} · ${m.party}`)).join('') || '<p>해당 지역 의원이 없습니다</p>'}</div></section>`;
+  panel.querySelector('#back').addEventListener('click', () => showProvince(region));
+  backTo = () => showMuni(region, name);
+  bindPeople(panel);
+}
+
 function showRegion(region) {
   const members = membersOnDate().filter(m => regionOf(m) === region)
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));

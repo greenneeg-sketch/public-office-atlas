@@ -9,6 +9,7 @@ const staticFiles = new Map([
   ['/prototype.html', { path: '../prototype.html', type: 'text/html; charset=utf-8' }],
   ['/classic.html', { path: '../classic.html', type: 'text/html; charset=utf-8' }],
   ['/data/assembly-members.json', { path: '../data/assembly-members.json', type: json }],
+  ['/data/district-map.json', { path: '../data/district-map.json', type: json }],
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
