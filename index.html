@@ -613,7 +613,8 @@ function updateUfo(t) {
     if (age > 5) { scene.remove(d.piece); debris.splice(i, 1); }
   }
   if (!ufoFlight && t > nextUfoAt && !kaijuEvent) {
-    const target = BUILDINGS[Math.floor(Math.random() * BUILDINGS.length)];
+    const target = Math.random() < .55 ? BUILDINGS.find(b => b.id === 'assembly')
+      : BUILDINGS[Math.floor(Math.random() * BUILDINGS.length)];
     ufoFlight = { start: t, phase: 'approach', target,
       from: new THREE.Vector3(-24, 5.4, target.z - 3),
       hover: new THREE.Vector3(target.x, 4.7, target.z) };
@@ -642,8 +643,13 @@ function updateUfo(t) {
     }
     if (k >= 1 && !f.destroyed) {
       f.destroyed = true;
-      if (f.target.id === 'assembly' && assemblyHalves?.some(h => h.visible)) {
-        burstDebris(f.target.x, f.target.z);
+      if (f.target.id === 'assembly') {
+        // 국회의사당이 부서지면 그 안에서 로봇 등장
+        destroyBuilding(f.target, 11000);
+        robot.visible = true;
+        robot.position.set(f.target.x, -5.8, f.target.z);
+        robot.rotation.set(0, .5, 0);
+        robotEvent = { start: t };
       } else destroyBuilding(f.target);
       f.phase = 'leave'; f.start = t;
     }
@@ -730,6 +736,7 @@ const kaiju = new THREE.Group();
   kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
 kaiju.visible = false; scene.add(kaiju);
+let robotEvent = null;
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
 function destroyBuilding(target, delay = 4200) {
   const g = target.group;
@@ -954,6 +961,30 @@ function noiseTexture(base, fleck, n = 2600, size = 256) {
   for (let i = 0; i < 4; i++) robot.add(box(.9, .07, .06, 0x2b343a, 0, 3.35 - i * .16, .53));
 }
 
+
+function updateRobot(t) {
+  if (!robotEvent) return;
+  const k = (t - robotEvent.start) / 11;
+  const rarmR = robot.getObjectByName('rarmR'), rarmL = robot.getObjectByName('rarmL');
+  if (k < .22) {                                   // 잔해 속에서 솟아오름
+    const e = 1 - Math.pow(1 - k / .22, 3);
+    robot.position.y = -5.8 + e * 5.8;
+    rarmR.rotation.x = rarmL.rotation.x = -e * 2.6;
+  } else if (k < .72) {                            // 승리 포즈, 좌우 둘러보기
+    robot.position.y = Math.abs(Math.sin(t * 2.2)) * .14;
+    rarmR.rotation.x = -2.6 + Math.sin(t * 3) * .25;
+    rarmL.rotation.x = -2.6 - Math.sin(t * 3) * .25;
+    robot.rotation.y = .5 + Math.sin(t * .8) * .45;
+  } else if (k < 1) {                              // 다시 내려감 (건물 재건)
+    const e = (k - .72) / .28;
+    robot.position.y = -e * e * 5.8;
+    rarmR.rotation.x = rarmL.rotation.x = -2.6 * (1 - e);
+  } else {
+    robotEvent = null; robot.visible = false;
+    rarmR.rotation.x = rarmL.rotation.x = 0;
+  }
+}
+
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -967,6 +998,7 @@ const clock = new THREE.Clock();
     if (fly.t >= 1) fly = null;
   }
   try { updateUfo(t); } catch (e) { ufoFlight = null; ufo.visible = false; }
+  try { updateRobot(t); } catch (e) { robotEvent = null; robot.visible = false; }
   try { updateKaiju(t); } catch (e) {
     kaijuEvent = null; kaiju.visible = false; robot.visible = false;
     try { joinAssembly(); } catch (_) {}
