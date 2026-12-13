@@ -16,7 +16,7 @@ on:
 
 permissions:
   contents: write
-
+  issues: write
 concurrency:
   group: assembly-observations
   cancel-in-progress: false
@@ -63,6 +63,22 @@ jobs:
             cat "$RUNNER_TEMP/assembly-report/summary.md" >> "$GITHUB_STEP_SUMMARY"
           fi
           exit "$status"
+          - name: Open or update the roster review issue
+  if: always() && steps.compare.outcome != 'skipped'
+  env:
+    GH_TOKEN: ${{ github.token }}
+  shell: bash
+  run: |
+    report="$RUNNER_TEMP/assembly-report"
+    if [ ! -f "$report/issue.md" ]; then exit 0; fi
+    gh label create roster-review --description '국회의원 명부 변동 검토' --color B60205 --force
+    number="$(gh issue list --label roster-review --state open --limit 1 --json number --jq '.[0].number // empty')"
+    if [ -n "$number" ]; then
+      gh issue comment "$number" --body-file "$report/issue.md"
+    else
+      gh issue create --label roster-review \
+        --title "$(cat "$report/issue-title.txt")" --body-file "$report/issue.md"
+    fi
       - name: Save matching observations to the archive branch
         if: steps.compare.outcome == 'success'
         env:
