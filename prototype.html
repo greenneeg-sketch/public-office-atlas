@@ -114,7 +114,13 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xe6f2ec, 26, 46);
+scene.fog = new THREE.Fog(0xe6f2ec, 28, 52);
+const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 24, 14),
+  new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    uniforms: { top: { value: new THREE.Color(0x9fd3e8) }, bottom: { value: new THREE.Color(0xeaf5ee) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float t = clamp(vP.y / 34.0 + .18, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }' }));
+scene.add(sky);
 const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
 let camTarget = new THREE.Vector3(0, 1.2, 0), camPos = new THREE.Vector3(0, 6.5, 19);
 const homeDistance = () => sceneEl.clientWidth < sceneEl.clientHeight ? 30 : 19;
@@ -230,17 +236,92 @@ function flag(group, x, y, z) {
   const blue = new THREE.Mesh(new THREE.CircleGeometry(.1, 20, Math.PI, Math.PI), mat(0x0047a0));
   blue.position.copy(taegeuk.position); blue.position.z += .005; group.add(blue);
 }
+
+// 단청 띠 텍스처
+const texDancheong = canvasTexture((x, w, h) => {
+  const colors = ['#1d6f8e', '#c0392b', '#e8b93e', '#2e7d5b', '#f3ead9'];
+  x.fillStyle = '#274b5c'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 8; i++) {
+    x.fillStyle = colors[i % colors.length];
+    x.beginPath(); x.arc(i * 32 + 16, h / 2, 11, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#f3ead9';
+    x.beginPath(); x.arc(i * 32 + 16, h / 2, 5, 0, Math.PI * 2); x.fill();
+  }
+}, 256, 48, 5, 1);
+const texGlass = canvasTexture((x, w, h) => {
+  const grad = x.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#7fb2c4'); grad.addColorStop(.45, '#33566b'); grad.addColorStop(1, '#5d8ba3');
+  x.fillStyle = grad; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(240,246,244,.85)'; x.lineWidth = 5;
+  x.strokeRect(2, 2, w - 4, h - 4);
+  x.beginPath(); x.moveTo(w / 2, 0); x.lineTo(w / 2, h);
+  x.moveTo(0, h / 2); x.lineTo(w, h / 2); x.stroke();
+}, 96, 128, 1, 1);
+function glassWindow(group, cols, rows, width, y0, dy, z, w = .26, h = .42) {
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const win = new THREE.Mesh(new THREE.BoxGeometry(w, h, .05),
+      new THREE.MeshStandardMaterial({ map: texGlass, roughness: .18, metalness: .3 }));
+    win.position.set(cols === 1 ? 0 : -width / 2 + width * c / (cols - 1), y0 + r * dy, z);
+    group.add(win);
+  }
+}
+function balustrade(group, width, y, z, color = 0xe9e2d2) {
+  const n = Math.max(5, Math.round(width * 6));
+  for (let i = 0; i < n; i++) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(.028, .04, .3, 8), mat(color));
+    post.position.set(-width / 2 + width * i / (n - 1), y + .15, z); group.add(post);
+  }
+  group.add(box(width + .12, .06, .1, color, 0, y + .33, z));
+  group.add(box(width + .12, .06, .1, color, 0, y + .02, z));
+}
+function pediment(group, width, height, y, z, color = 0xe9e2d2) {
+  const shape = new THREE.Shape();
+  shape.moveTo(-width / 2, 0); shape.lineTo(width / 2, 0); shape.lineTo(0, height); shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: .28, bevelEnabled: false });
+  const m = new THREE.Mesh(geo, mat(color));
+  m.position.set(0, y, z - .14); group.add(m);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(height * .26, 24), mat(0xc9a227));
+  disc.position.set(0, y + height * .34, z + .16); group.add(disc);
+}
+function hedge(group, w, x, z) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(.5, 14, 10), mat(0x3e7d5b));
+  m.scale.set(w, .55, .7); m.position.set(x, .26, z); group.add(m);
+}
+function stoneLantern(group, x, z) {
+  const g = new THREE.Group();
+  g.add(box(.34, .12, .34, 0xb9b2a0, 0, .06));
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, .55, 10), mat(0xcac2ae));
+  post.position.y = .4; g.add(post);
+  g.add(box(.3, .3, .3, 0xd8d2c2, 0, .82));
+  const light = box(.18, .18, .32, 0xfff2c4, 0, .82); g.add(light);
+  const cap = roof(.55, .55, .3, 0x8f968c); cap.position.y = 1.12; g.add(cap);
+  g.position.set(x, 0, z); group.add(g);
+}
+function door(group, w, h, y, z, color = 0x5a3a28) {
+  group.add(box(w + .14, h + .1, .07, 0xd8d2c2, 0, y, z - .01));
+  group.add(box(w / 2 - .02, h, .08, color, -w / 4, y, z));
+  group.add(box(w / 2 - .02, h, .08, color, w / 4, y, z));
+  for (const sx of [-.09, .09]) {
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), mat(0xc9a227));
+    knob.position.set(sx, y, z + .07); group.add(knob);
+  }
+}
+
 function blueHouse() {
   const g = new THREE.Group();
   g.add(box(4.4, .28, 2.6, 0xcfc8b4, 0, .14));                 // 기단
   g.add(texturedBox(3.7, 1.15, 1.9, texWall, 0, .86));               // 본관
   columns(g, 8, 3.3, 1.15, .98, 0xa84a36);                     // 붉은 기둥
-  windows(g, 7, 1, 3.0, .92, 0, .97, 0x3a5a66, .3, .55);
+  glassWindow(g, 7, 1, 3.0, .92, 0, .97, .3, .55);
+  g.add(texturedBox(3.85, .2, 2.05, texDancheong, 0, 1.42));
+  door(g, .62, .85, .72, .99);
+  hedge(g, 2.6, -1.7, 1.85); hedge(g, 2.6, 1.7, 1.85);
+  stoneLantern(g, -2.6, 1.9); stoneLantern(g, 2.6, 1.9);
   g.add(box(4.0, .16, 2.2, 0x8a4a38, 0, 1.5));                // 공포층
   const r = tiledRoof(4.5, 2.7, 1.25, 0x1d6f8e, 0x155a74, texBlueTile); r.position.y = 2.2; g.add(r);
   for (const sx of [-2.45, 2.45]) {                            // 좌우 별관
     g.add(box(1.35, .8, 1.35, 0xf7f3ea, sx, .55, .35));
-    windows(g, 2, 1, .7, .6, 0, 1.04, 0x3a5a66, .26, .4);
+    glassWindow(g, 2, 1, .7, .6, 0, 1.04, .26, .4);
     const sr = tiledRoof(1.75, 1.75, .68, 0x1d6f8e, 0x155a74, texBlueTile);
     sr.position.set(sx, 1.28, .35); g.add(sr);
   }
@@ -253,7 +334,11 @@ function assemblyHall() {
   g.add(box(4.9, .3, 2.7, 0xcfc4a8, 0, .15));                 // 기단
   g.add(texturedBox(4.3, 1.55, 2.1, texStone, 0, 1.07));              // 본체
   columns(g, 11, 4.0, 1.55, 1.08);                             // 열주
-  windows(g, 9, 1, 3.6, 1.1, 0, 1.06, 0x46606e, .24, .9);
+  glassWindow(g, 9, 1, 3.6, 1.1, 0, 1.06, .24, .9);
+  pediment(g, 3.6, .62, 2.15, 1.18);
+  balustrade(g, 4.3, 2.16, 1.16);
+  door(g, .7, .95, .78, 1.1, 0x4a4234);
+  hedge(g, 3.4, -1.9, 2.0); hedge(g, 3.4, 1.9, 2.0);
   g.add(box(4.6, .3, 2.45, 0xd9cfb6, 0, 2.0));                // 엔타블러처
   g.add(box(3.4, .22, 1.9, 0xe2d8c0, 0, 2.26));
   const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.12, .6, 28), mat(0xe9e2d2));
@@ -282,16 +367,19 @@ function supremeCourt() {
   g.add(box(4.6, .26, 2.5, 0xb9c4be, 0, .13));
   g.add(texturedBox(2.3, 3.5, 1.9, texStoneGrey, 0, 2.0));                // 중앙 타워
   for (let i = 0; i < 6; i++) g.add(box(2.42, .09, 2.02, 0x9fb3aa, 0, .62 + i * .56, 0)); // 층 띠
-  windows(g, 4, 6, 1.5, .85, .56, .97, 0x2c4a55, .26, .36);
+  glassWindow(g, 4, 6, 1.5, .85, .56, .97, .26, .36);
   g.add(box(2.6, .34, 2.2, 0x8fa8a0, 0, 3.92));               // 옥상 코니스
   g.add(box(1.2, .5, 1.1, 0xc7d2cc, 0, 4.32));
   for (const sx of [-1.85, 1.85]) {                            // 좌우 동
     g.add(box(1.25, 1.7, 1.55, 0xcfd9d4, sx, 1.1, .1));
-    windows(g, 2, 3, .65, .65, .52, .9, 0x2c4a55, .24, .34);
+    glassWindow(g, 2, 3, .65, .65, .52, .9, .24, .34);
     g.add(box(1.42, .16, 1.72, 0x8fa8a0, sx, 2.02, .1));
   }
   columns(g, 5, 1.5, 1.0, 1.12, 0xeef2ef);                     // 현관 열주
   g.add(box(1.9, .16, .5, 0x8fa8a0, 0, 1.32, 1.12));
+  door(g, .66, .9, .75, 1.14, 0x33565e);
+  balustrade(g, 2.3, 3.78, 1.02, 0xdfe5e2);
+  hedge(g, 2.8, -1.8, 1.95); hedge(g, 2.8, 1.8, 1.95);
   stairs(g, 1.8, 3, 1.3);
   flag(g, 0, 4.55, 0);
   return g;
@@ -301,7 +389,11 @@ function constitutionalCourt() {
   g.add(box(4.3, .28, 2.6, 0xcfc8b4, 0, .14));
   g.add(texturedBox(3.5, 1.25, 2.0, texWall, 0, .9));
   columns(g, 8, 3.15, 1.25, 1.02, 0xb5533c);
-  windows(g, 7, 1, 2.8, .95, 0, 1.01, 0x3a5a66, .28, .6);
+  glassWindow(g, 7, 1, 2.8, .95, 0, 1.01, .28, .6);
+  g.add(texturedBox(3.65, .2, 2.15, texDancheong, 0, 1.53));
+  door(g, .62, .88, .74, 1.03);
+  hedge(g, 2.8, -1.75, 1.9); hedge(g, 2.8, 1.75, 1.9);
+  stoneLantern(g, -2.7, 1.95); stoneLantern(g, 2.7, 1.95);
   g.add(box(3.85, .18, 2.3, 0x8a4a38, 0, 1.61));              // 공포층
   const r = tiledRoof(4.35, 2.75, 1.05, 0x46586a, 0x35465a, texGreyTile); r.position.y = 2.22; g.add(r);
   for (const sx of [-2.15, 2.15]) {                            // 백송 느낌의 소나무 자리 표시 기둥 장식
