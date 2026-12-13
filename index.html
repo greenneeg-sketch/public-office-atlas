@@ -47,12 +47,18 @@
     border: 1px solid rgba(255,255,255,.65); border-radius: 20px; padding: 18px;
     box-shadow: 0 18px 50px rgba(19,46,54,.28); }
   .card .close { position: sticky; top: 0; float: right; z-index: 5;
-    background: rgba(19,46,54,.82); border: none; width: 32px; height: 32px;
+    background: #132e36; border: none; width: 32px; height: 32px;
     border-radius: 50%; font-size: 15px; cursor: pointer; color: #fff;
     box-shadow: 0 4px 14px rgba(19,46,54,.35); }
   @media (max-width: 640px) {
     #panel { --panel-bottom: 10px; top: auto; bottom: var(--panel-bottom); left: 10px; right: 10px; width: auto; }
     header h1 { font-size: 18px; } header p { display: none; }
+    header { padding: 8px 10px; gap: 6px 8px; }
+    .bldg-btn { font-size: 12px; padding: 4px 10px; }
+    #search-q { min-width: 105px !important; }
+    .card { background: rgba(255,255,255,.97); }
+    #hint { white-space: normal; text-align: center; width: max-content; }
+    body.panel-open #hint { display: none; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
@@ -68,13 +74,13 @@
   .person img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
   .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
-  .korea-map { touch-action: none; background: linear-gradient(180deg,#dceef5,#eef6f1); border-radius: 16px; width: 100%; height: min(96dvh, 1080px); display: block; margin: 0 auto; }
+  .korea-map { touch-action: none; background: linear-gradient(180deg,#dceef5,#eef6f1); border-radius: 16px; width: 100%; height: auto; aspect-ratio: 172 / 224; max-height: 72dvh; display: block; margin: 0 auto; }
   .korea-map path, .korea-map ellipse { stroke: rgba(255,255,255,.95); stroke-width: .45; cursor: pointer;
     transition: filter .15s; }
   .korea-map path:hover, .korea-map ellipse:hover { filter: brightness(1.18) saturate(1.2); }
   .korea-map text { pointer-events: none; font-weight: 800; fill: #10262e; text-anchor: middle;
     paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 1.6px; stroke-linejoin: round; }
-  .province-map { height: auto; max-height: 96dvh; }
+  .province-map { height: auto; aspect-ratio: auto; max-height: 72dvh; }
   .map-zoom-bar { display: flex; gap: 6px; justify-content: flex-end; margin: 4px 0; }
   .map-zoom-bar button { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid #9fc6ba;
     background: #fff; font-size: 18px; font-weight: 800; color: #075f52; cursor: pointer; }
@@ -114,7 +120,7 @@
   .building-reference { display: block; width: fit-content; margin: 14px auto 0; color: #075f52;
     font-size: 13px; font-weight: 700; text-underline-offset: .2em; }
   .tile.empty { visibility: hidden; }
-  .back { position: sticky; top: 0; z-index: 5; background: rgba(227,242,236,.94);
+  .back { position: sticky; top: 0; z-index: 5; background: #e3f2ec;
     border: 1.5px solid #075f52; color: #075f52; font: inherit; font-weight: 700; font-size: 13.5px;
     cursor: pointer; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px;
     box-shadow: 0 4px 14px rgba(19,46,54,.18); }
@@ -205,6 +211,8 @@ const syncPanelHeight = () => {
 };
 syncPanelHeight();
 new ResizeObserver(syncPanelHeight).observe(header, { box: 'border-box' });
+new MutationObserver(() => document.body.classList.toggle('panel-open', panel.classList.contains('open')))
+  .observe(panel, { attributes: true, attributeFilter: ['class'] });
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
@@ -236,7 +244,7 @@ function flyTo(target, distance, polar = .9) {
 }
 const homeView = () => flyTo(new THREE.Vector3(-1, .8, 0),
   sceneEl.clientWidth < sceneEl.clientHeight ? 40 : 27, .72);
-if (innerWidth < innerHeight) camera.position.set(0, 30, 27);
+if (innerWidth < innerHeight) { camera.position.set(-4.5, 36, 33); controls.target.set(-4.5, 0, 0); }
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8));
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
@@ -1413,7 +1421,7 @@ const clock = new THREE.Clock();
     const v = new THREE.Vector3(b.x, b.labelHeight ?? 4.6, b.z).project(camera);
     const behind = v.z > 1;
     el.style.display = behind ? 'none' : '';
-    el.style.left = (v.x * .5 + .5) * sceneEl.clientWidth + 'px';
+    el.style.left = Math.min(sceneEl.clientWidth - 62, Math.max(62, (v.x * .5 + .5) * sceneEl.clientWidth)) + 'px';
     el.style.top = (-v.y * .5 + .5) * sceneEl.clientHeight + 'px';
   }
 })();
@@ -1470,7 +1478,7 @@ function showPerson(id, roleIndex) {
     ...(role?.id ? { officeId: role.id }
       : role ? { partyRole: { party: role.organization, title: role.title } } : {})
   });
-  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
     <div class="detail">
       ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진">` : ''}
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
@@ -1527,7 +1535,7 @@ document.querySelector('#hangang-guide').addEventListener('click', () => {
   backTo = null;
   ring.visible = false;
   for (const building of BUILDINGS) building.button.setAttribute('aria-pressed', 'false');
-  panel.innerHTML = `<section class="card">
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card">
     <button class="close" data-close aria-label="닫기">✕</button>
     <h2>한강 다리</h2>
     <p class="sub">서쪽에서 동쪽 순으로 주요 교량의 형태를 재현했습니다.</p>
@@ -1625,7 +1633,7 @@ function selectBuilding(b, moveCamera = true) {
       return role ? [{ person, role }] : [];
     }).slice(0, 1);
   });
-  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(b.name)}</h2>
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
     <div class="people">${people.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></div>
@@ -1677,11 +1685,11 @@ function showMap() {
   const svgRegions = Object.entries(SHAPES).map(([name, [d, lx0, ly0]]) => { let lx = lx0, ly = ly0;
     const shape = `<path d="${d}" fill="${regionColor(name)}" data-region="${name}"><title>${name} ${counts[name] ?? 0}명</title></path>`;
     const small = ['서울','인천','세종','대전','광주','대구','울산','부산'].includes(name);
-    if (name === '경기') { lx += 14; ly -= 4; }
+    if (name === '경기') { lx += 2; ly += 12; }
     if (name === '충남') { lx -= 6; ly += 10; }
     if (small) {
-      const off = { '세종': [-13, -6], '대전': [11, 3], '서울': [-4, 0], '부산': [6, 4] }[name] ?? [0, 0];
-      svgLabels.push(`<text x="${lx + off[0]}" y="${ly + off[1]}" font-size="8.6" font-weight="800">${name} ${counts[name] ?? 0}</text>`); return shape;
+      const off = { '세종': [-13, -6], '대전': [11, 3], '서울': [3, -3], '인천': [-9, 5], '부산': [6, 4] }[name] ?? [0, 0];
+      svgLabels.push(`<text x="${lx + off[0]}" y="${ly + off[1]}" font-size="7.8" font-weight="800">${name} ${counts[name] ?? 0}</text>`); return shape;
     }
     svgLabels.push(`<text x="${lx}" y="${ly}" font-size="7.6">${name}</text>` +
       `<text x="${lx}" y="${ly + 8}" font-size="7" font-weight="500">${counts[name] ?? 0}</text>`); return shape;
@@ -1692,7 +1700,7 @@ function showMap() {
     tiles.push(r ? `<button class="tile" data-region="${r[0]}"><b>${r[0]}</b><span>${counts[r[0]] ?? 0}명</span>${bar(r[0])}</button>`
       : '<div class="tile empty"></div>');
   }
-  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>국회의사당</h2>
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
     <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도"><g class="zoomable">${svgRegions}${svgLabels.join('')}</g></svg>
     <div class="legend"><span><i style="background:hsl(216 72% 42%)"></i>여당(민주당) 우세</span>
@@ -1721,7 +1729,16 @@ function bindMapZoom(svg) {
   const g = svg.querySelector('g.zoomable');
   if (!g) return;
   let scale = 1, tx = 0, ty = 0;
-  const apply = () => { g.setAttribute('transform', `translate(${tx} ${ty}) scale(${scale})`); };
+  const vb = svg.viewBox.baseVal;
+  const texts = [...g.querySelectorAll('text')];
+  texts.forEach(t => t.dataset.base = t.getAttribute('font-size') || 7);
+  const apply = () => {
+    const mx = vb.width * (scale - 1) / 2 + 24, my = vb.height * (scale - 1) / 2 + 24;
+    tx = Math.min(mx, Math.max(-mx - vb.x * (scale - 1), tx));
+    ty = Math.min(my, Math.max(-my - vb.y * (scale - 1), ty));
+    g.setAttribute('transform', `translate(${tx} ${ty}) scale(${scale})`);
+    texts.forEach(t => t.setAttribute('font-size', (+t.dataset.base / Math.sqrt(scale)).toFixed(2)));
+  };
   const zoomAt = (cx, cy, factor) => {
     const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
     const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -1862,7 +1879,7 @@ async function showProvince(region) {
   const shortName = n => n.replace(/^.+시(?=.+구$)/, '').replace(/(시|군|구)$/, '');
   const labels = areas.filter(a => a.a > 1.2 || areas.length === 1).map(a =>
     `<text x="${a.x}" y="${a.y}" class="map-label" style="font-size:${fontPx}px;pointer-events:none;stroke-width:${(fontPx*.12).toFixed(2)}px">${esc(shortName(a.n))}</text>`).join('');
-  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 전국 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2>
     <div class="sub">시·군·구별 여야 색상 — 파란색 민주당 우세, 빨간색 국민의힘 우세. 지역을 누르면 의원이 나옵니다</div>
     <svg class="korea-map province-map" viewBox="${vb}" role="img" aria-label="${esc(region)} 지도"><g class="zoomable">${paths}${labels}</g></svg>
@@ -1879,7 +1896,7 @@ function showMuni(region, name) {
   const members = membersOnDate().filter(m => regionOf(m) === region
     && (m.district.includes(name) || (stem.length >= 2 && m.district.includes(stem))))
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
-  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← ${esc(region)} 지도로</button>
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← ${esc(region)} 지도로</button>
     <h2>${esc(region)} ${esc(name)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
     <div class="people">${members.map(m => personCard(
       { id: m.id, name: m.name, photo: { imageUrl: m.photoUrl ?? roster.members.find(x => x.id === m.id)?.photoUrl } },
@@ -1892,7 +1909,7 @@ function showMuni(region, name) {
 function showRegion(region) {
   const members = membersOnDate().filter(m => regionOf(m) === region)
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
-  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 지도로</button>
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 지도로</button>
     <h2>${esc(region)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
     <div class="people">${members.map(m => personCard(
       { id: m.id, name: m.name, photo: { imageUrl: m.photoUrl ?? roster.members.find(x => x.id === m.id)?.photoUrl } },
@@ -1905,7 +1922,7 @@ function showSearch() {
   const q = document.querySelector('#search-q').value.trim();
   if (!q) return;
   const { data, meta } = atlas.search(searchOpts({ q, limit: 24 }));
-  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>“${esc(q)}” 검색 결과 ${meta.total}명</h2>
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>“${esc(q)}” 검색 결과 ${meta.total}명</h2>
     <div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>
     <div class="people">${data.map(person => {
       const role = exactRole(person, q) ?? person.roles.find(role => roleMatches(role, q))
@@ -1922,7 +1939,7 @@ document.querySelector('#search').addEventListener('submit', event => {
   event.preventDefault();
   showSearch();
 });
-panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
+panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
   <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 · 백악관 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
 </script>
 </body>
