@@ -4174,6 +4174,35 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 사우스캐롤라이나주 콘웨이",
+    "bornOn": "1962-08-21",
+    "career": [
+     {
+      "title": "소로스펀드매니지먼트 파트너·런던사무소 대표",
+      "from": "1991",
+      "to": "2000"
+     },
+     {
+      "title": "예일대학교 경제사 겸임교수",
+      "from": "2006",
+      "to": "2011"
+     },
+     {
+      "title": "키스퀘어그룹 설립자",
+      "from": "2015",
+      "to": "2025"
+     },
+     {
+      "title": "미국 재무장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "예일대학교 정치학 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4190,6 +4219,31 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 미네소타주 미니애폴리스",
+    "bornOn": "1980-06-06",
+    "career": [
+     {
+      "title": "Vets for Freedom 전무이사",
+      "from": "2007",
+      "to": "2012"
+     },
+     {
+      "title": "Fox & Friends Weekend 공동진행자",
+      "from": "2017",
+      "to": "2024"
+     },
+     {
+      "title": "미국 국방장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "프린스턴대학교 정치학 학사",
+     "하버드대학교 케네디스쿨 공공정책학 석사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4206,6 +4260,41 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 콜로라도주 덴버",
+    "bornOn": "1974-08-06",
+    "career": [
+     {
+      "title": "뉴욕남부연방검찰청 검사",
+      "from": "2006",
+      "to": "2014"
+     },
+     {
+      "title": "민간 로펌 파트너",
+      "from": "2014",
+      "to": "2023"
+     },
+     {
+      "title": "도널드 트럼프 개인 변호사",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "미국 법무차관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "미국 법무장관",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "아메리칸대학교 공공정책 학사",
+     "브루클린로스쿨 법학박사(JD)"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4222,6 +4311,31 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 노스다코타주 아서",
+    "bornOn": "1956-08-01",
+    "career": [
+     {
+      "title": "그레이트플레인스소프트웨어 사장",
+      "from": "1984",
+      "to": "2001"
+     },
+     {
+      "title": "노스다코타주 주지사",
+      "from": "2016",
+      "to": "2024"
+     },
+     {
+      "title": "미국 내무장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "노스다코타주립대학교 학사",
+     "스탠퍼드대학교 경영학 석사(MBA)"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4269,6 +4383,30 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 뉴욕주 맨해셋",
+    "bornOn": "1961-07-14",
+    "career": [
+     {
+      "title": "캔터피츠제럴드 사장 겸 CEO",
+      "from": "1991",
+      "to": "2025"
+     },
+     {
+      "title": "트럼프 행정부 인수위원회 공동위원장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "미국 상무장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "해버퍼드칼리지 경제학 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4330,6 +4468,32 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 워싱턴 D.C.",
+    "bornOn": "1954-01-17",
+    "career": [
+     {
+      "title": "맨해튼 지방검찰청 검사보",
+      "from": "1982",
+      "to": "1983"
+     },
+     {
+      "title": "미국 대통령 선거 후보",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "미국 보건복지장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "하버드대학교 미국사·문학 학사",
+     "버지니아대학교 법학박사(JD)",
+     "페이스대학교 법학석사(LLM)"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4346,6 +4510,35 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 텍사스주 리처드슨",
+    "bornOn": "1972-02-26",
+    "career": [
+     {
+      "title": "NFL 코너백",
+      "from": "1995",
+      "to": "2003"
+     },
+     {
+      "title": "텍사스주 하원의원",
+      "from": "2013",
+      "to": "2017"
+     },
+     {
+      "title": "백악관 기회·재활성화위원회 전무이사",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "미국 주택도시개발장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "일리노이대학교 어바나-섐페인 음성커뮤니케이션 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4407,6 +4600,30 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 뉴저지주",
+    "bornOn": "1965-01-15",
+    "career": [
+     {
+      "title": "피너클테크놀로지스 공동창업자 겸 CEO",
+      "from": "1992",
+      "to": "2006"
+     },
+     {
+      "title": "리버티에너지 창업자 겸 CEO",
+      "from": "2011",
+      "to": "2025"
+     },
+     {
+      "title": "미국 에너지장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "매사추세츠공과대학교(MIT) 기계공학 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4423,6 +4640,30 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 노스캐롤라이나주 뉴번",
+    "bornOn": "1948-10-04",
+    "career": [
+     {
+      "title": "타이탄스포츠·WWE 경영진(사장·CEO)",
+      "from": "1980",
+      "to": "2009"
+     },
+     {
+      "title": "미국 중소기업청장",
+      "from": "2017",
+      "to": "2019"
+     },
+     {
+      "title": "미국 교육장관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "이스트캐롤라이나대학교 프랑스어 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4522,6 +4763,36 @@
     "credit": "미국 백악관",
     "rights": "백악관 저작권 안내",
     "licenseUrl": "https://www.whitehouse.gov/copyright/"
+   },
+   "bio": {
+    "birthPlace": "미국 오하이오주 미들타운",
+    "bornOn": "1984-08-02",
+    "career": [
+     {
+      "title": "미국 해병대 군사기자",
+      "from": "2003",
+      "to": "2007"
+     },
+     {
+      "title": "미스릴캐피털 프린시펄",
+      "from": "2016",
+      "to": "2017"
+     },
+     {
+      "title": "미국 연방상원의원(오하이오주)",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "미국 부통령",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "오하이오주립대학교 정치학·철학 학사",
+     "예일대학교 법학박사(JD)"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4537,6 +4808,36 @@
     "capturedOn": "2024-10-04",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1967-05-10",
+    "birthPlace": "인천광역시 용현동",
+    "education": [
+     "인하대학교 경영학 학사",
+     "서울대학교 대학원 경영학 석사"
+    ],
+    "career": [
+     {
+      "title": "한미회계법인 경인본부장",
+      "from": "2003",
+      "to": "2015"
+     },
+     {
+      "title": "제20·21·22대 국회의원",
+      "from": "2016",
+      "to": "2026"
+     },
+     {
+      "title": "더불어민주당 원내대표",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "인천광역시장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4740,6 +5041,31 @@
     "credit": "델리민주 더불어민주당 · 위키미디어 공용",
     "rights": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "bio": {
+    "bornOn": "1971-04-20",
+    "birthPlace": "경상남도 의령군 용덕면 용소리",
+    "education": [
+     "동국대학교 사범대학 역사교육학 학사",
+     "동국대학교 대학원 정치학 석사"
+    ],
+    "career": [
+     {
+      "title": "제20·21·22대 국회의원",
+      "from": "2016",
+      "to": "2026"
+     },
+     {
+      "title": "해양수산부 장관",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "제40대 부산광역시장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4765,6 +5091,42 @@
     "capturedOn": "2026-07-27",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1958-10-23",
+    "birthPlace": "경상북도 달성군 다사면",
+    "education": [
+     "한양대학교 법과대학 법학 학사",
+     "연세대학교 경제대학원 경제학 석사",
+     "건국대학교 대학원 정치학 박사과정 수료"
+    ],
+    "career": [
+     {
+      "title": "판사",
+      "from": "1985",
+      "to": "1995"
+     },
+     {
+      "title": "더불어민주당 대표",
+      "from": "2016",
+      "to": "2018"
+     },
+     {
+      "title": "제67대 법무부 장관",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "국회 법제사법위원장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "제37대 경기도지사",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -4923,7 +5285,37 @@
    "relatedSourceIds": [
     "jo-suspension"
    ],
-   "profileUrl": "https://www.scourt.go.kr/supreme/composition/chief/profile/index.html"
+   "profileUrl": "https://www.scourt.go.kr/supreme/composition/chief/profile/index.html",
+   "bio": {
+    "birthPlace": "경상북도 경주시",
+    "bornOn": "1957-06-06",
+    "career": [
+     {
+      "title": "각급 법원 판사",
+      "from": "1986",
+      "to": "2014"
+     },
+     {
+      "title": "대법관",
+      "from": "2014",
+      "to": "2020"
+     },
+     {
+      "title": "성균관대학교 법학전문대학원 석좌교수",
+      "from": "2020",
+      "to": "2023"
+     },
+     {
+      "title": "대법원장",
+      "from": "2023"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사",
+     "코넬대학교 법학 석사(LLM)"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "cheon-dae-yeop",
@@ -5019,7 +5411,38 @@
    },
    "relatedSourceIds": [
     "kim-min-seok-news"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "서울특별시",
+    "bornOn": "1964-05-29",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "1996",
+      "to": "2002"
+     },
+     {
+      "title": "국회의원",
+      "from": "2020"
+     },
+     {
+      "title": "국무총리",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "더불어민주당 대표",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "서울대학교 사회학 학사",
+     "하버드대학교 행정학 석사(MPA)",
+     "칭화대학교 법학 석사",
+     "럿거스대학교 법학박사(JD)"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jang-dong-hyeok",
@@ -5035,7 +5458,36 @@
    },
    "relatedSourceIds": [
     "jang-election-news"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "충청남도 보령시 웅천읍 대창리",
+    "bornOn": "1969-06-02",
+    "career": [
+     {
+      "title": "판사",
+      "from": "2006",
+      "to": "2020"
+     },
+     {
+      "title": "국회의원",
+      "from": "2022"
+     },
+     {
+      "title": "국민의힘 사무총장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "국민의힘 당대표",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "서울대학교 사범대학 불어교육과 학사",
+     "루뱅 가톨릭대학교 대학원 법학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "nam-in-soon",
@@ -5052,7 +5504,36 @@
    "relatedSourceIds": [
     "assembly-deputies-news",
     "nam-in-soon-december"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "경기도 인천시 송림동",
+    "bornOn": "1958-11-05",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2012"
+     },
+     {
+      "title": "국회 여성가족위원회 위원장",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "더불어민주당 최고위원",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "국회부의장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "세종대학교 국어국문학과 학사",
+     "성공회대학교 시민사회복지대학원 사회복지학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "park-duk-hyum",
@@ -5068,7 +5549,37 @@
    },
    "relatedSourceIds": [
     "assembly-deputies-news"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "충청북도 옥천군 안내면 현리",
+    "bornOn": "1953-10-18",
+    "career": [
+     {
+      "title": "대한전문건설협회 서울특별시회 회장",
+      "from": "2006",
+      "to": "2012"
+     },
+     {
+      "title": "국회의원",
+      "from": "2012"
+     },
+     {
+      "title": "국회 정보위원회 위원장",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "국회부의장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "서울과학기술대학교 토목공학 학사",
+     "연세대학교 산업대학원 토목공학 석사",
+     "한양대학교 대학원 토목공학 박사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "han-byung-do",
@@ -5077,7 +5588,35 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m245"
+   "assemblyMemberId": "m245",
+   "bio": {
+    "birthPlace": "전라북도 익산군 북일면",
+    "bornOn": "1967-12-07",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2004",
+      "to": "2008"
+     },
+     {
+      "title": "대통령비서실 정무수석비서관",
+      "from": "2019",
+      "to": "2020"
+     },
+     {
+      "title": "국회의원",
+      "from": "2020"
+     },
+     {
+      "title": "더불어민주당 원내대표",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "원광대학교 신문방송학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "seo-young-kyo",
@@ -5086,7 +5625,36 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m117"
+   "assemblyMemberId": "m117",
+   "bio": {
+    "birthPlace": "경상북도 상주시",
+    "bornOn": "1964-11-11",
+    "career": [
+     {
+      "title": "대통령비서실 춘추관장",
+      "from": "2007",
+      "to": "2008"
+     },
+     {
+      "title": "국회의원",
+      "from": "2012"
+     },
+     {
+      "title": "국회 행정안전위원회 위원장",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "국회 법제사법위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "이화여자대학교 정치외교학 학사",
+     "이화여자대학교 정책과학대학원 공공정책학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "you-dong-soo",
@@ -5095,7 +5663,30 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m146"
+   "assemblyMemberId": "m146",
+   "bio": {
+    "birthPlace": "전라북도 부안군 부안읍",
+    "bornOn": "1961-09-18",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2016"
+     },
+     {
+      "title": "더불어민주당 사무총장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "국회 정무위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "연세대학교 경영학과 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jo-seung-rae",
@@ -5111,7 +5702,36 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m223"
+   "assemblyMemberId": "m223",
+   "bio": {
+    "birthPlace": "충청남도 논산시",
+    "bornOn": "1968-02-21",
+    "career": [
+     {
+      "title": "대통령비서실 비서관",
+      "from": "2004",
+      "to": "2008"
+     },
+     {
+      "title": "국회의원",
+      "from": "2016"
+     },
+     {
+      "title": "더불어민주당 사무총장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "국회 재정경제기획위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "충남대학교 사회학과 학사",
+     "충남대학교 평화안보대학원 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-hee-jung",
@@ -5120,7 +5740,41 @@
    "relatedSourceIds": [
     "assembly-july-election"
    ],
-   "assemblyMemberId": "m070"
+   "assemblyMemberId": "m070",
+   "bio": {
+    "birthPlace": "부산직할시 서구 서대신동",
+    "bornOn": "1971-04-13",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2004",
+      "to": "2008"
+     },
+     {
+      "title": "한국인터넷진흥원 원장",
+      "from": "2009",
+      "to": "2010"
+     },
+     {
+      "title": "여성가족부 장관",
+      "from": "2014",
+      "to": "2016"
+     },
+     {
+      "title": "국회의원",
+      "from": "2024"
+     },
+     {
+      "title": "국회 교육위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "연세대학교 정치외교학 학사",
+     "연세대학교 대학원 정치학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "song-ki-heon",
@@ -5129,7 +5783,35 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m125"
+   "assemblyMemberId": "m125",
+   "bio": {
+    "birthPlace": "강원도 원성군 호저면 주산리",
+    "bornOn": "1963-10-02",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2016"
+     },
+     {
+      "title": "더불어민주당 법률위원장",
+      "from": "2017",
+      "to": "2020"
+     },
+     {
+      "title": "더불어민주당 원내운영수석부대표",
+      "from": "2023",
+      "to": "2023"
+     },
+     {
+      "title": "국회 과학기술정보방송통신위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "서울대학교 법과대학 법학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "song-seok-jun",
@@ -5138,7 +5820,32 @@
    "relatedSourceIds": [
     "assembly-july-election"
    ],
-   "assemblyMemberId": "m126"
+   "assemblyMemberId": "m126",
+   "bio": {
+    "birthPlace": "경기도 이천군 설성면 수산리",
+    "bornOn": "1964-03-10",
+    "career": [
+     {
+      "title": "국토교통부 공무원",
+      "from": "1990",
+      "to": "2016"
+     },
+     {
+      "title": "국회의원",
+      "from": "2016"
+     },
+     {
+      "title": "국회 외교통일위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "서울대학교 국제경제학과 학사",
+     "서울대학교 행정대학원 행정학 석사",
+     "미주리대학교 대학원 경제학 박사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jin-sung-joon",
@@ -5147,7 +5854,40 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m234"
+   "assemblyMemberId": "m234",
+   "bio": {
+    "birthPlace": "전라북도 전주시 완산구",
+    "bornOn": "1967-04-19",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2012",
+      "to": "2016"
+     },
+     {
+      "title": "대통령비서실 정무기획비서관",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "서울특별시 정무부시장",
+      "from": "2018",
+      "to": "2019"
+     },
+     {
+      "title": "국회의원",
+      "from": "2020"
+     },
+     {
+      "title": "국회 국방위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "전북대학교 법과대학 법학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-young-jin",
@@ -5156,7 +5896,35 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m044"
+   "assemblyMemberId": "m044",
+   "bio": {
+    "birthPlace": "충청남도 예산군",
+    "bornOn": "1967-09-10",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2016"
+     },
+     {
+      "title": "더불어민주당 전략기획위원장",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "더불어민주당 사무총장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "국회 행정안전위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "중앙대학교 경영학과 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-jae-jung",
@@ -5165,7 +5933,36 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m183"
+   "assemblyMemberId": "m183",
+   "bio": {
+    "birthPlace": "경상북도 대구시",
+    "bornOn": "1974-08-02",
+    "career": [
+     {
+      "title": "변호사",
+      "from": "2006",
+      "to": "2016"
+     },
+     {
+      "title": "국회의원",
+      "from": "2016"
+     },
+     {
+      "title": "국회 산업통상자원중소벤처기업위원회 위원장",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "국회 문화체육관광위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "경북대학교 법과대학 사법학과 학사",
+     "연세대학교 언론홍보대학원 언론학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "seo-sam-seok",
@@ -5174,7 +5971,42 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m116"
+   "assemblyMemberId": "m116",
+   "bio": {
+    "birthPlace": "전라남도 무안군 현경면 평산리",
+    "bornOn": "1959-08-03",
+    "career": [
+     {
+      "title": "전라남도의회 의원",
+      "from": "1995",
+      "to": "2002"
+     },
+     {
+      "title": "전라남도 무안군수",
+      "from": "2002",
+      "to": "2011"
+     },
+     {
+      "title": "국회의원",
+      "from": "2018"
+     },
+     {
+      "title": "국회 예산결산특별위원회 위원장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "국회 농림축산식품해양수산위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "조선대학교 행정학 학사",
+     "전남대학교 행정대학원 행정학 석사",
+     "전남대학교 대학원 NGO학 박사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-sung-won",
@@ -5183,7 +6015,32 @@
    "relatedSourceIds": [
     "assembly-july-election"
    ],
-   "assemblyMemberId": "m038"
+   "assemblyMemberId": "m038",
+   "bio": {
+    "birthPlace": "경기도 양주군 동두천읍",
+    "bornOn": "1973-10-15",
+    "career": [
+     {
+      "title": "국회의원",
+      "from": "2016"
+     },
+     {
+      "title": "국민의힘 원내수석부대표",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "국회 산업통상자원중소벤처기업위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "고려대학교 환경공학 학사",
+     "고려대학교 대학원 토목환경공학 석사",
+     "고려대학교 대학원 토목환경공학 박사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-man-hee",
@@ -5192,7 +6049,36 @@
    "relatedSourceIds": [
     "assembly-july-election"
    ],
-   "assemblyMemberId": "m167"
+   "assemblyMemberId": "m167",
+   "bio": {
+    "birthPlace": "경상북도 영천군 고경면 대성리",
+    "bornOn": "1963-12-11",
+    "career": [
+     {
+      "title": "경기지방경찰청장",
+      "from": "2013",
+      "to": "2013"
+     },
+     {
+      "title": "국회의원(경북 영천시·청도군)",
+      "from": "2016"
+     },
+     {
+      "title": "국민의힘 사무총장",
+      "from": "2023",
+      "to": "2023"
+     },
+     {
+      "title": "국회 보건복지위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "경찰대학 법학·경찰학 학사",
+     "고려대학교 정책대학원 행정학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-jung-ho",
@@ -5201,7 +6087,36 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m057"
+   "assemblyMemberId": "m057",
+   "bio": {
+    "birthPlace": "제주도 북제주군 추자면 신양리",
+    "bornOn": "1960-06-18",
+    "career": [
+     {
+      "title": "대통령비서실 총무비서관실 선임행정관",
+      "from": "2003",
+      "to": "2007"
+     },
+     {
+      "title": "대통령비서실 기록관리비서관",
+      "from": "2008",
+      "to": "2008"
+     },
+     {
+      "title": "농업회사법인 봉하마을 대표이사",
+      "from": "2008",
+      "to": "2018"
+     },
+     {
+      "title": "국회의원(경남 김해시 을)",
+      "from": "2018"
+     }
+    ],
+    "education": [
+     "부산대학교 경제학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "yoo-eui-dong",
@@ -5210,7 +6125,41 @@
    "relatedSourceIds": [
     "assembly-july-election"
    ],
-   "assemblyMemberId": "m149"
+   "assemblyMemberId": "m149",
+   "bio": {
+    "birthPlace": "경기도 평택군 팽성면 객사리",
+    "bornOn": "1971-06-23",
+    "career": [
+     {
+      "title": "국회의원(경기 평택시 을)",
+      "from": "2014",
+      "to": "2024"
+     },
+     {
+      "title": "국민의힘 정책위원회 의장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "여의도연구원 원장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "국회의원(경기 평택시 을)",
+      "from": "2026"
+     },
+     {
+      "title": "국회 국토교통위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "한국외국어대학교 태국어학 학사",
+     "캘리포니아대학교 샌디에이고 태평양국제관계학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-yang-soo",
@@ -5219,7 +6168,31 @@
    "relatedSourceIds": [
     "assembly-july-election"
    ],
-   "assemblyMemberId": "m174"
+   "assemblyMemberId": "m174",
+   "bio": {
+    "birthPlace": "강원도 속초시",
+    "bornOn": "1967-08-15",
+    "career": [
+     {
+      "title": "국회의원(강원 속초시·인제군·고성군·양양군)",
+      "from": "2016"
+     },
+     {
+      "title": "국민의힘 사무총장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "국회 정보위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "고려대학교 불어불문학 학사",
+     "한양대학교 이노베이션대학원 문화콘텐츠학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-jung-jae",
@@ -5228,7 +6201,37 @@
    "relatedSourceIds": [
     "assembly-july-final-election"
    ],
-   "assemblyMemberId": "m056"
+   "assemblyMemberId": "m056",
+   "bio": {
+    "birthPlace": "경상북도 포항시 북구 대흥동",
+    "bornOn": "1966-02-15",
+    "career": [
+     {
+      "title": "서울특별시의회 의원",
+      "from": "2006",
+      "to": "2014"
+     },
+     {
+      "title": "국회의원(경북 포항시 북구)",
+      "from": "2016"
+     },
+     {
+      "title": "국민의힘 정책위원회 의장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "국회 성평등가족위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "이화여자대학교 정치외교학 학사",
+     "이화여자대학교 대학원 정치외교학 석사",
+     "프랭클린 피어스 대학교 법과대학원 법무박사(JD)"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-kwang-jae",
@@ -5237,7 +6240,40 @@
    "relatedSourceIds": [
     "assembly-june-election"
    ],
-   "assemblyMemberId": "m164"
+   "assemblyMemberId": "m164",
+   "bio": {
+    "birthPlace": "강원도 평창군 평창읍 중리",
+    "bornOn": "1965-02-28",
+    "career": [
+     {
+      "title": "국회의원(강원 태백시·영월군·평창군·정선군)",
+      "from": "2004",
+      "to": "2010"
+     },
+     {
+      "title": "강원도지사",
+      "from": "2010",
+      "to": "2011"
+     },
+     {
+      "title": "국회의원(강원 원주시 갑)",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "국회의원(경기 하남시 갑)",
+      "from": "2026"
+     },
+     {
+      "title": "국회 예산결산특별위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "연세대학교 법학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "donald-trump",
@@ -5261,7 +6297,31 @@
    },
    "relatedSourceIds": [
     "donald-trump-profile"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "미국 뉴욕주 뉴욕시 퀸스",
+    "bornOn": "1946-06-14",
+    "career": [
+     {
+      "title": "트럼프오거나이제이션 회장 겸 사장",
+      "from": "1971",
+      "to": "2017"
+     },
+     {
+      "title": "미국 대통령(제45대)",
+      "from": "2017",
+      "to": "2021"
+     },
+     {
+      "title": "미국 대통령(제47대)",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "펜실베이니아대학교 와튼스쿨 경제학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "takaichi-sanae",
@@ -5285,7 +6345,35 @@
    },
    "relatedSourceIds": [
     "takaichi-sanae-profile"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "일본 나라현",
+    "bornOn": "1961-03-07",
+    "career": [
+     {
+      "title": "일본 총무대신",
+      "from": "2014",
+      "to": "2017"
+     },
+     {
+      "title": "일본 총무대신",
+      "from": "2019",
+      "to": "2020"
+     },
+     {
+      "title": "자유민주당 총재",
+      "from": "2025"
+     },
+     {
+      "title": "일본 내각총리대신",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "고베대학교 경영학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "xi-jinping",
@@ -5309,7 +6397,41 @@
    "relatedSourceIds": [
     "xi-jinping-profile",
     "xi-jinping-photo-original"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "중국 베이징시",
+    "bornOn": "1953-06-15",
+    "career": [
+     {
+      "title": "중국 푸젠성 성장",
+      "from": "1999",
+      "to": "2002"
+     },
+     {
+      "title": "중국 저장성 성장·당서기",
+      "from": "2002",
+      "to": "2007"
+     },
+     {
+      "title": "중국 국가부주석",
+      "from": "2008",
+      "to": "2013"
+     },
+     {
+      "title": "중국공산당 총서기",
+      "from": "2012"
+     },
+     {
+      "title": "중국 국가주석",
+      "from": "2013"
+     }
+    ],
+    "education": [
+     "칭화대학교 화학공학 학사",
+     "칭화대학교 법학박사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "oh-gyeong-mi",
@@ -5345,6 +6467,30 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "경기도 파주시",
+    "bornOn": "1962-10-29",
+    "career": [
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2015",
+      "to": "2021"
+     },
+     {
+      "title": "제주지방법원장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "대법관",
+      "from": "2022"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5358,6 +6504,35 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "서울특별시",
+    "bornOn": "1966-02-22",
+    "career": [
+     {
+      "title": "서울회생법원 수석부장판사",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "서울회생법원장",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2023",
+      "to": "2023"
+     },
+     {
+      "title": "대법관",
+      "from": "2023"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5371,6 +6546,33 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "서울특별시",
+    "bornOn": "1970-10-14",
+    "career": [
+     {
+      "title": "서울지방법원 판사 등 법관",
+      "from": "1999",
+      "to": "2006"
+     },
+     {
+      "title": "서울대학교 법과대학·법학전문대학원 교수",
+      "from": "2006",
+      "to": "2023"
+     },
+     {
+      "title": "대법관",
+      "from": "2023"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사",
+     "서울대학교 대학원 법학 석사",
+     "서울대학교 대학원 법학 박사",
+     "하버드대학교 로스쿨 LL.M."
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5384,6 +6586,30 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "경상남도 진주시",
+    "bornOn": "1968-12-01",
+    "career": [
+     {
+      "title": "각급 법원 판사",
+      "from": "1997",
+      "to": "2024"
+     },
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2021",
+      "to": "2024"
+     },
+     {
+      "title": "대법관",
+      "from": "2024"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5397,6 +6623,30 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "서울특별시",
+    "bornOn": "1969-03-04",
+    "career": [
+     {
+      "title": "각급 법원 판사",
+      "from": "1996",
+      "to": "2024"
+     },
+     {
+      "title": "대법원 양형위원회 상임위원",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "대법관",
+      "from": "2024"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5410,6 +6660,35 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "전라남도 해남군",
+    "bornOn": "1964-10-01",
+    "career": [
+     {
+      "title": "각급 법원 판사",
+      "from": "1997",
+      "to": "2024"
+     },
+     {
+      "title": "수원고등법원 부장판사",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "대법관",
+      "from": "2024"
+     },
+     {
+      "title": "법원행정처장",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사",
+     "서울대학교 대학원 법학 석사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5423,6 +6702,31 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "부산광역시",
+    "bornOn": "1969-02-05",
+    "career": [
+     {
+      "title": "각급 법원 판사",
+      "from": "1996",
+      "to": "2024"
+     },
+     {
+      "title": "법원행정처 차장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "대법관",
+      "from": "2024"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사",
+     "뉴욕대학교 로스쿨 LL.M."
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5436,6 +6740,38 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "경기도 인천시",
+    "bornOn": "1968-08-14",
+    "career": [
+     {
+      "title": "포항제철 생산관리부 근무",
+      "from": "1991",
+      "to": "1991"
+     },
+     {
+      "title": "각급 법원 판사",
+      "from": "1997",
+      "to": "2024"
+     },
+     {
+      "title": "특허법원 판사",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "대법관",
+      "from": "2024"
+     }
+    ],
+    "education": [
+     "포항공과대학교 산업공학 학사",
+     "고려대학교 법학 학사",
+     "고려대학교 대학원 형사법 석사",
+     "고려대학교 정보보호대학원 공학박사"
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5449,6 +6785,31 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "birthPlace": "경상남도 합천군",
+    "bornOn": "1969-07-01",
+    "career": [
+     {
+      "title": "대법원 선임·수석재판연구관",
+      "from": "2017",
+      "to": "2021"
+     },
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2021",
+      "to": "2025"
+     },
+     {
+      "title": "대법관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "서울대학교 법학 학사",
+     "조지타운대학교 로스쿨 LL.M."
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5462,6 +6823,39 @@
     "credit": "대한민국 대법원",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://lawclerk.scourt.go.kr/portal/popup/jeojak_pop.html"
+   },
+   "bio": {
+    "bornOn": "1968-08-26",
+    "birthPlace": "전라남도 함평군",
+    "education": [
+     "한양대학교 법과대학 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "광주지방법원 판사",
+      "from": "1998"
+     },
+     {
+      "title": "수원고등법원 부장판사",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "사법연수원 수석교수",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대법원 대법관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5475,6 +6869,33 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1965-10-17",
+    "birthPlace": "전라북도 정읍",
+    "education": [
+     "서울대학교 법과대학 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "서울지방법원 의정부지원 판사",
+      "from": "1993"
+     },
+     {
+      "title": "대법원 재판연구관",
+      "from": "2006"
+     },
+     {
+      "title": "법원행정처 차장",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5488,6 +6909,33 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1969-05-24",
+    "birthPlace": "부산광역시",
+    "education": [
+     "서울대학교 법과대학 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "인천지방법원 부천지원 판사",
+      "from": "1996"
+     },
+     {
+      "title": "대전지방법원 공주지원장",
+      "from": "2014",
+      "to": "2016"
+     },
+     {
+      "title": "대전고등법원 판사",
+      "from": "2019"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5501,6 +6949,38 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1961-09-02",
+    "education": [
+     "서울대학교 법과대학 법학 학사",
+     "서울대학교 대학원 법학 석사과정 수료"
+    ],
+    "career": [
+     {
+      "title": "수원지방법원 성남지원 판사",
+      "from": "1988"
+     },
+     {
+      "title": "대법원 재판연구관",
+      "from": "2001"
+     },
+     {
+      "title": "서울회생법원장",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "대전고등법원장",
+      "from": "2023",
+      "to": "2023"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5514,6 +6994,38 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1968-05-05",
+    "birthPlace": "경상남도 거제시",
+    "education": [
+     "서울대학교 법과대학 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "서울지방법원 판사",
+      "from": "1995"
+     },
+     {
+      "title": "대법원 재판연구관",
+      "from": "2008"
+     },
+     {
+      "title": "서울고등법원 춘천재판부 부장판사",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2024"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5527,6 +7039,38 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1965-05-14",
+    "birthPlace": "경기도 수원시",
+    "education": [
+     "서울대학교 법과대학 법학 학사",
+     "고려대학교 법무대학원 법학석사과정 수료"
+    ],
+    "career": [
+     {
+      "title": "부산지방법원 동부지원 판사",
+      "from": "1992"
+     },
+     {
+      "title": "대법원 재판연구관",
+      "from": "2002"
+     },
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2013"
+     },
+     {
+      "title": "법무법인 도울 대표변호사",
+      "from": "2021",
+      "to": "2024"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5540,6 +7084,33 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1969-08-02",
+    "birthPlace": "충청북도 충주시",
+    "education": [
+     "서울대학교 법과대학 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "서울지방법원 판사",
+      "from": "1998"
+     },
+     {
+      "title": "울산지방법원 부장판사",
+      "from": "2013"
+     },
+     {
+      "title": "서울서부지방법원장",
+      "from": "2024",
+      "to": "2024"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5553,6 +7124,32 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1963-09-07",
+    "birthPlace": "강원도 고성군 거진읍",
+    "education": [
+     "서울대학교 사회과학대학 정치학 학사"
+    ],
+    "career": [
+     {
+      "title": "대구지방법원 판사",
+      "from": "2000"
+     },
+     {
+      "title": "인천지방법원 판사",
+      "from": "2004"
+     },
+     {
+      "title": "서울중앙지방법원 부장판사",
+      "from": "2019"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5566,6 +7163,36 @@
     "credit": "대한민국 헌법재판소",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요",
     "licenseUrl": "https://www.ccourt.go.kr/site/kor/07/10704000000002020100509.jsp"
+   },
+   "bio": {
+    "bornOn": "1969-11-26",
+    "birthPlace": "대전광역시",
+    "education": [
+     "서울대학교 법과대학 법학과 졸업"
+    ],
+    "career": [
+     {
+      "title": "서울민사지방법원 판사",
+      "from": "1994"
+     },
+     {
+      "title": "대법원 재판연구관",
+      "from": "2006"
+     },
+     {
+      "title": "서울고등법원 부장판사",
+      "from": "2016"
+     },
+     {
+      "title": "대법원 선임·수석재판연구관",
+      "from": "2019"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5578,6 +7205,36 @@
     "sourceId": "finance-profile",
     "credit": "재정경제부",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요"
+   },
+   "bio": {
+    "bornOn": "1971",
+    "birthPlace": "대구광역시",
+    "education": [
+     "서울대학교 경제학 학사",
+     "텍사스 A&M 대학교 경제학 박사"
+    ],
+    "career": [
+     {
+      "title": "대통령비서실 경제정책비서관",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "통계청장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "기획재정부·재정경제부 제1차관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "경제부총리 겸 재정경제부 장관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5756,6 +7413,34 @@
     "capturedOn": "2026-12-04",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1960-06-04",
+    "birthPlace": "전라북도 순창군",
+    "education": [
+     "연세대학교 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "대통령비서실 민정2비서관·법무비서관",
+      "from": "2003",
+      "to": "2005"
+     },
+     {
+      "title": "방위사업청 초대 차장",
+      "from": "2006"
+     },
+     {
+      "title": "방위사업청장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "법무부 장관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -5770,6 +7455,41 @@
     "rights": "미국 정부 저작물 · 미국에서 퍼블릭 도메인",
     "licenseUrl": "https://www.defense.gov/Legal-Administrative/DoD-Web-Policy/",
     "capturedOn": "2023-12-14"
+   },
+   "bio": {
+    "bornOn": "1968-05-04",
+    "birthPlace": "서울특별시",
+    "education": [
+     "육군사관학교 학사",
+     "충남대학교 평화안보대학원 안보학 석사"
+    ],
+    "career": [
+     {
+      "title": "제11기계화보병사단장",
+      "from": "2019",
+      "to": "2020"
+     },
+     {
+      "title": "합동참모본부 작전본부장",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "한미연합군사령부 부사령관",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "주사우디아라비아 대한민국 대사",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "국방부 장관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -6121,6 +7841,37 @@
     "sourceId": "land-profile",
     "credit": "국토교통부",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요"
+   },
+   "bio": {
+    "bornOn": "1970-04-11",
+    "birthPlace": "강원도 동해시",
+    "education": [
+     "한양대학교 토목공학 학사",
+     "한양대학교 대학원 토목공학 석사",
+     "버밍엄 대학교 대학원 도시·지역계획학 석사"
+    ],
+    "career": [
+     {
+      "title": "경기도청 도시주택실장",
+      "from": "2020",
+      "to": "2023"
+     },
+     {
+      "title": "남양주시 부시장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "국토교통부 제2차관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "국토교통부 장관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -6133,6 +7884,36 @@
     "sourceId": "oceans-profile",
     "credit": "해양수산부",
     "rights": "공식 사이트 사진 · 재사용 조건 확인 필요"
+   },
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "부산광역시",
+    "education": [
+     "서울대학교 법학 학사",
+     "서울대학교 행정대학원 행정학 석사"
+    ],
+    "career": [
+     {
+      "title": "해양수산부 대변인",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "해양수산부 기획조정실장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "한국해사협력센터 국제협력위원장",
+      "from": "2022",
+      "to": "2025"
+     },
+     {
+      "title": "해양수산부 장관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -6215,7 +7996,31 @@
    "relatedSourceIds": [
     "javier-milei-december"
    ],
-   "profileUrl": "https://www.argentina.gob.ar/presidencia"
+   "profileUrl": "https://www.argentina.gob.ar/presidencia",
+   "bio": {
+    "bornOn": "1970-10-22",
+    "birthPlace": "아르헨티나 부에노스아이레스 팔레르모",
+    "education": [
+     "벨그라노 대학교 경제학 학사"
+    ],
+    "career": [
+     {
+      "title": "코르포라시온 아메리카 수석경제학자",
+      "from": "2008",
+      "to": "2021"
+     },
+     {
+      "title": "아르헨티나 하원의원",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "아르헨티나 대통령",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "anthony-albanese",
@@ -6237,7 +8042,35 @@
    "relatedSourceIds": [
     "anthony-albanese-december"
    ],
-   "profileUrl": "https://www.pm.gov.au/your-ministry"
+   "profileUrl": "https://www.pm.gov.au/your-ministry",
+   "bio": {
+    "bornOn": "1963-03-02",
+    "birthPlace": "호주 뉴사우스웨일스주 시드니 달링허스트",
+    "education": [
+     "시드니 대학교 경제학 학사"
+    ],
+    "career": [
+     {
+      "title": "호주 하원의원",
+      "from": "1996"
+     },
+     {
+      "title": "호주 부총리",
+      "from": "2013",
+      "to": "2013"
+     },
+     {
+      "title": "호주 야당 대표",
+      "from": "2019",
+      "to": "2022"
+     },
+     {
+      "title": "호주 총리",
+      "from": "2022"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lula-da-silva",
@@ -6296,7 +8129,37 @@
    "relatedSourceIds": [
     "mark-carney-december"
    ],
-   "profileUrl": "https://www.pm.gc.ca/en/about"
+   "profileUrl": "https://www.pm.gc.ca/en/about",
+   "bio": {
+    "bornOn": "1965-03-16",
+    "birthPlace": "캐나다 노스웨스트준주 포트스미스",
+    "education": [
+     "하버드 대학교 경제학 학사",
+     "옥스퍼드 대학교 경제학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "캐나다은행 총재",
+      "from": "2008",
+      "to": "2013"
+     },
+     {
+      "title": "금융안정위원회 의장",
+      "from": "2011",
+      "to": "2018"
+     },
+     {
+      "title": "잉글랜드은행 총재",
+      "from": "2013",
+      "to": "2020"
+     },
+     {
+      "title": "캐나다 총리",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "emmanuel-macron",
@@ -6318,7 +8181,38 @@
    "relatedSourceIds": [
     "emmanuel-macron-december"
    ],
-   "profileUrl": "https://www.elysee.fr/emmanuel-macron"
+   "profileUrl": "https://www.elysee.fr/emmanuel-macron",
+   "bio": {
+    "bornOn": "1977-12-21",
+    "birthPlace": "프랑스 솜주 아미앵",
+    "education": [
+     "파리 낭테르 대학교 철학",
+     "파리 정치대학 공공정책 석사",
+     "프랑스 국립행정학교"
+    ],
+    "career": [
+     {
+      "title": "로스차일드 투자은행가",
+      "from": "2008",
+      "to": "2012"
+     },
+     {
+      "title": "엘리제궁 부사무총장",
+      "from": "2012",
+      "to": "2014"
+     },
+     {
+      "title": "프랑스 경제·산업·디지털 장관",
+      "from": "2014",
+      "to": "2016"
+     },
+     {
+      "title": "프랑스 대통령",
+      "from": "2017"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "friedrich-merz",
@@ -6388,7 +8282,27 @@
    "relatedSourceIds": [
     "narendra-modi-december"
    ],
-   "profileUrl": "https://www.pmindia.gov.in/en/"
+   "profileUrl": "https://www.pmindia.gov.in/en/",
+   "bio": {
+    "bornOn": "1950-09-17",
+    "birthPlace": "인도 봄베이주 바드나가르(현 구자라트주)",
+    "education": [
+     "델리 대학교 정치학 학사",
+     "구자라트 대학교 정치학 석사"
+    ],
+    "career": [
+     {
+      "title": "구자라트 주총리",
+      "from": "2001",
+      "to": "2014"
+     },
+     {
+      "title": "인도 총리",
+      "from": "2014"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "prabowo-subianto",
@@ -6409,7 +8323,31 @@
    "relatedSourceIds": [
     "prabowo-subianto-december"
    ],
-   "profileUrl": "https://www.presidenri.go.id"
+   "profileUrl": "https://www.presidenri.go.id",
+   "bio": {
+    "bornOn": "1951-10-17",
+    "birthPlace": "인도네시아 자카르타",
+    "education": [
+     "인도네시아 육군사관학교"
+    ],
+    "career": [
+     {
+      "title": "인도네시아 육군 장교",
+      "from": "1974",
+      "to": "1998"
+     },
+     {
+      "title": "인도네시아 국방장관",
+      "from": "2019",
+      "to": "2024"
+     },
+     {
+      "title": "인도네시아 대통령",
+      "from": "2024"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "giorgia-meloni",
@@ -6481,7 +8419,37 @@
    "relatedSourceIds": [
     "claudia-sheinbaum-december"
    ],
-   "profileUrl": "https://www.gob.mx/presidencia"
+   "profileUrl": "https://www.gob.mx/presidencia",
+   "bio": {
+    "bornOn": "1962-06-24",
+    "birthPlace": "멕시코 멕시코시티",
+    "education": [
+     "멕시코 국립자치대학교 물리학 학사",
+     "멕시코 국립자치대학교 에너지공학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "멕시코시티 환경장관",
+      "from": "2000",
+      "to": "2006"
+     },
+     {
+      "title": "틀랄판 구청장",
+      "from": "2015",
+      "to": "2017"
+     },
+     {
+      "title": "멕시코시티 시장",
+      "from": "2018",
+      "to": "2023"
+     },
+     {
+      "title": "멕시코 대통령",
+      "from": "2024"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "vladimir-putin",
@@ -6503,7 +8471,42 @@
    "relatedSourceIds": [
     "vladimir-putin-december"
    ],
-   "profileUrl": "http://en.kremlin.ru/catalog/persons/54/biography"
+   "profileUrl": "http://en.kremlin.ru/catalog/persons/54/biography",
+   "bio": {
+    "bornOn": "1952-10-07",
+    "birthPlace": "소련 레닌그라드(현 러시아 상트페테르부르크)",
+    "education": [
+     "레닌그라드 국립대학교 법학",
+     "레닌그라드 광산연구소 경제학 후보학위"
+    ],
+    "career": [
+     {
+      "title": "KGB 해외정보관",
+      "from": "1975",
+      "to": "1991"
+     },
+     {
+      "title": "러시아 총리",
+      "from": "1999",
+      "to": "2000"
+     },
+     {
+      "title": "러시아 대통령",
+      "from": "2000",
+      "to": "2008"
+     },
+     {
+      "title": "러시아 총리",
+      "from": "2008",
+      "to": "2012"
+     },
+     {
+      "title": "러시아 대통령",
+      "from": "2012"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "mohammed-bin-salman",
@@ -6524,7 +8527,30 @@
    },
    "relatedSourceIds": [
     "mohammed-bin-salman-december"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1985-08-31",
+    "birthPlace": "리야드, 사우디아라비아",
+    "education": [
+     "사우드 국왕대학교 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "사우디아라비아 국방장관",
+      "from": "2015",
+      "to": "2022"
+     },
+     {
+      "title": "사우디아라비아 왕세자",
+      "from": "2017"
+     },
+     {
+      "title": "사우디아라비아 총리",
+      "from": "2022"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "cyril-ramaphosa",
@@ -6546,7 +8572,36 @@
    "relatedSourceIds": [
     "cyril-ramaphosa-december"
    ],
-   "profileUrl": "https://www.thepresidency.gov.za/node/197"
+   "profileUrl": "https://www.thepresidency.gov.za/node/197",
+   "bio": {
+    "bornOn": "1952-11-17",
+    "birthPlace": "소웨토, 요하네스버그, 남아프리카공화국",
+    "education": [
+     "남아프리카대학교 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "남아프리카 광산노동조합 사무총장",
+      "from": "1982",
+      "to": "1991"
+     },
+     {
+      "title": "아프리카민족회의 사무총장",
+      "from": "1991",
+      "to": "1997"
+     },
+     {
+      "title": "남아프리카공화국 부통령",
+      "from": "2014",
+      "to": "2018"
+     },
+     {
+      "title": "남아프리카공화국 대통령",
+      "from": "2018"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "recep-tayyip-erdogan",
@@ -6567,7 +8622,35 @@
    },
    "relatedSourceIds": [
     "recep-tayyip-erdogan-december"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1954-02-26",
+    "birthPlace": "이스탄불, 튀르키예",
+    "education": [
+     "마르마라대학교 경영학 학사"
+    ],
+    "career": [
+     {
+      "title": "이스탄불 시장",
+      "from": "1994",
+      "to": "1998"
+     },
+     {
+      "title": "정의개발당 대표",
+      "from": "2001"
+     },
+     {
+      "title": "튀르키예 총리",
+      "from": "2003",
+      "to": "2014"
+     },
+     {
+      "title": "튀르키예 대통령",
+      "from": "2014"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "andy-burnham",
@@ -6590,7 +8673,41 @@
    "relatedSourceIds": [
     "andy-burnham-december"
    ],
-   "profileUrl": "https://www.gov.uk/government/people/andy-burnham"
+   "profileUrl": "https://www.gov.uk/government/people/andy-burnham",
+   "bio": {
+    "bornOn": "1970-01-07",
+    "birthPlace": "에인트리, 잉글랜드",
+    "education": [
+     "케임브리지대학교 피츠윌리엄 칼리지 영문학 학사"
+    ],
+    "career": [
+     {
+      "title": "영국 하원의원",
+      "from": "2001",
+      "to": "2017"
+     },
+     {
+      "title": "영국 문화·미디어·스포츠장관",
+      "from": "2008",
+      "to": "2009"
+     },
+     {
+      "title": "영국 보건장관",
+      "from": "2009",
+      "to": "2010"
+     },
+     {
+      "title": "그레이터맨체스터 시장",
+      "from": "2017",
+      "to": "2026"
+     },
+     {
+      "title": "영국 총리",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "antonio-costa",
@@ -6612,7 +8729,36 @@
    "relatedSourceIds": [
     "antonio-costa-december"
    ],
-   "profileUrl": "https://www.consilium.europa.eu/en/european-council/president/role/"
+   "profileUrl": "https://www.consilium.europa.eu/en/european-council/president/role/",
+   "bio": {
+    "bornOn": "1961-07-17",
+    "birthPlace": "리스본, 포르투갈",
+    "education": [
+     "리스본대학교 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "포르투갈 법무장관",
+      "from": "1999",
+      "to": "2002"
+     },
+     {
+      "title": "리스본 시장",
+      "from": "2007",
+      "to": "2015"
+     },
+     {
+      "title": "포르투갈 총리",
+      "from": "2015",
+      "to": "2024"
+     },
+     {
+      "title": "유럽이사회 의장",
+      "from": "2024"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "ursula-von-der-leyen",
@@ -6634,7 +8780,36 @@
    "relatedSourceIds": [
     "ursula-von-der-leyen-december"
    ],
-   "profileUrl": "https://commission.europa.eu/about/organisation/president_en"
+   "profileUrl": "https://commission.europa.eu/about/organisation/president_en",
+   "bio": {
+    "bornOn": "1958-10-08",
+    "birthPlace": "브뤼셀 익셀, 벨기에",
+    "education": [
+     "하노버 의과대학교 의학 박사·공중보건학 석사"
+    ],
+    "career": [
+     {
+      "title": "독일 가족·노인·여성·청소년장관",
+      "from": "2005",
+      "to": "2009"
+     },
+     {
+      "title": "독일 노동사회장관",
+      "from": "2009",
+      "to": "2013"
+     },
+     {
+      "title": "독일 국방장관",
+      "from": "2013",
+      "to": "2019"
+     },
+     {
+      "title": "유럽집행위원장",
+      "from": "2019"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "mahmoud-ali-youssouf",
@@ -6656,7 +8831,32 @@
    "relatedSourceIds": [
     "mahmoud-ali-youssouf-december"
    ],
-   "profileUrl": "https://au.int/en/cpauc6"
+   "profileUrl": "https://au.int/en/cpauc6",
+   "bio": {
+    "bornOn": "1965-09-02",
+    "birthPlace": "지부티시, 지부티",
+    "education": [
+     "리버풀대학교 경영학",
+     "라발대학교 경영학 석사"
+    ],
+    "career": [
+     {
+      "title": "지부티 주이집트 대사",
+      "from": "1997",
+      "to": "2001"
+     },
+     {
+      "title": "지부티 외무·국제협력장관",
+      "from": "2005",
+      "to": "2025"
+     },
+     {
+      "title": "아프리카연합 집행위원장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kwon-dae-young",
@@ -6664,7 +8864,41 @@
    "profileUrl": "https://mofe.go.kr/mi/vcmnstr/his.do",
    "relatedSourceIds": [
     "finance-vice-profiles"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "경상남도 진해시",
+    "education": [
+     "고려대학교 경영학 학사"
+    ],
+    "career": [
+     {
+      "title": "금융위원회 금융정책국장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "금융위원회 상임위원",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "금융위원회 사무처장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "금융위원회 부위원장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "재정경제부 제1차관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "hur-jang",
@@ -6672,7 +8906,43 @@
    "profileUrl": "https://mofe.go.kr/mi/vcmnstr/his.do",
    "relatedSourceIds": [
     "finance-vice-profiles"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1964",
+    "birthPlace": "경상남도 김해시",
+    "education": [
+     "서울대학교 국제경제학 학사",
+     "서울대학교 경제학 석사",
+     "파리정치대학교 경제학 박사"
+    ],
+    "career": [
+     {
+      "title": "기획재정부 대외경제총괄과장",
+      "from": "2012",
+      "to": "2015"
+     },
+     {
+      "title": "주OECD 대한민국대표부 공사",
+      "from": "2015",
+      "to": "2018"
+     },
+     {
+      "title": "기획재정부 개발금융국장",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "기획재정부 국제경제관리관",
+      "from": "2020",
+      "to": "2020"
+     },
+     {
+      "title": "재정경제부 제2차관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "koo-hyuk-chae",
@@ -6680,7 +8950,38 @@
    "profileUrl": "https://www.msit.go.kr/user/mnstrSchdl/firstVcmnstr.do?mId=135&mPid=132&sCode=user",
    "relatedSourceIds": [
     "science-vice-minister-1-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1972",
+    "birthPlace": "서울특별시",
+    "education": [
+     "한양대학교 전기공학 학사",
+     "영국 워릭대학교 기술경영학 석사",
+     "한양대학교 과학기술정책학 박사"
+    ],
+    "career": [
+     {
+      "title": "과학기술정보통신부 미래인재정책국장",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "과학기술정보통신부 대변인",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "과학기술정보통신부 기획조정실장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "과학기술정보통신부 제1차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "ryu-je-myung",
@@ -6688,7 +8989,37 @@
    "profileUrl": "https://www.msit.go.kr/user/mnstrSchdl/scdVcmnstr.do?mId=136&mPid=132&sCode=user",
    "relatedSourceIds": [
     "science-vice-minister-2-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "전라남도 고흥군",
+    "education": [
+     "서울대학교 정치학 학사",
+     "미국 카네기멜론대학교 경영정보시스템관리학 석사"
+    ],
+    "career": [
+     {
+      "title": "과학기술정보통신부 전파정책국장",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "과학기술정보통신부 인공지능기반정책관",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "과학기술정보통신부 네트워크정책실장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "과학기술정보통신부 제2차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "choi-eun-ok",
@@ -6696,7 +9027,33 @@
    "profileUrl": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156792598",
    "relatedSourceIds": [
     "education-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1965",
+    "birthPlace": "전라남도 해남군",
+    "education": [
+     "고려대학교 수학교육학 학사",
+     "미국 위스콘신대학교 매디슨 교육학 석사",
+     "성균관대학교 교육학 박사"
+    ],
+    "career": [
+     {
+      "title": "경기도교육청 제1부교육감",
+      "from": "2016",
+      "to": "2017"
+     },
+     {
+      "title": "교육부 고등교육정책실장",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "교육부 차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "park-yoon-joo",
@@ -6712,6 +9069,36 @@
     "rights": "공공누리 제1유형",
     "capturedOn": "2026-11-26",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1970",
+    "birthPlace": "전라남도 보성군",
+    "education": [
+     "서울대학교 외교학 학사",
+     "미국 조지워싱턴대학교 국제무역투자학 석사"
+    ],
+    "career": [
+     {
+      "title": "외교부 인사기획관",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "주애틀랜타 대한민국 총영사",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "주아세안 대한민국대표부 공사",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "외교부 제1차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -6720,7 +9107,33 @@
    "profileUrl": "https://www.mofa.go.kr/www/wpge/m_4169/contents.do",
    "relatedSourceIds": [
     "foreign-affairs-vice-minister-2-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1979-01-27",
+    "birthPlace": "부산광역시",
+    "education": [
+     "부산대학교 영어영문학·정치외교학 학사",
+     "연세대학교 국제학 석사",
+     "미국 터프츠대학교 플레처스쿨 국제관계학 박사"
+    ],
+    "career": [
+     {
+      "title": "한국국방연구원 연구위원·북한군사연구실장",
+      "from": "2012",
+      "to": "2021"
+     },
+     {
+      "title": "한국외국어대학교 LD학부 교수",
+      "from": "2021",
+      "to": "2025"
+     },
+     {
+      "title": "외교부 제2차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-nam-jung",
@@ -6728,7 +9141,35 @@
    "profileUrl": "https://www.unikorea.go.kr/web/unikorea/contents/ViceMinister_introduce",
    "relatedSourceIds": [
     "unification-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "건국대학교 행정학 학사",
+     "일본 나고야대학교 정치학 석사"
+    ],
+    "career": [
+     {
+      "title": "통일교육원 교수부장",
+      "from": "2013",
+      "to": "2015"
+     },
+     {
+      "title": "통일부 교류협력국장",
+      "from": "2015",
+      "to": "2016"
+     },
+     {
+      "title": "통일부 통일정책실장",
+      "from": "2016",
+      "to": "2019"
+     },
+     {
+      "title": "통일부 차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "seo-jeong-min",
@@ -6736,7 +9177,32 @@
    "profileUrl": "https://www.korea.kr/briefing/presidentView.do?newsId=148976941",
    "relatedSourceIds": [
     "justice-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1976",
+    "education": [
+     "서울대학교 법학과",
+     "서울대학교 대학원 법학 석사·박사",
+     "미국 보스턴대학교 법학석사(LL.M.)"
+    ],
+    "career": [
+     {
+      "title": "대전지방검찰청 검사장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "법무부 법무실장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "법무부 차관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-doo-hee",
@@ -6744,7 +9210,42 @@
    "profileUrl": "https://www.mnd.go.kr/mnd/334/subview.do",
    "relatedSourceIds": [
     "defense-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "경상북도 경산시",
+    "education": [
+     "육군사관학교 기계공학 학사",
+     "경희대학교 대학원 안보정책학 석사"
+    ],
+    "career": [
+     {
+      "title": "제28보병사단장",
+      "from": "2019",
+      "to": "2020"
+     },
+     {
+      "title": "국방부 정책기획관",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "제1군단장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "육군 미사일전략사령부 사령관",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "국방부 차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-min-jae-mois",
@@ -6752,7 +9253,37 @@
    "profileUrl": "https://www.mois.go.kr/mns/sub/a02/firstProfile/screen.do",
    "relatedSourceIds": [
     "interior-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1971-05-14",
+    "birthPlace": "강원도 홍천군",
+    "education": [
+     "한양대학교 행정학 학사",
+     "미국 워싱턴대학교 대학원 행정학 석사"
+    ],
+    "career": [
+     {
+      "title": "행정안전부 지방행정정책관",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "행정안전부 기획조정실장",
+      "from": "2023",
+      "to": "2023"
+     },
+     {
+      "title": "행정안전부 차관보",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "행정안전부 차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kang-yoon-jin",
@@ -6760,7 +9291,38 @@
    "profileUrl": "https://sinam.mpva.go.kr/mpva/contents.do?key=240",
    "relatedSourceIds": [
     "veterans-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970",
+    "birthPlace": "충청남도 부여군",
+    "education": [
+     "명지대학교 식품영양학 학사",
+     "서울대학교 행정학 석사",
+     "미국 일리노이대학교 시카고 행정학 석사"
+    ],
+    "career": [
+     {
+      "title": "국가보훈처 복지증진국장",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "국가보훈부 보훈정책관",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "국가보훈부 대구지방보훈청장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "국가보훈부 차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-young-su-mcst",
@@ -6775,6 +9337,36 @@
     "credit": "문화체육관광부",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/license.do"
+   },
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "서울특별시",
+    "education": [
+     "서울대학교 미학과 학사",
+     "미국 시러큐스대학교 행정대학원 석사"
+    ],
+    "career": [
+     {
+      "title": "문화체육관광부 기획조정실장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "국립한글박물관장",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "국립중앙박물관 행정운영단장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "문화체육관광부 제1차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -6790,6 +9382,36 @@
     "credit": "문화체육관광부",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/license.do"
+   },
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "충청북도 보은군",
+    "education": [
+     "연세대학교 행정학 학사",
+     "미국 센트럴미시간대학교 대학원 레크리에이션·레저학 석사"
+    ],
+    "career": [
+     {
+      "title": "문화체육관광부 미디어정책국장",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "문화체육관광부 종무실장",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "대한민국예술원 사무국장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "문화체육관광부 제2차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -6805,6 +9427,30 @@
     "credit": "농림축산식품부",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "경상북도 경주시",
+    "education": [
+     "영남대학교 응용미생물학 학사"
+    ],
+    "career": [
+     {
+      "title": "농림축산식품부 농촌정책국장",
+      "from": "2024",
+      "to": "2024"
+     },
+     {
+      "title": "농림축산식품부 식량정책실장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "농림축산식품부 차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -6813,7 +9459,33 @@
    "profileUrl": "https://mohw.go.kr/menu.es?mid=a10606010000",
    "relatedSourceIds": [
     "health-vice-minister-1-record"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1974-01-16",
+    "birthPlace": "서울특별시",
+    "education": [
+     "서울대학교 간호학과",
+     "서울대학교 대학원 보건학 석사",
+     "미국 샌디에이고주립대학교 보건학 석사"
+    ],
+    "career": [
+     {
+      "title": "보건복지부 대변인",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "보건복지부 인구아동정책관",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "보건복지부 제1차관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-hyung-hoon",
@@ -6821,7 +9493,33 @@
    "profileUrl": "https://mw.go.kr/menu.es?mid=a10607010000",
    "relatedSourceIds": [
     "health-vice-minister-2-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "광주광역시",
+    "bornOn": "1966",
+    "career": [
+     {
+      "title": "보건복지부 정신건강정책관",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "한국공공조직은행 은행장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "보건복지부 제2차관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "연세대학교 경영학 학사",
+     "서울대학교 행정학 석사",
+     "요크대학교 경제학 박사과정 수료"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "keum-han-seung",
@@ -6829,7 +9527,31 @@
    "profileUrl": "https://mcee.go.kr/minister/web/index.do?menuId=365",
    "relatedSourceIds": [
     "climate-vice-minister-1-record"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "환경부 기후탄소정책실장",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "국립환경과학원장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "환경부 차관",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "기후에너지환경부 제1차관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-ho-hyeon",
@@ -6837,7 +9559,32 @@
    "profileUrl": "https://www.mcee.go.kr/minister/web/index.do?menuId=401",
    "relatedSourceIds": [
     "climate-vice-minister-2-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "강원도 양구군",
+    "bornOn": "1967",
+    "career": [
+     {
+      "title": "산업통상자원부 에너지정책실장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "산업통상자원부 제2차관",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "기후에너지환경부 제2차관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "연세대학교 경제학 학사",
+     "존스홉킨스대학교 금융학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kwon-chang-jun",
@@ -6845,7 +9592,33 @@
    "profileUrl": "https://www.moel.go.kr/agency/overview/vice/intro.do",
    "relatedSourceIds": [
     "labor-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "경상북도 예천군",
+    "bornOn": "1969",
+    "career": [
+     {
+      "title": "고용노동부 노동개혁정책관",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "고용노동부 기획조정실장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "고용노동부 차관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "연세대학교 행정학 학사",
+     "미시간주립대학교 노사관계학 석사",
+     "단국대학교 법학 박사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jeong-gu-chang",
@@ -6853,7 +9626,37 @@
    "profileUrl": "https://www.mogef.go.kr/mi/mui/mi_mui_f006.do",
    "relatedSourceIds": [
     "gender-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "경상남도 합천군",
+    "bornOn": "1965",
+    "career": [
+     {
+      "title": "여성가족부 기획조정실장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "행정안전부 재난안전관리본부 안전정책실장",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "행정안전부 주민등록번호변경위원회 사무국장",
+      "from": "2023",
+      "to": "2023"
+     },
+     {
+      "title": "성평등가족부 차관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "국민대학교 행정학 학사",
+     "서울대학교 행정학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-i-tak",
@@ -6861,7 +9664,31 @@
    "profileUrl": "https://www.molit.go.kr/USR/WPGE0201/m_36414/DTL.jsp",
    "relatedSourceIds": [
     "land-vice-minister-1-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "전라남도 여수시",
+    "bornOn": "1969",
+    "career": [
+     {
+      "title": "중앙토지수용위원회 상임위원",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "청와대 국토교통비서관",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "국토교통부 제1차관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "서울대학교 경제학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jeong-ui-gyeong",
@@ -6869,7 +9696,31 @@
    "profileUrl": "https://molit.go.kr/USR/WPGE0201/m_36415/DTL.jsp",
    "relatedSourceIds": [
     "land-vice-minister-2-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "강원도 강릉시",
+    "bornOn": "1969",
+    "career": [
+     {
+      "title": "국토교통부 철도안전정책관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "국토교통부 국토도시실장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "국토교통부 제2차관",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "서울대학교 농화학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "nam-jae-heon",
@@ -6877,7 +9728,31 @@
    "profileUrl": "https://www.mof.go.kr/page/ko/selectPage.do?menuSeq=417&pageSeq=435",
    "relatedSourceIds": [
     "oceans-vice-minister-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "부산광역시",
+    "bornOn": "1971",
+    "career": [
+     {
+      "title": "해양수산부 항만국장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "해양수산부 북극항로추진본부장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "해양수산부 차관",
+      "from": "2026"
+     }
+    ],
+    "education": [
+     "연세대학교 토목공학 학사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "roh-yong-seok",
@@ -6885,7 +9760,32 @@
    "profileUrl": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20803010000002024122946&siteCd=smba",
    "relatedSourceIds": [
     "smes-vice-minister-1-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "대구광역시",
+    "bornOn": "1971",
+    "career": [
+     {
+      "title": "중소벤처기업부 정책기획관",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "중소벤처기업부 중소기업정책실장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "중소벤처기업부 제1차관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "성균관대학교 경영학 학사",
+     "ESSEC 그랑제콜 경영학 석사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "lee-byeong-gwon",
@@ -6893,7 +9793,33 @@
    "profileUrl": "https://mss.go.kr/site/smba/contents/view.do?menuCd=20806010000002025100128&siteCd=smba",
    "relatedSourceIds": [
     "smes-vice-minister-2-record"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "광주광역시",
+    "bornOn": "1968",
+    "career": [
+     {
+      "title": "중소벤처기업부 기획조정실 정책기획관",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "서울지방중소벤처기업청장",
+      "from": "2022",
+      "to": "2025"
+     },
+     {
+      "title": "중소벤처기업부 제2차관",
+      "from": "2025"
+     }
+    ],
+    "education": [
+     "연세대학교 경제학 학사",
+     "콜로라도대학교 경제학 석사",
+     "호서대학교 정보경영학 박사"
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "cho-yong-beom",
@@ -7031,7 +9957,20 @@
    "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
    "relatedSourceIds": [
     "nis-audit-20261029"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "전라북도 임실",
+    "education": [
+     "성균관대학교 행정학 학사"
+    ],
+    "career": [
+     {
+      "title": "국가정보원 제1차장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-ho-hong-nis",
@@ -7039,7 +9978,20 @@
    "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
    "relatedSourceIds": [
     "nis-audit-20261029"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "충청북도 영동",
+    "education": [
+     "경북대학교 행정학 학사"
+    ],
+    "career": [
+     {
+      "title": "국가정보원 제2차장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-chang-seop-nis",
@@ -7055,7 +10007,30 @@
    "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
    "relatedSourceIds": [
     "nis-audit-20261029"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "전라북도 순창",
+    "education": [
+     "전북대학교 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "수원지방검찰청 검사",
+      "from": "1990",
+      "to": "1995"
+     },
+     {
+      "title": "변호사",
+      "from": "1995",
+      "to": "2025"
+     },
+     {
+      "title": "국가정보원 기획조정실장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person",
@@ -7103,6 +10078,36 @@
     "rights": "CC BY 4.0",
     "capturedOn": "2026-11-10",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "bio": {
+    "bornOn": "1966-10-15",
+    "birthPlace": "경상남도 창녕",
+    "education": [
+     "부산대학교 정치외교학 학사",
+     "부산대학교 대학원 정치외교학 석사"
+    ],
+    "career": [
+     {
+      "title": "청와대 부대변인",
+      "from": "2005",
+      "to": "2006"
+     },
+     {
+      "title": "제20·21대 국회의원(부산 사하구갑)",
+      "from": "2016",
+      "to": "2024"
+     },
+     {
+      "title": "주택도시보증공사(HUG) 사장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "대통령실 정무수석비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7110,7 +10115,36 @@
    "name": "성기홍",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "경상남도 창원",
+    "education": [
+     "서울대학교 사회학 학사"
+    ],
+    "career": [
+     {
+      "title": "연합뉴스 기자",
+      "from": "1992",
+      "to": "2021"
+     },
+     {
+      "title": "연합뉴스TV 보도국장",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "연합뉴스 대표이사 사장",
+      "from": "2021",
+      "to": "2024"
+     },
+     {
+      "title": "대통령실 홍보소통수석비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-4",
@@ -7124,35 +10158,170 @@
    "name": "한찬식",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "서울특별시",
+    "education": [
+     "서울대학교 법학과 학사",
+     "펜실베이니아대학교 로스쿨 법학석사"
+    ],
+    "career": [
+     {
+      "title": "수원지방검찰청 검사장",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "서울동부지방검찰청 검사장",
+      "from": "2018",
+      "to": "2019"
+     },
+     {
+      "title": "김앤장 법률사무소 변호사",
+      "from": "2022",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 민정수석비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-6",
    "name": "조성주",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "KDI국제정책대학원 공공정책학 석사"
+    ],
+    "career": [
+     {
+      "title": "인사혁신처 차장",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "소청심사위원회 상임위원",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "한국법령정보원 원장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 인사수석비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-7",
    "name": "류덕현",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1969",
+    "education": [
+     "서울대학교 경제학 학사",
+     "서울대학교 대학원 경제학 석사",
+     "라이스대학교 대학원 경제학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "한국조세재정연구원 재정전망팀장",
+      "from": "2005",
+      "to": "2007"
+     },
+     {
+      "title": "중앙대학교 경제학부 교수",
+      "from": "2007",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 재정기획보좌관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-8",
    "name": "문신학",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "전라남도 해남군",
+    "education": [
+     "서울대학교 경제학과 학사"
+    ],
+    "career": [
+     {
+      "title": "산업통상자원부 원전산업정책관",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "산업통상자원부 대변인",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "산업통상자원부 제1차관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 경제성장수석비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-9",
    "name": "김경자",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "전국보건의료산업노동조합 경기지역본부장",
+      "from": "1998",
+      "to": "2005"
+     },
+     {
+      "title": "전국민주노동조합총연맹 부위원장",
+      "from": "2015",
+      "to": "2017"
+     },
+     {
+      "title": "전국민주노동조합총연맹 수석부위원장",
+      "from": "2017",
+      "to": "2020"
+     },
+     {
+      "title": "대통령비서실 사회수석비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-10",
@@ -7167,6 +10336,36 @@
     "rights": "공공누리 제1유형",
     "capturedOn": "2024-09-03",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1973-07-02",
+    "birthPlace": "전라북도 군산시",
+    "education": [
+     "서강대학교 전자계산학 학사",
+     "서강대학교 대학원 컴퓨터공학 석사"
+    ],
+    "career": [
+     {
+      "title": "구글 시니어 프로덕트 매니저",
+      "from": "2007",
+      "to": "2022"
+     },
+     {
+      "title": "오픈서베이 최고제품책임자",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "제22대 국회의원",
+      "from": "2024",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 AI미래기획수석비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7174,14 +10373,53 @@
    "name": "윤기천",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "대통령비서실 제2부속실장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 총무비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-12",
    "name": "권혁기",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "서울특별시",
+    "education": [
+     "국민대학교 국사학과",
+     "고려대학교 정책대학원 감사행정학과 석사"
+    ],
+    "career": [
+     {
+      "title": "대통령비서실 춘추관장",
+      "from": "2017",
+      "to": "2019"
+     },
+     {
+      "title": "더불어민주당 당대표 정무기획실장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 의전비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-13",
@@ -7195,21 +10433,88 @@
    "name": "김태근",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "강원도 횡성군",
+    "career": [
+     {
+      "title": "울산광역시 자치경찰위원장",
+      "from": "2021",
+      "to": "2024"
+     },
+     {
+      "title": "대통령비서실 자치발전비서관",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 국정상황실장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-15",
    "name": "이정도",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1965-12-25",
+    "birthPlace": "경상남도 합천군",
+    "education": [
+     "창원대학교 행정학과"
+    ],
+    "career": [
+     {
+      "title": "기획재정부 예산실 행정안전예산심의관",
+      "from": "2016",
+      "to": "2017"
+     },
+     {
+      "title": "대통령비서실 총무비서관",
+      "from": "2017",
+      "to": "2022"
+     },
+     {
+      "title": "대통령비서실 관리비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-16",
    "name": "김태원",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1980",
+    "education": [
+     "고려대학교 사회학과"
+    ],
+    "career": [
+     {
+      "title": "구글코리아 전무",
+      "from": "2006",
+      "to": "2024"
+     },
+     {
+      "title": "이노레드 공동대표",
+      "from": "2024",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 청년미래비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-17",
@@ -7223,6 +10528,35 @@
     "credit": "대한민국 국회 · 위키미디어 공용",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1971-01-14",
+    "birthPlace": "전라북도 고창군",
+    "education": [
+     "중앙대학교 경영학 학사"
+    ],
+    "career": [
+     {
+      "title": "더불어민주당 총무조정국장",
+      "from": "2022",
+      "to": "2024"
+     },
+     {
+      "title": "더불어민주연합 사무총장",
+      "from": "2024",
+      "to": "2024"
+     },
+     {
+      "title": "제22대 국회의원",
+      "from": "2024",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 정무비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7230,7 +10564,31 @@
    "name": "권순정",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1969",
+    "birthPlace": "대구광역시",
+    "education": [
+     "성균관대학교"
+    ],
+    "career": [
+     {
+      "title": "리얼미터 조사분석실장",
+      "from": "2012",
+      "to": "2020"
+     },
+     {
+      "title": "경기도경제과학진흥원 상임이사",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "대통령비서실 정무기획비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-19",
@@ -7259,6 +10617,26 @@
     "rights": "CC BY 4.0",
     "capturedOn": "2026-06-03",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   "bio": {
+    "bornOn": "1968",
+    "career": [
+     {
+      "title": "미디어오늘 기자",
+      "from": "1997",
+      "to": "2007"
+     },
+     {
+      "title": "KBS 1라디오 '김성완의 시사夜' 진행자",
+      "from": "2018",
+      "to": "2023"
+     },
+     {
+      "title": "대통령비서실 대변인",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7273,7 +10651,21 @@
    "name": "김회승",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "한겨레신문 논설위원",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 춘추관장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-24",
@@ -7287,6 +10679,36 @@
     "credit": "대한민국 국회 · 위키미디어 공용",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1968-08-26",
+    "birthPlace": "전라북도 정읍군",
+    "education": [
+     "한국방송통신대학교 행정학 학사",
+     "인천대학교 대학원 행정학 석사 수료"
+    ],
+    "career": [
+     {
+      "title": "인천광역시 남동구청장",
+      "from": "2010",
+      "to": "2014"
+     },
+     {
+      "title": "인천광역시교육청 감사관",
+      "from": "2014",
+      "to": "2016"
+     },
+     {
+      "title": "제21대 국회의원",
+      "from": "2020",
+      "to": "2024"
+     },
+     {
+      "title": "대통령비서실 국민경청비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7294,49 +10716,208 @@
    "name": "주진우",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "서울시사회서비스원 원장",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "대통령비서실 공공갈등조정비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-26",
    "name": "전치영",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1983",
+    "career": [
+     {
+      "title": "변호사",
+      "from": "2016",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 공직기강비서관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 민정비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-27",
    "name": "이태형",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "경상남도 산청군",
+    "education": [
+     "고려대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "더불어민주당 법률위원장",
+      "from": "2022",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 민정비서관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 공직기강비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-28",
    "name": "이장형",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1975",
+    "birthPlace": "경상북도 경주시",
+    "education": [
+     "고려대학교 법학과 졸업",
+     "북한대학원대학교 법행정전공 석사"
+    ],
+    "career": [
+     {
+      "title": "창원지방법원 진주지원 부장판사"
+     },
+     {
+      "title": "법무법인 에스 대표변호사"
+     },
+     {
+      "title": "대통령비서실 법무비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-29",
    "name": "박지영",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970-09-03",
+    "birthPlace": "광주광역시",
+    "education": [
+     "연세대학교 법학과 졸업"
+    ],
+    "career": [
+     {
+      "title": "검사",
+      "from": "2000",
+      "to": "2023"
+     },
+     {
+      "title": "법무법인 태평양 변호사",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "내란특검 특별검사보",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 사법제도비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-30",
    "name": "김용채",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "고려대학교 졸업"
+    ],
+    "career": [
+     {
+      "title": "국회의원실 비서",
+      "from": "2012",
+      "to": "2018"
+     },
+     {
+      "title": "경기도청 비서실 정책비서관",
+      "from": "2018",
+      "to": "2022"
+     },
+     {
+      "title": "이재명 국회의원실 선임비서관",
+      "from": "2022",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 인사비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-31",
    "name": "채수경",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "성균관대학교 행정학과 졸업",
+     "영국 런던정경대학교 MPA 과정"
+    ],
+    "career": [
+     {
+      "title": "행정안전부 국제안전협력담당관",
+      "from": "2017"
+     },
+     {
+      "title": "행정안전부 자치행정과장",
+      "from": "2020"
+     },
+     {
+      "title": "세종특별자치시 기획조정실장"
+     },
+     {
+      "title": "대통령비서실 균형인사제도비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-32",
@@ -7350,42 +10931,196 @@
    "name": "이동진",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1971",
+    "education": [
+     "연세대학교 졸업",
+     "캘리포니아대학교 샌디에이고 수학"
+    ],
+    "career": [
+     {
+      "title": "한국은행 근무"
+     },
+     {
+      "title": "코네티컷대학교 조교수"
+     },
+     {
+      "title": "상명대학교 경제금융학부 교수"
+     },
+     {
+      "title": "기획재정부 장관 정책자문관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 성장경제비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-34",
    "name": "윤성혁",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1972",
+    "career": [
+     {
+      "title": "산업통상자원부 공무원"
+     },
+     {
+      "title": "산업통상자원부 장관비서관",
+      "from": "2019"
+     },
+     {
+      "title": "대통령비서실 산업정책비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-35",
    "name": "이영수",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1974-08-18",
+    "birthPlace": "경상북도 영천시 임고면",
+    "education": [
+     "서울대학교 농업자원경제학 학사"
+    ],
+    "career": [
+     {
+      "title": "더불어민주당 경상북도당 영천시·청도군 지역위원회 위원장",
+      "from": "2022",
+      "to": "2025"
+     },
+     {
+      "title": "더불어민주당 경상북도당 위원장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 농림축산비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-36",
    "name": "이원재",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "연세대학교 경제학과 학사",
+     "매사추세츠공과대학교 슬론경영대학원 MBA"
+    ],
+    "career": [
+     {
+      "title": "희망제작소 소장",
+      "from": "2015",
+      "to": "2016"
+     },
+     {
+      "title": "여시재 기획이사",
+      "from": "2016",
+      "to": "2018"
+     },
+     {
+      "title": "LAB2050 대표",
+      "from": "2018",
+      "to": "2025"
+     },
+     {
+      "title": "대통령비서실 중소벤처비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-37",
    "name": "이현",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1986-08-19",
+    "birthPlace": "부산광역시 부산진구",
+    "education": [
+     "서울대학교 경영대학 경영학 학사",
+     "스웨덴 세계해사대학교 선박경영 및 물류학 석사"
+    ],
+    "career": [
+     {
+      "title": "제8대 부산광역시의회 의원",
+      "from": "2018",
+      "to": "2022"
+     },
+     {
+      "title": "더불어민주당 부산광역시당 부산진구 을 지역위원회 위원장",
+      "from": "2022",
+      "to": "2025"
+     },
+     {
+      "title": "해양수산부 장관 정책보좌관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 해양수산비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-38",
    "name": "최영준",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "영국 바스대학교 사회정책학 박사"
+    ],
+    "career": [
+     {
+      "title": "옥스퍼드대학교 강사",
+      "to": "2007"
+     },
+     {
+      "title": "바스대학교 강사",
+      "to": "2009"
+     },
+     {
+      "title": "고려대학교 부교수",
+      "to": "2015"
+     },
+     {
+      "title": "연세대학교 행정학과 교수"
+     },
+     {
+      "title": "대통령비서실 보건복지비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-39",
@@ -7406,28 +11141,127 @@
    "name": "이경숙",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "한국여성단체연합 사무처장"
+     },
+     {
+      "title": "청와대 여성가족비서관실 선임행정관"
+     },
+     {
+      "title": "여성가족부 장관 정책보좌관"
+     },
+     {
+      "title": "성평등가족부 성평등정책실장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 성평등가족비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-42",
    "name": "이지수",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "서울대학교 산업공학과 졸업",
+     "조지아공과대학교 산업시스템공학 박사"
+    ],
+    "career": [
+     {
+      "title": "퍼듀대학교 교수"
+     },
+     {
+      "title": "삼성전자 상무",
+      "from": "2015",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 국가AI정책비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-43",
    "name": "임호근",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "광주광역시",
+    "education": [
+     "서강대학교 정치외교학과 졸업"
+    ],
+    "career": [
+     {
+      "title": "보건복지부 복지정책과장"
+     },
+     {
+      "title": "보건복지부 사회서비스정책관"
+     },
+     {
+      "title": "저출산고령사회위원회 사무처장"
+     },
+     {
+      "title": "보건복지부 기획조정실장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "대통령비서실 인구정책비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-44",
    "name": "이유진",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1975-07-09",
+    "birthPlace": "경상남도 마산시",
+    "education": [
+     "경북대학교 무역학과 졸업",
+     "KDI국제정책대학원대학교 공공정책학 석사",
+     "서울대학교 환경대학원 환경계획학 박사"
+    ],
+    "career": [
+     {
+      "title": "녹색연합 녹색에너지디자인팀 팀장"
+     },
+     {
+      "title": "녹색당 공동운영위원장"
+     },
+     {
+      "title": "서울특별시 기후생태특별위원장"
+     },
+     {
+      "title": "국무총리 그린뉴딜특별보좌관"
+     },
+     {
+      "title": "대통령비서실 기후에너지환경비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kr-person-45",
@@ -7441,6 +11275,32 @@
     "credit": "타이베이시정부 · 위키미디어 공용",
     "rights": "저작자 표시(타이베이시정부)",
     "capturedOn": "2023-09-25"
+   },
+   "bio": {
+    "bornOn": "1961-01-04",
+    "birthPlace": "서울특별시 성동구 성수동",
+    "education": [
+     "고려대학교 법과대학 법학 학사",
+     "고려대학교 대학원 법학 석사",
+     "고려대학교 대학원 법학 박사"
+    ],
+    "career": [
+     {
+      "title": "제16대 국회의원",
+      "from": "2000",
+      "to": "2004"
+     },
+     {
+      "title": "제33·34대 서울특별시장",
+      "from": "2006",
+      "to": "2011"
+     },
+     {
+      "title": "제38·39·40대 서울특별시장",
+      "from": "2021"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7456,6 +11316,32 @@
     "rights": "공공누리 제1유형",
     "capturedOn": "2026-07-01",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1961-06-15",
+    "birthPlace": "전라남도 해남군 마산면 화내리",
+    "education": [
+     "전남대학교 사회학 학사",
+     "전남대학교 대학원 사회학 석사",
+     "전남대학교 대학원 사회학 박사"
+    ],
+    "career": [
+     {
+      "title": "광주광역시 광산구청장",
+      "from": "2010",
+      "to": "2018"
+     },
+     {
+      "title": "제21·22대 국회의원",
+      "from": "2020",
+      "to": "2026"
+     },
+     {
+      "title": "제1대 전남광주통합특별시장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7471,6 +11357,36 @@
     "rights": "CC BY 3.0",
     "capturedOn": "2024-05-21",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   },
+   "bio": {
+    "bornOn": "1960-07-29",
+    "birthPlace": "경상북도 달성군",
+    "education": [
+     "고려대학교 경영학 학사",
+     "오리건대학교 대학원 경제학 석사"
+    ],
+    "career": [
+     {
+      "title": "제20·21·22대 국회의원",
+      "from": "2016",
+      "to": "2026"
+     },
+     {
+      "title": "경제부총리 겸 기획재정부 장관",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "국민의힘 원내대표",
+      "from": "2024",
+      "to": "2024"
+     },
+     {
+      "title": "대구광역시장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7486,6 +11402,30 @@
     "rights": "공공누리 제1유형",
     "capturedOn": "2020-07-07",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1965-09-12",
+    "birthPlace": "충청남도 예산군 대술면 송석리",
+    "education": [
+     "충남대학교 문과대학 철학 학사"
+    ],
+    "career": [
+     {
+      "title": "대전광역시 유성구청장",
+      "from": "2010",
+      "to": "2018"
+     },
+     {
+      "title": "제12대 대전광역시장",
+      "from": "2018",
+      "to": "2022"
+     },
+     {
+      "title": "제14대 대전광역시장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7500,6 +11440,31 @@
     "credit": "William Gallo/VOA · 위키미디어 공용",
     "rights": "퍼블릭 도메인",
     "capturedOn": "2025-02-10"
+   },
+   "bio": {
+    "bornOn": "1980-01-01",
+    "birthPlace": "경상북도 의성군",
+    "education": [
+     "고려대학교 법과대학 법학 학사",
+     "부산대학교 법학전문대학원 법학 전문석사"
+    ],
+    "career": [
+     {
+      "title": "변호사",
+      "from": "2012",
+      "to": "2024"
+     },
+     {
+      "title": "제22대 국회의원",
+      "from": "2024",
+      "to": "2026"
+     },
+     {
+      "title": "제9대 울산광역시장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7534,6 +11499,41 @@
     "rights": "CC BY 3.0",
     "capturedOn": "2025-06-10",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   },
+   "bio": {
+    "bornOn": "1962-12-12",
+    "birthPlace": "강원도 철원군",
+    "education": [
+     "연세대학교 국어국문학과 학사",
+     "연세대학교 행정대학원 행정학 석사"
+    ],
+    "career": [
+     {
+      "title": "제19·20·21대 국회의원",
+      "from": "2012",
+      "to": "2024"
+     },
+     {
+      "title": "더불어민주당 원내대표",
+      "from": "2016",
+      "to": "2017"
+     },
+     {
+      "title": "더불어민주당 비상대책위원장",
+      "from": "2022",
+      "to": "2022"
+     },
+     {
+      "title": "대통령비서실 정무수석비서관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "강원특별자치도지사",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7549,6 +11549,37 @@
     "rights": "CC BY 4.0",
     "capturedOn": "2026-05-12",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   "bio": {
+    "bornOn": "1969-05-02",
+    "birthPlace": "충청북도 청원군 강내면 월탄리",
+    "education": [
+     "연세대학교 경영학·법학 학사",
+     "연세대학교 대학원 법학 석사",
+     "성균관대학교 국정전문대학원 행정학 박사"
+    ],
+    "career": [
+     {
+      "title": "대통령직속 청년위원회 위원장",
+      "from": "2014",
+      "to": "2015"
+     },
+     {
+      "title": "서원대학교 석좌교수",
+      "from": "2016",
+      "to": "2018"
+     },
+     {
+      "title": "대통령직속 지방시대위원회 부위원장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "충청북도지사",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7564,6 +11595,42 @@
     "rights": "CC BY-SA 2.0",
     "capturedOn": "2017-05-16",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   "bio": {
+    "bornOn": "1964-08-14",
+    "birthPlace": "충청남도 공주시 금학동",
+    "education": [
+     "서울대학교 서양사학과 중퇴",
+     "한국방송통신대학교 행정학 학사",
+     "연세대학교 대학원 행정학 석사"
+    ],
+    "career": [
+     {
+      "title": "제19대 국회의원",
+      "from": "2012",
+      "to": "2016"
+     },
+     {
+      "title": "대통령비서실 대변인",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "대통령비서실 국민소통수석비서관",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "제22대 국회의원",
+      "from": "2024",
+      "to": "2026"
+     },
+     {
+      "title": "충청남도지사",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7579,6 +11646,40 @@
     "rights": "CC BY 4.0",
     "capturedOn": "2026-05-19",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   "bio": {
+    "bornOn": "1970-01-25",
+    "birthPlace": "전라북도 김제군 백구면",
+    "education": [
+     "전북대학교 화학공학과 학사"
+    ],
+    "career": [
+     {
+      "title": "전주시의회 의원",
+      "from": "2006",
+      "to": "2008"
+     },
+     {
+      "title": "대통령비서실 행정관",
+      "from": "2017",
+      "to": "2019"
+     },
+     {
+      "title": "전라북도 정무부지사",
+      "from": "2019",
+      "to": "2019"
+     },
+     {
+      "title": "제21·22대 국회의원",
+      "from": "2020",
+      "to": "2026"
+     },
+     {
+      "title": "전북특별자치도지사",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7594,6 +11695,31 @@
     "rights": "CC BY 3.0",
     "capturedOn": "2023-01-30",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   },
+   "bio": {
+    "bornOn": "1955-08-15",
+    "birthPlace": "경상북도 김천시",
+    "education": [
+     "경북대학교 수학교육과 졸업",
+     "연세대학교 행정대학원 정치학 석사"
+    ],
+    "career": [
+     {
+      "title": "경상북도 정무부지사",
+      "from": "2005",
+      "to": "2008"
+     },
+     {
+      "title": "제18·19·20대 국회의원",
+      "from": "2008",
+      "to": "2018"
+     },
+     {
+      "title": "경상북도지사",
+      "from": "2018"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7609,6 +11735,37 @@
     "rights": "CC BY 2.0",
     "capturedOn": "2023-10-05",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+   },
+   "bio": {
+    "bornOn": "1955-08-10",
+    "birthPlace": "경상남도 통영군 도산면",
+    "education": [
+     "경남대학교 행정학 학사",
+     "경남대학교 대학원 행정학 석사",
+     "경남대학교 행정대학원 행정학 박사"
+    ],
+    "career": [
+     {
+      "title": "창원시장",
+      "from": "2004",
+      "to": "2014"
+     },
+     {
+      "title": "인천국제공항공사 사장",
+      "from": "2014",
+      "to": "2015"
+     },
+     {
+      "title": "제20·21대 국회의원",
+      "from": "2016",
+      "to": "2022"
+     },
+     {
+      "title": "경상남도지사",
+      "from": "2022"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7624,6 +11781,31 @@
     "rights": "CC BY 3.0",
     "capturedOn": "2023-02-17",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   },
+   "bio": {
+    "bornOn": "1968-01-20",
+    "birthPlace": "전라남도 장흥군 유치면 단산리",
+    "education": [
+     "제주대학교 원예학 학사",
+     "제주대학교 행정대학원 정치외교학과 석사과정 수료"
+    ],
+    "career": [
+     {
+      "title": "제주특별자치도의회 의원",
+      "from": "2006",
+      "to": "2015"
+     },
+     {
+      "title": "제20·21·22대 국회의원",
+      "from": "2016",
+      "to": "2026"
+     },
+     {
+      "title": "제주특별자치도지사",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7639,6 +11821,32 @@
     "rights": "CC BY 4.0",
     "capturedOn": "2023-09-13",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "bio": {
+    "education": [
+     "리베펠트-슈타인횔츨리 공립학교",
+     "김일성종합대학"
+    ],
+    "career": [
+     {
+      "title": "조선로동당 중앙군사위원회 부위원장",
+      "from": "2010",
+      "to": "2012"
+     },
+     {
+      "title": "조선인민군 최고사령관",
+      "from": "2011"
+     },
+     {
+      "title": "조선로동당 총비서",
+      "from": "2012"
+     },
+     {
+      "title": "국무위원장",
+      "from": "2016"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7655,6 +11863,31 @@
     "rights": "CC BY 4.0",
     "capturedOn": "2019-10-22",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "bio": {
+    "bornOn": "1955-09-14",
+    "career": [
+     {
+      "title": "평안남도 당위원회 책임비서",
+      "from": "2014",
+      "to": "2017"
+     },
+     {
+      "title": "최고인민회의 의장",
+      "from": "2019",
+      "to": "2023"
+     },
+     {
+      "title": "조선로동당 선전선동부장",
+      "from": "2021",
+      "to": "2021"
+     },
+     {
+      "title": "내각 총리",
+      "from": "2024"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7671,6 +11904,37 @@
     "rights": "CC BY 4.0",
     "capturedOn": "2026-04-25",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "bio": {
+    "bornOn": "1957-10-24",
+    "education": [
+     "김일성종합대학 물리학부"
+    ],
+    "career": [
+     {
+      "title": "조선로동당 정치국 상무위원",
+      "from": "2021"
+     },
+     {
+      "title": "조선로동당 조직비서",
+      "from": "2021",
+      "to": "2026"
+     },
+     {
+      "title": "최고인민회의 상임위원장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "조선로동당 조직지도부장",
+      "from": "2026"
+     },
+     {
+      "title": "국무위원회 제1부위원장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7678,7 +11942,37 @@
    "name": "리일환",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1960",
+    "birthPlace": "평양",
+    "education": [
+     "만경대혁명학원",
+     "김일성종합대학"
+    ],
+    "career": [
+     {
+      "title": "김일성사회주의청년동맹 중앙위원회 제1비서",
+      "from": "1998",
+      "to": "2001"
+     },
+     {
+      "title": "조선로동당 근로단체부장",
+      "from": "2014",
+      "to": "2019"
+     },
+     {
+      "title": "조선로동당 선전선동부장",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "조선로동당 정치국 상무위원",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-5",
@@ -7686,14 +11980,64 @@
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "국가보위상",
+      "from": "2017",
+      "to": "2022"
+     },
+     {
+      "title": "조선인민군 총정치국장",
+      "from": "2022",
+      "to": "2026"
+     },
+     {
+      "title": "조선로동당 중앙군사위원회 부위원장",
+      "from": "2026"
+     },
+     {
+      "title": "조선로동당 군정지도부장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-6",
    "name": "박정천",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "bio": {
+    "birthPlace": "평양",
+    "education": [
+     "김일성군사종합대학"
+    ],
+    "career": [
+     {
+      "title": "조선인민군 포병사령관",
+      "from": "2012",
+      "to": "2014"
+     },
+     {
+      "title": "조선인민군 총참모장",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "조선로동당 중앙군사위원회 부위원장",
+      "from": "2023"
+     },
+     {
+      "title": "국방성 고문",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-7",
@@ -7701,7 +12045,31 @@
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1953",
+    "birthPlace": "평안북도",
+    "education": [
+     "중국 대학·대학원 유학"
+    ],
+    "career": [
+     {
+      "title": "조선로동당 국제부 부부장",
+      "from": "2010",
+      "to": "2018"
+     },
+     {
+      "title": "조선로동당 국제부 제1부부장",
+      "from": "2018",
+      "to": "2021"
+     },
+     {
+      "title": "조선로동당 국제부장",
+      "from": "2021"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-8",
@@ -7731,7 +12099,25 @@
    "name": "조춘룡",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1960-04-04",
+    "career": [
+     {
+      "title": "제2경제위원장",
+      "from": "2014"
+     },
+     {
+      "title": "조선로동당 군수공업부장",
+      "from": "2022"
+     },
+     {
+      "title": "조선로동당 정치국 위원",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-12",
@@ -7745,7 +12131,33 @@
    "name": "김승두",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1958-03-01",
+    "birthPlace": "함경남도",
+    "education": [
+     "리과대학 박사"
+    ],
+    "career": [
+     {
+      "title": "리과대학 교원",
+      "from": "1983"
+     },
+     {
+      "title": "리과대학 학장"
+     },
+     {
+      "title": "교육위원회 위원장",
+      "from": "2012",
+      "to": "2023"
+     },
+     {
+      "title": "교육상",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-14",
@@ -7759,6 +12171,35 @@
     "sourceId": "kp-person-14-photo",
     "credit": "미국 국무부 · 위키미디어 공용",
     "rights": "퍼블릭 도메인"
+   },
+   "bio": {
+    "bornOn": "1964-08-10",
+    "birthPlace": "평양",
+    "education": [
+     "평양외국어대학"
+    ],
+    "career": [
+     {
+      "title": "외무성 미국국장",
+      "from": "2016",
+      "to": "2018"
+     },
+     {
+      "title": "외무성 부상",
+      "from": "2018",
+      "to": "2019"
+     },
+     {
+      "title": "외무성 제1부상",
+      "from": "2019",
+      "to": "2022"
+     },
+     {
+      "title": "외무상",
+      "from": "2022"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7782,6 +12223,36 @@
     "credit": "Kremlin.ru · 위키미디어 공용",
     "rights": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "bio": {
+    "bornOn": "1961",
+    "career": [
+     {
+      "title": "대안중기계연합기업소 지배인",
+      "from": "2003",
+      "to": "2008"
+     },
+     {
+      "title": "자강도 인민위원회 위원장",
+      "from": "2011",
+      "to": "2015"
+     },
+     {
+      "title": "내각 부총리",
+      "from": "2014",
+      "to": "2020"
+     },
+     {
+      "title": "내각 총리",
+      "from": "2020",
+      "to": "2024"
+     },
+     {
+      "title": "내각 제1부총리",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7798,7 +12269,29 @@
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1959",
+    "birthPlace": "자강도",
+    "career": [
+     {
+      "title": "자강도 당위원회 위원장",
+      "from": "2016",
+      "to": "2019"
+     },
+     {
+      "title": "내각 총리",
+      "from": "2019",
+      "to": "2020"
+     },
+     {
+      "title": "조선로동당 조직지도부장",
+      "from": "2020",
+      "to": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-19",
@@ -7812,7 +12305,32 @@
    "name": "김여정",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1987-09-26",
+    "birthPlace": "평양",
+    "education": [
+     "리베펠트-슈타인횔츨리 공립학교",
+     "김일성종합대학"
+    ],
+    "career": [
+     {
+      "title": "조선로동당 선전선동부 부부장",
+      "from": "2014",
+      "to": "2026"
+     },
+     {
+      "title": "국무위원회 위원",
+      "from": "2021",
+      "to": "2026"
+     },
+     {
+      "title": "조선로동당 총무부장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-21",
@@ -7850,14 +12368,66 @@
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "career": [
+     {
+      "title": "평안북도 농촌경리위원회 위원장",
+      "from": "2010",
+      "to": "2012"
+     },
+     {
+      "title": "내각 부총리 겸 농업상",
+      "from": "2013"
+     },
+     {
+      "title": "조선로동당 농업부장",
+      "from": "2016",
+      "to": "2023"
+     },
+     {
+      "title": "내각 부총리 겸 농업위원회 위원장",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-26",
    "name": "리영길",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "제5군단장",
+      "from": "2007",
+      "to": "2012"
+     },
+     {
+      "title": "인민군 총참모장",
+      "from": "2013",
+      "to": "2016"
+     },
+     {
+      "title": "사회안전상",
+      "from": "2021"
+     },
+     {
+      "title": "국방상",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "인민군 총참모장",
+      "from": "2023"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-27",
@@ -7941,6 +12511,25 @@
     "credit": "위키미디어 공용",
     "rights": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "조국평화통일위원회 위원장",
+      "from": "2016",
+      "to": "2020"
+     },
+     {
+      "title": "외무상",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "조선로동당 통일전선부장",
+      "from": "2022"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -7948,7 +12537,21 @@
    "name": "고길선",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "원유공업상",
+      "from": "2016",
+      "to": "2019"
+     },
+     {
+      "title": "최고인민회의 상임위원회 서기장",
+      "from": "2020"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-extra-4",
@@ -8053,7 +12656,17 @@
    "name": "왕창욱",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1960-05-29",
+    "career": [
+     {
+      "title": "원자력공업상",
+      "from": "2013"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-extra-19",
@@ -8067,7 +12680,21 @@
    "name": "주용일",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "체신상",
+      "from": "2021",
+      "to": "2021"
+     },
+     {
+      "title": "정보산업상",
+      "from": "2021"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-extra-21",
@@ -8137,7 +12764,21 @@
    "name": "김승진",
    "relatedSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "국가과학원 함흥분원장",
+      "from": "2016",
+      "to": "2020"
+     },
+     {
+      "title": "국가과학원 원장",
+      "from": "2020"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kp-person-extra-31",
@@ -8265,7 +12906,39 @@
    "name": "강건작",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "육군사관학교 학사"
+    ],
+    "career": [
+     {
+      "title": "청와대 국가위기관리센터장",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "청와대 국방개혁비서관",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "육군 제6군단장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "육군교육사령관",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "국가안보실 제1차장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "im-woong-soon",
@@ -8308,49 +12981,205 @@
    "name": "이재섭",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "해군사관학교 50기"
+    ],
+    "career": [
+     {
+      "title": "해군작전사령부 작전참모처장"
+     },
+     {
+      "title": "해군 제2함대사령관"
+     },
+     {
+      "title": "국가안보실 국가위기관리센터장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jo-hyeon-woo",
    "name": "조현우",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "외교부 한미안보협력과장",
+      "from": "2013"
+     },
+     {
+      "title": "외교부 국제안보대사",
+      "from": "2023"
+     },
+     {
+      "title": "주유엔대표부 차석대사",
+      "to": "2025"
+     },
+     {
+      "title": "국가안보실 안보전략비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kwak-tae-sin",
    "name": "곽태신",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "career": [
+     {
+      "title": "육군 준장",
+      "from": "2021"
+     },
+     {
+      "title": "국방부장관 군사보좌관"
+     },
+     {
+      "title": "국가안보실 국방비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "choi-hee-deok",
    "name": "최희덕",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970",
+    "education": [
+     "서울대학교 외교학과"
+    ],
+    "career": [
+     {
+      "title": "대통령직속 정책기획위원회 파견",
+      "from": "2018"
+     },
+     {
+      "title": "외교부 동북아시아국장",
+      "from": "2020"
+     },
+     {
+      "title": "주선양 대한민국 총영사",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "국가안보실 외교정책비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jeong-dae-jin",
    "name": "정대진",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "연세대학교 통일학 박사"
+    ],
+    "career": [
+     {
+      "title": "아주대학교 통일연구소 연구교수"
+     },
+     {
+      "title": "한라대학교 글로벌비즈니스학과 교수"
+     },
+     {
+      "title": "국정기획자문위원회 외교안보분과 정책자문위원",
+      "from": "2025"
+     },
+     {
+      "title": "국가안보실 통일정책비서관",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-seong-yeol",
    "name": "김성열",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970",
+    "education": [
+     "서울대학교 경영학과",
+     "서울대학교 경영대학원"
+    ],
+    "career": [
+     {
+      "title": "지식경제부 산업경제정책과장"
+     },
+     {
+      "title": "주미대사관 공사참사관"
+     },
+     {
+      "title": "산업통상부 산업성장실장",
+      "to": "2026"
+     },
+     {
+      "title": "국가안보실 경제안보비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kim-hwi-gang",
    "name": "김휘강",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "education": [
+     "KAIST 산업경영학 학사",
+     "KAIST 산업공학 석사",
+     "KAIST 산업·시스템공학 박사"
+    ],
+    "career": [
+     {
+      "title": "에이쓰리시큐리티컨설팅 창업자·최고기술책임자",
+      "from": "1999",
+      "to": "2004"
+     },
+     {
+      "title": "엔씨소프트 정보보안실장",
+      "from": "2004",
+      "to": "2010"
+     },
+     {
+      "title": "고려대학교 정보보호대학원 교수",
+      "from": "2010",
+      "to": "2026"
+     },
+     {
+      "title": "국가안보실 사이버안보비서관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "hwang-in-kwon",
@@ -8364,6 +13193,37 @@
     "credit": "The White House · 위키미디어 공용",
     "rights": "퍼블릭 도메인",
     "capturedOn": "2025-10-29"
+   },
+   "bio": {
+    "bornOn": "1963",
+    "birthPlace": "전라남도 보성군 회천면",
+    "education": [
+     "호남대학교 법률실무학 학사",
+     "육군3사관학교 학사",
+     "충남대학교 행정대학원 안보학 석사"
+    ],
+    "career": [
+     {
+      "title": "제51보병사단장",
+      "from": "2015",
+      "to": "2017"
+     },
+     {
+      "title": "제8군단장",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "육군제2작전사령관",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "대통령경호처장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -8371,119 +13231,653 @@
    "name": "박관천",
    "relatedSourceIds": [
     "national-security-office-roster"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1966",
+    "birthPlace": "경상북도 경산",
+    "education": [
+     "한국방송통신대학교 학사",
+     "연세대학교 대학원 석사",
+     "동국대학교 대학원 경찰행정학 박사과정 수료"
+    ],
+    "career": [
+     {
+      "title": "경찰공무원",
+      "from": "1993",
+      "to": "2014"
+     },
+     {
+      "title": "청와대 공직기강비서관실 행정관",
+      "from": "2013",
+      "to": "2014"
+     },
+     {
+      "title": "더불어민주당 선거대책위원회 신속대응단 부단장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "대통령경호처 정책관",
+      "from": "2025",
+      "to": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "audit-chair-holder",
    "name": "김호철",
    "relatedSourceIds": [
     "audit-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1964",
+    "birthPlace": "서울특별시",
+    "education": [
+     "고려대학교 법학 학사",
+     "고려대학교 대학원 법학 석사"
+    ],
+    "career": [
+     {
+      "title": "대통령 소속 군의문사진상규명위원회 상임위원",
+      "from": "2006",
+      "to": "2008"
+     },
+     {
+      "title": "민주사회를 위한 변호사모임 회장",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "국가경찰위원회 위원장",
+      "from": "2021",
+      "to": "2024"
+     },
+     {
+      "title": "감사원장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "nec-acting-chair-holder",
    "name": "위철환",
    "relatedSourceIds": [
     "nec-acting-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1958-02-17",
+    "birthPlace": "전라남도 장흥군 장평면 선정리",
+    "education": [
+     "서울교육대학교 학사",
+     "성균관대학교 법학 학사"
+    ],
+    "career": [
+     {
+      "title": "경기중앙지방변호사회 회장",
+      "from": "2009",
+      "to": "2013"
+     },
+     {
+      "title": "대한변호사협회 회장",
+      "from": "2013",
+      "to": "2015"
+     },
+     {
+      "title": "더불어민주당 윤리심판원장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "중앙선거관리위원회 상임위원",
+      "from": "2025"
+     },
+     {
+      "title": "중앙선거관리위원회 위원장 직무대행",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "human-rights-chair-holder",
    "name": "안창호",
    "relatedSourceIds": [
     "human-rights-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1957-08-05",
+    "birthPlace": "대전광역시",
+    "education": [
+     "서울대학교 사회학 학사",
+     "서울대학교 대학원 법학 석사과정 수료",
+     "미시간대학교 대학원 법학 석사"
+    ],
+    "career": [
+     {
+      "title": "광주고등검찰청 검사장",
+      "from": "2009",
+      "to": "2011"
+     },
+     {
+      "title": "서울고등검찰청 검사장",
+      "from": "2011",
+      "to": "2012"
+     },
+     {
+      "title": "헌법재판소 재판관",
+      "from": "2012",
+      "to": "2018"
+     },
+     {
+      "title": "국가인권위원회 위원장",
+      "from": "2024"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "gov-coordination-chief-holder",
    "name": "임기근",
    "relatedSourceIds": [
     "gov-coordination-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "전라남도 해남군",
+    "education": [
+     "서울대학교 경영학 학사",
+     "인디애나대학교 대학원 경제학 석사"
+    ],
+    "career": [
+     {
+      "title": "조달청장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "기획재정부 제2차관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "기획예산처 차관",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "국무조정실장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "legislation-chief-holder",
    "name": "조원철",
    "relatedSourceIds": [
     "legislation-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1962",
+    "birthPlace": "서울특별시",
+    "education": [
+     "서울대학교 공법학 학사"
+    ],
+    "career": [
+     {
+      "title": "판사",
+      "from": "1989",
+      "to": "2015"
+     },
+     {
+      "title": "대법원 재판연구관",
+      "from": "2002",
+      "to": "2006"
+     },
+     {
+      "title": "의정부지방법원 고양지원장",
+      "from": "2012",
+      "to": "2015"
+     },
+     {
+      "title": "변호사",
+      "from": "2015",
+      "to": "2025"
+     },
+     {
+      "title": "법제처장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "ftc-chair-holder",
    "name": "주병기",
    "relatedSourceIds": [
     "ftc-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1969",
+    "birthPlace": "전라북도 정읍시",
+    "education": [
+     "서울대학교 경제학 학사",
+     "서울대학교 대학원 경제학 석사",
+     "로체스터대학교 대학원 경제학 박사"
+    ],
+    "career": [
+     {
+      "title": "캔자스대학교 경제학과 조교수",
+      "from": "2001",
+      "to": "2006"
+     },
+     {
+      "title": "고려대학교 경제학과 조교수·부교수",
+      "from": "2006",
+      "to": "2009"
+     },
+     {
+      "title": "서울대학교 경제학부 부교수·교수",
+      "from": "2010",
+      "to": "2025"
+     },
+     {
+      "title": "공정거래위원회 위원장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "fsc-chair-holder",
    "name": "이억원",
    "relatedSourceIds": [
     "fsc-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "서울특별시",
+    "education": [
+     "서울대학교 경제학 학사",
+     "미주리대학교 대학원 경제학 박사"
+    ],
+    "career": [
+     {
+      "title": "기획재정부 경제구조개혁국장",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "기획재정부 경제정책국장",
+      "from": "2018",
+      "to": "2020"
+     },
+     {
+      "title": "대통령비서실 경제정책비서관",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "기획재정부 제1차관",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "금융위원회 위원장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "bmcc-chair-holder",
    "name": "김종철",
    "relatedSourceIds": [
     "bmcc-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1966-04-25",
+    "birthPlace": "경상남도 진주시",
+    "education": [
+     "서울대학교 법과대학 법학 학사",
+     "서울대학교 대학원 법학 석사",
+     "런던 정치경제대학교 대학원 법학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "헌법재판소 연구원"
+     },
+     {
+      "title": "한양대학교 법과대학 조교수"
+     },
+     {
+      "title": "연세대학교 법학전문대학원 교수",
+      "from": "2003",
+      "to": "2025"
+     },
+     {
+      "title": "방송미디어통신위원회 위원장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "acrc-chair-holder",
    "name": "정일연",
    "relatedSourceIds": [
     "acrc-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1961",
+    "birthPlace": "전라북도 전주시",
+    "education": [
+     "건국대학교 법학과 학사"
+    ],
+    "career": [
+     {
+      "title": "서울중앙지방법원 부장판사"
+     },
+     {
+      "title": "서울동부지방법원 부장판사"
+     },
+     {
+      "title": "수원지방법원 안산지원장"
+     },
+     {
+      "title": "법무법인 베이시스 변호사"
+     },
+     {
+      "title": "국민권익위원회 위원장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "pipc-chair-holder",
    "name": "송경희",
    "relatedSourceIds": [
     "pipc-chair-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1966",
+    "birthPlace": "전라남도 고흥군 대서면 화산리",
+    "education": [
+     "전남대학교 영어영문학 학사",
+     "서울대학교 행정대학원 행정학 석사",
+     "하버드대학교 대학원 행정학 석사",
+     "연세대학교 대학원 경영학 박사"
+    ],
+    "career": [
+     {
+      "title": "포항제철 사원",
+      "from": "1990"
+     },
+     {
+      "title": "과학기술정보통신부 소프트웨어정책관"
+     },
+     {
+      "title": "과학기술정보통신부 인공지능기반정책관"
+     },
+     {
+      "title": "성균관대학교 인공지능신뢰성센터장"
+     },
+     {
+      "title": "개인정보보호위원회 위원장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "prosecutor-general-acting-holder",
    "name": "이정현",
    "relatedSourceIds": [
     "prosecutor-general-acting-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "전라남도 나주",
+    "education": [
+     "고려대학교 법과대학 법학과"
+    ],
+    "career": [
+     {
+      "title": "서울중앙지방검찰청 제1차장검사",
+      "from": "2020",
+      "to": "2020"
+     },
+     {
+      "title": "대검찰청 공공수사부장",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "법무연수원 연구위원",
+      "from": "2022",
+      "to": "2025"
+     },
+     {
+      "title": "수원고등검찰청 검사장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "검찰총장 직무대행",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "police-chief-holder",
    "name": "김종철",
    "relatedSourceIds": [
     "police-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1966-04-25",
+    "birthPlace": "경상남도 진주시",
+    "education": [
+     "서울대학교 법과대학 법학 학사",
+     "서울대학교 대학원 법학 석사",
+     "런던 정치경제대학교 대학원 법학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "헌법재판소 연구원"
+     },
+     {
+      "title": "한양대학교 법과대학 조교수"
+     },
+     {
+      "title": "연세대학교 법학전문대학원 교수",
+      "from": "2003",
+      "to": "2025"
+     },
+     {
+      "title": "방송미디어통신위원회 위원장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "nts-chief-holder",
    "name": "안덕수",
    "relatedSourceIds": [
     "nts-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1971",
+    "birthPlace": "부산",
+    "education": [
+     "고려대학교 경제학과 학사",
+     "애리조나주립대학교 정책학 석사"
+    ],
+    "career": [
+     {
+      "title": "부산지방국세청 조사1국장",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "국세청 조사국장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "서울지방국세청장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "국세청장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "customs-chief-holder",
    "name": "이종욱",
    "relatedSourceIds": [
     "customs-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1974",
+    "birthPlace": "경상북도 상주",
+    "education": [
+     "연세대학교 경제학과",
+     "럿거스대학교 행정학 석사"
+    ],
+    "career": [
+     {
+      "title": "인천세관 항만통관감시국장",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "관세청 기획조정관",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "관세청 차장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "관세청장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "fire-chief-holder",
    "name": "최용철",
    "relatedSourceIds": [
     "fire-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970",
+    "birthPlace": "충청북도 보은군",
+    "education": [
+     "한국외국어대학교",
+     "아주대학교 공공정책대학원 행정학 석사",
+     "오클라호마주립대학교 소방재난행정학 석사",
+     "경기대학교 행정학 박사과정 수료"
+    ],
+    "career": [
+     {
+      "title": "의왕소방서장",
+      "from": "2017",
+      "to": "2019"
+     },
+     {
+      "title": "세종특별자치시 소방본부장",
+      "from": "2021",
+      "to": "2023"
+     },
+     {
+      "title": "전라남도 소방본부장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "소방청 차장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "소방청장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "coast-guard-chief-holder",
    "name": "하만식",
    "relatedSourceIds": [
     "coast-guard-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1969",
+    "birthPlace": "전라남도 광양시",
+    "education": [
+     "한국해양대학교 기관공학과 학사",
+     "한국해양대학교 기관학 석사",
+     "한국해양대학교 기관학 박사과정 수료"
+    ],
+    "career": [
+     {
+      "title": "여수해양경찰서장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "해양경찰청 운영지원과장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "해양수산부 해양경찰정책관",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "남해지방해양경찰청장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "해양경찰청장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "mfds-chief-holder",
@@ -8498,6 +13892,42 @@
     "rights": "CC BY 3.0",
     "capturedOn": "2025-09-05",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "bio": {
+    "bornOn": "1965",
+    "birthPlace": "경상남도 창원시",
+    "education": [
+     "서울대학교 약학대학 제약학과 학사",
+     "서울대학교 대학원 약학과 석사",
+     "뉴욕주립대학교 버펄로 약학과 박사"
+    ],
+    "career": [
+     {
+      "title": "보령제약 신약개발부 연구원",
+      "from": "1988",
+      "to": "1989"
+     },
+     {
+      "title": "하버드 의과대학 세포생물학과 박사후연구원",
+      "from": "1994",
+      "to": "1996"
+     },
+     {
+      "title": "고려대학교 생명과학대학 교수",
+      "from": "2005",
+      "to": "2009"
+     },
+     {
+      "title": "서울대학교 약학대학 학장",
+      "from": "2021",
+      "to": "2022"
+     },
+     {
+      "title": "식품의약품안전처장",
+      "from": "2022"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -8505,28 +13935,144 @@
    "name": "홍소영",
    "relatedSourceIds": [
     "mma-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1965",
+    "birthPlace": "경기도 수원시",
+    "education": [
+     "고려대학교 생물학과 학사"
+    ],
+    "career": [
+     {
+      "title": "병무청 병역공개과장",
+      "from": "2020",
+      "to": "2020"
+     },
+     {
+      "title": "병무청 정보기획과장",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "병무청 병역자원국장",
+      "from": "2022",
+      "to": "2022"
+     },
+     {
+      "title": "병무청장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "pps-chief-holder",
    "name": "백승보",
    "relatedSourceIds": [
     "pps-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1971",
+    "education": [
+     "고려대학교 경제학과 학사"
+    ],
+    "career": [
+     {
+      "title": "서울지방조달청장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "조달청 차장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "조달청장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "data-chief-holder",
    "name": "안형준",
    "relatedSourceIds": [
     "data-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "education": [
+     "고려대학교 경제학 학사"
+    ],
+    "career": [
+     {
+      "title": "통계청 경인지방통계청장",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "통계청 통계교육원장",
+      "from": "2024",
+      "to": "2024"
+     },
+     {
+      "title": "통계청 차장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "국가데이터처장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kma-chief-holder",
    "name": "이미선",
    "relatedSourceIds": [
     "kma-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1966-01-15",
+    "birthPlace": "부산광역시",
+    "education": [
+     "이화여자대학교 과학교육과 학사",
+     "서울대학교 대기과학과 석사",
+     "서울대학교 대기과학과 박사"
+    ],
+    "career": [
+     {
+      "title": "기상청 지진화산국장",
+      "from": "2017",
+      "to": "2019"
+     },
+     {
+      "title": "광주지방기상청장",
+      "from": "2019",
+      "to": "2021"
+     },
+     {
+      "title": "기상청 기후과학국장",
+      "from": "2021",
+      "to": "2024"
+     },
+     {
+      "title": "수도권기상청장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "기상청장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "rda-chief-holder",
@@ -8540,6 +14086,32 @@
     "credit": "농촌진흥청",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "제주특별자치도 서귀포시",
+    "education": [
+     "서울대학교 농생물학과 학사",
+     "서울대학교 식물병리학 석사",
+     "서울대학교 식물병리학 박사"
+    ],
+    "career": [
+     {
+      "title": "국립농업과학원 농업생물부장",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "국립농업과학원장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "농촌진흥청장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -8547,7 +14119,33 @@
    "name": "박은식",
    "relatedSourceIds": [
     "forest-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970",
+    "birthPlace": "광주광역시",
+    "education": [
+     "서울대학교 임학과 학사",
+     "서울대학교 산림자원학 석사",
+     "서울대학교 산림자원학 박사"
+    ],
+    "career": [
+     {
+      "title": "산림청 산림산업정책국장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "산림청 차장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "산림청장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "ip-chief-holder",
@@ -8561,6 +14159,37 @@
     "credit": "지식재산처",
     "rights": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+   },
+   "bio": {
+    "bornOn": "1967",
+    "birthPlace": "전라남도 고흥",
+    "education": [
+     "서울시립대학교 도시행정학과 학사",
+     "충남대학교 특허법무 석사",
+     "미국 워싱턴대학교 법학 석사",
+     "미국 워싱턴대학교 법학 박사"
+    ],
+    "career": [
+     {
+      "title": "특허청 산업재산정책과장",
+      "from": "2013",
+      "to": "2017"
+     },
+     {
+      "title": "특허청 차장",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "한국지식재산보호원장",
+      "to": "2025"
+     },
+     {
+      "title": "지식재산처장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -8568,35 +14197,194 @@
    "name": "허민",
    "relatedSourceIds": [
     "heritage-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1961",
+    "birthPlace": "전라남도 순천",
+    "education": [
+     "전남대학교 지질학 학사",
+     "서울대학교 지질학 석사",
+     "고려대학교 지질학 박사"
+    ],
+    "career": [
+     {
+      "title": "한국고생물학회장",
+      "from": "2012",
+      "to": "2017"
+     },
+     {
+      "title": "대한지질학회장",
+      "from": "2016"
+     },
+     {
+      "title": "무등산권 유네스코 세계지질공원 공동대표·과학자문",
+      "from": "2018",
+      "to": "2025"
+     },
+     {
+      "title": "국가유산청장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "dapa-chief-holder",
    "name": "김일동",
    "relatedSourceIds": [
     "dapa-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970",
+    "birthPlace": "경상북도 경산",
+    "education": [
+     "대구대학교 행정학과 학사",
+     "미국 워싱턴대학교 행정학 석사"
+    ],
+    "career": [
+     {
+      "title": "방위사업청 획득기획국장",
+      "from": "2015"
+     },
+     {
+      "title": "국방부 전력정책관",
+      "from": "2018"
+     },
+     {
+      "title": "방위사업청 방위산업진흥국장",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "방위사업청 차장",
+      "from": "2026",
+      "to": "2026"
+     },
+     {
+      "title": "방위사업청장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "oka-chief-holder",
    "name": "김경협",
    "relatedSourceIds": [
     "oka-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1962-12-03",
+    "birthPlace": "전라남도 장흥군 용산면",
+    "education": [
+     "성균관대학교 사회학 학사",
+     "고려대학교 노동대학원 경제학 석사",
+     "한국기술교육대학교 대학원 인력개발학 박사"
+    ],
+    "career": [
+     {
+      "title": "부천지역금속노조 위원장",
+      "from": "1994",
+      "to": "2000"
+     },
+     {
+      "title": "대통령비서실 사회조정3비서관"
+     },
+     {
+      "title": "국회의원(19·20·21대)",
+      "from": "2012",
+      "to": "2024"
+     },
+     {
+      "title": "재외동포청장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kdca-chief-holder",
    "name": "임승관",
    "relatedSourceIds": [
     "kdca-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1974-01",
+    "birthPlace": "서울특별시",
+    "education": [
+     "아주대학교 의과대학 의학 학사",
+     "아주대학교 의과대학 의학 석사"
+    ],
+    "career": [
+     {
+      "title": "아주대학교병원 감염내과 조교수",
+      "from": "2011",
+      "to": "2018"
+     },
+     {
+      "title": "아주대학교병원 감염관리실장",
+      "from": "2017",
+      "to": "2018"
+     },
+     {
+      "title": "경기도의료원 안성병원장",
+      "from": "2018",
+      "to": "2024"
+     },
+     {
+      "title": "국립중앙의료원 중앙감염병병원 설립추진단장",
+      "from": "2025",
+      "to": "2025"
+     },
+     {
+      "title": "질병관리청장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "kasa-chief-holder",
    "name": "오태석",
    "relatedSourceIds": [
     "kasa-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "birthPlace": "전라북도 순창군",
+    "education": [
+     "서울대학교 경제학 학사",
+     "영국 서섹스대학교 기술경영학 석사"
+    ],
+    "career": [
+     {
+      "title": "과학기술정보통신부 과학기술혁신조정관"
+     },
+     {
+      "title": "과학기술정보통신부 제1차관",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "서강대학교 기술경영전문대학원 교수",
+      "from": "2023",
+      "to": "2026"
+     },
+     {
+      "title": "한국과학기술기획평가원장",
+      "to": "2026"
+     },
+     {
+      "title": "우주항공청장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "jcs-chair-holder",
@@ -8610,6 +14398,34 @@
     "credit": "U.S. Space Command · 위키미디어 공용",
     "rights": "퍼블릭 도메인",
     "capturedOn": "2026-07-16"
+   },
+   "bio": {
+    "bornOn": "1969-03-12",
+    "birthPlace": "경상남도 사천시",
+    "education": [
+     "공군사관학교 39기 기계공학 학사",
+     "연세대학교 관리과학대학원 전산정보 석사"
+    ],
+    "career": [
+     {
+      "title": "제19전투비행단장"
+     },
+     {
+      "title": "공군공중전투사령관"
+     },
+     {
+      "title": "합동참모본부 전략기획부장"
+     },
+     {
+      "title": "전략사령관",
+      "to": "2025"
+     },
+     {
+      "title": "합동참모의장",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -8617,28 +14433,136 @@
    "name": "권대원",
    "relatedSourceIds": [
     "army-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1968",
+    "education": [
+     "학군사관(ROTC) 30기"
+    ],
+    "career": [
+     {
+      "title": "제39사단장"
+     },
+     {
+      "title": "합동참모본부 민군작전부장"
+     },
+     {
+      "title": "지상작전사령부 참모장"
+     },
+     {
+      "title": "합동참모차장"
+     },
+     {
+      "title": "육군참모총장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "navy-chief-holder",
    "name": "김경률",
    "relatedSourceIds": [
     "navy-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1970",
+    "birthPlace": "충청북도 보은군",
+    "education": [
+     "해군사관학교 47기 학사",
+     "국방대학교 석사"
+    ],
+    "career": [
+     {
+      "title": "제5기뢰/상륙전단장"
+     },
+     {
+      "title": "제3함대사령관"
+     },
+     {
+      "title": "해군사관학교장",
+      "from": "2024"
+     },
+     {
+      "title": "해군작전사령관",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "해군참모총장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "airforce-chief-holder",
    "name": "김준호",
    "relatedSourceIds": [
     "airforce-chief-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1969",
+    "birthPlace": "강원 원주",
+    "education": [
+     "공군사관학교 41기"
+    ],
+    "career": [
+     {
+      "title": "제19전투비행단장"
+     },
+     {
+      "title": "공군공중전투사령관"
+     },
+     {
+      "title": "합동참모본부 인사부장"
+     },
+     {
+      "title": "국방정보본부장",
+      "from": "2025",
+      "to": "2026"
+     },
+     {
+      "title": "공군참모총장",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "marines-commander-holder",
    "name": "박성순",
    "relatedSourceIds": [
     "marines-commander-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1971",
+    "education": [
+     "해군사관학교 48기"
+    ],
+    "career": [
+     {
+      "title": "제9해병여단장"
+     },
+     {
+      "title": "제2해병사단 부사단장"
+     },
+     {
+      "title": "한미연합군사령부 연습처장"
+     },
+     {
+      "title": "제1해병사단장"
+     },
+     {
+      "title": "해병대사령관",
+      "from": "2026"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "ambassador-us-holder",
@@ -8653,6 +14577,42 @@
     "rights": "CC BY 2.0",
     "capturedOn": "2019-08-09",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+   },
+   "bio": {
+    "bornOn": "1955-04-07",
+    "birthPlace": "서울특별시",
+    "education": [
+     "연세대학교 정치외교학과 학사",
+     "매사추세츠 대학교 애머스트 커뮤니케이션학 석사",
+     "매사추세츠 대학교 애머스트 커뮤니케이션학 박사"
+    ],
+    "career": [
+     {
+      "title": "주유엔 대한민국대표부 공사참사관",
+      "from": "2001",
+      "to": "2005"
+     },
+     {
+      "title": "유엔 사무총장 정책특별보좌관",
+      "from": "2017",
+      "to": "2017"
+     },
+     {
+      "title": "외교부 장관",
+      "from": "2017",
+      "to": "2021"
+     },
+     {
+      "title": "아시아 소사이어티 회장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "주미국 대한민국 대사",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -8667,6 +14627,36 @@
     "credit": "United States Ambassador to China · 위키미디어 공용",
     "rights": "퍼블릭 도메인",
     "capturedOn": "2025-10-24"
+   },
+   "bio": {
+    "bornOn": "1965-11-03",
+    "birthPlace": "경상북도 대구시",
+    "education": [
+     "서울대학교 경영학 학사",
+     "스탠퍼드대학교 대학원 정치학 석사",
+     "조지타운대학교 대학원 법학 박사"
+    ],
+    "career": [
+     {
+      "title": "국회의장실 국제담당비서관",
+      "from": "1991",
+      "to": "1993"
+     },
+     {
+      "title": "한중문화센터 원장",
+      "from": "2012",
+      "to": "2020"
+     },
+     {
+      "title": "동아시아문화센터 이사장",
+      "from": "2020"
+     },
+     {
+      "title": "주중국 대한민국 대사",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
    }
   },
   {
@@ -8674,21 +14664,100 @@
    "name": "이혁",
    "relatedSourceIds": [
     "ambassador-jp-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1958-02-08",
+    "education": [
+     "고려대학교 경제학과 학사"
+    ],
+    "career": [
+     {
+      "title": "주필리핀 대한민국 대사",
+      "from": "2012",
+      "to": "2015"
+     },
+     {
+      "title": "주베트남 대한민국 대사",
+      "from": "2016",
+      "to": "2018"
+     },
+     {
+      "title": "한-아세안센터 사무총장",
+      "from": "2018",
+      "to": "2021"
+     },
+     {
+      "title": "한일미래포럼 대표",
+      "from": "2023",
+      "to": "2025"
+     },
+     {
+      "title": "주일본 대한민국 대사",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "ambassador-un-holder",
    "name": "차지훈",
    "relatedSourceIds": [
     "ambassador-un-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1963-06-27",
+    "birthPlace": "전라남도 순천시",
+    "education": [
+     "서울대학교 법학 학사",
+     "아메리칸 대학교 워싱턴 로스쿨 법학 석사"
+    ],
+    "career": [
+     {
+      "title": "성남시 고문변호사",
+      "from": "2009",
+      "to": "2017"
+     },
+     {
+      "title": "법무법인 화우 변호사",
+      "to": "2025"
+     },
+     {
+      "title": "주유엔 대한민국 대사",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   },
   {
    "id": "ambassador-ru-holder",
    "name": "이석배",
    "relatedSourceIds": [
     "ambassador-ru-source"
-   ]
+   ],
+   "bio": {
+    "bornOn": "1955",
+    "education": [
+     "한국외국어대학교 러시아어학 학사",
+     "런던 정치경제대학교 대학원 석사"
+    ],
+    "career": [
+     {
+      "title": "주블라디보스토크 대한민국 총영사"
+     },
+     {
+      "title": "주러시아 대한민국 대사",
+      "from": "2019",
+      "to": "2022"
+     },
+     {
+      "title": "주러시아 대한민국 대사",
+      "from": "2025"
+     }
+    ],
+    "source": "wikipedia-ko"
+   }
   }
  ],
  "terms": [
