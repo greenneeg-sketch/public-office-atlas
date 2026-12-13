@@ -80,6 +80,15 @@
     border: 1.5px solid #075f52; border-radius: 999px; padding: 5px 13px; cursor: pointer; }
   .bldg-btn[aria-pressed="true"] { background: #075f52; color: #fff; }
   .section-title { text-align: center; color: #4d6266; font-size: 13px; font-weight: 700; margin: 18px 0 10px; }
+  .official-sources { margin: 18px 0 0; padding: 0 12px; border: 1px solid #bed5cd; border-radius: 10px;
+    background: #eff7f3; color: #375a53; font-size: 13px; }
+  .official-sources summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+  .official-sources ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 2px 12px; margin: 0 0 10px; padding: 0; list-style: none; }
+  .official-sources a { display: block; padding: 7px 0; color: #075f52; text-underline-offset: .2em; }
+  .official-sources :focus-visible { outline: 2px solid #075f52; outline-offset: 3px; }
+  .whitehouse-directory { display: block; width: fit-content; margin: 14px auto 0; color: #075f52;
+    font-size: 13px; font-weight: 700; text-underline-offset: .2em; }
   .tile.empty { visibility: hidden; }
   .back { position: sticky; top: 0; z-index: 5; background: rgba(227,242,236,.94);
     border: 1.5px solid #075f52; color: #075f52; font: inherit; font-weight: 700; font-size: 13.5px;
@@ -105,7 +114,7 @@
 <header>
   <h1>공직 인물 지도</h1>
   <p>건물을 클릭해 보세요</p>
-  <a href="./classic.html">기존 화면으로</a>
+  <a href="./classic.html">인물·조직도</a>
   <label style="font-size:14px;color:#4d6266">기준일 <input type="date" id="date" style="font:inherit;padding:4px 8px;border:1px solid #9fc6ba;border-radius:8px"></label>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
   <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1198,7 +1207,7 @@ function showPerson(id, roleIndex) {
         ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}
         ${p.photo ? `<dt>촬영일</dt><dd>${esc(p.photo.capturedOn ?? '미확인')} · 인물 참고 사진</dd>` : ''}
         ${sourceList.length ? `<dt>근거</dt><dd>${sourceList.map(source => `<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a>`).join('<br>')}</dd>` : ''}
-        <dt>자세히</dt><dd><a href="./classic.html?${esc(classicParams)}">기존 화면에서 보기</a></dd>
+        <dt>자세히</dt><dd><a href="./classic.html?${esc(classicParams)}">인물·조직도에서 보기</a></dd>
       </dl></div>
     </div>
     ${record ? '<div class="editing-actions"><button class="tile" id="copy-editing">편집 메모 복사</button><button class="tile" id="save-editing">편집 자료 JSON 저장</button><p id="editing-status" role="status"></p></div>' : ''}
@@ -1246,12 +1255,24 @@ function usCabinetCards() {
     .filter(role => role.id?.startsWith('us-cabinet-'))
     .map(role => [role.id, { person, role }])));
   const heading = '<div class="section-title">연방 행정부 15개 부처</div>';
-  return heading + '<div class="people">' + US_DEPARTMENTS.map(([id, name, domain]) => {
+  return heading + '<div class="people">' + US_DEPARTMENTS.map(([id, name]) => {
     const entry = byOffice.get('us-cabinet-' + id);
-    const agency = `<a href="https://${domain}/" target="_blank" rel="noopener">${name} 공식 사이트</a>`;
-    return `<div>${entry ? personCard(entry.person, entry.role.title, entry.role)
-      : '<span>해당 날짜 자료 없음</span>'}<br>${agency}</div>`;
+    return entry ? personCard(entry.person, entry.role.title, entry.role)
+      : `<div class="person"><b>${esc(name)}</b><span>해당 날짜 자료 없음</span></div>`;
   }).join('') + '</div>';
+}
+
+function whiteHouseSources() {
+  const links = [
+    ['대통령실·백악관 공식 조직', 'https://www.whitehouse.gov/administration/'],
+    ['내각 구성원 공식 명단', 'https://www.whitehouse.gov/administration/cabinet/'],
+    ['미국 연방정부 구조', 'https://www.usa.gov/branches-of-government'],
+    ['기관 공식 목록', 'https://www.usa.gov/agency-index'],
+    ...US_DEPARTMENTS.map(([, name, domain]) => [name + ' 공식 사이트', 'https://' + domain + '/'])
+  ];
+  return `<details class="official-sources"><summary>공식 자료 보기</summary><ul>
+    ${links.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('')}
+    </ul></details>`;
 }
 function selectBuilding(b, moveCamera = true) {
   current = b; backTo = null; openPanel();
@@ -1280,12 +1301,9 @@ function selectBuilding(b, moveCamera = true) {
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}
-    ${b.id === 'whitehouse' ? `<div class="section-title">대통령실과 내각</div>
-      <ul><li><a href="https://www.whitehouse.gov/administration/" target="_blank" rel="noopener">대통령실·백악관 공식 조직</a></li>
-      <li><a href="https://www.whitehouse.gov/administration/cabinet/" target="_blank" rel="noopener">내각 구성원 공식 명단</a></li></ul>
-      ${usCabinetCards()}
-      <p><a href="https://www.usa.gov/branches-of-government" target="_blank" rel="noopener">미국 연방정부 구조</a> ·
-      <a href="https://www.usa.gov/agency-index" target="_blank" rel="noopener">기관 공식 목록</a></p>` : ''}
+    ${b.id === 'whitehouse' ? `${usCabinetCards()}
+      <a class="whitehouse-directory" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">백악관 인물·조직도에서 보기</a>
+      ${whiteHouseSources()}` : ''}
     </section>`;
   bindPeople(panel);
 }

@@ -3,24 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>공직 인물 지도</title>
+  <title>인물·조직도 | 공직 인물 지도</title>
   <link rel="stylesheet" href="./src/atlas.css">
 </head>
 <body>
   <a class="skip-link" href="#search">검색으로 건너뛰기</a>
   <div class="app-shell">
     <aside class="side-panel">
-      <a class="brand" href="./">
+      <a class="brand" href="./classic.html">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-title">공직 인물 지도<small>Public Office Atlas</small></span>
       </a>
       <nav class="scopes" aria-label="기관">
-        <a class="scope-link" href="./" id="scope-all">전체 기관</a>
-        <a class="scope-link" href="./?scope=executive" id="scope-executive">행정부</a>
-        <a class="scope-link" href="./?scope=assembly" id="scope-assembly">국회</a>
-        <a class="scope-link" href="./?scope=judiciary" id="scope-judiciary">사법부</a>
-        <a class="scope-link" href="./?scope=world" id="scope-world">해외 지도자</a>
-        <a class="scope-link" href="./" id="scope-prototype">3D 메인으로</a>
+        <a class="scope-link" href="./classic.html" id="scope-all">전체 기관</a>
+        <a class="scope-link" href="./classic.html?scope=executive" id="scope-executive">행정부</a>
+        <a class="scope-link" href="./classic.html?scope=assembly" id="scope-assembly">국회</a>
+        <a class="scope-link" href="./classic.html?scope=judiciary" id="scope-judiciary">사법부</a>
+        <a class="scope-link" href="./classic.html?scope=world" id="scope-world">해외 지도자</a>
+        <a class="scope-link" href="./classic.html?scope=whitehouse" id="scope-whitehouse">백악관</a>
+        <a class="scope-link" href="./" id="scope-prototype">3D 지도</a>
       </nav>
       <div id="assembly-links" class="scope-links" hidden>
         <a href="#assembly-members" id="scope-members">의원 명부</a>
@@ -98,7 +99,7 @@
     import { assemblyPhoto, createPeopleApi } from "./src/people-api.js?v=20261213";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
-      historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js";
+      historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=directory-nav";
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
@@ -122,7 +123,7 @@
     search.value = params.get('q') ?? '';
     if (isDate(params.get('date') ?? '')) date.value = params.get('date');
     const scopeRoots = { executive: ['executive'], assembly: ['legislature'],
-      judiciary: ['judiciary', 'constitutional-court'], world: ['world-leaders'] };
+      judiciary: ['judiciary', 'constitutional-court'], world: ['world-leaders'], whitehouse: ['us-government'] };
     const rootIds = Object.hasOwn(scopeRoots, scope) ? scopeRoots[scope] : null;
     const assemblyOnly = scope === 'assembly';
     const activeScope = document.querySelector('#scope-' + (rootIds ? scope : 'all'));
@@ -432,6 +433,7 @@
         ['국회', 'assembly', ['speaker', 'deputy-speaker']],
         ['사법부', 'judiciary', ['chief-justice', 'acting-chief-justice', 'constitutional-president']],
         ['해외 지도자', 'world', ['us-president', 'jp-prime-minister', 'cn-president']],
+        ['백악관', 'whitehouse', ['us-president', 'us-vice-president']],
         ['정당', 'assembly', ['democratic-party-leader', 'people-power-party-leader']]
       ];
       const organizations = new Map(directory.organizations.map(org => [org.id, org]));
@@ -446,7 +448,7 @@
         const header = element('div', '', card, 'overview-heading');
         element('h3', title, header);
         const link = element('a', title === '정당' ? '국회에서 보기' : '전체 보기', header);
-        link.href = './?scope=' + section + (title === '정당' ? '#assembly-members' : '');
+        link.href = './classic.html?scope=' + section + (title === '정당' ? '#assembly-members' : '');
         link.setAttribute('aria-label', title + ' ' + link.textContent);
         const list = element('ul', '', card, 'overview-list');
         for (const { office, person } of entries) {
@@ -477,7 +479,13 @@
 
       function officesAt(org, parentId, orgNames) {
         const list = element('ul', '', null, 'office-list');
-        for (const office of directory.offices.filter(row => row.organizationId === org.id && row.parentId === parentId)) {
+        const offices = directory.offices.filter(row => row.organizationId === org.id && row.parentId === parentId);
+        if (org.id === 'us-government') {
+          const leadership = { 'us-president': 0, 'us-vice-president': 1 };
+          const rank = office => leadership[office.id] ?? 2;
+          offices.sort((a, b) => rank(a) - rank(b));
+        }
+        for (const office of offices) {
           const children = officesAt(org, office.id, orgNames);
           const byOffice = matches(...orgNames, office.title, ...(office.aliases ?? []));
           const people = [...office.holders, ...office.electionRecords];
@@ -501,6 +509,7 @@
         if (level === 2) body.classList.add('org-panel');
         element(isCommitteeGroup ? 'summary' : 'h' + Math.min(level + 1, 6), org.name, body);
         const orgNames = [...parents, org.name];
+        if (org.id === 'us-government') orgNames.push('백악관');
         const offices = officesAt(org, null, orgNames);
         if (offices.children.length) {
           if (isCommitteeGroup) element('p', '조회 날짜에 확인된 위원장입니다. 이름이나 사진을 누르면 재임 기간과 근거를 볼 수 있습니다.', body, 'muted');
@@ -528,8 +537,8 @@
       if (overview) {
         renderOverview();
       } else {
-        for (const org of directory.organizations.filter(row => row.parentId === null)) {
-          if (rootIds && !rootIds.includes(org.id)) continue;
+        const roots = directory.organizations.filter(org => rootIds ? rootIds.includes(org.id) : org.parentId === null);
+        for (const org of roots) {
           const card = organizationCard(org, 2);
           if (card) chart.append(card);
         }

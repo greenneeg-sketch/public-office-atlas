@@ -12,7 +12,7 @@ export function districtSearchText(district) {
 export function assemblyLookupUrl(query, date) {
   const params = new URLSearchParams({ scope: 'assembly', q: query });
   if (date) params.set('date', date);
-  return `./?${params}#assembly-members`;
+  return `./classic.html?${params}#assembly-members`;
 }
 
 export function assemblyPeople(snapshot) {
