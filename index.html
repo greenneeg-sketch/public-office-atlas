@@ -602,9 +602,9 @@ const ufo = new THREE.Group();
   }
   const beam = new THREE.Mesh(new THREE.ConeGeometry(.85, 2.6, 24, 1, true),
     new THREE.MeshBasicMaterial({ color: 0xbff5e2, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false }));
-  beam.position.y = -1.55; beam.name = 'beam'; ufo.add(beam);
+  beam.position.y = -2.1; beam.name = 'beam'; ufo.add(beam);
 }
-ufo.visible = false; ufo.scale.setScalar(1.7); scene.add(ufo);
+ufo.visible = false; ufo.scale.setScalar(1.19); scene.add(ufo);
 let ufoFlight = null, nextUfoAt = 5 + Math.random() * 8;
 function updateUfo(t) {
   for (let i = debris.length - 1; i >= 0; i--) {
@@ -621,7 +621,7 @@ function updateUfo(t) {
       : BUILDINGS[Math.floor(Math.random() * BUILDINGS.length)];
     ufoFlight = { start: t, phase: 'approach', target,
       from: new THREE.Vector3(-24, 5.4, target.z - 3),
-      hover: new THREE.Vector3(target.x, 4.7, target.z) };
+      hover: new THREE.Vector3(target.x, 6.1, target.z) };
     ufo.visible = true;
   }
   if (!ufoFlight) return;
@@ -651,7 +651,7 @@ function updateUfo(t) {
         // 국회의사당이 부서지면 그 안에서 로봇 등장
         destroyBuilding(f.target, 11000);
         robot.visible = true;
-        robot.position.set(f.target.x + 2.4, -6.4, f.target.z + 1.6);
+        robot.position.set(f.target.x + 2.4, -3.4, f.target.z + 1.6);
         robot.rotation.set(0, .5, 0);
         robotEvent = { start: t };
       } else destroyBuilding(f.target);
@@ -739,7 +739,7 @@ const kaiju = new THREE.Group();
   }
   kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
-kaiju.visible = false; scene.add(kaiju);
+kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
 let robotEvent = null;
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
 function destroyBuilding(target, delay = 4200) {
@@ -855,7 +855,19 @@ const robot = new THREE.Group();
   }
   robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
-robot.visible = false; robot.scale.setScalar(1.55); scene.add(robot);
+  // 세련된 디테일: 발광 바이저, 가슴 코어, 어깨 핀
+  const visor = box(.52, .1, .06, 0x111111, 0, 3.62, .34);
+  visor.material = new THREE.MeshStandardMaterial({ color: 0x0a1420, emissive: 0x38e1ff, emissiveIntensity: 2.2 });
+  robot.add(visor);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .08, 24),
+    new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffd23e, emissiveIntensity: 2.4 }));
+  core.rotation.x = Math.PI / 2; core.position.set(0, 2.95, .42); robot.add(core);
+  for (const sx of [-1, 1]) {
+    const fin = new THREE.Mesh(new THREE.ConeGeometry(.16, 1.1, 4), mat(0xd83a34));
+    fin.position.set(sx * 1.05, 3.55, -.1); fin.rotation.z = sx * -.5; robot.add(fin);
+    const stripe = box(.08, .9, .05, 0x2e6fd8, sx * .32, 2.2, .36); robot.add(stripe);
+  }
+robot.visible = false; robot.scale.setScalar(.8); scene.add(robot);
 // 국회의사당 좌/우 반쪽 (클리핑 평면)
 renderer.localClippingEnabled = true;
 let assemblyHalves = null;
@@ -972,7 +984,7 @@ function updateRobot(t) {
   const rarmR = robot.getObjectByName('rarmR'), rarmL = robot.getObjectByName('rarmL');
   if (k < .22) {                                   // 잔해 속에서 솟아오름
     const e = 1 - Math.pow(1 - k / .22, 3);
-    robot.position.y = -6.4 + e * 6.4;
+    robot.position.y = -3.4 + e * 3.4;
     rarmR.rotation.x = rarmL.rotation.x = -e * 2.6;
   } else if (k < .72) {                            // 승리 포즈, 좌우 둘러보기
     robot.position.y = Math.abs(Math.sin(t * 2.2)) * .14;
@@ -981,7 +993,7 @@ function updateRobot(t) {
     robot.rotation.y = .5 + Math.sin(t * .8) * .45;
   } else if (k < 1) {                              // 다시 내려감 (건물 재건)
     const e = (k - .72) / .28;
-    robot.position.y = -e * e * 6.4;
+    robot.position.y = -e * e * 3.4;
     rarmR.rotation.x = rarmL.rotation.x = -2.6 * (1 - e);
   } else {
     robotEvent = null; robot.visible = false;
