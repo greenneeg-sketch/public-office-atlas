@@ -2,10 +2,10 @@ import * as THREE from 'three';
 
 const SECTION_COUNT = 34;
 const SIDES = 9;
-const DURATION = 10.6;
+const DURATION = 13.6;
+const BODY_LAG = .092;
 const UP = new THREE.Vector3(0, 1, 0);
 const FORWARD = new THREE.Vector3(0, 0, 1);
-const ROOF_PERCH = new THREE.Vector3(1.45, 3.98, -.59);
 
 const jade = new THREE.MeshStandardMaterial({ color: 0x247f88, metalness: .42, roughness: .34 });
 const blue = new THREE.MeshStandardMaterial({ color: 0x174c7c, metalness: .32, roughness: .34 });
@@ -92,9 +92,11 @@ function dragonBody() {
   return body;
 }
 
-export function createBlueDragon(roof) {
+export function createBlueDragon(scene, building) {
   const root = new THREE.Group();
-  roof.add(root);
+  root.position.set(building.x, 0, building.z);
+  root.visible = false;
+  scene.add(root);
   const body = dragonBody();
   const head = dragonHead();
   root.add(body, head);
@@ -108,11 +110,13 @@ export function createBlueDragon(roof) {
     root.add(mesh);
     return { mesh, section };
   }));
+  // The peak behind the Blue House is at local x = 1.5, z = -9 and is 6.7 units high.
   const trail = [
-    ROOF_PERCH, [2.9, 5.2, .95], [2.4, 6.15, 3.2], [-.7, 6.7, 3.7],
-    [-4, 6.3, 1.8], [-4.2, 5.9, -1.1], [-2.7, 6.15, -3.5], [.8, 6.45, -3.8],
-    [3.5, 5.6, -2.1], [2.7, 4.8, -1.05], ROOF_PERCH
-  ].map(point => Array.isArray(point) ? new THREE.Vector3(...point) : point);
+    [1.45, .75, -17], [1.45, 1.35, -14.5], [1.4, 4.1, -11.9], [1.5, 7.35, -9.2],
+    [2.9, 7.8, -5.3], [4.6, 6.85, -.4], [2.55, 6.35, 3.65], [-1.3, 6.8, 4],
+    [-4.55, 6.25, 1.8], [-4.9, 6.6, -2.4], [-2.45, 7.6, -5.9], [1.5, 7.3, -9.25],
+    [1.45, 4.35, -12.4], [1.45, 1.15, -15.7], [1.45, .45, -18.6]
+  ].map(point => new THREE.Vector3(...point));
   const orbit = new THREE.CatmullRomCurve3(trail);
   orbit.arcLengthDivisions = 220;
   const points = Array.from({ length: SECTION_COUNT }, () => new THREE.Vector3());
@@ -121,26 +125,19 @@ export function createBlueDragon(roof) {
   const upper = new THREE.Vector3();
   const radial = new THREE.Vector3();
   const target = new THREE.Vector3();
-  const resting = points.map((_, i) => {
-    const arc = i / (SECTION_COUNT - 1) * Math.PI * 1.74;
-    return ROOF_PERCH.clone().add(new THREE.Vector3(
-      -.52 * Math.sin(arc) - .105 * arc, -.1 * Math.sin(arc * .55), .36 * (Math.cos(arc) - 1)
-    ));
-  });
   let startedAt = null;
   let nextAt = 24;
 
   function pose(elapsed) {
     const { position, normal } = body.geometry.attributes;
-    const travel = THREE.MathUtils.clamp(elapsed / 9.6, 0, 1);
-    const flying = THREE.MathUtils.smoothstep(elapsed, 0, 1.35) *
-      (1 - THREE.MathUtils.smoothstep(elapsed, 8.55, DURATION));
+    const progress = THREE.MathUtils.clamp(elapsed / DURATION, 0, 1);
+    const travel = THREE.MathUtils.lerp(BODY_LAG, 1, progress);
     for (const [i, point] of points.entries()) {
       const s = i / (SECTION_COUNT - 1);
-      orbit.getPointAt(Math.max(0, travel - s * .138), target);
+      orbit.getPointAt(Math.max(0, travel - s * BODY_LAG), target);
       target.y += Math.sin(s * 9.2 - elapsed * 5.2) * .28 * Math.sin(Math.PI * s);
       target.z += Math.cos(s * 10 - elapsed * 4.2) * .14 * Math.sin(Math.PI * s);
-      point.copy(resting[i]).lerp(target, flying);
+      point.copy(target);
     }
     for (const [i, point] of points.entries()) {
       backwards.subVectors(points[Math.min(i + 1, SECTION_COUNT - 1)], points[Math.max(i - 1, 0)]);
@@ -179,7 +176,10 @@ export function createBlueDragon(roof) {
   }
 
   function play(time) {
-    if (startedAt === null) startedAt = time;
+    if (startedAt !== null) return;
+    startedAt = time;
+    pose(0);
+    root.visible = true;
   }
 
   pose(0);
@@ -192,6 +192,8 @@ export function createBlueDragon(roof) {
       const elapsed = time - startedAt;
       pose(Math.min(DURATION, elapsed));
       if (elapsed >= DURATION) {
+        root.visible = false;
+        pose(0);
         startedAt = null;
         nextAt = time + 32;
       }

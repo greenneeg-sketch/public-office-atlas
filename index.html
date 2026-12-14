@@ -208,7 +208,7 @@ import { officeholdersOn } from './src/catalog.js?v=executive-directory';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
-import { createBlueDragon } from './src/blue-dragon.js';
+import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -281,8 +281,8 @@ controls.target.set(-1, .8, 0);
 controls.minDistance = 5; controls.maxDistance = 55;
 controls.maxPolarAngle = Math.PI * .46; controls.minPolarAngle = Math.PI * .08;
 let fly = null;
-function flyTo(target, distance, polar = .9) {
-  const dir = camera.position.clone().sub(controls.target).normalize();
+function flyTo(target, distance, polar = .9, direction = null) {
+  const dir = (direction?.clone() ?? camera.position.clone().sub(controls.target)).normalize();
   dir.y = Math.max(dir.y, Math.cos(polar)); dir.normalize();
   fly = { fromT: controls.target.clone(), toT: target.clone(),
     fromP: camera.position.clone(), toP: target.clone().add(dir.multiplyScalar(distance)), t: 0 };
@@ -1560,7 +1560,7 @@ function updateRobot(t) {
   if (elapsed >= launchEnd) finishRobot(t);
 }
 
-const blueDragon = createBlueDragon(blueHouseBuilding.group);
+const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -1699,7 +1699,8 @@ panel.addEventListener('click', event => {
   if (!play) return;
   if (play.dataset.playBuildingScene === 'dragon') {
     closePanel();
-    flyTo(new THREE.Vector3(blueHouseBuilding.x, 4.25, blueHouseBuilding.z), 14, 1.03);
+    flyTo(new THREE.Vector3(blueHouseBuilding.x, 6.6, blueHouseBuilding.z - 4.5), 20, 1.03,
+      new THREE.Vector3(.25, .64, 1));
     blueDragon.play(clock.getElapsedTime());
     return;
   }
