@@ -4,20 +4,45 @@ export function isDate(value) {
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 }
 
-export function latestOfficeDate(catalog) {
-  return catalog.offices.reduce((latest, office) => office.asOf > latest ? office.asOf : latest, catalog.asOf);
+const koreaDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
+
+function appointmentDates(catalog, now) {
+  const today = koreaDate.format(now);
+  const dates = new Map();
+  for (const { officeId, appointmentAnnouncedOn, startsOn } of catalog.terms) {
+    if (appointmentAnnouncedOn && startsOn <= today && startsOn > (dates.get(officeId) ?? '')) {
+      dates.set(officeId, startsOn);
+    }
+  }
+  return dates;
 }
 
-export function officeholdersOn(catalog, date, latest = false) {
+function officeDate(office, fallback, appointments) {
+  const verified = office.asOf ?? fallback;
+  const startsOn = appointments.get(office.id);
+  return startsOn > verified ? startsOn : verified;
+}
+
+export function latestOfficeDate(catalog, now = Date.now()) {
+  const appointments = appointmentDates(catalog, now);
+  return catalog.offices.reduce((latest, office) => {
+    const date = officeDate(office, catalog.asOf, appointments);
+    return date > latest ? date : latest;
+  }, catalog.asOf);
+}
+
+export function officeholdersOn(catalog, date, latest = false, now = Date.now()) {
   if (!isDate(date)) throw new RangeError('date must be a valid YYYY-MM-DD date');
 
   const sources = new Map(catalog.sources.map(source => [source.id, source]));
   const people = new Map(catalog.people.map(person => [person.id, person]));
   const resolveSources = ids => ids.map(id => sources.get(id)).filter(Boolean);
-  return catalog.offices.filter(office => !office.structureFrom || office.structureFrom <= (latest ? office.asOf ?? date : date)).map(office => {
-    const lookupDate = latest ? office.asOf ?? date : date;
-    const records = catalog.terms.filter(term => term.officeId === office.id
-      && (term.startsOn ?? term.firstVerifiedOn) <= lookupDate
+  const appointments = latest ? appointmentDates(catalog, now) : new Map();
+  const dateFor = office => latest ? officeDate(office, date, appointments) : date;
+  return catalog.offices.filter(office => !office.structureFrom || office.structureFrom <= dateFor(office)).map(office => {
+    const lookupDate = dateFor(office);
+    const terms = catalog.terms.filter(term => term.officeId === office.id);
+    const records = terms.filter(term => (term.startsOn ?? term.firstVerifiedOn) <= lookupDate
       && lookupDate <= (term.electionOnly ? catalog.asOf : term.endsOn ?? term.lastVerifiedOn))
       .map(term => {
         const person = people.get(term.personId);
@@ -56,6 +81,13 @@ export function officeholdersOn(catalog, date, latest = false) {
       ...office,
       date: lookupDate,
       ...(office.structureSourceIds ? { structureSources: resolveSources(office.structureSourceIds) } : {}),
+      upcomingAppointments: terms.filter(term => term.appointmentAnnouncedOn <= lookupDate && lookupDate < term.startsOn)
+        .map(term => ({
+          name: people.get(term.personId).name,
+          startsOn: term.startsOn,
+          announcedOn: term.appointmentAnnouncedOn,
+          sources: resolveSources(term.sourceIds)
+        })),
       holders: records.filter(record => !record.term.electionOnly),
       electionRecords: records.filter(record => record.term.electionOnly)
     };

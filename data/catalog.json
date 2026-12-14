@@ -1146,6 +1146,7 @@
    "organizationId": "interior",
    "title": "행정안전부 장관",
    "parentId": null,
+   "asOf": "2026-12-14",
    "aliases": [
     "행안부 장관"
    ]
@@ -8460,6 +8461,16 @@
     ],
     "source": "wikipedia-ko"
    }
+  },
+  {
+   "id": "han-jun-ho",
+   "name": "한준호",
+   "assemblyMemberId": "m247",
+   "profileUrl": "https://www.assembly.go.kr/members/22nd/HANJUNHO/",
+   "relatedSourceIds": [
+    "han-jun-ho-interior-approval",
+    "han-jun-ho-interior-start"
+   ]
   },
   {
    "id": "kwon-oh-eul",
@@ -17923,16 +17934,30 @@
   {
    "officeId": "interior-minister",
    "personId": "yoon-ho-jung",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-11",
+   "endsOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "interior-start"
    ],
    "verificationSourceIds": [
     "interior-profile",
-    "ministry-cabinet-crosscheck"
+    "ministry-cabinet-crosscheck",
+    "han-jun-ho-interior-start"
    ],
    "firstVerifiedOn": "2025-07-25"
+  },
+  {
+   "officeId": "interior-minister",
+   "personId": "han-jun-ho",
+   "appointmentAnnouncedOn": "2026-12-14",
+   "startsOn": "2026-12-15",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-15",
+   "sourceIds": [
+    "han-jun-ho-interior-approval",
+    "han-jun-ho-interior-start"
+   ],
+   "verificationSourceIds": []
   },
   {
    "officeId": "veterans-minister",
@@ -24679,6 +24704,20 @@
    "url": "https://www.mois.go.kr/frt/bbs/type002/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000010&nttId=119295",
    "kind": "official",
    "datedOn": "2025-07-25"
+  },
+  {
+   "id": "han-jun-ho-interior-approval",
+   "title": "연합뉴스 · 청와대 한준호 행정안전부 장관 임명 재가 발표",
+   "url": "https://www.yna.co.kr/view/AKR20261214107351001",
+   "kind": "article",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "han-jun-ho-interior-start",
+   "title": "뉴시스 · 행정안전부 확인, 한준호 장관 12월 15일 0시 임기 시작",
+   "url": "https://www.newsis.com/view/NISX20261214_0003908143",
+   "kind": "article",
+   "datedOn": "2026-12-14"
   },
   {
    "id": "veterans-profile",
