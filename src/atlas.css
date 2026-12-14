@@ -250,21 +250,21 @@ dialog::backdrop { background: #152e3bb0; }
   @page assembly-roster { size: A3 landscape; margin: 8mm; }
   body[data-print-roster] > :not(#print-roster) { display: none !important; }
   body[data-print-roster] > #print-roster { display: block !important; page: assembly-roster; box-sizing: border-box; }
-  .roster-sheet-header, .roster-sheet-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  .roster-sheet-header { border-bottom: .6mm solid #075f52; padding-bottom: 2mm; margin-bottom: 2mm; }
-  .roster-sheet-header h1 { font-size: 17pt; }
-  .roster-sheet-header p, .roster-sheet-footer { font-size: 8pt; }
-  .roster-sheet-grid { display: grid; grid-template-columns: repeat(var(--roster-columns), minmax(0, 1fr)); gap: .45mm .7mm; }
-  .roster-sheet-member { position: relative; min-width: 0; height: 12.2mm; display: flex; align-items: center; gap: .7mm; padding: .55mm; border: .18mm solid #819691; border-left: .85mm solid var(--party-color); break-inside: avoid; print-color-adjust: exact; }
-  .roster-region-start { padding-top: 2.8mm; border-top: .4mm solid #192d34; }
-  .roster-region-label { position: absolute; inset: .1mm .55mm auto; font-size: 6pt; line-height: 1.12; font-weight: 800; }
-  .roster-sheet-member .research-portrait, .roster-no-photo { flex: 0 0 7.6mm; width: 7.6mm; height: 9.5mm; border-radius: .45mm; }
-  .roster-region-start .research-portrait, .roster-region-start .roster-no-photo { flex-basis: 6.4mm; width: 6.4mm; height: 8mm; }
+  .roster-sheet-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1.9mm 4mm; border-bottom: .5mm solid #075f52; padding-bottom: 1.35mm; margin-bottom: 1.2mm; }
+  .roster-sheet-header h1 { font-size: 19pt; letter-spacing: -.045em; }
+  .roster-sheet-header p { font-size: 8.5pt; color: #36574e; font-variant-numeric: tabular-nums; }
+  .roster-sheet-grid { display: grid; grid-template-columns: repeat(var(--roster-columns), minmax(0, 1fr)); gap: .4mm 1.05mm; }
+  .roster-sheet-member { position: relative; min-width: 0; height: 12.35mm; display: flex; align-items: center; gap: .85mm; padding: .55mm .5mm .55mm 1.2mm; border-bottom: .14mm solid #b3c3bc; break-inside: avoid; print-color-adjust: exact; }
+  .roster-sheet-member::before { content: ""; position: absolute; inset: 2.1mm auto 2.1mm 0; border-left: .6mm solid var(--party-color); }
+  .roster-region-shade { background: #eff5f1; }
+  .roster-region-start { box-shadow: inset 0 .45mm #075f52; background: #e8f2ed; }
+  .roster-region-label { display: table; margin-bottom: .28mm; padding: .12mm .6mm; border: .2mm solid #347765; border-radius: .55mm; color: #034b40; font-size: 6.45pt; line-height: 1; font-weight: 800; white-space: nowrap; }
+  .roster-sheet-member .research-portrait, .roster-no-photo { flex: 0 0 8.25mm; width: 8.25mm; height: 10.31mm; border-radius: .55mm; }
   .roster-no-photo { display: grid; place-items: center; text-align: center; border: .15mm solid #819691; font-size: 5pt; }
   .roster-sheet-text { min-width: 0; overflow-wrap: anywhere; line-height: 1.09; }
-  .roster-sheet-text strong { display: block; margin-bottom: .35mm; font-size: 8pt; }
-  .roster-sheet-text p { font-size: 6.3pt; }
-  .roster-sheet-footer { margin-top: 1.7mm; }
-  .roster-party-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .7mm 2.3mm; font-size: 7pt; print-color-adjust: exact; }
-  .roster-party-legend li { border-left: 2.3mm solid var(--party-color); padding-left: .65mm; white-space: nowrap; }
+  .roster-sheet-text strong { display: block; margin-bottom: .42mm; font-size: 8.55pt; }
+  .roster-sheet-text p { font-size: 6.5pt; color: #314942; }
+  .roster-sheet-footer { display: flex; justify-content: space-between; gap: 3mm; margin-top: 1.75mm; color: #36574e; font-size: 7.5pt; }
+  .roster-party-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .7mm 3mm; font-size: 7.3pt; print-color-adjust: exact; }
+  .roster-party-legend li { border-left: 2.3mm solid var(--party-color); padding-left: .75mm; white-space: nowrap; }
 }

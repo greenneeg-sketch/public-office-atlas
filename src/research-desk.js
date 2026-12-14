@@ -236,33 +236,37 @@ export function setUpAssemblyPrint(roster, getPhoto) {
       const header = append(sheet, 'header', '', 'roster-sheet-header');
       append(header, 'h1', '제' + roster.assembly + '대 국회의원 전체 명부').id = 'print-roster-title';
       append(header, 'p', members.length + '명 · ' + roster.asOf + ' 명부 기준');
-      const grid = append(sheet, 'ul', '', 'roster-sheet-grid');
-      grid.style.setProperty('--roster-columns', Math.ceil(members.length / 20));
-      const images = [];
-      let previousRegion = '';
-      for (const { member, region } of members) {
-        const item = append(grid, 'li', '', 'roster-sheet-member');
-        item.style.setProperty('--party-color', partyColor(member.party));
-        if (region !== previousRegion) {
-          item.classList.add('roster-region-start');
-          append(item, 'span', region, 'roster-region-label');
-          previousRegion = region;
-        }
-        const photo = appendPortrait(item, getPhoto(member), member.name);
-        if (photo) images.push(photo);
-        else append(item, 'span', '사진 없음', 'roster-no-photo');
-        const text = append(item, 'div', '', 'roster-sheet-text');
-        append(text, 'strong', member.name);
-        append(text, 'p', member.district);
-      }
-      const footer = append(sheet, 'footer', '', 'roster-sheet-footer');
-      append(footer, 'span', '공직 인물 지도');
-      const legend = append(footer, 'ul', '', 'roster-party-legend');
+      const legend = append(header, 'ul', '', 'roster-party-legend');
       legend.setAttribute('aria-label', '정당별 색상');
       for (const party of parties) {
         const label = append(legend, 'li', party);
         label.style.setProperty('--party-color', partyColor(party));
       }
+      const grid = append(sheet, 'ul', '', 'roster-sheet-grid');
+      grid.style.setProperty('--roster-columns', Math.ceil(members.length / 20));
+      const images = [];
+      let previousRegion = '';
+      let shadeRegion = true;
+      for (const { member, region } of members) {
+        const item = append(grid, 'li', '', 'roster-sheet-member');
+        item.style.setProperty('--party-color', partyColor(member.party));
+        const startsRegion = region !== previousRegion;
+        if (startsRegion) {
+          shadeRegion = !shadeRegion;
+          item.classList.add('roster-region-start');
+          previousRegion = region;
+        }
+        if (shadeRegion) item.classList.add('roster-region-shade');
+        const photo = appendPortrait(item, getPhoto(member), member.name);
+        if (photo) images.push(photo);
+        else append(item, 'span', '사진 없음', 'roster-no-photo');
+        const text = append(item, 'div', '', 'roster-sheet-text');
+        if (startsRegion) append(text, 'span', region, 'roster-region-label');
+        append(text, 'strong', member.name);
+        append(text, 'p', member.district);
+      }
+      const footer = append(sheet, 'footer', '', 'roster-sheet-footer');
+      append(footer, 'span', '공직 인물 지도');
       append(footer, 'span', '명부·사진 출처 대한민국 국회 · 이글아이');
       const unavailable = await waitForPhotos(images);
       for (const photo of unavailable) {
