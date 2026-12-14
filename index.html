@@ -1455,14 +1455,16 @@ function noiseTexture(base, fleck, n = 2600, size = 256) {
 }
 
 
-// Size the robot to the enclosed volume of the central hall, including its shield and horns.
+// The full-size robot sits in a bay below the hall until the two halves open.
 const robotBounds = new THREE.Box3().setFromObject(robot);
 const robotSize = robotBounds.getSize(new THREE.Vector3());
 const robotCenter = robotBounds.getCenter(new THREE.Vector3());
-const robotScale = Math.min(1.62 / robotSize.y, 1.48 / robotSize.x, 1.25 / robotSize.z);
+const robotScale = 2.51 / robotSize.y;
 robot.scale.setScalar(robotScale);
-const robotHome = new THREE.Vector3(-robotCenter.x * robotScale, .32 - robotBounds.min.y * robotScale,
+const robotDeck = new THREE.Vector3(-robotCenter.x * robotScale, .32 - robotBounds.min.y * robotScale,
   -.15 - robotCenter.z * robotScale);
+const robotHome = robotDeck.clone();
+robotHome.y -= robotSize.y * robotScale + .45;
 robot.position.copy(robotHome);
 assemblyHangar.add(robot);
 const robotArms = ['rarmL', 'rarmR'].map(name => robot.getObjectByName(name));
@@ -1524,7 +1526,6 @@ function startRobot(t) {
 function finishRobot(t) {
   robot.position.copy(robotHome);
   robot.rotation.set(0, 0, 0);
-  robot.scale.setScalar(robotScale);
   robot.visible = false;
   updateRobotExhaust(t, 0);
   for (const limb of [...robotArms, ...robotLegs]) limb.rotation.x = 0;
@@ -1538,33 +1539,23 @@ function updateRobot(t) {
   if (!robotEvent) return;
   const elapsed = t - robotEvent.start;
   const ease = (from, to) => THREE.MathUtils.smoothstep(elapsed, from, to);
-  const opening = 1.15 * ease(0, 1.6) * (1 - ease(11, 12.6));
-  const outgoing = ease(1.6, 3.75);
-  const returning = ease(9, 11);
-  const stride = elapsed >= 1.6 && elapsed < 3.75 ? (elapsed - 1.6) / 2.15
-    : elapsed >= 9 && elapsed < 11 ? (elapsed - 9) / 2 : 0;
-  const step = Math.sin(stride * Math.PI * 6) * Math.sin(stride * Math.PI);
-  const takeoff = ease(4.15, 5.65);
-  const touchdown = ease(6.35, 8.35);
-  const airborne = takeoff * (1 - touchdown);
-  const boost = ease(3.75, 4.22) * (1 - ease(8.02, 8.46));
-  const displayScale = robotScale * (1 + .55 * ease(2.6, 3.75) * (1 - ease(9, 10.35)));
+  const opening = 1.25 * ease(0, 1.75) * (1 - ease(4.95, 6.55));
+  const emergence = ease(.55, 2.72);
+  const launchStart = 3.25;
+  const launchEnd = 8.4;
+  const flight = THREE.MathUtils.clamp((elapsed - launchStart) / (launchEnd - launchStart), 0, 1);
+  const ascent = 39 * Math.pow(flight, 1.65);
+  const boost = ease(2.63, 3.46);
   setAssemblyOpening(opening);
-  robot.visible = elapsed > 0;
-  robot.scale.setScalar(displayScale);
-  robot.position.copy(robotHome);
-  robot.position.x += 1.18 * airborne * Math.sin(ease(4.15, 8.35) * Math.PI * 2);
-  robot.position.z += 2.85 * (outgoing - returning) + 1.25 * airborne;
-  robot.position.y += 5.55 * airborne + Math.abs(step) * .06 - robotBounds.min.y * (displayScale - robotScale);
-  robot.rotation.x = .15 * (ease(4.15, 4.85) - ease(5.2, 5.8)) - .10 * (ease(6.58, 7.2) - touchdown);
-  robot.rotation.y = Math.PI * (ease(8.42, 9) + ease(10.55, 11));
-  robot.rotation.z = .10 * airborne * Math.sin(ease(4.15, 8.35) * Math.PI * 2);
-  for (const [i, sign] of [1, -1].entries()) {
-    robotLegs[i].rotation.x = sign * step * .29;
-    robotArms[i].rotation.x = -sign * step * .22 + .21 * airborne;
-  }
+  robot.visible = elapsed > .55;
+  robot.position.lerpVectors(robotHome, robotDeck, emergence);
+  robot.position.y += ascent;
+  robot.position.z += .55 * flight;
+  const airbornePose = ease(launchStart, 4.45);
+  robot.rotation.x = .08 * airbornePose;
+  for (const arm of robotArms) arm.rotation.x = .22 * airbornePose;
   updateRobotExhaust(t, boost);
-  if (elapsed >= 12.6) finishRobot(t);
+  if (elapsed >= launchEnd) finishRobot(t);
 }
 
 const clock = new THREE.Clock();
