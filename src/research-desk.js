@@ -225,15 +225,13 @@ export function setUpAssemblyPrint(roster, getPhoto) {
   }
 
   function finish() {
+    window.removeEventListener('afterprint', finish);
     delete document.body.dataset.printRoster;
     button.disabled = false;
     status.textContent = caption;
   }
 
   button.disabled = false;
-  window.addEventListener('afterprint', () => {
-    if (document.body.hasAttribute('data-print-roster')) finish();
-  });
   button.addEventListener('click', async () => {
     button.disabled = true;
     status.textContent = '전체 의원 사진을 불러오는 중입니다.';
@@ -285,6 +283,7 @@ export function setUpAssemblyPrint(roster, getPhoto) {
       if (unavailable.length) append(footer, 'span', '사진 미표시 ' + unavailable.length + '명');
       status.textContent = '인쇄 창에서 용지 A3, 가로 방향을 확인해 주세요.';
       document.body.dataset.printRoster = '';
+      window.addEventListener('afterprint', finish, { once: true });
       window.print();
     } catch (error) {
       finish();

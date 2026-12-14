@@ -162,12 +162,21 @@
   .people .person:nth-child(4) { animation-delay: 75ms; } .people .person:nth-child(5) { animation-delay: 90ms; }
   .people .person:nth-child(6) { animation-delay: 105ms; } .people .person:nth-child(n+7) { animation-delay: 120ms; }
   @keyframes person-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  .assembly-map-print { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; }
+  .assembly-map-print button { min-height: 44px; padding: 6px 12px; font-weight: 700; }
+  .assembly-map-print p { margin: 0; color: #4d6266; font-size: 13px; }
+  #print-roster { display: none; }
+  @media print {
+    html, body[data-print-roster] { height: auto; overflow: visible; }
+    #print-roster .roster-sheet-header { position: static; padding: 0 0 1.35mm; background: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     #panel { transition: opacity 200ms ease; transform: none; }
     .people .person { animation: none; }
     .bldg-btn:active, .person:active, .tile:active { transform: none; }
   }
 </style>
+<link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -188,15 +197,17 @@
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다</p>
 <main id="panel"></main>
+<article id="print-roster" aria-labelledby="print-roster-title"></article>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
-import { createPeopleApi } from './src/people-api.js?v=bio1';
+import { assemblyPhoto, createPeopleApi } from './src/people-api.js?v=bio1';
 import { officeholdersOn } from './src/catalog.js?v=executive-directory';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
+import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -1487,7 +1498,8 @@ const [catalog, roster] = await Promise.all(['catalog', 'assembly-members'].map(
   if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + name);
   return response.json();
 }));
-const atlas = createPeopleApi(catalog, roster, new URL('./', location.href));
+const siteBase = new URL('./', location.href);
+const atlas = createPeopleApi(catalog, roster, siteBase);
 const selectedDate = '';
 const searchOpts = extra => selectedDate ? { ...extra, date: selectedDate } : extra;
 const membersOnDate = () => assemblyOn(roster, selectedDate, !selectedDate).members;
@@ -1734,6 +1746,10 @@ function showMap() {
   }
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
+    <div class="assembly-map-print">
+      <button class="tile" id="print-assembly" type="button" disabled>전체 의원 한 장 인쇄</button>
+      <p id="print-assembly-status" role="status">사진·이름·지역구 · A3 가로</p>
+    </div>
     <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도"><g class="zoomable">${svgRegions}${svgLabels.join('')}</g></svg>
     <div class="legend"><span><i style="background:hsl(216 72% 42%)"></i>여당(민주당) 우세</span>
     <span><i style="background:hsl(4 72% 42%)"></i>야당(국민의힘) 우세</span><span>진할수록 격차 큼</span></div>
@@ -1747,6 +1763,7 @@ function showMap() {
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}</section>`;
   bindPeople(panel);
+  if (roster.members.length) setUpAssemblyPrint(roster, member => assemblyPhoto(member, roster, siteBase));
   bindMapZoom(panel.querySelector('svg.korea-map'));
   panel.querySelectorAll('[data-region]').forEach(el =>
     el.addEventListener('click', () => el.dataset.region === '비례대표' ? showRegion(el.dataset.region) : showProvince(el.dataset.region)));
