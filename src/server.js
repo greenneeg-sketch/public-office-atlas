@@ -13,6 +13,7 @@ const staticFiles = new Map([
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/assets/favicon.png', { path: '../assets/favicon.png', type: 'image/png' }],
   ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/blue-dragon.js', { path: './blue-dragon.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }],

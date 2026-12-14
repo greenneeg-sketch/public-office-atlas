@@ -1,0 +1,200 @@
+import * as THREE from 'three';
+
+const SECTION_COUNT = 34;
+const SIDES = 9;
+const DURATION = 10.6;
+const UP = new THREE.Vector3(0, 1, 0);
+const FORWARD = new THREE.Vector3(0, 0, 1);
+const ROOF_PERCH = new THREE.Vector3(1.45, 3.98, -.59);
+
+const jade = new THREE.MeshStandardMaterial({ color: 0x247f88, metalness: .42, roughness: .34 });
+const blue = new THREE.MeshStandardMaterial({ color: 0x174c7c, metalness: .32, roughness: .34 });
+const ivory = new THREE.MeshStandardMaterial({ color: 0xb8dddd, roughness: .46 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xe4ba68, metalness: .5, roughness: .36 });
+
+function ellipsoid(parent, material, position, scale) {
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), material);
+  mesh.position.set(...position);
+  mesh.scale.set(...scale);
+  parent.add(mesh);
+  return mesh;
+}
+
+function curvedDetail(parent, material, points, radius) {
+  const curve = new THREE.CatmullRomCurve3(points.map(point => new THREE.Vector3(...point)));
+  parent.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 10, radius, 5, false), material));
+}
+
+function dragonHead() {
+  const head = new THREE.Group();
+  ellipsoid(head, jade, [0, 0, .03], [.28, .25, .35]);
+  ellipsoid(head, jade, [0, -.04, .32], [.245, .14, .29]);
+  ellipsoid(head, ivory, [0, -.14, .29], [.21, .08, .27]);
+  ellipsoid(head, blue, [0, .16, -.18], [.26, .18, .26]);
+  const eye = new THREE.MeshStandardMaterial({ color: 0xffdc88, emissive: 0xffab36, emissiveIntensity: .75 });
+  const pupil = new THREE.MeshBasicMaterial({ color: 0x142631 });
+  for (const side of [-1, 1]) {
+    ellipsoid(head, eye, [side * .215, .071, .18], [.082, .066, .104]);
+    ellipsoid(head, pupil, [side * .269, .071, .218], [.027, .043, .041]);
+    ellipsoid(head, blue, [side * .215, .13, .13], [.082, .066, .15]);
+    ellipsoid(head, blue, [side * .29, .085, -.12], [.1, .16, .085]).rotation.z = -side * .35;
+    curvedDetail(head, gold, [[side * .14, .15, -.13], [side * .21, .34, -.21],
+      [side * .27, .45, -.37], [side * .31, .46, -.49]], .028);
+    curvedDetail(head, gold, [[side * .21, .32, -.24], [side * .15, .43, -.27], [side * .16, .49, -.34]], .019);
+    curvedDetail(head, ivory, [[side * .19, -.02, .46], [side * .33, -.065, .53],
+      [side * .52, -.005, .59], [side * .65, .13, .48]], .013);
+    ellipsoid(head, blue, [side * .13, .038, .5], [.04, .032, .04]);
+  }
+  return head;
+}
+
+function dragonPaw(side) {
+  const paw = new THREE.Group();
+  curvedDetail(paw, jade, [[side * .095, -.03, 0], [side * .28, -.19, -.05],
+    [side * .3, -.29, .14]], .055);
+  ellipsoid(paw, jade, [side * .31, -.3, .16], [.084, .046, .1]);
+  for (const toe of [-1, 0, 1]) {
+    curvedDetail(paw, gold, [[side * .31 + toe * .038, -.3, .18],
+      [side * .31 + toe * .049, -.31, .25]], .012);
+  }
+  return paw;
+}
+
+function dragonBody() {
+  const positions = new Float32Array(SECTION_COUNT * SIDES * 3);
+  const normals = new Float32Array(positions.length);
+  const colors = new Float32Array(positions.length);
+  const upper = new THREE.Color(0x277c92);
+  const belly = new THREE.Color(0x91cdd1);
+  const dark = new THREE.Color(0x205184);
+  const tint = new THREE.Color();
+  const indices = [];
+  for (let i = 0; i < SECTION_COUNT; i++) {
+    for (let j = 0; j < SIDES; j++) {
+      const at = i * SIDES + j;
+      const next = i * SIDES + (j + 1) % SIDES;
+      const vertical = Math.sin(j * Math.PI * 2 / SIDES);
+      tint.copy(vertical > 0 ? dark : upper).lerp(belly, Math.max(0, -vertical) * .8);
+      tint.multiplyScalar(.89 + .11 * Math.sin(i * 2.4 + j * 1.3) ** 2);
+      tint.toArray(colors, at * 3);
+      if (i + 1 < SECTION_COUNT) indices.push(at, next, at + SIDES, next, next + SIDES, at + SIDES);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  const body = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+    vertexColors: true, roughness: .36, metalness: .24, side: THREE.DoubleSide
+  }));
+  body.frustumCulled = false;
+  return body;
+}
+
+export function createBlueDragon(roof) {
+  const root = new THREE.Group();
+  roof.add(root);
+  const body = dragonBody();
+  const head = dragonHead();
+  root.add(body, head);
+  const spines = Array.from({ length: 14 }, (_, i) => {
+    const fin = new THREE.Mesh(new THREE.ConeGeometry(.07, .21, 4), i % 3 === 0 ? jade : blue);
+    root.add(fin);
+    return fin;
+  });
+  const feet = [5, 17].flatMap(section => [-1, 1].map(side => {
+    const mesh = dragonPaw(side);
+    root.add(mesh);
+    return { mesh, section };
+  }));
+  const trail = [
+    ROOF_PERCH, [2.9, 5.2, .95], [2.4, 6.15, 3.2], [-.7, 6.7, 3.7],
+    [-4, 6.3, 1.8], [-4.2, 5.9, -1.1], [-2.7, 6.15, -3.5], [.8, 6.45, -3.8],
+    [3.5, 5.6, -2.1], [2.7, 4.8, -1.05], ROOF_PERCH
+  ].map(point => Array.isArray(point) ? new THREE.Vector3(...point) : point);
+  const orbit = new THREE.CatmullRomCurve3(trail);
+  orbit.arcLengthDivisions = 220;
+  const points = Array.from({ length: SECTION_COUNT }, () => new THREE.Vector3());
+  const backwards = new THREE.Vector3();
+  const right = new THREE.Vector3();
+  const upper = new THREE.Vector3();
+  const radial = new THREE.Vector3();
+  const target = new THREE.Vector3();
+  const resting = points.map((_, i) => {
+    const arc = i / (SECTION_COUNT - 1) * Math.PI * 1.74;
+    return ROOF_PERCH.clone().add(new THREE.Vector3(
+      -.52 * Math.sin(arc) - .105 * arc, -.1 * Math.sin(arc * .55), .36 * (Math.cos(arc) - 1)
+    ));
+  });
+  let startedAt = null;
+  let nextAt = 24;
+
+  function pose(elapsed) {
+    const { position, normal } = body.geometry.attributes;
+    const travel = THREE.MathUtils.clamp(elapsed / 9.6, 0, 1);
+    const flying = THREE.MathUtils.smoothstep(elapsed, 0, 1.35) *
+      (1 - THREE.MathUtils.smoothstep(elapsed, 8.55, DURATION));
+    for (const [i, point] of points.entries()) {
+      const s = i / (SECTION_COUNT - 1);
+      orbit.getPointAt(Math.max(0, travel - s * .138), target);
+      target.y += Math.sin(s * 9.2 - elapsed * 5.2) * .28 * Math.sin(Math.PI * s);
+      target.z += Math.cos(s * 10 - elapsed * 4.2) * .14 * Math.sin(Math.PI * s);
+      point.copy(resting[i]).lerp(target, flying);
+    }
+    for (const [i, point] of points.entries()) {
+      backwards.subVectors(points[Math.min(i + 1, SECTION_COUNT - 1)], points[Math.max(i - 1, 0)]);
+      if (backwards.lengthSq() < .00001) backwards.set(-1, 0, 0);
+      backwards.normalize();
+      right.crossVectors(UP, backwards).normalize();
+      if (right.lengthSq() < .001) right.set(1, 0, 0);
+      upper.crossVectors(backwards, right).normalize();
+      const s = i / (SECTION_COUNT - 1);
+      const radius = .029 + .17 * Math.pow(1 - s, .55) + .023 * Math.sin(s * Math.PI);
+      for (let j = 0; j < SIDES; j++) {
+        const angle = j * Math.PI * 2 / SIDES;
+        radial.copy(right).multiplyScalar(Math.cos(angle)).addScaledVector(upper, Math.sin(angle));
+        const vertex = i * SIDES + j;
+        position.setXYZ(vertex, point.x + radius * radial.x, point.y + radius * radial.y, point.z + radius * radial.z);
+        normal.setXYZ(vertex, radial.x, radial.y, radial.z);
+      }
+      if (i % 2 === 0 && i / 2 < spines.length) {
+        const fin = spines[i / 2];
+        fin.position.copy(point).addScaledVector(upper, radius + .045);
+        fin.quaternion.setFromUnitVectors(UP, upper);
+        fin.scale.setScalar(1 - .55 * s);
+      }
+      for (const { mesh, section } of feet) {
+        if (i !== section) continue;
+        mesh.position.copy(point);
+        mesh.quaternion.setFromUnitVectors(FORWARD, backwards.clone().negate());
+      }
+      if (i === 0) {
+        head.position.copy(point);
+        head.quaternion.setFromUnitVectors(FORWARD, backwards.negate());
+      }
+    }
+    position.needsUpdate = true;
+    normal.needsUpdate = true;
+  }
+
+  function play(time) {
+    if (startedAt === null) startedAt = time;
+  }
+
+  pose(0);
+  return {
+    get active() { return startedAt !== null; },
+    play,
+    update(time, allowAuto) {
+      if (startedAt === null && allowAuto && time >= nextAt) play(time);
+      if (startedAt === null) return;
+      const elapsed = time - startedAt;
+      pose(Math.min(DURATION, elapsed));
+      if (elapsed >= DURATION) {
+        startedAt = null;
+        nextAt = time + 32;
+      }
+    }
+  };
+}

@@ -208,6 +208,7 @@ import { officeholdersOn } from './src/catalog.js?v=executive-directory';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
+import { createBlueDragon } from './src/blue-dragon.js';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -238,6 +239,7 @@ const US_DEPARTMENTS = [
 ];
 const assemblyBuilding = BUILDINGS.find(building => building.id === 'assembly');
 const cabinetBuilding = BUILDINGS.find(building => building.id === 'nkcabinet');
+const blueHouseBuilding = BUILDINGS.find(building => building.id === 'bluehouse');
 const REGIONS = [ // [이름, 열, 행]
   ['강원', 3, 0], ['인천', 0, 1], ['서울', 1, 1], ['경기', 2, 1],
   ['충남', 1, 2], ['충북', 2, 2], ['경북', 3, 2], ['세종', 1, 3], ['대전', 2, 3], ['대구', 3, 3],
@@ -1045,7 +1047,7 @@ function updateUfo(t) {
       debris.splice(i, 1);
     }
   }
-  if (t > nextUfoAt && !kaijuEvent && !robotEvent && !reducedMotion.matches) startUfo(t);
+  if (t > nextUfoAt && !kaijuEvent && !robotEvent && !blueDragon.active && !reducedMotion.matches) startUfo(t);
   if (!ufoFlight) return;
   const f = ufoFlight, beam = ufo.getObjectByName('beam');
   const ease = k => 1 - Math.pow(1 - k, 3);
@@ -1218,7 +1220,7 @@ function finishKaiju(time) {
   }
 }
 function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !reducedMotion.matches) startKaiju(t);
+  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !blueDragon.active && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
@@ -1535,7 +1537,7 @@ function finishRobot(t) {
 }
 
 function updateRobot(t) {
-  if (!robotEvent && t > nextRobotAt && !ufoFlight && !kaijuEvent && !reducedMotion.matches) startRobot(t);
+  if (!robotEvent && t > nextRobotAt && !ufoFlight && !kaijuEvent && !blueDragon.active && !reducedMotion.matches) startRobot(t);
   if (!robotEvent) return;
   const elapsed = t - robotEvent.start;
   const ease = (from, to) => THREE.MathUtils.smoothstep(elapsed, from, to);
@@ -1558,6 +1560,7 @@ function updateRobot(t) {
   if (elapsed >= launchEnd) finishRobot(t);
 }
 
+const blueDragon = createBlueDragon(blueHouseBuilding.group);
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -1582,6 +1585,7 @@ const clock = new THREE.Clock();
     finishKaiju(t);
     nextKaijuAt = t + 20;
   }
+  blueDragon.update(t, !ufoFlight && !robotEvent && !kaijuEvent && !reducedMotion.matches);
   controls.update();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
@@ -1693,6 +1697,12 @@ let current = null, backTo = null;
 panel.addEventListener('click', event => {
   const play = event.target.closest('[data-play-building-scene]');
   if (!play) return;
+  if (play.dataset.playBuildingScene === 'dragon') {
+    closePanel();
+    flyTo(new THREE.Vector3(blueHouseBuilding.x, 4.25, blueHouseBuilding.z), 14, 1.03);
+    blueDragon.play(clock.getElapsedTime());
+    return;
+  }
   const isRobot = play.dataset.playBuildingScene === 'robot';
   const building = isRobot ? assemblyBuilding : cabinetBuilding;
   closePanel();
@@ -1791,6 +1801,7 @@ function selectBuilding(b, moveCamera = true) {
   });
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
+    ${b.id === 'bluehouse' ? '<div class="assembly-map-print"><button class="tile" type="button" data-play-building-scene="dragon">청룡 비행 보기</button></div>' : ''}
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
     <div class="people">${people.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></div>
     ${(b.sections ?? []).map(sec => {
