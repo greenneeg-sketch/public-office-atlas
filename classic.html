@@ -391,7 +391,7 @@
       }
       const photoSources = person.photo ? [person.photo.source].filter(Boolean) : member ? memberPhotoSources(member, assemblyRoster) : [];
       evidence('사진 출처', photoSources);
-      if (organization.regionalScope && person.photo?.url) {
+      if (person.photo?.url) {
         element('a', '원본 사진 열기', profile, 'org-link').href = person.photo.url;
       }
       if (person.photo?.rights) {

@@ -17774,6 +17774,11 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://www.spo.go.kr/upload/general/202511210536560670",
+    "sourceId": "prosecutor-general-acting-portrait",
+    "rights": "공소청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
    }
   },
   {
@@ -17820,7 +17825,12 @@
     ],
     "source": "police-chief-career"
    },
-   "profileUrl": "https://www.police.go.kr/chief/intro/intro.do"
+   "profileUrl": "https://www.police.go.kr/chief/intro/intro.do",
+   "photo": {
+    "url": "https://www.police.go.kr/chief/chief_n/images/main/quick_2.png",
+    "sourceId": "police-chief-portrait",
+    "rights": "경찰청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
   },
   {
    "id": "nts-chief-holder",
@@ -19335,7 +19345,12 @@
    "relatedSourceIds": [
     "police-investigation-bureau-start",
     "police-investigation-bureau-november"
-   ]
+   ],
+   "photo": {
+    "url": "https://img1.newsis.com/2026/07/02/NISI20260702_0002176905_web.jpg",
+    "sourceId": "police-investigation-bureau-chief-portrait",
+    "rights": "경찰청 제공 · 뉴시스 게재 · 이용 조건은 원본에서 확인"
+   }
   },
   {
    "id": "seoul-metropolitan-police-chief-holder",
@@ -19376,14 +19391,24 @@
    "name": "최지석",
    "relatedSourceIds": [
     "prosecution-october-appointments"
-   ]
+   ],
+   "photo": {
+    "url": "https://www.spo.go.kr/upload/general/202309270148576080",
+    "sourceId": "prosecution-public-safety-director-portrait",
+    "rights": "공소청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
   },
   {
    "id": "prosecution-major-crimes-director-holder",
    "name": "박진성",
    "relatedSourceIds": [
     "prosecution-october-appointments"
-   ]
+   ],
+   "photo": {
+    "url": "https://www.spo.go.kr/upload/general/202406030217180780",
+    "sourceId": "prosecution-major-crimes-director-portrait",
+    "rights": "공소청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
   },
   {
    "id": "regional-prosecution-highseoul-chief-holder",
@@ -32402,6 +32427,41 @@
    "id": "regional-police-jjpolice-head-record",
    "title": "제주특별자치도경찰청 · 김병찬 재직 자료",
    "url": "https://www.jjpolice.go.kr/jjpolice/communi/director.htm",
+   "kind": "official",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "prosecutor-general-acting-portrait",
+   "title": "수원광역공소청 · 이정현 역대 광역청장 사진",
+   "url": "https://www.spo.go.kr/site/highsuwon/ex/general/General_List.do",
+   "kind": "official",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "police-chief-portrait",
+   "title": "경찰청 열린청장실 · 김종철 청장 사진",
+   "url": "https://www.police.go.kr/chief/intro/intro.do",
+   "kind": "official",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "police-investigation-bureau-chief-portrait",
+   "title": "뉴시스 · 경찰청 제공 홍석기 국가수사본부장 사진",
+   "url": "https://www.newsis.com/view/NISX20260703_0003694695",
+   "kind": "article",
+   "datedOn": "2026-07-03"
+  },
+  {
+   "id": "prosecution-public-safety-director-portrait",
+   "title": "천안지청 · 최지석 역대 지청장 사진",
+   "url": "https://www.spo.go.kr/site/cheonan/ex/general/General_List.do",
+   "kind": "official",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "prosecution-major-crimes-director-portrait",
+   "title": "군산지청 · 박진성 역대 지청장 사진",
+   "url": "https://www.spo.go.kr/site/gunsan/ex/general/General_List.do",
    "kind": "official",
    "datedOn": "2026-12-14"
   }
