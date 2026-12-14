@@ -4,51 +4,10 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const QUERIES = [
-  '장관 임명 OR 장관 후보자 지명 OR 차관 임명',
-  '청와대 수석비서관 임명 OR 대통령비서실장 임명 OR 정책실장 임명',
-  '국가정보원장 임명 OR 국정원 차장 임명',
-  '시도지사 사임 OR 광역단체장 사퇴',
-  '대법원장 임명 OR 헌법재판소장 임명 OR 대법관 임명',
-  '북한 내각 총리 OR 북한 외무상 OR 국무위원회 위원장',
-  '백악관 장관 임명 OR 미국 국무장관 교체',
-  '총리 사임 OR 대통령 사임 OR 총리 교체'
-];
-const KEYWORDS = ['임명했다', '임명 강행', '지명했다', '내정했다', '취임했다', '사임했다', '사퇴했다', '사의를 표명', '해임했다', '후보자로 지명', '장관에 임명', '원장에 임명', '수석에 임명'];
-const HOURS = 36;
+import { checkPersonnelNews } from '../src/personnel-observations.js';
 
-function parseItems(xml) {
-  const items = [];
-  for (const match of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
-    const block = match[1];
-    const pick = tag => block.match(new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${tag}>`))?.[1]?.trim();
-    const title = pick('title')?.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-    const link = pick('link');
-    const pubDate = pick('pubDate');
-    if (title && link && pubDate) items.push({ title, link, date: new Date(pubDate) });
-  }
-  return items;
-}
-
-const since = Date.now() - HOURS * 3600_000;
-const found = new Map();
-for (const query of QUERIES) {
-  const url = 'https://news.google.com/rss/search?q=' +
-    encodeURIComponent(`${query} when:2d`) + '&hl=ko&gl=KR&ceid=KR:ko';
-  try {
-    const response = await fetch(url, { headers: { 'user-agent': 'public-office-atlas personnel check' } });
-    if (!response.ok) { console.error(`query failed ${response.status}: ${query}`); continue; }
-    for (const item of parseItems(await response.text())) {
-      if (item.date.getTime() < since) continue;
-      if (!KEYWORDS.some(word => item.title.includes(word))) continue;
-      if (!found.has(item.title)) found.set(item.title, item);
-    }
-  } catch (error) {
-    console.error(`query error: ${query}: ${error.message}`);
-  }
-}
-
-const items = [...found.values()].sort((a, b) => b.date - a.date).slice(0, 40);
+const { items, errors, hours: HOURS } = await checkPersonnelNews();
+for (const { query, reason } of errors) console.error(`query error: ${query}: ${reason}`);
 const reportDir = process.argv.includes('--report')
   ? process.argv[process.argv.indexOf('--report') + 1] : '.';
 await mkdir(reportDir, { recursive: true });

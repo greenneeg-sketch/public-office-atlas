@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공직 인물 지도</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
+<link rel="stylesheet" href="./src/update-check.css">
+<script type="module" src="./src/update-check.js"></script>
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -196,6 +198,10 @@
   <p>건물을 클릭해 보세요</p>
   <a class="directory-link" href="./classic.html">인물·조직도</a>
   <button class="bldg-btn" type="button" id="start-kaiju" hidden>괴수 조종</button>
+  <div class="atlas-update-widget" data-atlas-update hidden>
+    <button class="bldg-btn" type="button" aria-haspopup="dialog">최신 정보 확인</button>
+    <span data-update-summary></span>
+  </div>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
   <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
     <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"

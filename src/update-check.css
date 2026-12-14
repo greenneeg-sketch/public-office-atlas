@@ -1,0 +1,21 @@
+.atlas-update-widget:not([hidden]) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.atlas-update-widget > button { min-height: 44px; }
+.atlas-update-widget [data-update-summary] { color: #405b54; font-size: .76rem; }
+.atlas-update-dialog { box-sizing: border-box; width: min(28rem, calc(100% - 24px)); max-height: calc(100dvh - 24px);
+  border: 1px solid #a7c4b9; border-radius: 15px; padding: 1.2rem; background: #f8fcfa; color: #192d34;
+  box-shadow: 0 22px 75px #132e363b; line-height: 1.5; }
+.atlas-update-dialog::backdrop { background: #132e3680; }
+.atlas-update-dialog h2 { margin: 0 0 .65em; font-size: 1.2rem; }
+.atlas-update-dialog p { margin: 0 0 .85rem; }
+.atlas-update-dialog dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .85rem;
+  padding: .7rem .8rem; background: #eaf3ee; border-radius: .65rem; font-size: .9rem; }
+.atlas-update-dialog dt { font-weight: 650; }
+.atlas-update-dialog dd { margin: 0; }
+.atlas-update-note, .atlas-update-result { color: #405b54; font-size: .88rem; }
+.atlas-update-dialog form { display: flex; justify-content: flex-end; gap: .5rem; }
+.atlas-update-dialog button { min-height: 44px; padding: .45rem .85rem; border-radius: .6rem;
+  border: 1px solid #80a99a; background: #fff; color: #075f52; font: inherit; font-weight: 650; cursor: pointer; }
+.atlas-update-dialog button[data-confirm] { background: #075f52; border-color: #075f52; color: white; }
+.atlas-update-dialog button:focus-visible { outline: 2px solid #075f52; outline-offset: 2px; }
+@media (max-width: 640px) { .atlas-update-widget [data-update-summary] { display: none; } }
+@media print { .atlas-update-widget, .atlas-update-dialog { display: none !important; } }
