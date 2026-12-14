@@ -12,21 +12,21 @@
   html, body { height: 100%; }
   body { margin: 0; font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     color: #192d34; overflow: hidden; }
-  header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding: 12px 16px;
-    display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
-    background: linear-gradient(rgba(242,245,243,.88), rgba(242,245,243,0));
-    pointer-events: none; }
-  header > * { pointer-events: auto; }
-  header h1 { margin: 0; font-size: 22px; }
-  header p { margin: 0; color: #4d6266; font-size: 14px; }
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding: 8px 12px 10px;
+    display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; white-space: nowrap;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-padding-inline: 12px;
+    scrollbar-width: thin; background: linear-gradient(rgba(242,245,243,.92), rgba(242,245,243,.58)); }
+  header > * { flex: none; }
+  header h1 { margin: 0; font-size: clamp(16px, 2vw, 22px); }
   header a { color: #075f52; font-weight: 600; }
+  header .bldg-btn { min-height: 44px; }
+  header [data-update-summary] { display: none; }
+  #building-buttons, #search { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+  #search-q { width: 9rem; min-height: 44px; font: inherit; padding: 6px 10px;
+    border: 1.5px solid #9fc6ba; border-radius: 999px; }
   .directory-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
     border: 1px solid #91b9ac; border-radius: .55rem; background: #f4faf7; text-decoration: none; }
   .directory-link:hover { background: #e3f2ec; }
-  .seoul-weather { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 44px;
-    padding: 5px 10px; border: 1px solid #a4c3b8; border-radius: 12px; background: #f4faf7; }
-  #seoul-weather-status { font-size: 13px; font-weight: 700; }
-  .seoul-weather a { font-size: 11px; }
   .bridge-guide { margin: 12px 0; padding: 0; list-style: none; }
   .bridge-guide li { display: grid; grid-template-columns: 10px minmax(0, 130px) 1fr; align-items: center;
     gap: 8px; padding: 8px 0; border-bottom: 1px solid #d9e7e2; font-size: 13px; }
@@ -45,6 +45,7 @@
     background: rgba(19,46,54,.78); color: #eaf5f0; font-size: 13px; margin: 0; padding: 8px 16px;
     border-radius: 999px; backdrop-filter: blur(6px); white-space: nowrap; max-width: 94vw;
     overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  #hint a { color: #eaf5f0; font-size: 11px; margin-inline-start: 8px; white-space: nowrap; pointer-events: auto; }
   #panel { --panel-top: calc(var(--header-height, 66px) + 10px); --panel-bottom: 14px;
     position: fixed; z-index: 18; top: var(--panel-top); right: 14px; width: min(702px, calc(100vw - 28px));
     max-height: max(0px, calc(100dvh - var(--panel-top) - var(--panel-bottom)));
@@ -61,18 +62,12 @@
     box-shadow: 0 4px 14px rgba(19,46,54,.35); }
   @media (max-width: 640px) {
     #panel { --panel-bottom: 10px; top: auto; bottom: var(--panel-bottom); left: 10px; right: 10px; width: auto; }
-    header h1 { font-size: 18px; } header p { display: none; }
-    header { padding: 8px 10px; gap: 6px 8px; }
-    header .bldg-btn { min-height: 44px; font-size: 12px; padding: 4px 10px; }
-    #search-q { min-width: 105px !important; }
+    header { padding-inline: 10px; gap: 6px; }
+    header .bldg-btn, header .directory-link { font-size: 12px; padding-inline: 9px; }
+    #search-q { width: 7rem; font-size: 13px; }
     .card { background: rgba(255,255,255,.97); }
     #hint { white-space: normal; text-align: center; width: max-content; }
     body.panel-open #hint { display: none; }
-    #building-buttons { order: 2; flex: 1 1 100%; flex-wrap: nowrap !important; overflow-x: auto;
-      min-width: 0; padding: 2px 2px 4px; }
-    #building-buttons > button { flex: none; }
-    #search { order: 3; flex: 1 1 100%; flex-wrap: nowrap !important; min-width: 0; }
-    #search-q { flex: 1; min-height: 44px; width: 0; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
@@ -191,25 +186,21 @@
 <body>
 <header>
   <h1>공직 인물 지도</h1>
-  <p>건물을 클릭해 보세요</p>
   <a class="directory-link" href="./classic.html">인물·조직도</a>
-  <div class="seoul-weather" aria-label="서울 시각과 현재 날씨">
-    <span id="seoul-weather-status">서울 날씨 확인 중</span>
-    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
-  </div>
+  <form id="search">
+    <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색">
+    <button class="bldg-btn" type="submit">검색</button>
+  </form>
   <div class="atlas-update-widget" data-atlas-update hidden>
     <button class="bldg-btn" type="button" aria-haspopup="dialog">최신 정보 확인</button>
     <span data-update-summary></span>
   </div>
-  <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
-  <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
-    <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
-      style="font:inherit;padding:6px 12px;border:1.5px solid #9fc6ba;border-radius:999px;min-width:150px">
-    <button class="bldg-btn" type="submit">검색</button>
-  </form>
+  <nav id="building-buttons" aria-label="지도 건물"></nav>
 </header>
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
-<p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다</p>
+<p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다
+  <a href="https://open-meteo.com/" target="_blank" rel="noopener">기상 데이터 Open-Meteo</a>
+</p>
 <main id="panel"></main>
 <article id="print-roster" aria-labelledby="print-roster-title"></article>
 
@@ -225,7 +216,7 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
-import { createMapEnvironment } from './src/map-environment.js?v=seoul-live';
+import { createMapEnvironment } from './src/map-environment.js?v=single-toolbar';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -268,7 +259,7 @@ const REGIONS = [ // [이름, 열, 행]
 const sceneEl = document.querySelector('#scene');
 const panel = document.querySelector('#panel');
 const header = document.querySelector('header');
-// The toolbar can wrap onto several rows after the viewport or fonts change.
+// Keep the detail panel below the toolbar, including its scrollbar.
 const syncPanelHeight = () => {
   panel.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
 };
@@ -1630,8 +1621,7 @@ function updateRobot(t) {
 const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const updateMapEnvironment = createMapEnvironment({
-  scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials,
-  status: document.querySelector('#seoul-weather-status'), reducedMotion
+  scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, reducedMotion
 });
 const clock = new THREE.Clock();
 (function animate() {

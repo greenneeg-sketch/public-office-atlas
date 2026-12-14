@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { connectSeoulWeather } from './seoul-weather.js';
+import { connectSeoulWeather } from './seoul-weather.js?v=single-toolbar';
 
 const blend = THREE.MathUtils.lerp;
 const wrap = THREE.MathUtils.euclideanModulo;
@@ -59,8 +59,8 @@ function precipitation(scene, count, fallingAsSnow) {
   };
 }
 
-export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, status, reducedMotion }) {
-  const seoulWeather = connectSeoulWeather(status);
+export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, reducedMotion }) {
+  const seoulWeather = connectSeoulWeather();
   const rain = precipitation(scene, 720, false);
   const snow = precipitation(scene, 420, true);
   const color = value => new THREE.Color(value);
