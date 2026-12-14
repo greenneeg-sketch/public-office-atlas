@@ -27,3 +27,22 @@ test('한 매체만으로는 확정하지 않는다', () => {
     art('강유정 문체부 장관 임명 재가 - 연합뉴스')
   ], entry), null);
 });
+
+import { discoverFromArticles } from '../src/appointment-autoapply.js';
+
+test('모르는 후보자 지명을 제목에서 발견한다', () => {
+  const catalog = { people: [{ id: 'a', name: '조현' }], terms: [{ officeId: 'foreign-affairs-minister', personId: 'a', endsOn: null }] };
+  const found = discoverFromArticles([
+    art('李대통령, 외교부 장관에 임웅순 지명 - 연합뉴스'),
+    art('외교부 장관에 임웅순 지명…청문회 앞둬 - 뉴시스'),
+    art('홍익표 통일부 장관 후보자 지명 - 뉴시스'),
+    art('통일부 장관에 홍익표 지명 - 한겨레'),
+    art('조현 외교부 장관 사퇴 논란 - 한겨레')
+  ], catalog, []);
+  assert.deepEqual(found.map(f => f.name).sort(), ['임웅순', '홍익표']);
+});
+
+test('현직과 같은 이름은 발견하지 않는다', () => {
+  const catalog = { people: [{ id: 'a', name: '조현' }], terms: [{ officeId: 'foreign-affairs-minister', personId: 'a', endsOn: null }] };
+  assert.equal(discoverFromArticles([art('외교부 장관에 조현 임명 - 연합뉴스')], catalog, []).length, 0);
+});

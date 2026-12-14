@@ -1,7 +1,7 @@
 // watchlist 후보자의 임명 확정을 뉴스에서 확인하면 catalog에 자동 반영한다.
 // 확정 기준은 src/appointment-autoapply.js 참고 (매체 2곳 이상, 재가/임명 확정 표현).
 import { readFile, writeFile } from 'node:fs/promises';
-import { confirmFromArticles, applyAppointment } from '../src/appointment-autoapply.js';
+import { confirmFromArticles, applyAppointment, discoverFromArticles } from '../src/appointment-autoapply.js';
 
 const dryRun = process.argv.includes('--dry-run');
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
@@ -39,6 +39,19 @@ async function commonsPhoto(name) {
   } catch { /* 사진 없이 진행 */ }
   return null;
 }
+
+// 1) 모르는 인사 발견: 넓은 인사 뉴스를 훑어 새 후보자를 watchlist에 추가
+try {
+  const broad = [];
+  for (const q of ['장관 지명', '장관 임명 재가', '국정원장 지명', '합참의장 내정', '대통령비서실장 임명']) {
+    broad.push(...await articlesFor({ name: '', keywords: [q] }).catch(() => []));
+  }
+  const discovered = discoverFromArticles(broad, catalog, watchlist);
+  for (const d of discovered) { watchlist.push(d); console.log(`발견: ${d.name} (${d.officeId}) watchlist 추가`); }
+  if (discovered.length && !dryRun) {
+    await writeFile('data/appointment-watchlist.json', JSON.stringify(watchlist, null, 2) + '\n');
+  }
+} catch (e) { console.error('발견 단계 실패', e.message); }
 
 const applied = [];
 for (const entry of [...watchlist]) {
