@@ -175,3 +175,79 @@ export function createResearchDesk(detail) {
     }
   };
 }
+
+export function setUpAssemblyPrint(roster, getPhoto) {
+  const button = document.querySelector('#print-assembly');
+  const status = document.querySelector('#print-assembly-status');
+  const sheet = document.querySelector('#print-roster');
+  const caption = status.textContent;
+  const collator = new Intl.Collator('ko');
+  const members = [...roster.members].sort((a, b) =>
+    Number(a.district === '비례대표') - Number(b.district === '비례대표') ||
+    collator.compare(a.district, b.district) || collator.compare(a.name, b.name));
+
+  async function waitForPhotos(images) {
+    let timer;
+    try {
+      await Promise.race([
+        Promise.allSettled(images.map(image => image.decode())),
+        new Promise(resolve => { timer = setTimeout(resolve, 8000); })
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+    return images.filter(image => !image.naturalWidth);
+  }
+
+  function finish() {
+    delete document.body.dataset.printRoster;
+    button.disabled = false;
+    status.textContent = caption;
+  }
+
+  button.disabled = false;
+  window.addEventListener('afterprint', () => {
+    if (document.body.hasAttribute('data-print-roster')) finish();
+  });
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = '전체 의원 사진을 불러오는 중입니다.';
+    try {
+      sheet.replaceChildren();
+      const header = append(sheet, 'header', '', 'roster-sheet-header');
+      append(header, 'h1', '제' + roster.assembly + '대 국회의원 전체 명부').id = 'print-roster-title';
+      append(header, 'p', members.length + '명 · ' + roster.asOf + ' 명부 기준');
+      const grid = append(sheet, 'ul', '', 'roster-sheet-grid');
+      grid.style.setProperty('--roster-columns', Math.ceil(members.length / 20));
+      const images = [];
+      for (const member of members) {
+        const item = append(grid, 'li', '', 'roster-sheet-member');
+        const photo = appendPortrait(item, getPhoto(member), member.name);
+        if (photo) images.push(photo);
+        else append(item, 'span', '사진 없음', 'roster-no-photo');
+        const text = append(item, 'div', '', 'roster-sheet-text');
+        append(text, 'strong', member.name);
+        append(text, 'p', member.district);
+      }
+      const footer = append(sheet, 'footer', '', 'roster-sheet-footer');
+      append(footer, 'span', '공직 인물 지도');
+      append(footer, 'span', '명부·사진 출처 대한민국 국회 · 이글아이');
+      const unavailable = await waitForPhotos(images);
+      for (const photo of unavailable) {
+        const original = photo.parentElement;
+        const placeholder = document.createElement('span');
+        placeholder.className = 'roster-no-photo';
+        placeholder.textContent = '사진 없음';
+        original.replaceWith(placeholder);
+      }
+      if (unavailable.length) append(footer, 'span', '사진 미표시 ' + unavailable.length + '명');
+      status.textContent = '인쇄 창에서 용지 A3, 가로 방향을 확인해 주세요.';
+      document.body.dataset.printRoster = '';
+      window.print();
+    } catch (error) {
+      finish();
+      status.textContent = '인쇄 명부를 준비하지 못했습니다. 다시 시도해 주세요.';
+      console.error(error);
+    }
+  });
+}

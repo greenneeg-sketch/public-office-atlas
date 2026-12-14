@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>인물·조직도 | 공직 인물 지도</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./src/atlas.css?v=research-desk">
+  <link rel="stylesheet" href="./src/atlas.css?v=assembly-print">
 </head>
 <body>
   <a class="skip-link" href="#search">검색으로 건너뛰기</a>
@@ -73,6 +73,10 @@
                 <label>정당 <select id="assembly-party"><option value="">전체 정당</option></select></label>
               </div>
             </div>
+            <div class="roster-print-tools">
+              <button id="print-assembly" type="button" class="button" disabled>전체 의원 한 장 인쇄</button>
+              <p id="print-assembly-status" class="muted" role="status">사진·이름·지역구 · A3 가로</p>
+            </div>
             <p id="assembly-members-note" class="muted" role="status"></p>
             <section id="assembly-party-leadership" aria-labelledby="assembly-party-leadership-title" hidden>
               <h3 id="assembly-party-leadership-title">정당 지도부</h3>
@@ -100,11 +104,12 @@
     <div id="profile"></div>
   </dialog>
   <article id="print-reference" aria-label="보도 편집용 인물 참고 카드"></article>
+  <article id="print-roster" aria-labelledby="print-roster-title"></article>
   <script type="module">
     import { isDate, latestOfficeDate, officeholdersOn } from "./src/catalog.js?v=executive-directory";
     import { assemblyPhoto, createPeopleApi } from "./src/people-api.js?v=bio1";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
-    import { createResearchDesk } from "./src/research-desk.js";
+    import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=assembly-print";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
       historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=directory-nav";
 
@@ -688,6 +693,9 @@
       const catalog = await response.json();
       committeeCatalog = catalog;
       assemblyRoster = roster;
+      if (roster?.members?.length) {
+        setUpAssemblyPrint(roster, member => assemblyPhoto(member, roster, siteBase));
+      }
       peopleApi = createPeopleApi(catalog, roster, siteBase);
       assemblyMembersById = assemblyPeople(roster);
       const officeAsOf = latestOfficeDate(catalog);
