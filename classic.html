@@ -364,7 +364,7 @@
         }
       }
       const verified = Boolean(person.term.verificationSources?.length);
-      const confirmationTitle = organization.kind === 'ministry' || ['judiciary', 'constitutional-court'].includes(organization.kind)
+      const confirmationTitle = ['ministry', 'agency', 'judiciary', 'constitutional-court'].includes(organization.kind)
         ? '임명·재직 근거' : organization.country === 'KR' ? '선출 근거' : '선출·취임 근거';
       const verifiedSources = (person.term.verificationSources ?? []).filter(source =>
         !person.term.sources.some(primary => primary.url === source.url));
@@ -580,6 +580,7 @@
       }
 
       function organizationCard(org, level, parents = []) {
+        if (org.structureFrom && directory.date < org.structureFrom) return;
         const isCommitteeGroup = org.kind === 'committee-group';
         const body = element(isCommitteeGroup ? 'details' : level === 2 ? 'article' : 'section');
         if (isCommitteeGroup) body.open = Boolean(query);

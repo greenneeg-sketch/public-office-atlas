@@ -129,6 +129,14 @@
    "parentId": "executive"
   },
   {
+   "id": "public-prosecution-service",
+   "country": "KR",
+   "kind": "agency",
+   "name": "공소청",
+   "parentId": "justice",
+   "structureFrom": "2026-10-02"
+  },
+  {
    "id": "defense",
    "country": "KR",
    "kind": "ministry",
@@ -3766,25 +3774,33 @@
   },
   {
    "id": "prosecutor-general",
-   "organizationId": "justice",
+   "organizationId": "public-prosecution-service",
    "title": "검찰총장",
-   "parentId": "justice-minister",
+   "parentId": null,
    "asOf": "2026-12-14",
-   "structureFrom": "2026-12-14",
+   "structureFrom": "2026-10-02",
    "structureSourceIds": [
+    "public-prosecution-service-act",
     "prosecutor-general-source"
+   ],
+   "aliases": [
+    "공소청장"
    ],
    "vacant": true
   },
   {
    "id": "prosecutor-general-acting",
-   "organizationId": "justice",
+   "organizationId": "public-prosecution-service",
    "title": "검찰총장 직무대행",
-   "parentId": "justice-minister",
+   "parentId": null,
    "asOf": "2026-12-14",
-   "structureFrom": "2026-12-14",
+   "structureFrom": "2026-10-02",
    "structureSourceIds": [
+    "public-prosecution-service-act",
     "prosecutor-general-acting-source"
+   ],
+   "aliases": [
+    "공소청장 직무대행"
    ]
   },
   {
@@ -21165,10 +21181,13 @@
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
+    "public-prosecution-service-opening",
+    "public-prosecution-service-act"
+   ],
+   "verificationSourceIds": [
     "prosecutor-general-acting-source"
    ],
-   "verificationSourceIds": [],
-   "firstVerifiedOn": "2026-12-14"
+   "firstVerifiedOn": "2026-10-02"
   },
   {
    "officeId": "police-chief",
@@ -25689,16 +25708,28 @@
    "datedOn": "2026-12-14"
   },
   {
+   "id": "public-prosecution-service-act",
+   "title": "공소청법 · 시행일 및 검찰총장 직제",
+   "url": "https://www.law.go.kr/lsInfoP.do?efYd=20261002&lsiSeq=290007",
+   "datedOn": "2026-10-02"
+  },
+  {
+   "id": "public-prosecution-service-opening",
+   "title": "공소청 출범 및 이정현 검찰총장 직무대행",
+   "url": "https://www.yna.co.kr/view/AKR20261002084400004",
+   "datedOn": "2026-10-02"
+  },
+  {
    "id": "prosecutor-general-source",
-   "title": "검찰총장 현직 확인 보도",
-   "url": "https://m.seoul.co.kr/news/society/2026/12/09/20261209500164",
-   "datedOn": "2026-12-14"
+   "title": "공소청 첫 검찰총장 후보 추가 천거 마감",
+   "url": "https://www.ytn.co.kr/_ln/0103_202612090004190623",
+   "datedOn": "2026-12-09"
   },
   {
    "id": "prosecutor-general-acting-source",
-   "title": "검찰총장 직무대행 현직 확인 보도",
-   "url": "https://m.seoul.co.kr/news/society/2026/12/09/20261209500164",
-   "datedOn": "2026-12-14"
+   "title": "공소청의 이정현 검찰총장 직무대행 체제 확인",
+   "url": "https://www.newspim.com/news/view/20261208001173",
+   "datedOn": "2026-12-09"
   },
   {
    "id": "police-chief-source",

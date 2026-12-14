@@ -80,7 +80,7 @@ const server = http.createServer((request, response) => {
       date,
       demo: catalog.demo,
       asOf: catalog.asOf,
-      organizations: catalog.organizations,
+      organizations: catalog.organizations.filter(org => !requestedDate || !org.structureFrom || org.structureFrom <= date),
       offices: officeholdersOn(catalog, date, !requestedDate)
     }));
   }

@@ -2095,15 +2095,23 @@ function executiveChart() {
           ${!selectedDate && office.structureFrom && office.date < catalog.asOf ? `<small>확인 ${esc(office.date)}</small>` : ''}</button>`];
       });
       const source = office.structureSources?.[0];
-      const missing = `<span class="executive-role-empty">${esc(office.title)} · 인물 자료 없음
+      const missing = `<span class="executive-role-empty">${esc(office.title)} · ${office.vacant ? '공석' : '인물 자료 없음'}
         ${source ? ` <a href="${esc(source.url)}" target="_blank" rel="noopener">직책 근거</a>` : ''}</span>`;
       const children = rows(organizationId, office.id);
       return `<li>${entries.length ? entries.join('') : missing}${children ? `<ul>${children}</ul>` : ''}</li>`;
     }).join('');
   }
+  function organizationRows(org, parentId) {
+    const children = catalog.organizations.filter(child => child.parentId === org.id && org.id !== rootId)
+      .map(child => {
+        const roles = organizationRows(child, null);
+        return roles ? `<li><strong>${esc(child.name)}</strong><ul>${roles}</ul></li>` : '';
+      }).join('');
+    return rows(org.id, parentId) + children;
+  }
   const sections = relevant.map(org => {
     const root = org.id === rootId;
-    const roles = rows(org.id, root ? 'president' : null);
+    const roles = organizationRows(org, root ? 'president' : null);
     return roles ? `<details><summary>${esc(root ? '청와대 비서실' : org.name)}</summary><ul>${roles}</ul></details>` : '';
   }).join('');
   const params = new URLSearchParams({ scope: 'executive' });
