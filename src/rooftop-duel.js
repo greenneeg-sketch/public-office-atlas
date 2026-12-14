@@ -18,10 +18,6 @@ function mesh(parent, geometry, surface, x, y, z) {
   return object;
 }
 
-function box(parent, surface, x, y, z, w, h, d) {
-  return mesh(parent, new THREE.BoxGeometry(w, h, d), surface, x, y, z);
-}
-
 function oval(parent, surface, x, y, z, w, h, d) {
   const object = mesh(parent, ROUND_FORM, surface, x, y, z);
   object.scale.set(w, h, d);
@@ -76,9 +72,61 @@ function loft(parent, surface, rows) {
   return mesh(parent, geometry, surface, 0, 0, 0);
 }
 
-function detail(parent, surface, points, z) {
-  const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
-  return mesh(parent, new THREE.ShapeGeometry(shape), surface, 0, 0, z);
+// Each row is a cross section from left to right, ordered hem to neck.
+function fabric(parent, surface, sections) {
+  const vertices = [], triangles = [];
+  const width = sections[0].length;
+  sections.forEach((row, j) => row.forEach((point, i) => {
+    const k = vertices.length / 3;
+    vertices.push(...point);
+    if (i && j) triangles.push(k-width-1, k-width, k, k-width-1, k, k-1);
+  }));
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  g.setIndex(triangles);
+  g.computeVertexNormals();
+  return mesh(parent, g, surface, 0, 0, 0);
+}
+
+function tailor(root, suit, shirt, lapel, tie, button) {
+  // Height, jacket radii, half-width of exposed shirt, lapel edge, tie width.
+  const cut = [
+    [.49,.28,.181,0,0,0], [.55,.283,.191,0,0,0],
+    [.596,.281,.199,.072,.083,0], [.635,.279,.203,.078,.096,.045],
+    [.69,.276,.207,.08,.105,.043], [.81,.277,.209,.091,.144,.035],
+    [.93,.286,.196,.107,.201,.026], [.974,.294,.185,.114,.172,.022],
+    [1.004,.298,.178,.12,.211,.019], [1.024,.296,.171,.122,.201,.023],
+    [1.06,.268,.159,.122,.168,.041], [1.075,.216,.147,.119,.15,0],
+    [1.097,.146,.125,.109,.121,0], [1.104,.115,.108,.103,.108,0]
+  ];
+  loft(root, suit, [[.486,.001,.001], ...cut.map(([y,w,d])=>[y,w,d]), [1.106,.001,.001]]);
+  // Sample all layers on the same chest ellipse, including the folded edges.
+  function panel(mat, rows, bounds, relief, side = 1) {
+    fabric(root, mat, rows.map(row => {
+      const [y,w,d] = row;
+      const [a,b] = bounds(row);
+      return Array.from({length:13}, (_,i) => {
+        const u = side > 0 ? i/12 : 1-i/12;
+        const x = side * (a+(b-a)*u);
+        return [x, y, d*Math.sqrt(1-(x/w)**2)+relief(u,row)];
+      });
+    }));
+  }
+  loft(root, shirt, [
+    [1.064,.117,.124], [1.096,.129,.131], [1.126,.117,.115], [1.13,.097,.098]
+  ]);
+  panel(shirt, cut.slice(2), r=>[-r[3],r[3]], ()=>.002);
+  panel(tie, cut.slice(2,10), r=>[-r[5],r[5]], u=>.005+.005*Math.sin(Math.PI*u));
+  panel(tie, cut.slice(9,11), r=>[-r[5],r[5]], u=>.008+.012*Math.sin(Math.PI*u));
+  for (const side of [-1,1]) {
+    panel(lapel, cut.slice(2), r=>[r[3]-.002,r[4]], u=>.003+.008*Math.sin(Math.PI*u), side);
+    // Collar points fold down either side of the knot.
+    const collar = [[.081,.082],[.06,.101],[.039,.113],[.036,.121],[.013,.119],[.066,.11],[.094,.104]];
+    panel(shirt, cut.slice(7), r=>collar[cut.indexOf(r)-7], u=>.006+.017*Math.sin(Math.PI*u), side);
+    panel(lapel, cut.slice(3,5), ()=>[.136,.246], u=>.003+.005*Math.sin(Math.PI*u), side);
+  }
+  for (const y of [.69,.761]) oval(root, button, -.111,y,.195,.012,.012,.009);
+  oval(root, button, 0,.57,.198,.068,.022,.008);
 }
 
 function contour(parent, surface, points, radius) {
@@ -88,7 +136,7 @@ function contour(parent, surface, points, radius) {
 
 function suitCharacter(root, skin, suit) {
   const shirt = material(0xe8e9e8);
-  const lapel = material(0x263345);
+  const lapel = material(0x36455b);
   const hair = material(0xc3a570);
   const hairLight = material(0xd1b787);
   const hairShadow = material(0xb79a65);
@@ -96,60 +144,44 @@ function suitCharacter(root, skin, suit) {
   const dark = material(0x30333b);
   const mouth = material(0x935e4f);
   const lip = material(0xd99678);
-  const jacketStitch = material(0x384456);
   const eyeWhite = material(0xe1c8b5);
-  const redTie = material(0xc72034);
+  const redTie = material(0xe21b29);
   root.scale.y = 1.11;
 
-  loft(root, suit, [
-    [.47, .01, .01], [.51, .288, .209], [.64, .303, .235], [.81, .317, .259],
-    [.96, .32, .238], [1.06, .296, .202], [1.11, .161, .14], [1.13, .01, .01]
-  ]);
-  detail(root, shirt, [[-.137, 1.085], [.137, 1.085], [.073, .565], [-.076, .565]], .249);
+  tailor(root, suit, shirt, lapel, redTie, dark);
+  oval(root, skin, 0, 1.117, 0, .102, .101, .098);
+  const head = new THREE.Group();
+  root.add(head);
+  head.rotation.y = .34;
   for (const side of [-1, 1]) {
-    detail(root, lapel, [[side * .12, 1.097], [side * .237, 1.018],
-      [side * .183, .947], [side * .209, .906], [side * .069, .662]], .269);
-    detail(root, shirt, [[side * .067, 1.09], [side * .128, 1.066],
-      [side * .083, .998], [0, 1.053]], .277);
-    contour(root, jacketStitch, [[side * .125, 1.081, .273], [side * .222, 1.018, .274],
-      [side * .179, .962, .276], [side * .069, .668, .272]], .008);
-    box(root, lapel, side * .202, .663, .218, .133, .032, .036);
-    contour(root, jacketStitch, [[side * .14, .68, .24], [side * .2, .683, .24],
-      [side * .262, .677, .24]], .006);
-    oval(root, skin, side * .206, 1.303, -.018, .039, .075, .041);
-    oval(root, lip, side * .232, 1.3, .003, .018, .045, .014);
+    oval(head, skin, side * .206, 1.303, -.018, .039, .075, .041);
+    oval(head, lip, side * .232, 1.3, .003, .018, .045, .014);
   }
-  box(root, lapel, .198, .935, .218, .109, .022, .033).rotation.z = .075;
-  for (const y of [.66, .731]) oval(root, dark, -.059, y, .272, .015, .015, .012);
-  detail(root, redTie, [[-.027, 1.052], [0, 1.083], [.034, 1.052], [.022, 1.014],
-    [.044, .624], [0, .578], [-.046, .623], [-.018, 1.014]], .292);
-  oval(root, redTie, 0, 1.047, .289, .027, .031, .017);
-  oval(root, skin, 0, 1.119, 0, .119, .095, .108);
-  loft(root, skin, [
+  loft(head, skin, [
     [1.119, .03, .055, .041], [1.154, .116, .137, .028], [1.208, .18, .168, .019],
     [1.314, .213, .184, .009], [1.43, .211, .171, -.009],
     [1.535, .143, .137, -.02], [1.565, .02, .022, -.02]
   ]);
-  oval(root, skin, 0, 1.315, .191, .037, .073, .054).rotation.x = -.18;
-  contour(root, mouth, [[-.068, 1.224, .181], [-.027, 1.217, .195],
+  oval(head, skin, 0, 1.315, .191, .032, .064, .039).rotation.x = -.18;
+  contour(head, mouth, [[-.068, 1.224, .181], [-.027, 1.217, .195],
     [.027, 1.22, .197], [.071, 1.233, .182]], .008);
-  oval(root, lip, .003, 1.207, .186, .052, .01, .018);
+  oval(head, lip, .003, 1.207, .186, .052, .01, .018);
   for (const side of [-1, 1]) {
-    oval(root, eyeWhite, side * .086, 1.362, .182, .044, .019, .02).rotation.z = side * .08;
-    oval(root, dark, side * .081, 1.361, .199, .014, .014, .008);
-    contour(root, brows, [[side * .044, 1.363, .199], [side * .088, 1.377, .205],
+    oval(head, eyeWhite, side * .086, 1.362, .182, .044, .019, .02).rotation.z = side * .08;
+    oval(head, dark, side * .081, 1.361, .199, .014, .014, .008);
+    contour(head, brows, [[side * .044, 1.363, .199], [side * .088, 1.377, .205],
       [side * .129, 1.365, .185]], .007);
-    oval(root, brows, side * .084, 1.392, .178, .056, .02, .023).rotation.z = side * .16;
-    oval(root, hair, side * .186, 1.433, -.036, .057, .123, .137).rotation.z = -side * .25;
-    oval(root, mouth, side * .023, 1.268, .216, .013, .007, .01);
+    oval(head, brows, side * .084, 1.392, .178, .056, .02, .023).rotation.z = side * .16;
+    oval(head, hair, side * .186, 1.433, -.036, .039, .106, .127).rotation.z = -side * .25;
+    oval(head, mouth, side * .023, 1.268, .216, .013, .007, .01);
   }
-  oval(root, hair, .022, 1.509, -.022, .212, .107, .182);
-  oval(root, hairLight, -.052, 1.552, .099, .207, .077, .118).rotation.z = -.16;
-  oval(root, hairLight, -.071, 1.529, .167, .179, .053, .067).rotation.z = -.12;
-  oval(root, hair, .149, 1.452, .068, .068, .071, .097).rotation.z = .29;
+  oval(head, hair, .022, 1.509, -.022, .212, .107, .182);
+  oval(head, hairLight, -.052, 1.552, .099, .196, .069, .114).rotation.z = -.16;
+  oval(head, hairLight, -.071, 1.529, .167, .165, .044, .062).rotation.z = -.12;
+  oval(head, hair, .149, 1.452, .068, .068, .071, .097).rotation.z = .29;
   for (let strand = 0; strand < 5; strand++) {
     const rise = strand * .014;
-    contour(root, strand % 2 === 0 ? hairLight : hairShadow, [
+    contour(head, strand % 2 === 0 ? hairLight : hairShadow, [
       [.138, 1.485 + rise, .139 - strand * .013], [.057, 1.55 + rise, .192 - strand * .021],
       [-.058, 1.55 + rise, .224 - strand * .024], [-.166, 1.521 + rise, .196 - strand * .022],
       [-.215, 1.507 + rise * .65, .148 - strand * .018]
@@ -162,41 +194,50 @@ function greyVisitor(root, skin) {
   const eyelid = material(0x4b6875);
   const ridge = material(0x708b98);
   const highlight = material(0xaac2ca, { roughness: .34 });
-  loft(root, skin, [
+  const trunk = new THREE.Group();
+  root.add(trunk);
+  trunk.scale.set(.91,.9,.94);
+  trunk.position.y = .254;
+  const skull = new THREE.Group();
+  root.add(skull);
+  skull.rotation.y = -.34;
+  skull.scale.set(.77,.79,.83);
+  skull.position.y = .37;
+  loft(trunk, skin, [
     [.34, .012, .016], [.395, .151, .094], [.52, .125, .087],
     [.65, .134, .092], [.76, .194, .119], [.84, .167, .101], [.89, .066, .059], [.91, .014, .015]
   ]);
-  loft(root, skin, [
+  loft(trunk, skin, [
     [.82, .064, .061], [.91, .056, .057, -.009], [1.04, .062, .058, -.018],
     [1.12, .085, .076, -.019]
   ]);
-  loft(root, skin, [
+  loft(skull, skin, [
     [1.03, .022, .037, .055], [1.071, .083, .091, .054], [1.141, .141, .132, .023],
     [1.252, .199, .167, -.007], [1.373, .209, .171, -.024],
     [1.477, .151, .126, -.046], [1.505, .019, .022, -.05]
   ]);
-  contour(root, eyelid, [[-.043, 1.104, .144], [-.016, 1.115, .158],
+  contour(skull, eyelid, [[-.043, 1.104, .144], [-.016, 1.115, .158],
     [.018, 1.115, .158], [.043, 1.102, .144]], .006);
-  oval(root, skin, 0, 1.174, .146, .026, .043, .028);
+  oval(skull, skin, 0, 1.174, .146, .026, .043, .028);
   for (const side of [-1, 1]) {
-    const socket = oval(root, eyelid, side * .086, 1.252, .141, .09, .061, .035);
+    const socket = oval(skull, eyelid, side * .086, 1.252, .141, .09, .061, .035);
     socket.rotation.set(0, side * .34, side * .28);
-    const blackEye = oval(root, eye, side * .085, 1.254, .162, .076, .048, .032);
+    const blackEye = oval(skull, eye, side * .085, 1.254, .162, .076, .048, .032);
     blackEye.rotation.copy(socket.rotation);
-    oval(root, highlight, side * .073, 1.271, .19, .022, .008, .006).rotation.z = side * .24;
-    contour(root, ridge, [[side * .027, 1.271, .161], [side * .085, 1.311, .164],
+    oval(skull, highlight, side * .073, 1.271, .19, .022, .008, .006).rotation.z = side * .24;
+    contour(skull, ridge, [[side * .027, 1.271, .161], [side * .085, 1.311, .164],
       [side * .145, 1.285, .143]], .013);
-    contour(root, ridge, [[side * .044, 1.223, .159], [side * .099, 1.215, .157],
+    contour(skull, ridge, [[side * .044, 1.223, .159], [side * .099, 1.215, .157],
       [side * .159, 1.244, .1]], .008);
-    oval(root, ridge, side * .036, 1.334, .145, .059, .015, .013).rotation.z = side * .23;
-    oval(root, eyelid, side * .174, 1.178, .047, .01, .023, .017).rotation.z = side * .2;
-    oval(root, eyelid, side * .015, 1.151, .166, .013, .008, .01);
-    oval(root, skin, side * .077, .757, .083, .092, .1, .05);
-    contour(root, ridge, [[side * .041, .925, .05], [side * .034, .85, .07],
+    oval(skull, ridge, side * .036, 1.334, .145, .059, .015, .013).rotation.z = side * .23;
+    oval(skull, eyelid, side * .174, 1.178, .047, .01, .023, .017).rotation.z = side * .2;
+    oval(skull, eyelid, side * .015, 1.151, .166, .013, .008, .01);
+    oval(trunk, skin, side * .077, .757, .083, .092, .1, .05);
+    contour(trunk, ridge, [[side * .041, .925, .05], [side * .034, .85, .07],
       [side * .081, .815, .095], [side * .149, .81, .079]], .013);
-    contour(root, ridge, [[side * .105, .719, .079], [side * .083, .665, .092],
+    contour(trunk, ridge, [[side * .105, .719, .079], [side * .083, .665, .092],
       [side * .047, .638, .094]], .009);
-    oval(root, ridge, side * .046, .598, .073, .048, .052, .025);
+    oval(trunk, ridge, side * .046, .598, .073, .048, .052, .025);
   }
 }
 
@@ -221,15 +262,15 @@ function fighter(stage, visitor) {
   const root = new THREE.Group();
   stage.add(root);
   const skin = material(visitor ? 0x78929e : 0xe3ac89, { roughness: visitor ? .51 : .69 });
-  const clothes = visitor ? skin : material(0x1d2b40);
+  const clothes = visitor ? skin : material(0x283449);
   const shoes = visitor ? skin : material(0x222932);
   if (visitor) greyVisitor(root, skin);
   else suitCharacter(root, skin, clothes);
 
-  const hip = visitor ? .4 : .53;
+  const hip = visitor ? .614 : .53;
   const legs = [-1, 1].map(side => {
     const leg = new THREE.Group();
-    leg.position.set(side * (visitor ? .105 : .145), hip, 0);
+    leg.position.set(side * (visitor ? .079 : .123), hip, 0);
     root.add(leg);
     loft(leg, clothes, [
       [-hip + .055, visitor ? .034 : .077, visitor ? .037 : .078],
@@ -244,12 +285,18 @@ function fighter(stage, visitor) {
     }
     return leg;
   });
-  const shoulderY = visitor ? .787 : 1.03;
-  const shoulderWidth = visitor ? .193 : .32;
+  const shoulderY = visitor ? .962 : 1.004;
+  const shoulderWidth = visitor ? .163 : .272;
   const cuff = visitor ? null : material(0xe8e9e8);
+  for (const side of [-1,1]) {
+    const radius = visitor ? .059 : .098;
+    oval(root, clothes, side * shoulderWidth, shoulderY, 0, radius, radius, radius);
+  }
+  const elbowRadius = visitor ? .042 : .079;
   const arms = [-1, 1].map(side => ({
     side,
     shoulder: new THREE.Vector3(side * shoulderWidth, shoulderY, 0),
+    joint: oval(root, clothes, 0, 0, 0, elbowRadius, elbowRadius, elbowRadius),
     upper: mesh(root, new THREE.CylinderGeometry(visitor ? .041 : .079, visitor ? .061 : .103, 1, 10), clothes, 0, 0, 0),
     lower: mesh(root, new THREE.CylinderGeometry(visitor ? .026 : .061, visitor ? .042 : .079, 1, 10), clothes, 0, 0, 0),
     cuff: cuff ? mesh(root, new THREE.CylinderGeometry(.061, .063, .038, 12), cuff, 0, 0, 0) : null,
@@ -306,7 +353,7 @@ export function createRooftopDuel(building) {
       const lift = ROOF_Y * (1 - (1 - jump) ** 2) + .8 * Math.sin(jump * Math.PI);
       const down = .72 * Math.sin(retreat * Math.PI) - ROOF_Y * retreat ** 2;
       actor.root.position.set(side * spread, lift + down, -2.33 + 1.54 * landingZ - 1.6 * retreat);
-      actor.root.rotation.y = -side * 1.15 * ease(1.38 + offset, 2.25) + side * .4 * ease(8.1, 8.9);
+      actor.root.rotation.y = -side * .76 * ease(1.38 + offset, 2.25) + side * .4 * ease(8.1, 8.9);
       const stride = Math.sin(elapsed * 13 + i) * .24 * combat * (1 - pulse);
       actor.legs[0].rotation.x = stride + .52 * Math.sin(jump * Math.PI);
       actor.legs[1].rotation.x = -stride - .4 * Math.sin(jump * Math.PI);
@@ -333,6 +380,7 @@ export function createRooftopDuel(building) {
         elbow.copy(arm.shoulder).lerp(hand, .51);
         elbow.x += arm.side * .09;
         elbow.y -= .09;
+        arm.joint.position.copy(elbow);
         link(arm.upper, arm.shoulder, elbow);
         link(arm.lower, elbow, hand);
         arm.hand.position.copy(hand);
