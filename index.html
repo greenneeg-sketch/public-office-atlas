@@ -232,6 +232,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
 import { assemblyPhoto, createPeopleApi } from './src/people-api.js?v=appointments';
 import { officeholdersOn } from './src/catalog.js?v=appointments';
+import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
@@ -2116,7 +2117,9 @@ function executiveChart() {
     const children = catalog.organizations.filter(child => child.parentId === org.id && org.id !== rootId)
       .map(child => {
         const roles = organizationRows(child, null);
-        return roles ? `<li><strong>${esc(child.name)}</strong><ul>${roles}</ul></li>` : '';
+        const guide = agencyGuides[child.id];
+        const link = guide ? ` <a href="./classic.html?scope=${esc(guide.scope)}">조직·업무 보기</a>` : '';
+        return roles || guide ? `<li><strong>${esc(child.name)}</strong>${link}${roles ? `<ul>${roles}</ul>` : ''}</li>` : '';
       }).join('');
     return rows(org.id, parentId) + children;
   }
@@ -2487,8 +2490,12 @@ function showSearch() {
   const q = document.querySelector('#search-q').value.trim();
   if (!q) return;
   const { data, meta } = atlas.search(searchOpts({ q, limit: 24 }));
-  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>“${esc(q)}” 검색 결과 ${meta.total}명</h2>
-    <div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>
+  const guideLinks = q.length < 2 ? '' : Object.values(agencyGuides).filter(guide => matchAgencySections(guide, q).length)
+    .map(guide => `<a class="directory-link" href="./classic.html?${esc(new URLSearchParams({ scope: guide.scope, q }))}">${esc(guide.name)} 조직·업무</a>`).join(' ');
+  const resultLabel = !data.length && guideLinks ? '조직 검색 결과' : `검색 결과 ${meta.total}명`;
+  panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>“${esc(q)}” ${resultLabel}</h2>
+    ${data.length ? `<div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>` : ''}
+    ${guideLinks ? `<div class="editing-actions">${guideLinks}</div>` : ''}
     <div class="people">${data.map(person => {
       const role = exactRole(person, q) ?? person.roles.find(role => roleMatches(role, q))
         ?? person.roles[0];
@@ -2497,7 +2504,7 @@ function showSearch() {
         : member ? `${member.district} · ${member.party}` : '';
       return personCard(person, label, role);
     }).join('')
-      || '<p>결과가 없습니다.</p>'}</div></section>`;
+      || (guideLinks ? '' : '<p>결과가 없습니다.</p>')}</div></section>`;
   backTo = showSearch; bindPeople(panel); openPanel();
 }
 document.querySelector('#search').addEventListener('submit', event => {

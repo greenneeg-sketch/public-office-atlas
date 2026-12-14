@@ -603,6 +603,46 @@
    "kind": "mass-organization",
    "name": "외곽기구",
    "parentId": "north-korea"
+  },
+  {
+   "id": "national-police-agency",
+   "country": "KR",
+   "kind": "agency",
+   "name": "경찰청",
+   "parentId": "interior"
+  },
+  {
+   "id": "national-office-of-investigation",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "국가수사본부",
+   "parentId": "national-police-agency",
+   "aliases": [
+    "국수본"
+   ]
+  },
+  {
+   "id": "seoul-metropolitan-police",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "서울특별시경찰청",
+   "parentId": "national-police-agency",
+   "aliases": [
+    "서울경찰청",
+    "서울청"
+   ]
+  },
+  {
+   "id": "seoul-central-prosecution",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "서울중앙지방공소청",
+   "parentId": "public-prosecution-service",
+   "aliases": [
+    "서울중앙지검",
+    "중앙지검"
+   ],
+   "structureFrom": "2026-10-02"
   }
  ],
  "offices": [
@@ -3806,13 +3846,13 @@
   },
   {
    "id": "police-chief",
-   "organizationId": "interior",
+   "organizationId": "national-police-agency",
    "title": "경찰청장",
-   "parentId": "interior-minister",
+   "parentId": null,
    "asOf": "2026-12-14",
-   "structureFrom": "2026-12-14",
+   "structureFrom": "2026-10-02",
    "structureSourceIds": [
-    "police-chief-source"
+    "police-organization-law"
    ]
   },
   {
@@ -5038,6 +5078,66 @@
    "asOf": "2026-12-14",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "id": "police-investigation-bureau-chief",
+   "organizationId": "national-office-of-investigation",
+   "title": "국가수사본부장",
+   "parentId": null,
+   "asOf": "2026-11-23",
+   "structureFrom": "2026-07-02",
+   "aliases": [
+    "국수본부장"
+   ],
+   "structureSourceIds": [
+    "police-investigation-bureau-law"
+   ]
+  },
+  {
+   "id": "seoul-metropolitan-police-chief",
+   "organizationId": "seoul-metropolitan-police",
+   "title": "서울특별시경찰청장",
+   "parentId": null,
+   "asOf": "2026-12-10",
+   "structureFrom": "2026-12-10",
+   "aliases": [
+    "서울경찰청장",
+    "서울청장"
+   ]
+  },
+  {
+   "id": "seoul-central-prosecution-chief",
+   "organizationId": "seoul-central-prosecution",
+   "title": "서울중앙지방공소청장",
+   "parentId": null,
+   "asOf": "2026-12-14",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "서울중앙공소청장",
+    "서울중앙지검장"
+   ]
+  },
+  {
+   "id": "prosecution-public-safety-director",
+   "organizationId": "public-prosecution-service",
+   "title": "공공안전부장",
+   "parentId": null,
+   "asOf": "2026-10-02",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "공소청 공공안전부장"
+   ]
+  },
+  {
+   "id": "prosecution-major-crimes-director",
+   "organizationId": "public-prosecution-service",
+   "title": "중대범죄부장",
+   "parentId": null,
+   "asOf": "2026-10-02",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "공소청 중대범죄부장"
    ]
   }
  ],
@@ -15008,35 +15108,47 @@
    "id": "police-chief-holder",
    "name": "김종철",
    "relatedSourceIds": [
-    "police-chief-source"
+    "police-chief-source",
+    "police-chief-career"
    ],
    "bio": {
-    "bornOn": "1966-04-25",
-    "birthPlace": "경상남도 진주시",
     "education": [
-     "서울대학교 법과대학 법학 학사",
-     "서울대학교 대학원 법학 석사",
-     "런던 정치경제대학교 대학원 법학 석사·박사"
+     "한국외국어대학교 영어학과"
     ],
     "career": [
      {
-      "title": "헌법재판소 연구원"
+      "title": "경찰 임용",
+      "from": "1997"
      },
      {
-      "title": "한양대학교 법과대학 조교수"
+      "title": "속초경찰서장"
      },
      {
-      "title": "연세대학교 법학전문대학원 교수",
-      "from": "2003",
-      "to": "2025"
+      "title": "서울 서초경찰서장"
      },
      {
-      "title": "방송미디어통신위원회 위원장",
-      "from": "2025"
+      "title": "부산경찰청 자치경찰부장"
+     },
+     {
+      "title": "대전경찰청 공공안전부장"
+     },
+     {
+      "title": "서울경찰청 생활안전교통부장"
+     },
+     {
+      "title": "경상남도경찰청장"
+     },
+     {
+      "title": "경찰청 차장"
+     },
+     {
+      "title": "경찰청장",
+      "from": "2026-11-21"
      }
     ],
-    "source": "wikipedia-ko"
-   }
+    "source": "police-chief-career"
+   },
+   "profileUrl": "https://www.police.go.kr/chief/intro/intro.do"
   },
   {
    "id": "nts-chief-holder",
@@ -16544,6 +16656,44 @@
    "id": "kp-person-x1074",
    "name": "김명근",
    "relatedSourceIds": []
+  },
+  {
+   "id": "police-investigation-bureau-chief-holder",
+   "name": "홍석기",
+   "relatedSourceIds": [
+    "police-investigation-bureau-start",
+    "police-investigation-bureau-november"
+   ]
+  },
+  {
+   "id": "seoul-metropolitan-police-chief-holder",
+   "name": "고범석",
+   "relatedSourceIds": [
+    "seoul-police-chief-appointments",
+    "seoul-police-chief-december"
+   ]
+  },
+  {
+   "id": "seoul-central-prosecution-chief-holder",
+   "name": "박철우",
+   "relatedSourceIds": [
+    "prosecution-october-appointments",
+    "seoul-central-prosecution-chief-profile"
+   ]
+  },
+  {
+   "id": "prosecution-public-safety-director-holder",
+   "name": "최지석",
+   "relatedSourceIds": [
+    "prosecution-october-appointments"
+   ]
+  },
+  {
+   "id": "prosecution-major-crimes-director-holder",
+   "name": "박진성",
+   "relatedSourceIds": [
+    "prosecution-october-appointments"
+   ]
   }
  ],
  "terms": [
@@ -21220,9 +21370,11 @@
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
+    "police-chief-start"
+   ],
+   "verificationSourceIds": [
     "police-chief-source"
    ],
-   "verificationSourceIds": [],
    "startsOn": "2026-11-21"
   },
   {
@@ -23484,6 +23636,71 @@
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
    ]
+  },
+  {
+   "officeId": "police-investigation-bureau-chief",
+   "personId": "police-investigation-bureau-chief-holder",
+   "startsOn": "2026-07-03",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-11-23",
+   "sourceIds": [
+    "police-investigation-bureau-start",
+    "police-investigation-bureau-inauguration-date"
+   ],
+   "verificationSourceIds": [
+    "police-investigation-bureau-november"
+   ]
+  },
+  {
+   "officeId": "seoul-metropolitan-police-chief",
+   "personId": "seoul-metropolitan-police-chief-holder",
+   "firstVerifiedOn": "2026-12-10",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-10",
+   "sourceIds": [
+    "seoul-police-chief-appointments"
+   ],
+   "verificationSourceIds": [
+    "seoul-police-chief-december"
+   ]
+  },
+  {
+   "officeId": "seoul-central-prosecution-chief",
+   "personId": "seoul-central-prosecution-chief-holder",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "prosecution-october-appointments-official",
+    "prosecution-october-appointments"
+   ],
+   "verificationSourceIds": [
+    "seoul-central-prosecution-chief-profile"
+   ]
+  },
+  {
+   "officeId": "prosecution-public-safety-director",
+   "personId": "prosecution-public-safety-director-holder",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-10-02",
+   "sourceIds": [
+    "prosecution-october-appointments-official",
+    "prosecution-october-appointments"
+   ],
+   "verificationSourceIds": []
+  },
+  {
+   "officeId": "prosecution-major-crimes-director",
+   "personId": "prosecution-major-crimes-director-holder",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-10-02",
+   "sourceIds": [
+    "prosecution-october-appointments-official",
+    "prosecution-october-appointments"
+   ],
+   "verificationSourceIds": []
   }
  ],
  "sources": [
@@ -25772,9 +25989,10 @@
   },
   {
    "id": "police-chief-source",
-   "title": "경찰청장 현직 확인 보도",
-   "url": "https://ko.wikipedia.org/wiki/대한민국_경찰청장",
-   "datedOn": "2026-12-14"
+   "title": "경찰청 · 제25대 김종철 경찰청장 취임식",
+   "url": "https://www.police.go.kr/chief/user/bbs/BD_selectBbs.do?q_bbsCode=1056&q_bbscttSn=20261130144124875&q_rowPerPage=12",
+   "datedOn": "2026-11-23",
+   "kind": "official"
   },
   {
    "id": "nts-chief-source",
@@ -26646,6 +26864,90 @@
    "kind": "official",
    "title": "대한민국 정책브리핑 · 문신학 당시 산업통상부 차관 행사 사진",
    "url": "https://www.korea.kr/multi/policyPhotoView.do?bbsKey=69630"
+  },
+  {
+   "id": "police-organization-law",
+   "title": "국가법령정보센터 · 경찰청과 그 소속기관 직제",
+   "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=002215",
+   "kind": "official",
+   "datedOn": "2026-10-01"
+  },
+  {
+   "id": "police-investigation-bureau-law",
+   "title": "국가법령정보센터 · 경찰법 제16조 국가수사본부장",
+   "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1035087643",
+   "kind": "official",
+   "datedOn": "2026-10-02"
+  },
+  {
+   "id": "police-chief-start",
+   "title": "YTN · 김종철 경찰청장 임기 11월 21일 시작",
+   "url": "https://www.ytn.co.kr/_ln/0103_202611230336440145_001",
+   "kind": "article",
+   "datedOn": "2026-11-23"
+  },
+  {
+   "id": "police-chief-career",
+   "title": "행정안전부 · 김종철 경찰청장 후보자 임명 제청 브리핑",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=156788525",
+   "kind": "official",
+   "datedOn": "2026-11-06"
+  },
+  {
+   "id": "police-investigation-bureau-start",
+   "title": "경찰청 · 제4대 국가수사본부장 홍석기 취임",
+   "url": "https://www.police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1002&q_bbscttSn=20260706085116634",
+   "kind": "official",
+   "datedOn": "2026-07-02"
+  },
+  {
+   "id": "police-investigation-bureau-november",
+   "title": "MBC · 홍석기 국가수사본부장 정례 기자간담회",
+   "url": "https://imnews.imbc.com/news/2026/society/article/6867850_36918.html",
+   "kind": "article",
+   "datedOn": "2026-11-23"
+  },
+  {
+   "id": "police-investigation-bureau-inauguration-date",
+   "title": "연세대학교 경영대학 · 홍석기 국가수사본부장 7월 3일 취임 확인",
+   "url": "https://ysbnews.yonsei.ac.kr/ysb/news/now-ysb.do?article.offset=0&articleLimit=12&articleNo=54653&mode=view",
+   "kind": "official",
+   "datedOn": "2026-07-10"
+  },
+  {
+   "id": "seoul-police-chief-appointments",
+   "title": "연합뉴스 · 고범석 서울특별시경찰청장 인사",
+   "url": "https://www.yna.co.kr/view/AKR20260901198300004",
+   "kind": "article",
+   "datedOn": "2026-09-01"
+  },
+  {
+   "id": "seoul-police-chief-december",
+   "title": "연합뉴스 · 고범석 서울경찰청장 12월 업무 확인",
+   "url": "https://www.yna.co.kr/view/AKR20261210198600004",
+   "kind": "article",
+   "datedOn": "2026-12-11"
+  },
+  {
+   "id": "prosecution-october-appointments",
+   "title": "연합뉴스 · 공소청 출범에 따른 10월 2일자 검사 인사",
+   "url": "https://www.yna.co.kr/view/AKR20260929149952004",
+   "kind": "article",
+   "datedOn": "2026-09-29"
+  },
+  {
+   "id": "prosecution-october-appointments-official",
+   "title": "법무부 · 공소청 출범에 따른 검사 인사",
+   "url": "https://www.moj.go.kr/bbs/moj/182/610855/artclView.do",
+   "kind": "official",
+   "datedOn": "2026-09-29"
+  },
+  {
+   "id": "seoul-central-prosecution-chief-profile",
+   "title": "서울중앙지방공소청 · 역대 지방청장과 재임 기간",
+   "url": "https://www.spo.go.kr/site/seoul/ex/general/General_List.do",
+   "kind": "official",
+   "datedOn": "2026-12-14"
   }
  ]
 }

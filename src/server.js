@@ -20,6 +20,7 @@ const staticFiles = new Map([
   ['/src/update-check.js', { path: './update-check.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/agency-guides.js', { path: './agency-guides.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/people-api.js', { path: './people-api.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/research-desk.js', { path: './research-desk.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/editing-record.js', { path: './editing-record.js', type: 'text/javascript; charset=utf-8' }]
