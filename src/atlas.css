@@ -293,3 +293,8 @@ dialog::backdrop { background: #152e3bb0; }
   .roster-party-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .7mm 3mm; font-size: 7.3pt; print-color-adjust: exact; }
   .roster-party-legend li { border-left: 2.3mm solid var(--party-color); padding-left: .75mm; white-space: nowrap; }
 }
+.regional-agencies { margin-block: 1.25rem; }
+.regional-agency { margin-block: .45rem; padding: .55rem .7rem; border: 1px solid #bedbd3; border-radius: 8px; }
+.regional-agency > summary { font-weight: 650; cursor: pointer; }
+.regional-agency .regional-agency { margin-inline-start: .35rem; }
+.regional-agency-source { display: flex; flex-wrap: wrap; gap: .35rem .8rem; margin-block: .5rem; }

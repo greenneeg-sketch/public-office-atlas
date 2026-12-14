@@ -37,6 +37,7 @@ function catalogPhoto(person, baseUrl) {
   if (!photo) return null;
   return {
     imageUrl: photo.asset ? new URL(photo.asset, baseUrl).href : photo.url,
+    ...(photo.crop ? { crop: photo.crop } : {}),
     originalUrl: photo.url,
     credit: photo.credit,
     license: { label: photo.rights, url: photo.licenseUrl },

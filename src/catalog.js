@@ -1,3 +1,8 @@
+export function portraitViewBox(crop) {
+  if (!Array.isArray(crop) || crop.length !== 4 || !crop.every(value => Number.isInteger(value) && value >= 0 && value < 100)) return '';
+  return `inset(${crop.map(value => value + '%').join(' ')})`;
+}
+
 export function isDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value);

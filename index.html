@@ -230,8 +230,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
-import { assemblyPhoto, createPeopleApi } from './src/people-api.js?v=appointments';
-import { officeholdersOn } from './src/catalog.js?v=appointments';
+import { assemblyPhoto, createPeopleApi } from './src/people-api.js?v=regional-agencies';
+import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=regional-agencies';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
@@ -1871,10 +1871,15 @@ const roleMatches = (role, query) => [role.title, ...(role.aliases ?? [])]
 const exactRole = (person, query) => person.roles.find(role =>
   [role.title, ...(role.aliases ?? [])].some(label => compactLabel(label) === compactLabel(query)));
 
+function portraitStyle(photo) {
+  const crop = portraitViewBox(photo?.crop);
+  return crop ? ` style="object-view-box:${crop}"` : '';
+}
+
 function personCard(p, sub, role = null) {
   const roleIndex = role ? p.roles.indexOf(role) : -1;
   return `<button class="person" data-person="${esc(p.id)}" data-role-index="${roleIndex}">
-    ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="">` : '<img alt="">'}
+    ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt=""${portraitStyle(p.photo)}>` : '<img alt="">'}
     <b>${esc(p.name)}</b><span>${esc(sub)}</span></button>`;
 }
 panel.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePanel(); });
@@ -1909,7 +1914,7 @@ function showPerson(id, roleIndex) {
   });
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
     <div class="detail">
-      ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진">` : ''}
+      ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진"${portraitStyle(p.photo)}>` : ''}
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
       <dl>
         ${p.bio?.bornOn ? `<dt>생년월일</dt><dd>${esc(p.bio.bornOn)}${ageOf(p.bio.bornOn)}</dd>` : ''}
@@ -2114,7 +2119,7 @@ function executiveChart() {
     }).join('');
   }
   function organizationRows(org, parentId) {
-    const children = catalog.organizations.filter(child => child.parentId === org.id && org.id !== rootId)
+    const children = catalog.organizations.filter(child => child.parentId === org.id && org.id !== rootId && !child.regionalScope)
       .map(child => {
         const roles = organizationRows(child, null);
         const guide = agencyGuides[child.id];
@@ -2490,8 +2495,18 @@ function showSearch() {
   const q = document.querySelector('#search-q').value.trim();
   if (!q) return;
   const { data, meta } = atlas.search(searchOpts({ q, limit: 24 }));
-  const guideLinks = q.length < 2 ? '' : Object.values(agencyGuides).filter(guide => matchAgencySections(guide, q).length)
-    .map(guide => `<a class="directory-link" href="./classic.html?${esc(new URLSearchParams({ scope: guide.scope, q }))}">${esc(guide.name)} 조직·업무</a>`).join(' ');
+  const normalizeAgencyName = value => value.normalize('NFKC').replace(/\s+/gu, '').toLowerCase();
+  const key = normalizeAgencyName(q);
+  const regionalMatches = key.length < 2 ? [] : catalog.organizations.filter(org => org.regionalScope
+    && (!selectedDate || !org.structureFrom || org.structureFrom <= selectedDate)
+    && [org.name, ...(org.aliases ?? [])].some(name => normalizeAgencyName(name).includes(key)));
+  const guideLinks = key.length < 2 ? '' : Object.values(agencyGuides)
+    .filter(guide => matchAgencySections(guide, q).length || regionalMatches.some(org => org.regionalScope === guide.scope))
+    .map(guide => {
+      const params = new URLSearchParams({ scope: guide.scope, q });
+      if (selectedDate) params.set('date', selectedDate);
+      return `<a class="directory-link" href="./classic.html?${esc(params)}">${esc(guide.name)} 조직·업무</a>`;
+    }).join(' ');
   const resultLabel = !data.length && guideLinks ? '조직 검색 결과' : `검색 결과 ${meta.total}명`;
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>“${esc(q)}” ${resultLabel}</h2>
     ${data.length ? `<div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>` : ''}

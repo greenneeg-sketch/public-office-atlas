@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>인물·조직도 | 공직 인물 지도</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./src/atlas.css?v=agency-guides">
+  <link rel="stylesheet" href="./src/atlas.css?v=regional-agencies">
   <link rel="stylesheet" href="./src/update-check.css">
   <script type="module" src="./src/update-check.js"></script>
 </head>
@@ -125,7 +125,7 @@
   <article id="print-roster" aria-labelledby="print-roster-title"></article>
   <script type="module">
     import { agencyGuides, matchAgencySections } from "./src/agency-guides.js";
-    import { isDate, latestOfficeDate, officeholdersOn } from "./src/catalog.js?v=appointments";
+    import { isDate, latestOfficeDate, officeholdersOn, portraitViewBox } from "./src/catalog.js?v=regional-agencies";
     import { assemblyPhoto, createPeopleApi } from "./src/people-api.js?v=appointments";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
     import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=assembly-map-print";
@@ -200,6 +200,8 @@
     function image(photo, name, size, parent) {
       const img = element('img', '', parent);
       img.src = photo.asset ?? photo.url;
+      const crop = portraitViewBox(photo.crop);
+      if (crop) img.style.setProperty('object-view-box', crop);
       img.alt = name + ' 인물 사진';
       img.width = size;
       img.height = size;
@@ -389,6 +391,9 @@
       }
       const photoSources = person.photo ? [person.photo.source].filter(Boolean) : member ? memberPhotoSources(member, assemblyRoster) : [];
       evidence('사진 출처', photoSources);
+      if (organization.regionalScope && person.photo?.url) {
+        element('a', '원본 사진 열기', profile, 'org-link').href = person.photo.url;
+      }
       if (person.photo?.rights) {
         const rights = element('p', '', profile, 'muted');
         if (person.photo.licenseUrl) {
@@ -647,11 +652,14 @@
 
       function organizationCard(org, level, parents = []) {
         if (org.structureFrom && directory.date < org.structureFrom) return;
+        if (org.regionalScope && !query && scope !== org.regionalScope) return;
         const isCommitteeGroup = org.kind === 'committee-group';
-        const body = element(isCommitteeGroup ? 'details' : level === 2 ? 'article' : 'section');
-        if (isCommitteeGroup) body.open = Boolean(query);
+        const collapsible = isCommitteeGroup || org.regionalScope;
+        const body = element(collapsible ? 'details' : level === 2 ? 'article' : 'section');
+        if (collapsible) body.open = Boolean(query);
+        if (org.regionalScope) body.classList.add('regional-agency');
         if (level === 2) body.classList.add('org-panel');
-        element(isCommitteeGroup ? 'summary' : 'h' + Math.min(level + 1, 6), org.name, body);
+        element(collapsible ? 'summary' : 'h' + Math.min(level + 1, 6), org.name, body);
         const orgNames = [...parents, org.name, ...(org.aliases ?? [])];
         const guide = agencyGuides[org.id];
         if (guide) orgNames.push(...guide.aliases);
@@ -663,19 +671,37 @@
           if (isCommitteeGroup) element('p', '현재 위원장입니다. 이름이나 사진을 누르면 재임 기간과 근거를 볼 수 있습니다.', body, 'muted');
           body.append(offices);
         }
-        const children = directory.organizations.filter(row => row.parentId === org.id)
-          .map(child => organizationCard(child, level + 1, orgNames)).filter(Boolean);
-        if (children.length && (org.kind === 'world-group' || org.id === 'executive')) {
-          const className = org.id === 'executive' ? 'ministry-cards' : 'world-countries';
-          element('div', '', body, className).append(...children);
-        } else {
-          body.append(...children);
+        const matchesOrganization = matches(...orgNames);
+        if (org.website && (matchesOrganization || offices.children.length)) {
+          const facts = element('p', '', body, 'regional-agency-source');
+          if (org.address) element('span', org.address, facts);
+          const website = element('a', '공식 누리집', facts, 'org-link');
+          website.href = org.website;
+          website.dataset.organizationSource = '';
         }
         if (guide && (scope === guide.scope || (query && (!rootIds || scope === 'executive')))) {
           const sections = matchAgencySections(guide, query);
           if (sections.length) addAgencyGuide(body, guide, sections, level);
         }
-        if (body.children.length > 1 || matches(...orgNames)) {
+        const children = directory.organizations.filter(row => row.parentId === org.id)
+          .map(child => organizationCard(child, level + 1, orgNames)).filter(Boolean);
+        if (children.length && (org.kind === 'world-group' || org.id === 'executive')) {
+          const className = org.id === 'executive' ? 'ministry-cards' : 'world-countries';
+          element('div', '', body, className).append(...children);
+        } else if (guide && children.some(child => child.classList.contains('regional-agency'))) {
+          body.append(...children.filter(child => !child.classList.contains('regional-agency')));
+          const region = element('div', '', body, 'regional-agencies');
+          element('h' + Math.min(level + 2, 6), guide.scope === 'police' ? '전국 시·도경찰청' : '전국 광역·지방공소청과 지청', region);
+          const link = element('a', '공식 전국 관서 목록', region, 'org-link');
+          link.href = guide.scope === 'police'
+            ? 'https://minwon24.police.go.kr/custServiceCenter/hmpgGdMapInfo.do'
+            : 'https://www.spo.go.kr/site/spo/ex/announce/spoSearchList.do';
+          link.dataset.organizationSource = '';
+          region.append(...children.filter(child => child.classList.contains('regional-agency')));
+        } else {
+          body.append(...children);
+        }
+        if (body.children.length > 1 || matchesOrganization) {
           if (org.id === 'legislature') {
             const links = element('p', '', body, 'muted');
             element('a', '국회의원 공식 명부', links, 'org-link').href = 'https://www.assembly.go.kr/portal/cnts/cntsCont/dataA.do?cntsDivCd=NAAS&menuNo=600137&tabIdx=1';
@@ -698,7 +724,7 @@
       }
       const memberCount = rootIds && !assemblyOnly && !partyOnly ? 0
         : assemblyDirectory.update({ query, date: directory.date, latest: directory.latest, assemblyOnly });
-      const hasOffice = Boolean(chart.querySelector('.person, [data-office-source], .agency-guide'));
+      const hasOffice = Boolean(chart.querySelector('.person, [data-office-source], [data-organization-source], .agency-guide'));
       chart.hidden = !hasOffice && !assemblyOnly;
       if (!hasOffice && !memberCount && !assemblyOnly && !partyOnly) {
         if (query) showEmpty('검색 결과가 없습니다.', '이름이나 직책을 다르게 입력해 보세요.', '검색어 지우기', 'query');
