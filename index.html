@@ -18,9 +18,6 @@
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 0; color: #4d6266; font-size: 14px; }
   header a { color: #075f52; font-weight: 600; }
-  .directory-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
-    border: 1px solid #91b9ac; border-radius: .55rem; background: #f4faf7; text-decoration: none; }
-  .directory-link:hover { background: #e3f2ec; }
   .bridge-guide { margin: 12px 0; padding: 0; list-style: none; }
   .bridge-guide li { display: grid; grid-template-columns: 10px minmax(0, 130px) 1fr; align-items: center;
     gap: 8px; padding: 8px 0; border-bottom: 1px solid #d9e7e2; font-size: 13px; }
@@ -57,16 +54,13 @@
     #panel { --panel-bottom: 10px; top: auto; bottom: var(--panel-bottom); left: 10px; right: 10px; width: auto; }
     header h1 { font-size: 18px; } header p { display: none; }
     header { padding: 8px 10px; gap: 6px 8px; }
-    header .bldg-btn { min-height: 44px; font-size: 12px; padding: 4px 10px; }
+    .bldg-btn { font-size: 12px; padding: 4px 10px; }
     #search-q { min-width: 105px !important; }
     .card { background: rgba(255,255,255,.97); }
     #hint { white-space: normal; text-align: center; width: max-content; }
     body.panel-open #hint { display: none; }
-    #building-buttons { order: 2; flex: 1 1 100%; flex-wrap: nowrap !important; overflow-x: auto;
-      min-width: 0; padding: 2px 2px 4px; }
-    #building-buttons > button { flex: none; }
-    #search { order: 3; flex: 1 1 100%; flex-wrap: nowrap !important; min-width: 0; }
-    #search-q { flex: 1; min-height: 44px; width: 0; }
+    #building-buttons { flex-wrap: nowrap !important; overflow-x: auto; max-width: 100vw; padding-bottom: 2px; }
+    header form { flex: 1; } #search-q { flex: 1; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
@@ -162,21 +156,12 @@
   .people .person:nth-child(4) { animation-delay: 75ms; } .people .person:nth-child(5) { animation-delay: 90ms; }
   .people .person:nth-child(6) { animation-delay: 105ms; } .people .person:nth-child(n+7) { animation-delay: 120ms; }
   @keyframes person-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
-  .assembly-map-print { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; }
-  .assembly-map-print button { min-height: 44px; padding: 6px 12px; font-weight: 700; }
-  .assembly-map-print p { margin: 0; color: #4d6266; font-size: 13px; }
-  #print-roster { display: none; }
-  @media print {
-    html, body[data-print-roster] { height: auto; overflow: visible; }
-    #print-roster .roster-sheet-header { position: static; padding: 0 0 1.35mm; background: none; }
-  }
   @media (prefers-reduced-motion: reduce) {
     #panel { transition: opacity 200ms ease; transform: none; }
     .people .person { animation: none; }
     .bldg-btn:active, .person:active, .tile:active { transform: none; }
   }
 </style>
-<link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -186,7 +171,7 @@
 <header>
   <h1>공직 인물 지도</h1>
   <p>건물을 클릭해 보세요</p>
-  <a class="directory-link" href="./classic.html">인물·조직도</a>
+  <a href="./classic.html">인물·조직도</a>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
   <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
     <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
@@ -197,18 +182,15 @@
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다</p>
 <main id="panel"></main>
-<article id="print-roster" aria-labelledby="print-roster-title"></article>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
-import { assemblyPhoto, createPeopleApi } from './src/people-api.js?v=bio1';
+import { createPeopleApi } from './src/people-api.js?v=bio1';
 import { officeholdersOn } from './src/catalog.js?v=executive-directory';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
-import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
-import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -224,7 +206,7 @@ const BUILDINGS = [
     sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] },
   { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, org: '미국 행정부',
     roles: [{ id: 'donald-trump', label: '대통령' }, { id: 'jd-vance', label: '부통령' }] },
-  { id: 'nkcabinet', name: '내각종합청사', sub: '북한 내각', x: -18.2, z: -5.2, labelHeight: 3.05, focusHeight: 1.1,
+  { id: 'nkcabinet', name: '내각종합청사', sub: '북한 내각', x: -18.2, z: -5.2, labelHeight: 4.4, focusHeight: 1.6,
     org: '북한 내각', roles: ['내각 총리', '제1부총리'] }
 ];
 const US_DEPARTMENTS = [
@@ -237,9 +219,7 @@ const US_DEPARTMENTS = [
   ['education', '교육부', 'www.ed.gov'], ['veterans', '보훈부', 'www.va.gov'],
   ['homeland', '국토안보부', 'www.dhs.gov']
 ];
-const assemblyBuilding = BUILDINGS.find(building => building.id === 'assembly');
-const cabinetBuilding = BUILDINGS.find(building => building.id === 'nkcabinet');
-const blueHouseBuilding = BUILDINGS.find(building => building.id === 'bluehouse');
+const domesticBuildings = BUILDINGS.filter(building => building.id !== 'whitehouse');
 const REGIONS = [ // [이름, 열, 행]
   ['강원', 3, 0], ['인천', 0, 1], ['서울', 1, 1], ['경기', 2, 1],
   ['충남', 1, 2], ['충북', 2, 2], ['경북', 3, 2], ['세종', 1, 3], ['대전', 2, 3], ['대구', 3, 3],
@@ -281,8 +261,8 @@ controls.target.set(-1, .8, 0);
 controls.minDistance = 5; controls.maxDistance = 55;
 controls.maxPolarAngle = Math.PI * .46; controls.minPolarAngle = Math.PI * .08;
 let fly = null;
-function flyTo(target, distance, polar = .9, direction = null) {
-  const dir = (direction?.clone() ?? camera.position.clone().sub(controls.target)).normalize();
+function flyTo(target, distance, polar = .9) {
+  const dir = camera.position.clone().sub(controls.target).normalize();
   dir.y = Math.max(dir.y, Math.cos(polar)); dir.normalize();
   fly = { fromT: controls.target.clone(), toT: target.clone(),
     fromP: camera.position.clone(), toP: target.clone().add(dir.multiplyScalar(distance)), t: 0 };
@@ -833,11 +813,7 @@ function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 
     [mat(trim), mat(trim), mat(trim), mat(trim),
      new THREE.MeshStandardMaterial({ map: sign, roughness: .8 }), mat(trim)]);
   board.position.set(0, 4.0, .55); group.add(board);
-  // Keep the model's baseline size independent of the outer UFO animation scale.
-  group.scale.setScalar(.6);
-  const anchor = new THREE.Group();
-  anchor.add(group);
-  return anchor;
+  return group;
 }
 
 const builders = {
@@ -910,30 +886,6 @@ function riverBanks(x) {
   }
   return [Math.min(...crossings), Math.max(...crossings)];
 }
-
-// A repeatable field of short strokes follows the two river banks.
-const ripples = [];
-const waveSample = n => {
-  const sample = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
-  return sample - Math.floor(sample);
-};
-for (let i = 0; i < 108; i++) {
-  const x = -25.5 + i * .47;
-  const length = .22 + waveSample(i + 201) * .66;
-  const lane = .13 + waveSample(i + 1) * .74;
-  const point = offset => {
-    const [near, far] = riverBanks(x + offset);
-    return [x + offset, .027, THREE.MathUtils.lerp(near, far, lane)];
-  };
-  ripples.push(...point(0), ...point(length));
-}
-const rippleGeometry = new THREE.BufferGeometry();
-rippleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(ripples, 3));
-const rippleMaterial = new THREE.LineBasicMaterial({
-  color: 0xc5eaf1, transparent: true, opacity: .3, depthWrite: false
-});
-scene.add(new THREE.LineSegments(rippleGeometry, rippleMaterial));
-
 const bridges = hangangBridges.map(spec => {
   const bridge = createHangangBridge(spec, ...riverBanks(spec.x));
   scene.add(bridge.group);
@@ -961,11 +913,9 @@ for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-15, 8, 3.6], [14, 9, 3.2
   hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; scene.add(hill);
 }
 const pickables = [], labels = [];
-renderer.localClippingEnabled = true;
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
-  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? .35 : b.id === 'supreme' ? -.3 : .12;
-  if (b === assemblyBuilding) b.halves = createAssemblyHalves(g);
+  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? .35 : b.id === 'supreme' ? -.3 : .12; g.userData.building = b;
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
   plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; scene.add(plaza, g);
@@ -1023,16 +973,6 @@ const ufo = new THREE.Group();
 }
 ufo.visible = false; ufo.scale.setScalar(1.19); scene.add(ufo);
 let ufoFlight = null, nextUfoAt = 5 + Math.random() * 8;
-function startUfo(t) {
-  if (ufoFlight || !cabinetBuilding.group.visible) return;
-  const { x, z } = cabinetBuilding;
-  ufoFlight = {
-    start: t, phase: 'approach',
-    from: new THREE.Vector3(x - 8, 5.4, z - 3),
-    hover: new THREE.Vector3(x, 6.1, z)
-  };
-  ufo.visible = true;
-}
 function updateUfo(t) {
   for (let i = debris.length - 1; i >= 0; i--) {
     const d = debris[i], age = t - d.born;
@@ -1041,13 +981,16 @@ function updateUfo(t) {
     d.piece.rotation.x += d.piece.userData.spin * .016;
     d.piece.rotation.z += d.piece.userData.spin * .013;
     if (d.piece.position.y < .12) { d.piece.position.y = .12; d.piece.userData.v.set(0, 0, 0); }
-    if (age > 5) {
-      scene.remove(d.piece);
-      d.piece.geometry.dispose(); d.piece.material.dispose();
-      debris.splice(i, 1);
-    }
+    if (age > 5) { scene.remove(d.piece); debris.splice(i, 1); }
   }
-  if (t > nextUfoAt && !kaijuEvent && !robotEvent && !blueDragon.active && !reducedMotion.matches) startUfo(t);
+  if (!ufoFlight && t > nextUfoAt && !kaijuEvent && !dragonEvent && !jediEvent) {
+    const target = Math.random() < .55 ? BUILDINGS.find(b => b.id === 'assembly')
+      : domesticBuildings[Math.floor(Math.random() * domesticBuildings.length)];
+    ufoFlight = { start: t, phase: 'approach', target,
+      from: new THREE.Vector3(-24, 5.4, target.z - 3),
+      hover: new THREE.Vector3(target.x, 6.1, target.z) };
+    ufo.visible = true;
+  }
   if (!ufoFlight) return;
   const f = ufoFlight, beam = ufo.getObjectByName('beam');
   const ease = k => 1 - Math.pow(1 - k, 3);
@@ -1065,13 +1008,21 @@ function updateUfo(t) {
     beam.scale.set(.35 + grow * 2.6, .35 + grow * 2.2, .35 + grow * 2.6);
     beam.position.y = -.3 - beam.scale.y * 1.3;   // 빔 윗끝을 본체 밑에 고정
     beam.material.opacity = .14 + grow * .34;
-    const g = cabinetBuilding.group;
+    const g = f.target.group;
     if (g.visible) {
-      g.position.x = cabinetBuilding.x + Math.sin(t * 34) * .05 * k;
+      g.position.x = f.target.x + Math.sin(t * 34) * .05 * k;
       g.scale.y = 1 - k * .25;
     }
-    if (k >= 1) {
-      destroyCabinet(t);
+    if (k >= 1 && !f.destroyed) {
+      f.destroyed = true;
+      if (f.target.id === 'assembly') {
+        // 국회의사당이 부서지면 그 안에서 로봇 등장
+        destroyBuilding(f.target, 11000);
+        robot.visible = true;
+        robot.position.set(f.target.x, -3.4, f.target.z);
+        robot.rotation.set(0, .5, 0);
+        robotEvent = { start: t };
+      } else destroyBuilding(f.target);
       f.phase = 'leave'; f.start = t;
     }
   } else {
@@ -1175,13 +1126,13 @@ const kaiju = new THREE.Group();
   kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
 kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
-let robotEvent = null, nextRobotAt = 9;
+let robotEvent = null;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
-function destroyCabinet(t) {
-  const g = cabinetBuilding.group;
-  g.visible = false; g.scale.setScalar(1); g.position.x = cabinetBuilding.x;
-  burstDebris(cabinetBuilding.x, cabinetBuilding.z, t);
+function destroyBuilding(target, delay = 4200) {
+  const g = target.group;
+  g.visible = false; g.scale.setScalar(1); g.position.x = target.x;
+  burstDebris(target.x, target.z);
   setTimeout(() => {
     g.visible = true; g.scale.setScalar(.2);
     const t0 = performance.now();
@@ -1192,7 +1143,7 @@ function destroyCabinet(t) {
       if (kk < 1) requestAnimationFrame(growBack); else g.scale.setScalar(1);
     };
     growBack();
-  }, 4200);
+  }, delay);
 }
 function startKaiju(time) {
   resetHangangBridges(bridges);
@@ -1220,7 +1171,7 @@ function finishKaiju(time) {
   }
 }
 function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !blueDragon.active && !reducedMotion.matches) startKaiju(t);
+  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !dragonEvent && !jediEvent && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
@@ -1335,58 +1286,47 @@ const robot = new THREE.Group();
   }
   robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
-const assemblyHangar = new THREE.Group();
-assemblyHangar.position.copy(assemblyBuilding.group.position);
-assemblyHangar.quaternion.copy(assemblyBuilding.group.quaternion);
-const assemblyDock = box(1.82, .28, 4.25, 0x657f7b, 0, .16, .74);
-assemblyDock.visible = false;
-assemblyDock.receiveShadow = true;
-assemblyHangar.add(assemblyDock);
-scene.add(assemblyHangar);
-robot.visible = false;
-
-function createAssemblyHalves(model) {
-  return [-1, 1].map(side => {
-    const group = model.clone(true);
-    const plane = new THREE.Plane();
-    const clippedMaterials = new Map();
-    group.traverse(mesh => {
-      if (!mesh.isMesh) return;
-      if (!clippedMaterials.has(mesh.material)) {
-        const material = mesh.material.clone();
-        material.clippingPlanes = [plane];
-        material.clipShadows = true;
-        clippedMaterials.set(mesh.material, material);
-      }
-      mesh.material = clippedMaterials.get(mesh.material);
-      mesh.castShadow = mesh.receiveShadow = true;
+robot.visible = false; robot.scale.setScalar(.8); scene.add(robot);
+// 국회의사당 좌/우 반쪽 (클리핑 평면)
+renderer.localClippingEnabled = true;
+let assemblyHalves = null;
+function splitAssembly() {
+  const target = BUILDINGS.find(b => b.id === 'assembly');
+  if (!assemblyHalves) {
+    assemblyHalves = [-1, 1].map(side => {
+      const clone = target.group.clone(true);
+      const plane = new THREE.Plane(new THREE.Vector3(-side, 0, 0), 0);
+      clone.traverse(o => {
+        if (o.isMesh) {
+          o.material = o.material.clone();
+          o.material.clippingPlanes = [plane];
+          o.material.clipShadows = true;
+        }
+      });
+      clone.userData.plane = plane; clone.userData.side = side;
+      scene.add(clone); return clone;
     });
-    group.visible = false;
-    scene.add(group);
-    return { group, plane, side };
-  });
-}
-
-const assemblySplitAxis = new THREE.Vector3();
-const assemblyClipNormal = new THREE.Vector3();
-function setAssemblyOpening(distance) {
-  const model = assemblyBuilding.group;
-  assemblyHangar.position.copy(model.position);
-  assemblySplitAxis.set(1, 0, 0).applyQuaternion(model.quaternion);
-  model.visible = distance === 0;
-  assemblyDock.visible = distance > 0;
-  assemblyDock.scale.x = Math.min(1, distance / .91);
-  for (const { group, plane, side } of assemblyBuilding.halves) {
-    group.visible = distance > 0;
-    group.position.copy(model.position).addScaledVector(assemblySplitAxis, side * distance);
-    assemblyClipNormal.copy(assemblySplitAxis).multiplyScalar(side);
-    plane.setFromNormalAndCoplanarPoint(assemblyClipNormal, group.position);
   }
+  const g = target.group;
+  for (const half of assemblyHalves) {
+    half.visible = true;
+    half.position.copy(g.position); half.rotation.copy(g.rotation);
+    half.scale.copy(g.scale);
+    // 월드 좌표 기준 분할면: 건물 중심 x
+    half.userData.plane.constant = half.userData.side * g.position.x;
+  }
+  g.visible = false;
+  return assemblyHalves;
+}
+function joinAssembly() {
+  const target = BUILDINGS.find(b => b.id === 'assembly');
+  if (assemblyHalves) for (const half of assemblyHalves) half.visible = false;
+  target.group.visible = true;
 }
 
 // 파편 효과
 const debris = [];
-function burstDebris(x, z, time) {
+function burstDebris(x, z) {
   for (let i = 0; i < 46; i++) {
     const piece = box(.12 + Math.random() * .24, .1 + Math.random() * .22, .12 + Math.random() * .24,
       [0xd8d2c2, 0x9fc6ba, 0x2a7d8c, 0xe9e2d2][i % 4], x, 1 + Math.random() * 2.6, z);
@@ -1394,7 +1334,7 @@ function burstDebris(x, z, time) {
       2.4 + Math.random() * 2.8, (Math.random() - .5) * 3.6);
     piece.userData.spin = (Math.random() - .5) * 9;
     piece.castShadow = true; scene.add(piece);
-    debris.push({ piece, born: time });
+    debris.push({ piece, born: performance.now() / 1000 });
   }
 }
 // 질감 텍스처 (비늘·금속 패널)
@@ -1457,115 +1397,175 @@ function noiseTexture(base, fleck, n = 2600, size = 256) {
 }
 
 
-// The full-size robot sits in a bay below the hall until the two halves open.
-const robotBounds = new THREE.Box3().setFromObject(robot);
-const robotSize = robotBounds.getSize(new THREE.Vector3());
-const robotCenter = robotBounds.getCenter(new THREE.Vector3());
-const robotScale = 2.51 / robotSize.y;
-robot.scale.setScalar(robotScale);
-const robotDeck = new THREE.Vector3(-robotCenter.x * robotScale, .32 - robotBounds.min.y * robotScale,
-  -.15 - robotCenter.z * robotScale);
-const robotHome = robotDeck.clone();
-robotHome.y -= robotSize.y * robotScale + .45;
-robot.position.copy(robotHome);
-assemblyHangar.add(robot);
-const robotArms = ['rarmL', 'rarmR'].map(name => robot.getObjectByName(name));
-const robotLegs = ['rlegL', 'rlegR'].map(name => robot.getObjectByName(name));
-const exhaustCone = new THREE.ConeGeometry(1, 1, 14, 1, true);
-const exhaustJets = robotLegs.map((leg, index) => {
-  const group = new THREE.Group();
-  group.position.set(0, -2.4, .2);
-  const flames = [0xff5a18, 0xffb137, 0xfff1ba].map(color => {
-    const mesh = new THREE.Mesh(exhaustCone, new THREE.MeshBasicMaterial({
-      color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
-    }));
-    mesh.rotation.z = Math.PI;
-    group.add(mesh);
-    return mesh;
-  });
-  const sparkGeometry = new THREE.BufferGeometry();
-  const sparks = new Float32Array(12 * 6);
-  sparkGeometry.setAttribute('position', new THREE.BufferAttribute(sparks, 3).setUsage(THREE.DynamicDrawUsage));
-  const sparkLines = new THREE.LineSegments(sparkGeometry, new THREE.LineBasicMaterial({
-    color: 0xff9a36, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-  }));
-  sparkLines.frustumCulled = false;
-  group.add(sparkLines);
-  leg.add(group);
-  group.visible = false;
-  return { group, flames, sparks, sparkLines, index };
-});
-
-function updateRobotExhaust(time, throttle) {
-  for (const { group, flames, sparks, sparkLines, index } of exhaustJets) {
-    group.visible = throttle > .01;
-    if (!group.visible) continue;
-    const flicker = .9 + .1 * Math.sin(time * 54 + index * 3);
-    const length = (.6 + 1.95 * throttle) * flicker;
-    for (const [i, flame] of flames.entries()) {
-      const taper = [1, .72, .4][i];
-      flame.scale.set(.33 * taper, length * taper, .33 * taper);
-      flame.position.y = -length * taper * .5;
-      flame.material.opacity = [.42, .64, .9][i] * throttle;
-    }
-    for (let i = 0; i < 12; i++) {
-      const age = (time * 2.65 + i * .381 + index * .28) % 1;
-      const angle = i * 2.39996;
-      const spread = .15 + age * .42;
-      const x = Math.cos(angle) * spread, z = Math.sin(angle) * spread;
-      const y = -age * length * 1.75;
-      sparks.set([x * .88, y + .17, z * .88, x, y, z], i * 6);
-    }
-    sparkLines.geometry.attributes.position.needsUpdate = true;
-    sparkLines.material.opacity = throttle * .72;
+function updateRobot(t) {
+  if (!robotEvent) return;
+  const k = (t - robotEvent.start) / 11;
+  const rarmR = robot.getObjectByName('rarmR'), rarmL = robot.getObjectByName('rarmL');
+  if (k < .22) {                                   // 잔해 속에서 솟아오름
+    const e = 1 - Math.pow(1 - k / .22, 3);
+    robot.position.y = -3.4 + e * 3.4;
+    rarmR.rotation.x = rarmL.rotation.x = -e * 2.6;
+  } else if (k < .72) {                            // 승리 포즈, 좌우 둘러보기
+    robot.position.y = Math.abs(Math.sin(t * 2.2)) * .14;
+    rarmR.rotation.x = -2.6 + Math.sin(t * 3) * .25;
+    rarmL.rotation.x = -2.6 - Math.sin(t * 3) * .25;
+    robot.rotation.y = .5 + Math.sin(t * .8) * .45;
+  } else if (k < 1) {                              // 다시 내려감 (건물 재건)
+    const e = (k - .72) / .28;
+    robot.position.y = -e * e * 3.4;
+    rarmR.rotation.x = rarmL.rotation.x = -2.6 * (1 - e);
+  } else {
+    robotEvent = null; robot.visible = false;
+    rarmR.rotation.x = rarmL.rotation.x = 0;
   }
 }
 
-function startRobot(t) {
-  if (!robotEvent) robotEvent = { start: t };
+// 청룡: 청와대 뒤 산 너머에서 나타나 한 바퀴 돌고 사라짐
+const dragon = new THREE.Group();
+{
+  const teal = new THREE.MeshStandardMaterial({ color: 0x1f7a6d, roughness: .6, flatShading: true });
+  const belly = new THREE.MeshStandardMaterial({ color: 0xf2d492, roughness: .8 });
+  for (let i = 0; i < 14; i++) {                       // 몸통 마디
+    const seg = new THREE.Mesh(new THREE.SphereGeometry(.42 - i * .018, 10, 8), teal);
+    seg.position.set(-i * .55, Math.sin(i * .9) * .22, 0);
+    seg.scale.set(1.25, .9, .9); seg.name = 'dseg' + i; dragon.add(seg);
+    const fin = new THREE.Mesh(new THREE.ConeGeometry(.16, .42, 4), belly);
+    fin.position.set(-i * .55, .42 + Math.sin(i * .9) * .22, 0); fin.name = 'dfin' + i; dragon.add(fin);
+  }
+  const head = new THREE.Group(); head.name = 'dhead';
+  const skull = new THREE.Mesh(new THREE.BoxGeometry(.95, .62, .66), teal); head.add(skull);
+  const snout = new THREE.Mesh(new THREE.BoxGeometry(.55, .34, .5), teal); snout.position.set(.65, -.08, 0); head.add(snout);
+  const jaw = new THREE.Mesh(new THREE.BoxGeometry(.5, .12, .44), belly); jaw.position.set(.62, -.34, 0); head.add(jaw);
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(.11, 8, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe9a8, emissiveIntensity: .7 }));
+    eye.position.set(.32, .2, s * .34); head.add(eye);
+    const horn = new THREE.Mesh(new THREE.ConeGeometry(.09, .8, 6), belly);
+    horn.position.set(-.35, .55, s * .24); horn.rotation.z = .7; head.add(horn);
+    const whisker = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.1, 5), belly);
+    whisker.position.set(.95, -.1, s * .45); whisker.rotation.z = 1.2; whisker.rotation.y = s * .5; head.add(whisker);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(.11, .09, .8, 7), teal);
+    leg.position.set(-.2, -.7, s * .4); leg.rotation.x = s * .5; head.add(leg);
+  }
+  head.position.set(.7, .15, 0); dragon.add(head);
+  const tailFin = new THREE.Mesh(new THREE.ConeGeometry(.4, 1.1, 4), belly);
+  tailFin.position.set(-8.1, .1, 0); tailFin.rotation.z = 1.4; dragon.add(tailFin);
+  dragon.traverse(o => { if (o.isMesh) o.castShadow = true; });
+}
+dragon.visible = false; scene.add(dragon);
+let dragonEvent = null, nextDragonAt = 8 + Math.random() * 8;
+function updateDragon(t) {
+  if (!dragonEvent && t > nextDragonAt && !ufoFlight && !kaijuEvent && !jediEvent && !reducedMotion.matches) {
+    dragonEvent = { start: t }; dragon.visible = true;
+  }
+  if (!dragonEvent) return;
+  const k = (t - dragonEvent.start) / 15;              // 15초: 등장→한 바퀴→퇴장
+  if (k >= 1) { dragonEvent = null; dragon.visible = false; nextDragonAt = t + 22 + Math.random() * 20; return; }
+  const cx = -8.5, cz = -6.5;                          // 청와대 중심
+  let x, y, z, heading;
+  if (k < .18) {                                       // 산 뒤에서 솟아오름
+    const e = k / .18, s = e * e * (3 - 2 * e);
+    x = cx - 4.5 + s * 0; z = cz - 8 + s * 8; y = 1 + s * 4.6; heading = Math.PI / 2;
+    dragon.position.set(cx - 4.5, y, z);
+    dragon.rotation.y = -Math.PI / 2 + s * Math.PI / 2;
+  } else if (k < .78) {                                // 청와대 위 한 바퀴
+    const a = Math.PI + (k - .18) / .6 * Math.PI * 2;
+    x = cx + Math.cos(a) * 4.5; z = cz + Math.sin(a) * 4.5;
+    y = 5.6 + Math.sin(t * 2.2) * .35;
+    dragon.position.set(x, y, z);
+    dragon.rotation.y = -a - Math.PI / 2;
+  } else {                                             // 산 뒤로 사라짐
+    const e = (k - .78) / .22, s = e * e * (3 - 2 * e);
+    dragon.position.set(cx - 4.5, 5.6 - s * 4.6, cz - s * 8);
+    dragon.rotation.y = Math.PI - s * Math.PI / 2;
+  }
+  for (let i = 0; i < 14; i++) {                       // 몸통 물결
+    const seg = dragon.getObjectByName('dseg' + i), fin = dragon.getObjectByName('dfin' + i);
+    const w = Math.sin(t * 5 - i * .9) * .22;
+    if (seg) seg.position.y = w;
+    if (fin) fin.position.y = .42 + w;
+  }
+  const head = dragon.getObjectByName('dhead');
+  if (head) head.rotation.z = Math.sin(t * 5) * .08;
 }
 
-function finishRobot(t) {
-  robot.position.copy(robotHome);
-  robot.rotation.set(0, 0, 0);
-  robot.visible = false;
-  updateRobotExhaust(t, 0);
-  for (const limb of [...robotArms, ...robotLegs]) limb.rotation.x = 0;
-  setAssemblyOpening(0);
-  robotEvent = null;
-  nextRobotAt = t + 20;
+// 백악관 옥상 광선검 대결: 금발 정장 남자 vs 초록 외계인
+function saberFigure({ skin, hair, suit, tie, saber, tall, chubby, alien }) {
+  const g = new THREE.Group();
+  const legL = box(.13, .42, .15, suit, -.11, .21, 0); legL.name = 'legL'; g.add(legL);
+  const legR = box(.13, .42, .15, suit, .11, .21, 0); legR.name = 'legR'; g.add(legR);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(chubby ? .3 : .2, chubby ? .34 : .22, .55, 12), mat(suit));
+  torso.position.y = .7; g.add(torso);
+  if (tie) { const t = box(.09, .42, .03, tie, 0, .72, chubby ? .32 : .22); g.add(t); }
+  const head = new THREE.Mesh(new THREE.SphereGeometry(alien ? .24 : .2, 14, 12), mat(skin));
+  head.position.y = 1.18; if (alien) head.scale.set(.85, 1.25, .9); g.add(head);
+  if (hair) { const h = new THREE.Mesh(new THREE.SphereGeometry(.21, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(hair));
+    h.position.y = 1.24; h.scale.set(1, .75, 1); g.add(h); }
+  if (alien) for (const s of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(.07, .34, 6), mat(skin));
+    ear.position.set(s * .26, 1.3, 0); ear.rotation.z = -s * 1.1; g.add(ear);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8),
+      new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x222222 }));
+    eye.position.set(s * .09, 1.22, .19); g.add(eye);
+  }
+  const arm = new THREE.Group(); arm.name = 'arm'; arm.position.set(.3, .92, 0);
+  const upper = box(.1, .4, .11, suit, 0, -.18, 0); arm.add(upper);
+  const hilt = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .16, 8), mat(0x555c61));
+  hilt.position.set(0, -.42, 0); arm.add(hilt);
+  const blade = new THREE.Mesh(new THREE.CylinderGeometry(.028, .028, .95, 8),
+    new THREE.MeshBasicMaterial({ color: saber }));
+  blade.position.set(0, -.95, 0); blade.name = 'blade'; arm.add(blade);
+  const glow = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .95, 8),
+    new THREE.MeshBasicMaterial({ color: saber, transparent: true, opacity: .3 }));
+  glow.position.copy(blade.position); arm.add(glow);
+  g.add(arm);
+  const armL = box(.1, .4, .11, suit, -.3, .72, 0); armL.name = 'armL'; g.add(armL);
+  g.scale.setScalar(tall);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+const jediMan = saberFigure({ skin: 0xf2c49b, hair: 0xf5d76e, suit: 0x232a3a, tie: 0xc8102e, saber: 0x4db2ff, tall: 1.05, chubby: true });
+const jediAlien = saberFigure({ skin: 0x58b368, suit: 0x6b5b45, saber: 0x51ff7a, tall: .82, alien: true });
+jediMan.visible = jediAlien.visible = false;
+scene.add(jediMan, jediAlien);
+let jediEvent = null, nextJediAt = 14 + Math.random() * 10;
+function updateJedi(t) {
+  if (!jediEvent && t > nextJediAt && !ufoFlight && !kaijuEvent && !dragonEvent && !reducedMotion.matches) {
+    jediEvent = { start: t }; jediMan.visible = jediAlien.visible = true;
+  }
+  if (!jediEvent) return;
+  const k = (t - jediEvent.start) / 13;                // 13초: 점프 등장→대결→퇴장
+  if (k >= 1) { jediEvent = null; jediMan.visible = jediAlien.visible = false;
+    nextJediAt = t + 24 + Math.random() * 20; return; }
+  const roofY = 2.42, roofZ = -6.5;
+  const place = (fig, side, phase) => {
+    const homeX = side * 1.15;
+    if (k < .14) {                                     // 뒤에서 옥상으로 점프
+      const e = k / .14;
+      fig.position.set(homeX, Math.sin(e * Math.PI) * 2.6 + e * roofY, roofZ - 2.6 + e * 2.6);
+      fig.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+    } else if (k < .86) {                              // 대결: 전진·후퇴 + 검 휘두르기
+      const duel = (k - .14) / .72;
+      const lunge = Math.sin(duel * Math.PI * 6 + phase) * .38;
+      fig.position.set(homeX - side * lunge, roofY + Math.abs(Math.sin(t * 6 + phase)) * .07, roofZ);
+      fig.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      const arm = fig.getObjectByName('arm');
+      arm.rotation.z = -2.2 + Math.sin(t * 7 + phase) * 1.15;
+      arm.rotation.x = Math.cos(t * 5.3 + phase) * .5;
+      fig.getObjectByName('armL').rotation.x = Math.sin(t * 6 + phase) * .6;
+    } else {                                           // 뒤로 점프해 퇴장
+      const e = (k - .86) / .14;
+      fig.position.set(homeX, roofY + Math.sin(e * Math.PI) * 2.4 - e * roofY, roofZ - e * 2.6);
+    }
+  };
+  place(jediMan, -1, 0);
+  place(jediAlien, 1, Math.PI);
 }
 
-function updateRobot(t) {
-  if (!robotEvent && t > nextRobotAt && !ufoFlight && !kaijuEvent && !blueDragon.active && !reducedMotion.matches) startRobot(t);
-  if (!robotEvent) return;
-  const elapsed = t - robotEvent.start;
-  const ease = (from, to) => THREE.MathUtils.smoothstep(elapsed, from, to);
-  const opening = 1.25 * ease(0, 1.75) * (1 - ease(4.95, 6.55));
-  const emergence = ease(.55, 2.72);
-  const launchStart = 3.25;
-  const launchEnd = 8.4;
-  const flight = THREE.MathUtils.clamp((elapsed - launchStart) / (launchEnd - launchStart), 0, 1);
-  const ascent = 39 * Math.pow(flight, 1.65);
-  const boost = ease(2.63, 3.46);
-  setAssemblyOpening(opening);
-  robot.visible = elapsed > .55;
-  robot.position.lerpVectors(robotHome, robotDeck, emergence);
-  robot.position.y += ascent;
-  robot.position.z += .55 * flight;
-  const airbornePose = ease(launchStart, 4.45);
-  robot.rotation.x = .08 * airbornePose;
-  for (const arm of robotArms) arm.rotation.x = .22 * airbornePose;
-  updateRobotExhaust(t, boost);
-  if (elapsed >= launchEnd) finishRobot(t);
-}
-
-const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
-  rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   for (const b of BUILDINGS) b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;
   if (fly) {
     fly.t = Math.min(1, fly.t + .022);
@@ -1574,18 +1574,16 @@ const clock = new THREE.Clock();
     camera.position.lerpVectors(fly.fromP, fly.toP, e);
     if (fly.t >= 1) fly = null;
   }
-  try { updateUfo(t); } catch (error) {
-    console.error(error);
-    ufoFlight = null; ufo.visible = false; nextUfoAt = t + 16;
-    cabinetBuilding.group.position.x = cabinetBuilding.x;
-    cabinetBuilding.group.scale.setScalar(1);
-  }
-  try { updateRobot(t); } catch (error) { console.error(error); finishRobot(t); }
+  try { updateUfo(t); } catch (e) { ufoFlight = null; ufo.visible = false; }
+  try { updateRobot(t); } catch (e) { robotEvent = null; robot.visible = false; }
+  try { updateDragon(t); } catch (e) { dragonEvent = null; dragon.visible = false; }
+  try { updateJedi(t); } catch (e) { jediEvent = null; jediMan.visible = jediAlien.visible = false; }
   try { updateKaiju(t); } catch (e) {
     finishKaiju(t);
+    robot.visible = false;
+    try { joinAssembly(); } catch (_) {}
     nextKaijuAt = t + 20;
   }
-  blueDragon.update(t, !ufoFlight && !robotEvent && !kaijuEvent && !reducedMotion.matches);
   controls.update();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
@@ -1602,8 +1600,7 @@ const [catalog, roster] = await Promise.all(['catalog', 'assembly-members'].map(
   if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + name);
   return response.json();
 }));
-const siteBase = new URL('./', location.href);
-const atlas = createPeopleApi(catalog, roster, siteBase);
+const atlas = createPeopleApi(catalog, roster, new URL('./', location.href));
 const selectedDate = '';
 const searchOpts = extra => selectedDate ? { ...extra, date: selectedDate } : extra;
 const membersOnDate = () => assemblyOn(roster, selectedDate, !selectedDate).members;
@@ -1694,25 +1691,6 @@ function showPerson(id, roleIndex) {
 }
 
 let current = null, backTo = null;
-panel.addEventListener('click', event => {
-  const play = event.target.closest('[data-play-building-scene]');
-  if (!play) return;
-  if (play.dataset.playBuildingScene === 'dragon') {
-    closePanel();
-    flyTo(new THREE.Vector3(blueHouseBuilding.x, 6.6, blueHouseBuilding.z - 4.5), 20, 1.03,
-      new THREE.Vector3(.25, .64, 1));
-    blueDragon.play(clock.getElapsedTime());
-    return;
-  }
-  const isRobot = play.dataset.playBuildingScene === 'robot';
-  const building = isRobot ? assemblyBuilding : cabinetBuilding;
-  closePanel();
-  const focus = isRobot ? assemblyHangar.localToWorld(new THREE.Vector3(0, 3.65, 1.75))
-    : new THREE.Vector3(building.x, 2.5, building.z);
-  flyTo(focus, isRobot ? 16 : 14, 1.05);
-  if (isRobot) startRobot(clock.getElapsedTime());
-  else startUfo(clock.getElapsedTime());
-});
 const buttonsEl = document.querySelector('#building-buttons');
 for (const b of BUILDINGS) {
   const btn = document.createElement('button');
@@ -1802,7 +1780,6 @@ function selectBuilding(b, moveCamera = true) {
   });
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
-    ${b.id === 'bluehouse' ? '<div class="assembly-map-print"><button class="tile" type="button" data-play-building-scene="dragon">청룡 비행 보기</button></div>' : ''}
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
     <div class="people">${people.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></div>
     ${(b.sections ?? []).map(sec => {
@@ -1815,8 +1792,7 @@ function selectBuilding(b, moveCamera = true) {
     }).join('')}
     ${b.id === 'bluehouse' ? executiveChart() : ''}
     ${b.buildingSource ? `<a class="building-reference" href="${esc(b.buildingSource)}" target="_blank" rel="noopener">공식 청사 사진·안내</a>` : ''}
-    ${b.id === 'nkcabinet' ? `<button class="tile" type="button" data-play-building-scene="ufo">UFO 연출 보기</button>
-      <a class="building-reference" href="./classic.html?scope=north-korea${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">북한 권력기구 인물·조직도에서 보기</a>` : ''}
+    ${b.id === 'nkcabinet' ? `<a class="building-reference" href="./classic.html?scope=north-korea${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">북한 권력기구 인물·조직도에서 보기</a>` : ''}
     ${b.id === 'whitehouse' ? `${usCabinetCards()}
       <a class="building-reference" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">백악관 인물·조직도에서 보기</a>
       ${whiteHouseSources()}` : ''}
@@ -1871,11 +1847,6 @@ function showMap() {
   }
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>국회의사당</h2>
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
-    <div class="assembly-map-print">
-      <button class="tile" id="print-assembly" type="button" disabled>전체 의원 한 장 인쇄</button>
-      <button class="tile" type="button" data-play-building-scene="robot">로봇 비행 보기</button>
-      <p id="print-assembly-status" role="status">사진·이름·지역구 · A3 가로</p>
-    </div>
     <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도"><g class="zoomable">${svgRegions}${svgLabels.join('')}</g></svg>
     <div class="legend"><span><i style="background:hsl(216 72% 42%)"></i>여당(민주당) 우세</span>
     <span><i style="background:hsl(4 72% 42%)"></i>야당(국민의힘) 우세</span><span>진할수록 격차 큼</span></div>
@@ -1889,7 +1860,6 @@ function showMap() {
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}</section>`;
   bindPeople(panel);
-  if (roster.members.length) setUpAssemblyPrint(roster, member => assemblyPhoto(member, roster, siteBase));
   bindMapZoom(panel.querySelector('svg.korea-map'));
   panel.querySelectorAll('[data-region]').forEach(el =>
     el.addEventListener('click', () => el.dataset.region === '비례대표' ? showRegion(el.dataset.region) : showProvince(el.dataset.region)));
@@ -1930,41 +1900,33 @@ function bindMapZoom(svg) {
     zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
   }, { passive: false });
   const pointers = new Map();
-  let gesture = null, dragged = false;
-  const capturePointer = id => {
-    try { svg.setPointerCapture(id); } catch {}
-  };
+  let gesture = null, moved = false, suppressClick = false;
   const point = e => {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
     return p.matrixTransform(svg.getScreenCTM().inverse());
   };
   const startGesture = () => {
     const pts = [...pointers.values()];
+    moved = false;
     if (pts.length > 1) {
       const [a, b] = pts;
       gesture = { kind: 'pinch', ids: [a.id, b.id], scale, tx, ty,
         distance: Math.hypot(b.x - a.x, b.y - a.y), center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
     } else if (pts.length === 1) {
-      const p = pts[0]; gesture = { kind: 'pan', ...p, tx, ty };
+      const p = pts[0]; gesture = { kind: 'pan', id: p.id, x: p.x, y: p.y, tx, ty };
     }
   };
   svg.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const p = point(e);
-    if (!pointers.size) dragged = false;
-    pointers.set(e.pointerId, { id: e.pointerId, x: p.x, y: p.y, clientX: e.clientX, clientY: e.clientY });
-    // Keep taps targeted at the map path. Capture only when a map gesture starts.
-    if (pointers.size > 1) {
-      dragged = true;
-      for (const id of pointers.keys()) capturePointer(id);
-    }
+    pointers.set(e.pointerId, { id: e.pointerId, x: p.x, y: p.y });
+    try { svg.setPointerCapture(e.pointerId); } catch {}
     startGesture();
   });
   svg.addEventListener('pointermove', e => {
     if (!pointers.has(e.pointerId) || !gesture) return;
     const p = point(e), current = pointers.get(e.pointerId);
     current.x = p.x; current.y = p.y;
-    current.clientX = e.clientX; current.clientY = e.clientY;
     if (gesture.kind === 'pinch') {
       const [a, b] = gesture.ids.map(id => pointers.get(id));
       if (!a || !b) return;
@@ -1979,29 +1941,25 @@ function bindMapZoom(svg) {
         if (scale === 1) { tx = 0; ty = 0; }
         apply();
       }
+      moved = true;
     } else if (gesture.id === e.pointerId) {
-      if (!dragged) {
-        if (Math.hypot(e.clientX - gesture.clientX, e.clientY - gesture.clientY) < 6) return;
-        dragged = true;
-        capturePointer(e.pointerId);
-      }
       const dx = p.x - gesture.x, dy = p.y - gesture.y;
+      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
       tx = gesture.tx + dx; ty = gesture.ty + dy; apply();
     }
   });
   const end = e => {
     if (!pointers.has(e.pointerId)) return;
     pointers.delete(e.pointerId);
+    if (moved) suppressClick = true;
     if (pointers.size) startGesture(); else gesture = null;
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
-  svg.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse' && !svg.hasPointerCapture(e.pointerId)) end(e);
-  });
   svg.addEventListener('click', e => {
-    if (!dragged || e.detail === 0) return;
+    if (!suppressClick) return;
     e.stopPropagation(); e.preventDefault();
+    suppressClick = false;
   }, { capture: true });
   const wrap = svg.parentElement;
   const bar = document.createElement('div');
@@ -2018,31 +1976,22 @@ function bindMapZoom(svg) {
   });
 }
 
-function municipalityMembers(members, region, name) {
-  if (region === '세종') return members;
-  // The boundary dataset still uses Incheon's former district name.
-  const area = region === '인천' && name === '남구' ? '미추홀구' : name;
-  const city = area.match(/^(.+?시)(.+구)$/)?.[1];
-  const cityDistrict = city ? new RegExp(`^${city}[갑을병정무기경신임계]?$`) : null;
-  return members.filter(({ district }) => {
-    const label = district.slice(region.length).trim();
-    return label.includes(area) || cityDistrict?.test(label);
-  });
-}
-
 async function showProvince(region) {
-  const previousCard = panel.firstElementChild;
   if (!districtMapCache) {
-    try {
-      const response = await fetch('./data/district-map.json', { cache: 'no-cache' });
-      if (response.ok) districtMapCache = await response.json();
-    } catch {}
+    try { districtMapCache = await (await fetch('./data/district-map.json', { cache: 'no-cache' })).json(); }
+    catch { return showRegion(region); }
   }
-  if (current?.id !== 'assembly' || previousCard !== panel.firstElementChild) return;
-  const areas = districtMapCache?.[PROVINCE_CODE[region]] ?? [];
-  if (!areas.length) return showRegion(region);
+  const areas = districtMapCache[PROVINCE_CODE[region]] ?? [];
   const members = membersOnDate().filter(m => regionOf(m) === region);
-  const colorOf = ms => {
+  const muniMembers = name => {
+    const gu = name.match(/(.+시)(.+구)$/);
+    const stem = name.replace(/(특별자치시|특별자치도|시|군|구)$/, '');
+    return members.filter(m => m.district.includes(name) || (stem.length >= 2 && m.district.includes(stem))
+      || (gu && m.district.includes(gu[1]) && m.district.includes(gu[2]))
+      || (gu && m.district.startsWith(region + ' ' + gu[1])));
+  };
+  const colorOf = name => {
+    const ms = muniMembers(name);
     if (!ms.length) return '#cfd8d3';
     const blue = ms.filter(m => m.party === '더불어민주당').length;
     const red = ms.filter(m => m.party === '국민의힘').length;
@@ -2068,9 +2017,9 @@ async function showProvince(region) {
   const vb = `${bx0 - pad} ${by0 - pad} ${vbW + pad * 2} ${vbH + pad * 2}`;
   const fontPx = ((vbW + pad * 2) / 27).toFixed(2);
   const paths = areas.map(a => {
-    const ms = municipalityMembers(members, region, a.n);
+    const ms = muniMembers(a.n);
     const label = ms.length ? `${a.n} · ${ms.map(m => `${m.name}(${m.party})`).join(', ')}` : a.n;
-    return `<path d="${a.d}" fill="${colorOf(ms)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
+    return `<path d="${a.d}" fill="${colorOf(a.n)}" data-muni="${esc(a.n)}" style="cursor:pointer;stroke-width:.07"><title>${esc(label)}</title></path>`;
   }).join('');
   const shortName = n => n.replace(/^.+시(?=.+구$)/, '').replace(/(시|군|구)$/, '');
   const labels = areas.filter(a => a.a > 1.2 || areas.length === 1).map(a =>
@@ -2088,7 +2037,9 @@ async function showProvince(region) {
   backTo = () => showProvince(region);
 }
 function showMuni(region, name) {
-  const members = municipalityMembers(membersOnDate().filter(m => regionOf(m) === region), region, name)
+  const stem = name.replace(/(특별자치시|특별자치도|시|군|구)$/, '');
+  const members = membersOnDate().filter(m => regionOf(m) === region
+    && (m.district.includes(name) || (stem.length >= 2 && m.district.includes(stem))))
     .sort((a, b) => a.district.localeCompare(b.district, 'ko'));
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← ${esc(region)} 지도로</button>
     <h2>${esc(region)} ${esc(name)} · ${members.length}명</h2><div class="sub">의원을 클릭하면 상세가 열립니다</div>
