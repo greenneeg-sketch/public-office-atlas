@@ -9866,7 +9866,8 @@
    "name": "구혁채",
    "profileUrl": "https://www.msit.go.kr/user/mnstrSchdl/firstVcmnstr.do?mId=135&mPid=132&sCode=user",
    "relatedSourceIds": [
-    "science-vice-minister-1-record"
+    "science-vice-minister-1-record",
+    "koo-hyuk-chae-portrait-reference"
    ],
    "bio": {
     "bornOn": "1972",
@@ -9905,7 +9906,8 @@
    "name": "류제명",
    "profileUrl": "https://www.msit.go.kr/user/mnstrSchdl/scdVcmnstr.do?mId=136&mPid=132&sCode=user",
    "relatedSourceIds": [
-    "science-vice-minister-2-record"
+    "science-vice-minister-2-record",
+    "ryu-je-myung-portrait-reference"
    ],
    "bio": {
     "bornOn": "1968",
@@ -10050,6 +10052,14 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Kim_Jina_20261109.jpg",
+    "sourceId": "kim-jin-a-portrait",
+    "credit": "대한민국 외교부 · 위키미디어 공용",
+    "rights": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "capturedOn": "2026-11-09"
    }
   },
   {
@@ -10953,7 +10963,8 @@
    "id": "kr-person",
    "name": "하준경",
    "relatedSourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "kr-person-portrait-reference"
    ],
    "bio": {
     "bornOn": "1969-07",
@@ -11177,7 +11188,8 @@
    "id": "kr-person-8",
    "name": "문신학",
    "relatedSourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "kr-person-8-portrait-reference"
    ],
    "bio": {
     "bornOn": "1967",
@@ -13305,7 +13317,8 @@
    "id": "kp-person-20",
    "name": "김여정",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-20-photo"
    ],
    "bio": {
     "bornOn": "1987-09-26",
@@ -13333,10 +13346,12 @@
     "source": "wikipedia-ko"
    },
    "photo": {
-    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000042249.jpg",
-    "sourceId": "kp-person-20-photo",
-    "credit": "북한정보포털(통일부)",
-    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Secretary_Pompeo_Receives_Photos_from_Kim_Yo_Jong_in_Pyongyang_%2844240182715%29_%28cropped_2%29.jpg",
+    "sourceId": "kp-person-20-us-state-portrait",
+    "credit": "미국 국무부 Ron Przysucha · 위키미디어 공용",
+    "rights": "퍼블릭 도메인",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "capturedOn": "2018-10-07"
    }
   },
   {
@@ -13518,7 +13533,8 @@
    "id": "kp-person-30",
    "name": "리호림",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-30-portrait-reference"
    ]
   },
   {
@@ -13675,7 +13691,8 @@
    "id": "kp-person-extra-7",
    "name": "김금철",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-7-portrait-reference"
    ]
   },
   {
@@ -13695,7 +13712,8 @@
    "id": "kp-person-extra-9",
    "name": "김선명",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-9-portrait-reference"
    ]
   },
   {
@@ -13882,7 +13900,8 @@
    "id": "kp-person-extra-22",
    "name": "양기성",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-22-portrait-reference"
    ]
   },
   {
@@ -14020,14 +14039,16 @@
    "id": "kp-person-extra-32",
    "name": "김선일",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-32-portrait-reference"
    ]
   },
   {
    "id": "kp-person-extra-33",
    "name": "김철남",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-33-portrait-reference"
    ]
   },
   {
@@ -14047,7 +14068,8 @@
    "id": "kp-person-extra-35",
    "name": "김영식",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-35-portrait-reference"
    ]
   },
   {
@@ -16033,52 +16055,72 @@
   {
    "id": "kp-person-x1001",
    "name": "최춘길",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1001-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1002",
    "name": "김성철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1002-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1003",
    "name": "김정식",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1003-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1004",
    "name": "리창호",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1004-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1005",
    "name": "김철삼",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1005-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1006",
    "name": "최준호",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1006-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1007",
    "name": "박광식",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1007-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1008",
    "name": "전태수",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1008-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1009",
    "name": "정인철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1009-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1010",
    "name": "리성철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1010-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1011",
@@ -16103,17 +16145,23 @@
   {
    "id": "kp-person-x1015",
    "name": "오동일",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1015-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1016",
    "name": "김수길",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1016-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1017",
    "name": "서창렬",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1017-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1018",
@@ -16123,47 +16171,65 @@
   {
    "id": "kp-person-x1019",
    "name": "신영철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1019-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1020",
    "name": "리경철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1020-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1021",
    "name": "양명철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1021-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1022",
    "name": "길봉찬",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1022-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1023",
    "name": "박창호",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1023-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1024",
    "name": "리정남",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1024-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1025",
    "name": "김두일",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1025-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1026",
    "name": "백성국",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1026-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1027",
    "name": "김룡일",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1027-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1028",
@@ -16173,7 +16239,9 @@
   {
    "id": "kp-person-x1029",
    "name": "리영식",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1029-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1030",
@@ -16183,62 +16251,86 @@
   {
    "id": "kp-person-x1031",
    "name": "문철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1031-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1032",
    "name": "리원종",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1032-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1033",
    "name": "한종혁",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1033-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1034",
    "name": "전향순",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1034-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1035",
    "name": "리명철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1035-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1036",
    "name": "리혁철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1036-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1037",
    "name": "강지영",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1037-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1038",
    "name": "최영만",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1038-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1039",
    "name": "리건성",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1039-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1040",
    "name": "박지민",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1040-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1041",
    "name": "최희태",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1041-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1042",
    "name": "김승찬",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1042-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1043",
@@ -16248,52 +16340,72 @@
   {
    "id": "kp-person-x1044",
    "name": "리경훈",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1044-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1045",
    "name": "김선경",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1045-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1046",
    "name": "김성일",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1046-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1047",
    "name": "김성호",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1047-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1048",
    "name": "리해임",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1048-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1049",
    "name": "송승철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1049-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1050",
    "name": "최경남",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1050-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1051",
    "name": "신창일",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1051-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1052",
    "name": "리성범",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1052-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1053",
    "name": "안명준",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1053-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1054",
@@ -16303,17 +16415,23 @@
   {
    "id": "kp-person-x1055",
    "name": "박현철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1055-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1056",
    "name": "박명호",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1056-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1057",
    "name": "신창길",
-   "relatedSourceIds": []
+   "relatedSourceIds": [
+    "kp-person-x1057-portrait-reference"
+   ]
   },
   {
    "id": "kp-person-x1058",
@@ -26090,6 +26208,374 @@
    "id": "kp-person-extra-36-photo",
    "title": "북한정보포털 · 인물 사진 원문",
    "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=6624"
+  },
+  {
+   "id": "kim-jin-a-portrait",
+   "kind": "official",
+   "title": "외교부 · 김진아 제2차관 사진과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Kim_Jina_20261109.jpg",
+   "datedOn": "2026-11-09"
+  },
+  {
+   "id": "kp-person-20-us-state-portrait",
+   "kind": "official",
+   "title": "미국 국무부 · 김여정 참고 사진과 이용 조건",
+   "url": "https://commons.wikimedia.org/wiki/File:Secretary_Pompeo_Receives_Photos_from_Kim_Yo_Jong_in_Pyongyang_(44240182715)_(cropped_2).jpg",
+   "datedOn": "2018-10-07"
+  },
+  {
+   "id": "kp-person-30-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리호림 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=23729"
+  },
+  {
+   "id": "kp-person-extra-7-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김금철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49869"
+  },
+  {
+   "id": "kp-person-extra-9-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김선명 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=20357"
+  },
+  {
+   "id": "kp-person-extra-22-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 양기성 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49983"
+  },
+  {
+   "id": "kp-person-extra-32-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김선일 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=37413"
+  },
+  {
+   "id": "kp-person-extra-33-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김철남 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=25058"
+  },
+  {
+   "id": "kp-person-extra-35-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김영식 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=7769"
+  },
+  {
+   "id": "kp-person-x1001-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 최춘길 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49952"
+  },
+  {
+   "id": "kp-person-x1002-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김성철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=6968"
+  },
+  {
+   "id": "kp-person-x1003-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김정식 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=181"
+  },
+  {
+   "id": "kp-person-x1004-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리창호 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=2307"
+  },
+  {
+   "id": "kp-person-x1005-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김철삼 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=12332"
+  },
+  {
+   "id": "kp-person-x1006-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 최준호 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49908"
+  },
+  {
+   "id": "kp-person-x1007-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 박광식 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=7138"
+  },
+  {
+   "id": "kp-person-x1008-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 전태수 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49862"
+  },
+  {
+   "id": "kp-person-x1009-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 정인철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=3367"
+  },
+  {
+   "id": "kp-person-x1010-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리성철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49954"
+  },
+  {
+   "id": "kp-person-x1015-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 오동일 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49858"
+  },
+  {
+   "id": "kp-person-x1016-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김수길 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=127"
+  },
+  {
+   "id": "kp-person-x1017-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 서창렬 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49975"
+  },
+  {
+   "id": "kp-person-x1019-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 신영철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=3472"
+  },
+  {
+   "id": "kp-person-x1020-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리경철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=13353"
+  },
+  {
+   "id": "kp-person-x1021-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 양명철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49965"
+  },
+  {
+   "id": "kp-person-x1022-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 길봉찬 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49976"
+  },
+  {
+   "id": "kp-person-x1023-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 박창호 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=19079"
+  },
+  {
+   "id": "kp-person-x1024-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리정남 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=39800"
+  },
+  {
+   "id": "kp-person-x1025-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김두일 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49820"
+  },
+  {
+   "id": "kp-person-x1026-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 백성국 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=22598"
+  },
+  {
+   "id": "kp-person-x1027-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김룡일 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49977"
+  },
+  {
+   "id": "kp-person-x1029-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리영식 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49915"
+  },
+  {
+   "id": "kp-person-x1031-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 문철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=22432"
+  },
+  {
+   "id": "kp-person-x1032-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리원종 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49956"
+  },
+  {
+   "id": "kp-person-x1033-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 한종혁 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49878"
+  },
+  {
+   "id": "kp-person-x1034-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 전향순 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49945"
+  },
+  {
+   "id": "kp-person-x1035-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리명철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=997"
+  },
+  {
+   "id": "kp-person-x1036-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리혁철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49896"
+  },
+  {
+   "id": "kp-person-x1037-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 강지영 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=3736"
+  },
+  {
+   "id": "kp-person-x1038-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 최영만 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49925"
+  },
+  {
+   "id": "kp-person-x1039-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리건성 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49988"
+  },
+  {
+   "id": "kp-person-x1040-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 박지민 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=12447"
+  },
+  {
+   "id": "kp-person-x1041-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 최희태 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=24359"
+  },
+  {
+   "id": "kp-person-x1042-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김승찬 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=13469"
+  },
+  {
+   "id": "kp-person-x1044-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리경훈 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=31798"
+  },
+  {
+   "id": "kp-person-x1045-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김선경 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=38653"
+  },
+  {
+   "id": "kp-person-x1046-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김성일 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=121"
+  },
+  {
+   "id": "kp-person-x1047-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김성호 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=4254"
+  },
+  {
+   "id": "kp-person-x1048-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리해임 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=9015"
+  },
+  {
+   "id": "kp-person-x1049-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 송승철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49865"
+  },
+  {
+   "id": "kp-person-x1050-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 최경남 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=9594"
+  },
+  {
+   "id": "kp-person-x1051-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 신창일 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49866"
+  },
+  {
+   "id": "kp-person-x1052-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리성범 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=18136"
+  },
+  {
+   "id": "kp-person-x1053-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 안명준 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49989"
+  },
+  {
+   "id": "kp-person-x1055-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 박현철 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49947"
+  },
+  {
+   "id": "kp-person-x1056-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 박명호 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=42576"
+  },
+  {
+   "id": "kp-person-x1057-portrait-reference",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 신창길 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?menuId=PEOPLE_86&prsnMngNo=49934"
+  },
+  {
+   "id": "koo-hyuk-chae-portrait-reference",
+   "kind": "official",
+   "title": "과학기술정보통신부 · 구혁채 제1차관 공식 사진",
+   "url": "https://www.msit.go.kr/user/mnstrSchdl/firstVcmnstr.do"
+  },
+  {
+   "id": "ryu-je-myung-portrait-reference",
+   "kind": "official",
+   "title": "대한민국 정책브리핑 · 류제명 제2차관 행사 사진",
+   "url": "https://www.korea.kr/multi/policyPhotoView.do?bbsKey=70430"
+  },
+  {
+   "id": "kr-person-portrait-reference",
+   "kind": "official",
+   "title": "대한민국 정책브리핑 · 하준경 정책실장 임명식 사진",
+   "url": "https://m.korea.kr/multi/policyPhotoView.do?bbsKey=73874"
+  },
+  {
+   "id": "kr-person-8-portrait-reference",
+   "kind": "official",
+   "title": "대한민국 정책브리핑 · 문신학 당시 산업통상부 차관 행사 사진",
+   "url": "https://www.korea.kr/multi/policyPhotoView.do?bbsKey=69630"
   }
  ]
 }
