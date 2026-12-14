@@ -983,7 +983,7 @@ function updateUfo(t) {
     if (d.piece.position.y < .12) { d.piece.position.y = .12; d.piece.userData.v.set(0, 0, 0); }
     if (age > 5) { scene.remove(d.piece); debris.splice(i, 1); }
   }
-  if (!ufoFlight && t > nextUfoAt && !kaijuEvent && !dragonEvent && !jediEvent) {
+  if (!ufoFlight && t > nextUfoAt && !kaijuEvent) {
     const target = Math.random() < .55 ? BUILDINGS.find(b => b.id === 'assembly')
       : domesticBuildings[Math.floor(Math.random() * domesticBuildings.length)];
     ufoFlight = { start: t, phase: 'approach', target,
@@ -1171,7 +1171,7 @@ function finishKaiju(time) {
   }
 }
 function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !dragonEvent && !jediEvent && !reducedMotion.matches) startKaiju(t);
+  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
@@ -1420,148 +1420,6 @@ function updateRobot(t) {
   }
 }
 
-// 청룡: 청와대 뒤 산 너머에서 나타나 한 바퀴 돌고 사라짐
-const dragon = new THREE.Group();
-{
-  const teal = new THREE.MeshStandardMaterial({ color: 0x1f7a6d, roughness: .6, flatShading: true });
-  const belly = new THREE.MeshStandardMaterial({ color: 0xf2d492, roughness: .8 });
-  for (let i = 0; i < 14; i++) {                       // 몸통 마디
-    const seg = new THREE.Mesh(new THREE.SphereGeometry(.42 - i * .018, 10, 8), teal);
-    seg.position.set(-i * .55, Math.sin(i * .9) * .22, 0);
-    seg.scale.set(1.25, .9, .9); seg.name = 'dseg' + i; dragon.add(seg);
-    const fin = new THREE.Mesh(new THREE.ConeGeometry(.16, .42, 4), belly);
-    fin.position.set(-i * .55, .42 + Math.sin(i * .9) * .22, 0); fin.name = 'dfin' + i; dragon.add(fin);
-  }
-  const head = new THREE.Group(); head.name = 'dhead';
-  const skull = new THREE.Mesh(new THREE.BoxGeometry(.95, .62, .66), teal); head.add(skull);
-  const snout = new THREE.Mesh(new THREE.BoxGeometry(.55, .34, .5), teal); snout.position.set(.65, -.08, 0); head.add(snout);
-  const jaw = new THREE.Mesh(new THREE.BoxGeometry(.5, .12, .44), belly); jaw.position.set(.62, -.34, 0); head.add(jaw);
-  for (const s of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(.11, 8, 8),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe9a8, emissiveIntensity: .7 }));
-    eye.position.set(.32, .2, s * .34); head.add(eye);
-    const horn = new THREE.Mesh(new THREE.ConeGeometry(.09, .8, 6), belly);
-    horn.position.set(-.35, .55, s * .24); horn.rotation.z = .7; head.add(horn);
-    const whisker = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.1, 5), belly);
-    whisker.position.set(.95, -.1, s * .45); whisker.rotation.z = 1.2; whisker.rotation.y = s * .5; head.add(whisker);
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(.11, .09, .8, 7), teal);
-    leg.position.set(-.2, -.7, s * .4); leg.rotation.x = s * .5; head.add(leg);
-  }
-  head.position.set(.7, .15, 0); dragon.add(head);
-  const tailFin = new THREE.Mesh(new THREE.ConeGeometry(.4, 1.1, 4), belly);
-  tailFin.position.set(-8.1, .1, 0); tailFin.rotation.z = 1.4; dragon.add(tailFin);
-  dragon.traverse(o => { if (o.isMesh) o.castShadow = true; });
-}
-dragon.visible = false; scene.add(dragon);
-let dragonEvent = null, nextDragonAt = 8 + Math.random() * 8;
-function updateDragon(t) {
-  if (!dragonEvent && t > nextDragonAt && !ufoFlight && !kaijuEvent && !jediEvent && !reducedMotion.matches) {
-    dragonEvent = { start: t }; dragon.visible = true;
-  }
-  if (!dragonEvent) return;
-  const k = (t - dragonEvent.start) / 15;              // 15초: 등장→한 바퀴→퇴장
-  if (k >= 1) { dragonEvent = null; dragon.visible = false; nextDragonAt = t + 22 + Math.random() * 20; return; }
-  const cx = -8.5, cz = -6.5;                          // 청와대 중심
-  let x, y, z, heading;
-  if (k < .18) {                                       // 산 뒤에서 솟아오름
-    const e = k / .18, s = e * e * (3 - 2 * e);
-    x = cx - 4.5 + s * 0; z = cz - 8 + s * 8; y = 1 + s * 4.6; heading = Math.PI / 2;
-    dragon.position.set(cx - 4.5, y, z);
-    dragon.rotation.y = -Math.PI / 2 + s * Math.PI / 2;
-  } else if (k < .78) {                                // 청와대 위 한 바퀴
-    const a = Math.PI + (k - .18) / .6 * Math.PI * 2;
-    x = cx + Math.cos(a) * 4.5; z = cz + Math.sin(a) * 4.5;
-    y = 5.6 + Math.sin(t * 2.2) * .35;
-    dragon.position.set(x, y, z);
-    dragon.rotation.y = -a - Math.PI / 2;
-  } else {                                             // 산 뒤로 사라짐
-    const e = (k - .78) / .22, s = e * e * (3 - 2 * e);
-    dragon.position.set(cx - 4.5, 5.6 - s * 4.6, cz - s * 8);
-    dragon.rotation.y = Math.PI - s * Math.PI / 2;
-  }
-  for (let i = 0; i < 14; i++) {                       // 몸통 물결
-    const seg = dragon.getObjectByName('dseg' + i), fin = dragon.getObjectByName('dfin' + i);
-    const w = Math.sin(t * 5 - i * .9) * .22;
-    if (seg) seg.position.y = w;
-    if (fin) fin.position.y = .42 + w;
-  }
-  const head = dragon.getObjectByName('dhead');
-  if (head) head.rotation.z = Math.sin(t * 5) * .08;
-}
-
-// 백악관 옥상 광선검 대결: 금발 정장 남자 vs 초록 외계인
-function saberFigure({ skin, hair, suit, tie, saber, tall, chubby, alien }) {
-  const g = new THREE.Group();
-  const legL = box(.13, .42, .15, suit, -.11, .21, 0); legL.name = 'legL'; g.add(legL);
-  const legR = box(.13, .42, .15, suit, .11, .21, 0); legR.name = 'legR'; g.add(legR);
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(chubby ? .3 : .2, chubby ? .34 : .22, .55, 12), mat(suit));
-  torso.position.y = .7; g.add(torso);
-  if (tie) { const t = box(.09, .42, .03, tie, 0, .72, chubby ? .32 : .22); g.add(t); }
-  const head = new THREE.Mesh(new THREE.SphereGeometry(alien ? .24 : .2, 14, 12), mat(skin));
-  head.position.y = 1.18; if (alien) head.scale.set(.85, 1.25, .9); g.add(head);
-  if (hair) { const h = new THREE.Mesh(new THREE.SphereGeometry(.21, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(hair));
-    h.position.y = 1.24; h.scale.set(1, .75, 1); g.add(h); }
-  if (alien) for (const s of [-1, 1]) {
-    const ear = new THREE.Mesh(new THREE.ConeGeometry(.07, .34, 6), mat(skin));
-    ear.position.set(s * .26, 1.3, 0); ear.rotation.z = -s * 1.1; g.add(ear);
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8),
-      new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x222222 }));
-    eye.position.set(s * .09, 1.22, .19); g.add(eye);
-  }
-  const arm = new THREE.Group(); arm.name = 'arm'; arm.position.set(.3, .92, 0);
-  const upper = box(.1, .4, .11, suit, 0, -.18, 0); arm.add(upper);
-  const hilt = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .16, 8), mat(0x555c61));
-  hilt.position.set(0, -.42, 0); arm.add(hilt);
-  const blade = new THREE.Mesh(new THREE.CylinderGeometry(.028, .028, .95, 8),
-    new THREE.MeshBasicMaterial({ color: saber }));
-  blade.position.set(0, -.95, 0); blade.name = 'blade'; arm.add(blade);
-  const glow = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .95, 8),
-    new THREE.MeshBasicMaterial({ color: saber, transparent: true, opacity: .3 }));
-  glow.position.copy(blade.position); arm.add(glow);
-  g.add(arm);
-  const armL = box(.1, .4, .11, suit, -.3, .72, 0); armL.name = 'armL'; g.add(armL);
-  g.scale.setScalar(tall);
-  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  return g;
-}
-const jediMan = saberFigure({ skin: 0xf2c49b, hair: 0xf5d76e, suit: 0x232a3a, tie: 0xc8102e, saber: 0x4db2ff, tall: 1.05, chubby: true });
-const jediAlien = saberFigure({ skin: 0x58b368, suit: 0x6b5b45, saber: 0x51ff7a, tall: .82, alien: true });
-jediMan.visible = jediAlien.visible = false;
-scene.add(jediMan, jediAlien);
-let jediEvent = null, nextJediAt = 14 + Math.random() * 10;
-function updateJedi(t) {
-  if (!jediEvent && t > nextJediAt && !ufoFlight && !kaijuEvent && !dragonEvent && !reducedMotion.matches) {
-    jediEvent = { start: t }; jediMan.visible = jediAlien.visible = true;
-  }
-  if (!jediEvent) return;
-  const k = (t - jediEvent.start) / 13;                // 13초: 점프 등장→대결→퇴장
-  if (k >= 1) { jediEvent = null; jediMan.visible = jediAlien.visible = false;
-    nextJediAt = t + 24 + Math.random() * 20; return; }
-  const roofY = 2.42, roofZ = -6.5;
-  const place = (fig, side, phase) => {
-    const homeX = side * 1.15;
-    if (k < .14) {                                     // 뒤에서 옥상으로 점프
-      const e = k / .14;
-      fig.position.set(homeX, Math.sin(e * Math.PI) * 2.6 + e * roofY, roofZ - 2.6 + e * 2.6);
-      fig.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-    } else if (k < .86) {                              // 대결: 전진·후퇴 + 검 휘두르기
-      const duel = (k - .14) / .72;
-      const lunge = Math.sin(duel * Math.PI * 6 + phase) * .38;
-      fig.position.set(homeX - side * lunge, roofY + Math.abs(Math.sin(t * 6 + phase)) * .07, roofZ);
-      fig.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-      const arm = fig.getObjectByName('arm');
-      arm.rotation.z = -2.2 + Math.sin(t * 7 + phase) * 1.15;
-      arm.rotation.x = Math.cos(t * 5.3 + phase) * .5;
-      fig.getObjectByName('armL').rotation.x = Math.sin(t * 6 + phase) * .6;
-    } else {                                           // 뒤로 점프해 퇴장
-      const e = (k - .86) / .14;
-      fig.position.set(homeX, roofY + Math.sin(e * Math.PI) * 2.4 - e * roofY, roofZ - e * 2.6);
-    }
-  };
-  place(jediMan, -1, 0);
-  place(jediAlien, 1, Math.PI);
-}
-
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -1576,8 +1434,6 @@ const clock = new THREE.Clock();
   }
   try { updateUfo(t); } catch (e) { ufoFlight = null; ufo.visible = false; }
   try { updateRobot(t); } catch (e) { robotEvent = null; robot.visible = false; }
-  try { updateDragon(t); } catch (e) { dragonEvent = null; dragon.visible = false; }
-  try { updateJedi(t); } catch (e) { jediEvent = null; jediMan.visible = jediAlien.visible = false; }
   try { updateKaiju(t); } catch (e) {
     finishKaiju(t);
     robot.visible = false;
