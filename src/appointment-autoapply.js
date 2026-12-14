@@ -130,7 +130,7 @@ export function discoverFromArticles(articles, catalog, watchlist) {
       // 패턴 1: "직책에 이름 지명/임명"  패턴 2: "이름, 직책 지명/임명"
       const esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const m = t.match(new RegExp(`${esc}(?:에|으로|로)?\\s*([가-힣]{2,4})(?:을|를)?\\s*(?:지명|내정|임명|재가)`))
-        || t.match(new RegExp(`([가-힣]{2,4})(?:을|를|,)?\\s*(?:신임\\s*)?${esc}(?:에|으로|로)?\\s*(?:지명|내정|임명|재가)`));
+        || t.match(new RegExp(`([가-힣]{2,4})(?:을|를|,)?\\s*(?:신임\\s*)?${esc}(?:에|으로|로)?\\s*(?:후보자\s*)?(?:지명|내정|임명|재가)`));
       if (!m) continue;
       const name = m[1];
       if (NAME_STOP.has(name) || /(안|자|회|급|설|론|측|감)$/.test(name) || name === currentHolder(officeId)) continue;
