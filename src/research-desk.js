@@ -176,15 +176,34 @@ export function createResearchDesk(detail) {
   };
 }
 
+const printRegions = [
+  '서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기',
+  '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'
+];
+const printPartyColors = new Map([
+  ['더불어민주당', '#2e6fd8'], ['국민의힘', '#d83a34'], ['조국혁신당', '#1b3a6b'],
+  ['진보당', '#a92473'], ['개혁신당', '#d96115'], ['기본소득당', '#008679'],
+  ['사회민주당', '#c49100'], ['무소속', '#64706b']
+]);
+const printRegion = district => district.startsWith('세종') ? '세종' : district.split(/\s+/u)[0];
+
 export function setUpAssemblyPrint(roster, getPhoto) {
   const button = document.querySelector('#print-assembly');
   const status = document.querySelector('#print-assembly-status');
   const sheet = document.querySelector('#print-roster');
   const caption = status.textContent;
   const collator = new Intl.Collator('ko');
-  const members = [...roster.members].sort((a, b) =>
-    Number(a.district === '비례대표') - Number(b.district === '비례대표') ||
-    collator.compare(a.district, b.district) || collator.compare(a.name, b.name));
+  const order = new Map(printRegions.map((region, index) => [region, index]));
+  order.set('비례대표', printRegions.length + 1);
+  const members = roster.members.map(member => ({ member, region: printRegion(member.district) }));
+  members.sort((a, b) => (order.get(a.region) ?? printRegions.length) -
+    (order.get(b.region) ?? printRegions.length) ||
+    collator.compare(a.member.district, b.member.district) ||
+    collator.compare(a.member.name, b.member.name));
+  const presentParties = new Set(roster.members.map(member => member.party || '소속 미확인'));
+  const parties = [...printPartyColors.keys()].filter(party => presentParties.delete(party));
+  parties.push(...[...presentParties].sort(collator.compare));
+  const partyColor = party => printPartyColors.get(party) ?? '#808080';
 
   async function waitForPhotos(images) {
     let timer;
@@ -220,8 +239,15 @@ export function setUpAssemblyPrint(roster, getPhoto) {
       const grid = append(sheet, 'ul', '', 'roster-sheet-grid');
       grid.style.setProperty('--roster-columns', Math.ceil(members.length / 20));
       const images = [];
-      for (const member of members) {
+      let previousRegion = '';
+      for (const { member, region } of members) {
         const item = append(grid, 'li', '', 'roster-sheet-member');
+        item.style.setProperty('--party-color', partyColor(member.party));
+        if (region !== previousRegion) {
+          item.classList.add('roster-region-start');
+          append(item, 'span', region, 'roster-region-label');
+          previousRegion = region;
+        }
         const photo = appendPortrait(item, getPhoto(member), member.name);
         if (photo) images.push(photo);
         else append(item, 'span', '사진 없음', 'roster-no-photo');
@@ -231,6 +257,12 @@ export function setUpAssemblyPrint(roster, getPhoto) {
       }
       const footer = append(sheet, 'footer', '', 'roster-sheet-footer');
       append(footer, 'span', '공직 인물 지도');
+      const legend = append(footer, 'ul', '', 'roster-party-legend');
+      legend.setAttribute('aria-label', '정당별 색상');
+      for (const party of parties) {
+        const label = append(legend, 'li', party);
+        label.style.setProperty('--party-color', partyColor(party));
+      }
       append(footer, 'span', '명부·사진 출처 대한민국 국회 · 이글아이');
       const unavailable = await waitForPhotos(images);
       for (const photo of unavailable) {

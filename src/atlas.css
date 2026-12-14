@@ -255,11 +255,16 @@ dialog::backdrop { background: #152e3bb0; }
   .roster-sheet-header h1 { font-size: 17pt; }
   .roster-sheet-header p, .roster-sheet-footer { font-size: 8pt; }
   .roster-sheet-grid { display: grid; grid-template-columns: repeat(var(--roster-columns), minmax(0, 1fr)); gap: .45mm .7mm; }
-  .roster-sheet-member { min-width: 0; height: 12.2mm; display: flex; align-items: center; gap: .7mm; padding: .55mm; border: .18mm solid #819691; break-inside: avoid; }
+  .roster-sheet-member { position: relative; min-width: 0; height: 12.2mm; display: flex; align-items: center; gap: .7mm; padding: .55mm; border: .18mm solid #819691; border-left: .85mm solid var(--party-color); break-inside: avoid; print-color-adjust: exact; }
+  .roster-region-start { padding-top: 2.8mm; border-top: .4mm solid #192d34; }
+  .roster-region-label { position: absolute; inset: .1mm .55mm auto; font-size: 6pt; line-height: 1.12; font-weight: 800; }
   .roster-sheet-member .research-portrait, .roster-no-photo { flex: 0 0 7.6mm; width: 7.6mm; height: 9.5mm; border-radius: .45mm; }
+  .roster-region-start .research-portrait, .roster-region-start .roster-no-photo { flex-basis: 6.4mm; width: 6.4mm; height: 8mm; }
   .roster-no-photo { display: grid; place-items: center; text-align: center; border: .15mm solid #819691; font-size: 5pt; }
   .roster-sheet-text { min-width: 0; overflow-wrap: anywhere; line-height: 1.09; }
   .roster-sheet-text strong { display: block; margin-bottom: .35mm; font-size: 8pt; }
   .roster-sheet-text p { font-size: 6.3pt; }
   .roster-sheet-footer { margin-top: 1.7mm; }
+  .roster-party-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .7mm 2.3mm; font-size: 7pt; print-color-adjust: exact; }
+  .roster-party-legend li { border-left: 2.3mm solid var(--party-color); padding-left: .65mm; white-space: nowrap; }
 }
