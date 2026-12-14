@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>인물·조직도 | 공직 인물 지도</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./src/atlas.css">
+  <link rel="stylesheet" href="./src/atlas.css?v=research-desk">
 </head>
 <body>
   <a class="skip-link" href="#search">검색으로 건너뛰기</a>
@@ -38,7 +38,7 @@
         <p>보도에 필요한 인물 사진, 직책과 출처를 확인합니다.</p>
       </header>
       <div class="search-panel">
-        <form id="search-form" class="filters" role="search" aria-label="공직 인물 검색" aria-describedby="search-help" novalidate>
+        <form id="search-form" class="filters" role="search" aria-label="공직 인물 검색" novalidate>
           <div class="query">
             <label for="search">이름·직책·기관
               <input id="search" type="search" placeholder="예: 조정식, 국회의장, 법무부" autocomplete="off">
@@ -46,9 +46,17 @@
             <button class="search-button" type="submit">검색</button>
           </div>
         </form>
-        <p id="search-help" class="search-help">이름·직책·기관으로 검색하면 바로 나옵니다.</p>
+        <div class="research-toolbar">
+          <span>최신 확인 자료</span>
+          <button id="compare-open" type="button" class="button" aria-controls="comparison" aria-expanded="false">인물 비교 <span id="compare-count"></span></button>
+        </div>
         <p id="date-error" class="field-error" role="alert" hidden></p>
       </div>
+      <section id="comparison" class="comparison" aria-labelledby="comparison-title" tabindex="-1" hidden>
+        <h2 id="comparison-title">인물 비교</h2>
+        <p id="comparison-hint" class="muted" role="status">인물 상세에서 ‘비교에 추가’를 누르면 여기에 표시됩니다.</p>
+        <div id="comparison-cards" class="comparison-cards"></div>
+      </section>
       <section aria-labelledby="results-title">
         <div class="results-toolbar">
           <h2 id="results-title">기관별 주요 인물</h2>
@@ -91,10 +99,12 @@
     <form method="dialog" class="dialog-bar"><button class="button" autofocus>닫기</button></form>
     <div id="profile"></div>
   </dialog>
+  <article id="print-reference" aria-label="보도 편집용 인물 참고 카드"></article>
   <script type="module">
     import { isDate, latestOfficeDate, officeholdersOn } from "./src/catalog.js?v=executive-directory";
     import { assemblyPhoto, createPeopleApi } from "./src/people-api.js?v=bio1";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
+    import { createResearchDesk } from "./src/research-desk.js";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
       historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=directory-nav";
 
@@ -105,6 +115,7 @@
     const chart = document.querySelector('#chart');
     const detail = document.querySelector('#detail');
     const profile = document.querySelector('#profile');
+    const researchDesk = createResearchDesk(detail);
     const members = document.querySelector('#assembly-members');
     const resultsBody = document.querySelector('#results-body');
     const resultsTitle = document.querySelector('#results-title');
@@ -194,6 +205,7 @@
       memo.setAttribute('aria-label', '편집 메모');
       memo.readOnly = true;
       memo.hidden = true;
+      researchDesk.addActions(record, actions, feedback);
 
       copy.addEventListener('click', async () => {
         const text = editingMemo(record);
@@ -284,6 +296,14 @@
         const credit = person.photo.capturedOn && person.photo.capturedOn > directory.date ? '인물 참고 사진 · ' : '사진 ';
         element('p', credit + person.photo.credit, profile, 'muted photo-credit');
         if (person.photo.capturedOn) element('p', '촬영일 ' + person.photo.capturedOn, profile, 'muted photo-credit');
+      } else {
+        const photoSource = person.relatedSources.find(source => /사진/.test(source.title));
+        const text = identity.lastElementChild;
+        if (photoSource) {
+          element('a', '원문에서 사진 보기', text, 'photo-reference-link').href = photoSource.url;
+        } else {
+          element('p', '등록된 사진 없음', text, 'muted photo-status');
+        }
       }
       addEditingActions(createEditingRecord(peopleApi, {
         id: person.id, date: directory.latest ? undefined : directory.date, officeId: office.id

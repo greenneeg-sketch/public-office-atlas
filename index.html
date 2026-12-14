@@ -18,6 +18,9 @@
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 0; color: #4d6266; font-size: 14px; }
   header a { color: #075f52; font-weight: 600; }
+  .directory-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+    border: 1px solid #91b9ac; border-radius: .55rem; background: #f4faf7; text-decoration: none; }
+  .directory-link:hover { background: #e3f2ec; }
   .bridge-guide { margin: 12px 0; padding: 0; list-style: none; }
   .bridge-guide li { display: grid; grid-template-columns: 10px minmax(0, 130px) 1fr; align-items: center;
     gap: 8px; padding: 8px 0; border-bottom: 1px solid #d9e7e2; font-size: 13px; }
@@ -54,13 +57,16 @@
     #panel { --panel-bottom: 10px; top: auto; bottom: var(--panel-bottom); left: 10px; right: 10px; width: auto; }
     header h1 { font-size: 18px; } header p { display: none; }
     header { padding: 8px 10px; gap: 6px 8px; }
-    .bldg-btn { font-size: 12px; padding: 4px 10px; }
+    header .bldg-btn { min-height: 44px; font-size: 12px; padding: 4px 10px; }
     #search-q { min-width: 105px !important; }
     .card { background: rgba(255,255,255,.97); }
     #hint { white-space: normal; text-align: center; width: max-content; }
     body.panel-open #hint { display: none; }
-    #building-buttons { flex-wrap: nowrap !important; overflow-x: auto; max-width: 100vw; padding-bottom: 2px; }
-    header form { flex: 1; } #search-q { flex: 1; }
+    #building-buttons { order: 2; flex: 1 1 100%; flex-wrap: nowrap !important; overflow-x: auto;
+      min-width: 0; padding: 2px 2px 4px; }
+    #building-buttons > button { flex: none; }
+    #search { order: 3; flex: 1 1 100%; flex-wrap: nowrap !important; min-width: 0; }
+    #search-q { flex: 1; min-height: 44px; width: 0; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
@@ -171,7 +177,7 @@
 <header>
   <h1>공직 인물 지도</h1>
   <p>건물을 클릭해 보세요</p>
-  <a href="./classic.html">인물·조직도</a>
+  <a class="directory-link" href="./classic.html">인물·조직도</a>
   <span id="building-buttons" style="display:flex;gap:6px;flex-wrap:wrap"></span>
   <form id="search" style="display:flex;gap:6px;flex-wrap:wrap">
     <input id="search-q" type="search" placeholder="이름·직책 검색" aria-label="이름·직책 검색"
@@ -886,6 +892,30 @@ function riverBanks(x) {
   }
   return [Math.min(...crossings), Math.max(...crossings)];
 }
+
+// A repeatable field of short strokes follows the two river banks.
+const ripples = [];
+const waveSample = n => {
+  const sample = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+  return sample - Math.floor(sample);
+};
+for (let i = 0; i < 108; i++) {
+  const x = -25.5 + i * .47;
+  const length = .22 + waveSample(i + 201) * .66;
+  const lane = .13 + waveSample(i + 1) * .74;
+  const point = offset => {
+    const [near, far] = riverBanks(x + offset);
+    return [x + offset, .027, THREE.MathUtils.lerp(near, far, lane)];
+  };
+  ripples.push(...point(0), ...point(length));
+}
+const rippleGeometry = new THREE.BufferGeometry();
+rippleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(ripples, 3));
+const rippleMaterial = new THREE.LineBasicMaterial({
+  color: 0xc5eaf1, transparent: true, opacity: .3, depthWrite: false
+});
+scene.add(new THREE.LineSegments(rippleGeometry, rippleMaterial));
+
 const bridges = hangangBridges.map(spec => {
   const bridge = createHangangBridge(spec, ...riverBanks(spec.x));
   scene.add(bridge.group);
@@ -1424,6 +1454,7 @@ const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
+  rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   for (const b of BUILDINGS) b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;
   if (fly) {
     fly.t = Math.min(1, fly.t + .022);

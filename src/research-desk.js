@@ -1,0 +1,177 @@
+const selectionKey = record => JSON.stringify([
+  record.person.id, record.date, record.reference.id, record.reference.title, record.reference.organization
+]);
+
+function append(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+function appendLink(parent, label, url) {
+  if (!url || !/^https?:\/\//i.test(url)) return;
+  const link = append(parent, 'a', label);
+  link.href = url;
+}
+
+function appendPortrait(parent, photo, name) {
+  if (!photo?.sprite && !photo?.imageUrl) return null;
+  const frame = append(parent, 'div', '', 'research-portrait');
+  const img = append(frame, 'img');
+  img.alt = name + ' 인물 사진';
+  const sprite = photo.sprite;
+  if (sprite) {
+    frame.classList.add('research-portrait-sheet');
+    img.src = sprite.url;
+    img.style.width = sprite.columns * 100 + '%';
+    img.style.height = sprite.rows * 100 + '%';
+    img.style.left = -sprite.column * 100 + '%';
+    img.style.top = -sprite.row * 100 + '%';
+  } else {
+    img.src = photo.imageUrl;
+  }
+  img.addEventListener('error', () => { frame.hidden = true; }, { once: true });
+  return img;
+}
+
+function termLine({ term, verification }) {
+  if (verification === 'election_only') return '선출 기록 · 재임 별도 확인';
+  if (!term) return '';
+  const start = term.startsOn ?? term.firstVerifiedOn;
+  const end = term.endsBefore ? term.endsBefore + ' 전까지'
+    : term.endsOn ?? (term.lastVerifiedOn ? term.lastVerifiedOn + '까지 확인' : '');
+  return start === term.lastVerifiedOn ? start : [start, end].filter(Boolean).join(' ~ ');
+}
+
+function renderRecord(parent, record) {
+  const { person, reference, membership, photo } = record;
+  const identity = append(parent, 'div', '', 'research-identity');
+  const img = appendPortrait(identity, photo, person.name);
+  const labels = append(identity, 'div');
+  append(labels, 'h3', person.name);
+  append(labels, 'p', reference.kind === 'membership'
+    ? '제' + reference.assembly + '대 국회의원'
+    : reference.title, 'profile-title');
+  if (reference.organization) append(labels, 'p', reference.organization);
+  if (membership) append(labels, 'p', [membership.party, membership.district].filter(Boolean).join(' · '));
+
+  const facts = append(parent, 'dl', '', 'research-facts');
+  const dateLabel = reference.kind === 'membership' ? '의원 명부 기준일' : '직책 확인 기준일';
+  for (const [label, value] of [
+    [dateLabel, record.date],
+    ['재임 기록', termLine(reference)],
+    ['직책 상태', reference.status?.label],
+    ['사진', photo ? (photo.capturedOn ?? '촬영일 미확인') + ' · ' + (photo.credit ?? '제공처 미확인') : '등록된 사진 없음'],
+    ['이용 조건', photo?.license?.label]
+  ]) {
+    if (!value) continue;
+    append(facts, 'dt', label);
+    append(facts, 'dd', value);
+  }
+  const sources = new Map([
+    ...(reference.sources ?? []), ...(reference.status?.sources ?? []), ...(photo?.sources ?? []),
+    ...(record.relatedSources ?? []).filter(source => /사진/.test(source.title))
+  ].filter(source => source.url).map(source => [source.url, source.title]));
+  if (sources.size) {
+    append(parent, 'h4', '출처');
+    const list = append(parent, 'ul', '', 'research-sources');
+    for (const [url, label] of sources) appendLink(append(list, 'li'), label, url);
+  }
+  return img;
+}
+
+export function createResearchDesk(detail) {
+  const comparison = document.querySelector('#comparison');
+  const hint = document.querySelector('#comparison-hint');
+  const cards = document.querySelector('#comparison-cards');
+  const open = document.querySelector('#compare-open');
+  const count = document.querySelector('#compare-count');
+  const printCard = document.querySelector('#print-reference');
+  let selected = [];
+  try {
+    const stored = JSON.parse(sessionStorage.getItem('atlas-comparison') ?? '[]');
+    if (Array.isArray(stored)) selected = stored.filter(item => item?.person?.id && item?.reference).slice(0, 2);
+  } catch {}
+
+  function renderComparison() {
+    count.textContent = selected.length ? '(' + selected.length + '/2)' : '';
+    hint.textContent = [
+      '인물 상세에서 ‘비교에 추가’를 누르면 여기에 표시됩니다.',
+      '한 명을 더 추가하면 두 기록을 나란히 볼 수 있습니다.',
+      '각 기록의 직책, 확인 시점, 사진과 출처를 비교할 수 있습니다.'
+    ][selected.length];
+    cards.replaceChildren();
+    for (const record of selected) {
+      const card = append(cards, 'article', '', 'comparison-card');
+      renderRecord(card, record);
+      const remove = append(card, 'button', '비교에서 빼기', 'button');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', record.person.name + ' 비교에서 빼기');
+      remove.addEventListener('click', () => {
+        selected = selected.filter(item => selectionKey(item) !== selectionKey(record));
+        persist();
+        comparison.focus();
+      });
+    }
+  }
+
+  function persist() {
+    try { sessionStorage.setItem('atlas-comparison', JSON.stringify(selected)); } catch {}
+    renderComparison();
+  }
+
+  function showComparison() {
+    comparison.hidden = false;
+    open.setAttribute('aria-expanded', 'true');
+    comparison.focus();
+  }
+
+  open.addEventListener('click', () => {
+    if (comparison.hidden) showComparison();
+    else {
+      comparison.hidden = true;
+      open.setAttribute('aria-expanded', 'false');
+    }
+  });
+  renderComparison();
+
+  return {
+    addActions(record, actions, feedback) {
+      const compare = append(actions, 'button', '비교에 추가', 'button');
+      compare.type = 'button';
+      compare.addEventListener('click', () => {
+        if (selected.some(item => selectionKey(item) === selectionKey(record))) {
+          feedback.textContent = '이미 비교에 추가한 기록입니다.';
+          return;
+        }
+        if (selected.length === 2) {
+          feedback.textContent = '비교 목록이 가득 찼습니다. 목록에서 하나를 빼고 추가해 주세요.';
+          return;
+        }
+        selected.push(record);
+        persist();
+        detail.addEventListener('close', showComparison, { once: true });
+        detail.close();
+      });
+
+      const print = append(actions, 'button', '참고 카드 인쇄·PDF', 'button');
+      print.type = 'button';
+      print.addEventListener('click', async () => {
+        print.disabled = true;
+        try {
+          printCard.replaceChildren();
+          append(printCard, 'p', '공직 인물 지도', 'print-brand');
+          append(printCard, 'h2', '보도 편집용 인물 참고 카드');
+          const img = renderRecord(printCard, record);
+          if (img) await Promise.race([img.decode().catch(() => { img.parentElement.hidden = true; }),
+            new Promise(resolve => setTimeout(resolve, 1800))]);
+          window.print();
+        } finally {
+          print.disabled = false;
+        }
+      });
+    }
+  };
+}
