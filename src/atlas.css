@@ -47,12 +47,17 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.26; text-wrap: balance; }
 .brand-mark::after { inset: .86rem .39rem; }
 .brand-title small { display: block; color: #a9c2bf; font-size: .72rem; font-weight: 600; letter-spacing: .01em; }
 .scopes { display: flex; flex-wrap: wrap; gap: .35rem; margin: .85rem 0 0; }
+.scope-group, .scope-group-links { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.scope-group-title { color: #a9c2bf; font-size: .74rem; font-weight: 700; padding-inline: .72rem .22rem; white-space: nowrap; }
 .scope-link { display: flex; min-height: 44px; padding: .55rem .65rem; align-items: center; border: 1px solid transparent; border-radius: .4rem; text-decoration: none; color: #d4e4df; font-size: .86rem; font-weight: 650; line-height: 1.2; }
 .scope-link:hover { background: #214650; }
 .scope-link[aria-current="page"] { color: #fff; background: #245052; border-color: #52867e; }
 .side-panel :focus-visible { outline-color: #99e2ce; }
 .scope-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .65rem; }
 .scope-links a { display: flex; align-items: center; min-height: 44px; color: #d4e4df; font-size: .82rem; }
+.party-groups { display: grid; gap: 1.2rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.party-group + .party-group { padding-top: 1rem; border-top: 1px solid var(--line); }
+.party-group h3 { margin-bottom: .55rem; font-size: 1.02rem; }
 .workspace { min-width: 0; width: min(100%, 92rem); margin-inline: auto; padding: 1.55rem var(--gutter) 3rem; }
 .workspace-heading { display: grid; gap: .52rem; margin: 0 0 1.18rem; }
 .workspace-heading h1 { font-size: clamp(2.05rem, 3.4vw, 3.2rem); font-weight: 800; letter-spacing: -.072em; }
@@ -181,7 +186,10 @@ dialog::backdrop { background: #152e3bb0; }
   .side-panel { align-self: start; position: sticky; top: 0; min-height: 100vh; max-height: 100vh; overflow: auto; padding: 1.5rem 1rem; }
   .brand { margin-inline: .45rem; }
   .scopes { display: grid; gap: .38rem; margin-top: 1.8rem; }
+  .scope-group, .scope-group-links { display: grid; gap: .16rem; }
+  .scope-group { padding-top: .45rem; border-top: 1px solid #466369; }
   .scope-link { padding-inline: .8rem; }
+  .scope-link.scope-link-child { margin-left: .75rem; font-size: .8rem; }
   .scope-links { display: grid; gap: 0; margin-top: 1rem; padding: .52rem .65rem 0; border-top: 1px solid #466369; }
   .overview-card { padding-inline: 1.15rem; }
 }
@@ -221,6 +229,8 @@ dialog::backdrop { background: #152e3bb0; }
 @media (max-width: 63.99rem) {
   .side-panel { padding: .6rem var(--gutter); }
   .scopes { flex-wrap: nowrap; overflow-x: auto; margin-top: .3rem; padding: .12rem .15rem .3rem; }
+  .scope-group, .scope-group-links { flex: none; flex-wrap: nowrap; }
+  .scope-group { border-left: 1px solid #466369; }
   .scope-link { flex: none; padding-inline: .72rem; white-space: nowrap; }
   .workspace-heading { margin-bottom: .8rem; }
   .workspace-heading h1 { font-size: clamp(1.65rem, 7vw, 2.3rem); }

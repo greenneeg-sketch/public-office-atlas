@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>인물·조직도 | 공직 인물 지도</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit">
+  <link rel="stylesheet" href="./src/atlas.css?v=directory-categories">
   <link rel="stylesheet" href="./src/update-check.css">
   <script type="module" src="./src/update-check.js"></script>
 </head>
@@ -17,16 +17,27 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-title">공직 인물 지도<small>Public Office Atlas</small></span>
       </a>
-      <nav class="scopes" aria-label="기관">
-        <a class="scope-link" href="./classic.html" id="scope-all">전체 기관</a>
-        <a class="scope-link" href="./classic.html?scope=executive" id="scope-executive">행정부</a>
-        <a class="scope-link" href="./classic.html?scope=governors" id="scope-governors">시·도지사</a>
-        <a class="scope-link" href="./classic.html?scope=north-korea" id="scope-north-korea">북한 권력기구</a>
-        <a class="scope-link" href="./classic.html?scope=nis" id="scope-nis">국가정보원</a>
-        <a class="scope-link" href="./classic.html?scope=assembly" id="scope-assembly">국회</a>
-        <a class="scope-link" href="./classic.html?scope=judiciary" id="scope-judiciary">사법부</a>
-        <a class="scope-link" href="./classic.html?scope=world" id="scope-world">해외 지도자</a>
-        <a class="scope-link" href="./classic.html?scope=whitehouse" id="scope-whitehouse">백악관</a>
+      <nav class="scopes" aria-label="인물 카테고리">
+        <a class="scope-link" href="./classic.html" id="scope-all">전체 보기</a>
+        <div class="scope-group" role="group" aria-label="대한민국">
+          <span class="scope-group-title" aria-hidden="true">대한민국</span>
+          <div class="scope-group-links">
+            <a class="scope-link" href="./classic.html?scope=executive" id="scope-executive">행정부</a>
+            <a class="scope-link scope-link-child" href="./classic.html?scope=nis" id="scope-nis">국가정보원</a>
+            <a class="scope-link" href="./classic.html?scope=assembly" id="scope-assembly">국회</a>
+            <a class="scope-link" href="./classic.html?scope=judiciary" id="scope-judiciary">법원·헌법재판소</a>
+            <a class="scope-link" href="./classic.html?scope=governors" id="scope-governors">광역자치단체장</a>
+            <a class="scope-link" href="./classic.html?scope=parties" id="scope-parties">정당 지도부</a>
+          </div>
+        </div>
+        <div class="scope-group" role="group" aria-label="북한·해외">
+          <span class="scope-group-title" aria-hidden="true">북한·해외</span>
+          <div class="scope-group-links">
+            <a class="scope-link" href="./classic.html?scope=north-korea" id="scope-north-korea">북한 주요 기관</a>
+            <a class="scope-link" href="./classic.html?scope=world" id="scope-world">해외 정상·국제기구</a>
+            <a class="scope-link" href="./classic.html?scope=whitehouse" id="scope-whitehouse">미국 행정부</a>
+          </div>
+        </div>
         <a class="scope-link" href="./" id="scope-prototype">3D 지도</a>
       </nav>
       <div id="assembly-links" class="scope-links" hidden>
@@ -116,7 +127,7 @@
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
     import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=assembly-map-print";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
-      historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=directory-nav";
+      historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=directory-categories";
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
@@ -141,13 +152,27 @@
     search.value = params.get('q') ?? '';
     date.value = '';
     const scopeRoots = { executive: ['executive'], governors: ['local-governors'], 'north-korea': ['north-korea'], assembly: ['legislature'], nis: ['national-intelligence'],
-      judiciary: ['judiciary', 'constitutional-court'], world: ['world-leaders'], whitehouse: ['us-government'] };
+      judiciary: ['judiciary', 'constitutional-court'], parties: [], world: ['world-leaders'], whitehouse: ['us-government'] };
     const rootIds = Object.hasOwn(scopeRoots, scope) ? scopeRoots[scope] : null;
     const assemblyOnly = scope === 'assembly';
+    const partyOnly = scope === 'parties';
     const activeScope = document.querySelector('#scope-' + (rootIds ? scope : 'all'));
     activeScope.setAttribute('aria-current', 'page');
+    requestAnimationFrame(() => {
+      const nav = activeScope.closest('.scopes');
+      const overflow = activeScope.getBoundingClientRect().right - nav.getBoundingClientRect().right;
+      if (overflow > 0) nav.scrollLeft += overflow + 8;
+    });
     if (rootIds) document.querySelector('#workspace-title').textContent = activeScope.textContent;
     if (rootIds) chart.classList.add(scope + '-only');
+    if (partyOnly) {
+      members.classList.add('party-directory');
+      document.querySelector('#assembly-members-title').textContent = '정당별 지도부';
+      members.querySelector('#assembly-region').closest('label').hidden = true;
+      members.querySelector('#assembly-district').closest('label').hidden = true;
+      members.querySelector('.roster-print-tools').hidden = true;
+      members.querySelector('#assembly-empty').textContent = '이 조건에 맞는 정당 지도부 기록이 없습니다.';
+    }
     if (assemblyOnly) {
       document.querySelector('#assembly-links').hidden = false;
       resultsBody.prepend(members);
@@ -498,19 +523,20 @@
 
     function renderOverview() {
       const sections = [
-        ['행정부', 'executive', ['president', 'prime-minister', 'finance-minister']],
-        ['시·도지사', 'governors', ['local-governor-seoul','local-governor-jeonnam-gwangju','local-governor-busan','local-governor-daegu','local-governor-incheon','local-governor-daejeon','local-governor-ulsan','local-governor-sejong','local-governor-gyeonggi','local-governor-gangwon','local-governor-chungbuk','local-governor-chungnam','local-governor-jeonbuk','local-governor-gyeongbuk','local-governor-gyeongnam','local-governor-jeju']],
-        ['북한 권력기구', 'north-korea', ['nk-party-general-secretary']],
-        ['국가정보원', 'nis', ['nis-director']],
-        ['국회', 'assembly', ['speaker', 'deputy-speaker']],
-        ['사법부', 'judiciary', ['chief-justice', 'acting-chief-justice', 'constitutional-president']],
-        ['해외 지도자', 'world', ['us-president', 'jp-prime-minister', 'cn-president']],
-        ['백악관', 'whitehouse', ['us-president', 'us-vice-president']],
-        ['정당', 'assembly', ['democratic-party-leader', 'people-power-party-leader']]
+        ['executive', ['president', 'prime-minister', 'finance-minister']],
+        ['assembly', ['speaker', 'deputy-speaker']],
+        ['judiciary', ['chief-justice', 'acting-chief-justice', 'constitutional-president']],
+        ['governors', ['local-governor-seoul','local-governor-jeonnam-gwangju','local-governor-busan','local-governor-daegu','local-governor-incheon','local-governor-daejeon','local-governor-ulsan','local-governor-sejong','local-governor-gyeonggi','local-governor-gangwon','local-governor-chungbuk','local-governor-chungnam','local-governor-jeonbuk','local-governor-gyeongbuk','local-governor-gyeongnam','local-governor-jeju']],
+        ['parties', ['democratic-party-leader', 'people-power-party-leader']],
+        ['north-korea', ['nk-party-general-secretary']],
+        ['world', ['us-president', 'jp-prime-minister', 'cn-president']],
+        ['whitehouse', ['us-president', 'us-vice-president']]
       ];
       const organizations = new Map(directory.organizations.map(org => [org.id, org]));
       const offices = new Map(directory.offices.map(office => [office.id, office]));
-      for (const [title, section, ids] of sections) {
+      for (const [section, ids] of sections) {
+        const destination = document.querySelector('#scope-' + section);
+        const title = destination.textContent;
         const entries = ids.flatMap(id => {
           const office = offices.get(id);
           return (office?.holders ?? []).map(person => ({ office, person }));
@@ -519,13 +545,13 @@
         const card = element('article', '', chart, 'overview-card');
         const header = element('div', '', card, 'overview-heading');
         element('h3', title, header);
-        const link = element('a', title === '정당' ? '국회에서 보기' : '전체 보기', header);
-        link.href = './classic.html?scope=' + section + (title === '정당' ? '#assembly-members' : '');
+        const link = element('a', '전체 보기', header);
+        link.href = destination.href;
         link.setAttribute('aria-label', title + ' ' + link.textContent);
         const list = element('ul', '', card, 'overview-list');
         for (const { office, person } of entries) {
           const org = organizations.get(office.organizationId);
-          const label = ['정당', '해외 지도자', '시·도지사', '북한 권력기구'].includes(title)
+          const label = ['parties', 'world', 'governors', 'north-korea'].includes(section)
             ? org.name + ' ' + office.title : office.title;
           addOfficePerson(element('li', '', list), person, office, org, label);
         }
@@ -553,7 +579,7 @@
       function officesAt(org, parentId, orgNames) {
         const list = element('ul', '', null, 'office-list');
         let offices = directory.offices.filter(row => row.organizationId === org.id && row.parentId === parentId);
-        // 해외 지도자에서는 미국은 대통령만 (내각은 백악관 메뉴에서)
+        // 해외 정상 보기에는 미국 대통령을 표시하고 미국 행정부 보기에서 내각을 표시한다.
         if (scope === 'world' && org.id === 'us-government') offices = offices.filter(row => row.id === 'us-president');
         if (org.id === 'us-government') {
           const leadership = { 'us-president': 0, 'us-vice-president': 1 };
@@ -631,20 +657,23 @@
       if (overview) {
         renderOverview();
       } else {
-        const roots = directory.organizations.filter(org => rootIds ? rootIds.includes(org.id) : org.parentId === null);
+        const roots = directory.organizations.filter(org => rootIds ? rootIds.includes(org.id)
+          : org.parentId === null && (org.id !== 'parties' || !directory.latest || !assemblyRoster?.leadership));
         for (const org of roots) {
           const card = organizationCard(org, 2);
           if (card) chart.append(card);
         }
       }
-      const memberCount = rootIds && !assemblyOnly ? 0 : assemblyDirectory.update({ query, date: directory.date, latest: directory.latest, assemblyOnly });
+      const memberCount = rootIds && !assemblyOnly && !partyOnly ? 0
+        : assemblyDirectory.update({ query, date: directory.date, latest: directory.latest, assemblyOnly });
       const hasOffice = Boolean(chart.querySelector('.person, [data-office-source]'));
       chart.hidden = !hasOffice && !assemblyOnly;
-      if (!hasOffice && !memberCount && !assemblyOnly) {
+      if (!hasOffice && !memberCount && !assemblyOnly && !partyOnly) {
         if (query) showEmpty('검색 결과가 없습니다.', '이름이나 직책을 다르게 입력해 보세요.', '검색어 지우기', 'query');
         else showEmpty('등록된 인물이 없습니다.', '검색어를 입력해 보세요.', '검색어 지우기', 'query');
       }
-      resultsTitle.textContent = query ? '검색 결과' : overview ? '기관별 주요 인물' : assemblyOnly ? '의원과 위원회' : '기관별 조직도';
+      resultsTitle.textContent = query ? '검색 결과' : overview ? '분야별 주요 인물'
+        : assemblyOnly ? '의원 명부·의장단·위원회' : partyOnly ? '정당 지도부 명단' : '기관별 조직도';
       status.textContent = directory.demo ? '예시 데이터' : '';
     }
 
@@ -716,7 +745,7 @@
       const officeAsOf = latestOfficeDate(catalog);
       const maxDate = roster?.asOf > officeAsOf ? roster.asOf : officeAsOf;
       date.max = maxDate;
-      assemblyDirectory = createAssemblyDirectory(members, roster, showMember);
+      assemblyDirectory = createAssemblyDirectory(members, roster, showMember, { partyOnly });
       searchForm.addEventListener('submit', event => {
         event.preventDefault();
         load(catalog, maxDate);

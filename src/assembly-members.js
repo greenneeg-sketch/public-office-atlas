@@ -136,7 +136,7 @@ export function assemblyOn(snapshot, date, latest) {
   return { date: selectedDate, isCurrent, archive, members, memberships, roles, vacancies };
 }
 
-export function createAssemblyDirectory(root, snapshot, openMember) {
+export function createAssemblyDirectory(root, snapshot, openMember, { partyOnly = false } = {}) {
   const party = root.querySelector('#assembly-party');
   const region = root.querySelector('#assembly-region');
   const district = root.querySelector('#assembly-district');
@@ -169,7 +169,9 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
   if (snapshot) {
     const knownMembers = [...snapshot.members, ...(snapshot.history?.memberships ?? []),
       ...(snapshot.history?.rosters ?? []).flatMap(record => record.members)];
-    const parties = new Set([...knownMembers, ...(snapshot.history?.roles ?? [])].map(record => record.party));
+    const historicalParties = (snapshot.history?.roles ?? []).map(record => record.party);
+    const parties = new Set([...historicalParties, ...Object.keys(snapshot.leadership?.parties ?? {}),
+      ...(partyOnly ? [] : knownMembers.map(record => record.party))]);
     for (const name of [...parties].sort((a, b) => a.localeCompare(b, 'ko'))) {
       element('option', name, party).value = name;
     }
@@ -202,7 +204,8 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     const details = element('span', '', button, 'member-card-details');
     if (leader) element('span', leader.title, details, 'member-role');
     element('strong', leader?.name ?? member.name, details);
-    element('span', member?.party ?? (dated.isCurrent ? '원외 인사' : leader.party), details, 'muted');
+    element('span', leader?.party ?? member.party, details, 'muted');
+    if (leader && !member && dated.isCurrent) element('span', '원외 인사', details, 'muted');
     if (member?.district) element('span', member.district, details, 'muted');
     const context = dated;
     button.addEventListener('click', () => openMember(member, snapshot, leader, context, photo, button));
@@ -246,6 +249,33 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
       const searchable = values.join(' ').toLowerCase();
       return terms.every(term => searchable.includes(term));
     };
+    const membersById = new Map(dated.members.map(member => [member.id, member]));
+    if (partyOnly) {
+      const parties = new Map();
+      for (const role of dated.roles) {
+        if (party.value && role.party !== party.value) continue;
+        if (!includesQuery('정당 지도부', role.party, role.title, role.name)) continue;
+        if (!parties.has(role.party)) parties.set(role.party, []);
+        parties.get(role.party).push(role);
+      }
+      root.hidden = false;
+      leadership.hidden = !parties.size;
+      leadershipTitle.hidden = true;
+      leadershipCards.classList.replace('member-cards', 'party-groups');
+      leadershipCards.replaceChildren();
+      for (const [name, roles] of parties) {
+        const section = element('li', '', leadershipCards, 'party-group');
+        element('h3', name, section);
+        const list = element('ul', '', section, 'member-cards');
+        for (const role of roles) addCard(list, membersById.get(role.memberId), role);
+      }
+      const count = [...parties.values()].reduce((total, roles) => total + roles.length, 0);
+      note.textContent = snapshot ? `${dated.date} 기준 · ${parties.size}개 정당 · ${count}개 직책`
+        : '정당 지도부 명단을 불러오지 못했습니다.';
+      party.disabled = !snapshot;
+      empty.hidden = Boolean(count) || !snapshot;
+      return count;
+    }
     const withinDistrict = member => (!region.value || (member && districtRegion(member.district) === region.value))
       && (!district.value || member?.district === district.value);
     const rosterMatches = dated.members.filter(member =>
@@ -256,12 +286,11 @@ export function createAssemblyDirectory(root, snapshot, openMember) {
     const vacancies = party.value ? [] : dated.vacancies.filter(record => withinDistrict(record)
       && includesQuery('국회', '국회의원', '공석', districtSearchText(record.district)));
     renderVacancies(vacancies);
-    const membersById = new Map(dated.members.map(member => [member.id, member]));
-    const partyRoles = party.value ? dated.roles.filter(role => role.party === party.value)
+    const partyRoles = assemblyOnly ? [] : party.value ? dated.roles.filter(role => role.party === party.value)
       : terms.length ? dated.roles : [];
     const leaders = partyRoles.map(role => ({ role, member: membersById.get(role.memberId) }))
       .filter(({ role, member }) => withinDistrict(member)
-        && includesQuery(member ? '국회 국회의원' : '', role.party, role.title, role.name,
+        && includesQuery('정당 지도부', role.party, role.title, role.name,
           member?.district, member?.committee));
     const pinnedIds = new Set(leaders.flatMap(({ member }) => member ? [member.id] : []));
     const rosterCount = new Set([...rosterMatches.map(member => member.id), ...pinnedIds]).size;

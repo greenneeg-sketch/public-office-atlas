@@ -2189,7 +2189,7 @@ function selectBuilding(b, moveCamera = true) {
     ${b.id === 'nkcabinet' ? `<button class="tile" type="button" data-play-building-scene="ufo">UFO 연출 보기</button>
       <a class="building-reference" href="./classic.html?scope=north-korea${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">북한 권력기구 인물·조직도에서 보기</a>` : ''}
     ${b.id === 'whitehouse' ? `${usCabinetCards()}
-      <a class="building-reference" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">백악관 인물·조직도에서 보기</a>
+      <a class="building-reference" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">미국 행정부 조직도 보기</a>
       ${whiteHouseSources()}` : ''}
     </section>`;
   bindPeople(panel);
@@ -2512,7 +2512,7 @@ document.querySelector('#search-q').addEventListener('input', () => {
   searchTimer = setTimeout(showSearch, 350);
 });
 panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
-  <div class="sub">청와대 · 국회의사당 · 대법원 · 헌법재판소 · 백악관 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
+  <div class="sub">${BUILDINGS.map(building => esc(building.name)).join(' · ')} 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
 </script>
 </body>
 </html>
