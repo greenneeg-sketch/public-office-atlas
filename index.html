@@ -23,6 +23,17 @@
   .directory-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
     border: 1px solid #91b9ac; border-radius: .55rem; background: #f4faf7; text-decoration: none; }
   .directory-link:hover { background: #e3f2ec; }
+  #map-environment { position: relative; }
+  #map-environment summary { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+  #map-environment summary::after { content: '▾'; font-size: 11px; }
+  #map-environment summary::-webkit-details-marker { display: none; }
+  .environment-options { position: absolute; top: calc(100% + 6px); left: 0; z-index: 1;
+    width: 12.5rem; display: grid; gap: 8px; padding: 12px;
+    border: 1px solid #9fc6ba; border-radius: 12px; background: #f4faf7;
+    box-shadow: 0 8px 24px rgba(19,46,54,.25); }
+  .environment-options label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .environment-options select { min-height: 44px; min-width: 6.5rem; font: inherit; color: inherit;
+    border: 1px solid #91b9ac; border-radius: 6px; background: white; padding: 4px 8px; }
   .bridge-guide { margin: 12px 0; padding: 0; list-style: none; }
   .bridge-guide li { display: grid; grid-template-columns: 10px minmax(0, 130px) 1fr; align-items: center;
     gap: 8px; padding: 8px 0; border-bottom: 1px solid #d9e7e2; font-size: 13px; }
@@ -77,6 +88,7 @@
     #building-buttons > button { flex: none; }
     #search { order: 3; flex: 1 1 100%; flex-wrap: nowrap !important; min-width: 0; }
     #search-q { flex: 1; min-height: 44px; width: 0; }
+    .environment-options { position: fixed; top: calc(var(--header-height, 120px) + 4px); left: 10px; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
@@ -197,6 +209,18 @@
   <h1>공직 인물 지도</h1>
   <p>건물을 클릭해 보세요</p>
   <a class="directory-link" href="./classic.html">인물·조직도</a>
+  <details id="map-environment">
+    <summary class="bldg-btn" aria-label="지도 시간과 날씨"><span id="map-environment-status">낮 · 맑음</span></summary>
+    <div class="environment-options">
+      <label>시간 <select id="map-time">
+        <option value="auto">자동</option><option value="day">낮</option><option value="night">밤</option>
+      </select></label>
+      <label>날씨 <select id="map-weather">
+        <option value="auto">자동</option><option value="clear">맑음</option><option value="cloudy">흐림</option>
+        <option value="rain">비</option><option value="snow">눈</option>
+      </select></label>
+    </div>
+  </details>
   <button class="bldg-btn" type="button" id="start-kaiju" hidden>괴수 조종</button>
   <div class="atlas-update-widget" data-atlas-update hidden>
     <button class="bldg-btn" type="button" aria-haspopup="dialog">최신 정보 확인</button>
@@ -238,6 +262,7 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
+import { createMapEnvironment } from './src/map-environment.js';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -282,7 +307,9 @@ const panel = document.querySelector('#panel');
 const header = document.querySelector('header');
 // The toolbar can wrap onto several rows after the viewport or fonts change.
 const syncPanelHeight = () => {
-  panel.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  const height = Math.ceil(header.getBoundingClientRect().height) + 'px';
+  panel.style.setProperty('--header-height', height);
+  header.style.setProperty('--header-height', height);
 };
 syncPanelHeight();
 new ResizeObserver(syncPanelHeight).observe(header, { box: 'border-box' });
@@ -320,7 +347,8 @@ function flyTo(target, distance, polar = .9, direction = null) {
 const homeView = () => flyTo(new THREE.Vector3(-1, .8, 0),
   sceneEl.clientWidth < sceneEl.clientHeight ? 40 : 27, .72);
 if (innerWidth < innerHeight) { camera.position.set(-4.5, 36, 33); controls.target.set(-4.5, 0, 0); }
-scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8));
+const ambient = new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8);
+scene.add(ambient);
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
 sun.castShadow = true;
@@ -331,6 +359,14 @@ sun.shadow.bias = -0.0004;
 scene.add(sun);
 
 const mat = color => new THREE.MeshStandardMaterial({ color, roughness: .75 });
+const windowMaterials = new Set();
+function enableWindowLight(material, power) {
+  material.emissive.setHex(0xffbc70);
+  material.emissiveIntensity = 0;
+  material.userData.nightGlow = power;
+  windowMaterials.add(material);
+  return material;
+}
 function box(w, h, d, color, x = 0, y = 0, z = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
   m.position.set(x, y, z); return m;
@@ -559,10 +595,12 @@ const texGlass = canvasTexture((x, w, h) => {
   x.beginPath(); x.moveTo(w / 2, 0); x.lineTo(w / 2, h);
   x.moveTo(0, h / 2); x.lineTo(w, h / 2); x.stroke();
 }, 96, 128, 1, 1);
+const windowGlass = [.32, .96, 1.24].map(power =>
+  enableWindowLight(new THREE.MeshStandardMaterial({ map: texGlass, roughness: .18, metalness: .3 }), power));
 function glassWindow(group, cols, rows, width, y0, dy, z, w = .26, h = .42) {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const win = new THREE.Mesh(new THREE.BoxGeometry(w, h, .05),
-      new THREE.MeshStandardMaterial({ map: texGlass, roughness: .18, metalness: .3 }));
+      windowGlass[(c * 7 + r * 5 + (c % 2)) % windowGlass.length]);
     win.position.set(cols === 1 ? 0 : -width / 2 + width * c / (cols - 1), y0 + r * dy, z);
     group.add(win);
   }
@@ -689,8 +727,20 @@ function courtFacade(group, width, height, cols, rows, x, y, z, rotation = 0, fu
       ctx.fillRect(left + 3, h * .48, right - left - 6, 4);
     }
   }, 64, 64, cols, rows);
+  const lightMask = canvasTexture((ctx, w, h) => {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+    const top = fullHeight ? 0 : h * .16;
+    const bottom = fullHeight ? h : h * .83;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(w * .17 + 3, top, w * .66 - 6, bottom - top);
+    if (fullHeight) {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(w * .17 + 3, h * .48, w * .66 - 6, 4);
+    }
+  }, 64, 64, cols, rows);
   const facade = new THREE.Mesh(new THREE.PlaneGeometry(width, height),
-    new THREE.MeshStandardMaterial({ map: texture, roughness: .8 }));
+    enableWindowLight(new THREE.MeshStandardMaterial({ map: texture, emissiveMap: lightMask, roughness: .8 }), .85));
   facade.position.set(x, y, z);
   facade.rotation.y = rotation;
   group.add(facade);
@@ -899,23 +949,42 @@ for (const [x, z, h, r, c] of [[-15,-13.6,5.5,5,0x7fae94],[-7,-15.5,7,6,0x6b9c82
   const cap = new THREE.Mesh(new THREE.ConeGeometry(r * .32, h * .3, 7), mat(0xf4f8f6));
   cap.position.set(x, h - h * .15 - .3, z); scene.add(cap);
 }
+const cloudMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffffff, roughness: 1, transparent: true, opacity: .48, depthWrite: false
+});
 for (const [x, y, z, s] of [[-10,7.5,-8,1],[-2,8.6,-10,1.4],[6,7.8,-9,1.1],[12,8.4,-7,.9]]) {
   const cloud = new THREE.Group();
   for (const [dx, dy, r] of [[0,0,.7],[.7,-.08,.52],[-.7,-.1,.5],[.25,.28,.48]]) {
     const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .92 }));
+      cloudMaterial);
     puff.position.set(dx, dy, 0); puff.scale.y = .62; cloud.add(puff);
   }
   cloud.position.set(x, y, z); cloud.scale.setScalar(s); scene.add(cloud);
 }
 
+const lampMaterial = new THREE.MeshStandardMaterial({ color: 0xa7b4ad, emissive: 0xffdf8a, emissiveIntensity: 0 });
+const lampGlow = new THREE.MeshBasicMaterial({
+  map: canvasTexture((ctx, w, h) => {
+    const glow = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    glow.addColorStop(0, 'rgba(255,210,124,0.86)');
+    glow.addColorStop(.45, 'rgba(255,200,112,0.25)');
+    glow.addColorStop(1, 'rgba(255,200,112,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+  }, 64, 64, 1, 1),
+  transparent: true, opacity: 0, depthWrite: false, toneMapped: false
+});
+const lampGlowGeometry = new THREE.PlaneGeometry(2.2, 2.2);
 for (const x of [-10, -5, 0, 5, 10]) {
   const lamp = new THREE.Group();
   const post = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, 1.15, 8), mat(0x35565e));
   post.position.y = .58; lamp.add(post);
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10),
-    new THREE.MeshStandardMaterial({ color: 0xfff2c4, emissive: 0xffdf8a, emissiveIntensity: .55 }));
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), lampMaterial);
   bulb.position.y = 1.24; lamp.add(bulb);
+  const pool = new THREE.Mesh(lampGlowGeometry, lampGlow);
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.y = .065;
+  lamp.add(pool);
   lamp.position.set(x * 1.7, 0, 3.3); scene.add(lamp);
 }
 const ground = new THREE.Mesh(new THREE.CircleGeometry(26, 56), mat(0xa9cfb6));
@@ -1599,6 +1668,7 @@ function createAssemblyHalves(model) {
         const material = mesh.material.clone();
         material.clippingPlanes = [plane];
         material.clipShadows = true;
+        if (material.userData.nightGlow) windowMaterials.add(material);
         clippedMaterials.set(mesh.material, material);
       }
       mesh.material = clippedMaterials.get(mesh.material);
@@ -1811,10 +1881,15 @@ function updateRobot(t) {
 
 const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
+const updateMapEnvironment = createMapEnvironment({
+  scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials,
+  controls: document.querySelector('#map-environment'), reducedMotion
+});
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
+  updateMapEnvironment(t);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   for (const b of BUILDINGS) {
     if (!kaijuCollapses.has(b)) b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;

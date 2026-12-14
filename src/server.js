@@ -14,6 +14,7 @@ const staticFiles = new Map([
   ['/assets/favicon.png', { path: '../assets/favicon.png', type: 'image/png' }],
   ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/blue-dragon.js', { path: './blue-dragon.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/map-environment.js', { path: './map-environment.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/rooftop-duel.js', { path: './rooftop-duel.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],
   ['/src/update-check.css', { path: './update-check.css', type: 'text/css; charset=utf-8' }],
