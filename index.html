@@ -191,6 +191,7 @@ import { createPeopleApi } from './src/people-api.js?v=bio1';
 import { officeholdersOn } from './src/catalog.js?v=executive-directory';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
+import { createRooftopDuel } from './src/rooftop-duel.js';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -261,8 +262,8 @@ controls.target.set(-1, .8, 0);
 controls.minDistance = 5; controls.maxDistance = 55;
 controls.maxPolarAngle = Math.PI * .46; controls.minPolarAngle = Math.PI * .08;
 let fly = null;
-function flyTo(target, distance, polar = .9) {
-  const dir = camera.position.clone().sub(controls.target).normalize();
+function flyTo(target, distance, polar = .9, direction = null) {
+  const dir = (direction?.clone() ?? camera.position.clone().sub(controls.target)).normalize();
   dir.y = Math.max(dir.y, Math.cos(polar)); dir.normalize();
   fly = { fromT: controls.target.clone(), toT: target.clone(),
     fromP: camera.position.clone(), toP: target.clone().add(dir.multiplyScalar(distance)), t: 0 };
@@ -1420,6 +1421,8 @@ function updateRobot(t) {
   }
 }
 
+const whiteHouseBuilding = BUILDINGS.find(building => building.id === 'whitehouse');
+const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -1440,6 +1443,7 @@ const clock = new THREE.Clock();
     try { joinAssembly(); } catch (_) {}
     nextKaijuAt = t + 20;
   }
+  rooftopDuel.update(t, !ufoFlight && !robotEvent && !kaijuEvent && !reducedMotion.matches);
   controls.update();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
@@ -1560,6 +1564,13 @@ function closePanel() {
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
   homeView();
 }
+panel.addEventListener('click', event => {
+  if (!event.target.closest('[data-play-building-scene="duel"]')) return;
+  closePanel();
+  flyTo(new THREE.Vector3(whiteHouseBuilding.x, 2.75, whiteHouseBuilding.z - .38), 9.15, 1.03,
+    new THREE.Vector3(.16, .64, 1));
+  rooftopDuel.play(clock.getElapsedTime());
+});
 function executiveChart() {
   const offices = officeholdersOn(catalog, selectedDate || catalog.asOf, !selectedDate);
   const rootId = 'executive';
@@ -1636,6 +1647,7 @@ function selectBuilding(b, moveCamera = true) {
   });
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(b.name)}</h2>
     <div class="sub">${esc(b.org)} 조직도 · 인물을 클릭하면 상세가 열립니다</div>
+    ${b.id === 'whitehouse' ? '<p><button class="tile" type="button" style="min-height:44px;margin-bottom:10px" data-play-building-scene="duel">옥상 결투 보기</button></p>' : ''}
     <div class="org"><div class="node">${esc(b.org)}</div><div class="stem"></div>
     <div class="people">${people.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></div>
     ${(b.sections ?? []).map(sec => {
