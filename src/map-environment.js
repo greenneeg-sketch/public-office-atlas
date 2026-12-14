@@ -1,12 +1,6 @@
 import * as THREE from 'three';
+import { connectSeoulWeather } from './seoul-weather.js';
 
-const cycle = ['clear', 'cloudy', 'rain', 'clear', 'cloudy', 'snow'];
-const weather = {
-  clear: { label: '맑음', cover: .48, haze: 0, rain: 0, snow: 0 },
-  cloudy: { label: '흐림', cover: .88, haze: .64, rain: 0, snow: 0 },
-  rain: { label: '비', cover: 1, haze: .92, rain: .78, snow: 0 },
-  snow: { label: '눈', cover: .94, haze: .73, rain: 0, snow: .86 }
-};
 const blend = THREE.MathUtils.lerp;
 const wrap = THREE.MathUtils.euclideanModulo;
 
@@ -65,10 +59,8 @@ function precipitation(scene, count, fallingAsSnow) {
   };
 }
 
-export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, controls, reducedMotion }) {
-  const timeChoice = controls.querySelector('#map-time');
-  const weatherChoice = controls.querySelector('#map-weather');
-  const status = controls.querySelector('#map-environment-status');
+export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, status, reducedMotion }) {
+  const seoulWeather = connectSeoulWeather(status);
   const rain = precipitation(scene, 720, false);
   const snow = precipitation(scene, 420, true);
   const color = value => new THREE.Color(value);
@@ -88,34 +80,24 @@ export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, 
     output.lerpColors(choices[0], choices[1], night).lerp(cloudyColor, haze);
   };
 
+  let nextReading = Date.now();
+  let reading = seoulWeather(nextReading);
   let previous = 0;
-  let night = 0, cover = weather.clear.cover, haze = 0, rainOpacity = 0, snowOpacity = 0;
-  if (reducedMotion.matches) {
-    timeChoice.value = 'day';
-    weatherChoice.value = 'clear';
-  }
-  controls.ownerDocument.addEventListener('pointerdown', event => {
-    if (controls.open && !controls.contains(event.target)) controls.open = false;
-  });
-  controls.addEventListener('keydown', event => {
-    if (!controls.open || event.key !== 'Escape') return;
-    event.stopPropagation();
-    controls.open = false;
-    controls.querySelector('summary').focus();
-  });
+  let night = Number(reading.night), cover = reading.weather.cover, haze = reading.weather.haze;
+  let rainOpacity = 0, snowOpacity = 0;
 
   return time => {
+    const now = Date.now();
+    if (now >= nextReading) {
+      reading = seoulWeather(now);
+      nextReading = now + 1000;
+    }
     const reduce = reducedMotion.matches;
-    const auto = timeChoice.value === 'auto';
-    const hour = auto ? (reduce ? 0 : time % 112) : 0;
-    const dark = auto ? THREE.MathUtils.smoothstep(hour, 41, 53) * (1 - THREE.MathUtils.smoothstep(hour, 99, 111))
-      : Number(timeChoice.value === 'night');
-    const mode = weatherChoice.value === 'auto' ? cycle[reduce ? 0 : Math.floor(time / 34) % cycle.length] : weatherChoice.value;
-    const target = weather[mode];
+    const target = reading.weather;
     const delta = THREE.MathUtils.clamp(time - previous, 0, .1);
     const rate = reduce ? 1 : 1 - Math.exp(-delta * 2.1);
     previous = time;
-    night = blend(night, dark, rate);
+    night = blend(night, Number(reading.night), rate);
     cover = blend(cover, target.cover, rate);
     haze = blend(haze, target.haze, rate);
     rainOpacity = blend(rainOpacity, target.rain, rate);
@@ -139,7 +121,5 @@ export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, 
 
     rain(reduce ? 0 : time, rainOpacity * (reduce ? .42 : 1));
     snow(reduce ? 0 : time, snowOpacity * (reduce ? .48 : 1));
-    const label = `${dark >= .5 ? '밤' : '낮'} · ${target.label}`;
-    if (status.textContent !== label) status.textContent = label;
   };
 }

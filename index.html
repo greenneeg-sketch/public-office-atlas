@@ -23,17 +23,10 @@
   .directory-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
     border: 1px solid #91b9ac; border-radius: .55rem; background: #f4faf7; text-decoration: none; }
   .directory-link:hover { background: #e3f2ec; }
-  #map-environment { position: relative; }
-  #map-environment summary { display: flex; align-items: center; gap: 6px; min-height: 44px; }
-  #map-environment summary::after { content: '▾'; font-size: 11px; }
-  #map-environment summary::-webkit-details-marker { display: none; }
-  .environment-options { position: absolute; top: calc(100% + 6px); left: 0; z-index: 1;
-    width: 12.5rem; display: grid; gap: 8px; padding: 12px;
-    border: 1px solid #9fc6ba; border-radius: 12px; background: #f4faf7;
-    box-shadow: 0 8px 24px rgba(19,46,54,.25); }
-  .environment-options label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .environment-options select { min-height: 44px; min-width: 6.5rem; font: inherit; color: inherit;
-    border: 1px solid #91b9ac; border-radius: 6px; background: white; padding: 4px 8px; }
+  .seoul-weather { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 44px;
+    padding: 5px 10px; border: 1px solid #a4c3b8; border-radius: 12px; background: #f4faf7; }
+  #seoul-weather-status { font-size: 13px; font-weight: 700; }
+  .seoul-weather a { font-size: 11px; }
   .bridge-guide { margin: 12px 0; padding: 0; list-style: none; }
   .bridge-guide li { display: grid; grid-template-columns: 10px minmax(0, 130px) 1fr; align-items: center;
     gap: 8px; padding: 8px 0; border-bottom: 1px solid #d9e7e2; font-size: 13px; }
@@ -52,14 +45,6 @@
     background: rgba(19,46,54,.78); color: #eaf5f0; font-size: 13px; margin: 0; padding: 8px 16px;
     border-radius: 999px; backdrop-filter: blur(6px); white-space: nowrap; max-width: 94vw;
     overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-  #start-kaiju, #kaiju-controls button { min-height: 44px; }
-  #kaiju-controls { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
-    transform: translateX(-50%); z-index: 16; width: max-content; max-width: calc(100% - 24px);
-    padding: 10px 12px; border-radius: 16px; background: #132e36; color: #eaf5f0; text-align: center; }
-  #kaiju-controls p { margin: 0 0 8px; font-size: 13px; }
-  .kaiju-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; }
-  #kaiju-controls button { min-width: 44px; padding: 4px 8px; touch-action: none; }
-  #kaiju-controls button:active { background: #c5e6da; }
   #panel { --panel-top: calc(var(--header-height, 66px) + 10px); --panel-bottom: 14px;
     position: fixed; z-index: 18; top: var(--panel-top); right: 14px; width: min(702px, calc(100vw - 28px));
     max-height: max(0px, calc(100dvh - var(--panel-top) - var(--panel-bottom)));
@@ -88,7 +73,6 @@
     #building-buttons > button { flex: none; }
     #search { order: 3; flex: 1 1 100%; flex-wrap: nowrap !important; min-width: 0; }
     #search-q { flex: 1; min-height: 44px; width: 0; }
-    .environment-options { position: fixed; top: calc(var(--header-height, 120px) + 4px); left: 10px; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
@@ -209,19 +193,10 @@
   <h1>공직 인물 지도</h1>
   <p>건물을 클릭해 보세요</p>
   <a class="directory-link" href="./classic.html">인물·조직도</a>
-  <details id="map-environment">
-    <summary class="bldg-btn" aria-label="지도 시간과 날씨"><span id="map-environment-status">낮 · 맑음</span></summary>
-    <div class="environment-options">
-      <label>시간 <select id="map-time">
-        <option value="auto">자동</option><option value="day">낮</option><option value="night">밤</option>
-      </select></label>
-      <label>날씨 <select id="map-weather">
-        <option value="auto">자동</option><option value="clear">맑음</option><option value="cloudy">흐림</option>
-        <option value="rain">비</option><option value="snow">눈</option>
-      </select></label>
-    </div>
-  </details>
-  <button class="bldg-btn" type="button" id="start-kaiju" hidden>괴수 조종</button>
+  <div class="seoul-weather" aria-label="서울 시각과 현재 날씨">
+    <span id="seoul-weather-status">서울 날씨 확인 중</span>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+  </div>
   <div class="atlas-update-widget" data-atlas-update hidden>
     <button class="bldg-btn" type="button" aria-haspopup="dialog">최신 정보 확인</button>
     <span data-update-summary></span>
@@ -235,18 +210,6 @@
 </header>
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다</p>
-<div id="kaiju-controls" role="group" aria-label="괴수 조종" hidden>
-  <p id="kaiju-instructions">방향키·WASD 이동 · Space 점프 · F 화염 브레스 · Esc 종료</p>
-  <div class="kaiju-buttons">
-    <button class="bldg-btn" type="button" data-direction="left" aria-label="왼쪽으로 이동">←</button>
-    <button class="bldg-btn" type="button" data-direction="up" aria-label="위쪽으로 이동">↑</button>
-    <button class="bldg-btn" type="button" data-direction="down" aria-label="아래쪽으로 이동">↓</button>
-    <button class="bldg-btn" type="button" data-direction="right" aria-label="오른쪽으로 이동">→</button>
-    <button class="bldg-btn" type="button" id="kaiju-jump">점프</button>
-    <button class="bldg-btn" type="button" id="kaiju-breathe">화염 브레스</button>
-    <button class="bldg-btn" type="button" id="stop-kaiju" aria-describedby="kaiju-instructions">조종 종료</button>
-  </div>
-</div>
 <main id="panel"></main>
 <article id="print-roster" aria-labelledby="print-roster-title"></article>
 
@@ -262,7 +225,7 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
-import { createMapEnvironment } from './src/map-environment.js';
+import { createMapEnvironment } from './src/map-environment.js?v=seoul-live';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -307,9 +270,7 @@ const panel = document.querySelector('#panel');
 const header = document.querySelector('header');
 // The toolbar can wrap onto several rows after the viewport or fonts change.
 const syncPanelHeight = () => {
-  const height = Math.ceil(header.getBoundingClientRect().height) + 'px';
-  panel.style.setProperty('--header-height', height);
-  header.style.setProperty('--header-height', height);
+  panel.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
 };
 syncPanelHeight();
 new ResizeObserver(syncPanelHeight).observe(header, { box: 'border-box' });
@@ -925,7 +886,6 @@ const builders = {
   constitutional: constitutionalCourt, whitehouse: whiteHouse, nkcabinet: nkCabinet
 };
 
-const kaijuTrees = [];
 function tree(x, z, s = 1) {
   const g = new THREE.Group();
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, .5, 8), mat(0x8a6a4a));
@@ -933,7 +893,6 @@ function tree(x, z, s = 1) {
   const crown = new THREE.Mesh(new THREE.ConeGeometry(.42, 1.1, 10), mat(0x3e7d5b));
   crown.position.y = 1.05; g.add(crown);
   g.position.set(x, 0, z); g.scale.setScalar(s);
-  kaijuTrees.push({ x, z, radius: .43 * s, height: 1.6 * s });
   return g;
 }
 for (const [x, z, s] of [[-11,-2,1.2],[-5.2,-2.6,1],[-.2,-3,1.3],[4.8,-2.6,1],[10.8,-2,1.2],
@@ -1104,16 +1063,11 @@ addEventListener('pointerup', e => {
   if (downAt?.id !== e.pointerId) return;
   const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
   downAt = null;
-  if (moved > 14 || e.target.closest?.('#panel, header, #kaiju-controls')) return;
+  if (moved > 14 || e.target.closest?.('#panel, header')) return;
   const r = renderer.domElement.getBoundingClientRect();
   pointer.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(pointer, camera);
-  const kaijuHit = kaiju.visible ? ray.intersectObject(kaiju, true)[0] : null;
-  if (kaijuHit) {
-    startKaijuControl();
-    return;
-  }
-  const hit = ray.intersectObjects(pickables).find(({ object }) => !kaijuCollapses.has(object.userData.building));
+  const hit = ray.intersectObjects(pickables)[0];
   if (hit) selectBuilding(hit.object.userData.building);
 });
 
@@ -1289,156 +1243,6 @@ kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
 let robotEvent = null, nextRobotAt = 9;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
-const kaijuStart = document.querySelector('#start-kaiju');
-const kaijuControls = document.querySelector('#kaiju-controls');
-const kaijuStop = document.querySelector('#stop-kaiju');
-const mapHint = document.querySelector('#hint');
-const kaijuDirectionByKey = {
-  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
-  ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down'
-};
-const kaijuKeyboard = new Map(), kaijuPointers = new Map();
-let kaijuReturnView = null;
-const kaijuCollapses = new Map();
-const kaijuFires = new Map();
-const kaijuFlameShape = new THREE.ConeGeometry(1, 1, 6);
-const kaijuEmberShape = new THREE.IcosahedronGeometry(1, 0);
-const kaijuFirePaint = [0xffdc66, 0xff8a1f, 0xff4c1d].map(color =>
-  new THREE.MeshBasicMaterial({ color, toneMapped: false }));
-const kaijuSmokePaint = new THREE.MeshBasicMaterial({
-  color: 0x4c413d, transparent: true, opacity: .29, depthWrite: false
-});
-const kaijuBreath = new THREE.InstancedMesh(kaijuEmberShape,
-  new THREE.MeshBasicMaterial({ toneMapped: false }), 32);
-const kaijuBreathParticle = new THREE.Object3D();
-const kaijuMouth = new THREE.Vector3();
-kaijuBreath.frustumCulled = false;
-kaijuBreath.visible = false;
-for (let i = 0; i < kaijuBreath.count; i++) kaijuBreath.setColorAt(i, kaijuFirePaint[i % 3].color);
-scene.add(kaijuBreath);
-
-function lightKaijuFire(target, t, toward) {
-  if (kaijuFires.has(target)) return;
-  const fire = new THREE.Group();
-  const radius = target.group ? 2.35 : .33;
-  fire.position.set(target.x, 0, target.z);
-  for (let i = 0; i < 6; i++) {
-    const flame = new THREE.Mesh(kaijuFlameShape, kaijuFirePaint[i % 3]);
-    const angle = toward + (i - 2.5) * .44;
-    const spread = radius * (i % 2 ? 1.07 : .88);
-    flame.position.set(Math.sin(angle) * spread, .5, Math.cos(angle) * spread);
-    fire.add(flame);
-  }
-  for (let i = 0; i < 3; i++) fire.add(new THREE.Mesh(kaijuEmberShape, kaijuSmokePaint));
-  scene.add(fire);
-  kaijuFires.set(target, { fire, start: t, height: target.group ? 2.6 : target.height,
-    smokeX: Math.sin(toward) * radius, smokeZ: Math.cos(toward) * radius });
-}
-
-function updateKaijuFires(t) {
-  for (const [target, { fire, start, height, smokeX, smokeZ }] of kaijuFires) {
-    const age = t - start;
-    if (age > 7) {
-      fire.removeFromParent();
-      kaijuFires.delete(target);
-      continue;
-    }
-    const size = height * Math.min(1, .4 + age * 2, (7 - age) * .85);
-    for (let i = 0; i < 6; i++) {
-      const flame = fire.children[i];
-      const flicker = reducedMotion.matches ? 1 : 1 + Math.sin(t * 17 + i * 2.1) * .22;
-      const length = size * flicker * (.63 + i % 3 * .2);
-      flame.scale.setScalar(length);
-      flame.scale.x *= .31;
-      flame.scale.z *= .31;
-      flame.position.y = length * .46;
-      flame.rotation.z = Math.sin(i * 2) * .19;
-    }
-    for (let i = 0; i < 3; i++) {
-      const puff = fire.children[i + 6];
-      const rise = reducedMotion.matches ? i / 3 : (age * .64 + i / 3) % 1;
-      puff.position.set(smokeX + rise * .8, size + rise * height * 1.6, smokeZ + rise * .23);
-      puff.scale.setScalar(size * (.14 + rise * .23));
-    }
-  }
-}
-
-function updateKaijuBreath(f, t) {
-  const age = t - f.breathAt;
-  kaijuBreath.visible = age < .85;
-  if (!kaijuBreath.visible) return;
-  const heading = kaiju.rotation.y;
-  const x = Math.sin(heading), z = Math.cos(heading);
-  const length = 8 * Math.min(1, .15 + age * 3.5);
-  kaiju.getObjectByName('head').localToWorld(kaijuMouth.set(0, -.52, 1.06));
-  for (let i = 0; i < kaijuBreath.count; i++) {
-    const part = reducedMotion.matches ? i / kaijuBreath.count : (age * 2.4 + i / kaijuBreath.count) % 1;
-    const distance = part * length;
-    const angle = i * 2.4;
-    const spread = part * Math.sin(i * 4) * 1.3;
-    kaijuBreathParticle.position.set(kaijuMouth.x + x * distance + z * Math.cos(angle) * spread,
-      kaijuMouth.y - distance * .21 + Math.sin(angle) * spread * .48,
-      kaijuMouth.z + z * distance - x * Math.cos(angle) * spread);
-    kaijuBreathParticle.rotation.set(angle, heading + angle, part * 3);
-    kaijuBreathParticle.scale.setScalar((.15 + .62 * part) * Math.min(1, (.85 - age) * 6));
-    kaijuBreathParticle.updateMatrix();
-    kaijuBreath.setMatrixAt(i, kaijuBreathParticle.matrix);
-  }
-  kaijuBreath.instanceMatrix.needsUpdate = true;
-  for (const target of [...kaijuTrees, ...BUILDINGS]) {
-    const dx = target.x - kaijuMouth.x, dz = target.z - kaijuMouth.z;
-    const forward = dx * x + dz * z;
-    const radius = target.radius ?? 2.45;
-    if (forward <= 0 || forward > length + radius) continue;
-    const width = .34 + forward * .17;
-    if (Math.abs(dx * z - dz * x) > width + radius) continue;
-    const height = kaijuMouth.y - forward * .21;
-    if (height - width * .7 > (target.height ?? target.labelHeight ?? 4) || height + width * .7 < 0) continue;
-    lightKaijuFire(target, t, Math.atan2(-dx, -dz));
-  }
-}
-
-function updateKaijuCollisions(f, t) {
-  const { x, y, z } = kaiju.position;
-  for (const bridge of bridges) {
-    const [near, far] = riverBanks(bridge.x);
-    if (bridge.hitAt === null && y < 1.05 && Math.abs(x - bridge.x) < .58 + bridge.width * .5
-        && z >= near - .45 && z <= far + .45) bridge.hitAt = t;
-  }
-  animateHangangBridges(bridges, 0, 0, t);
-  if (f.stride || f.jumpAt !== null) {
-    for (const building of BUILDINGS) {
-      if (!building.group.visible || kaijuCollapses.has(building) ||
-          Math.hypot(x - building.x, z - building.z) > 2.85) continue;
-      kaijuCollapses.set(building, { start: t, position: building.group.position.clone(),
-        rotation: building.group.rotation.clone(), heading: kaiju.rotation.y });
-      burstDebris(building.x, building.z, t, true);
-    }
-  }
-  for (const [building, { start, position, rotation, heading }] of kaijuCollapses) {
-    const fall = Math.min(1, (t - start) / .92);
-    const g = building.group;
-    g.position.y = position.y - fall * fall * 4.6;
-    g.rotation.x = rotation.x + Math.cos(heading) * fall * .77;
-    g.rotation.z = rotation.z - Math.sin(heading) * fall * .77;
-    g.visible = fall < 1;
-  }
-}
-
-function resetKaijuEffects() {
-  kaijuBreath.visible = false;
-  for (const { fire } of kaijuFires.values()) fire.removeFromParent();
-  kaijuFires.clear();
-  for (const [building, { position, rotation }] of kaijuCollapses) {
-    building.group.position.copy(position);
-    building.group.rotation.copy(rotation);
-    building.group.visible = true;
-  }
-  kaijuCollapses.clear();
-  for (let i = debris.length - 1; i >= 0; i--) {
-    if (debris[i].fromKaiju) removeDebris(i);
-  }
-}
 function destroyCabinet(t) {
   const g = cabinetBuilding.group;
   g.visible = false; g.scale.setScalar(1); g.position.x = cabinetBuilding.x;
@@ -1469,85 +1273,29 @@ function finishKaiju(time) {
   kaijuEvent = null;
   kaiju.visible = false;
   nextKaijuAt = time + 14 + Math.random() * 18;
-  if (kaijuReturnView) {
-    resetKaijuEffects();
-    const restoreFocus = kaijuControls.contains(document.activeElement);
-    kaijuKeyboard.clear();
-    kaijuPointers.clear();
-    kaijuControls.hidden = true;
-    kaijuStart.hidden = false;
-    mapHint.hidden = false;
-    controls.enabled = true;
-    controls.target.copy(kaijuReturnView.target);
-    camera.position.copy(kaijuReturnView.position);
-    kaijuReturnView = null;
-    controls.update();
-    if (restoreFocus) kaijuStart.focus();
-  }
 }
-function followKaiju() {
-  controls.target.set(kaiju.position.x, 1.05 + (kaiju.position.y + .9) * .42, kaiju.position.z);
-  camera.position.copy(controls.target).add(kaijuCameraOffset);
-}
-const kaijuCameraOffset = new THREE.Vector3(0, 5.7, 8.5);
-function updateControlledKaiju(f, t) {
-  const directions = new Set([...kaijuKeyboard.values(), ...kaijuPointers.values()]);
-  const dx = Number(directions.has('right')) - Number(directions.has('left'));
-  const dz = Number(directions.has('down')) - Number(directions.has('up'));
-  const dt = THREE.MathUtils.clamp(t - f.lastT, 0, .05);
-  f.lastT = t;
-  if (dx || dz) {
-    const distance = 3.6 * dt / Math.hypot(dx, dz);
-    let x = kaiju.position.x + dx * distance;
-    let z = kaiju.position.z + dz * distance;
-    const edge = Math.max(1, Math.hypot(x, z) / 23);
-    x /= edge;
-    z /= edge;
-    const moved = Math.hypot(x - kaiju.position.x, z - kaiju.position.z);
-    kaiju.position.x = x;
-    kaiju.position.z = z;
-    const angle = Math.atan2(dx, dz) - kaiju.rotation.y;
-    kaiju.rotation.y += Math.atan2(Math.sin(angle), Math.cos(angle)) * Math.min(1, dt * 14);
-    f.step += moved * 4;
-    f.stride = moved > .00001 ? 1 : 0;
-  } else {
-    f.stride = 0;
-  }
-  const [near, far] = riverBanks(kaiju.position.x);
-  f.groundY = THREE.MathUtils.damp(f.groundY, kaiju.position.z >= near && kaiju.position.z <= far ? -.9 : .06, 9, dt);
-  const jump = f.jumpAt === null ? 1 : Math.min(1, (t - f.jumpAt) / .86);
-  if (jump >= 1) f.jumpAt = null;
-  const lift = 2.5 * 4 * jump * (1 - jump);
-  poseKaiju(t, f.step, reducedMotion.matches ? 0 : f.stride, false, f.groundY + lift);
-  updateKaijuCollisions(f, t);
-  updateKaijuBreath(f, t);
-  updateKaijuFires(t);
-  followKaiju();
-}
-function poseKaiju(t, step, amp, automatic, groundY = -.9) {
+function poseKaiju(t, step, amp) {
   const sw = Math.sin(step);
   const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
   const armL = kaiju.getObjectByName('armL'), armR = kaiju.getObjectByName('armR');
   const head = kaiju.getObjectByName('head');
-  kaiju.position.y = groundY + Math.abs(Math.cos(step)) * .13 * amp;
+  kaiju.position.y = -.9 + Math.abs(Math.cos(step)) * .13 * amp;
   kaiju.rotation.z = sw * .045 * amp;
   legL.rotation.x = sw * .5 * amp;
   legR.rotation.x = -sw * .5 * amp;
   armL.rotation.x = -sw * .38 * amp;
   armR.rotation.x = sw * .38 * amp;
-  const swing = Math.cos(step) * .06 * (automatic ? 1 : amp);
+  const swing = Math.cos(step) * .06;
   armL.rotation.z = .18 + swing;
   armR.rotation.z = -.18 - swing;
-  head.rotation.x = automatic && Math.max(0, Math.sin(t * .55)) > .96 ? -.4 : Math.sin(step * .5) * .05 * (automatic ? 1 : amp);
-  head.rotation.y = automatic ? Math.sin(t * .4) * .18 : 0;
+  head.rotation.x = Math.sin(t * .55) > .96 ? -.4 : Math.sin(step * .5) * .05 * (automatic ? 1 : amp);
+  head.rotation.y = Math.sin(t * .4) * .18;
 }
 function updateKaiju(t) {
   if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
-  if (f.phase === 'controlled') {
-    updateControlledKaiju(f, t);
-  } else if (f.phase === 'rise') {
+  if (f.phase === 'rise') {
     const k = Math.min(1, (t - f.start) / 3.4);
     kaiju.position.lerpVectors(f.from, new THREE.Vector3(f.from.x, -.9, f.from.z), ease(k));
     kaiju.rotation.y = Math.PI / 2;
@@ -1565,7 +1313,7 @@ function updateKaiju(t) {
     f.lastT = t;
     kaiju.position.set(x, -.9, z);
     kaiju.rotation.y += ((dx >= 0 ? Math.PI / 2 : -Math.PI / 2) - kaiju.rotation.y) * .04;
-    poseKaiju(t, f.step, .25 + speed * .75, true);
+    poseKaiju(t, f.step, .25 + speed * .75);
     if (k >= 1) { f.phase = 'sink'; f.start = t; f.sinkFrom = kaiju.position.clone(); }
   } else {
     const k = Math.min(1, (t - f.start) / 3.4);
@@ -1705,7 +1453,7 @@ function removeDebris(index) {
   piece.geometry.dispose();
   piece.material.dispose();
 }
-function burstDebris(x, z, time, fromKaiju = false) {
+function burstDebris(x, z, time) {
   for (let i = 0; i < 46; i++) {
     const piece = box(.12 + Math.random() * .24, .1 + Math.random() * .22, .12 + Math.random() * .24,
       [0xd8d2c2, 0x9fc6ba, 0x2a7d8c, 0xe9e2d2][i % 4], x, 1 + Math.random() * 2.6, z);
@@ -1713,7 +1461,7 @@ function burstDebris(x, z, time, fromKaiju = false) {
       2.4 + Math.random() * 2.8, (Math.random() - .5) * 3.6);
     piece.userData.spin = (Math.random() - .5) * 9;
     piece.castShadow = true; scene.add(piece);
-    debris.push({ piece, born: time, fromKaiju });
+    debris.push({ piece, born: time });
   }
 }
 // 질감 텍스처 (비늘·금속 패널)
@@ -1883,7 +1631,7 @@ const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const updateMapEnvironment = createMapEnvironment({
   scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials,
-  controls: document.querySelector('#map-environment'), reducedMotion
+  status: document.querySelector('#seoul-weather-status'), reducedMotion
 });
 const clock = new THREE.Clock();
 (function animate() {
@@ -1892,7 +1640,7 @@ const clock = new THREE.Clock();
   updateMapEnvironment(t);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   for (const b of BUILDINGS) {
-    if (!kaijuCollapses.has(b)) b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;
+    b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;
   }
   if (fly) {
     fly.t = Math.min(1, fly.t + .022);
@@ -1920,7 +1668,7 @@ const clock = new THREE.Clock();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
     const v = new THREE.Vector3(b.x, b.labelHeight ?? 4.6, b.z).project(camera);
-    const behind = v.z > 1 || kaijuCollapses.has(b);
+    const behind = v.z > 1;
     el.style.display = behind ? 'none' : '';
     el.style.left = Math.min(sceneEl.clientWidth - 62, Math.max(62, (v.x * .5 + .5) * sceneEl.clientWidth)) + 'px';
     el.style.top = (-v.y * .5 + .5) * sceneEl.clientHeight + 'px';
@@ -2063,7 +1811,6 @@ for (const b of BUILDINGS) {
   b.button = btn; buttonsEl.append(btn);
 }
 function openPanel() {
-  if (kaijuReturnView) finishKaiju(clock.getElapsedTime());
   panel.classList.add('open');
   panel.scrollTop = 0;
 }
@@ -2072,98 +1819,6 @@ function closePanel() {
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
   homeView();
 }
-function startKaijuControl() {
-  if (kaijuStart.hidden) return;
-  const x = kaiju.visible ? kaiju.position.x : -8;
-  const z = kaiju.visible ? kaiju.position.z : riverCenter(x);
-  const heading = kaiju.visible ? kaiju.rotation.y : .85;
-  if (panel.classList.contains('open')) closePanel();
-  kaijuReturnView = {
-    target: (fly?.toT ?? controls.target).clone(),
-    position: (fly?.toP ?? camera.position).clone()
-  };
-  fly = null;
-  controls.enabled = false;
-  const t = clock.getElapsedTime();
-  if (robotEvent) finishRobot(t);
-  if (ufoFlight && ufoFlight.phase !== 'leave') {
-    ufoFlight = null;
-    ufo.visible = false;
-    cabinetBuilding.group.position.x = cabinetBuilding.x;
-    cabinetBuilding.group.scale.y = 1;
-  }
-  resetHangangBridges(bridges);
-  kaijuEvent = { phase: 'controlled', lastT: t, step: 0, stride: 0, groundY: -.9,
-    jumpAt: null, breathAt: -Infinity };
-  kaiju.position.set(x, -.9, z);
-  kaiju.rotation.set(0, heading, 0);
-  poseKaiju(0, 0, 0, false);
-  kaiju.visible = true;
-  followKaiju();
-  kaijuStart.hidden = true;
-  mapHint.hidden = true;
-  kaijuControls.hidden = false;
-  kaijuStop.focus();
-}
-function jumpKaiju() {
-  if (kaijuReturnView && kaijuEvent.jumpAt === null) kaijuEvent.jumpAt = clock.getElapsedTime();
-}
-function breatheKaiju() {
-  if (!kaijuReturnView) return;
-  const t = clock.getElapsedTime();
-  if (t - kaijuEvent.breathAt >= 1.15) kaijuEvent.breathAt = t;
-}
-kaijuStart.addEventListener('click', startKaijuControl);
-kaijuStop.addEventListener('click', () => finishKaiju(clock.getElapsedTime()));
-document.querySelector('#kaiju-jump').addEventListener('click', jumpKaiju);
-document.querySelector('#kaiju-breathe').addEventListener('click', breatheKaiju);
-addEventListener('keydown', event => {
-  if (!kaijuReturnView || event.isComposing) return;
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    finishKaiju(clock.getElapsedTime());
-    return;
-  }
-  if (event.metaKey || event.ctrlKey || event.altKey ||
-      event.target.closest?.('input, textarea, select, [contenteditable]')) return;
-  if (event.code === 'KeyF') {
-    event.preventDefault();
-    if (!event.repeat) breatheKaiju();
-    return;
-  }
-  if (event.code === 'Space' && !event.target.closest?.('[data-direction], #kaiju-jump, #kaiju-breathe')) {
-    event.preventDefault();
-    if (!event.repeat) jumpKaiju();
-    return;
-  }
-  const direction = event.code === 'Space' || event.code === 'Enter'
-    ? event.target.closest?.('[data-direction]')?.dataset.direction
-    : kaijuDirectionByKey[event.code];
-  if (!direction) return;
-  event.preventDefault();
-  kaijuKeyboard.set(event.code, direction);
-});
-addEventListener('keyup', event => kaijuKeyboard.delete(event.code));
-function clearKaijuInput() {
-  kaijuKeyboard.clear();
-  kaijuPointers.clear();
-}
-addEventListener('blur', clearKaijuInput);
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) clearKaijuInput();
-});
-for (const button of kaijuControls.querySelectorAll('[data-direction]')) {
-  button.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    button.setPointerCapture(event.pointerId);
-    kaijuPointers.set(event.pointerId, button.dataset.direction);
-  });
-  const release = event => kaijuPointers.delete(event.pointerId);
-  button.addEventListener('pointerup', release);
-  button.addEventListener('pointercancel', release);
-  button.addEventListener('lostpointercapture', release);
-}
-kaijuStart.hidden = false;
 function executiveChart() {
   const offices = officeholdersOn(catalog, selectedDate || catalog.asOf, !selectedDate);
   const rootId = 'executive';
