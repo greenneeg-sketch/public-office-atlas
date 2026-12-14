@@ -54,63 +54,139 @@ function makeBlade(root, color) {
   return { group, blade };
 }
 
+// Oval cross-sections shape the heads and bodies while preserving the duel's joint rig.
+function loft(parent, surface, rows) {
+  const sides = 20;
+  const positions = [], indices = [];
+  for (const [row, [y, width, depth, z = 0]] of rows.entries()) {
+    for (let side = 0; side < sides; side++) {
+      const angle = side / sides * Math.PI * 2;
+      positions.push(width * Math.cos(angle), y, z + depth * Math.sin(angle));
+      if (row + 1 === rows.length) continue;
+      const i = row * sides + side;
+      const next = row * sides + (side + 1) % sides;
+      indices.push(i, i + sides, next, next, i + sides, next + sides);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return mesh(parent, geometry, surface, 0, 0, 0);
+}
+
+function detail(parent, surface, points, z) {
+  const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
+  return mesh(parent, new THREE.ShapeGeometry(shape), surface, 0, 0, z);
+}
+
+function suitCharacter(root, skin, suit) {
+  const shirt = material(0xe8e9e8);
+  const lapel = material(0x263345);
+  const hair = material(0xc3a570);
+  const hairLight = material(0xd1b787);
+  const brows = material(0xa8825b);
+  const dark = material(0x30333b);
+  const mouth = material(0x935e4f);
+  const redTie = material(0xc72034);
+  root.scale.y = 1.11;
+
+  loft(root, suit, [
+    [.47, .01, .01], [.51, .288, .209], [.64, .303, .235], [.81, .317, .259],
+    [.96, .32, .238], [1.06, .296, .202], [1.11, .161, .14], [1.13, .01, .01]
+  ]);
+  detail(root, shirt, [[-.137, 1.085], [.137, 1.085], [.073, .565], [-.076, .565]], .249);
+  for (const side of [-1, 1]) {
+    detail(root, lapel, [[side * .12, 1.097], [side * .237, 1.018],
+      [side * .183, .947], [side * .209, .906], [side * .069, .662]], .269);
+    detail(root, shirt, [[side * .067, 1.09], [side * .128, 1.066],
+      [side * .083, .998], [0, 1.053]], .277);
+    box(root, lapel, side * .202, .663, .217, .133, .036, .039);
+    oval(root, skin, side * .206, 1.303, -.018, .039, .075, .041);
+  }
+  detail(root, redTie, [[-.027, 1.052], [0, 1.083], [.034, 1.052], [.022, 1.014],
+    [.044, .624], [0, .578], [-.046, .623], [-.018, 1.014]], .292);
+  oval(root, skin, 0, 1.119, 0, .119, .095, .108);
+  loft(root, skin, [
+    [1.119, .03, .055, .041], [1.154, .116, .137, .028], [1.208, .18, .168, .019],
+    [1.314, .213, .184, .009], [1.43, .211, .171, -.009],
+    [1.535, .143, .137, -.02], [1.565, .02, .022, -.02]
+  ]);
+  oval(root, skin, 0, 1.315, .191, .037, .073, .054).rotation.x = -.18;
+  oval(root, mouth, 0, 1.221, .181, .066, .011, .015).rotation.z = .065;
+  for (const side of [-1, 1]) {
+    oval(root, dark, side * .086, 1.362, .185, .045, .013, .017).rotation.z = side * .08;
+    oval(root, brows, side * .084, 1.392, .178, .056, .02, .023).rotation.z = side * .16;
+    oval(root, hair, side * .186, 1.433, -.036, .057, .123, .137).rotation.z = -side * .25;
+  }
+  oval(root, hair, .022, 1.509, -.022, .212, .107, .182);
+  oval(root, hairLight, -.052, 1.552, .099, .207, .077, .118).rotation.z = -.16;
+  oval(root, hairLight, -.071, 1.529, .167, .179, .053, .067).rotation.z = -.12;
+  oval(root, hair, .149, 1.452, .068, .068, .071, .097).rotation.z = .29;
+}
+
+function greyVisitor(root, skin) {
+  const eye = material(0x10181d, { roughness: .19 });
+  const eyelid = material(0x4b6875);
+  loft(root, skin, [
+    [.34, .012, .016], [.395, .151, .094], [.52, .125, .087],
+    [.65, .134, .092], [.76, .194, .119], [.84, .167, .101], [.89, .066, .059], [.91, .014, .015]
+  ]);
+  loft(root, skin, [
+    [.82, .064, .061], [.91, .056, .057, -.009], [1.04, .062, .058, -.018],
+    [1.12, .085, .076, -.019]
+  ]);
+  loft(root, skin, [
+    [1.03, .022, .037, .055], [1.071, .083, .091, .054], [1.141, .141, .132, .023],
+    [1.252, .199, .167, -.007], [1.373, .209, .171, -.024],
+    [1.477, .151, .126, -.046], [1.505, .019, .022, -.05]
+  ]);
+  oval(root, eyelid, 0, 1.113, .15, .042, .008, .015);
+  oval(root, skin, 0, 1.174, .146, .026, .043, .028);
+  for (const side of [-1, 1]) {
+    const socket = oval(root, eyelid, side * .086, 1.252, .141, .09, .061, .035);
+    socket.rotation.set(0, side * .34, side * .28);
+    const blackEye = oval(root, eye, side * .085, 1.254, .162, .076, .048, .032);
+    blackEye.rotation.copy(socket.rotation);
+    oval(root, skin, side * .077, .757, .08, .092, .1, .049);
+  }
+}
+
 function fighter(stage, visitor) {
   const root = new THREE.Group();
   stage.add(root);
-  const clothes = material(visitor ? 0x394961 : 0x162d51);
-  const shoes = material(0x171e29);
-  const skin = material(visitor ? 0x68ad79 : 0xe5a57d);
-  const trim = material(visitor ? 0x82d1d1 : 0xffffff);
-  const onyx = material(0x162631);
-
-  if (visitor) {
-    mesh(root, new THREE.CylinderGeometry(.19, .22, .53, 8), clothes, 0, .59, 0);
-    oval(root, skin, 0, 1.05, .015, .24, .27, .19);
-    for (const side of [-1, 1]) {
-      const antenna = mesh(root, new THREE.CylinderGeometry(.016, .024, .19, 6), skin, side * .1, 1.34, 0);
-      antenna.rotation.z = -side * .25;
-      oval(root, trim, side * .125, 1.43, 0, .045, .043, .042);
-      oval(root, onyx, side * .092, 1.07, .168, .059, .081, .041).rotation.z = side * .27;
-    }
-    box(root, trim, 0, .78, .18, .22, .065, .018);
-    box(root, trim, 0, .43, .217, .36, .061, .026);
-  } else {
-    root.scale.y = 1.11;
-    oval(root, clothes, 0, .79, 0, .36, .43, .29);
-    box(root, trim, 0, .96, .251, .224, .42, .036);
-    const tie = material(0xd72438);
-    mesh(root, new THREE.CylinderGeometry(.038, .068, .35, 4), tie, 0, .85, .287);
-    box(root, tie, 0, 1.032, .283, .088, .07, .055);
-    for (const side of [-1, 1]) {
-      box(root, clothes, side * .109, .99, .265, .099, .335, .038).rotation.z = -side * .32;
-      oval(root, skin, side * .193, 1.322, 0, .044, .068, .034);
-      oval(root, onyx, side * .075, 1.355, .173, .028, .02, .021);
-    }
-    oval(root, skin, 0, 1.34, .012, .194, .216, .176);
-    oval(root, skin, 0, 1.318, .174, .035, .042, .041);
-    const hair = material(0xedc451);
-    oval(root, hair, 0, 1.475, -.008, .2, .098, .179);
-    oval(root, hair, -.031, 1.48, .125, .169, .054, .088).rotation.z = -.27;
-    oval(root, hair, -.082, 1.535, .075, .133, .062, .089).rotation.z = .2;
-  }
+  const skin = material(visitor ? 0x78929e : 0xe3ac89, { roughness: visitor ? .51 : .69 });
+  const clothes = visitor ? skin : material(0x1d2b40);
+  const shoes = visitor ? skin : material(0x222932);
+  if (visitor) greyVisitor(root, skin);
+  else suitCharacter(root, skin, clothes);
 
   const hip = visitor ? .4 : .53;
   const legs = [-1, 1].map(side => {
     const leg = new THREE.Group();
     leg.position.set(side * (visitor ? .105 : .145), hip, 0);
     root.add(leg);
-    box(leg, clothes, 0, -hip * .44, 0, .177, hip * .9, .188);
-    box(leg, shoes, 0, -hip + .059, .065, .211, .118, .29);
+    loft(leg, clothes, [
+      [-hip + .055, visitor ? .034 : .077, visitor ? .037 : .078],
+      [-hip * .66, visitor ? .048 : .083, visitor ? .047 : .088],
+      [-hip * .39, visitor ? .057 : .089, visitor ? .055 : .096],
+      [.015, visitor ? .075 : .105, visitor ? .069 : .11]
+    ]);
+    oval(leg, shoes, 0, -hip + .048, visitor ? .045 : .061,
+      visitor ? .066 : .102, .049, visitor ? .126 : .149);
+    if (visitor) for (const toe of [-1, 0, 1]) {
+      oval(leg, skin, toe * .036, -hip + .028, .128, .019, .021, .058 - Math.abs(toe) * .01);
+    }
     return leg;
   });
-  const shoulderY = visitor ? .79 : 1.03;
+  const shoulderY = visitor ? .787 : 1.03;
   const shoulderWidth = visitor ? .193 : .32;
   const arms = [-1, 1].map(side => ({
     side,
     shoulder: new THREE.Vector3(side * shoulderWidth, shoulderY, 0),
-    upper: mesh(root, new THREE.CylinderGeometry(.083, .093, 1, 8), clothes, 0, 0, 0),
-    lower: mesh(root, new THREE.CylinderGeometry(.066, .079, 1, 8), clothes, 0, 0, 0),
-    hand: oval(root, skin, 0, 0, 0, .071, .081, .075)
+    upper: mesh(root, new THREE.CylinderGeometry(visitor ? .041 : .079, visitor ? .061 : .103, 1, 10), clothes, 0, 0, 0),
+    lower: mesh(root, new THREE.CylinderGeometry(visitor ? .026 : .061, visitor ? .042 : .079, 1, 10), clothes, 0, 0, 0),
+    hand: oval(root, skin, 0, 0, 0, visitor ? .048 : .071, visitor ? .064 : .081, visitor ? .042 : .069)
   }));
   return { root, legs, arms, sword: makeBlade(root, visitor ? 0x9af83f : 0x34aafa) };
 }
@@ -163,7 +239,7 @@ export function createRooftopDuel(building) {
       const lift = ROOF_Y * (1 - (1 - jump) ** 2) + .8 * Math.sin(jump * Math.PI);
       const down = .72 * Math.sin(retreat * Math.PI) - ROOF_Y * retreat ** 2;
       actor.root.position.set(side * spread, lift + down, -2.33 + 1.54 * landingZ - 1.6 * retreat);
-      actor.root.rotation.y = -side * Math.PI / 2 * ease(1.38 + offset, 2.25) + side * .4 * ease(8.1, 8.9);
+      actor.root.rotation.y = -side * 1.15 * ease(1.38 + offset, 2.25) + side * .4 * ease(8.1, 8.9);
       const stride = Math.sin(elapsed * 13 + i) * .24 * combat * (1 - pulse);
       actor.legs[0].rotation.x = stride + .52 * Math.sin(jump * Math.PI);
       actor.legs[1].rotation.x = -stride - .4 * Math.sin(jump * Math.PI);
