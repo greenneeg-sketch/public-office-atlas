@@ -209,7 +209,7 @@ import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=reference-models';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=character-details';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -1711,7 +1711,7 @@ panel.addEventListener('click', event => {
   }
   if (play.dataset.playBuildingScene === 'duel') {
     closePanel();
-    flyTo(new THREE.Vector3(whiteHouseBuilding.x, 2.75, whiteHouseBuilding.z - .38), 9.15, 1.03,
+    flyTo(new THREE.Vector3(whiteHouseBuilding.x, 2.95, whiteHouseBuilding.z - .44), 7.95, 1.03,
       new THREE.Vector3(.16, .64, 1));
     rooftopDuel.play(clock.getElapsedTime());
     return;
