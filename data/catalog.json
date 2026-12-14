@@ -2494,7 +2494,8 @@
    "parentId": null,
    "aliases": [
     "문체부 장관"
-   ]
+   ],
+   "asOf": "2026-12-15"
   },
   {
    "id": "agriculture-minister",
@@ -20377,6 +20378,21 @@
      34
     ]
    }
+  },
+  {
+   "id": "gang-yu-jeong",
+   "name": "강유정",
+   "relatedSourceIds": [
+    "gang-yu-jeong-culture-approval"
+   ],
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/%EA%B0%95%EC%9C%A0%EC%A0%95_20250306.png",
+    "sourceId": "gang-yu-jeong-photo",
+    "credit": "민주당티비",
+    "capturedOn": "2025-03-06",
+    "rights": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   }
   }
  ],
  "terms": [
@@ -21810,14 +21826,15 @@
    "officeId": "culture-minister",
    "personId": "choi-hwi-young",
    "firstVerifiedOn": "2026-12-11",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-11",
+   "endsOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "culture-profile"
    ],
    "verificationSourceIds": [
     "culture-profile",
-    "ministry-cabinet-crosscheck"
+    "ministry-cabinet-crosscheck",
+    "gang-yu-jeong-culture-approval"
    ]
   },
   {
@@ -28489,6 +28506,18 @@
    "verificationSourceIds": [
     "regional-police-jjpolice-head-record"
    ]
+  },
+  {
+   "officeId": "culture-minister",
+   "personId": "gang-yu-jeong",
+   "appointmentAnnouncedOn": "2026-12-14",
+   "startsOn": "2026-12-15",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-15",
+   "sourceIds": [
+    "gang-yu-jeong-culture-approval"
+   ],
+   "verificationSourceIds": []
   }
  ],
  "sources": [
@@ -32464,6 +32493,17 @@
    "url": "https://www.spo.go.kr/site/gunsan/ex/general/General_List.do",
    "kind": "official",
    "datedOn": "2026-12-14"
+  },
+  {
+   "id": "gang-yu-jeong-culture-approval",
+   "title": "한준호·강유정 장관 임명 재가 (연합뉴스)",
+   "url": "https://www.yna.co.kr/view/AKR20261214107351001",
+   "datedOn": "2026-12-14"
+  },
+  {
+   "id": "gang-yu-jeong-photo",
+   "title": "강유정 사진 원문 (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:%EA%B0%95%EC%9C%A0%EC%A0%95_20250306.png"
   }
  ]
 }
