@@ -236,7 +236,8 @@ const US_DEPARTMENTS = [
   ['education', '교육부', 'www.ed.gov'], ['veterans', '보훈부', 'www.va.gov'],
   ['homeland', '국토안보부', 'www.dhs.gov']
 ];
-const domesticBuildings = BUILDINGS.filter(building => building.id !== 'whitehouse');
+const assemblyBuilding = BUILDINGS.find(building => building.id === 'assembly');
+const cabinetBuilding = BUILDINGS.find(building => building.id === 'nkcabinet');
 const REGIONS = [ // [이름, 열, 행]
   ['강원', 3, 0], ['인천', 0, 1], ['서울', 1, 1], ['경기', 2, 1],
   ['충남', 1, 2], ['충북', 2, 2], ['경북', 3, 2], ['세종', 1, 3], ['대전', 2, 3], ['대구', 3, 3],
@@ -954,9 +955,11 @@ for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-15, 8, 3.6], [14, 9, 3.2
   hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; scene.add(hill);
 }
 const pickables = [], labels = [];
+renderer.localClippingEnabled = true;
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
-  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? .35 : b.id === 'supreme' ? -.3 : .12; g.userData.building = b;
+  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? .35 : b.id === 'supreme' ? -.3 : .12;
+  if (b === assemblyBuilding) b.halves = createAssemblyHalves(g);
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
   plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; scene.add(plaza, g);
@@ -1014,6 +1017,16 @@ const ufo = new THREE.Group();
 }
 ufo.visible = false; ufo.scale.setScalar(1.19); scene.add(ufo);
 let ufoFlight = null, nextUfoAt = 5 + Math.random() * 8;
+function startUfo(t) {
+  if (ufoFlight || !cabinetBuilding.group.visible) return;
+  const { x, z } = cabinetBuilding;
+  ufoFlight = {
+    start: t, phase: 'approach',
+    from: new THREE.Vector3(x - 8, 5.4, z - 3),
+    hover: new THREE.Vector3(x, 6.1, z)
+  };
+  ufo.visible = true;
+}
 function updateUfo(t) {
   for (let i = debris.length - 1; i >= 0; i--) {
     const d = debris[i], age = t - d.born;
@@ -1022,16 +1035,13 @@ function updateUfo(t) {
     d.piece.rotation.x += d.piece.userData.spin * .016;
     d.piece.rotation.z += d.piece.userData.spin * .013;
     if (d.piece.position.y < .12) { d.piece.position.y = .12; d.piece.userData.v.set(0, 0, 0); }
-    if (age > 5) { scene.remove(d.piece); debris.splice(i, 1); }
+    if (age > 5) {
+      scene.remove(d.piece);
+      d.piece.geometry.dispose(); d.piece.material.dispose();
+      debris.splice(i, 1);
+    }
   }
-  if (!ufoFlight && t > nextUfoAt && !kaijuEvent) {
-    const target = Math.random() < .55 ? BUILDINGS.find(b => b.id === 'assembly')
-      : domesticBuildings[Math.floor(Math.random() * domesticBuildings.length)];
-    ufoFlight = { start: t, phase: 'approach', target,
-      from: new THREE.Vector3(-24, 5.4, target.z - 3),
-      hover: new THREE.Vector3(target.x, 6.1, target.z) };
-    ufo.visible = true;
-  }
+  if (t > nextUfoAt && !kaijuEvent && !robotEvent && !reducedMotion.matches) startUfo(t);
   if (!ufoFlight) return;
   const f = ufoFlight, beam = ufo.getObjectByName('beam');
   const ease = k => 1 - Math.pow(1 - k, 3);
@@ -1049,21 +1059,13 @@ function updateUfo(t) {
     beam.scale.set(.35 + grow * 2.6, .35 + grow * 2.2, .35 + grow * 2.6);
     beam.position.y = -.3 - beam.scale.y * 1.3;   // 빔 윗끝을 본체 밑에 고정
     beam.material.opacity = .14 + grow * .34;
-    const g = f.target.group;
+    const g = cabinetBuilding.group;
     if (g.visible) {
-      g.position.x = f.target.x + Math.sin(t * 34) * .05 * k;
+      g.position.x = cabinetBuilding.x + Math.sin(t * 34) * .05 * k;
       g.scale.y = 1 - k * .25;
     }
-    if (k >= 1 && !f.destroyed) {
-      f.destroyed = true;
-      if (f.target.id === 'assembly') {
-        // 국회의사당이 부서지면 그 안에서 로봇 등장
-        destroyBuilding(f.target, 11000);
-        robot.visible = true;
-        robot.position.set(f.target.x, -3.4, f.target.z);
-        robot.rotation.set(0, .5, 0);
-        robotEvent = { start: t };
-      } else destroyBuilding(f.target);
+    if (k >= 1) {
+      destroyCabinet(t);
       f.phase = 'leave'; f.start = t;
     }
   } else {
@@ -1167,13 +1169,13 @@ const kaiju = new THREE.Group();
   kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
 kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
-let robotEvent = null;
+let robotEvent = null, nextRobotAt = 9;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
-function destroyBuilding(target, delay = 4200) {
-  const g = target.group;
-  g.visible = false; g.scale.setScalar(1); g.position.x = target.x;
-  burstDebris(target.x, target.z);
+function destroyCabinet(t) {
+  const g = cabinetBuilding.group;
+  g.visible = false; g.scale.setScalar(1); g.position.x = cabinetBuilding.x;
+  burstDebris(cabinetBuilding.x, cabinetBuilding.z, t);
   setTimeout(() => {
     g.visible = true; g.scale.setScalar(.2);
     const t0 = performance.now();
@@ -1184,7 +1186,7 @@ function destroyBuilding(target, delay = 4200) {
       if (kk < 1) requestAnimationFrame(growBack); else g.scale.setScalar(1);
     };
     growBack();
-  }, delay);
+  }, 4200);
 }
 function startKaiju(time) {
   resetHangangBridges(bridges);
@@ -1212,7 +1214,7 @@ function finishKaiju(time) {
   }
 }
 function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !reducedMotion.matches) startKaiju(t);
+  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   const legL = kaiju.getObjectByName('legL'), legR = kaiju.getObjectByName('legR');
@@ -1327,47 +1329,58 @@ const robot = new THREE.Group();
   }
   robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
-robot.visible = false; robot.scale.setScalar(.8); scene.add(robot);
-// 국회의사당 좌/우 반쪽 (클리핑 평면)
-renderer.localClippingEnabled = true;
-let assemblyHalves = null;
-function splitAssembly() {
-  const target = BUILDINGS.find(b => b.id === 'assembly');
-  if (!assemblyHalves) {
-    assemblyHalves = [-1, 1].map(side => {
-      const clone = target.group.clone(true);
-      const plane = new THREE.Plane(new THREE.Vector3(-side, 0, 0), 0);
-      clone.traverse(o => {
-        if (o.isMesh) {
-          o.material = o.material.clone();
-          o.material.clippingPlanes = [plane];
-          o.material.clipShadows = true;
-        }
-      });
-      clone.userData.plane = plane; clone.userData.side = side;
-      scene.add(clone); return clone;
+const assemblyHangar = new THREE.Group();
+assemblyHangar.position.copy(assemblyBuilding.group.position);
+assemblyHangar.quaternion.copy(assemblyBuilding.group.quaternion);
+const assemblyDock = box(1.82, .28, 4.25, 0x657f7b, 0, .16, .74);
+assemblyDock.visible = false;
+assemblyDock.receiveShadow = true;
+assemblyHangar.add(assemblyDock);
+scene.add(assemblyHangar);
+robot.visible = false;
+
+function createAssemblyHalves(model) {
+  return [-1, 1].map(side => {
+    const group = model.clone(true);
+    const plane = new THREE.Plane();
+    const clippedMaterials = new Map();
+    group.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      if (!clippedMaterials.has(mesh.material)) {
+        const material = mesh.material.clone();
+        material.clippingPlanes = [plane];
+        material.clipShadows = true;
+        clippedMaterials.set(mesh.material, material);
+      }
+      mesh.material = clippedMaterials.get(mesh.material);
+      mesh.castShadow = mesh.receiveShadow = true;
     });
-  }
-  const g = target.group;
-  for (const half of assemblyHalves) {
-    half.visible = true;
-    half.position.copy(g.position); half.rotation.copy(g.rotation);
-    half.scale.copy(g.scale);
-    // 월드 좌표 기준 분할면: 건물 중심 x
-    half.userData.plane.constant = half.userData.side * g.position.x;
-  }
-  g.visible = false;
-  return assemblyHalves;
+    group.visible = false;
+    scene.add(group);
+    return { group, plane, side };
+  });
 }
-function joinAssembly() {
-  const target = BUILDINGS.find(b => b.id === 'assembly');
-  if (assemblyHalves) for (const half of assemblyHalves) half.visible = false;
-  target.group.visible = true;
+
+const assemblySplitAxis = new THREE.Vector3();
+const assemblyClipNormal = new THREE.Vector3();
+function setAssemblyOpening(distance) {
+  const model = assemblyBuilding.group;
+  assemblyHangar.position.copy(model.position);
+  assemblySplitAxis.set(1, 0, 0).applyQuaternion(model.quaternion);
+  model.visible = distance === 0;
+  assemblyDock.visible = distance > 0;
+  assemblyDock.scale.x = Math.min(1, distance / .91);
+  for (const { group, plane, side } of assemblyBuilding.halves) {
+    group.visible = distance > 0;
+    group.position.copy(model.position).addScaledVector(assemblySplitAxis, side * distance);
+    assemblyClipNormal.copy(assemblySplitAxis).multiplyScalar(side);
+    plane.setFromNormalAndCoplanarPoint(assemblyClipNormal, group.position);
+  }
 }
 
 // 파편 효과
 const debris = [];
-function burstDebris(x, z) {
+function burstDebris(x, z, time) {
   for (let i = 0; i < 46; i++) {
     const piece = box(.12 + Math.random() * .24, .1 + Math.random() * .22, .12 + Math.random() * .24,
       [0xd8d2c2, 0x9fc6ba, 0x2a7d8c, 0xe9e2d2][i % 4], x, 1 + Math.random() * 2.6, z);
@@ -1375,7 +1388,7 @@ function burstDebris(x, z) {
       2.4 + Math.random() * 2.8, (Math.random() - .5) * 3.6);
     piece.userData.spin = (Math.random() - .5) * 9;
     piece.castShadow = true; scene.add(piece);
-    debris.push({ piece, born: performance.now() / 1000 });
+    debris.push({ piece, born: time });
   }
 }
 // 질감 텍스처 (비늘·금속 패널)
@@ -1438,27 +1451,56 @@ function noiseTexture(base, fleck, n = 2600, size = 256) {
 }
 
 
+// Size the robot to the enclosed volume of the central hall, including its shield and horns.
+const robotBounds = new THREE.Box3().setFromObject(robot);
+const robotSize = robotBounds.getSize(new THREE.Vector3());
+const robotCenter = robotBounds.getCenter(new THREE.Vector3());
+const robotScale = Math.min(1.62 / robotSize.y, 1.48 / robotSize.x, 1.25 / robotSize.z);
+robot.scale.setScalar(robotScale);
+const robotHome = new THREE.Vector3(-robotCenter.x * robotScale, .32 - robotBounds.min.y * robotScale,
+  -.15 - robotCenter.z * robotScale);
+robot.position.copy(robotHome);
+assemblyHangar.add(robot);
+const robotArms = ['rarmL', 'rarmR'].map(name => robot.getObjectByName(name));
+const robotLegs = ['rlegL', 'rlegR'].map(name => robot.getObjectByName(name));
+
+function startRobot(t) {
+  if (!robotEvent) robotEvent = { start: t };
+}
+
+function finishRobot(t) {
+  robot.position.copy(robotHome);
+  robot.rotation.y = 0;
+  robot.visible = false;
+  for (const limb of [...robotArms, ...robotLegs]) limb.rotation.x = 0;
+  setAssemblyOpening(0);
+  robotEvent = null;
+  nextRobotAt = t + 20;
+}
+
 function updateRobot(t) {
+  if (!robotEvent && t > nextRobotAt && !ufoFlight && !kaijuEvent && !reducedMotion.matches) startRobot(t);
   if (!robotEvent) return;
-  const k = (t - robotEvent.start) / 11;
-  const rarmR = robot.getObjectByName('rarmR'), rarmL = robot.getObjectByName('rarmL');
-  if (k < .22) {                                   // 잔해 속에서 솟아오름
-    const e = 1 - Math.pow(1 - k / .22, 3);
-    robot.position.y = -3.4 + e * 3.4;
-    rarmR.rotation.x = rarmL.rotation.x = -e * 2.6;
-  } else if (k < .72) {                            // 승리 포즈, 좌우 둘러보기
-    robot.position.y = Math.abs(Math.sin(t * 2.2)) * .14;
-    rarmR.rotation.x = -2.6 + Math.sin(t * 3) * .25;
-    rarmL.rotation.x = -2.6 - Math.sin(t * 3) * .25;
-    robot.rotation.y = .5 + Math.sin(t * .8) * .45;
-  } else if (k < 1) {                              // 다시 내려감 (건물 재건)
-    const e = (k - .72) / .28;
-    robot.position.y = -e * e * 3.4;
-    rarmR.rotation.x = rarmL.rotation.x = -2.6 * (1 - e);
-  } else {
-    robotEvent = null; robot.visible = false;
-    rarmR.rotation.x = rarmL.rotation.x = 0;
+  const elapsed = t - robotEvent.start;
+  const ease = (from, to) => THREE.MathUtils.smoothstep(elapsed, from, to);
+  const opening = 1.15 * ease(0, 1.6) * (1 - ease(7.7, 9.3));
+  const outgoing = ease(1.6, 3.75);
+  const returning = ease(5.45, 7.7);
+  const paradeDistance = 2.85;
+  const stride = elapsed >= 1.6 && elapsed < 3.75 ? (elapsed - 1.6) / 2.15
+    : elapsed >= 5.45 && elapsed < 7.7 ? (elapsed - 5.45) / 2.25 : 0;
+  const step = Math.sin(stride * Math.PI * 6) * Math.sin(stride * Math.PI);
+  setAssemblyOpening(opening);
+  robot.visible = elapsed > 0;
+  robot.position.copy(robotHome);
+  robot.position.z += paradeDistance * (outgoing - returning);
+  robot.position.y += Math.abs(step) * .06;
+  robot.rotation.y = Math.PI * (ease(4.85, 5.45) + ease(7.25, 7.7));
+  for (const [i, sign] of [1, -1].entries()) {
+    robotLegs[i].rotation.x = sign * step * .29;
+    robotArms[i].rotation.x = -sign * step * .22;
   }
+  if (elapsed >= 9.3) finishRobot(t);
 }
 
 const clock = new THREE.Clock();
@@ -1474,12 +1516,15 @@ const clock = new THREE.Clock();
     camera.position.lerpVectors(fly.fromP, fly.toP, e);
     if (fly.t >= 1) fly = null;
   }
-  try { updateUfo(t); } catch (e) { ufoFlight = null; ufo.visible = false; }
-  try { updateRobot(t); } catch (e) { robotEvent = null; robot.visible = false; }
+  try { updateUfo(t); } catch (error) {
+    console.error(error);
+    ufoFlight = null; ufo.visible = false; nextUfoAt = t + 16;
+    cabinetBuilding.group.position.x = cabinetBuilding.x;
+    cabinetBuilding.group.scale.setScalar(1);
+  }
+  try { updateRobot(t); } catch (error) { console.error(error); finishRobot(t); }
   try { updateKaiju(t); } catch (e) {
     finishKaiju(t);
-    robot.visible = false;
-    try { joinAssembly(); } catch (_) {}
     nextKaijuAt = t + 20;
   }
   controls.update();
@@ -1590,6 +1635,16 @@ function showPerson(id, roleIndex) {
 }
 
 let current = null, backTo = null;
+panel.addEventListener('click', event => {
+  const play = event.target.closest('[data-play-building-scene]');
+  if (!play) return;
+  const isRobot = play.dataset.playBuildingScene === 'robot';
+  const building = isRobot ? assemblyBuilding : cabinetBuilding;
+  closePanel();
+  flyTo(new THREE.Vector3(building.x, isRobot ? 1.1 : 2.5, building.z), isRobot ? 10.5 : 14, 1.05);
+  if (isRobot) startRobot(clock.getElapsedTime());
+  else startUfo(clock.getElapsedTime());
+});
 const buttonsEl = document.querySelector('#building-buttons');
 for (const b of BUILDINGS) {
   const btn = document.createElement('button');
@@ -1691,7 +1746,8 @@ function selectBuilding(b, moveCamera = true) {
     }).join('')}
     ${b.id === 'bluehouse' ? executiveChart() : ''}
     ${b.buildingSource ? `<a class="building-reference" href="${esc(b.buildingSource)}" target="_blank" rel="noopener">공식 청사 사진·안내</a>` : ''}
-    ${b.id === 'nkcabinet' ? `<a class="building-reference" href="./classic.html?scope=north-korea${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">북한 권력기구 인물·조직도에서 보기</a>` : ''}
+    ${b.id === 'nkcabinet' ? `<button class="tile" type="button" data-play-building-scene="ufo">UFO 연출 보기</button>
+      <a class="building-reference" href="./classic.html?scope=north-korea${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">북한 권력기구 인물·조직도에서 보기</a>` : ''}
     ${b.id === 'whitehouse' ? `${usCabinetCards()}
       <a class="building-reference" href="./classic.html?scope=whitehouse${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">백악관 인물·조직도에서 보기</a>
       ${whiteHouseSources()}` : ''}
@@ -1748,6 +1804,7 @@ function showMap() {
     <div class="sub">지역별 국회의원 수 · 전체 ${members.length}명${selectedDate ? ' · ' + selectedDate + ' 기준' : ''} (비례대표 ${counts['비례대표'] ?? 0}명 포함) · 지역을 클릭하세요</div>
     <div class="assembly-map-print">
       <button class="tile" id="print-assembly" type="button" disabled>전체 의원 한 장 인쇄</button>
+      <button class="tile" type="button" data-play-building-scene="robot">로봇 연출 보기</button>
       <p id="print-assembly-status" role="status">사진·이름·지역구 · A3 가로</p>
     </div>
     <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="지역별 국회의원 지도"><g class="zoomable">${svgRegions}${svgLabels.join('')}</g></svg>
