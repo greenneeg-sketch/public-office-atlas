@@ -260,13 +260,13 @@ export function setUpAssemblyPrint(roster, getPhoto) {
         const startsRegion = region !== previousRegion;
         if (startsRegion) {
           item.classList.add('roster-region-start');
+          append(item, 'span', region + ' ' + regionCounts.get(region) + '명', 'roster-region-label');
           previousRegion = region;
         }
         const photo = appendPortrait(item, getPhoto(member), member.name);
         if (photo) images.push(photo);
         else append(item, 'span', '사진 없음', 'roster-no-photo');
         const text = append(item, 'div', '', 'roster-sheet-text');
-        if (startsRegion) append(text, 'span', region + ' ' + regionCounts.get(region) + '명', 'roster-region-label');
         append(text, 'strong', member.name);
         append(text, 'p', member.district);
         append(text, 'p', party, 'roster-member-party');
