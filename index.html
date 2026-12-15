@@ -80,7 +80,8 @@
     border: 1px solid rgba(159,198,186,.7); border-radius: 14px; padding: 10px 6px; cursor: pointer;
     font: inherit; color: inherit; }
   .person:hover, .person:focus-visible { border-color: #075f52; outline: none; }
-  .person img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: #e3f2ec; }
+  .person { overflow: hidden; }
+  .person img { width: 64px; height: 80px; object-fit: cover; object-position: center 20%; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
   .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
   .korea-map { touch-action: none; background: linear-gradient(180deg,#dceef5,#eef6f1); border-radius: 16px; width: 100%; height: auto; aspect-ratio: 172 / 224; max-height: 72dvh; display: block; margin: 0 auto; }
@@ -134,7 +135,8 @@
     cursor: pointer; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px;
     box-shadow: 0 4px 14px rgba(19,46,54,.18); }
   .detail { display: flex; gap: 16px; flex-wrap: wrap; }
-  .detail img { width: 140px; height: 175px; object-fit: cover; border-radius: 12px; background: #e3f2ec; }
+  .detail { overflow: hidden; }
+  .detail img { width: 140px; height: 175px; object-fit: cover; object-position: center 20%; border-radius: 12px; background: #e3f2ec; }
   .detail dl { margin: 0; font-size: 14px; line-height: 1.9; }
   .detail dt { float: left; clear: left; width: 76px; color: #4d6266; }
   .detail dd { margin-left: 84px; }
