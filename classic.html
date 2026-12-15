@@ -198,7 +198,8 @@
     });
 
     function image(photo, name, size, parent) {
-      const img = element('img', '', parent);
+      const frame = element('span', 'ph-frame', parent);
+      const img = element('img', '', frame);
       img.src = photo.asset ?? photo.url;
       if (Array.isArray(photo.crop) && photo.crop.length === 4) {
         const [t, r, b, l] = photo.crop;
