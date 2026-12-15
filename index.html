@@ -1699,8 +1699,12 @@ const exactRole = (person, query) => person.roles.find(role =>
   [role.title, ...(role.aliases ?? [])].some(label => compactLabel(label) === compactLabel(query)));
 
 function portraitStyle(photo) {
-  const crop = portraitViewBox(photo?.crop);
-  return crop ? ` style="object-view-box:${crop}"` : '';
+  const c = photo?.crop;
+  if (!Array.isArray(c) || c.length !== 4) return '';
+  const [t, r, b, l] = c;
+  const scale = Math.min(3, 100 / Math.max(20, 100 - l - r));
+  const ox = l + (100 - l - r) / 2, oy = t + (100 - t - b) / 2;
+  return ` style="transform:scale(${scale.toFixed(2)});transform-origin:${ox}% ${oy}%"`;
 }
 
 function personCard(p, sub, role = null) {

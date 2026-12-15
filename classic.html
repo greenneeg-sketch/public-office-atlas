@@ -200,8 +200,11 @@
     function image(photo, name, size, parent) {
       const img = element('img', '', parent);
       img.src = photo.asset ?? photo.url;
-      const crop = portraitViewBox(photo.crop);
-      if (crop) img.style.setProperty('object-view-box', crop);
+      if (Array.isArray(photo.crop) && photo.crop.length === 4) {
+        const [t, r, b, l] = photo.crop;
+        img.style.transform = `scale(${Math.min(3, 100 / Math.max(20, 100 - l - r)).toFixed(2)})`;
+        img.style.transformOrigin = `${l + (100 - l - r) / 2}% ${t + (100 - t - b) / 2}%`;
+      }
       img.alt = name + ' 인물 사진';
       img.width = size;
       img.height = size;

@@ -18552,13 +18552,7 @@
       "photo": {
         "url": "https://www.police.go.kr/chief/chief_n/images/main/quick_2.png",
         "sourceId": "police-chief-portrait",
-        "rights": "경찰청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
-        "crop": [
-          15,
-          30,
-          35,
-          30
-        ]
+        "rights": "경찰청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       }
     },
     {
