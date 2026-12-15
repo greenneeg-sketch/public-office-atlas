@@ -13274,6 +13274,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img1.newsis.com/2026/12/11/NISI20261211_0021565056_web.jpg",
+        "sourceId": "hyun-su-yeop-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -13755,7 +13761,13 @@
       "profileUrl": "https://www.president.go.kr/information-disclosure/proactive",
       "relatedSourceIds": [
         "president-secretariat-roster"
-      ]
+      ],
+      "photo": {
+        "url": "https://image.fnnews.com/resource/media/image/2025/11/11/202511111003590874_l.jpg",
+        "sourceId": "oh-sang-ho-secretariat-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "park-dong-il-industry",
@@ -13843,6 +13855,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img.tf.co.kr/article/home/2025/11/04/202549121762238495.jpg",
+        "sourceId": "lee-dong-su-nis-photo",
+        "credit": "더팩트",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -13864,6 +13882,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://image.news1.kr/system/photos/2026/9/3/8086155/high.jpg",
+        "sourceId": "kim-ho-hong-nis-photo",
+        "credit": "뉴스1",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -13872,7 +13896,13 @@
       "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
       "relatedSourceIds": [
         "nis-audit-20261029"
-      ]
+      ],
+      "photo": {
+        "url": "https://image.news1.kr/system/photos/2026/9/3/8086153/high.jpg",
+        "sourceId": "kim-chang-seop-nis-photo",
+        "credit": "뉴스1",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "kim-hee-su-nis",
@@ -13903,6 +13933,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img3.yna.co.kr/photo/yna/YH/2026/09/03/PYH2026090308680001300_P4.jpg",
+        "sourceId": "kim-hee-su-nis-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14158,6 +14194,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img8.yna.co.kr/photo/yna/YH/2025/09/04/PYH2025090417320001300_P4.jpg",
+        "sourceId": "kr-person-7-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14304,6 +14346,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://image.fnnews.com/resource/media/image/2026/12/07/202612071549477498_l.jpg",
+        "sourceId": "kr-person-11-photo",
+        "credit": "청와대 제공",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14336,6 +14384,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img.seoul.co.kr/img/upload/2025/06/09/SSC_20250609180817_O2.png",
+        "sourceId": "kr-person-12-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14343,7 +14397,13 @@
       "name": "서용민",
       "relatedSourceIds": [
         "president-secretariat-roster"
-      ]
+      ],
+      "photo": {
+        "url": "https://cdn.monthly.chosun.com/news/photo/202609/71273_202561_2210.png",
+        "sourceId": "kr-person-13-photo",
+        "credit": "청와대",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "kr-person-14",
@@ -14370,6 +14430,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img1.newsis.com/2026/11/10/NISI20261110_0021527140_web.jpg",
+        "sourceId": "kr-person-14-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14431,6 +14497,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img6.yna.co.kr/photo/yna/YH/2026/08/14/PYH2026081412930001300_P4.jpg",
+        "sourceId": "kr-person-16-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14512,14 +14584,26 @@
       "name": "조한상",
       "relatedSourceIds": [
         "president-secretariat-roster"
-      ]
+      ],
+      "photo": {
+        "url": "https://image.fnnews.com/resource/media/image/2026/01/30/202601300000538024_l.jpg",
+        "sourceId": "kr-person-19-photo",
+        "credit": "뉴스1",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "kr-person-20",
       "name": "이민주",
       "relatedSourceIds": [
         "president-secretariat-roster"
-      ]
+      ],
+      "photo": {
+        "url": "https://image.newdaily.co.kr/site/data/img/2026/01/23/2026012300372_0.jpg",
+        "sourceId": "kr-person-20-photo",
+        "credit": "뉴데일리",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "kr-person-21",
@@ -14561,7 +14645,13 @@
       "name": "이승원",
       "relatedSourceIds": [
         "president-secretariat-roster"
-      ]
+      ],
+      "photo": {
+        "url": "https://img1.newsis.com/2026/09/03/NISI20260903_0021422245_web.jpg",
+        "sourceId": "kr-person-22-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "kr-person-23",
@@ -14582,6 +14672,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img.seoul.co.kr/img/upload/2026/08/24/SSC_20260824102128_O2.png",
+        "sourceId": "kr-person-23-photo",
+        "credit": "서울신문",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14647,6 +14743,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img4.yna.co.kr/photo/yna/YH/2026/03/31/PYH2026033114170001300_P4.jpg",
+        "sourceId": "kr-person-25-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14674,6 +14776,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://wimg.munhwa.com/news/cms/2025/08/04/news-p.v1.20250804.1dadff529a7948d3a5d2077b73928c16_P3.jpg",
+        "sourceId": "kr-person-26-photo",
+        "credit": "문화일보",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14705,6 +14813,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/04/2026042421563550268_1.jpg",
+        "sourceId": "kr-person-27-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14733,6 +14847,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img7.yna.co.kr/photo/yna/YH/2025/07/30/PYH2025073009780001300_P4.jpg",
+        "sourceId": "kr-person-28-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14769,6 +14889,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img5.yna.co.kr/photo/yna/YH/2025/12/15/PYH2025121504390001300_P4.jpg",
+        "sourceId": "kr-person-29-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14834,6 +14960,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img.sbs.co.kr/newimg/news/20250928/202114810_500.jpg",
+        "sourceId": "kr-person-31-photo",
+        "credit": "SBS",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14841,7 +14973,13 @@
       "name": "김락중",
       "relatedSourceIds": [
         "president-secretariat-roster"
-      ]
+      ],
+      "photo": {
+        "url": "https://img.newspim.com/news/2025/06/17/2506170929152080.jpg",
+        "sourceId": "kr-person-32-photo",
+        "credit": "뉴스핌",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "kr-person-33",
@@ -14931,6 +15069,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img1.yna.co.kr/etc/inner/KR/2026/09/22/AKR20260922098100001_01_i_P4.jpg",
+        "sourceId": "kr-person-35-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -14966,6 +15110,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img.hankyung.com/photo/202509/01.41656324.1.jpg",
+        "sourceId": "kr-person-36-photo",
+        "credit": "한국경제",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -15003,6 +15153,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://ypzxxdrj8709.edge.naverncp.com/data2/content/image/2026/01/26/.cache/512/20260126580540.jpg",
+        "sourceId": "kr-person-37-photo",
+        "credit": "경기일보",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -15044,7 +15200,13 @@
       "name": "이옥남",
       "relatedSourceIds": [
         "president-secretariat-roster"
-      ]
+      ],
+      "photo": {
+        "url": "https://img1.newsis.com/2025/07/30/NISI20250730_0020909642_web.jpg",
+        "sourceId": "kr-person-39-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      }
     },
     {
       "id": "kr-person-40",
@@ -15109,6 +15271,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://image.inews24.com/v1/419d01abeac0fc.jpg",
+        "sourceId": "kr-person-42-photo",
+        "credit": "아이뉴스24",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -15143,6 +15311,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img1.newsis.com/2026/09/10/NISI20260910_0021431451_web.jpg",
+        "sourceId": "kr-person-43-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -15178,6 +15352,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img1.newsis.com/2021/05/17/NISI20210517_0000748551_web.jpg",
+        "sourceId": "kr-person-44-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -17292,6 +17472,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://image.fnnews.com/resource/media/image/2026/01/14/202601141525515610_l.jpg",
+        "sourceId": "lee-jae-seop-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -17320,6 +17506,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img9.yna.co.kr/photo/ap/2024/12/20/PAP20241220044301009_P4.jpg",
+        "sourceId": "jo-hyeon-woo-photo",
+        "credit": "AP 연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -17343,6 +17535,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img1.newsis.com/2025/08/21/NISI20250821_0020942259_web.jpg",
+        "sourceId": "kwak-tae-sin-photo",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -17376,6 +17574,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://image.ajunews.com/content/image/2025/06/27/20250627142949582861.png",
+        "sourceId": "choi-hee-deok-photo",
+        "credit": "주선양 총영사관",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -17436,6 +17640,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img.hankyung.com/photo/202607/ZA.44762805.1.jpg",
+        "sourceId": "kim-seong-yeol-photo",
+        "credit": "연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -17472,6 +17682,12 @@
           }
         ],
         "source": "wikipedia-ko"
+      },
+      "photo": {
+        "url": "https://img8.yna.co.kr/etc/inner/KR/2026/11/19/AKR20261119130800001_02_i_P4.jpg",
+        "sourceId": "kim-hwi-gang-photo",
+        "credit": "고려대",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
       }
     },
     {
@@ -33225,6 +33441,186 @@
       "id": "kim-hyun-ji-secretariat-photo",
       "title": "김현지 사진 출처",
       "url": "https://www.newsis.com/view/NISI20251209_0021089988"
+    },
+    {
+      "id": "kr-person-11-photo",
+      "title": "윤기천 사진 출처",
+      "url": "https://www.fnnews.com/news/202612071548073938"
+    },
+    {
+      "id": "kr-person-12-photo",
+      "title": "권혁기 사진 출처",
+      "url": "https://www.seoul.co.kr/news/plan/LeeJaemyung-people/2025/06/10/20250610005003"
+    },
+    {
+      "id": "kr-person-13-photo",
+      "title": "서용민 사진 출처",
+      "url": "https://monthly.chosun.com/news/articleView.html?idxno=71273"
+    },
+    {
+      "id": "kr-person-14-photo",
+      "title": "김태근 사진 출처",
+      "url": "https://www.newsis.com/view/NISI20261110_0021527140"
+    },
+    {
+      "id": "kr-person-16-photo",
+      "title": "김태원 사진 출처",
+      "url": "https://www.yna.co.kr/view/AKR20261022160800001"
+    },
+    {
+      "id": "kr-person-19-photo",
+      "title": "조한상 사진 출처",
+      "url": "https://www.fnnews.com/news/202601300144211608"
+    },
+    {
+      "id": "kr-person-20-photo",
+      "title": "이민주 사진 출처",
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/01/23/2026012300372.html"
+    },
+    {
+      "id": "kr-person-22-photo",
+      "title": "이승원 사진 출처",
+      "url": "https://www.newsis.com/view/NISI20260903_0021422245"
+    },
+    {
+      "id": "kr-person-23-photo",
+      "title": "김회승 사진 출처",
+      "url": "https://member.seoul.co.kr/news/politics/2026/08/24/20260824500047"
+    },
+    {
+      "id": "kr-person-25-photo",
+      "title": "주진우 사진 출처",
+      "url": "https://www.yna.co.kr/view/PYH20260331141700013"
+    },
+    {
+      "id": "kr-person-26-photo",
+      "title": "전치영 사진 출처",
+      "url": "https://www.munhwa.com/article/11523543"
+    },
+    {
+      "id": "kr-person-27-photo",
+      "title": "이태형 사진 출처",
+      "url": "https://www.mt.co.kr/politics/2026/04/24/2026042421563550268"
+    },
+    {
+      "id": "kr-person-28-photo",
+      "title": "이장형 사진 출처",
+      "url": "https://www.yna.co.kr/view/AKR20260129177400001"
+    },
+    {
+      "id": "kr-person-29-photo",
+      "title": "박지영 사진 출처",
+      "url": "https://www.yna.co.kr/view/AKR20260622103551001"
+    },
+    {
+      "id": "kr-person-31-photo",
+      "title": "채수경 사진 출처",
+      "url": "https://news.sbs.co.kr/news/endPagePrintPopup.do?news_id=N1008274864"
+    },
+    {
+      "id": "kr-person-32-photo",
+      "title": "김락중 사진 출처",
+      "url": "https://www.newspim.com/news/view/20250617000134"
+    },
+    {
+      "id": "kr-person-35-photo",
+      "title": "이영수 사진 출처",
+      "url": "https://www.yna.co.kr/view/AKR20260922098100001"
+    },
+    {
+      "id": "kr-person-36-photo",
+      "title": "이원재 사진 출처",
+      "url": "https://www.hankyung.com/article/202509091837i"
+    },
+    {
+      "id": "kr-person-37-photo",
+      "title": "이현 사진 출처",
+      "url": "https://kyeonggi.com/article/20260126580539"
+    },
+    {
+      "id": "kr-person-39-photo",
+      "title": "이옥남 사진 출처",
+      "url": "https://www.newsis.com/view/NISI20250730_0020909642"
+    },
+    {
+      "id": "kr-person-42-photo",
+      "title": "이지수 사진 출처",
+      "url": "https://v2.inews24.com/view/2021647"
+    },
+    {
+      "id": "kr-person-43-photo",
+      "title": "임호근 사진 출처",
+      "url": "https://www.newsis.com/view/NISI20260910_0021431451"
+    },
+    {
+      "id": "kr-person-44-photo",
+      "title": "이유진 사진 출처",
+      "url": "https://www.newsis.com/view/NISX20260803_0003734094"
+    },
+    {
+      "id": "lee-dong-su-nis-photo",
+      "title": "이동수 사진 출처",
+      "url": "https://news.tf.co.kr/read/photomovie/2259039.htm"
+    },
+    {
+      "id": "kim-ho-hong-nis-photo",
+      "title": "김호홍 사진 출처",
+      "url": "https://www.news1.kr/photos/8086155"
+    },
+    {
+      "id": "kim-chang-seop-nis-photo",
+      "title": "김창섭 사진 출처",
+      "url": "https://www.news1.kr/photos/8086153"
+    },
+    {
+      "id": "kim-hee-su-nis-photo",
+      "title": "김희수 사진 출처",
+      "url": "https://www.yna.co.kr/view/PYH20260903086800013"
+    },
+    {
+      "id": "kr-person-7-photo",
+      "title": "류덕현 사진 출처",
+      "url": "https://www.yna.co.kr/view/AKR20261127070000001"
+    },
+    {
+      "id": "lee-jae-seop-photo",
+      "title": "이재섭 사진 출처",
+      "url": "https://www.fnnews.com/news/202601141525530824"
+    },
+    {
+      "id": "jo-hyeon-woo-photo",
+      "title": "조현우 사진 출처",
+      "url": "https://www.yna.co.kr/view/AKR20260428014000071"
+    },
+    {
+      "id": "kwak-tae-sin-photo",
+      "title": "곽태신 사진 출처",
+      "url": "https://www.newsis.com/view/NISI20250821_0020942259"
+    },
+    {
+      "id": "choi-hee-deok-photo",
+      "title": "최희덕 사진 출처",
+      "url": "https://www.ajunews.com/view/20250627142613241"
+    },
+    {
+      "id": "kim-seong-yeol-photo",
+      "title": "김성열 사진 출처",
+      "url": "https://www.hankyung.com/article/2026071929367"
+    },
+    {
+      "id": "kim-hwi-gang-photo",
+      "title": "김휘강 사진 출처",
+      "url": "https://www.yna.co.kr/view/AKR20261119130800001"
+    },
+    {
+      "id": "oh-sang-ho-secretariat-photo",
+      "title": "오상호 사진 출처",
+      "url": "https://www.fnnews.com/ampNews/202511111003593206"
+    },
+    {
+      "id": "hyun-su-yeop-photo",
+      "title": "현수엽 사진 출처",
+      "url": "https://www.newsis.com/view/NISI20261211_0021565056"
     }
   ]
 }
