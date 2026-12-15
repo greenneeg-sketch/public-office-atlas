@@ -80,7 +80,8 @@
     border: 1px solid rgba(159,198,186,.7); border-radius: 14px; padding: 10px 6px; cursor: pointer;
     font: inherit; color: inherit; }
   .person:hover, .person:focus-visible { border-color: #075f52; outline: none; }
-  .person { overflow: hidden; }
+  .person .ph { display:block; width:64px; height:80px; overflow:hidden; border-radius:8px; flex:none; }
+  .detail .ph { display:block; width:140px; height:175px; overflow:hidden; border-radius:12px; flex:none; }
   .person img { width: 64px; height: 80px; object-fit: cover; object-position: center 20%; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
   .person span { font-size: 11.5px; color: #4d6266; text-align: center; line-height: 1.35; }
@@ -1712,7 +1713,7 @@ function portraitStyle(photo) {
 function personCard(p, sub, role = null) {
   const roleIndex = role ? p.roles.indexOf(role) : -1;
   return `<button class="person" data-person="${esc(p.id)}" data-role-index="${roleIndex}">
-    ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt=""${portraitStyle(p.photo)}>` : '<img alt="">'}
+    ${p.photo?.imageUrl ? `<span class="ph"><img src="${esc(p.photo.imageUrl)}" alt=""${portraitStyle(p.photo)}></span>` : '<img alt="">'}
     <b>${esc(p.name)}</b><span>${esc(sub)}</span></button>`;
 }
 panel.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePanel(); });
@@ -1747,7 +1748,7 @@ function showPerson(id, roleIndex) {
   });
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
     <div class="detail">
-      ${p.photo?.imageUrl ? `<img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진"${portraitStyle(p.photo)}>` : ''}
+      ${p.photo?.imageUrl ? `<span class="ph"><img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진"${portraitStyle(p.photo)}></span>` : ''}
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
       <dl>
         ${p.bio?.bornOn ? `<dt>생년월일</dt><dd>${esc(p.bio.bornOn)}${ageOf(p.bio.bornOn)}</dd>` : ''}
