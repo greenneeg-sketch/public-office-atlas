@@ -1,7 +1,7 @@
-name: 국회의원 명부 대조
+name: 국회의원 명부 대조 + 인사 자동 반영
 on:
   schedule:
-    - cron: '37 9 * * *'
+    - cron: '23 */3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   observe:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     env:
       ARCHIVE_REF: refs/heads/assembly-observations
     steps:
@@ -32,6 +32,36 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+      - name: Apply confirmed appointments
+        run: |
+          node scripts/apply-confirmed-appointments.js
+          node scripts/apply-assembly-roster.js || true
+          if git diff --quiet; then echo "변경 없음"; exit 0; fi
+          node --test scripts/*.test.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog.json data/appointment-watchlist.json data/assembly-members.json
+          git commit -m "Auto-apply confirmed appointment"
+          git push
+      - name: Check personnel news
+        run: |
+          node scripts/check-personnel-news.js --report "$RUNNER_TEMP/personnel-report"
+          cat "$RUNNER_TEMP/personnel-report/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the personnel review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/personnel-report"
+          if [ ! -f "$report/issue.md" ]; then exit 0; fi
+          gh label create personnel-review --description '공직 인사 변동 검토' --color 1D76DB --force
+          number="$(gh issue list --label personnel-review --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$report/issue.md"
+          else
+            gh issue create --label personnel-review \
+              --title "$(cat "$report/issue-title.txt")" --body-file "$report/issue.md"
+          fi
       - name: Verify comparison rules
         run: node --test scripts/*.test.js
       - name: Open archive branch
