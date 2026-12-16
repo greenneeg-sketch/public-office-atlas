@@ -92,8 +92,15 @@ export function partyChangesForMember(snapshot, memberId) {
 }
 
 export function datedMembership(snapshot, assembly, member) {
+  // 최신 명부 기준일이 이력 기록의 lastVerifiedOn보다 뒤로 가도(명단 대조로
+  // 기준일만 갱신된 경우) 현직 의원의 이력 출처가 사라지지 않게, 종료일이
+  // 없는 같은 정당·지역구 기록으로 폴백한다.
   const record = assembly.memberships.find(entry => entry.memberId === member.id
-    && entry.party === member.party && entry.district === member.district);
+    && entry.party === member.party && entry.district === member.district)
+    ?? (assembly.isCurrent
+      ? (snapshot.history?.memberships ?? []).find(entry => entry.memberId === member.id
+        && entry.party === member.party && entry.district === member.district && !entry.endsBefore)
+      : undefined);
   const sources = assembly.isCurrent ? [snapshot.sources.official, snapshot.sources.data, snapshot.sources.crossCheck]
     : assembly.archive ? historySources(snapshot, assembly.archive.sourceIds) : [];
   if (record) sources.push(...historySources(snapshot, record.sourceIds));

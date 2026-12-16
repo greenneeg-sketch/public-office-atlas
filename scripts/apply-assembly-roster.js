@@ -20,10 +20,25 @@ if (report.status !== 'matched') {
   console.log('명단 대조 검토 필요:', report.reasons?.join(' '));
   process.exit(0);
 }
+
+// 기준일을 올릴 때, 현직 명단과 정당·지역구가 같은 열린 이력 기록의
+// lastVerifiedOn도 함께 연장한다. 안 그러면 최신 조회에서 이력 출처가 빠진다.
+function extendVerified(catalog, date) {
+  const current = new Map(catalog.members.map(m => [m.id, m]));
+  for (const record of catalog.history?.memberships ?? []) {
+    const member = current.get(record.memberId);
+    if (!record.endsBefore && member && member.party === record.party
+      && member.district === record.district && record.lastVerifiedOn < date) {
+      record.lastVerifiedOn = date;
+    }
+  }
+}
+
 const diffs = report.differencesFromPublished;
 if (!diffs.length) {
   if (report.snapshot.date > catalog.asOf) {
     catalog.asOf = report.snapshot.date;
+    extendVerified(catalog, catalog.asOf);
     if (!dryRun) await writeFile('data/assembly-members.json', JSON.stringify(catalog, null, 1) + '\n');
     console.log(`명단 동일, 기준일만 ${report.snapshot.date}로 갱신`);
   } else console.log('명단 변동 없음');
@@ -52,5 +67,6 @@ for (const d of diffs) {
   }
 }
 catalog.asOf = report.snapshot.date;
+extendVerified(catalog, catalog.asOf);
 if (!dryRun) await writeFile('data/assembly-members.json', JSON.stringify(catalog, null, 1) + '\n');
 console.log(`의원 명단 자동 반영 ${diffs.length}건, 기준일 ${catalog.asOf}, 현재 ${catalog.members.length}명`);
