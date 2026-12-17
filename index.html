@@ -81,6 +81,7 @@
     font: inherit; color: inherit; }
   .person:hover, .person:focus-visible { border-color: #075f52; outline: none; }
   .person .ph { display:block; width:64px; height:80px; overflow:hidden; border-radius:8px; flex:none; }
+  .detail a.ph { cursor: zoom-in; }
   .detail .ph { display:block; width:140px; height:175px; overflow:hidden; border-radius:12px; flex:none; }
   .person img { width: 64px; height: 80px; object-fit: cover; object-position: center 20%; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
@@ -1748,7 +1749,7 @@ function showPerson(id, roleIndex) {
   });
   panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><button class="back" id="back">← 돌아가기</button>
     <div class="detail">
-      ${p.photo?.imageUrl ? `<span class="ph"><img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진"${portraitStyle(p.photo)}></span>` : ''}
+      ${p.photo?.imageUrl ? `<a class="ph" href="${esc(p.photo.imageUrl)}" target="_blank" rel="noopener" title="사진 원본 보기"><img src="${esc(p.photo.imageUrl)}" alt="${esc(p.name)} 사진"${portraitStyle(p.photo)}></a>` : ''}
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(title)}</div>
       <dl>
         ${p.bio?.bornOn ? `<dt>생년월일</dt><dd>${esc(p.bio.bornOn)}${ageOf(p.bio.bornOn)}</dd>` : ''}

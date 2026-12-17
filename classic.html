@@ -336,7 +336,10 @@
         element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
       } else if (person.photo) {
         const portrait = element('div');
-        image(person.photo, person.name, 112, portrait);
+        const photoLink = element('a', '', portrait);
+        photoLink.href = person.photo.asset ?? person.photo.url;
+        photoLink.target = '_blank'; photoLink.rel = 'noopener'; photoLink.title = '사진 원본 보기';
+        image(person.photo, person.name, 112, photoLink);
         identity.prepend(portrait);
         const credit = person.photo.capturedOn && person.photo.capturedOn > directory.date ? '인물 참고 사진 · ' : '사진 ';
         element('p', credit + person.photo.credit, profile, 'muted photo-credit');
