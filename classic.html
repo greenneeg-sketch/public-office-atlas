@@ -332,7 +332,11 @@
     function showPerson(person, office, organization, member, trigger) {
       const identity = profileIdentity(person.name, office.title, person.nativeName);
       if (member && !person.photo) {
-        identity.prepend(memberPortrait(member, assemblyRoster.portraitLayout, 'member-portrait member-portrait-large'));
+        const memberLink = element('a', '', identity);
+        memberLink.href = member.photoUrl ?? member.assemblyPhotoUrl ?? '#';
+        memberLink.target = '_blank'; memberLink.rel = 'noopener'; memberLink.title = '사진 원본 보기';
+        memberLink.append(memberPortrait(member, assemblyRoster.portraitLayout, 'member-portrait member-portrait-large'));
+        identity.prepend(memberLink);
         element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
       } else if (person.photo) {
         const portrait = element('div');
@@ -472,7 +476,11 @@
       const identity = profileIdentity(leader?.name ?? member.name, title);
       const photoRecord = assemblyPhoto(photo, snapshot, siteBase);
       if (photoRecord) {
-        identity.prepend(memberPortrait(photo, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
+        const memberLink = element('a', '', identity);
+        memberLink.href = photoRecord.asset ?? photoRecord.url ?? photo?.photoUrl ?? '#';
+        memberLink.target = '_blank'; memberLink.rel = 'noopener'; memberLink.title = '사진 원본 보기';
+        memberLink.append(memberPortrait(photo, snapshot.portraitLayout, 'member-portrait member-portrait-large'));
+        identity.prepend(memberLink);
         const dateLabel = photoRecord.capturedOn ? `촬영일 ${photoRecord.capturedOn}` : '촬영일 미확인';
         const credit = context.isCurrent ? '사진' : '인물 참고 사진 · ' + dateLabel;
         element('p', credit + ' · ' + photoRecord.credit, profile, 'muted photo-credit');
