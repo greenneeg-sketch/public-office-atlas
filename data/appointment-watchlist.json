@@ -1,6 +1,26 @@
 [
-  { "name": "임웅순", "officeId": "foreign-affairs-minister", "keywords": ["외교부 장관", "외교장관"] },
-  { "name": "홍익표", "officeId": "unification-minister", "keywords": ["통일부 장관", "통일장관"] },
-  { "name": "강금실", "officeId": "nis-director", "keywords": ["국가정보원장", "국정원장"] },
-  { "name": "김규하", "officeId": "jcs-chair", "keywords": ["합동참모의장", "합참의장"] }
+  {
+    "name": "홍익표",
+    "officeId": "unification-minister",
+    "keywords": [
+      "통일부 장관",
+      "통일장관"
+    ]
+  },
+  {
+    "name": "강금실",
+    "officeId": "nis-director",
+    "keywords": [
+      "국가정보원장",
+      "국정원장"
+    ]
+  },
+  {
+    "name": "김규하",
+    "officeId": "jcs-chair",
+    "keywords": [
+      "합동참모의장",
+      "합참의장"
+    ]
+  }
 ]
