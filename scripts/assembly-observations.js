@@ -124,18 +124,25 @@ export function reviewObservation(eyes, modu, previous, published, checkedAt) {
   const oldest = new Date(today);
   oldest.setUTCDate(oldest.getUTCDate() - 2);
   const reasons = [];
-  if (eyes.date !== modu.date) reasons.push('두 명단의 자료 기준일이 다릅니다.');
+  // One source often lags the other by a day. Identical rosters are still a
+  // valid cross-check then; only a real discrepancy, or a lag over two days
+  // (a stuck source), needs human review. Otherwise every lag day fails the
+  // workflow and sends a false-alarm mail even though nothing changed.
+  const dateGapDays = Math.abs((new Date(eyes.date) - new Date(modu.date)) / 86_400_000);
+  if (dateGapDays > 2) reasons.push('두 명단의 자료 기준일이 2일 넘게 차이 납니다.');
   if (discrepancy.length) reasons.push('두 명단의 의원·정당·선거구가 일치하지 않습니다.');
-  if ([eyes.date, modu.date].some(date => date > today || date < oldest.toISOString().slice(0, 10))) {
+  const newestDate = eyes.date > modu.date ? eyes.date : modu.date;
+  if (newestDate > today || newestDate < oldest.toISOString().slice(0, 10)) {
     reasons.push('자료 기준일이 한국 날짜 기준 최근 3일 범위를 벗어납니다.');
   }
   const latestKnown = previous.date > published.date ? previous.date : published.date;
-  if (eyes.date < latestKnown || modu.date < latestKnown) reasons.push('기존 관측 또는 공개 명부보다 앞선 자료입니다.');
+  if (newestDate < latestKnown) reasons.push('기존 관측 또는 공개 명부보다 앞선 자료입니다.');
   if (reasons.length) return { ...report, status: 'review_required', reasons, sourceDifferences: discrepancy };
 
   const moduRows = new Map(modu.members.map(row => [key(row), row]));
   const snapshot = {
-    date: eyes.date,
+    // Both sources confirm this roster; claim only the older date.
+    date: eyes.date < modu.date ? eyes.date : modu.date,
     members: eyes.members.map(({ url, ...row }) => {
       const comparison = moduRows.get(key(row));
       return {

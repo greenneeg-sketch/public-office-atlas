@@ -45,7 +45,7 @@ test('no archive snapshot for conflicting, stale or opposite-day sources', () =>
   const roster = data([first, second]);
   for (const pair of [
     [roster, data([{ ...first, party: '나당' }, second])],
-    [roster, data([first, second], '2026-12-12')],
+    [roster, data([first, second], '2026-12-10')],
     [data([first, second], '2026-12-01'), data([first, second], '2026-12-01')]
   ]) {
     const report = reviewObservation(...pair, roster, roster, koreaEvening);
@@ -79,4 +79,17 @@ test('review issue is raised only when a human must check a change', () => {
   const conflict = reviewObservation(roster, changed, roster, roster, koreaEvening);
   assert.equal(conflict.status, 'review_required');
   assert.match(reviewIssue(conflict).body, /검토 사유/);
+});
+
+test('a one-day source lag with identical rosters is matched, not a false alarm', () => {
+  const roster = data([first, second]);
+  const lagging = data([first, second], '2026-12-12');
+  const report = reviewObservation(roster, lagging, roster, roster, koreaEvening);
+  assert.equal(report.status, 'matched');
+  assert.equal(report.snapshot.date, '2026-12-12');
+  assert.equal(report.changes.length, 0);
+  assert.equal(reviewIssue(report), null);
+  // But a lagging source that disagrees still needs review.
+  const conflict = reviewObservation(roster, data([{ ...first, party: '나당' }, second], '2026-12-12'), roster, roster, koreaEvening);
+  assert.equal(conflict.status, 'review_required');
 });
