@@ -2,6 +2,8 @@
 // 확정 기준은 src/appointment-autoapply.js 참고 (매체 2곳 이상, 재가/임명 확정 표현).
 import { readFile, writeFile } from 'node:fs/promises';
 import { confirmFromArticles, applyAppointment, discoverFromArticles } from '../src/appointment-autoapply.js';
+import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectPartyLeadership,
+  applyVacancy, applySuccessor, applyActing, applyPartyLeadership } from '../src/extended-autoapply.js';
 
 const dryRun = process.argv.includes('--dry-run');
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
@@ -77,4 +79,43 @@ if (applied.length && !dryRun) {
   await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
   await writeFile('data/appointment-watchlist.json', JSON.stringify(watchlist, null, 2) + '\n');
 }
-console.log(applied.length ? `자동 반영 ${applied.length}건` : '자동 반영 없음');
+// 2) 확장 범위: 기초자치단체장·교육감·법원장·정당 지도부 변동 자동 반영.
+// 확정(매체 2곳 이상, 직책+지역 정확 일치)일 때만 반영하고 애매하면 건너뛴다.
+const extended = [];
+try {
+  const broad = [];
+  for (const q of ['시장 사임', '군수 사임', '구청장 사임', '기초자치단체장 별세', '시장 직무정지',
+    '보궐선거 시장 당선', '보궐선거 군수 당선', '교육감 사임', '교육감 취임', '교육감 당선',
+    '지방법원장 보임', '고등법원장 보임', '법원장 취임', '당대표 선출', '원내대표 선출',
+    '시장 권한대행', '군수 권한대행']) {
+    broad.push(...await articlesFor({ name: '', keywords: [q] }).catch(() => []));
+  }
+  const targets = officeTargets(catalog);
+  for (const change of detectVacancies(broad, targets)) {
+    if (applyVacancy(catalog, change)) extended.push(`${change.title} ${change.name} ${change.type}`);
+  }
+  for (const change of detectSuccessors(broad, officeTargets(catalog))) {
+    applySuccessor(catalog, change);
+    extended.push(`${change.title} ${change.name} 취임 ${change.startsOn}`);
+  }
+  for (const change of detectActing(broad, officeTargets(catalog))) {
+    applyActing(catalog, change);
+    extended.push(`${change.title} 권한대행 ${change.name}`);
+  }
+  const assembly = JSON.parse(await readFile('data/assembly-members.json', 'utf8'));
+  let assemblyChanged = false;
+  for (const change of detectPartyLeadership(broad, assembly)) {
+    if (applyPartyLeadership(assembly, change)) {
+      assemblyChanged = true;
+      extended.push(`${change.party} ${change.title} ${change.previousName}→${change.name}`);
+    }
+  }
+  if (extended.length && !dryRun) {
+    await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
+    if (assemblyChanged) await writeFile('data/assembly-members.json', JSON.stringify(assembly, null, 1) + '\n');
+  }
+  for (const line of extended) console.log(`확장 적용: ${line}`);
+} catch (e) { console.error('확장 단계 실패', e.message); }
+
+console.log(applied.length || extended.length
+  ? `자동 반영 ${applied.length + extended.length}건` : '자동 반영 없음');

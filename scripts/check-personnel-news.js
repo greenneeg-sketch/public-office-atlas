@@ -23,6 +23,7 @@ if (items.length) {
   await writeFile(join(reportDir, 'issue-title.txt'), `[인사 검토] ${today} 공직 인사 변동 확인`);
   await writeFile(join(reportDir, 'issue.md'),
     `최근 ${HOURS}시간 인사 관련 기사입니다. 지명/후보 발표와 실제 임명·취임·사임을 구분하고, ` +
-    `공식 근거(실제 적용일)와 사진 이용 조건(공공누리/CC만)을 확인한 뒤 data/catalog.json에 반영하세요.\n\n` +
+    `공식 근거(실제 적용일)와 사진 출처 표시를 확인한 뒤 data/catalog.json에 반영하세요. ` +
+    `확정 보도는 자동 반영되므로, 이 이슈에는 애매한 변동(사의 표명·정기인사 명단 등)만 남았을 수 있습니다.\n\n` +
     lines.join('\n') + '\n');
 }
