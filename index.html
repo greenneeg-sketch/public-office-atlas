@@ -919,20 +919,6 @@ function policeHQ() {
   const topBand = canvasTexture((x, w, h) => {
     x.fillStyle = '#22262a'; x.fillRect(0, 0, w, h);
     for (let i = 0; i <= 22; i++) { x.fillStyle = '#9aa1a5'; x.fillRect(w * i / 22 - 4, 0, 8, h); }
-    // 금색 독수리 상징(양날개 + 태극 원)
-    x.save(); x.translate(w * .335, h * .52); x.fillStyle = '#d9a92c';
-    for (const s of [-1, 1]) {
-      x.beginPath();
-      x.moveTo(0, -h * .05);
-      x.quadraticCurveTo(s * w * .055, -h * .42, s * w * .085, -h * .30);
-      x.quadraticCurveTo(s * w * .05, -h * .02, s * w * .07, h * .16);
-      x.quadraticCurveTo(s * w * .03, h * .08, 0, h * .18);
-      x.closePath(); x.fill();
-    }
-    x.beginPath(); x.arc(0, -h * .30, h * .13, 0, 7); x.fill();   // 머리
-    x.fillStyle = '#c8102e'; x.beginPath(); x.arc(0, h * .02, h * .17, Math.PI, 0); x.fill();
-    x.fillStyle = '#024fa2'; x.beginPath(); x.arc(0, h * .02, h * .17, 0, Math.PI); x.fill();
-    x.restore();
     x.fillStyle = '#c7ccd0'; x.font = `900 ${h * .72}px sans-serif`;
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText('경', w * .47, h * .54);
@@ -942,6 +928,103 @@ function policeHQ() {
   g.add(box(5.62, .42, 2.16, dark, 0, 4.52, -.35));
   facadePlane(g, 5.62, .42, topBand, 0, 4.52, .735);
   facadePlane(g, 5.62, .42, topBand, 0, 4.52, -1.435, Math.PI);
+  // 금색 참수리 상징(경찰 마크): 날개 깃털 3층, 머리·부리·눈, 가슴 무궁화+태극,
+  // 발톱, 꼬리깃까지 캔버스에 그려 별도 판으로 붙인다. 발광 없음.
+  const emblemTex = canvasTexture((x, w, h) => {
+    x.scale(w / 720, h / 512);
+    const GOLD = '#d9a92c', DARK = '#7a5810', LIGHT = '#f2cd6b', MID = '#be8e1e';
+    const feather = (cx, cy, len, wid, angle, fill) => {
+      const a = angle * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a);
+      const px = Math.cos(a), py = Math.sin(a);
+      const tipX = cx + dx * len, tipY = cy + dy * len;
+      x.beginPath(); x.moveTo(cx, cy);
+      x.bezierCurveTo(cx + dx * len * .3 + px * wid, cy + dy * len * .3 + py * wid,
+        cx + dx * len * .75 + px * wid * .55, cy + dy * len * .75 + py * wid * .55, tipX, tipY);
+      x.bezierCurveTo(cx + dx * len * .75 - px * wid * .55, cy + dy * len * .75 - py * wid * .55,
+        cx + dx * len * .3 - px * wid, cy + dy * len * .3 - py * wid, cx, cy);
+      x.fillStyle = fill; x.fill(); x.strokeStyle = DARK; x.lineWidth = 3; x.stroke();
+      x.beginPath();
+      x.moveTo(cx + dx * len * .08, cy + dy * len * .08);
+      x.lineTo(cx + dx * len * .88, cy + dy * len * .88);
+      x.stroke();
+    };
+    const cx = 360, cy = 300;
+    for (const ang of [-28, -14, 0, 14, 28]) feather(cx, cy + 95, 105, 26, 180 + ang, MID);
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 6; i++)
+        feather(cx + s * 38, cy - 30 + i * 7, 262 - i * 16, 32, s * (8 + i * 11), i % 2 ? MID : GOLD);
+      for (let i = 0; i < 5; i++)
+        feather(cx + s * 30, cy - 10 + i * 8, 165 - i * 10, 32, s * (10 + i * 14), i % 2 ? GOLD : LIGHT);
+      for (let i = 0; i < 4; i++)
+        feather(cx + s * 22, cy + 22 + i * 10, 105 - i * 8, 30, s * (4 + i * 15), i % 2 ? LIGHT : GOLD);
+    }
+    // 몸통
+    x.beginPath();
+    x.moveTo(cx - 58, cy - 95);
+    x.bezierCurveTo(cx - 72, cy + 10, cx - 45, cy + 95, cx, cy + 118);
+    x.bezierCurveTo(cx + 45, cy + 95, cx + 72, cy + 10, cx + 58, cy - 95);
+    x.bezierCurveTo(cx + 25, cy - 118, cx - 25, cy - 118, cx - 58, cy - 95);
+    x.fillStyle = GOLD; x.fill(); x.strokeStyle = DARK; x.lineWidth = 4; x.stroke();
+    x.lineWidth = 3;
+    for (let r = 0; r < 4; r++) for (let c = -2; c <= 2; c++) {
+      if (Math.abs(c) === 2 && r > 1) continue;
+      const sx = cx + c * 24 + (r % 2 ? 12 : 0), sy = cy - 62 + r * 30;
+      x.beginPath(); x.arc(sx, sy + 2, 15, 0, Math.PI); x.stroke();
+    }
+    // 머리(각진 형태, 볏깃, 갈고리 부리, 눈썹·눈)
+    for (const ang of [-30, -12, 6, 24, 40]) feather(cx + 10, cy - 130, 66, 16, ang, MID);
+    x.beginPath();
+    const head = [[-34, -166], [6, -186], [38, -168], [42, -128], [24, -98], [-12, -92], [-36, -112], [-40, -142]];
+    head.forEach(([hx, hy], i) => i ? x.lineTo(cx + hx, cy + hy) : x.moveTo(cx + hx, cy + hy));
+    x.closePath(); x.fillStyle = LIGHT; x.fill(); x.lineWidth = 4; x.stroke();
+    x.lineWidth = 3;
+    for (let i = 0; i < 3; i++) {
+      x.beginPath(); x.arc(cx + 16 + i * 4, cy - 117 + i * 12, 22, .35, 2.1); x.stroke();
+    }
+    x.beginPath();
+    x.moveTo(cx - 32, cy - 164);
+    x.bezierCurveTo(cx - 84, cy - 162, cx - 102, cy - 128, cx - 78, cy - 100);
+    x.bezierCurveTo(cx - 70, cy - 122, cx - 52, cy - 128, cx - 38, cy - 122);
+    x.bezierCurveTo(cx - 44, cy - 142, cx - 42, cy - 156, cx - 32, cy - 164);
+    x.fillStyle = '#f5be2d'; x.fill(); x.lineWidth = 4; x.stroke();
+    x.beginPath(); x.moveTo(cx - 38, cy - 146); x.lineTo(cx - 82, cy - 130); x.lineWidth = 3; x.stroke();
+    x.beginPath(); x.arc(cx - 67, cy - 147, 5, 0, 7); x.fillStyle = DARK; x.fill();
+    x.beginPath();
+    x.moveTo(cx - 40, cy - 158); x.lineTo(cx + 8, cy - 146); x.lineTo(cx + 6, cy - 136); x.lineTo(cx - 36, cy - 144);
+    x.closePath(); x.fill();
+    x.beginPath(); x.arc(cx - 16, cy - 134, 10, 0, 7); x.fillStyle = '#19140c'; x.fill();
+    x.beginPath(); x.arc(cx - 19, cy - 138, 3, 0, 7); x.fillStyle = '#fff'; x.fill();
+    // 가슴 무궁화(꽃잎 5장) + 중심 태극
+    const fx = cx, fy = cy + 72;
+    for (let i = 0; i < 5; i++) {
+      const a = (-90 + i * 72) * Math.PI / 180;
+      x.beginPath();
+      x.ellipse(fx + Math.cos(a) * 44, fy + Math.sin(a) * 44, 34, 30, 0, 0, 7);
+      x.fillStyle = '#e2b240'; x.fill(); x.strokeStyle = DARK; x.lineWidth = 3; x.stroke();
+    }
+    const r = 30;
+    x.beginPath(); x.arc(fx, fy, r, Math.PI, 0); x.fillStyle = '#c8102e'; x.fill();
+    x.beginPath(); x.arc(fx, fy, r, 0, Math.PI); x.fillStyle = '#024fa2'; x.fill();
+    x.beginPath(); x.arc(fx - r / 2, fy, r / 2, 0, 7); x.fillStyle = '#c8102e'; x.fill();
+    x.beginPath(); x.arc(fx + r / 2, fy, r / 2, 0, 7); x.fillStyle = '#024fa2'; x.fill();
+    x.beginPath(); x.arc(fx, fy, r, 0, 7); x.strokeStyle = '#f5f5f5'; x.lineWidth = 3; x.stroke();
+    // 무궁화를 잡은 발톱
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+      const a = s * (35 + i * 28) * Math.PI / 180;
+      const x0 = fx + s * 62, y0 = fy - 18 + i * 16;
+      x.beginPath(); x.moveTo(x0, y0);
+      x.bezierCurveTo(x0 + Math.cos(a) * 30, y0 + Math.sin(a) * 30 - 14,
+        x0 + Math.cos(a) * 44, y0 + Math.sin(a) * 44 + 8, x0 + s * 8, y0 + 34);
+      x.strokeStyle = LIGHT; x.lineWidth = 9; x.stroke();
+      x.strokeStyle = DARK; x.lineWidth = 2; x.stroke();
+    }
+  }, 512, 384, 1, 1);
+  const emblemMat = new THREE.MeshStandardMaterial({ map: emblemTex, transparent: true,
+    roughness: .4, metalness: .5 });
+  const emblemFront = new THREE.Mesh(new THREE.PlaneGeometry(1.05, .75), emblemMat);
+  emblemFront.position.set(-.93, 4.5, .75); g.add(emblemFront);
+  const emblemBack = new THREE.Mesh(new THREE.PlaneGeometry(1.05, .75), emblemMat);
+  emblemBack.position.set(.93, 4.5, -1.45); emblemBack.rotation.y = Math.PI; g.add(emblemBack);
   g.add(box(5.8, .1, 2.3, 0x8b9296, 0, 4.78, -.35));              // 평지붕 파라펫
   // 옥상 통신 안테나 2기
   for (const ax of [-1.9, 1.9]) {
