@@ -1297,7 +1297,7 @@ function poseKaiju(t, step, amp) {
   const swing = Math.cos(step) * .06;
   armL.rotation.z = .18 + swing;
   armR.rotation.z = -.18 - swing;
-  head.rotation.x = Math.sin(t * .55) > .96 ? -.4 : Math.sin(step * .5) * .05 * (automatic ? 1 : amp);
+  head.rotation.x = Math.sin(t * .55) > .96 ? -.4 : Math.sin(step * .5) * .05 * amp;
   head.rotation.y = Math.sin(t * .4) * .18;
 }
 function updateKaiju(t) {
