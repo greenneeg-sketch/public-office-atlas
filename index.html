@@ -239,7 +239,15 @@ const BUILDINGS = [
   { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, org: '미국 행정부',
     roles: [{ id: 'donald-trump', label: '대통령' }, { id: 'jd-vance', label: '부통령' }] },
   { id: 'nkcabinet', name: '북한 인물', sub: '', x: -18.2, z: -5.2, labelHeight: 3.05, focusHeight: 1.1,
-    org: '북한 인물', roles: ['내각 총리', '제1부총리'] }
+    org: '북한 인물', roles: ['내각 총리', '제1부총리'] },
+  { id: 'police', name: '경찰청', sub: '행정안전부 외청', x: -17.5, z: 4.5, labelHeight: 4.35, focusHeight: 1.6,
+    query: '경찰청장', org: '경찰청', roles: ['경찰청장'],
+    sections: [{ title: '시·도경찰청장', query: '경찰청장', exclude: '해양', limit: 18 }] },
+  { id: 'prosecution', name: '공소청', sub: '법무부 소속', x: 16, z: 5.5, labelHeight: 5.15, focusHeight: 2,
+    query: '검찰총장 직무대행', org: '공소청', roles: ['검찰총장 직무대행', '검찰총장'],
+    sections: [{ title: '광역공소청장', query: '광역공소청장', limit: 6 },
+      { title: '지방공소청장', query: '지방공소청장', limit: 18 },
+      { title: '지청장', query: '지청장', limit: 40 }] }
 ];
 const US_DEPARTMENTS = [
   ['state', '국무부', 'www.state.gov'], ['treasury', '재무부', 'home.treasury.gov'],
@@ -303,7 +311,7 @@ function flyTo(target, distance, polar = .9, direction = null) {
     fromP: camera.position.clone(), toP: target.clone().add(dir.multiplyScalar(distance)), t: 0 };
 }
 const homeView = () => flyTo(new THREE.Vector3(-1, .8, 0),
-  sceneEl.clientWidth < sceneEl.clientHeight ? 40 : 27, .72);
+  sceneEl.clientWidth < sceneEl.clientHeight ? 46 : 31, .72);
 if (innerWidth < innerHeight) { camera.position.set(-4.5, 36, 33); controls.target.set(-4.5, 0, 0); }
 const ambient = new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8);
 scene.add(ambient);
@@ -311,7 +319,7 @@ const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+sun.shadow.camera.left = -23; sun.shadow.camera.right = 23;
 sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -8;
 sun.shadow.bias = -0.0004;
 scene.add(sun);
@@ -830,6 +838,68 @@ function whiteHouse() {
   return group;
 }
 
+
+function signBoard(text, width, bg, fg) {
+  const tex = canvasTexture((x, w, h) => {
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    x.fillStyle = fg; x.font = `900 ${h * .62}px sans-serif`;
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(text, w / 2, h * .54);
+  }, 512, 128, 1, 1);
+  return new THREE.Mesh(new THREE.BoxGeometry(width, width * .25, .08),
+    [mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), mat(0xdddddd),
+     new THREE.MeshStandardMaterial({ map: tex, roughness: .7 }), mat(0xdddddd)]);
+}
+function policeHQ() {
+  // 미근동 경찰청: 밝은 석재 본관, 중앙탑과 파란 지붕, 정면 경찰 상징·간판
+  const g = new THREE.Group();
+  const stone = 0xe8e4da, trim = 0xf4f1e8, blue = 0x1d4e9e;
+  g.add(box(6.4, .16, 4.2, 0xc9c4b4, 0, .08, .2));
+  g.add(texturedBox(5.6, 1.5, 2.2, texStone, 0, .91, -.3));       // 낮은 본관
+  glassWindow(g, 12, 3, 5.0, .5, .42, .82, .26, .3);
+  g.add(box(5.8, .14, 2.4, trim, 0, 1.73, -.3));
+  g.add(texturedBox(2.3, 2.2, 2.0, texStone, 0, 2.9, -.35));      // 중앙탑
+  glassWindow(g, 4, 5, 1.7, 2.05, .4, .67, .24, .28);
+  const roofM = roof(2.9, 2.5, .75, blue); roofM.position.set(0, 4.37, -.35); g.add(roofM);
+  g.add(box(2.5, .12, 2.2, blue, 0, 4.02, -.35));
+  const emblem = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .07, 24),
+    new THREE.MeshStandardMaterial({ color: 0xffd23e, emissive: 0x8a6a00, emissiveIntensity: .35, roughness: .4 }));
+  emblem.rotation.x = Math.PI / 2; emblem.position.set(0, 3.62, .7); g.add(emblem);
+  const sign = signBoard('경찰청', 1.7, '#1d4e9e', '#ffffff');
+  sign.position.set(0, 1.32, .86); g.add(sign);
+  g.add(box(1.3, .85, .1, 0x2c4a55, 0, .58, .82));                // 현관
+  stairs(g, 2.2, 3, 1.0);
+  hedge(g, 3.4, -2.2, 1.9); hedge(g, 3.4, 2.2, 1.9);
+  koreanFlag(g, -2.9, .16, 1.5); koreanFlag(g, 2.9, .16, 1.5);
+  return g;
+}
+function prosecutionHQ() {
+  // 서초동 공소청(옛 대검찰청): 화강석 고층 본관, 수직 유리띠, 옥상 크라운과 검찰 상징
+  const g = new THREE.Group();
+  const granite = 0xd8d2c6, trim = 0xe9e2d2, dark = 0x35434a;
+  g.add(box(6.2, .16, 4.2, 0xc2beb3, 0, .08, .2));
+  for (const sign of [-1, 1]) {                                    // 낮은 양쪽 별관
+    g.add(texturedBox(1.7, 1.35, 2.4, texStone, sign * 2.35, .84, -.2));
+    const wing = new THREE.Group(); wing.position.x = sign * 2.35; g.add(wing);
+    glassWindow(wing, 3, 3, 1.2, .45, .4, 1.02, .24, .28);
+    g.add(box(1.8, .12, 2.5, trim, sign * 2.35, 1.57, -.2));
+  }
+  g.add(texturedBox(2.7, 4.3, 2.2, texStone, 0, 2.31, -.35));     // 본관 타워
+  for (let i = -2; i <= 2; i++)
+    g.add(box(.3, 3.9, .06, dark, i * .52, 2.35, .78));           // 수직 유리띠
+  g.add(box(2.95, .22, 2.45, trim, 0, 4.57, -.35));               // 옥상 크라운
+  g.add(box(2.2, .34, 1.8, granite, 0, 4.85, -.35));
+  const emblem = new THREE.Mesh(new THREE.CylinderGeometry(.36, .36, .07, 24),
+    new THREE.MeshStandardMaterial({ color: 0xc9a227, emissive: 0x6a5200, emissiveIntensity: .35, roughness: .35, metalness: .4 }));
+  emblem.rotation.x = Math.PI / 2; emblem.position.set(0, 4.05, .82); g.add(emblem);
+  const sign = signBoard('공소청', 1.7, '#26343c', '#f4e9c8');
+  sign.position.set(0, 1.28, .86); g.add(sign);
+  g.add(box(1.35, .9, .1, dark, 0, .6, .8));
+  stairs(g, 2.4, 3, 1.0);
+  hedge(g, 3.2, -2.3, 1.9); hedge(g, 3.2, 2.3, 1.9);
+  koreanFlag(g, -3.0, .16, 1.5); koreanFlag(g, 3.0, .16, 1.5);
+  return g;
+}
 function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 기와 처마, 옥상 국기·구호판
   const group = new THREE.Group();
   const stone = 0x9aa0a3, dark = 0x6e7478, trim = 0xc9cdd0;
@@ -880,7 +950,8 @@ function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 
 
 const builders = {
   bluehouse: blueHouse, assembly: assemblyHall, supreme: supremeCourt,
-  constitutional: constitutionalCourt, whitehouse: whiteHouse, nkcabinet: nkCabinet
+  constitutional: constitutionalCourt, whitehouse: whiteHouse, nkcabinet: nkCabinet,
+  police: policeHQ, prosecution: prosecutionHQ
 };
 
 function tree(x, z, s = 1) {
@@ -1014,7 +1085,7 @@ for (let i = 0; i < 90; i++) {
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
   scene.add(tree(x, z, .7 + rand() * .8));
 }
-for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-15, 8, 3.6], [14, 9, 3.2], [0, -11, 4.4]]) {
+for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-20.5, 9.5, 3.6], [19.5, 10.5, 3.2], [0, -11, 4.4]]) {
   const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12), mat(0x8fbf9e));
   hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; scene.add(hill);
 }
@@ -2023,7 +2094,7 @@ function selectBuilding(b, moveCamera = true) {
     <div class="people">${people.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></div>
     ${(b.sections ?? []).map(sec => {
       const list = atlas.search(searchOpts({ q: sec.query, limit: 100 })).data
-        .flatMap(person => person.roles.filter(role => role.country === 'KR' && roleMatches(role, sec.query))
+        .flatMap(person => person.roles.filter(role => role.country === 'KR' && roleMatches(role, sec.query) && !(sec.exclude && roleMatches(role, sec.exclude)))
           .filter(role => !people.some(entry => entry.person.id === person.id && entry.role.id === role.id))
           .map(role => ({ person, role }))).slice(0, sec.limit);
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
