@@ -289,19 +289,31 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xe6f2ec, 28, 52);
-const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 24, 14),
+scene.fog = new THREE.Fog(0xe6f2ec, 48, 120);
+const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 24, 14),
   new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
     uniforms: { top: { value: new THREE.Color(0x9fd3e8) }, bottom: { value: new THREE.Color(0xeaf5ee) } },
     vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float t = clamp(vP.y / 34.0 + .18, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }' }));
 scene.add(sky);
-const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
-camera.position.set(0, 19, 21);
+// 양끝 건물(경찰청 왼쪽 끝 약 -20.6 ~ 공소청 오른쪽 끝 약 19.2)이
+// 화면 너비와 무관하게 온전히 들어오도록 거리 계산 (여유 18%)
+function homeDistance() {
+  const aspect = Math.max(.3, innerWidth / Math.max(1, innerHeight));
+  const horizHalfTan = Math.tan(THREE.MathUtils.degToRad(21)) * Math.max(aspect, .89);
+  return Math.min(68, Math.max(34, 21.5 / horizHalfTan * 1.18));
+}
+const homeTarget = new THREE.Vector3(-.7, .8, 0);
+function homePosition() {
+  const d = homeDistance();
+  return homeTarget.clone().add(new THREE.Vector3(0, Math.cos(.72), Math.sin(.72)).multiplyScalar(d));
+}
+const camera = new THREE.PerspectiveCamera(42, 1, .1, 160);
+camera.position.copy(homePosition());
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .06;
-controls.target.set(-1, .8, 0);
-controls.minDistance = 5; controls.maxDistance = 55;
+controls.target.copy(homeTarget);
+controls.minDistance = 5; controls.maxDistance = 80;
 controls.maxPolarAngle = Math.PI * .46; controls.minPolarAngle = Math.PI * .08;
 let fly = null;
 function flyTo(target, distance, polar = .9, direction = null) {
@@ -310,9 +322,7 @@ function flyTo(target, distance, polar = .9, direction = null) {
   fly = { fromT: controls.target.clone(), toT: target.clone(),
     fromP: camera.position.clone(), toP: target.clone().add(dir.multiplyScalar(distance)), t: 0 };
 }
-const homeView = () => flyTo(new THREE.Vector3(-1, .8, 0),
-  sceneEl.clientWidth < sceneEl.clientHeight ? 46 : 31, .72);
-if (innerWidth < innerHeight) { camera.position.set(-4.5, 36, 33); controls.target.set(-4.5, 0, 0); }
+const homeView = () => flyTo(homeTarget.clone(), homeDistance(), .72);
 const ambient = new THREE.HemisphereLight(0xffffff, 0x9fc6ba, .8);
 scene.add(ambient);
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
