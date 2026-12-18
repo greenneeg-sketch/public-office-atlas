@@ -4883,6 +4883,194 @@
         "합천군",
         "경상남도 합천군"
       ]
+    },
+    {
+      "id": "local-education-superintendents",
+      "country": "KR",
+      "kind": "local-government-group",
+      "name": "시도교육감",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시·도교육감",
+        "교육청"
+      ]
+    },
+    {
+      "id": "edu-seoul",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "서울특별시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "서울특별시교육청",
+        "서울특별시교육청"
+      ]
+    },
+    {
+      "id": "edu-busan",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "부산광역시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "부산광역시교육청",
+        "부산광역시교육청"
+      ]
+    },
+    {
+      "id": "edu-daegu",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "대구광역시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "대구광역시교육청",
+        "대구광역시교육청"
+      ]
+    },
+    {
+      "id": "edu-incheon",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "인천광역시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "인천광역시교육청",
+        "인천광역시교육청"
+      ]
+    },
+    {
+      "id": "edu-jeonnam-gwangju",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "전남광주통합특별시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "전남광주통합특별시교육청",
+        "전남광주통합특별시교육청"
+      ]
+    },
+    {
+      "id": "edu-daejeon",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "대전광역시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "대전광역시교육청",
+        "대전광역시교육청"
+      ]
+    },
+    {
+      "id": "edu-ulsan",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "울산광역시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "울산광역시교육청",
+        "울산광역시교육청"
+      ]
+    },
+    {
+      "id": "edu-sejong",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "세종특별자치시교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "세종특별자치시교육청",
+        "세종특별자치시교육청"
+      ]
+    },
+    {
+      "id": "edu-gyeonggi",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "경기도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "경기도교육청",
+        "경기도교육청"
+      ]
+    },
+    {
+      "id": "edu-gangwon",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "강원특별자치도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "강원특별자치도교육청",
+        "강원특별자치도교육청"
+      ]
+    },
+    {
+      "id": "edu-chungbuk",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "충청북도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "충청북도교육청",
+        "충청북도교육청"
+      ]
+    },
+    {
+      "id": "edu-chungnam",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "충청남도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "충청남도교육청",
+        "충청남도교육청"
+      ]
+    },
+    {
+      "id": "edu-jeonbuk",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "전북특별자치도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "전북특별자치도교육청",
+        "전북특별자치도교육청"
+      ]
+    },
+    {
+      "id": "edu-gyeongbuk",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "경상북도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "경상북도교육청",
+        "경상북도교육청"
+      ]
+    },
+    {
+      "id": "edu-gyeongnam",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "경상남도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "경상남도교육청",
+        "경상남도교육청"
+      ]
+    },
+    {
+      "id": "edu-jeju",
+      "country": "KR",
+      "kind": "education-office",
+      "name": "제주특별자치도교육청",
+      "parentId": "local-education-superintendents",
+      "aliases": [
+        "제주특별자치도교육청",
+        "제주특별자치도교육청"
+      ]
     }
   ],
   "offices": [
@@ -15796,6 +15984,294 @@
       "structureSourceIds": [
         "basic-local-heads-2026",
         "local-government-term-law"
+      ]
+    },
+    {
+      "id": "edu-seoul-superintendent",
+      "organizationId": "edu-seoul",
+      "title": "서울특별시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "서울교육감",
+        "서울특별시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-busan-superintendent",
+      "organizationId": "edu-busan",
+      "title": "부산광역시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "부산교육감",
+        "부산광역시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-daegu-superintendent",
+      "organizationId": "edu-daegu",
+      "title": "대구광역시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "대구교육감",
+        "대구광역시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-incheon-superintendent",
+      "organizationId": "edu-incheon",
+      "title": "인천광역시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "인천교육감",
+        "인천광역시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-jeonnam-gwangju-superintendent",
+      "organizationId": "edu-jeonnam-gwangju",
+      "title": "전남광주통합특별시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "전남광주교육감",
+        "전남광주통합특별시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-daejeon-superintendent",
+      "organizationId": "edu-daejeon",
+      "title": "대전광역시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "대전교육감",
+        "대전광역시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-ulsan-superintendent",
+      "organizationId": "edu-ulsan",
+      "title": "울산광역시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "울산교육감",
+        "울산광역시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-sejong-superintendent",
+      "organizationId": "edu-sejong",
+      "title": "세종특별자치시교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "세종교육감",
+        "세종특별자치시교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-gyeonggi-superintendent",
+      "organizationId": "edu-gyeonggi",
+      "title": "경기도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "경기교육감",
+        "경기도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-gangwon-superintendent",
+      "organizationId": "edu-gangwon",
+      "title": "강원특별자치도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "강원교육감",
+        "강원특별자치도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-chungbuk-superintendent",
+      "organizationId": "edu-chungbuk",
+      "title": "충청북도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "충북교육감",
+        "충청북도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-chungnam-superintendent",
+      "organizationId": "edu-chungnam",
+      "title": "충청남도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "충남교육감",
+        "충청남도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-jeonbuk-superintendent",
+      "organizationId": "edu-jeonbuk",
+      "title": "전북특별자치도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "전북교육감",
+        "전북특별자치도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-gyeongbuk-superintendent",
+      "organizationId": "edu-gyeongbuk",
+      "title": "경상북도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "경북교육감",
+        "경상북도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-gyeongnam-superintendent",
+      "organizationId": "edu-gyeongnam",
+      "title": "경상남도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "경남교육감",
+        "경상남도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "edu-jeju-superintendent",
+      "organizationId": "edu-jeju",
+      "title": "제주특별자치도교육감",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "교육감",
+        "시도교육감",
+        "제주교육감",
+        "제주특별자치도교육감"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "education-superintendents-2026"
       ]
     }
   ],
@@ -33895,6 +34371,651 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "profileUrl": "https://m.pressian.com/m/pages/articles/2026120816391034679"
+    },
+    {
+      "id": "edu-seoul-superintendent-holder",
+      "name": "정근식",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://img5.yna.co.kr/photo/yna/YH/2026/12/17/PYH2026121713820001300_P4.jpg",
+        "sourceId": "edu-seoul-portrait-source",
+        "credit": "서울시교육청 제공 · 연합뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          2,
+          18,
+          38,
+          18
+        ]
+      },
+      "bio": {
+        "bornOn": "1957-11-15",
+        "education": [
+          "서울대학교 사회학과 학사",
+          "서울대학교 대학원 사회학 석사",
+          "서울대학교 대학원 문학박사"
+        ],
+        "career": [
+          {
+            "from": "1985",
+            "title": "전남대학교 사회학과 교수",
+            "to": "2003"
+          },
+          {
+            "from": "2003",
+            "title": "서울대학교 사회학과 교수",
+            "to": "2023"
+          },
+          {
+            "from": "2020",
+            "title": "진실·화해를위한과거사정리위원회 위원장",
+            "to": "2022"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-busan-superintendent-holder",
+      "name": "김석준",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://img.asiatoday.co.kr/file/2026y/09m/08d/2026090701000441800023151.jpg",
+        "sourceId": "edu-busan-portrait-source",
+        "credit": "아시아투데이",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          0,
+          30,
+          5
+        ]
+      },
+      "bio": {
+        "bornOn": "1957-03-28",
+        "education": [
+          "서울대학교 사회학과 학사",
+          "서울대학교 대학원 사회학 석사",
+          "서울대학교 대학원 문학박사"
+        ],
+        "career": [
+          {
+            "from": "1983",
+            "title": "부산대학교 사범대학 일반사회교육과 교수",
+            "to": "2014"
+          },
+          {
+            "from": "2014",
+            "title": "제16·17대 부산광역시교육감",
+            "to": "2022"
+          },
+          {
+            "from": "2022",
+            "title": "국가교육위원회 위원",
+            "to": "2025"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-daegu-superintendent-holder",
+      "name": "강은희",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://image.newdaily.co.kr/site/data/img/2026/12/16/2026121650414_0.jpg?u=20261216231640",
+        "sourceId": "edu-daegu-portrait-source",
+        "credit": "대구시교육청 · 뉴데일리",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-10-23",
+        "education": [
+          "경북대학교 사범대학 물리교육과 학사",
+          "계명대학교 산업기술대학원 컴퓨터공학 석사"
+        ],
+        "career": [
+          {
+            "from": "2012",
+            "title": "제19대 국회의원",
+            "to": "2016"
+          },
+          {
+            "from": "2016",
+            "title": "제5대 여성가족부 장관",
+            "to": "2017"
+          },
+          {
+            "from": "2018",
+            "title": "대구광역시교육감"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-incheon-superintendent-holder",
+      "name": "도성훈",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://www.ice.go.kr/images/web/supper/sub/grt_img.png",
+        "sourceId": "edu-incheon-portrait-source",
+        "credit": "인천광역시교육청",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-12-10",
+        "education": [
+          "중앙대학교 국어국문학과 학사"
+        ],
+        "career": [
+          {
+            "from": "2003",
+            "title": "전국교직원노동조합 인천지부장",
+            "to": "2006"
+          },
+          {
+            "from": "2016",
+            "title": "동암중학교 교장",
+            "to": "2018"
+          },
+          {
+            "from": "2018",
+            "title": "인천광역시교육감"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-jeonnam-gwangju-superintendent-holder",
+      "name": "김대중",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://cdn.weekly.hankooki.com/news/photo/202612/7197246_257944_238.jpg",
+        "sourceId": "edu-jeonnam-gwangju-portrait-source",
+        "credit": "전남광주특별시교육청 · 주간한국",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          0,
+          15,
+          0
+        ]
+      },
+      "bio": {
+        "bornOn": "1961",
+        "education": [
+          "전남대학교 철학과 학사",
+          "목포대학교 대학원 행정학 석사",
+          "목포대학교 대학원 국어국문학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "from": "2012",
+            "title": "전라남도교육청 비서실장",
+            "to": "2018"
+          },
+          {
+            "from": "2022",
+            "title": "제19대 전라남도교육감",
+            "to": "2026"
+          },
+          {
+            "from": "2026",
+            "title": "초대 전남광주통합특별시교육감"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-daejeon-superintendent-holder",
+      "name": "오석진",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://wimg.dt.co.kr/news/cms/2026/09/27/news-p.v1.20260916.1d2c55104fb1481fa95afc1c8ea93a94_P1.jpg",
+        "sourceId": "edu-daejeon-portrait-source",
+        "credit": "대전시교육청 제공 · 디지털타임스",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          8,
+          28,
+          30,
+          32
+        ]
+      },
+      "bio": {
+        "bornOn": "1959-09-17",
+        "education": [
+          "공주사범대학 영어교육과 학사",
+          "한국교원대학교 대학원 영어교육 박사",
+          "한남대학교 대학원 교육학 석사"
+        ],
+        "career": [
+          {
+            "from": "2013",
+            "title": "주상파울루한국교육원 원장",
+            "to": "2016"
+          },
+          {
+            "from": "2018",
+            "title": "대전괴정고등학교 교장",
+            "to": "2021"
+          },
+          {
+            "from": "2021",
+            "title": "대전광역시교육청 교육국장",
+            "to": "2022"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-ulsan-superintendent-holder",
+      "name": "조용식",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://file2.nocutnews.co.kr/newsroom/image/2026/12/16/202612161757278509_0.jpg",
+        "sourceId": "edu-ulsan-portrait-source",
+        "credit": "노컷뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          12,
+          18,
+          38,
+          52
+        ]
+      },
+      "bio": {
+        "bornOn": "1968-10-02",
+        "education": [
+          "강원대학교 사범대학 한문교육과 학사"
+        ],
+        "career": [
+          {
+            "from": "2011",
+            "title": "전국교직원노동조합 울산지부장",
+            "to": "2012"
+          },
+          {
+            "from": "2018",
+            "title": "울산교육감 비서실장",
+            "to": "2024"
+          },
+          {
+            "from": "2024",
+            "title": "사단법인 노옥희재단 이사장",
+            "to": "2026"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-sejong-superintendent-holder",
+      "name": "강미애",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://cdn.daejonilbo.com/news/photo/202612/2321198_758704_2311.jpg",
+        "sourceId": "edu-sejong-portrait-source",
+        "credit": "대전일보",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          8,
+          32,
+          42
+        ]
+      },
+      "bio": {
+        "bornOn": "1965-10-10",
+        "education": [
+          "전주교육대학교 학사",
+          "원광대학교 교육대학원 영어교육 석사",
+          "고려대학교 행정전문대학원 정책학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "from": "2005",
+            "title": "장학사",
+            "to": "2009"
+          },
+          {
+            "from": "2014",
+            "title": "초등학교 교장",
+            "to": "2022"
+          },
+          {
+            "from": "2019",
+            "title": "세종특별자치시교원단체총연합회 회장",
+            "to": "2021"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-gyeonggi-superintendent-holder",
+      "name": "안민석",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://cdn.weekly.hankooki.com/news/photo/202611/7196081_256833_5036.jpg",
+        "sourceId": "edu-gyeonggi-portrait-source",
+        "credit": "경기도교육청 · 주간한국",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          2,
+          22,
+          30,
+          12
+        ]
+      },
+      "bio": {
+        "bornOn": "1966-08-13",
+        "education": [
+          "서울대학교 사범대학 체육교육과 졸업",
+          "미국 노던일리노이대학교 대학원 교육학·이학 석사",
+          "미국 노던콜로라도주립대학교 대학원 교육학 박사"
+        ],
+        "career": [
+          {
+            "from": "2004",
+            "title": "제17~21대 국회의원 (경기 오산시)",
+            "to": "2024"
+          },
+          {
+            "from": "2025",
+            "title": "명지대학교 석좌교수",
+            "to": "2026"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-gangwon-superintendent-holder",
+      "name": "강삼영",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://www.gwe.go.kr/resource/www/main/images/main/superintendent_hero.png",
+        "sourceId": "edu-gangwon-portrait-source",
+        "credit": "강원특별자치도교육청",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          5,
+          10,
+          25,
+          10
+        ]
+      },
+      "bio": {
+        "bornOn": "1968-12-04",
+        "education": [
+          "춘천교육대학교 졸업",
+          "춘천교육대학교 교육대학원 교육학 석사"
+        ],
+        "career": [
+          {
+            "from": "1992",
+            "title": "초등학교 교사"
+          },
+          {
+            "from": "2018",
+            "title": "태백미래학교 교장"
+          },
+          {
+            "title": "강원도교육청 대변인·교원정책과장·기획조정관"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-chungbuk-superintendent-holder",
+      "name": "윤건영",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://www.cbe.go.kr/images/template/TD_A001/sub/img_greeting_241216.jpg",
+        "sourceId": "edu-chungbuk-portrait-source",
+        "credit": "충청북도교육청",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-04-28",
+        "education": [
+          "서울대학교 사범대학 윤리교육과 졸업",
+          "서울대학교 대학원 윤리교육 석사·박사"
+        ],
+        "career": [
+          {
+            "from": "1994",
+            "title": "청주교육대학교 윤리교육과 교수",
+            "to": "2022"
+          },
+          {
+            "from": "2016",
+            "title": "제18대 청주교육대학교 총장",
+            "to": "2020"
+          },
+          {
+            "from": "2022",
+            "title": "충청북도교육감"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-chungnam-superintendent-holder",
+      "name": "이병도",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://www.cne.go.kr/images/template/00014/sub/0101_01.jpg",
+        "sourceId": "edu-chungnam-portrait-source",
+        "credit": "충청남도교육청",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          8,
+          34,
+          0,
+          38
+        ]
+      },
+      "bio": {
+        "bornOn": "1964-02-22",
+        "education": [
+          "국립공주대학교 사범대학 한문교육학과 졸업",
+          "인하대학교 교육대학원 일반사회교육 석사",
+          "공주대학교 대학원 교육학 박사"
+        ],
+        "career": [
+          {
+            "from": "1986",
+            "title": "중·고등학교 한문교사",
+            "to": "2014"
+          },
+          {
+            "from": "2022",
+            "title": "충청남도교육청 교육국장"
+          },
+          {
+            "from": "2024",
+            "title": "천안교육지원청 교육장"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-jeonbuk-superintendent-holder",
+      "name": "천호성",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://cdn.weekly.hankooki.com/news/photo/202611/7192598_253896_3730.jpg",
+        "sourceId": "edu-jeonbuk-portrait-source",
+        "credit": "전북특별자치도교육청 · 주간한국",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          30,
+          0,
+          2
+        ]
+      },
+      "bio": {
+        "bornOn": "1967-04-22",
+        "education": [
+          "전북대학교 사범대학 사회교육과 졸업",
+          "일본 나고야대학 대학원 교육학 박사"
+        ],
+        "career": [
+          {
+            "from": "1991",
+            "title": "고등학교 교사",
+            "to": "2006"
+          },
+          {
+            "from": "2006",
+            "title": "전주교육대학교 사회교육과 교수",
+            "to": "2026"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-gyeongbuk-superintendent-holder",
+      "name": "임종식",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://www.gbe.kr/images/web/opengbe/sub/greeting_img_1.png",
+        "sourceId": "edu-gyeongbuk-portrait-source",
+        "credit": "경상북도교육청",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1955-08-20",
+        "education": [
+          "경북대학교 사범대학 교육학과 졸업",
+          "고려대학교 교육대학원 교육학 석사"
+        ],
+        "career": [
+          {
+            "title": "경상북도교육청 교육정책국장"
+          },
+          {
+            "from": "2018",
+            "title": "경상북도교육감"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-gyeongnam-superintendent-holder",
+      "name": "권순기",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://www.gne.go.kr/resources/familysite/www/images/contents/si1_01_img.png",
+        "sourceId": "edu-gyeongnam-portrait-source",
+        "credit": "경상남도교육청",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1959-03-28",
+        "education": [
+          "서울대학교 사범대학 화학교육과 졸업",
+          "한국과학기술원(KAIST) 대학원 이학 박사"
+        ],
+        "career": [
+          {
+            "from": "1987",
+            "title": "경상국립대학교 공과대학 교수",
+            "to": "2024"
+          },
+          {
+            "from": "2011",
+            "title": "제9대 경상대학교 총장",
+            "to": "2015"
+          },
+          {
+            "from": "2020",
+            "title": "초대 경상국립대학교 총장",
+            "to": "2024"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
+    },
+    {
+      "id": "edu-jeju-superintendent-holder",
+      "name": "고의숙",
+      "relatedSourceIds": [
+        "education-superintendents-2026"
+      ],
+      "photo": {
+        "url": "https://www.jje.go.kr/upload_data/board_data/BBS_0000837/178270934979887.png",
+        "sourceId": "edu-jeju-portrait-source",
+        "credit": "제주특별자치도교육청",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1969-09-11",
+        "education": [
+          "제주교육대학교 졸업",
+          "제주교육대학교 교육대학원 교육학 석사"
+        ],
+        "career": [
+          {
+            "from": "1991",
+            "title": "초등학교 교사",
+            "to": "2015"
+          },
+          {
+            "from": "2020",
+            "title": "남광초등학교 교감",
+            "to": "2022"
+          },
+          {
+            "from": "2022",
+            "title": "제주특별자치도의회 교육의원",
+            "to": "2026"
+          }
+        ],
+        "source": "education-superintendents-2026"
+      }
     }
   ],
   "terms": [
@@ -46039,6 +47160,230 @@
       "verificationSourceIds": [
         "basic-local-heads-2026"
       ]
+    },
+    {
+      "officeId": "edu-seoul-superintendent",
+      "personId": "edu-seoul-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "재선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-busan-superintendent",
+      "personId": "edu-busan-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "4선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-daegu-superintendent",
+      "personId": "edu-daegu-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "3선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-incheon-superintendent",
+      "personId": "edu-incheon-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "3선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-jeonnam-gwangju-superintendent",
+      "personId": "edu-jeonnam-gwangju-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "재선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-daejeon-superintendent",
+      "personId": "edu-daejeon-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-ulsan-superintendent",
+      "personId": "edu-ulsan-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-sejong-superintendent",
+      "personId": "edu-sejong-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-gyeonggi-superintendent",
+      "personId": "edu-gyeonggi-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-gangwon-superintendent",
+      "personId": "edu-gangwon-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-chungbuk-superintendent",
+      "personId": "edu-chungbuk-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "재선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-chungnam-superintendent",
+      "personId": "edu-chungnam-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-jeonbuk-superintendent",
+      "personId": "edu-jeonbuk-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-gyeongbuk-superintendent",
+      "personId": "edu-gyeongbuk-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "3선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-gyeongnam-superintendent",
+      "personId": "edu-gyeongnam-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
+    },
+    {
+      "officeId": "edu-jeju-superintendent",
+      "personId": "edu-jeju-superintendent-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "초선",
+      "sourceIds": [
+        "education-superintendents-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "education-superintendents-2026"
+      ]
     }
   ],
   "sources": [
@@ -52699,6 +54044,125 @@
       "id": "local-daegu-09-portrait-source",
       "title": "대구 달서구청장 김용판 사진 원본",
       "url": "https://www.dalseo.daegu.kr/ceo/index.do?menu_id=40000911",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "education-superintendents-2026",
+      "kind": "reference",
+      "title": "위키백과 · 제9회 전국동시지방선거 교육감 당선인 (2026-12-18 확인)",
+      "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C9%ED%9A%8C_%EC%A0%84%EA%B5%AD%EB%8F%99%EC%8B%9C%EC%A7%80%EB%B0%A9%EC%84%A0%EA%B1%B0_%EA%B5%90%EC%9C%A1%EA%B0%90",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-seoul-portrait-source",
+      "title": "서울특별시교육감 정근식 사진 원본",
+      "url": "https://www.yna.co.kr/view/AKR20261217166900530",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-busan-portrait-source",
+      "title": "부산광역시교육감 김석준 사진 원본",
+      "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260907010002315",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-daegu-portrait-source",
+      "title": "대구광역시교육감 강은희 사진 원본",
+      "url": "https://tk.newdaily.co.kr/site/data/html/2026/12/16/2026121650414.html",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-incheon-portrait-source",
+      "title": "인천광역시교육감 도성훈 사진 원본",
+      "url": "https://www.ice.go.kr/supper/cm/cntnts/cntntsView.do?mi=11395&cntntsId=587",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-jeonnam-gwangju-portrait-source",
+      "title": "전남광주통합특별시교육감 김대중 사진 원본",
+      "url": "http://weekly.hankooki.com/news/articleView.html?idxno=7197246",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-daejeon-portrait-source",
+      "title": "대전광역시교육감 오석진 사진 원본",
+      "url": "https://www.dt.co.kr/article/12085981",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-ulsan-portrait-source",
+      "title": "울산광역시교육감 조용식 사진 원본",
+      "url": "https://m.nocutnews.co.kr/news/6622992",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-sejong-portrait-source",
+      "title": "세종특별자치시교육감 강미애 사진 원본",
+      "url": "https://www.daejonilbo.com/news/articleView.html?idxno=2321198",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-gyeonggi-portrait-source",
+      "title": "경기도교육감 안민석 사진 원본",
+      "url": "http://weekly.hankooki.com/news/articleView.html?idxno=7196081",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-gangwon-portrait-source",
+      "title": "강원특별자치도교육감 강삼영 사진 원본",
+      "url": "https://www.gwe.go.kr/intendent/content.do?key=bTIzMDcyMDMzMDg5MzY=",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-chungbuk-portrait-source",
+      "title": "충청북도교육감 윤건영 사진 원본",
+      "url": "https://www.cbe.go.kr/intend/cm/cntnts/cntntsView.do?cntntsId=35339&mi=10050",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-chungnam-portrait-source",
+      "title": "충청남도교육감 이병도 사진 원본",
+      "url": "https://www.cne.go.kr/sub/info.do?page=0101&m=0101&s=super",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-jeonbuk-portrait-source",
+      "title": "전북특별자치도교육감 천호성 사진 원본",
+      "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7192598",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-gyeongbuk-portrait-source",
+      "title": "경상북도교육감 임종식 사진 원본",
+      "url": "https://www.gbe.kr/opengbe/cm/cntnts/cntntsView.do?mi=4260&cntntsId=935",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-gyeongnam-portrait-source",
+      "title": "경상남도교육감 권순기 사진 원본",
+      "url": "https://www.gne.go.kr/www/superintendent/si1/si1_01.jsp",
+      "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "edu-jeju-portrait-source",
+      "title": "제주특별자치도교육감 고의숙 사진 원본",
+      "url": "https://www.jje.go.kr/index.jje?menuCd=DOM_000001101001000000",
       "kind": "official",
       "datedOn": "2026-12-18"
     }
