@@ -1537,6 +1537,39 @@ const kaiju = new THREE.Group();
     spike.scale.z = .35; spike.position.y = .45; seg.add(spike);
     kaiju.add(seg);
   }
+
+  // 오른손에 든 제작 깃발 (뒤로 펄럭이는 배너, 양면 모두 글자 읽힘)
+  {
+    const fc = document.createElement('canvas'); fc.width = 1024; fc.height = 400;
+    const fx = fc.getContext('2d');
+    fx.fillStyle = '#ffffff'; fx.fillRect(0, 0, 1024, 400);
+    fx.fillStyle = '#0b4ea2'; fx.fillRect(0, 0, 1024, 44); fx.fillRect(0, 356, 1024, 44);
+    fx.strokeStyle = '#0b4ea2'; fx.lineWidth = 10; fx.strokeRect(5, 5, 1014, 390);
+    fx.fillStyle = '#132e36'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+    fx.font = '700 118px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    fx.fillText('제작 : SBS', 512, 128);
+    fx.font = '700 108px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    fx.fillText('영상편집팀 원형희', 512, 272);
+    const flagTex = new THREE.CanvasTexture(fc);
+    flagTex.colorSpace = THREE.SRGBColorSpace; flagTex.anisotropy = 8;
+    const flagMat = new THREE.MeshStandardMaterial({ map: flagTex, roughness: .85, side: THREE.FrontSide });
+    const flagGroup = new THREE.Group();
+    flagGroup.name = 'kaijuFlag';
+    flagGroup.position.set(0, -1.05, .18);   // 오른손 위치
+    flagGroup.rotation.y = Math.PI / 2;      // 깃발이 몸 뒤쪽으로 펄럭이게
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, 3.5, 8),
+      new THREE.MeshStandardMaterial({ color: 0x8a6b45, roughness: .7 }));
+    pole.position.y = 1.15; flagGroup.add(pole);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(.11, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0xd8a928, roughness: .35, metalness: .6 }));
+    knob.position.y = 2.95; flagGroup.add(knob);
+    const flagGeo = () => new THREE.PlaneGeometry(2.7, 1.05, 24, 6);
+    const front = new THREE.Mesh(flagGeo(), flagMat);
+    front.name = 'flagFront'; front.position.set(1.42, 2.32, .012); flagGroup.add(front);
+    const back = new THREE.Mesh(flagGeo(), flagMat);
+    back.name = 'flagBack'; back.position.set(1.42, 2.32, -.012); back.rotation.y = Math.PI; flagGroup.add(back);
+    kaiju.getObjectByName('armR').add(flagGroup);
+  }
   kaiju.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
 kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
@@ -1641,6 +1674,20 @@ function updateKaiju(t) {
       new THREE.Vector3(f.sinkFrom.x, -5.8, f.sinkFrom.z), ease(k));
     animateHangangBridges(bridges, f.previousX, f.previousX, t);
     if (k >= 1) finishKaiju(t);
+  }
+
+  // 제작 깃발 펄럭임 (양면이 같은 곡면을 이루게)
+  for (const [name, mirror] of [['flagFront', 1], ['flagBack', -1]]) {
+    const flag = kaiju.getObjectByName(name);
+    if (!flag) continue;
+    const pos = flag.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const u = pos.getX(i) / 2.7 + .5;
+      const waveZ = (Math.sin(t * 6 - u * 7) * .09 + Math.sin(t * 3.7 - u * 4) * .04) * u;
+      pos.setZ(i, mirror * (mirror > 0 ? waveZ : (Math.sin(t * 6 - (1 - u) * 7) * .09 + Math.sin(t * 3.7 - (1 - u) * 4) * .04) * (1 - u)));
+    }
+    pos.needsUpdate = true;
+    flag.geometry.computeVertexNormals();
   }
   for (let i = 0; i < 6; i++) {
     const seg = kaiju.getObjectByName('tail' + i);
