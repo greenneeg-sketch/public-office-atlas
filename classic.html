@@ -202,12 +202,25 @@
     function image(photo, name, size, parent) {
       const frame = element('span', '', parent, 'ph-frame');
       const img = element('img', '', frame);
-      img.src = photo.asset ?? photo.url;
       if (Array.isArray(photo.crop) && photo.crop.length === 4) {
+        // crop은 원본 기준 영역. cover가 먼저 잘라내면 배너형 사진 얼굴이
+        // 프레임 밖으로 나가므로 로드 후 원본 크기로 직접 배치한다.
         const [t, r, b, l] = photo.crop;
-        img.style.transform = `scale(${Math.min(3, 100 / Math.max(20, 100 - l - r)).toFixed(2)})`;
-        img.style.transformOrigin = `${l + (100 - l - r) / 2}% ${t + (100 - t - b) / 2}%`;
+        img.addEventListener('load', () => {
+          if (!img.naturalWidth) return;
+          const aspect = (frame.clientWidth || 44) / (frame.clientHeight || 52);
+          const cropW = 100 - l - r, cropH = 100 - t - b;
+          const dispW = Math.max(10000 / cropW,
+            10000 / cropH * (img.naturalWidth / img.naturalHeight) / aspect);
+          const dispH = dispW * aspect * img.naturalHeight / img.naturalWidth;
+          const clamp = (v, disp) => Math.min(0, Math.max(100 - disp, v));
+          img.style.cssText = `position:absolute;max-width:none;object-fit:fill;` +
+            `width:${dispW}%;height:${dispH}%;` +
+            `left:${clamp(50 - (l + cropW / 2) * dispW / 100, dispW)}%;` +
+            `top:${clamp(50 - (t + cropH / 2) * dispH / 100, dispH)}%`;
+        });
       }
+      img.src = photo.asset ?? photo.url;
       img.alt = name + ' 인물 사진';
       img.width = size;
       img.height = size;

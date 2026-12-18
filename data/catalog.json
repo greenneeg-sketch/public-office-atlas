@@ -29645,7 +29645,13 @@
       "photo": {
         "url": "https://www.cnpolice.go.kr/assets/images/main-chief.jpg",
         "sourceId": "regional-police-cnpolice-head-record",
-        "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+        "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+        "crop": [
+          2,
+          28,
+          48,
+          28
+        ]
       }
     },
     {
@@ -29727,9 +29733,9 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
         "crop": [
           12,
-          12,
-          58,
-          34
+          20,
+          48,
+          44
         ]
       }
     },
