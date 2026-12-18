@@ -31414,7 +31414,26 @@
         "credit": "뉴시스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.newsis.com/view/NISX20260604_0003655557"
+      "profileUrl": "https://www.newsis.com/view/NISX20260604_0003655557",
+      "bio": {
+        "bornOn": "1959-11-20",
+        "birthPlace": "전라남도 광주시",
+        "education": [
+          "연세대학교 경법대학 법학 학사"
+        ],
+        "career": [
+          {
+            "title": "제3·4대 서울특별시 종로구의회 의원"
+          },
+          {
+            "title": "제9대 서울특별시의회 의원"
+          },
+          {
+            "title": "제20·21대 이재명 대통령후보 종로구 공동상임선대위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-02-head-holder",
@@ -31432,6 +31451,29 @@
           35,
           45
         ]
+      },
+      "bio": {
+        "bornOn": "1966-03-07",
+        "birthPlace": "전라북도 부안군",
+        "education": [
+          "우석대학교 학사",
+          "연세대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "국회의원 보좌관"
+          },
+          {
+            "title": "대통령실 행정관"
+          },
+          {
+            "title": "용인도시공사 사장"
+          },
+          {
+            "title": "여의도연구원 데이터랩센터장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31444,7 +31486,31 @@
         "credit": "주간한국",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://weekly.hankooki.com/news/articleView.html?idxno=7196108"
+      "profileUrl": "https://weekly.hankooki.com/news/articleView.html?idxno=7196108",
+      "bio": {
+        "bornOn": "1972-01-15",
+        "birthPlace": "서울특별시",
+        "education": [
+          "단국대학교 상경대학 경영학 학사",
+          "연세대학교 행정대학원 행정학 석사",
+          "중앙대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "삼성그룹 공채 37기"
+          },
+          {
+            "title": "국회의원 정책비서관"
+          },
+          {
+            "title": "제4·5·7대 서울특별시 용산구의회 의원"
+          },
+          {
+            "title": "동국대학교 경찰행정학부 겸임교수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-04-head-holder",
@@ -31456,7 +31522,27 @@
         "credit": "아시아경제",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.asiae.co.kr/article/2026121111292323649"
+      "profileUrl": "https://www.asiae.co.kr/article/2026121111292323649",
+      "bio": {
+        "bornOn": "1965-07-01",
+        "birthPlace": "전라남도 고흥군",
+        "education": [
+          "서울시립대학교 세무학 학사",
+          "서울시립대학교 도시과학대학원 도시행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "서울특별시 기획조정실 정책기획관"
+          },
+          {
+            "title": "서울특별시 성동구 부구청장"
+          },
+          {
+            "title": "더불어민주당 정책위원회 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-05-head-holder",
@@ -31468,6 +31554,31 @@
         "sourceId": "local-seoul-05-portrait-source",
         "credit": "서울특별시 광진구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1959-12-20",
+        "birthPlace": "전라남도 장흥군 용산면",
+        "education": [
+          "전남대학교 경영학 학사",
+          "미국 오리건대학교 대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "서울특별시 도시교통본부장"
+          },
+          {
+            "from": "2015",
+            "title": "서울특별시 광진구 부구청장",
+            "to": "2016"
+          },
+          {
+            "title": "서울특별시의회 사무처장"
+          },
+          {
+            "title": "서울특별시농수산식품공사 사장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31480,7 +31591,30 @@
         "credit": "산경일보",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://sankyungilbo.com/news/articleView.html?idxno=535473"
+      "profileUrl": "https://sankyungilbo.com/news/articleView.html?idxno=535473",
+      "bio": {
+        "bornOn": "1969-06-10",
+        "birthPlace": "전라북도 부안군",
+        "education": [
+          "서울시립대학교 법학 학사",
+          "서울시립대학교 도시과학대학원 도시행정학 석사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "국토연구원 연구원"
+          },
+          {
+            "title": "건설교통부 대외협력과장"
+          },
+          {
+            "title": "서울특별시장 정무보좌관"
+          },
+          {
+            "title": "대통령비서실 일자리수석비서관실 행정관"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-07-head-holder",
@@ -31492,7 +31626,28 @@
         "credit": "브레이크뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "http://n.breaknews.com/1173936"
+      "profileUrl": "http://n.breaknews.com/1173936",
+      "bio": {
+        "bornOn": "1961-10-21",
+        "birthPlace": "전라남도 담양군",
+        "education": [
+          "서울대학교 정치학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "서울시립대학교 대학원 도시행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "서울특별시 대변인"
+          },
+          {
+            "title": "서울특별시 기획조정실장"
+          },
+          {
+            "title": "제13대 서울특별시 행정1부시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-08-head-holder",
@@ -31504,6 +31659,26 @@
         "sourceId": "local-seoul-08-portrait-source",
         "credit": "서울특별시 성북구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-02-18",
+        "birthPlace": "전라북도 정읍시",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "고려대학교 정책대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제2·3대 서울특별시 성북구의회 의원"
+          },
+          {
+            "title": "새정치민주연합 사무부총장"
+          },
+          {
+            "title": "제9대 서울특별시의회 의원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31516,7 +31691,27 @@
         "credit": "더팩트",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "http://m.tf.co.kr/read/life/2392952.htm"
+      "profileUrl": "http://m.tf.co.kr/read/life/2392952.htm",
+      "bio": {
+        "bornOn": "1969-06-19",
+        "birthPlace": "경기도 연천군",
+        "education": [
+          "한양대학교 경제학 학사",
+          "경희대학교 행정대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "나라살림연구소 소장"
+          },
+          {
+            "title": "국정기획위원회 경제1분과 전문위원"
+          },
+          {
+            "title": "경희대학교 공공대학원 객원교수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-10-head-holder",
@@ -31530,10 +31725,21 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1966-11-29",
+        "birthPlace": "전라북도 정읍시",
+        "education": [
+          "원광대학교 사학 학사",
+          "서울시립대학교 도시과학대학원 도시행정학 석사"
+        ],
         "career": [
           {
-            "title": "도봉구청장",
-            "from": "2026"
+            "title": "유인태 국회의원 보좌관"
+          },
+          {
+            "title": "제5·8·9대 서울특별시의회 의원"
+          },
+          {
+            "title": "서울특별시의회 더불어민주당 대표의원"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -31549,6 +31755,29 @@
         "sourceId": "local-seoul-11-portrait-source",
         "credit": "서울특별시 노원구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1975-02-25",
+        "birthPlace": "서울특별시 노원구 상계동",
+        "education": [
+          "서울과학기술대학교 토목공학 학사",
+          "연세대학교 공학대학원 환경공학 석사"
+        ],
+        "career": [
+          {
+            "title": "우원식 국회의원 보좌관"
+          },
+          {
+            "title": "서울특별시 노원구 비서실장"
+          },
+          {
+            "title": "대통령비서실 기후환경비서관실 행정관"
+          },
+          {
+            "title": "제11대 서울특별시의회 의원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31561,7 +31790,27 @@
         "credit": "폴리뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.polinews.co.kr/news/articleView.html?idxno=749147"
+      "profileUrl": "https://www.polinews.co.kr/news/articleView.html?idxno=749147",
+      "bio": {
+        "bornOn": "1965-07-05",
+        "birthPlace": "전라남도 영암군",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "고려대학교 정책대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제4·5대 서울특별시 은평구의회 의원"
+          },
+          {
+            "title": "제8·9대 서울특별시의회 의원"
+          },
+          {
+            "title": "서울특별시의회 도시계획관리위원회 위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-13-head-holder",
@@ -31581,10 +31830,23 @@
         ]
       },
       "bio": {
+        "bornOn": "1967-02-04",
+        "birthPlace": "경상남도 하동군",
+        "education": [
+          "서울시립대학교 도시과학대학원 도시행정학 석사"
+        ],
         "career": [
           {
-            "title": "서대문구청장",
-            "from": "2026"
+            "title": "제4·5대 서울특별시 서대문구의회 의원"
+          },
+          {
+            "title": "제8·9대 서울특별시의회 의원"
+          },
+          {
+            "title": "서울특별시의회 예산결산특별위원회 위원장"
+          },
+          {
+            "title": "이인영 더불어민주당 원내대표 수석보좌관"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -31600,7 +31862,30 @@
         "credit": "폴리뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.polinews.co.kr/news/articleView.html?idxno=748776"
+      "profileUrl": "https://www.polinews.co.kr/news/articleView.html?idxno=748776",
+      "bio": {
+        "bornOn": "1962-10-20",
+        "birthPlace": "전라북도 고창군",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "연세대학교 행정대학원 정치학 석사"
+        ],
+        "career": [
+          {
+            "title": "제2·6대 서울특별시 마포구의회 의원"
+          },
+          {
+            "title": "더불어민주당 마포구을 지역위원회 사무국장"
+          },
+          {
+            "title": "제9대 서울특별시의회 의원"
+          },
+          {
+            "title": "정청래 더불어민주당 대표 특보"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-seoul-15-head-holder",
@@ -31618,6 +31903,30 @@
           30,
           38
         ]
+      },
+      "bio": {
+        "bornOn": "1968-05-11",
+        "birthPlace": "경기도 군포시",
+        "education": [
+          "동국대학교 토목공학 학사",
+          "연세대학교 도시계획학 석사",
+          "연세대학교 대학원 도시공학 박사"
+        ],
+        "career": [
+          {
+            "title": "원희룡 국회의원 보좌관"
+          },
+          {
+            "title": "대통령실 정무수석실 행정관"
+          },
+          {
+            "title": "산업통상자원부장관 정책보좌관"
+          },
+          {
+            "title": "제주특별자치도청 서울본부장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31630,6 +31939,31 @@
         "sourceId": "local-seoul-16-portrait-source",
         "credit": "이재명 / Wikimedia Commons, CC BY 3.0",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1967-06-19",
+        "birthPlace": "전라북도 익산시",
+        "education": [
+          "경찰대학교 행정학 학사",
+          "연세대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "서울특별시 양천경찰서장"
+          },
+          {
+            "title": "경찰청 정보국장"
+          },
+          {
+            "title": "전라북도경찰청장"
+          },
+          {
+            "from": "2021",
+            "title": "경찰청 차장",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31642,6 +31976,28 @@
         "sourceId": "local-seoul-17-portrait-source",
         "credit": "서울특별시 구로구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1966-11-26",
+        "birthPlace": "서울특별시 구로구",
+        "education": [
+          "서강대학교 경영학 학사"
+        ],
+        "career": [
+          {
+            "title": "구로시민센터 지방자치위원장"
+          },
+          {
+            "title": "제9·10대 서울특별시의회 의원"
+          },
+          {
+            "title": "서울특별시의회 교육위원회 위원장"
+          },
+          {
+            "title": "대통령직속 국가균형발전위원회 전문위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31654,6 +32010,29 @@
         "sourceId": "local-seoul-18-portrait-source",
         "credit": "서울특별시 금천구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1958-03-10",
+        "birthPlace": "충청남도 부여군",
+        "education": [
+          "동국대학교 경영대학원 경영학 석사",
+          "서울시립대학교 대학원 행정학 박사과정"
+        ],
+        "career": [
+          {
+            "title": "금천구시설관리공단 이사회 의장"
+          },
+          {
+            "title": "통일부 통일교육위원"
+          },
+          {
+            "title": "제10·11대 서울특별시의회 의원"
+          },
+          {
+            "title": "서울특별시의회 교육위원회 위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31672,6 +32051,29 @@
           35,
           2
         ]
+      },
+      "bio": {
+        "bornOn": "1966-08-06",
+        "birthPlace": "서울특별시 영등포구 신길동",
+        "education": [
+          "서울대학교 법학 학사",
+          "서울대학교 대학원 법학 석사"
+        ],
+        "career": [
+          {
+            "title": "대통령비서실 행정관"
+          },
+          {
+            "title": "경기도 남양주시 정책보좌관"
+          },
+          {
+            "title": "처음헌법연구소 소장"
+          },
+          {
+            "title": "더불어민주당 당대표 특별보좌역"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31684,6 +32086,30 @@
         "sourceId": "local-seoul-20-portrait-source",
         "credit": "서울특별시 동작구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-10-09",
+        "birthPlace": "부산광역시",
+        "education": [
+          "경찰대학교 법학 학사",
+          "동아대학교 경찰법무대학원 경찰법학 석사",
+          "동아대학교 대학원 법학 박사"
+        ],
+        "career": [
+          {
+            "title": "부산광역시 영도경찰서장"
+          },
+          {
+            "title": "울산광역시 중부경찰서장"
+          },
+          {
+            "title": "부산경찰청 반부패·경제범죄수사대장"
+          },
+          {
+            "title": "국정기획위원회 전문위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31696,6 +32122,26 @@
         "sourceId": "local-seoul-21-portrait-source",
         "credit": "서울특별시 관악구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1963-06-27",
+        "birthPlace": "전라남도 완도군",
+        "education": [
+          "경기대학교 경제학 학사",
+          "동국대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제3·4대 서울특별시 관악구의회 의원"
+          },
+          {
+            "title": "제8·9대 서울특별시의회 의원"
+          },
+          {
+            "title": "대통령직속 국가균형발전위원회 자문위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31708,6 +32154,30 @@
         "sourceId": "local-seoul-22-portrait-source",
         "credit": "서울특별시 서초구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1961-11-13",
+        "birthPlace": "경상남도 함양군",
+        "education": [
+          "서울대학교 법학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "서울시립대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "대통령실 선임행정관"
+          },
+          {
+            "title": "행정안전부 대변인"
+          },
+          {
+            "title": "주태국 대한민국대사관 총영사"
+          },
+          {
+            "title": "인천광역시 행정부시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31720,6 +32190,30 @@
         "sourceId": "local-seoul-23-portrait-source",
         "credit": "서울특별시 강남구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1956-02-05",
+        "birthPlace": "경상북도 영주시",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "동국대학교 행정대학원 행정학 석사",
+          "동국대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "국회의원 보좌관"
+          },
+          {
+            "title": "제7·8·9·11대 서울특별시의회 의원"
+          },
+          {
+            "title": "제11대 서울특별시의회 전반기 의장"
+          },
+          {
+            "title": "대한민국시도의회의장협의회 회장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31732,6 +32226,30 @@
         "sourceId": "local-seoul-24-portrait-source",
         "credit": "서울특별시 송파구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1957-06-25",
+        "birthPlace": "서울특별시 동대문구",
+        "education": [
+          "서울시립대학교 행정학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "서울시립대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "대통령비서실 행정관"
+          },
+          {
+            "title": "서울특별시 성동구 부구청장"
+          },
+          {
+            "title": "서울특별시 재무국장"
+          },
+          {
+            "title": "서울특별시 인재개발원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31744,6 +32262,29 @@
         "sourceId": "local-seoul-25-portrait-source",
         "credit": "서울특별시 강동구",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1970-12-10",
+        "birthPlace": "강원도 삼척시",
+        "education": [
+          "서강대학교 정치외교학 학사",
+          "이화여자대학교 정책과학대학원 정책학 석사"
+        ],
+        "career": [
+          {
+            "title": "제17대 대통령직인수위원회 법률분과 자문위원"
+          },
+          {
+            "title": "법무법인 한별 변호사"
+          },
+          {
+            "title": "대한변호사협회 법률구조재단 재무이사"
+          },
+          {
+            "title": "변호사 이수희 법률사무소 대표"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31756,7 +32297,31 @@
         "credit": "목포시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.mokpo.go.kr/mayor/mayor/greeting"
+      "profileUrl": "https://www.mokpo.go.kr/mayor/mayor/greeting",
+      "bio": {
+        "bornOn": "1967-11-20",
+        "birthPlace": "전라남도 영광군 묘량면",
+        "education": [
+          "전남대학교 정치외교학 학사",
+          "목포대학교 경영행정대학원 행정학 석사",
+          "목포대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "제4·5·6대 목포시의회 의원"
+          },
+          {
+            "title": "제9·10대 전라남도의회 의원"
+          },
+          {
+            "title": "박지원 국회의원 비서관"
+          },
+          {
+            "title": "전라남도사회서비스원 원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-02-head-holder",
@@ -31768,7 +32333,30 @@
         "credit": "뉴스탑전남",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.dbltv.com/news/articleView.html?idxno=44401"
+      "profileUrl": "https://www.dbltv.com/news/articleView.html?idxno=44401",
+      "bio": {
+        "bornOn": "1971-02-19",
+        "birthPlace": "전라남도 여수시 남산동",
+        "education": [
+          "전남대학교 임학 학사",
+          "전남대학교 일반대학원 임학과 석사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "여수시 묘도동장·혁신분권기획단장"
+          },
+          {
+            "title": "여성가족부 기획재정담당관"
+          },
+          {
+            "title": "대통령비서실 행정관"
+          },
+          {
+            "title": "더불어민주당 정책위원회 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-03-head-holder",
@@ -31780,7 +32368,26 @@
         "credit": "더파워뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://m.thepowernews.co.kr/view.php?ud=20261216152333286caa2b7671d_7"
+      "profileUrl": "https://m.thepowernews.co.kr/view.php?ud=20261216152333286caa2b7671d_7",
+      "bio": {
+        "bornOn": "1969-08-05",
+        "birthPlace": "전라남도 순천시 황전면",
+        "education": [
+          "고려대학교 법학 학사"
+        ],
+        "career": [
+          {
+            "title": "법률사무소 순천 대표변호사"
+          },
+          {
+            "title": "순천제일대학교 겸임교수"
+          },
+          {
+            "title": "더불어민주당 전남도당 부위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-04-head-holder",
@@ -31792,6 +32399,26 @@
         "sourceId": "local-jeonnam-gwangju-04-portrait-source",
         "credit": "출처: 나주시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-08-25",
+        "birthPlace": "전라남도 나주시 남평읍",
+        "education": [
+          "성균관대학교 경제학 학사",
+          "미국 미주리대학교 대학원 경제학 박사"
+        ],
+        "career": [
+          {
+            "title": "대통령비서실 교육비서관실 선임행정관"
+          },
+          {
+            "title": "기획재정부 예산실 행정안전예산심의관"
+          },
+          {
+            "title": "전라남도 정무부지사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31806,10 +32433,24 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1965-12-29",
+        "birthPlace": "전라남도 광양시",
+        "education": [
+          "한국해양대학교 항해학 학사",
+          "한국해양대학교 대학원 선박공학 석사",
+          "일본 규슈대학교 대학원 공학 박사"
+        ],
         "career": [
           {
-            "title": "광양시장",
-            "from": "2026"
+            "title": "국립목포해양대학교 교수"
+          },
+          {
+            "title": "제7대 국립목포해양대학교 총장"
+          },
+          {
+            "from": "2021",
+            "title": "제5대 여수광양항만공사 사장",
+            "to": "2025"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -31820,10 +32461,21 @@
       "name": "박종원",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1968-07-04",
+        "birthPlace": "전라남도 담양군",
+        "education": [
+          "광주대학교 토목공학 학사",
+          "전남대학교 정책대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "담양군수",
-            "from": "2026"
+            "title": "담양대나무총판 경영"
+          },
+          {
+            "title": "제5·7대 담양군의회 의원"
+          },
+          {
+            "title": "제11·12대 전라남도의회 의원"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -31846,7 +32498,29 @@
         "credit": "천지일보",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.newscj.com/news/articleView.html?idxno=3450353"
+      "profileUrl": "https://www.newscj.com/news/articleView.html?idxno=3450353",
+      "bio": {
+        "bornOn": "1957-11-18",
+        "birthPlace": "전라남도 곡성군 오곡면",
+        "education": [
+          "성균관대학교 사회학 학사"
+        ],
+        "career": [
+          {
+            "title": "곡성도정공장 대표"
+          },
+          {
+            "title": "제8·10대 전라남도의회 의원"
+          },
+          {
+            "title": "제6대 곡성군의회 의원"
+          },
+          {
+            "title": "곡성군체육회 상임부회장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-08-head-holder",
@@ -31858,7 +32532,28 @@
         "credit": "MTN 머니투데이방송",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://news.mtn.co.kr/news-detail/2026072716064292756"
+      "profileUrl": "https://news.mtn.co.kr/news-detail/2026072716064292756",
+      "bio": {
+        "bornOn": "1961-01-17",
+        "birthPlace": "전라남도 구례군",
+        "education": [
+          "전남대학교 사범대학 체육교육학 학사"
+        ],
+        "career": [
+          {
+            "title": "전라남도구례교육지원청 교육장"
+          },
+          {
+            "title": "제9대 구례군의회 의원",
+            "from": "2022",
+            "to": "2026"
+          },
+          {
+            "title": "구례군의회 의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-09-head-holder",
@@ -31870,6 +32565,26 @@
         "sourceId": "local-jeonnam-gwangju-09-portrait-source",
         "credit": "출처: 고흥군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1954-02-02",
+        "birthPlace": "전라남도 고흥군 풍양면",
+        "education": [
+          "중앙대학교 사회개발대학원 사회복지학 석사",
+          "한성대학교 대학원 정책학 박사"
+        ],
+        "career": [
+          {
+            "title": "기획재정부 부이사관"
+          },
+          {
+            "title": "제주특별자치도 기획관리실장"
+          },
+          {
+            "title": "제8대 제주발전연구원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31882,6 +32597,28 @@
         "sourceId": "local-jeonnam-gwangju-10-portrait-source",
         "credit": "출처: 보성군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-09-28",
+        "birthPlace": "전라남도 보성군",
+        "education": [
+          "광주대학교 경제금융학 석사",
+          "조선대학교 대학원 경영학 박사"
+        ],
+        "career": [
+          {
+            "title": "제3·4·5대 보성군의회 의원",
+            "from": "1998",
+            "to": "2010"
+          },
+          {
+            "title": "제5대 보성군의회 의장"
+          },
+          {
+            "title": "대통령직속 북방경제협력위원회 전문위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -31894,17 +32631,56 @@
         "credit": "파이낸스뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.fnnews1.com/news/articleView.html?idxno=108456"
+      "profileUrl": "https://www.fnnews1.com/news/articleView.html?idxno=108456",
+      "bio": {
+        "bornOn": "1964-04-27",
+        "birthPlace": "전라남도 화순군 화순읍",
+        "education": [
+          "전남대학교 농과대학 원예학 학사",
+          "전남대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제5·6대 화순군의회 의원",
+            "from": "2006",
+            "to": "2014"
+          },
+          {
+            "title": "화순군 정책보좌관",
+            "from": "2020",
+            "to": "2022"
+          },
+          {
+            "title": "제12대 전라남도의회 의원",
+            "from": "2022",
+            "to": "2026"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-12-head-holder",
       "name": "사순문",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1957-02-23",
+        "birthPlace": "전라남도 장흥군",
+        "education": [
+          "성균관대학교 법학 학사",
+          "영국 헐대학교 정치학 박사과정 수료"
+        ],
         "career": [
           {
-            "title": "장흥군수",
-            "from": "2026"
+            "title": "통신정책개발연구원 연구원"
+          },
+          {
+            "title": "통일부 장관 보좌관"
+          },
+          {
+            "title": "제11대 전라남도의회 의원",
+            "from": "2018",
+            "to": "2022"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -31927,7 +32703,27 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.pressian.com/pages/articles/2026061212061391895"
+      "profileUrl": "https://www.pressian.com/pages/articles/2026061212061391895",
+      "bio": {
+        "bornOn": "1959-10-20",
+        "education": [
+          "건국대학교 행정학 학사",
+          "미국 시라큐스대학교 대학원 공공행정 문학석사"
+        ],
+        "career": [
+          {
+            "title": "제31회 행정고등고시 합격",
+            "from": "1987"
+          },
+          {
+            "title": "장흥군 부군수"
+          },
+          {
+            "title": "전라남도청 기업도시기획단장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-14-head-holder",
@@ -31939,7 +32735,31 @@
         "credit": "파이낸셜뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.fnnews.com/news/202606280901256489"
+      "profileUrl": "https://www.fnnews.com/news/202606280901256489",
+      "bio": {
+        "bornOn": "1962-06-21",
+        "birthPlace": "전라남도 해남군 화산면",
+        "education": [
+          "호남대학교 체육학 학사",
+          "호남대학교 대학원 체육학 석사"
+        ],
+        "career": [
+          {
+            "title": "동부전자 대표이사"
+          },
+          {
+            "title": "제9·10대 전라남도의회 의원",
+            "from": "2010",
+            "to": "2018"
+          },
+          {
+            "title": "제10대 전라남도의회 전반기 의장",
+            "from": "2014",
+            "to": "2016"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-15-head-holder",
@@ -31951,7 +32771,28 @@
         "credit": "파이낸스뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.fnnews1.com/news/articleView.html?idxno=109174"
+      "profileUrl": "https://www.fnnews1.com/news/articleView.html?idxno=109174",
+      "bio": {
+        "bornOn": "1973-10-08",
+        "birthPlace": "전라남도 영암군 영암읍",
+        "education": [
+          "조선대학교 정치외교학 학사",
+          "조선대학교 대학원 정치외교학 석사"
+        ],
+        "career": [
+          {
+            "title": "국회의원 비서관·보좌관",
+            "from": "2010",
+            "to": "2014"
+          },
+          {
+            "title": "제10·11대 전라남도의회 의원",
+            "from": "2014",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-16-head-holder",
@@ -31965,10 +32806,21 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1958-04-03",
+        "birthPlace": "전라남도 무안군",
+        "education": [
+          "목포대학교 지역개발학과 졸업"
+        ],
         "career": [
           {
-            "title": "무안군수",
-            "from": "2026"
+            "title": "제5·6대 무안군의회 의원",
+            "from": "2006",
+            "to": "2014"
+          },
+          {
+            "title": "제6대 무안군의회 전반기 의장",
+            "from": "2010",
+            "to": "2012"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -31984,7 +32836,31 @@
         "credit": "아시아투데이",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.asiatoday.co.kr/kn/view.php?key=20260729010010494"
+      "profileUrl": "https://www.asiatoday.co.kr/kn/view.php?key=20260729010010494",
+      "bio": {
+        "bornOn": "1972-04-03",
+        "birthPlace": "전라남도 함평군 대동면",
+        "education": [
+          "초당대학교 학사",
+          "초당대학교 대학원 석사",
+          "호남대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "KB손해보험 명예이사"
+          },
+          {
+            "title": "제9대 함평군의회 의원",
+            "from": "2022",
+            "to": "2026"
+          },
+          {
+            "title": "함평군의회 의장",
+            "to": "2026"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-18-head-holder",
@@ -31996,7 +32872,30 @@
         "credit": "파이낸셜뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.fnnews.com/news/202606261023516806"
+      "profileUrl": "https://www.fnnews.com/news/202606261023516806",
+      "bio": {
+        "bornOn": "1964-05-09",
+        "birthPlace": "전라남도 영광군 영광읍",
+        "education": [
+          "동강대학교 사회복지행정과 졸업"
+        ],
+        "career": [
+          {
+            "title": "광주매일신문 기자"
+          },
+          {
+            "title": "제7대 영광군의회 의원",
+            "from": "2014",
+            "to": "2018"
+          },
+          {
+            "title": "제11대 전라남도의회 의원",
+            "from": "2018",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-19-head-holder",
@@ -32008,7 +32907,29 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.pressian.com/pages/articles/2026070114073281987"
+      "profileUrl": "https://www.pressian.com/pages/articles/2026070114073281987",
+      "bio": {
+        "bornOn": "1954-03-29",
+        "birthPlace": "전라남도 장성군 황룡면",
+        "education": [
+          "광주기계공업고등학교 졸업",
+          "조선대학교 생체의용화학공학과 제적"
+        ],
+        "career": [
+          {
+            "title": "대승산업 대표이사"
+          },
+          {
+            "title": "제7·9·11대 전라남도의회 의원"
+          },
+          {
+            "title": "제11대 전라남도의회 후반기 의장",
+            "from": "2020",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-20-head-holder",
@@ -32020,7 +32941,26 @@
         "credit": "머니투데이",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.mt.co.kr/policy/2026/06/04/2026060401191557459"
+      "profileUrl": "https://www.mt.co.kr/policy/2026/06/04/2026060401191557459",
+      "bio": {
+        "bornOn": "1963-03-13",
+        "birthPlace": "전라남도 완도군 완도읍",
+        "education": [
+          "동신대학교 컴퓨터학과 졸업",
+          "동신대학교 사회개발대학원 상담리더십학과 경영학 석사"
+        ],
+        "career": [
+          {
+            "title": "제4·5대 완도군의회 의원",
+            "from": "2002",
+            "to": "2010"
+          },
+          {
+            "title": "완도군 탄소중립위원회 위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-21-head-holder",
@@ -32032,6 +32972,26 @@
         "sourceId": "local-jeonnam-gwangju-21-portrait-source",
         "credit": "출처: 진도군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1961-04-09",
+        "education": [
+          "육군3사관학교 졸업",
+          "수원대학교 경영대학원 경영학 석사"
+        ],
+        "career": [
+          {
+            "title": "육군 준장 전역",
+            "to": "2015"
+          },
+          {
+            "title": "명지대학교 객원교수"
+          },
+          {
+            "title": "제37대 충북지방병무청장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -32044,7 +33004,29 @@
         "credit": "베타뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://betanews.net/article/view/beta202606040091"
+      "profileUrl": "https://betanews.net/article/view/beta202606040091",
+      "bio": {
+        "bornOn": "1966-01-29",
+        "birthPlace": "전라남도 신안군 임자면",
+        "education": [
+          "육군사관학교 토목공학 학사",
+          "국방대학교 대학원 국방관리학 석사",
+          "한남대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "제11기계화보병사단장"
+          },
+          {
+            "title": "육군 소장 전역",
+            "to": "2021"
+          },
+          {
+            "title": "세종연구소 객원연구위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonnam-gwangju-23-head-holder",
@@ -32058,10 +33040,26 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1963-10-02",
+        "birthPlace": "전라남도 무안군 현경면",
+        "education": [
+          "전남대학교 불어불문학 학사",
+          "조선대학교 정책대학원 행정학 석사",
+          "전남대학교 대학원 정치학 박사과정 수료"
+        ],
         "career": [
           {
-            "title": "광주 동구청장",
-            "from": "2026"
+            "title": "제3·4대 광주 동구의회 의원",
+            "from": "1998",
+            "to": "2006"
+          },
+          {
+            "title": "양형일 국회의원 보좌관"
+          },
+          {
+            "title": "제7대 광주광역시의회 의원",
+            "from": "2014",
+            "to": "2018"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32079,10 +33077,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1971-06-15",
+        "birthPlace": "광주광역시",
+        "education": [
+          "한국외국어대학교 무역학 학사",
+          "전남대학교 경영대학원 경영학 석사"
+        ],
         "career": [
           {
-            "title": "광주 서구청장",
-            "from": "2026"
+            "title": "대통령직속 일자리위원회 대외협력관",
+            "from": "2017",
+            "to": "2018"
+          },
+          {
+            "title": "광주광역시 정무특별보좌관"
+          },
+          {
+            "title": "광주광역시 대변인"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32100,10 +33111,21 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1973-05-16",
+        "birthPlace": "전라남도 영광군 염산면",
+        "education": [
+          "광주대학교 경제학 학사",
+          "전남대학교 행정대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "광주 남구청장",
-            "from": "2026"
+            "title": "강운태 국회의원 보좌관"
+          },
+          {
+            "title": "광주광역시청 직소민원실장"
+          },
+          {
+            "title": "대통령비서실 정무수석실 행정관"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32121,10 +33143,24 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1973-01-19",
+        "education": [
+          "광주대학교 산업디자인학 학사",
+          "전남대학교 정책대학원 정책학 석사"
+        ],
         "career": [
           {
-            "title": "광주 북구청장",
-            "from": "2026"
+            "title": "광주 북구자원봉사센터 총무부장"
+          },
+          {
+            "title": "제5·6·7대 광주 북구의회 의원",
+            "from": "2006",
+            "to": "2018"
+          },
+          {
+            "title": "제8·9대 광주광역시의회 의원·의장",
+            "from": "2018",
+            "to": "2026"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32142,10 +33178,21 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1966-11-28",
+        "birthPlace": "광주광역시",
+        "education": [
+          "송원대학교 사회복지과 졸업"
+        ],
         "career": [
           {
-            "title": "광주 광산구청장",
-            "from": "2026"
+            "title": "기아자동차 광주공장 노조위원장"
+          },
+          {
+            "title": "광주광역시 일자리정책특보"
+          },
+          {
+            "title": "광주광역시 경제부시장",
+            "from": "2018"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32163,10 +33210,22 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1972-04-21",
+        "birthPlace": "부산광역시 기장군 정관읍",
+        "education": [
+          "부산여자대학교(현 신라대학교) 국어국문학 학사",
+          "부산대학교 행정대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "기장군수",
-            "from": "2026"
+            "title": "제8대 기장군의회 의원",
+            "from": "2018",
+            "to": "2022"
+          },
+          {
+            "title": "국회의장실 정책비서관",
+            "from": "2025",
+            "to": "2025"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32178,10 +33237,23 @@
       "relatedSourceIds": [],
       "profileUrl": "https://www.newsis.com/view/NISX20260604_0003656072",
       "bio": {
+        "bornOn": "1955-01-18",
+        "birthPlace": "경상남도 사천시",
+        "education": [
+          "동의대학교 대학원 정치외교학 석사",
+          "동의대학교 대학원 정치외교학 박사과정 수료"
+        ],
         "career": [
           {
-            "title": "부산 중구청장",
-            "from": "2026"
+            "title": "새마을운동 부산 중구지회장"
+          },
+          {
+            "title": "제5·6·7대 부산 중구의회 의원",
+            "from": "2006",
+            "to": "2018"
+          },
+          {
+            "title": "부산 중구의회 의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32205,10 +33277,20 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1959-09-23",
+        "birthPlace": "부산광역시 서구 남부민동",
+        "education": [
+          "동아대학교 정치외교학 학사",
+          "동아대학교 대학원 정치학 석사"
+        ],
         "career": [
           {
-            "title": "부산 서구청장",
-            "from": "2026"
+            "title": "유기준 국회의원 보좌관"
+          },
+          {
+            "title": "제6·7대 부산광역시의회 의원",
+            "from": "2010",
+            "to": "2018"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32232,10 +33314,23 @@
         ]
       },
       "bio": {
+        "bornOn": "1963-02-10",
+        "birthPlace": "경상남도 산청군",
+        "education": [
+          "경성대학교 영어영문학 학사",
+          "한국해양대학교 글로벌물류대학원 물류학 석사"
+        ],
         "career": [
           {
-            "title": "부산 동구청장",
-            "from": "2026"
+            "title": "대헌 대표이사"
+          },
+          {
+            "title": "부산상공회의소 부회장"
+          },
+          {
+            "title": "제9대 부산광역시의회 의원·운영위원장",
+            "from": "2022",
+            "to": "2026"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32253,10 +33348,22 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1959-08-08",
+        "birthPlace": "제주특별자치도 제주시 추자면",
+        "education": [
+          "한국방송통신대학교 법학 학사",
+          "동아대학교 경영대학원 경영학 석사",
+          "동아대학교 사회복지대학원 사회복지학 석사"
+        ],
         "career": [
           {
-            "title": "부산 영도구청장",
-            "from": "2026"
+            "title": "부산환경운동연합 지도위원"
+          },
+          {
+            "title": "제3·4·6대 부산 영도구의회 의원"
+          },
+          {
+            "title": "한아름새마을금고 이사장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32268,10 +33375,25 @@
       "relatedSourceIds": [],
       "profileUrl": "https://www.newsis.com/view/NISX20260703_0003694335",
       "bio": {
+        "bornOn": "1967-03-02",
+        "education": [
+          "부산수산대학교 식품공학 학사",
+          "부경대학교 산업대학원 식품산업공학 석사",
+          "한국해양대학교 대학원 통상행정학 박사과정 수료"
+        ],
         "career": [
           {
-            "title": "부산 부산진구청장",
-            "from": "2026"
+            "title": "해인교역 대표이사"
+          },
+          {
+            "title": "제5·6·7대 부산광역시의회 의원",
+            "from": "2006",
+            "to": "2018"
+          },
+          {
+            "title": "부산광역시의회 부의장",
+            "from": "2016",
+            "to": "2018"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32288,10 +33410,18 @@
       "name": "장준용",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1966-04-09",
+        "birthPlace": "경상북도 김천시 대덕면",
+        "education": [
+          "동명대학교 경영학 학사",
+          "한국해양대학교 대학원 경제학 석사"
+        ],
         "career": [
           {
-            "title": "부산 동래구청장",
-            "from": "2026"
+            "title": "국제라이온스협회 355-A(부산)지구 총재"
+          },
+          {
+            "title": "동래구체육회장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32322,10 +33452,22 @@
         ]
       },
       "bio": {
+        "bornOn": "1966-08-29",
+        "birthPlace": "부산광역시",
+        "education": [
+          "부경대학교 기계조선융합공학과 졸업"
+        ],
         "career": [
           {
-            "title": "부산 남구청장",
-            "from": "2026"
+            "title": "제7대 부산 남구의회 의원",
+            "from": "2014",
+            "to": "2018"
+          },
+          {
+            "title": "대통령직속 국가균형발전위원회 정책기획평가 전문위원"
+          },
+          {
+            "title": "민주연구원 부원장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32343,10 +33485,26 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1966-05-02",
+        "education": [
+          "부산대학교 약학대학 제약학 학사",
+          "경성대학교 대학원 약학 석사"
+        ],
         "career": [
           {
-            "title": "부산 북구청장",
-            "from": "2026"
+            "title": "부산광역시약사회 학술경영이사",
+            "from": "2011",
+            "to": "2014"
+          },
+          {
+            "title": "부산 중구약사회 회장",
+            "from": "2012",
+            "to": "2016"
+          },
+          {
+            "title": "제7대 부산광역시의회 의원",
+            "from": "2014",
+            "to": "2018"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32357,10 +33515,18 @@
       "name": "김성수",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1966-09-27",
+        "birthPlace": "경상북도 포항시",
+        "education": [
+          "경찰대학 행정학 학사",
+          "부산대학교 행정대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "부산 해운대구청장",
-            "from": "2026"
+            "title": "부산 해운대·기장·연제·서부경찰서장"
+          },
+          {
+            "title": "부산지방경찰청 경무과장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32385,10 +33551,27 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1958-04-25",
+        "birthPlace": "경상남도 남해군 남면",
+        "education": [
+          "부산대학교 경제학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "미국 위스콘신주립대학교 공공정책·행정학 석사"
+        ],
         "career": [
           {
-            "title": "부산 사하구청장",
-            "from": "2026"
+            "title": "제24회 행정고시 합격",
+            "from": "1980"
+          },
+          {
+            "title": "여성가족부 차관",
+            "from": "2011",
+            "to": "2013"
+          },
+          {
+            "title": "한국건강가정진흥원 이사장",
+            "from": "2015",
+            "to": "2017"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32406,10 +33589,24 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1964-12-07",
+        "education": [
+          "부산대학교 경영학 학사",
+          "연세대학교 대학원 경영학 석사"
+        ],
         "career": [
           {
-            "title": "부산 금정구청장",
-            "from": "2026"
+            "title": "세무사·윤일현 세무회계사무소 대표"
+          },
+          {
+            "title": "제5·6대 부산 금정구의회 의원·의장",
+            "from": "2006",
+            "to": "2014"
+          },
+          {
+            "title": "제9대 부산광역시의회 의원",
+            "from": "2022",
+            "to": "2024"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32427,10 +33624,21 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1981-03-15",
+        "birthPlace": "부산광역시 강서구",
+        "education": [
+          "동아대학교 법학 학사",
+          "부산대학교 대학원 법학 석사"
+        ],
         "career": [
           {
-            "title": "부산 강서구청장",
-            "from": "2026"
+            "title": "제7·8·9대 부산광역시 강서구의회 의원"
+          },
+          {
+            "title": "황금토마토농장 대표"
+          },
+          {
+            "title": "더불어민주당 당대표 청년특보"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32448,10 +33656,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1962-12-04",
+        "birthPlace": "경상북도 경주시",
+        "education": [
+          "동의대학교 행정학 학사",
+          "부산대학교 행정대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "부산 연제구청장",
-            "from": "2026"
+            "title": "제5·7대 부산광역시 연제구의회 의원",
+            "from": "2010",
+            "to": "2018"
+          },
+          {
+            "title": "제7대 부산광역시 연제구의회 의장"
+          },
+          {
+            "title": "(사)연제구음식업지부장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32462,10 +33683,23 @@
       "name": "강성태",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1960-12-25",
+        "education": [
+          "부산산업대학교 행정학 학사",
+          "한양대학교 행정대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "부산 수영구청장",
-            "from": "2026"
+            "title": "유흥수 국회의원 비서"
+          },
+          {
+            "title": "민선 초대 부산광역시 수영구청장 비서실장"
+          },
+          {
+            "title": "제5·6·7대 부산광역시의회 의원"
+          },
+          {
+            "title": "제7대 부산광역시의회 부의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32484,10 +33718,23 @@
       "relatedSourceIds": [],
       "profileUrl": "https://www.news1.kr/local/busan-gyeongnam/6240261",
       "bio": {
+        "bornOn": "1984-05-28",
+        "birthPlace": "부산광역시",
+        "education": [
+          "중앙대학교 경영학 학사",
+          "중앙대학교 정치외교학 학사"
+        ],
         "career": [
           {
-            "title": "부산 사상구청장",
-            "from": "2026"
+            "title": "문재인 국회의원 보좌관"
+          },
+          {
+            "title": "대통령비서실 행정관"
+          },
+          {
+            "title": "더불어민주당 부산광역시당 사상구 지역위원회 위원장",
+            "from": "2024",
+            "to": "2026"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32511,10 +33758,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1981-11-14",
+        "birthPlace": "대구광역시 달성군 현풍읍",
+        "education": [
+          "서울대학교 사회복지학 학사",
+          "영국 요크대학교 대학원 사회정책학 석사"
+        ],
         "career": [
           {
-            "title": "달성군수",
-            "from": "2026"
+            "title": "제7대 대구광역시의회 의원",
+            "from": "2014",
+            "to": "2018"
+          },
+          {
+            "title": "추경호 국회의원 보좌관"
+          },
+          {
+            "title": "지역 제조업체 부사장·대표이사"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32532,10 +33792,20 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1959-11-20",
+        "birthPlace": "경상북도 군위군 효령면 장군리",
+        "education": [
+          "영남대학교 축산학 학사",
+          "진주산업대학교 산업대학원 동물생명과학과 농학 석사"
+        ],
         "career": [
           {
-            "title": "군위군수",
-            "from": "2026"
+            "title": "군위축산업협동조합 조합장(6선)",
+            "from": "2000",
+            "to": "2022"
+          },
+          {
+            "title": "전국 친환경축산조합장협의회 회장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32546,10 +33816,25 @@
       "name": "류규하",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1956-06-12",
+        "birthPlace": "경상북도 안동시",
+        "education": [
+          "영남대학교 약학대학 제약학과 졸업"
+        ],
         "career": [
           {
-            "title": "대구 중구청장",
-            "from": "2026"
+            "title": "대구광역시 중구약사회 회장",
+            "from": "1994",
+            "to": "1998"
+          },
+          {
+            "title": "제2·3대 대구광역시 중구의회 의원"
+          },
+          {
+            "title": "제3대 대구광역시 중구의회 의장"
+          },
+          {
+            "title": "제7대 대구광역시의회 의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32574,10 +33859,20 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1959-05-27",
+        "birthPlace": "대구광역시",
+        "education": [
+          "영남대학교 대학원 사회학 박사"
+        ],
         "career": [
           {
-            "title": "대구 동구청장",
-            "from": "2026"
+            "title": "세부상사 대표"
+          },
+          {
+            "title": "메가젠임플란트 부사장"
+          },
+          {
+            "title": "청구중·고등학교 장학재단 초대 이사장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32588,10 +33883,23 @@
       "name": "권오상",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1967-07-12",
+        "birthPlace": "경상북도 의성군",
+        "education": [
+          "영남대학교 정치외교학 학사",
+          "영남대학교 경영행정대학원 사회복지학 석사"
+        ],
         "career": [
           {
-            "title": "대구 서구청장",
-            "from": "2026"
+            "title": "대구광역시청 환경수자원국장"
+          },
+          {
+            "title": "대구광역시 서구 부구청장",
+            "from": "2022-10",
+            "to": "2024-12"
+          },
+          {
+            "title": "대구광역시청 행정국장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32616,10 +33924,24 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1962-04-08",
+        "birthPlace": "경상북도 고령군 성산면 기산리",
+        "education": [
+          "영남대학교 경영학 학사",
+          "영남대학교 경영대학원 경영학 석사"
+        ],
         "career": [
           {
-            "title": "대구 남구청장",
-            "from": "2026"
+            "title": "용마자동차 대표이사"
+          },
+          {
+            "title": "제5·6대 대구광역시 남구의회 의원"
+          },
+          {
+            "title": "제6대 대구광역시 남구의회 의장"
+          },
+          {
+            "title": "대구광역시의회 건설교통위원회 위원장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32637,10 +33959,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1965-06-10",
+        "education": [
+          "영남대학교 행정학 학사"
+        ],
         "career": [
           {
-            "title": "대구 북구청장",
-            "from": "2026"
+            "title": "대구광역시청 기계로봇과장",
+            "from": "2017",
+            "to": "2021"
+          },
+          {
+            "title": "경북대학교 대구시협력관",
+            "from": "2021",
+            "to": "2021"
+          },
+          {
+            "title": "대구광역시 북구 부구청장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32651,10 +33986,24 @@
       "name": "김대권",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1962-02-17",
+        "birthPlace": "경상북도 울진군",
+        "education": [
+          "계명대학교 법학 학사",
+          "KDI 국제정책대학원 경영학 석사(MBA)",
+          "캘리포니아웨스턴로스쿨 비교법학 석사"
+        ],
         "career": [
           {
-            "title": "대구 수성구청장",
-            "from": "2026"
+            "title": "제1회 지방고등고시 합격",
+            "from": "1996",
+            "to": "1996"
+          },
+          {
+            "title": "대구광역시청 문화체육관광국장"
+          },
+          {
+            "title": "대구광역시 수성구 부구청장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32672,10 +34021,28 @@
       "name": "김용판",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1958-01-05",
+        "birthPlace": "대구광역시 달서구 도원동",
+        "education": [
+          "영남대학교 경제학 학사",
+          "한양대학교 행정대학원 법학 석사"
+        ],
         "career": [
           {
-            "title": "대구 달서구청장",
-            "from": "2026"
+            "title": "제30회 행정고시 합격",
+            "from": "1986",
+            "to": "1986"
+          },
+          {
+            "title": "제27대 서울지방경찰청장"
+          },
+          {
+            "title": "경찰청 보안국장"
+          },
+          {
+            "title": "제21대 국회의원(대구 달서구 병)",
+            "from": "2020",
+            "to": "2024"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32700,10 +34067,20 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1964-11-11",
+        "birthPlace": "인천광역시 강화군 강화읍",
+        "education": [
+          "경기대학교 경영학 학사"
+        ],
         "career": [
           {
-            "title": "강화군수",
-            "from": "2026"
+            "title": "제6·7·8대 인천광역시 강화군의회 의원"
+          },
+          {
+            "title": "제9대 인천광역시의회 의원"
+          },
+          {
+            "title": "제9대 인천광역시의회 예산결산특별위원회 위원장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32721,10 +34098,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1969-09-22",
+        "birthPlace": "인천광역시 옹진군 대청도",
+        "education": [
+          "대전대학교 철학 학사",
+          "연세대학교 행정대학원 정책학 석사"
+        ],
         "career": [
           {
-            "title": "옹진군수",
-            "from": "2026"
+            "title": "제5·6·7대 인천광역시 옹진군의회 의원"
+          },
+          {
+            "title": "인천청년회의소 사무국장"
+          },
+          {
+            "title": "제40대 인천광역시 옹진군수",
+            "from": "2018",
+            "to": "2022"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32742,10 +34132,20 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1970",
+        "birthPlace": "경상남도 고성군",
+        "education": [
+          "연세대학교 법학 학사"
+        ],
         "career": [
           {
-            "title": "인천 영종구청장",
-            "from": "2026"
+            "title": "제5·6대 서울특별시 동작구의회 의원"
+          },
+          {
+            "title": "국회의원 보좌관"
+          },
+          {
+            "title": "대통령비서실 행정관"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32769,10 +34169,24 @@
         ]
       },
       "bio": {
+        "bornOn": "1967-11-06",
+        "education": [
+          "조선대학교 치의학 학사",
+          "조선대학교 대학원 치의학 박사",
+          "인하대학교 정책대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "인천 제물포구청장",
-            "from": "2026"
+            "title": "육군 치과군의관(대위 전역)"
+          },
+          {
+            "title": "치과의원 원장"
+          },
+          {
+            "title": "인천광역시 치과의사회 동구 회장"
+          },
+          {
+            "title": "제20대 대통령직인수위원회 국민통합위원회 자문위원"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32790,10 +34204,29 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1969-08-08",
+        "birthPlace": "경상북도 안동시",
+        "education": [
+          "인하대학교 정책대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "인천 미추홀구청장",
-            "from": "2026"
+            "title": "박우섭 인천광역시 남구청장 비서",
+            "from": "2010",
+            "to": "2012"
+          },
+          {
+            "title": "윤관석 국회의원 보좌관",
+            "from": "2012",
+            "to": "2016"
+          },
+          {
+            "title": "인천광역시 남구시설관리공단 경영본부장"
+          },
+          {
+            "title": "제23대 인천광역시 미추홀구청장",
+            "from": "2018",
+            "to": "2022"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32811,10 +34244,21 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1959-03-11",
+        "education": [
+          "인천대학교 건설환경관리공학 학사"
+        ],
         "career": [
           {
-            "title": "인천 연수구청장",
-            "from": "2026"
+            "title": "제4대 인천광역시 연수구의회 의원",
+            "from": "2002",
+            "to": "2006"
+          },
+          {
+            "title": "제5·6대 인천광역시의회 의원"
+          },
+          {
+            "title": "연수환경 운영·연수타임즈 발행인"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32832,10 +34276,27 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1962-11-13",
+        "birthPlace": "전라북도 전주시 삼천동",
+        "education": [
+          "서울대학교 농공학 학사"
+        ],
         "career": [
           {
-            "title": "인천 남동구청장",
-            "from": "2026"
+            "title": "대우중공업 부품국산화 개발 담당",
+            "from": "1986",
+            "to": "1991"
+          },
+          {
+            "title": "(주)윈스쿨 대표이사"
+          },
+          {
+            "title": "제8대 인천광역시의회 의원",
+            "from": "2018",
+            "to": "2022"
+          },
+          {
+            "title": "제8대 인천광역시의회 기획행정위원회 위원장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32853,10 +34314,22 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1968-08-30",
+        "birthPlace": "인천광역시 부평구 산곡동",
+        "education": [
+          "고려대학교 불어불문학 학사",
+          "미국 아메리칸대학교 국제관계대학 문학 석사"
+        ],
         "career": [
           {
-            "title": "인천 부평구청장",
-            "from": "2026"
+            "title": "국회의원 보좌관",
+            "from": "2004",
+            "to": "2010"
+          },
+          {
+            "title": "제6·7대 인천광역시의회 의원",
+            "from": "2010",
+            "to": "2018"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32874,10 +34347,22 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1957-08-13",
+        "birthPlace": "인천광역시 계양구",
+        "education": [
+          "동양공업전문대학 건축과 졸업"
+        ],
         "career": [
           {
-            "title": "인천 계양구청장",
-            "from": "2026"
+            "title": "(주)우진토건 대표이사"
+          },
+          {
+            "title": "제2·3대 인천광역시의회 의원",
+            "from": "1995",
+            "to": "2002"
+          },
+          {
+            "title": "더불어민주당 인천광역시당 사무처장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32895,10 +34380,28 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1965-07-21",
+        "birthPlace": "경상북도 경산시",
+        "education": [
+          "인천대학교 졸업",
+          "인천대학교 대학원 무역학 박사과정 수료"
+        ],
         "career": [
           {
-            "title": "인천 서해구청장",
-            "from": "2026"
+            "title": "제5대 인천광역시 서구의회 의원",
+            "from": "2006",
+            "to": "2010"
+          },
+          {
+            "title": "제6·7대 인천광역시의회 의원"
+          },
+          {
+            "title": "인천광역시 서구시설관리공단 이사장",
+            "from": "2021",
+            "to": "2023"
+          },
+          {
+            "title": "김교흥 국회의원 보좌관"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32916,10 +34419,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1966-04-05",
+        "birthPlace": "충청남도 보령시",
+        "education": [
+          "단국대학교 체육학 학사",
+          "인하대학교 정책대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "인천 검단구청장",
-            "from": "2026"
+            "title": "제6대 인천광역시 서구의회 의원",
+            "from": "2010",
+            "to": "2014"
+          },
+          {
+            "title": "제7·8대 인천광역시의회 의원"
+          },
+          {
+            "title": "제8대 인천광역시의회 전반기 부의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32937,10 +34453,22 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1958-08-25",
+        "birthPlace": "대전광역시",
+        "education": [
+          "충남대학교 사회학 학사",
+          "연세대학교 대학원 사회학 석사",
+          "배재대학교 대학원 관광축제문화유산경영학 박사"
+        ],
         "career": [
           {
-            "title": "대전 동구청장",
-            "from": "2026"
+            "title": "대전광역시 동구의회 의원(4선)·의장"
+          },
+          {
+            "title": "제7대 대전광역시의회 의원·전반기 부의장"
+          },
+          {
+            "title": "건양대학교 겸임교수"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32958,10 +34486,24 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1963-11-18",
+        "birthPlace": "대전광역시",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "목원대학교 대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "대전 중구청장",
-            "from": "2026"
+            "title": "대전참여자치시민연대 사무처장"
+          },
+          {
+            "title": "(사)풀뿌리사람들 상임이사"
+          },
+          {
+            "title": "경기도평생교육진흥원 원장"
+          },
+          {
+            "title": "세종특별자치시교육감 비서실장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -32979,10 +34521,28 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1971-02-08",
+        "birthPlace": "충청북도 옥천군",
+        "education": [
+          "한남대학교 행정학 학사",
+          "충남대학교 평화안보대학원 국제학 석사"
+        ],
         "career": [
           {
-            "title": "대전 서구청장",
-            "from": "2026"
+            "title": "제6대 대전광역시 서구의회 의원",
+            "from": "2010",
+            "to": "2014"
+          },
+          {
+            "title": "제7대 대전광역시의회 의원"
+          },
+          {
+            "title": "황명선 국회의원 보좌관",
+            "from": "2024",
+            "to": "2026"
+          },
+          {
+            "title": "전국자치분권민주지도자회의 사무처장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33000,10 +34560,25 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1968-10-17",
+        "birthPlace": "전라남도 장흥군 용산면",
+        "education": [
+          "중앙대학교 정치외교학 학사",
+          "충남대학교 행정대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "대전 유성구청장",
-            "from": "2026"
+            "title": "대전MBC 광고기획부 부장",
+            "from": "1995",
+            "to": "1997"
+          },
+          {
+            "title": "허태정 대전광역시 유성구청장 비서실장",
+            "from": "2006",
+            "to": "2013"
+          },
+          {
+            "title": "조승래 국회의원 보좌관"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33021,10 +34596,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1965-12-29",
+        "birthPlace": "충청남도 금산군",
+        "education": [
+          "한밭대학교 환경공학 학사",
+          "대전대학교 경영행정·사회복지대학원 경영학 석사"
+        ],
         "career": [
           {
-            "title": "대전 대덕구청장",
-            "from": "2026"
+            "title": "제8대 대전광역시의회 의원",
+            "from": "2018",
+            "to": "2022"
+          },
+          {
+            "title": "제8대 대전광역시의회 산업건설위원회 위원장"
+          },
+          {
+            "title": "더불어민주당 중앙당 정책위원회 부의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33042,10 +34630,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1961-05-20",
+        "birthPlace": "울산광역시 울주군 온양읍",
+        "education": [
+          "경남대학교 무역학 학사",
+          "울산대학교 정책대학원 사회복지학 석사"
+        ],
         "career": [
           {
-            "title": "울주군수",
-            "from": "2026"
+            "title": "울산광역시 울주군의회 의원(3선)"
+          },
+          {
+            "title": "제5대 울산광역시 울주군의회 후반기 의장",
+            "from": "2012",
+            "to": "2014"
+          },
+          {
+            "title": "남울주청년회의소 회장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33057,10 +34658,24 @@
       "relatedSourceIds": [],
       "profileUrl": "https://m.go.seoul.co.kr/news/2026/11/24/20261124017002",
       "bio": {
+        "bornOn": "1962-03-18",
+        "birthPlace": "울산광역시 중구",
+        "education": [
+          "경북공업전문대학 건축과 전문학사",
+          "울산대학교 지역개발학 학사"
+        ],
         "career": [
           {
-            "title": "울산 중구청장",
-            "from": "2026"
+            "title": "현대자동차 근무"
+          },
+          {
+            "title": "정비공업사 운영"
+          },
+          {
+            "title": "제3·4·5·6대 울산광역시 중구의회 의원"
+          },
+          {
+            "title": "울산광역시 중구의회 의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33084,10 +34699,23 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1967-02-15",
+        "birthPlace": "울산광역시 남구",
+        "education": [
+          "울산대학교 정책대학원 행정학 석사"
+        ],
         "career": [
           {
-            "title": "울산 남구청장",
-            "from": "2026"
+            "title": "제4·5대 울산광역시 남구의회 의원"
+          },
+          {
+            "title": "제5대 울산광역시 남구의회 후반기 의장"
+          },
+          {
+            "title": "제6대 울산광역시의회 의원"
+          },
+          {
+            "title": "울산광역시 대변인"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33105,10 +34733,27 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1964-09-25",
+        "birthPlace": "경상남도 울산시(현 울산광역시 동구)",
+        "education": [
+          "동래여자전문대학 식품영양학 전문학사",
+          "울산대학교 지역개발학 학사"
+        ],
         "career": [
           {
-            "title": "울산 동구청장",
-            "from": "2026"
+            "title": "제3·4대 울산광역시 동구의회 의원",
+            "from": "2002-07",
+            "to": "2007-01"
+          },
+          {
+            "title": "제4대 울산광역시 동구의회 전반기 의장",
+            "from": "2006-07",
+            "to": "2007-01"
+          },
+          {
+            "title": "제6·7대 울산광역시의회 의원",
+            "from": "2014-07",
+            "to": "2022-03"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33120,10 +34765,27 @@
       "relatedSourceIds": [],
       "profileUrl": "https://www.bukgu.ulsan.kr/mayor/lay2/S387T388C556/contents.do",
       "bio": {
+        "bornOn": "1957-08-05",
+        "birthPlace": "경상남도 울산군 농소면(현 울산광역시 북구)",
+        "education": [
+          "동아대학교 법학 학사",
+          "동아대학교 대학원 법학 석사",
+          "고려대학교 대학원 법학 박사"
+        ],
         "career": [
           {
-            "title": "울산 북구청장",
-            "from": "2026"
+            "title": "경찰청·서울경찰청 근무"
+          },
+          {
+            "title": "대통령경호실 경호부장",
+            "from": "2008-03"
+          },
+          {
+            "title": "대통령실 국민권익비서관",
+            "from": "2012-10"
+          },
+          {
+            "title": "호서대학교·호남대학교 초빙교수"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33145,7 +34807,33 @@
         "credit": "수원시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://mayor.suwon.go.kr/web/mayor/index.do"
+      "profileUrl": "https://mayor.suwon.go.kr/web/mayor/index.do",
+      "bio": {
+        "bornOn": "1965-03-15",
+        "birthPlace": "충청남도 연기군(현 세종특별자치시)",
+        "education": [
+          "성균관대학교 조경학 학사",
+          "서울대학교 환경대학원 환경조경학 석사",
+          "서울대학교 대학원 협동과정 조경학 공학박사"
+        ],
+        "career": [
+          {
+            "title": "협성대학교 도시공학과 교수"
+          },
+          {
+            "title": "경제정의실천시민연합 도시개혁센터 정책위원장"
+          },
+          {
+            "title": "수원시 제2부시장",
+            "from": "2011",
+            "to": "2016"
+          },
+          {
+            "title": "더불어민주당 정책위원회 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-02-head-holder",
@@ -33157,7 +34845,33 @@
         "credit": "월간조선",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "http://monthly.chosun.com/news/articleView.html?idxno=22519"
+      "profileUrl": "http://monthly.chosun.com/news/articleView.html?idxno=22519",
+      "bio": {
+        "bornOn": "1956-06-28",
+        "birthPlace": "서울특별시 마포구 공덕동",
+        "education": [
+          "서울대학교 의과대학 의학 학사"
+        ],
+        "career": [
+          {
+            "title": "성남의원 원장"
+          },
+          {
+            "title": "제32대 대한의사협회 회장",
+            "from": "2001-10",
+            "to": "2003-04"
+          },
+          {
+            "title": "제17·18·19·20대 국회의원(경기 성남시 중원구)",
+            "from": "2005",
+            "to": "2020"
+          },
+          {
+            "title": "국회 과학기술정보방송통신위원회 위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-03-head-holder",
@@ -33169,7 +34883,31 @@
         "credit": "노컷뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.nocutnews.co.kr/news/6528322"
+      "profileUrl": "https://www.nocutnews.co.kr/news/6528322",
+      "bio": {
+        "bornOn": "1964-01-27",
+        "birthPlace": "전라남도 함평군",
+        "education": [
+          "광주대학교 무역학 학사",
+          "동국대학교 행정대학원 복지행정학 석사",
+          "건양대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "의정부시 평생교육비전센터장"
+          },
+          {
+            "title": "제8·9·10대 경기도의회 의원"
+          },
+          {
+            "title": "제10대 경기도의회 전반기 부의장"
+          },
+          {
+            "title": "대통령소속 자치분권위원회 정책자문위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-04-head-holder",
@@ -33181,7 +34919,31 @@
         "credit": "투데이신문",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.ntoday.co.kr/news/articleView.html?idxno=131640"
+      "profileUrl": "https://www.ntoday.co.kr/news/articleView.html?idxno=131640",
+      "bio": {
+        "bornOn": "1958-06-10",
+        "birthPlace": "전라남도 해남군 현산면 구산리",
+        "education": [
+          "연세대학교 원주캠퍼스 역사문화학 학사",
+          "한국방송통신대학교 경제학 학사",
+          "고려대학교 대학원 교육학 박사"
+        ],
+        "career": [
+          {
+            "title": "필탑학원 이사장"
+          },
+          {
+            "title": "고려대학교 교육문제연구소 연구조교수"
+          },
+          {
+            "title": "연세대학교 교육대학원 겸임교수"
+          },
+          {
+            "title": "더불어민주당 안양동안을 지역위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-05-head-holder",
@@ -33193,7 +34955,26 @@
         "credit": "부천시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://mayor.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=166001001"
+      "profileUrl": "https://mayor.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=166001001",
+      "bio": {
+        "bornOn": "1966-12-06",
+        "birthPlace": "전라남도 승주군 쌍암면(현 순천시 승주읍)",
+        "education": [
+          "성균관대학교 법학 학사"
+        ],
+        "career": [
+          {
+            "title": "법무법인 카이로스 대표변호사"
+          },
+          {
+            "title": "청와대 대통령비서실 정무수석실 행정관"
+          },
+          {
+            "title": "더불어민주당 정책위원회 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-06-head-holder",
@@ -33205,7 +34986,35 @@
         "credit": "광명시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.gm.go.kr/pd/psw/PDPSW_11000.jsp"
+      "profileUrl": "https://www.gm.go.kr/pd/psw/PDPSW_11000.jsp",
+      "bio": {
+        "bornOn": "1965-02-22",
+        "birthPlace": "충청남도 예산군 삽교읍 가리",
+        "education": [
+          "한양대학교 국어국문학 학사"
+        ],
+        "career": [
+          {
+            "title": "광명시 평생학습센터 사무국장·종합자원봉사센터 소장",
+            "from": "1998"
+          },
+          {
+            "title": "광명시장 비서실장",
+            "from": "2002"
+          },
+          {
+            "title": "제4대 광명시의회 의원",
+            "from": "2004-07",
+            "to": "2006-06"
+          },
+          {
+            "title": "제8·9대 경기도의회 의원",
+            "from": "2010",
+            "to": "2018"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-07-head-holder",
@@ -33217,7 +35026,35 @@
         "credit": "뉴시스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.newsis.com/view/NISX20260625_0003683188"
+      "profileUrl": "https://www.newsis.com/view/NISX20260625_0003683188",
+      "bio": {
+        "bornOn": "1967-03-15",
+        "birthPlace": "경기도 평택군 포승면 석정리(현 평택시 포승읍)",
+        "education": [
+          "중앙대학교 행정학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "시라큐스대학교 대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "경기도 평택개발지원단장"
+          },
+          {
+            "title": "경기도 기획조정실장",
+            "from": "2020-01"
+          },
+          {
+            "title": "평택시 부시장",
+            "from": "2022-01"
+          },
+          {
+            "title": "제9대 경기경제자유구역청장",
+            "from": "2023-12",
+            "to": "2025-05"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-08-head-holder",
@@ -33229,7 +35066,27 @@
         "credit": "동두천시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.ddc.go.kr/mayor_new/contents.do?key=1985"
+      "profileUrl": "https://www.ddc.go.kr/mayor_new/contents.do?key=1985",
+      "bio": {
+        "bornOn": "1959-10-18",
+        "birthPlace": "경기도 파주군(현 파주시)",
+        "education": [
+          "경희사이버대학교 행정학 학사",
+          "한경대학교 국제개발협력대학원 경영학 석사"
+        ],
+        "career": [
+          {
+            "title": "제5·6대 동두천시의회 의원"
+          },
+          {
+            "title": "제6대 동두천시의회 후반기 의장"
+          },
+          {
+            "title": "제9대 경기도의회 의원·제1연정위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-09-head-holder",
@@ -33241,6 +35098,28 @@
         "sourceId": "local-gyeonggi-09-portrait-source",
         "credit": "안산시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1969-02-14",
+        "birthPlace": "경기도 시흥군(현 안산시)",
+        "education": [
+          "한경국립대학교 경영학 학사",
+          "한양대학교 행정·자치대학원 지방자치학 석사"
+        ],
+        "career": [
+          {
+            "title": "제일화재 안산지사장"
+          },
+          {
+            "title": "제5·6·7대 안산시의회 의원",
+            "from": "2006",
+            "to": "2018"
+          },
+          {
+            "title": "제7대 안산시의회 의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33248,10 +35127,28 @@
       "name": "민경선",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1971-02-06",
+        "birthPlace": "전라북도 정읍군",
+        "education": [
+          "전북대학교 정치외교학 학사",
+          "서강대학교 경제대학원 금융경제학 석사(경제학 석사)"
+        ],
         "career": [
           {
-            "title": "고양시장",
-            "from": "2026"
+            "title": "국회의원 보좌관"
+          },
+          {
+            "title": "제8·9·10대 경기도의회 의원",
+            "from": "2010",
+            "to": "2022"
+          },
+          {
+            "title": "경기도의회 교육위원장"
+          },
+          {
+            "title": "제2대 경기교통공사 사장",
+            "from": "2022",
+            "to": "2026"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33274,7 +35171,32 @@
         "credit": "위키백과",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EA%B3%84%EC%9A%A9"
+      "profileUrl": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EA%B3%84%EC%9A%A9",
+      "bio": {
+        "bornOn": "1963-08-18",
+        "birthPlace": "경기도 안양시",
+        "education": [
+          "서울대학교 사회복지학 학사",
+          "서울대학교 행정대학원 정책학 석사",
+          "가톨릭대학교 대학원 사회복지학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "한나라당 중앙당 여성국장"
+          },
+          {
+            "title": "제7대 경기도의회 의원",
+            "from": "2006"
+          },
+          {
+            "title": "청와대 여성가족비서관실 행정관"
+          },
+          {
+            "title": "국회정책연구위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-12-head-holder",
@@ -33286,7 +35208,29 @@
         "credit": "매일일보",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.m-i.kr/news/articleView.html?idxno=1387157"
+      "profileUrl": "https://www.m-i.kr/news/articleView.html?idxno=1387157",
+      "bio": {
+        "bornOn": "1966-12-28",
+        "birthPlace": "경기도 가평군",
+        "education": [
+          "강원대학교 경제학 학사",
+          "서울시립대학교 도시과학대학원 도시행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "윤호중 국회의원 정책보좌관",
+            "from": "2004"
+          },
+          {
+            "title": "제6·7·9대 구리시의회 의원"
+          },
+          {
+            "title": "제7대 전반기·제9대 후반기 구리시의회 의장",
+            "to": "2026-06"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-13-head-holder",
@@ -33298,6 +35242,31 @@
         "sourceId": "local-gyeonggi-13-portrait-source",
         "credit": "남양주시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1966-05-27",
+        "birthPlace": "경기도 광주군",
+        "education": [
+          "고려대학교 행정학 학사",
+          "위스콘신주립대학교 공공개발학 석사",
+          "연세대학교 대학원 행정학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "노무현정부 대통령직속 정책기획위원회 과장"
+          },
+          {
+            "title": "OECD 프랑스 본부 정책분석관"
+          },
+          {
+            "title": "행정안전부 조직기획과장·안전행정부 장관비서관"
+          },
+          {
+            "title": "경기도 경제실장·남양주시 부시장",
+            "to": "2017"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33310,6 +35279,28 @@
         "sourceId": "local-gyeonggi-14-portrait-source",
         "credit": "오산시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-06-18",
+        "birthPlace": "경기도 오산시",
+        "education": [
+          "단국대학교 경제학 학사",
+          "단국대학교 행정법무대학원 행정학 석사과정 재학"
+        ],
+        "career": [
+          {
+            "title": "안민석 국회의원 보좌관"
+          },
+          {
+            "title": "오산시시설관리공단 이사장"
+          },
+          {
+            "title": "제11대 경기도의회 의원",
+            "from": "2022",
+            "to": "2026"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33322,7 +35313,28 @@
         "credit": "시흥시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.siheung.go.kr/mayor/contents.do?mId=0101000000"
+      "profileUrl": "https://www.siheung.go.kr/mayor/contents.do?mId=0101000000",
+      "bio": {
+        "bornOn": "1974-07-29",
+        "birthPlace": "전라남도 여천군 소라면 봉두리(현 여수시 소라면)",
+        "education": [
+          "전남대학교 법학 학사"
+        ],
+        "career": [
+          {
+            "title": "백원우 국회의원 보좌관"
+          },
+          {
+            "title": "노무현 대통령비서실 청와대 행정관"
+          },
+          {
+            "title": "제8·9대 경기도의회 의원·도시환경위원장",
+            "from": "2010",
+            "to": "2018"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-16-head-holder",
@@ -33334,6 +35346,31 @@
         "sourceId": "local-gyeonggi-16-portrait-source",
         "credit": "데일리안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1962-04-15",
+        "birthPlace": "전라북도 임실군",
+        "education": [
+          "전주고등학교 졸업",
+          "한국외국어대학교 독일어과 3학년 중퇴"
+        ],
+        "career": [
+          {
+            "title": "도서출판 한울림 대표",
+            "from": "1989-01",
+            "to": "1992-03"
+          },
+          {
+            "title": "민주당 중앙당 사무부총장"
+          },
+          {
+            "title": "더불어민주당 정책위원회 부의장"
+          },
+          {
+            "title": "대통령직속 지역발전위원회 위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33346,6 +35383,30 @@
         "sourceId": "local-gyeonggi-17-portrait-source",
         "credit": "의왕시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-03-10",
+        "birthPlace": "전라남도 보성군 겸백면 용산리",
+        "education": [
+          "경희대학교 경제학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "서울대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "서울특별시 영등포구청 교통지도과장"
+          },
+          {
+            "title": "국토해양부 공공기관지방이전추진단 지원정책과장"
+          },
+          {
+            "title": "건설교통부 지역발전정책팀 서기관"
+          },
+          {
+            "title": "수원대학교·숭실대학교 강사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33358,7 +35419,35 @@
         "credit": "하남시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.hanam.go.kr/mayor/contents.do?key=776"
+      "profileUrl": "https://www.hanam.go.kr/mayor/contents.do?key=776",
+      "bio": {
+        "bornOn": "1949-04-25",
+        "birthPlace": "충청북도 보은군 회인면 애곡리",
+        "education": [
+          "연세대학교 전자공학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "건국대학교 경영대학원 경영학 박사"
+        ],
+        "career": [
+          {
+            "title": "산업자원부 기획관리실장"
+          },
+          {
+            "title": "대통령비서실 산업정책비서관"
+          },
+          {
+            "title": "제9대 중소기업청장",
+            "from": "2006-03",
+            "to": "2008-01"
+          },
+          {
+            "title": "제19·20대 국회의원(경기 하남시)",
+            "from": "2012",
+            "to": "2020"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-19-head-holder",
@@ -33370,6 +35459,29 @@
         "sourceId": "local-gyeonggi-19-portrait-source",
         "credit": "문화일보",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1961-10-31",
+        "birthPlace": "전라남도 함평군 함평읍",
+        "education": [
+          "서울대학교 무역학 학사",
+          "연세대학교 경영대학원 경영학 석사",
+          "연세대학교 대학원 행정학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "중앙일보 워싱턴특파원·정치부장·논설위원"
+          },
+          {
+            "title": "제19대 국회의원(비례대표)",
+            "from": "2012",
+            "to": "2016"
+          },
+          {
+            "title": "단국대학교 석좌교수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33382,6 +35494,26 @@
         "sourceId": "local-gyeonggi-20-portrait-source",
         "credit": "파주시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1962-11-17",
+        "birthPlace": "경기도 파주시 교하",
+        "education": [
+          "수원대학교 무역학 학사",
+          "동국대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제6·7대 파주시의회 의원"
+          },
+          {
+            "title": "제7대 파주시의회 전반기 의장"
+          },
+          {
+            "title": "파주시청소년재단 대표이사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33394,7 +35526,32 @@
         "credit": "이천시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.icheon.go.kr/mayor1/contents.do?mid=0102000000"
+      "profileUrl": "https://www.icheon.go.kr/mayor1/contents.do?mid=0102000000",
+      "bio": {
+        "bornOn": "1970",
+        "birthPlace": "경기도 이천군 백사면",
+        "education": [
+          "장안대학교 경영학 전문학사",
+          "고려사이버대학교 경영학 학사"
+        ],
+        "career": [
+          {
+            "title": "제10대 경기도의회 의원",
+            "from": "2018-07",
+            "to": "2022-06"
+          },
+          {
+            "title": "더불어민주당 중앙당 부대변인"
+          },
+          {
+            "title": "제12대 한국도자재단 이사장"
+          },
+          {
+            "title": "더불어민주당 이천시지역위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-22-head-holder",
@@ -33412,6 +35569,31 @@
           38,
           60
         ]
+      },
+      "bio": {
+        "bornOn": "1969-09-08",
+        "birthPlace": "전라남도 여천군 소라면(현 여수시 소라면)",
+        "education": [
+          "연세대학교 간호학 학사",
+          "평택대학교 사회개발대학원 사회복지학 석사",
+          "한신대학교 대학원 국가·공공정책학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "안성의료복지사회적협동조합 전무이사",
+            "from": "2009-01",
+            "to": "2014-04"
+          },
+          {
+            "title": "제9대 경기도의회 의원(비례대표)",
+            "from": "2014-07",
+            "to": "2018-06"
+          },
+          {
+            "title": "상명대학교·순천향대학교 간호학 겸임교수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33430,6 +35612,28 @@
           48,
           38
         ]
+      },
+      "bio": {
+        "bornOn": "1971-09-30",
+        "birthPlace": "경기도 김포군 김포면 풍무리(현 김포시 풍무동)",
+        "education": [
+          "한남대학교 물리학 학사",
+          "중앙대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "김포시 민원조정관"
+          },
+          {
+            "title": "제10·11대 경기도의회 의원",
+            "from": "2018-07",
+            "to": "2026-03"
+          },
+          {
+            "title": "경기도의회 건설교통위원회 부위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33442,6 +35646,29 @@
         "sourceId": "local-gyeonggi-24-portrait-source",
         "credit": "화성시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-06-28",
+        "birthPlace": "경기도 시흥군(현 안산시)",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "중국사회과학원 대학원 국제정치학 전공 법학석사"
+        ],
+        "career": [
+          {
+            "title": "안산시청·경기도청·화성시청 공무원",
+            "from": "1989",
+            "to": "2018-08"
+          },
+          {
+            "title": "화성시 동탄4동장"
+          },
+          {
+            "title": "권칠승 국회의원 보좌관",
+            "from": "2018-10"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33454,7 +35681,34 @@
         "credit": "광주시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.gjcity.go.kr/gjmayor/contents.do?mId=0107000000"
+      "profileUrl": "https://www.gjcity.go.kr/gjmayor/contents.do?mId=0107000000",
+      "bio": {
+        "bornOn": "1957-11-25",
+        "birthPlace": "전라남도 장성군",
+        "education": [
+          "강남대학교 경제학 학사",
+          "고려대학교 정책대학원 정치학 석사"
+        ],
+        "career": [
+          {
+            "title": "광주시 호남향우회 연합회장",
+            "from": "2013",
+            "to": "2014"
+          },
+          {
+            "title": "제10대 경기도의회 의원",
+            "from": "2018-07",
+            "to": "2022-03"
+          },
+          {
+            "title": "남해화학 사외이사·감사위원"
+          },
+          {
+            "title": "대통령직속 지방시대위원회 자문위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-26-head-holder",
@@ -33466,7 +35720,32 @@
         "credit": "양주시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.yangju.go.kr/mayor/contents.do?key=4378"
+      "profileUrl": "https://www.yangju.go.kr/mayor/contents.do?key=4378",
+      "bio": {
+        "bornOn": "1969-10-22",
+        "birthPlace": "경기도 양주군 광적면(현 양주시 광적면)",
+        "education": [
+          "경민대학교 자치행정학 학사",
+          "고려대학교 정책대학원 도시및지방행정학 석사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "백석읍 주민자치위원장"
+          },
+          {
+            "title": "제7·8대 양주시의회 의원",
+            "from": "2014",
+            "to": "2022"
+          },
+          {
+            "title": "제8대 양주시의회 후반기 의장"
+          },
+          {
+            "title": "정성호 국회의원 정책특별보좌관"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-27-head-holder",
@@ -33478,7 +35757,30 @@
         "credit": "포천시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.pocheon.go.kr/www/index.do"
+      "profileUrl": "https://www.pocheon.go.kr/www/index.do",
+      "bio": {
+        "bornOn": "1961-01-07",
+        "birthPlace": "경기도 포천군 신북면 기지리(현 포천시 신북면)",
+        "education": [
+          "단국대학교 토목공학 학사",
+          "대진대학교 법무대학원 법학 석사"
+        ],
+        "career": [
+          {
+            "title": "포천시 선단동장",
+            "from": "2008-06",
+            "to": "2010-06"
+          },
+          {
+            "title": "포천시청 한탄강관광지원과장·전략사업과장"
+          },
+          {
+            "title": "포천시 소흘읍장",
+            "to": "2016-12"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-28-head-holder",
@@ -33490,6 +35792,36 @@
         "sourceId": "local-gyeonggi-28-portrait-source",
         "credit": "환경방송",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-10-12",
+        "birthPlace": "경기도 여주군 북내면 내송리(현 여주시 북내면)",
+        "education": [
+          "안성농업전문대학 농업토목과 졸업",
+          "한경국립대학교 토목공학 학사"
+        ],
+        "career": [
+          {
+            "title": "여주군청 도시과장",
+            "from": "1999",
+            "to": "2000"
+          },
+          {
+            "title": "여주군청 건설과장",
+            "from": "2000",
+            "to": "2006-09"
+          },
+          {
+            "title": "경기도청 도시개발·도시계획 업무 담당",
+            "to": "2012-02"
+          },
+          {
+            "title": "누리플랜 대표이사",
+            "from": "2012-03",
+            "to": "2013-12"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33502,6 +35834,30 @@
         "sourceId": "local-gyeonggi-29-portrait-source",
         "credit": "연천군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1956-12-10",
+        "birthPlace": "경기도 연천군 청산면",
+        "education": [
+          "신흥대학교 경영학 학사",
+          "신한대학교 대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "연천군청 지역경제과장·총무과장·기획감사실장",
+            "to": "2015-01"
+          },
+          {
+            "title": "신한대학교 평생교육원 부원장",
+            "from": "2015-03",
+            "to": "2022-03"
+          },
+          {
+            "title": "연천통일미래포럼 상임대표",
+            "from": "2016-10"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33514,7 +35870,29 @@
         "credit": "가평군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.gp.go.kr/governor/contents.do?key=2322"
+      "profileUrl": "https://www.gp.go.kr/governor/contents.do?key=2322",
+      "bio": {
+        "bornOn": "1964-07-10",
+        "birthPlace": "경기도 가평군",
+        "education": [
+          "강원대학교 건축공학 학사"
+        ],
+        "career": [
+          {
+            "title": "가평군청 허가민원과장",
+            "from": "2015-05"
+          },
+          {
+            "title": "가평군 설악면장·안전재난과장·건설도시국장"
+          },
+          {
+            "title": "가평군청 미래발전국장",
+            "from": "2020-01",
+            "to": "2021-04"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeonggi-31-head-holder",
@@ -33526,6 +35904,36 @@
         "sourceId": "local-gyeonggi-31-portrait-source",
         "credit": "양평군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1959-12-17",
+        "birthPlace": "경기도 양평군 지평면 망미리",
+        "education": [
+          "동국대학교 경찰행정학 학사",
+          "동국대학교 행정대학원 공안행정학 석사",
+          "동국대학교 대학원 경찰행정학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "영동경찰서장",
+            "from": "2012",
+            "to": "2014"
+          },
+          {
+            "title": "양평경찰서장",
+            "from": "2015",
+            "to": "2016"
+          },
+          {
+            "title": "여주경찰서장",
+            "from": "2017",
+            "to": "2018"
+          },
+          {
+            "title": "제8대 양평군의회 의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33538,6 +35946,26 @@
         "sourceId": "local-gangwon-01-portrait-source",
         "credit": "춘천시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1959-06-28",
+        "birthPlace": "강원특별자치도 춘천시 효자동",
+        "education": [
+          "한양대학교 경제학 학사",
+          "위스콘신대학교 대학원 정책학 석사"
+        ],
+        "career": [
+          {
+            "title": "기획재정부 경제정책국장"
+          },
+          {
+            "title": "국무총리실 국무차장"
+          },
+          {
+            "title": "제10·11대 강원연구원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33550,6 +35978,26 @@
         "sourceId": "local-gangwon-02-portrait-source",
         "credit": "원주시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1968-07-13",
+        "birthPlace": "강원특별자치도 원주시 부론면 단강리",
+        "education": [
+          "한국방송통신대학교 경영학 학사",
+          "연세대학교 미래캠퍼스 정경대학원 정치학 석사",
+          "강원대학교 대학원 정치외교학과 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "제8·9대 강원도의회 의원",
+            "from": "2010",
+            "to": "2018"
+          },
+          {
+            "title": "강원도지사 비서실장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33562,7 +36010,28 @@
         "credit": "머니투데이방송",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://news.mtn.co.kr/news-detail/2026070111540886771"
+      "profileUrl": "https://news.mtn.co.kr/news-detail/2026070111540886771",
+      "bio": {
+        "bornOn": "1962-08-10",
+        "birthPlace": "강원특별자치도 강릉시",
+        "education": [
+          "강원대학교 환경학 학사",
+          "강릉원주대학교 대학원 행정학 석사",
+          "강릉원주대학교 대학원 행정학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "전국공무원노동조합 위원장"
+          },
+          {
+            "title": "강릉시민단체협의회 대표"
+          },
+          {
+            "title": "더불어민주당 정책위원회 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gangwon-04-head-holder",
@@ -33574,6 +36043,24 @@
         "sourceId": "local-gangwon-04-portrait-source",
         "credit": "아주경제",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1963-04-03",
+        "education": [
+          "관동대학교 토목공학 학사",
+          "연세대학교 정경대학원 정치학 석사과정 졸업"
+        ],
+        "career": [
+          {
+            "title": "현대자동차 초록대리점 대표"
+          },
+          {
+            "title": "제7·8대 동해시의회 의원",
+            "from": "2014",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33586,6 +36073,24 @@
         "sourceId": "local-gangwon-05-portrait-source",
         "credit": "태백시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1973-01-25",
+        "birthPlace": "강원특별자치도 태백시 장성동",
+        "education": [
+          "한양대학교 행정자치대학원 지방자치학 석사"
+        ],
+        "career": [
+          {
+            "title": "아청학원 원장"
+          },
+          {
+            "title": "제10대 강원도의회 의원",
+            "from": "2018",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33598,7 +36103,27 @@
         "credit": "쿠키뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "http://img.kukinews.com/article/view/kuk202610080175"
+      "profileUrl": "http://img.kukinews.com/article/view/kuk202610080175",
+      "bio": {
+        "bornOn": "1963-02-10",
+        "birthPlace": "강원특별자치도 속초시",
+        "education": [
+          "동국대학교 사학 학사",
+          "동국대학교 교육대학원 교육학 석사"
+        ],
+        "career": [
+          {
+            "title": "국회 입법비서관"
+          },
+          {
+            "title": "제6·7대 강원도의회 의원"
+          },
+          {
+            "title": "경동대학교 경찰행정학과 부교수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gangwon-07-head-holder",
@@ -33610,7 +36135,24 @@
         "credit": "엔사이드",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.reporternside.com/news/articleView.html?idxno=419686"
+      "profileUrl": "https://www.reporternside.com/news/articleView.html?idxno=419686",
+      "bio": {
+        "bornOn": "1957-07-11",
+        "birthPlace": "강원특별자치도 삼척시",
+        "education": [
+          "삼척산업대학교 학사",
+          "관동대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제6·7·8·10대 강원도의회 의원"
+          },
+          {
+            "title": "제8대 강원도의회 후반기 의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gangwon-08-head-holder",
@@ -33622,7 +36164,31 @@
         "credit": "홍천군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.hongcheon.go.kr/mayor2022/contents.do?key=2508"
+      "profileUrl": "https://www.hongcheon.go.kr/mayor2022/contents.do?key=2508",
+      "bio": {
+        "bornOn": "1965-06-21",
+        "birthPlace": "강원특별자치도 홍천군",
+        "education": [
+          "한국디지털대학교 정보관리서비스학 학사",
+          "강원대학교 정보과학·행정대학원 행정학 석사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "제5·6대 홍천군의회 의원",
+            "from": "2006",
+            "to": "2014"
+          },
+          {
+            "title": "제6대 홍천군의회 전반기 의장"
+          },
+          {
+            "title": "제9·10대 강원도의회 의원",
+            "from": "2014",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gangwon-09-head-holder",
@@ -33634,7 +36200,26 @@
         "credit": "횡성군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.hsg.go.kr/mayor/index.do"
+      "profileUrl": "https://www.hsg.go.kr/mayor/index.do",
+      "bio": {
+        "bornOn": "1956-05-15",
+        "birthPlace": "강원특별자치도 횡성군 공근면 수백리",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "한림대학교 글로벌협력대학원 글로벌협력학과 국제학 석사"
+        ],
+        "career": [
+          {
+            "title": "횡성군청 자치행정과장·축산과장 등 지방공무원"
+          },
+          {
+            "title": "제7대 횡성군의회 의원",
+            "from": "2014",
+            "to": "2018"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gangwon-10-head-holder",
@@ -33646,6 +36231,31 @@
         "sourceId": "local-gangwon-10-portrait-source",
         "credit": "영월군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-02-26",
+        "birthPlace": "강원특별자치도 영월군",
+        "education": [
+          "안동대학교 행정학 학사",
+          "강원대학교 경영행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "강원도 화천군 부군수"
+          },
+          {
+            "title": "강원도 총무행정국장·재난안전실장"
+          },
+          {
+            "title": "강원도개발공사 사장"
+          },
+          {
+            "title": "제11대 강원특별자치도의회 의원",
+            "from": "2022",
+            "to": "2026"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33658,6 +36268,27 @@
         "sourceId": "local-gangwon-11-portrait-source",
         "credit": "평창군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1956-11-20",
+        "birthPlace": "강원특별자치도 평창군 용평면 장평리",
+        "education": [
+          "관동대학교 대학원 무역학과 경영학 석사"
+        ],
+        "career": [
+          {
+            "title": "제4·5대 평창군의회 의원",
+            "from": "2002",
+            "to": "2010"
+          },
+          {
+            "title": "제5대 평창군의회 전반기 의장"
+          },
+          {
+            "title": "평창군번영회장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33676,6 +36307,30 @@
           35,
           45
         ]
+      },
+      "bio": {
+        "bornOn": "1956-07-13",
+        "birthPlace": "강원특별자치도 정선군 정선읍",
+        "education": [
+          "대원과학대학 사회복지학 전문학사"
+        ],
+        "career": [
+          {
+            "title": "정선신용협동조합 이사장"
+          },
+          {
+            "title": "제4·5대 정선군의회 의원",
+            "from": "2002",
+            "to": "2010"
+          },
+          {
+            "title": "제5대 정선군의회 의장"
+          },
+          {
+            "title": "정선군사회복지협의회 초대 회장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33688,7 +36343,26 @@
         "credit": "뉴시스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.newsis.com/view/NISX20260701_0003692305"
+      "profileUrl": "https://www.newsis.com/view/NISX20260701_0003692305",
+      "bio": {
+        "bornOn": "1963-12-25",
+        "birthPlace": "강원특별자치도 철원군 철원읍",
+        "education": [
+          "세종사이버대학교 유통물류학과 졸업"
+        ],
+        "career": [
+          {
+            "title": "제6~9대 강원도의회 의원"
+          },
+          {
+            "title": "제9대 강원도의회 후반기 의장"
+          },
+          {
+            "title": "2023 강원세계산림엑스포 부위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gangwon-14-head-holder",
@@ -33700,7 +36374,26 @@
         "credit": "화천군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.ihc.go.kr/mayor/index.do"
+      "profileUrl": "https://www.ihc.go.kr/mayor/index.do",
+      "bio": {
+        "bornOn": "1959-05-26",
+        "birthPlace": "강원특별자치도 화천군 화천읍 풍산리",
+        "education": [
+          "강원대학교 임학 학사"
+        ],
+        "career": [
+          {
+            "title": "화천군 기획감사실장"
+          },
+          {
+            "title": "강원도 교육법무과장·관광개발과장"
+          },
+          {
+            "title": "강원테크노파크 협력관"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gangwon-15-head-holder",
@@ -33712,6 +36405,26 @@
         "sourceId": "local-gangwon-15-portrait-source",
         "credit": "양구군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1963-02-23",
+        "birthPlace": "강원특별자치도 양구군",
+        "education": [
+          "강원대학교 건축공학 학사",
+          "중국 청도대학 인구·자원과 환경경제학 경제학 석사"
+        ],
+        "career": [
+          {
+            "title": "양구군 부군수"
+          },
+          {
+            "title": "강릉시 부시장"
+          },
+          {
+            "title": "강원특별자치도의회 의원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33724,6 +36437,25 @@
         "sourceId": "local-gangwon-16-portrait-source",
         "credit": "쿠키뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1955-01-03",
+        "birthPlace": "강원특별자치도 인제군 인제읍 가리산리",
+        "education": [
+          "인제농업고등학교 졸업"
+        ],
+        "career": [
+          {
+            "title": "인제군 기획감사실장"
+          },
+          {
+            "title": "인제군 부군수"
+          },
+          {
+            "title": "강원도 인재개발원 교육지원과장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33731,10 +36463,22 @@
       "name": "함명준",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1960-03-16",
+        "birthPlace": "강원특별자치도 고성군 간성읍",
+        "education": [
+          "울산전문대학교 조선과 전문학사"
+        ],
         "career": [
           {
-            "title": "고성군수",
-            "from": "2026"
+            "title": "국민건강보험공단 근무"
+          },
+          {
+            "title": "제6·7대 고성군의회 의원",
+            "from": "2010",
+            "to": "2018"
+          },
+          {
+            "title": "제6대 고성군의회 전반기 부의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33759,10 +36503,21 @@
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
       "bio": {
+        "bornOn": "1964-10-20",
+        "birthPlace": "강원특별자치도 양양군 양양읍 남문리",
+        "education": [
+          "경기대학교 사학 학사"
+        ],
         "career": [
           {
-            "title": "양양군수",
-            "from": "2026"
+            "title": "제7대 양양군의회 의원",
+            "from": "2014",
+            "to": "2018"
+          },
+          {
+            "title": "제10대 강원도의회 의원·농림수산위원회 위원장",
+            "from": "2018",
+            "to": "2022"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -33778,6 +36533,31 @@
         "sourceId": "local-chungbuk-01-portrait-source",
         "credit": "청주시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1963-05-14",
+        "birthPlace": "충청북도 제천시",
+        "education": [
+          "충북대학교 국어국문학 학사"
+        ],
+        "career": [
+          {
+            "title": "대통령비서실 산업정책비서관실 선임행정관",
+            "from": "2017",
+            "to": "2017"
+          },
+          {
+            "title": "충청북도 정무부지사",
+            "from": "2017",
+            "to": "2019"
+          },
+          {
+            "title": "제21대 국회의원",
+            "from": "2020",
+            "to": "2024"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33790,7 +36570,27 @@
         "credit": "충주시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.chungju.go.kr/mayor/contents.do?key=4052"
+      "profileUrl": "https://www.chungju.go.kr/mayor/contents.do?key=4052",
+      "bio": {
+        "bornOn": "1985-08-30",
+        "birthPlace": "충청북도 충주시",
+        "education": [
+          "캘리포니아대학교 산타바바라 캠퍼스 정치학 학사",
+          "뉴욕대학교 대학원 국제정치학 석사"
+        ],
+        "career": [
+          {
+            "title": "MBN 정치부 기자"
+          },
+          {
+            "title": "대통령비서실 행정관"
+          },
+          {
+            "title": "해양수산부 장관 정책보좌관"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungbuk-03-head-holder",
@@ -33802,7 +36602,23 @@
         "credit": "제천시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.jecheon.go.kr/mayor/index.do"
+      "profileUrl": "https://www.jecheon.go.kr/mayor/index.do",
+      "bio": {
+        "bornOn": "1961-05-01",
+        "birthPlace": "충청북도 제천시",
+        "education": [
+          "한양대학교 독어독문학 학사"
+        ],
+        "career": [
+          {
+            "title": "제천시 행정복지국장"
+          },
+          {
+            "title": "더불어민주당 충청북도당 부위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungbuk-04-head-holder",
@@ -33814,6 +36630,22 @@
         "sourceId": "local-chungbuk-04-portrait-source",
         "credit": "보은군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-05-10",
+        "birthPlace": "충청북도 보은군 삼승면",
+        "education": [
+          "충청대학교 사회복지학부 아동복지전공 전문학사"
+        ],
+        "career": [
+          {
+            "title": "보은군청 기획감사실장"
+          },
+          {
+            "title": "보은읍장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33826,7 +36658,30 @@
         "credit": "옥천군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.oc.go.kr/www/index.do"
+      "profileUrl": "https://www.oc.go.kr/www/index.do",
+      "bio": {
+        "bornOn": "1966-08-28",
+        "birthPlace": "충청북도 옥천군 동이면 우산리",
+        "education": [
+          "대전대학교 행정학 학사"
+        ],
+        "career": [
+          {
+            "title": "국민건강보험공단 근무",
+            "from": "1990",
+            "to": "2010"
+          },
+          {
+            "title": "제9·10·11대 충청북도의회 의원",
+            "from": "2010",
+            "to": "2022"
+          },
+          {
+            "title": "제11대 충청북도의회 전반기 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungbuk-06-head-holder",
@@ -33838,7 +36693,23 @@
         "credit": "뉴시스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.newsis.com/view/NISX20260411_0003587377"
+      "profileUrl": "https://www.newsis.com/view/NISX20260411_0003587377",
+      "bio": {
+        "bornOn": "1964-03-30",
+        "birthPlace": "충청북도 영동군 학산면",
+        "education": [
+          "연암축산원예전문대학 축산과 전문학사"
+        ],
+        "career": [
+          {
+            "title": "옥천영동축산업협동조합 조합장"
+          },
+          {
+            "title": "이수한우영농조합법인 대표"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungbuk-07-head-holder",
@@ -33850,6 +36721,26 @@
         "sourceId": "local-chungbuk-07-portrait-source",
         "credit": "증평군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-04-15",
+        "birthPlace": "충청북도 괴산군 감물면",
+        "education": [
+          "청주대학교 행정학 학사",
+          "충북대학교 세종국가정책대학원 정책학 석사"
+        ],
+        "career": [
+          {
+            "title": "충청북도지사 비서실장"
+          },
+          {
+            "title": "증평군 부군수"
+          },
+          {
+            "title": "충청북도 재난안전실장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33862,7 +36753,34 @@
         "credit": "경향신문",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.khan.co.kr/article/202612151643001"
+      "profileUrl": "https://www.khan.co.kr/article/202612151643001",
+      "bio": {
+        "bornOn": "1976-06-23",
+        "birthPlace": "충청북도 진천군",
+        "education": [
+          "서울대학교 지리학 학사",
+          "연세대학교 언론홍보대학원 언론학 석사"
+        ],
+        "career": [
+          {
+            "title": "스포츠투데이·데일리 스포츠월드 기자",
+            "from": "2003",
+            "to": "2007"
+          },
+          {
+            "title": "진천군체육회장",
+            "from": "2020",
+            "to": "2025"
+          },
+          {
+            "title": "진천군기업인협의회장"
+          },
+          {
+            "title": "우석대학교 진천캠퍼스 겸임교수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungbuk-09-head-holder",
@@ -33880,6 +36798,26 @@
           25,
           25
         ]
+      },
+      "bio": {
+        "bornOn": "1956-02-24",
+        "birthPlace": "충청북도 괴산군 소수면 아성리",
+        "education": [
+          "경기대학교 사회복지학과 졸업",
+          "건국대학교 창의융합대학원 사회복지학 석사과정 휴학"
+        ],
+        "career": [
+          {
+            "title": "괴산군 소수면장"
+          },
+          {
+            "title": "음성군 부군수"
+          },
+          {
+            "title": "충북혁신도시관리본부장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33892,7 +36830,27 @@
         "credit": "음성군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.eumseong.go.kr/mayor/contents.do?key=776"
+      "profileUrl": "https://www.eumseong.go.kr/mayor/contents.do?key=776",
+      "bio": {
+        "bornOn": "1958-01-25",
+        "birthPlace": "충청북도 음성군 소이면 비산리",
+        "education": [
+          "청주대학교 영어영문학 학사",
+          "충북대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "음성군 부군수"
+          },
+          {
+            "title": "충청북도지사 비서실장"
+          },
+          {
+            "title": "충청북도 행정국장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungbuk-11-head-holder",
@@ -33904,7 +36862,24 @@
         "credit": "단양군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.danyang.go.kr/mayor/1629"
+      "profileUrl": "https://www.danyang.go.kr/mayor/1629",
+      "bio": {
+        "bornOn": "1957-01-28",
+        "birthPlace": "충청북도 단양군 매포읍 상시리",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "충북대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "단양군 부군수"
+          },
+          {
+            "title": "충청북도 농정국장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungnam-01-head-holder",
@@ -33916,7 +36891,28 @@
         "credit": "천안시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.cheonan.go.kr/mayor/sub01_02.do"
+      "profileUrl": "https://www.cheonan.go.kr/mayor/sub01_02.do",
+      "bio": {
+        "bornOn": "1968-07-18",
+        "birthPlace": "충청남도 홍성군 광천읍",
+        "education": [
+          "단국대학교 경영학 학사"
+        ],
+        "career": [
+          {
+            "title": "천안시민사회단체협의회 공동대표"
+          },
+          {
+            "title": "제5·6대 천안시의회 의원·부의장",
+            "from": "2006",
+            "to": "2014"
+          },
+          {
+            "title": "충청남도청소년진흥원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungnam-02-head-holder",
@@ -33928,6 +36924,22 @@
         "sourceId": "local-chungnam-02-portrait-source",
         "credit": "공주시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964-12-05",
+        "birthPlace": "충청남도 공주시 유구읍",
+        "education": [
+          "인천대학교 건축공학 학사"
+        ],
+        "career": [
+          {
+            "title": "정진석 국회의원 보좌관"
+          },
+          {
+            "title": "국민의힘 공주·부여·청양 당협 사무국장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33940,6 +36952,30 @@
         "sourceId": "local-chungnam-03-portrait-source",
         "credit": "보령시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1957-03-05",
+        "birthPlace": "충청남도 보령시 남포면",
+        "education": [
+          "한국외국어대학교 영어학 학사",
+          "영국 뉴캐슬대학교 정책대학원 정치학 석사",
+          "영국 뉴캐슬대학교 정책대학원 정치학 박사"
+        ],
+        "career": [
+          {
+            "title": "대통령비서실 행정관"
+          },
+          {
+            "title": "문화재청 문화재정책국장"
+          },
+          {
+            "title": "유엔(UN) 한국대표부 외교관"
+          },
+          {
+            "title": "KOICA 베트남 자문관"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33952,6 +36988,26 @@
         "sourceId": "local-chungnam-04-portrait-source",
         "credit": "아산시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1968-06-15",
+        "birthPlace": "충청남도 아산시 배방읍 월천리",
+        "education": [
+          "경희대학교 정치외교학 학사",
+          "미국 센트럴미시간대학교 공공행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "충청남도청 복지보건국장·정책기획관"
+          },
+          {
+            "title": "아산시 부시장"
+          },
+          {
+            "title": "민선 7기 아산시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33964,6 +37020,27 @@
         "sourceId": "local-chungnam-05-portrait-source",
         "credit": "서산시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1957-01-15",
+        "birthPlace": "충청남도 서산시 해미면 언암리",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "연세대학교 행정대학원 행정학 석사",
+          "숭실대학교 대학원 IT정책경영학 박사"
+        ],
+        "career": [
+          {
+            "title": "행정안전부 상훈담당관"
+          },
+          {
+            "title": "서산시 부시장"
+          },
+          {
+            "title": "민선 5·6·8기 서산시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -33976,7 +37053,30 @@
         "credit": "논산시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.nonsan.go.kr/mayor/html/sub01/0101.html"
+      "profileUrl": "https://www.nonsan.go.kr/mayor/html/sub01/0101.html",
+      "bio": {
+        "bornOn": "1960-05-02",
+        "birthPlace": "충청남도 논산시 광석면",
+        "education": [
+          "한국방송통신대학교 법학 학사",
+          "건국대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "국회의원 입법보좌관"
+          },
+          {
+            "title": "새누리당 수석부대변인"
+          },
+          {
+            "title": "주택관리공단 사장"
+          },
+          {
+            "title": "민선 8기 논산시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungnam-07-head-holder",
@@ -33988,6 +37088,33 @@
         "sourceId": "local-chungnam-07-portrait-source",
         "credit": "계룡시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1957-02-12",
+        "birthPlace": "강원특별자치도 횡성군",
+        "education": [
+          "육군3사관학교 학사",
+          "건양대학교 사회복지학 석사",
+          "배재대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "육군 대령 예편",
+            "to": "2008-06"
+          },
+          {
+            "title": "아시아나항공 비상계획관(항공보안팀장)",
+            "from": "2008-11",
+            "to": "2012-02"
+          },
+          {
+            "title": "배재대학교 대외협력교수"
+          },
+          {
+            "title": "민선 8기 계룡시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34000,6 +37127,26 @@
         "sourceId": "local-chungnam-08-portrait-source",
         "credit": "당진시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1974-11-25",
+        "birthPlace": "충청남도 당진시",
+        "education": [
+          "한일장신대학교 인문사회과학부 학사",
+          "한양대학교 공공정책대학원 지방자치학 석사"
+        ],
+        "career": [
+          {
+            "title": "당진신문 대표이사"
+          },
+          {
+            "title": "제2·3대 당진시의회 의원"
+          },
+          {
+            "title": "제3대 당진시의회 전반기 의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34012,7 +37159,31 @@
         "credit": "금산군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.geumsan.go.kr/kr/"
+      "profileUrl": "https://www.geumsan.go.kr/kr/",
+      "bio": {
+        "bornOn": "1964-08-10",
+        "birthPlace": "충청남도 금산군 남이면 건천리",
+        "education": [
+          "한국방송통신대학교 농학 학사",
+          "충남대학교 행정대학원 행정학 석사",
+          "건국대학교 대학원 농학 박사"
+        ],
+        "career": [
+          {
+            "title": "웅지농산 대표"
+          },
+          {
+            "title": "금산군 농민단체협의회 회장"
+          },
+          {
+            "title": "건국대학교 농축대학원 겸임교수"
+          },
+          {
+            "title": "민선 7기 금산군수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungnam-10-head-holder",
@@ -34024,7 +37195,30 @@
         "credit": "부여군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.buyeo.go.kr/gunsu/sub01_02.do"
+      "profileUrl": "https://www.buyeo.go.kr/gunsu/sub01_02.do",
+      "bio": {
+        "bornOn": "1961-03-24",
+        "birthPlace": "충청남도 부여군",
+        "education": [
+          "단국대학교 행정학 학사",
+          "동국대학교 대학원 정치학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "국회의원 보좌관"
+          },
+          {
+            "title": "대통령직속 지역발전위원"
+          },
+          {
+            "title": "민선 5·6기 부여군수"
+          },
+          {
+            "title": "한국중부발전 상임감사위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungnam-11-head-holder",
@@ -34036,7 +37230,28 @@
         "credit": "서천군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.seocheon.go.kr/gunsu/sub01_01.do"
+      "profileUrl": "https://www.seocheon.go.kr/gunsu/sub01_01.do",
+      "bio": {
+        "bornOn": "1962-02-27",
+        "birthPlace": "충청남도 서천군 비인면",
+        "education": [
+          "공주사범대학 역사교육학 학사",
+          "공주대학교 교육대학원 교육학 석사",
+          "공주대학교 대학원 교육학 박사"
+        ],
+        "career": [
+          {
+            "title": "서천고등학교·서천여자고등학교 역사교사"
+          },
+          {
+            "title": "공주대학교 사범대학 역사교육과 객원교수"
+          },
+          {
+            "title": "국무총리실 자문위원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungnam-12-head-holder",
@@ -34048,6 +37263,28 @@
         "sourceId": "local-chungnam-12-portrait-source",
         "credit": "청양군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1963-01-01",
+        "birthPlace": "충청남도 청양군",
+        "education": [
+          "충남대학교 자연과학대학 화학 학사",
+          "공주대학교 대학원 경영학 석사"
+        ],
+        "career": [
+          {
+            "title": "제9·10대 충청남도의회 의원",
+            "from": "2010-07",
+            "to": "2018-06"
+          },
+          {
+            "title": "충청남도 정무수석보좌관"
+          },
+          {
+            "title": "호서대학교 부총장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34060,7 +37297,27 @@
         "credit": "홍성군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.hongseong.go.kr/mayor/sub01_02.do"
+      "profileUrl": "https://www.hongseong.go.kr/mayor/sub01_02.do",
+      "bio": {
+        "bornOn": "1968-02-19",
+        "birthPlace": "충청남도 홍성군",
+        "education": [
+          "서울대학교 농과대학 농업경제학 학사",
+          "공주대학교 문화유산대학원 문화유산학 석사"
+        ],
+        "career": [
+          {
+            "title": "충청남도청 문화체육관광국장·해양수산국장·기획조정실장"
+          },
+          {
+            "title": "행정안전부 공기업정책과장"
+          },
+          {
+            "title": "충청남도 행정부지사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-chungnam-14-head-holder",
@@ -34072,6 +37329,29 @@
         "sourceId": "local-chungnam-14-portrait-source",
         "credit": "예산군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1969-05-10",
+        "birthPlace": "충청남도 예산군 예산읍",
+        "education": [
+          "충남대학교 축산학 학사",
+          "공주대학교 산업과학대학원 농학 석사(축산학 전공)"
+        ],
+        "career": [
+          {
+            "title": "국회의원 비서관"
+          },
+          {
+            "title": "홍문표 국회의원 보좌관"
+          },
+          {
+            "title": "국민의힘 충남도당 전략기획위원장"
+          },
+          {
+            "title": "민선 8기 예산군수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34084,7 +37364,27 @@
         "credit": "태안군청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.taean.go.kr/mayor.do"
+      "profileUrl": "https://www.taean.go.kr/mayor.do",
+      "bio": {
+        "bornOn": "1968",
+        "birthPlace": "충청남도 태안군 소원면",
+        "education": [
+          "아주대학교 경영학 학사",
+          "고려대학교 정책대학원 경제학 석사"
+        ],
+        "career": [
+          {
+            "title": "성일종 국회의원 보좌관"
+          },
+          {
+            "title": "태안군 사회복지협의회장"
+          },
+          {
+            "title": "제12대 충청남도의회 의원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-01-head-holder",
@@ -34096,17 +37396,52 @@
         "credit": "전주시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.jeonju.go.kr/mayor/index.9is?contentUid=9be517a79eb4c533019f0119989a18ce"
+      "profileUrl": "https://www.jeonju.go.kr/mayor/index.9is?contentUid=9be517a79eb4c533019f0119989a18ce",
+      "bio": {
+        "bornOn": "1968-09-30",
+        "birthPlace": "전북특별자치도 익산시",
+        "education": [
+          "전북대학교 상과대학 무역학 학사",
+          "전북대학교 일반대학원 행정학 석사",
+          "전북대학교 일반대학원 행정학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "제6·7·8·9대 전주시의회 의원"
+          },
+          {
+            "title": "제9대 전주시의회 의장"
+          },
+          {
+            "title": "제11·12대 전라북도경제통상진흥원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-02-head-holder",
       "name": "김재준",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1971-10-12",
+        "birthPlace": "전북특별자치도 군산시",
+        "education": [
+          "전북대학교 상과대학 경제학 학사",
+          "전북대학교 대학원 경제학 석사"
+        ],
         "career": [
           {
-            "title": "군산시장",
-            "from": "2026"
+            "title": "국회의원 보좌관"
+          },
+          {
+            "title": "대통령비서실 제1부속실 선임행정관"
+          },
+          {
+            "title": "대통령비서실 청와대 춘추관장"
+          },
+          {
+            "title": "국회의장 공보수석비서관"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34129,7 +37464,31 @@
         "credit": "익산시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.iksan.go.kr/chief"
+      "profileUrl": "https://www.iksan.go.kr/chief",
+      "bio": {
+        "bornOn": "1958-10-10",
+        "birthPlace": "전북특별자치도 익산시 망성면",
+        "education": [
+          "성균관대학교 행정학 학사",
+          "영국 리즈대학교 대학원 교통계획학 석사",
+          "광운대학교 대학원 부동산학 박사"
+        ],
+        "career": [
+          {
+            "title": "국토교통부 제2차관"
+          },
+          {
+            "title": "전라북도 정무부지사"
+          },
+          {
+            "title": "초대 국립항공박물관장"
+          },
+          {
+            "title": "전북개발공사 사장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-04-head-holder",
@@ -34141,7 +37500,30 @@
         "credit": "정읍시청",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.jeongeup.go.kr/index.jeongeup?menuCd=DOM_000000201002000000"
+      "profileUrl": "https://www.jeongeup.go.kr/index.jeongeup?menuCd=DOM_000000201002000000",
+      "bio": {
+        "bornOn": "1960-07-05",
+        "birthPlace": "전북특별자치도 정읍시",
+        "education": [
+          "전주대학교 공과대학 전기전자공학 학사",
+          "전주대학교 일반대학원 금융보험학 석사"
+        ],
+        "career": [
+          {
+            "title": "한국청년회의소 전북지구 회장"
+          },
+          {
+            "title": "제8·10대 전라북도의회 의원"
+          },
+          {
+            "title": "전라북도의회 농산업경제위원장"
+          },
+          {
+            "title": "민선 8기 정읍시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-05-head-holder",
@@ -34153,7 +37535,31 @@
         "credit": "연합뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.yna.co.kr/view/AKR20260701138900055"
+      "profileUrl": "https://www.yna.co.kr/view/AKR20260701138900055",
+      "bio": {
+        "bornOn": "1963-02-20",
+        "birthPlace": "전북특별자치도 남원시 송동면",
+        "education": [
+          "연세대학교 경제학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "가천대학교 대학원 경영학 박사"
+        ],
+        "career": [
+          {
+            "title": "기획재정부 공공정책국장·경제예산심의관·재정관리관"
+          },
+          {
+            "title": "제4대 새만금개발청장"
+          },
+          {
+            "title": "전북특별자치도 감사위원회 위원장"
+          },
+          {
+            "title": "전북대학교 교수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-06-head-holder",
@@ -34165,7 +37571,30 @@
         "credit": "김제시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.gimje.go.kr/mayor/index.gimje?menuCd=DOM_000000201001000000"
+      "profileUrl": "https://www.gimje.go.kr/mayor/index.gimje?menuCd=DOM_000000201001000000",
+      "bio": {
+        "bornOn": "1964-07-10",
+        "birthPlace": "전북특별자치도 김제시 입석동",
+        "education": [
+          "벽성대학 토목환경학 전문학사",
+          "전북대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "대경건설 대표이사"
+          },
+          {
+            "title": "제5·6·7대 김제시의회 의원"
+          },
+          {
+            "title": "제7대 김제시의회 전반기 의장"
+          },
+          {
+            "title": "민선 8기 김제시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-07-head-holder",
@@ -34183,6 +37612,30 @@
           35,
           30
         ]
+      },
+      "bio": {
+        "bornOn": "1953-10-23",
+        "birthPlace": "전북특별자치도 완주군 비봉면",
+        "education": [
+          "우석대학교 행정학 학사",
+          "전북대학교 경영대학원 경영학 석사",
+          "전주대학교 일반대학원 경영학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "기업은행 노동조합 위원장"
+          },
+          {
+            "title": "기업은행 부행장"
+          },
+          {
+            "title": "더불어민주당 정책위원회 부의장"
+          },
+          {
+            "title": "민선 8기 완주군수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34195,7 +37648,29 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.pressian.com/pages/articles/2026010110165794514"
+      "profileUrl": "https://www.pressian.com/pages/articles/2026010110165794514",
+      "bio": {
+        "bornOn": "1961-04-12",
+        "birthPlace": "전북특별자치도 진안군 진안읍",
+        "education": [
+          "군산실업전문대학 관광과 전문학사"
+        ],
+        "career": [
+          {
+            "title": "진안군수 비서실장"
+          },
+          {
+            "title": "진안군청 문화관광과장"
+          },
+          {
+            "title": "진안읍장"
+          },
+          {
+            "title": "진안군청 행정복지국장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-09-head-holder",
@@ -34207,7 +37682,30 @@
         "credit": "무주군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.muju.go.kr/mayor/index.9is?contentUid=ff8080816ff4c97a01705347adba6bbc"
+      "profileUrl": "https://www.muju.go.kr/mayor/index.9is?contentUid=ff8080816ff4c97a01705347adba6bbc",
+      "bio": {
+        "bornOn": "1956-05-15",
+        "birthPlace": "전북특별자치도 무주군 무풍면",
+        "education": [
+          "전주기전대학 사회복지상담과 전문학사"
+        ],
+        "career": [
+          {
+            "title": "무풍농업협동조합 조합장",
+            "from": "1994-01",
+            "to": "1997-09"
+          },
+          {
+            "title": "구천동농업협동조합 조합장",
+            "from": "1997-09",
+            "to": "2013-12"
+          },
+          {
+            "title": "민선 7·8기 무주군수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-10-head-holder",
@@ -34219,17 +37717,50 @@
         "credit": "장수군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.jangsu.go.kr/mayor/index.jangsu?menuCd=DOM_000000302002000000"
+      "profileUrl": "https://www.jangsu.go.kr/mayor/index.jangsu?menuCd=DOM_000000302002000000",
+      "bio": {
+        "bornOn": "1967-02-01",
+        "birthPlace": "전북특별자치도 장수군 천천면 장판리",
+        "education": [
+          "한국방송통신대학교 행정학 학사",
+          "전북대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "장수군청 재무과장"
+          },
+          {
+            "title": "전라북도청 대외경제협력팀장"
+          },
+          {
+            "title": "전주시청 맑은물사업본부장"
+          },
+          {
+            "title": "민선 8기 장수군수"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-11-head-holder",
       "name": "한득수",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1963",
+        "birthPlace": "전북특별자치도 임실군 임실읍",
+        "education": [
+          "벽성대학교 사회복지경영과 전문학사"
+        ],
         "career": [
           {
-            "title": "임실군수",
-            "from": "2026"
+            "title": "임실축산업협동조합 조합장(재선)"
+          },
+          {
+            "title": "더불어민주당 전국농어민위원회 부위원장"
+          },
+          {
+            "title": "더불어민주당 중앙당 정책위원회 부의장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34258,6 +37789,33 @@
           32,
           52
         ]
+      },
+      "bio": {
+        "bornOn": "1971-08-08",
+        "birthPlace": "전북특별자치도 순창군 쌍치면 방산리",
+        "education": [
+          "전북과학대학교 사회복지과 전문학사",
+          "전주대학교 경영학부 경영학 학사"
+        ],
+        "career": [
+          {
+            "title": "제5·6대 순창군의회 의원",
+            "from": "2006-07",
+            "to": "2014-05"
+          },
+          {
+            "title": "제6대 순창군의회 후반기 의장",
+            "from": "2012-07",
+            "to": "2014-05"
+          },
+          {
+            "title": "제10·11대 전라북도의회 의원"
+          },
+          {
+            "title": "제11대 전라북도의회 후반기 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34270,17 +37828,56 @@
         "credit": "고창군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.gochang.go.kr/chief/index.gochang?menuCd=DOM_000000506001000000"
+      "profileUrl": "https://www.gochang.go.kr/chief/index.gochang?menuCd=DOM_000000506001000000",
+      "bio": {
+        "bornOn": "1963-02-12",
+        "birthPlace": "전북특별자치도 고창군 무장면 목우리",
+        "education": [
+          "서울대학교 사범대학 영어교육학 학사",
+          "서울대학교 행정대학원 정책학 석사",
+          "영국 버밍엄대학교 대학원 개발행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "전라북도 행정부지사"
+          },
+          {
+            "title": "행정자치부 지방행정실장"
+          },
+          {
+            "title": "국가보훈처 차장"
+          },
+          {
+            "title": "제6대 사행산업통합감독위원회 위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-jeonbuk-14-head-holder",
       "name": "권익현",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1961-03-15",
+        "birthPlace": "전북특별자치도 부안군 백산면 오곡리",
+        "education": [
+          "전북대학교 인문과학대학 사학 학사",
+          "전북대학교 행정대학원 행정학 석사",
+          "전북대학교 대학원 행정학 박사과정 수료"
+        ],
         "career": [
           {
-            "title": "부안군수",
-            "from": "2026"
+            "title": "국회의원 보좌관"
+          },
+          {
+            "title": "제8·9대 전라북도의회 의원"
+          },
+          {
+            "title": "제9대 전라북도의회 민주당 원내대표"
+          },
+          {
+            "title": "민선 7·8기 부안군수"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34302,6 +37899,30 @@
         "sourceId": "local-gyeongbuk-01-portrait-source",
         "credit": "포항시청 홈페이지",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1969-02-28",
+        "birthPlace": "강원특별자치도 평창군",
+        "education": [
+          "위덕대학교 경영학 학사",
+          "위덕대학교 경영대학원 경영학 석사",
+          "경북대학교 정책정보대학원 정치학 석사"
+        ],
+        "career": [
+          {
+            "title": "포스코 근무(16년)"
+          },
+          {
+            "title": "동하이엔씨 대표이사"
+          },
+          {
+            "title": "제10·11·12대 경상북도의회 의원"
+          },
+          {
+            "title": "제12대 경상북도의회 전반기 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34314,6 +37935,30 @@
         "sourceId": "local-gyeongbuk-02-portrait-source",
         "credit": "경주시청 열린시장실",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1961-06-26",
+        "birthPlace": "경상북도 경주시 내남면 이조리",
+        "education": [
+          "성균관대학교 행정학 학사",
+          "미국 아이오와대학교 대학원 도시 및 지역계획학 석사",
+          "경북대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "주뉴욕총영사관 부총영사"
+          },
+          {
+            "title": "행정안전부 지방행정연수원장"
+          },
+          {
+            "title": "경상북도 행정부지사"
+          },
+          {
+            "title": "민선 7·8기 경주시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34326,17 +37971,57 @@
         "credit": "연합뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.yna.co.kr/amp/view/AKR20260121041900053"
+      "profileUrl": "https://www.yna.co.kr/amp/view/AKR20260121041900053",
+      "bio": {
+        "bornOn": "1958-11-10",
+        "birthPlace": "경상북도 김천시",
+        "education": [
+          "대한유도학교(현 용인대학교) 졸업",
+          "영남대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "김천시장 정무비서",
+            "from": "2001",
+            "to": "2006"
+          },
+          {
+            "title": "제5·6·7대 김천시의회 의원"
+          },
+          {
+            "title": "제6·7대 김천시의회 후반기 의장"
+          },
+          {
+            "title": "김천상무프로축구단 대표이사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-04-head-holder",
       "name": "권기창",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1962-08-19",
+        "birthPlace": "경상북도 안동시",
+        "education": [
+          "안동대학교 행정학 학사",
+          "대구대학교 사회개발대학원 지역개발학 석사",
+          "영남대학교 대학원 통계학 박사"
+        ],
         "career": [
           {
-            "title": "안동시장",
-            "from": "2026"
+            "title": "안동과학대학교 교수"
+          },
+          {
+            "title": "경북도립대학교 교수"
+          },
+          {
+            "title": "안동대학교 교수"
+          },
+          {
+            "title": "민선 8기 안동시장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34359,6 +38044,30 @@
         "sourceId": "local-gyeongbuk-05-portrait-source",
         "credit": "구미시청 열린시장실 인사말",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1969-03-11",
+        "birthPlace": "경상북도 구미시 형곡동",
+        "education": [
+          "경북대학교 경제학 학사",
+          "한국개발연구원 국제정책대학원 정책학 석사",
+          "미국 오하이오주립대학교 공공정책대학원 공공정책학 석사"
+        ],
+        "career": [
+          {
+            "title": "대통령비서실 행정관"
+          },
+          {
+            "title": "국토교통부 혁신도시발전추진단 지원국장"
+          },
+          {
+            "title": "경상북도청 기획조정실장"
+          },
+          {
+            "title": "민선 8기 구미시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34377,6 +38086,30 @@
           25,
           15
         ]
+      },
+      "bio": {
+        "bornOn": "1964-01-05",
+        "birthPlace": "경상북도 영주시",
+        "education": [
+          "동양대학교 경영학 학사",
+          "경북대학교 행정대학원 지방자치학 석사"
+        ],
+        "career": [
+          {
+            "title": "제5·6대 영주시의회 의원",
+            "from": "2006",
+            "to": "2014"
+          },
+          {
+            "title": "제10·11대 경상북도의회 의원",
+            "from": "2014",
+            "to": "2022"
+          },
+          {
+            "title": "경상북도의회 문화환경위원회 위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34389,7 +38122,30 @@
         "credit": "경북일보",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4091724"
+      "profileUrl": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4091724",
+      "bio": {
+        "bornOn": "1968-08-28",
+        "birthPlace": "경상북도 영천시 청통면",
+        "education": [
+          "영남대학교 경제학 학사",
+          "경북대학교 행정대학원 지방자치학 석사"
+        ],
+        "career": [
+          {
+            "title": "영천시 부시장"
+          },
+          {
+            "title": "포항시 부시장",
+            "from": "2021"
+          },
+          {
+            "title": "대구경북경제자유구역청 청장",
+            "from": "2023",
+            "to": "2025"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-08-head-holder",
@@ -34401,7 +38157,27 @@
         "credit": "상주시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.sangju.go.kr/chairman/main.tc"
+      "profileUrl": "https://www.sangju.go.kr/chairman/main.tc",
+      "bio": {
+        "bornOn": "1979-08-20",
+        "birthPlace": "경상북도 상주군",
+        "education": [
+          "국민대학교 언론정보학 학사",
+          "고려대학교 대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "정보통신정책연구원 연구원"
+          },
+          {
+            "title": "임이자 국회의원 보좌관"
+          },
+          {
+            "title": "국민의힘 중앙당 수석부대변인"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-09-head-holder",
@@ -34413,6 +38189,28 @@
         "sourceId": "local-gyeongbuk-09-portrait-source",
         "credit": "MBN",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1966-11-16",
+        "birthPlace": "경상북도 문경시 호계면 가도리",
+        "education": [
+          "건국대학교 행정학 학사",
+          "경북대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "경산시 부시장"
+          },
+          {
+            "title": "행정안전부 지역혁신정책관"
+          },
+          {
+            "title": "경상북도 행정부지사",
+            "from": "2022-10",
+            "to": "2025-12"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34425,7 +38223,26 @@
         "credit": "경북뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.kbnews.kr/news/197452/2026%EB%85%84-%EC%8B%A0%EB%85%84%EC%82%AC-%EC%A1%B0%ED%98%84%EC%9D%BC-%EA%B2%BD%EC%82%B0%EC%8B%9C%EC%9E%A5-%EC%8B%A0%EB%85%84%EC%82%AC"
+      "profileUrl": "https://www.kbnews.kr/news/197452/2026%EB%85%84-%EC%8B%A0%EB%85%84%EC%82%AC-%EC%A1%B0%ED%98%84%EC%9D%BC-%EA%B2%BD%EC%82%B0%EC%8B%9C%EC%9E%A5-%EC%8B%A0%EB%85%84%EC%82%AC",
+      "bio": {
+        "bornOn": "1965-07-22",
+        "birthPlace": "경상북도 경산시 압량읍",
+        "education": [
+          "계명대학교 생물학 학사",
+          "영남대학교 경영대학원 경영학 석사"
+        ],
+        "career": [
+          {
+            "title": "제10·11대 경상북도의회 의원",
+            "from": "2014",
+            "to": "2022"
+          },
+          {
+            "title": "경상북도의회 교육위원회 위원장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-11-head-holder",
@@ -34437,7 +38254,29 @@
         "credit": "의성군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.usc.go.kr/mayor/page.do?mnu_uid=647&"
+      "profileUrl": "https://www.usc.go.kr/mayor/page.do?mnu_uid=647&",
+      "bio": {
+        "bornOn": "1954-04-20",
+        "birthPlace": "경상북도 의성군 안계면",
+        "education": [
+          "대구사이버대학교 행정학 학사",
+          "대구대학교 산업행정대학원 부동산학 석사"
+        ],
+        "career": [
+          {
+            "title": "제7대 의성군의회 의원·의장",
+            "from": "2014",
+            "to": "2018"
+          },
+          {
+            "title": "법무사"
+          },
+          {
+            "title": "의성군·대구지방법원 공무원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-12-head-holder",
@@ -34449,7 +38288,26 @@
         "credit": "경북뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.kbnews.kr/news/159854/2025%EB%85%84-%EC%8B%A0%EB%85%84%EC%82%AC-%EC%9C%A4%EA%B2%BD%ED%9D%AC-%EC%B2%AD%EC%86%A1%EA%B5%B0%EC%88%98-%EC%8B%A0%EB%85%84%EC%82%AC"
+      "profileUrl": "https://www.kbnews.kr/news/159854/2025%EB%85%84-%EC%8B%A0%EB%85%84%EC%82%AC-%EC%9C%A4%EA%B2%BD%ED%9D%AC-%EC%B2%AD%EC%86%A1%EA%B5%B0%EC%88%98-%EC%8B%A0%EB%85%84%EC%82%AC",
+      "bio": {
+        "bornOn": "1959-08-23",
+        "birthPlace": "경상북도 청송군 부동면(현 주왕산면)",
+        "education": [
+          "위덕대학교 경영학 학사",
+          "위덕대학교 경영대학원 경영학 석사"
+        ],
+        "career": [
+          {
+            "title": "주식회사 청송동국 대표이사"
+          },
+          {
+            "title": "제7대 경상북도의회 의원(비례대표)",
+            "from": "2002",
+            "to": "2006"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-13-head-holder",
@@ -34461,7 +38319,25 @@
         "credit": "매일신문",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.imaeil.com/page/view/2022060112425457729"
+      "profileUrl": "https://www.imaeil.com/page/view/2022060112425457729",
+      "bio": {
+        "bornOn": "1960-05-02",
+        "birthPlace": "경상북도 영양군 청기면 토곡리",
+        "education": [
+          "독학학위제 행정학 학사"
+        ],
+        "career": [
+          {
+            "title": "경상북도청 신성장산업과장"
+          },
+          {
+            "title": "영양군 부군수",
+            "from": "2015",
+            "to": "2017"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-14-head-holder",
@@ -34473,7 +38349,29 @@
         "credit": "월간조선",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://monthly.chosun.com/news/articleView.html?idxno=72088"
+      "profileUrl": "https://monthly.chosun.com/news/articleView.html?idxno=72088",
+      "bio": {
+        "bornOn": "1969-10-15",
+        "birthPlace": "경상북도 영덕군 영덕읍",
+        "education": [
+          "홍익대학교 경영학 학사",
+          "경북대학교 정책정보대학원 정치학 석사"
+        ],
+        "career": [
+          {
+            "title": "제10·11대 경상북도의회 의원",
+            "from": "2014",
+            "to": "2021"
+          },
+          {
+            "title": "국회부의장 선임비서관"
+          },
+          {
+            "title": "한일건설 대표이사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-15-head-holder",
@@ -34485,17 +38383,42 @@
         "credit": "세명일보",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.smnews.co.kr/default/index_view_page.php?part_idx=12&idx=308624"
+      "profileUrl": "https://www.smnews.co.kr/default/index_view_page.php?part_idx=12&idx=308624",
+      "bio": {
+        "bornOn": "1957-01-20",
+        "birthPlace": "경상북도 청도군 이서면",
+        "education": [
+          "대구대학교 경영학 학사",
+          "영남대학교 행정대학원 사회복지학 석사"
+        ],
+        "career": [
+          {
+            "title": "제3·4·5대 청도군의회 의원·의장"
+          },
+          {
+            "title": "제9·10·11대 경상북도의회 의원",
+            "from": "2010",
+            "to": "2022"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-16-head-holder",
       "name": "정광호",
       "relatedSourceIds": [],
       "bio": {
+        "birthPlace": "경상북도 김천시",
         "career": [
           {
-            "title": "고령군수 권한대행",
-            "from": "2026"
+            "title": "경상북도청 바이오생명산업과장",
+            "from": "2022",
+            "to": "2026"
+          },
+          {
+            "title": "고령군 부군수",
+            "from": "2026-08"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34513,10 +38436,21 @@
       "name": "전화식",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1957-09-25",
+        "birthPlace": "경상북도 성주군 대가면",
+        "education": [
+          "영남대학교 지역사회개발학 학사",
+          "영남대학교 환경대학원 환경정책학 석사"
+        ],
         "career": [
           {
-            "title": "성주군수",
-            "from": "2026"
+            "title": "성주군 부군수"
+          },
+          {
+            "title": "경상북도청 문화관광체육국장"
+          },
+          {
+            "title": "경상북도환경연수원 원장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34539,17 +38473,49 @@
         "credit": "헤럴드경제",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://biz.heraldcorp.com/article/10763810"
+      "profileUrl": "https://biz.heraldcorp.com/article/10763810",
+      "bio": {
+        "bornOn": "1963-11-15",
+        "birthPlace": "경상북도 칠곡군 왜관읍",
+        "education": [
+          "서울대학교 국제경제학 학사",
+          "서울대학교 대학원 경제학 석사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "한양투자금융 근무",
+            "from": "1989"
+          },
+          {
+            "title": "TBC 대구방송 상무이사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-19-head-holder",
       "name": "안병윤",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1964-05-15",
+        "birthPlace": "경상북도 예천군 보문면",
+        "education": [
+          "연세대학교 행정학 학사",
+          "연세대학교 대학원 행정학 박사"
+        ],
         "career": [
           {
-            "title": "예천군수",
-            "from": "2026"
+            "title": "경상북도청 기획조정실장"
+          },
+          {
+            "title": "부산광역시 행정부시장",
+            "from": "2023-01",
+            "to": "2023-12"
+          },
+          {
+            "title": "경북도립대학교 총장·국립경국대학교 공공부총장",
+            "from": "2024"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34572,7 +38538,27 @@
         "credit": "봉화군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.bonghwa.go.kr/mayor/contents.do?mid=0102000000"
+      "profileUrl": "https://www.bonghwa.go.kr/mayor/contents.do?mid=0102000000",
+      "bio": {
+        "bornOn": "1967-04-01",
+        "birthPlace": "경상북도 봉화군",
+        "education": [
+          "한양대학교 법학 학사",
+          "연세대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "한국신용평가 선임연구원"
+          },
+          {
+            "title": "한국신용관리 대표이사"
+          },
+          {
+            "title": "파인팜 대표"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongbuk-21-head-holder",
@@ -34590,6 +38576,28 @@
           38,
           38
         ]
+      },
+      "bio": {
+        "bornOn": "1967",
+        "birthPlace": "경상북도 울진군 평해읍",
+        "education": [
+          "동국대학교 행정학 학사",
+          "동국대학교 사회과학대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "매일신문 기자·부장"
+          },
+          {
+            "title": "제9·10대 경상북도의회 의원",
+            "from": "2010",
+            "to": "2018"
+          },
+          {
+            "title": "동영장학재단 이사장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34602,7 +38610,26 @@
         "credit": "영남일보",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://m.yeongnam.com/view.php?key=20250913025215608"
+      "profileUrl": "https://m.yeongnam.com/view.php?key=20250913025215608",
+      "bio": {
+        "bornOn": "1960-03-13",
+        "birthPlace": "경상북도 울릉군",
+        "education": [
+          "성균관대학교 행정학 학사",
+          "국민대학교 대학원 정치학 석사",
+          "한남대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "합동참모본부 행정관리과장"
+          },
+          {
+            "title": "육군본부 인사행정처장(준장)",
+            "to": "2014"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-01-head-holder",
@@ -34614,6 +38641,31 @@
         "sourceId": "local-gyeongnam-01-portrait-source",
         "credit": "창원시청 소통시장실 프로필",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1960-06-04",
+        "birthPlace": "경상남도 창원군 상남면 사파동",
+        "education": [
+          "창원대학교 행정학 학사",
+          "중앙대학교 대학원 행정학 석사",
+          "창원대학교 대학원 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "제7·8대 경상남도의회 의원",
+            "from": "2002",
+            "to": "2007"
+          },
+          {
+            "title": "제19·21대 국회의원"
+          },
+          {
+            "title": "한국남동발전 사장",
+            "from": "2024-11",
+            "to": "2026-02"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34626,7 +38678,28 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.pressian.com/pages/articles/2026121516383087015"
+      "profileUrl": "https://www.pressian.com/pages/articles/2026121516383087015",
+      "bio": {
+        "bornOn": "1964-09-25",
+        "birthPlace": "경상남도 진주시",
+        "education": [
+          "서울대학교 불어불문학 학사",
+          "서울대학교 행정대학원 행정학 석사",
+          "파리제12대학교 대학원 도시행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "행정안전부 지방세정책과장"
+          },
+          {
+            "title": "경상남도청 미래산업본부장"
+          },
+          {
+            "title": "경상남도 서부부지사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-03-head-holder",
@@ -34638,7 +38711,22 @@
         "credit": "통영시",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.tongyeong.go.kr/main.web"
+      "profileUrl": "https://www.tongyeong.go.kr/main.web",
+      "bio": {
+        "bornOn": "1964-08-10",
+        "birthPlace": "경상남도 통영군 사량면",
+        "education": [
+          "동아대학교 토목공학 학사",
+          "고려대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제7·8·9대 경상남도의회 의원",
+            "from": "2004"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-04-head-holder",
@@ -34650,6 +38738,25 @@
         "sourceId": "local-gyeongnam-04-portrait-source",
         "credit": "사천시청 홈페이지",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1958-04-24",
+        "birthPlace": "경상남도 사천군",
+        "education": [
+          "진주산업대학교 미생물공학 학사",
+          "경상국립대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "제7·8·9·10대 경상남도의회 의원",
+            "from": "2002",
+            "to": "2018"
+          },
+          {
+            "title": "제10대 경상남도의회 의장(후반기)"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34662,6 +38769,31 @@
         "sourceId": "local-gyeongnam-05-portrait-source",
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1963-11-15",
+        "birthPlace": "경상남도 김해군 생림면",
+        "education": [
+          "부산대학교 경제학 학사"
+        ],
+        "career": [
+          {
+            "title": "대통령비서실 경제정책행정관",
+            "from": "2004-06",
+            "to": "2007-06"
+          },
+          {
+            "title": "주식회사 휴롬 사장",
+            "from": "2012-05",
+            "to": "2018-01"
+          },
+          {
+            "title": "BNK경제연구원 원장",
+            "from": "2021-01",
+            "to": "2023-01"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34674,7 +38806,26 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://m.pressian.com/m/pages/articles/2026120316052350405"
+      "profileUrl": "https://m.pressian.com/m/pages/articles/2026120316052350405",
+      "bio": {
+        "bornOn": "1961-02-12",
+        "birthPlace": "경상남도 밀양시 초동면",
+        "education": [
+          "부산대학교 법학 학사"
+        ],
+        "career": [
+          {
+            "title": "검사(서울서부지방검찰청·창원지방검찰청 밀양지청·대구지방검찰청)"
+          },
+          {
+            "title": "한국수자원공사 상임감사"
+          },
+          {
+            "title": "변호사"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-07-head-holder",
@@ -34686,7 +38837,27 @@
         "credit": "노컷뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://nocutnews.co.kr/news/6450390"
+      "profileUrl": "https://nocutnews.co.kr/news/6450390",
+      "bio": {
+        "bornOn": "1966-04-02",
+        "birthPlace": "경상남도 거제군 일운면 지세포리",
+        "education": [
+          "서울대학교 체육교육학 학사",
+          "연세대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "월간거제 편집장"
+          },
+          {
+            "title": "더불어민주당 거제시지역위원회 위원장"
+          },
+          {
+            "title": "더불어민주당 중앙당 정책위원회 부의장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-08-head-holder",
@@ -34697,6 +38868,26 @@
         "sourceId": "local-gyeongnam-08-portrait-source",
         "credit": "양산시청 홈페이지",
         "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1955-09-01",
+        "birthPlace": "경상남도 양산군 양산면 북정동",
+        "education": [
+          "동국대학교 무역학 학사",
+          "부산대학교 국제전문대학원 국제학 석사"
+        ],
+        "career": [
+          {
+            "title": "한독이엔지 회장",
+            "from": "1992"
+          },
+          {
+            "title": "양산시의회 의원·부의장",
+            "from": "2002",
+            "to": "2010"
+          }
+        ],
+        "source": "basic-local-heads-2026"
       }
     },
     {
@@ -34705,10 +38896,21 @@
       "relatedSourceIds": [],
       "profileUrl": "https://www.nocutnews.co.kr/news/5814158",
       "bio": {
+        "bornOn": "1966-03-07",
+        "birthPlace": "경상남도 의령군 화정면",
+        "education": [
+          "경상대학교 회계학 학사",
+          "경남대학교 대학원 경영학 박사"
+        ],
         "career": [
           {
-            "title": "의령군수",
-            "from": "2026"
+            "title": "국회의원 입법보좌관"
+          },
+          {
+            "title": "경상남도청 정책단장"
+          },
+          {
+            "title": "경상남도청 정무조정실장"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34730,7 +38932,28 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.pressian.com/pages/articles/2026051502503679234"
+      "profileUrl": "https://www.pressian.com/pages/articles/2026051502503679234",
+      "bio": {
+        "bornOn": "1969-03-10",
+        "birthPlace": "경상남도 함안군",
+        "education": [
+          "경상대학교 원예학 학사",
+          "부산대학교 행정대학원 석사",
+          "인제대학교 대학원 행정학 박사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "함양군 부군수"
+          },
+          {
+            "title": "경상남도청 문화관광체육국장"
+          },
+          {
+            "title": "진주시 부시장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-11-head-holder",
@@ -34742,17 +38965,50 @@
         "credit": "파이낸셜뉴스",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.fnnews.com/news/202607011406477064"
+      "profileUrl": "https://www.fnnews.com/news/202607011406477064",
+      "bio": {
+        "bornOn": "1958-06-14",
+        "birthPlace": "경상남도 창녕군",
+        "education": [
+          "경남대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "우포늪관리사업소장"
+          },
+          {
+            "title": "창녕읍장",
+            "to": "2017"
+          },
+          {
+            "title": "제11·12대 경상남도의회 의원",
+            "from": "2018",
+            "to": "2023"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-12-head-holder",
       "name": "하학열",
       "relatedSourceIds": [],
       "bio": {
+        "bornOn": "1958-07-29",
+        "birthPlace": "경상남도 고성군",
+        "education": [
+          "중앙대학교 전기공학 학사"
+        ],
         "career": [
           {
-            "title": "고성군수",
-            "from": "2026"
+            "title": "제4·5대 고성군의회 의원·의장",
+            "from": "2002",
+            "to": "2010"
+          },
+          {
+            "title": "제9대 경상남도의회 의원",
+            "from": "2010",
+            "to": "2014"
           }
         ],
         "source": "basic-local-heads-2026"
@@ -34775,7 +39031,28 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://m.pressian.com/pages/articles/2026101216324300355"
+      "profileUrl": "https://m.pressian.com/pages/articles/2026101216324300355",
+      "bio": {
+        "bornOn": "1966-03-01",
+        "birthPlace": "경상남도 남해군 상주면",
+        "education": [
+          "경상대학교 경영학 학사"
+        ],
+        "career": [
+          {
+            "title": "남해신문 논설위원"
+          },
+          {
+            "title": "고운재한옥펜션 대표"
+          },
+          {
+            "title": "제10·11·12대 경상남도의회 의원",
+            "from": "2017",
+            "to": "2026"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-14-head-holder",
@@ -34787,7 +39064,28 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.pressian.com/pages/articles/2026121510070980966"
+      "profileUrl": "https://www.pressian.com/pages/articles/2026121510070980966",
+      "bio": {
+        "bornOn": "1969-02-05",
+        "birthPlace": "경상남도 하동군",
+        "education": [
+          "고려대학교 신문방송학 학사"
+        ],
+        "career": [
+          {
+            "title": "KBS 기자"
+          },
+          {
+            "title": "KBS 창원방송총국 보도국장"
+          },
+          {
+            "title": "경상남도청 대외협력특별보좌관",
+            "from": "2024",
+            "to": "2025"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-15-head-holder",
@@ -34799,7 +39097,29 @@
         "credit": "위클리오늘",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.weeklytoday.com/news/articleView.html?idxno=804150"
+      "profileUrl": "https://www.weeklytoday.com/news/articleView.html?idxno=804150",
+      "bio": {
+        "bornOn": "1967-01-03",
+        "birthPlace": "경상남도 산청군 삼장면",
+        "education": [
+          "고려대학교 수학교육학 학사",
+          "하와이퍼시픽대학교 대학원 경영학 석사",
+          "KDI 국제정책대학원 정책학 석사"
+        ],
+        "career": [
+          {
+            "title": "합천군 부군수"
+          },
+          {
+            "title": "경상남도청 산업통상국장"
+          },
+          {
+            "title": "경상남도 균형발전본부장",
+            "to": "2025"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-16-head-holder",
@@ -34811,7 +39131,29 @@
         "credit": "함양군",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://www.hygn.go.kr/main.web"
+      "profileUrl": "https://www.hygn.go.kr/main.web",
+      "bio": {
+        "bornOn": "1965-03-08",
+        "birthPlace": "경상남도 함양군 수동면",
+        "education": [
+          "진주산업대학교 공학 학사",
+          "진주산업대학교 산업대학원 건축공학 석사"
+        ],
+        "career": [
+          {
+            "title": "진병영 건축사사무소 대표"
+          },
+          {
+            "title": "경남과학기술대학교 겸임교수"
+          },
+          {
+            "title": "제10대 경상남도의회 의원",
+            "from": "2014",
+            "to": "2018"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-17-head-holder",
@@ -34823,7 +39165,27 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://m.pressian.com/m/pages/articles/2026100815033259847"
+      "profileUrl": "https://m.pressian.com/m/pages/articles/2026100815033259847",
+      "bio": {
+        "bornOn": "1958-11-27",
+        "birthPlace": "경상남도 거창군 거창읍 대동리",
+        "education": [
+          "경일대학교 토목공학 학사",
+          "경상대학교 산업대학원 공학 석사",
+          "창원대학교 대학원 공학 박사"
+        ],
+        "career": [
+          {
+            "title": "경상남도청 도시계획과장",
+            "from": "2009-07",
+            "to": "2010-01"
+          },
+          {
+            "title": "전국농어촌군수협의회 회장"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "local-gyeongnam-18-head-holder",
@@ -34835,7 +39197,25 @@
         "credit": "프레시안",
         "rights": "출처 표시 · 언론/기관 제공 사진"
       },
-      "profileUrl": "https://m.pressian.com/m/pages/articles/2026120816391034679"
+      "profileUrl": "https://m.pressian.com/m/pages/articles/2026120816391034679",
+      "bio": {
+        "bornOn": "1964-09-03",
+        "birthPlace": "경상남도 합천군 쌍책면 다라리",
+        "education": [
+          "고려대학교 세종캠퍼스 영어영문학 학사"
+        ],
+        "career": [
+          {
+            "title": "제3대 합천군의회 의원",
+            "from": "1998",
+            "to": "2002"
+          },
+          {
+            "title": "제8·11대 경상남도의회 의원"
+          }
+        ],
+        "source": "basic-local-heads-2026"
+      }
     },
     {
       "id": "edu-seoul-superintendent-holder",
