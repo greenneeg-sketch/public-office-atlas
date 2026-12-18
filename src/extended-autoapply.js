@@ -1,11 +1,11 @@
-// 기초자치단체장·교육감·법원장·정당 지도부 변동의 자동 반영 판정.
+// 기초자치단체장·교육감·법원장·시도의회 의장·정당 지도부 변동의 자동 반영 판정.
 // 기존 장관급 자동 반영과 같은 엄격함: 확정 표현 + 서로 다른 매체 2곳 이상,
 // 직책(지역 포함)이 정확히 일치할 때만 반영하고, 애매하면 반영하지 않는다
 // (애매한 건은 인사 검토 이슈가 잡는다).
 import { outletOf } from './appointment-autoapply.js';
 
 const NOT_YET = ['사의', '검토', '전망', '예정', '촉구', '요구', '후보', '출마', '경선', '가능성', '논란', '반대', '철회'];
-const NAME_STOP = new Set(['대통령', '시장', '군수', '구청장', '교육감', '법원장', '당대표', '원내대표', '후보', '신임', '후임', '전임', '현직', '차기', '권한대행', '직무대행', '부시장', '부군수', '부구청장', '선거', '보궐선거', '당선', '취임', '선출', '보임', '임명', '사임', '사퇴', '정기인사', '인사', '발표', '확정', '최종', '유력', '거론', '물망', '압축', '검토', '추진', '논란', '반대', '찬성', '여당', '야당', '국회', '정부', '대법원', '법원', '정당', '지도부', '최고위원', '사무총장', '정책위의장', '비상대책위원장', '위원장', '대표', '의원', '총리', '장관', '청장', '원장', '본부장', '실장', '국장', '과장', '팀장', '소장', '처장', '차장', '부장', '단장', '센터장', '지사', '도지사', '특별시장', '광역시장', '자치시장', '통합특별시장', '맡아', '맡는', '맡게', '지정', '수행', '대행', '체제', '전환', '돌입']);
+const NAME_STOP = new Set(['대통령', '시장', '군수', '구청장', '교육감', '법원장', '의장', '시의회', '도의회', '당대표', '원내대표', '후보', '신임', '후임', '전임', '현직', '차기', '권한대행', '직무대행', '부시장', '부군수', '부구청장', '선거', '보궐선거', '당선', '취임', '선출', '보임', '임명', '사임', '사퇴', '정기인사', '인사', '발표', '확정', '최종', '유력', '거론', '물망', '압축', '검토', '추진', '논란', '반대', '찬성', '여당', '야당', '국회', '정부', '대법원', '법원', '정당', '지도부', '최고위원', '사무총장', '정책위의장', '비상대책위원장', '위원장', '대표', '의원', '총리', '장관', '청장', '원장', '본부장', '실장', '국장', '과장', '팀장', '소장', '처장', '차장', '부장', '단장', '센터장', '지사', '도지사', '특별시장', '광역시장', '자치시장', '통합특별시장', '맡아', '맡는', '맡게', '지정', '수행', '대행', '체제', '전환', '돌입']);
 
 const kstDate = date => new Date(date.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 const shiftDay = (iso, days) => {
@@ -16,8 +16,7 @@ const shiftDay = (iso, days) => {
 const cleanTitle = title => title.replace(/\s+-\s+[^-]+$/, '').trim();
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// 자동 반영 대상 직책: 기초자치단체장, 법원장(대법원장 제외), 시도교육감.
-// 교육감 직책이 catalog에 들어오면 자동으로 대상에 포함된다.
+// 자동 반영 대상 직책: 기초자치단체장, 법원장(대법원장 제외), 시도교육감, 시도의회 의장.
 export function officeTargets(catalog) {
   const targets = [];
   for (const office of catalog.offices) {
@@ -25,17 +24,18 @@ export function officeTargets(catalog) {
     const isLocalHead = aliases.includes('기초자치단체장');
     const isCourtChief = /법원장$/.test(office.title) && office.title !== '대법원장';
     const isSuperintendent = /교육감$/.test(office.title);
-    if (!isLocalHead && !isCourtChief && !isSuperintendent) continue;
+    const isCouncilChair = /의회 의장$/.test(office.title);
+    if (!isLocalHead && !isCourtChief && !isSuperintendent && !isCouncilChair) continue;
     const term = catalog.terms.find(t => t.officeId === office.id && !t.endsOn);
     const holder = term ? catalog.people.find(p => p.id === term.personId) : null;
     // 제목에서 쓸 수 있는 직책 표기: 정식 명칭 + 지역이 붙은 별칭만
     // ('군수'·'지방법원장' 같은 일반 명칭은 지역 혼동 위험이라 제외)
     const keywords = [office.title, ...aliases.filter(a =>
-      a.length > 3 && /(시장|군수|구청장|법원장|지법장|교육감)$/.test(a))];
+      a.length > 3 && /(시장|군수|구청장|법원장|지법장|교육감|의회 의장)$/.test(a))];
     targets.push({
       officeId: office.id, title: office.title, keywords: [...new Set(keywords)],
       holderName: holder?.name ?? null, vacant: Boolean(office.vacant) || !term,
-      kind: isLocalHead ? 'local-head' : isCourtChief ? 'court-chief' : 'superintendent'
+      kind: isLocalHead ? 'local-head' : isCourtChief ? 'court-chief' : isCouncilChair ? 'council-chair' : 'superintendent'
     });
   }
   return targets;

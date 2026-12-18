@@ -150,3 +150,18 @@ test('정당 지도부 경선·후보 단계는 반영하지 않는다', () => {
   ], assembly);
   assert.equal(found.length, 0);
 });
+
+test('시도의회 의장 선출을 자동 반영 대상으로 잡는다', () => {
+  const cat = catalog();
+  cat.offices.push({ id: 'council-seoul-chair', organizationId: 'council-seoul', title: '서울특별시의회 의장', aliases: ['시도의회 의장', '서울특별시의회 의장', '서울시의회 의장'] });
+  cat.people.push({ id: 'council-seoul-chair-holder', name: '임만균' });
+  cat.terms.push({ officeId: 'council-seoul-chair', personId: 'council-seoul-chair-holder', startsOn: '2026-07-07', endsOn: null });
+  const targets = officeTargets(cat);
+  assert.ok(targets.some(t => t.officeId === 'council-seoul-chair' && t.kind === 'council-chair'));
+  const found = detectSuccessors([
+    art('서울시의회 의장에 홍길동 선출 - 연합뉴스'),
+    art('홍길동, 서울특별시의회 의장 선출 - 뉴시스')
+  ], targets);
+  assert.equal(found.length, 1);
+  assert.equal(found[0].name, '홍길동');
+});

@@ -79,7 +79,7 @@ if (applied.length && !dryRun) {
   await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
   await writeFile('data/appointment-watchlist.json', JSON.stringify(watchlist, null, 2) + '\n');
 }
-// 2) 확장 범위: 기초자치단체장·교육감·법원장·정당 지도부 변동 자동 반영.
+// 2) 확장 범위: 기초자치단체장·교육감·법원장·시도의회 의장·정당 지도부 변동 자동 반영.
 // 확정(매체 2곳 이상, 직책+지역 정확 일치)일 때만 반영하고 애매하면 건너뛴다.
 const extended = [];
 try {
@@ -87,7 +87,7 @@ try {
   for (const q of ['시장 사임', '군수 사임', '구청장 사임', '기초자치단체장 별세', '시장 직무정지',
     '보궐선거 시장 당선', '보궐선거 군수 당선', '교육감 사임', '교육감 취임', '교육감 당선',
     '지방법원장 보임', '고등법원장 보임', '법원장 취임', '당대표 선출', '원내대표 선출',
-    '시장 권한대행', '군수 권한대행']) {
+    '시장 권한대행', '군수 권한대행', '시의회 의장 선출', '도의회 의장 선출', '시의회 의장 사임', '도의회 의장 사임']) {
     broad.push(...await articlesFor({ name: '', keywords: [q] }).catch(() => []));
   }
   const targets = officeTargets(catalog);

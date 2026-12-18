@@ -5071,6 +5071,177 @@
         "제주특별자치도교육청",
         "제주특별자치도교육청"
       ]
+    },
+    {
+      "id": "local-council-chairs",
+      "country": "KR",
+      "kind": "local-government-group",
+      "name": "시도의회 의장",
+      "parentId": null,
+      "aliases": [
+        "시·도의회 의장",
+        "광역의회 의장"
+      ]
+    },
+    {
+      "id": "council-seoul",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "서울특별시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "서울특별시의회"
+      ]
+    },
+    {
+      "id": "council-busan",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "부산광역시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "부산광역시의회"
+      ]
+    },
+    {
+      "id": "council-daegu",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "대구광역시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "대구광역시의회"
+      ]
+    },
+    {
+      "id": "council-incheon",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "인천광역시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "인천광역시의회"
+      ]
+    },
+    {
+      "id": "council-jeonnam-gwangju",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "전남광주통합특별시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "전남광주통합특별시의회"
+      ]
+    },
+    {
+      "id": "council-daejeon",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "대전광역시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "대전광역시의회"
+      ]
+    },
+    {
+      "id": "council-ulsan",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "울산광역시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "울산광역시의회"
+      ]
+    },
+    {
+      "id": "council-sejong",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "세종특별자치시의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "세종특별자치시의회"
+      ]
+    },
+    {
+      "id": "council-gyeonggi",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "경기도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "경기도의회"
+      ]
+    },
+    {
+      "id": "council-gangwon",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "강원특별자치도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "강원특별자치도의회"
+      ]
+    },
+    {
+      "id": "council-chungbuk",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "충청북도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "충청북도의회"
+      ]
+    },
+    {
+      "id": "council-chungnam",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "충청남도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "충청남도의회"
+      ]
+    },
+    {
+      "id": "council-jeonbuk",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "전북특별자치도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "전북특별자치도의회"
+      ]
+    },
+    {
+      "id": "council-gyeongbuk",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "경상북도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "경상북도의회"
+      ]
+    },
+    {
+      "id": "council-gyeongnam",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "경상남도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "경상남도의회"
+      ]
+    },
+    {
+      "id": "council-jeju",
+      "country": "KR",
+      "kind": "local-council",
+      "name": "제주특별자치도의회",
+      "parentId": "local-council-chairs",
+      "aliases": [
+        "제주특별자치도의회"
+      ]
     }
   ],
   "offices": [
@@ -16272,6 +16443,294 @@
       "structureFrom": "2026-07-01",
       "structureSourceIds": [
         "education-superintendents-2026"
+      ]
+    },
+    {
+      "id": "council-seoul-chair",
+      "organizationId": "council-seoul",
+      "title": "서울특별시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "서울특별시의회 의장",
+        "서울시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-07",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-busan-chair",
+      "organizationId": "council-busan",
+      "title": "부산광역시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "부산광역시의회 의장",
+        "부산시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-06",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-daegu-chair",
+      "organizationId": "council-daegu",
+      "title": "대구광역시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "대구광역시의회 의장",
+        "대구시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-06",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-incheon-chair",
+      "organizationId": "council-incheon",
+      "title": "인천광역시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "인천광역시의회 의장",
+        "인천시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-jeonnam-gwangju-chair",
+      "organizationId": "council-jeonnam-gwangju",
+      "title": "전남광주통합특별시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "전남광주통합특별시의회 의장",
+        "전남광주통합시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-daejeon-chair",
+      "organizationId": "council-daejeon",
+      "title": "대전광역시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "대전광역시의회 의장",
+        "대전시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-07",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-ulsan-chair",
+      "organizationId": "council-ulsan",
+      "title": "울산광역시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "울산광역시의회 의장",
+        "울산시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-06",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-sejong-chair",
+      "organizationId": "council-sejong",
+      "title": "세종특별자치시의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "세종특별자치시의회 의장",
+        "세종시의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-gyeonggi-chair",
+      "organizationId": "council-gyeonggi",
+      "title": "경기도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "경기도의회 의장",
+        "경기도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-07",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-gangwon-chair",
+      "organizationId": "council-gangwon",
+      "title": "강원특별자치도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "강원특별자치도의회 의장",
+        "강원도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-06",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-chungbuk-chair",
+      "organizationId": "council-chungbuk",
+      "title": "충청북도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "충청북도의회 의장",
+        "충북도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-chungnam-chair",
+      "organizationId": "council-chungnam",
+      "title": "충청남도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "충청남도의회 의장",
+        "충남도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-jeonbuk-chair",
+      "organizationId": "council-jeonbuk",
+      "title": "전북특별자치도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "전북특별자치도의회 의장",
+        "전북도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-gyeongbuk-chair",
+      "organizationId": "council-gyeongbuk",
+      "title": "경상북도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "경상북도의회 의장",
+        "경북도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-02",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-gyeongnam-chair",
+      "organizationId": "council-gyeongnam",
+      "title": "경상남도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "경상남도의회 의장",
+        "경남도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-06",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "id": "council-jeju-chair",
+      "organizationId": "council-jeju",
+      "title": "제주특별자치도의회 의장",
+      "country": "KR",
+      "parentId": null,
+      "aliases": [
+        "시도의회 의장",
+        "시·도의회 의장",
+        "제주특별자치도의회 의장",
+        "제주도의회 의장"
+      ],
+      "asOf": "2026-12-18",
+      "structureFrom": "2026-07-01",
+      "structureSourceIds": [
+        "local-council-chairs-2026"
       ]
     }
   ],
@@ -35022,6 +35481,498 @@
         ],
         "source": "education-superintendents-2026"
       }
+    },
+    {
+      "id": "council-seoul-chair-holder",
+      "name": "임만균",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-seoul-portrait-source"
+      ],
+      "photo": {
+        "url": "https://www.smc.seoul.kr/images/main/chairman_25.png",
+        "sourceId": "council-seoul-portrait-source",
+        "credit": "서울특별시의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          20,
+          45,
+          20
+        ]
+      },
+      "bio": {
+        "bornOn": "1978",
+        "education": [
+          "서울시립대 도시과학대학원 도시행정학 석사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제10·11·12대 서울시의원, 제11대 환경수자원위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-busan-chair-holder",
+      "name": "강무길",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-busan-portrait-source"
+      ],
+      "photo": {
+        "url": "https://council.busan.go.kr/humanframe/theme/membertypeA/assets/images/01_assembly/member_2026/%EA%B0%95%EB%AC%B4%EA%B8%B8/kmg_01.png",
+        "sourceId": "council-busan-portrait-source",
+        "credit": "부산광역시의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1964",
+        "education": [
+          "부경대 대학원 건축공학 박사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제7·9·10대 부산시의원, 제9대 운영위원장·교육위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-daegu-chair-holder",
+      "name": "임인환",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-daegu-portrait-source"
+      ],
+      "photo": {
+        "url": "http://council.daegu.go.kr/attach/member/MC_10/99d39acc86d3fb9830525126d0f28f4e.jpg",
+        "sourceId": "council-daegu-portrait-source",
+        "credit": "대구광역시의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          32,
+          0,
+          38
+        ]
+      },
+      "bio": {
+        "bornOn": "1956",
+        "education": [
+          "영남대 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제7·9·10대 대구시의원, 제9대 기획행정위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-incheon-chair-holder",
+      "name": "박종혁",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-incheon-portrait-source"
+      ],
+      "photo": {
+        "url": "https://image.edaily.co.kr/images/photo/files/NP/S/2026/09/PS26091900793.jpg",
+        "sourceId": "council-incheon-portrait-source",
+        "credit": "인천광역시의회 제공 · 이데일리",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          45,
+          35,
+          15
+        ]
+      },
+      "bio": {
+        "bornOn": "1964",
+        "education": [
+          "인천대 기계자동차공학과"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제8·9·10대 인천시의원, 부평구의원 4선"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-jeonnam-gwangju-chair-holder",
+      "name": "송형곤",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-jeonnam-gwangju-portrait-source"
+      ],
+      "photo": {
+        "url": "https://img1.newsis.com/2026/07/01/NISI20260701_0021344351_web.jpg?rnd=20260701004709",
+        "sourceId": "council-jeonnam-gwangju-portrait-source",
+        "credit": "뉴시스",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          5,
+          32,
+          25,
+          32
+        ]
+      },
+      "bio": {
+        "bornOn": "1964",
+        "education": [
+          "순천대 경영행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제9·10·12대 전남도의회 의원, 초대 전남광주통합특별시의회 의장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-daejeon-chair-holder",
+      "name": "조성칠",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-daejeon-portrait-source"
+      ],
+      "photo": {
+        "url": "https://council.daejeon.go.kr/images/egovframework/com/svc/council/sub/chairmanProfile_pic3.png?ver=1.100",
+        "sourceId": "council-daejeon-portrait-source",
+        "credit": "대전광역시의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          15,
+          50,
+          15
+        ]
+      },
+      "bio": {
+        "bornOn": "1962",
+        "education": [
+          "고려대 중어중문학과"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제8·10대 대전시의원, 제8대 후반기 부의장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-ulsan-chair-holder",
+      "name": "이영해",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-ulsan-portrait-source"
+      ],
+      "photo": {
+        "url": "https://cdn.pointe.co.kr/news/photo/202608/82731_112172_1229.jpg",
+        "sourceId": "council-ulsan-portrait-source",
+        "credit": "포인트경제",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          10,
+          15,
+          15,
+          40
+        ]
+      },
+      "bio": {
+        "bornOn": "1963",
+        "education": [
+          "동국대 사회과학대학원 사회복지학 석사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제5·8·9대 울산시의원, 울산광역시여성가족개발원 초대 원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-sejong-chair-holder",
+      "name": "안신일",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-sejong-portrait-source"
+      ],
+      "photo": {
+        "url": "https://council.sejong.go.kr/upload/member/20260625111450924-07018-thumbnail.jpg",
+        "sourceId": "council-sejong-portrait-source",
+        "credit": "세종특별자치시의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1975",
+        "education": [
+          "한밭대 산업경영공학과"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제4·5대 세종시의원, 제4대 교육안전위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-gyeonggi-chair-holder",
+      "name": "남종섭",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-gyeonggi-portrait-source"
+      ],
+      "photo": {
+        "url": "https://www.ggc.go.kr/site/main/gwstorage/PhotoPath/njs4058_org%5Ejpg",
+        "sourceId": "council-gyeonggi-portrait-source",
+        "credit": "경기도의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1966",
+        "education": [
+          "명지대 대학원 지방행정학 석사과정 수료"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제9·10·11·12대 경기도의원, 대한민국시도의회의장협의회 회장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-gangwon-chair-holder",
+      "name": "박길선",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-gangwon-portrait-source"
+      ],
+      "photo": {
+        "url": "https://council.gangwon.kr/attach/member/PR/12/602c17b9a2e485f9c221f83d60c12c52e0fab4e09dd88008a8ab54edec6f4087.jpg",
+        "sourceId": "council-gangwon-portrait-source",
+        "credit": "강원특별자치도의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1961",
+        "education": [
+          "연세대 정경대학원 법학전공"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제9·11·12대 강원도의원, 제11대 교육위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-chungbuk-chair-holder",
+      "name": "이상식",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-chungbuk-portrait-source"
+      ],
+      "photo": {
+        "url": "https://image.newdaily.co.kr/site/data/img/2026/12/17/2026121750235_0.jpg?u=20261217143247",
+        "sourceId": "council-chungbuk-portrait-source",
+        "credit": "충북도의회 제공 · 뉴데일리",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          28,
+          45,
+          50
+        ]
+      },
+      "bio": {
+        "bornOn": "1968",
+        "education": [
+          "청주대 산업경영대학원 경영학 석사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제11·12·13대 충북도의원, 제12대 정책복지위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-chungnam-chair-holder",
+      "name": "조철기",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-chungnam-portrait-source"
+      ],
+      "photo": {
+        "url": "https://file2.nocutnews.co.kr/newsroom/image/2026/12/10/202612101804332097_0.jpg",
+        "sourceId": "council-chungnam-portrait-source",
+        "credit": "충남도의회 제공 · 노컷뉴스",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          0,
+          40,
+          55
+        ]
+      },
+      "bio": {
+        "bornOn": "1965",
+        "education": [
+          "예산농업전문대학 농업과"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제11·12·13대 충남도의원, 제11대 교육위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-jeonbuk-chair-holder",
+      "name": "김희수",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-jeonbuk-portrait-source"
+      ],
+      "photo": {
+        "url": "https://cdn.jjan.kr/data2/content/image/2026/07/14/.cache/512/20260714500344.jpg",
+        "sourceId": "council-jeonbuk-portrait-source",
+        "credit": "전북도의회 제공 · 전북일보",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          10,
+          40,
+          30,
+          25
+        ]
+      },
+      "bio": {
+        "bornOn": "1960",
+        "education": [
+          "전주대 부동산정보학과"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제11·12·13대 전북도의원, 제12대 후반기 부의장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-gyeongbuk-chair-holder",
+      "name": "김희수",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-gyeongbuk-portrait-source"
+      ],
+      "photo": {
+        "url": "https://council.gb.go.kr/images/kr/intro/pic-chairmain.png",
+        "sourceId": "council-gyeongbuk-portrait-source",
+        "credit": "경상북도의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1959",
+        "education": [
+          "동국대 대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제9~13대 경북도의원, 제11대 제1부의장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-gyeongnam-chair-holder",
+      "name": "박준",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-gyeongnam-portrait-source"
+      ],
+      "photo": {
+        "url": "https://council.gyeongnam.go.kr/images/member/main/pic_member_10030.jpg?ver=20261218191144",
+        "sourceId": "council-gyeongnam-portrait-source",
+        "credit": "경상남도의회",
+        "rights": "출처 표시 · 언론/기관 제공 사진",
+        "crop": [
+          0,
+          0,
+          0,
+          68
+        ]
+      },
+      "bio": {
+        "bornOn": "1971",
+        "education": [
+          "경상국립대 대학원 경영학 박사"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제10·12·13대 경남도의원"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
+    },
+    {
+      "id": "council-jeju-chair-holder",
+      "name": "송영훈",
+      "relatedSourceIds": [
+        "local-council-chairs-2026",
+        "council-jeju-portrait-source"
+      ],
+      "photo": {
+        "url": "https://img.asiatoday.co.kr/file/2026y/07m/02d/2026070201000142500006381.jpg",
+        "sourceId": "council-jeju-portrait-source",
+        "credit": "아시아투데이",
+        "rights": "출처 표시 · 언론/기관 제공 사진"
+      },
+      "bio": {
+        "bornOn": "1970",
+        "education": [
+          "제주한라대 응급구조과"
+        ],
+        "career": [
+          {
+            "from": "2026",
+            "title": "제11·12·13대 제주도의원, 제12대 의회운영위원장"
+          }
+        ],
+        "source": "local-council-chairs-2026"
+      }
     }
   ],
   "terms": [
@@ -47390,6 +48341,230 @@
       "verificationSourceIds": [
         "education-superintendents-2026"
       ]
+    },
+    {
+      "officeId": "council-seoul-chair",
+      "personId": "council-seoul-chair-holder",
+      "startsOn": "2026-07-07",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-busan-chair",
+      "personId": "council-busan-chair-holder",
+      "startsOn": "2026-07-06",
+      "endsOn": null,
+      "label": "국민의힘",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-daegu-chair",
+      "personId": "council-daegu-chair-holder",
+      "startsOn": "2026-07-06",
+      "endsOn": null,
+      "label": "국민의힘",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-incheon-chair",
+      "personId": "council-incheon-chair-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-jeonnam-gwangju-chair",
+      "personId": "council-jeonnam-gwangju-chair-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-daejeon-chair",
+      "personId": "council-daejeon-chair-holder",
+      "startsOn": "2026-07-07",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-ulsan-chair",
+      "personId": "council-ulsan-chair-holder",
+      "startsOn": "2026-07-06",
+      "endsOn": null,
+      "label": "국민의힘",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-sejong-chair",
+      "personId": "council-sejong-chair-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-gyeonggi-chair",
+      "personId": "council-gyeonggi-chair-holder",
+      "startsOn": "2026-07-07",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-gangwon-chair",
+      "personId": "council-gangwon-chair-holder",
+      "startsOn": "2026-07-06",
+      "endsOn": null,
+      "label": "국민의힘",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-chungbuk-chair",
+      "personId": "council-chungbuk-chair-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-chungnam-chair",
+      "personId": "council-chungnam-chair-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-jeonbuk-chair",
+      "personId": "council-jeonbuk-chair-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-gyeongbuk-chair",
+      "personId": "council-gyeongbuk-chair-holder",
+      "startsOn": "2026-07-02",
+      "endsOn": null,
+      "label": "국민의힘",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-gyeongnam-chair",
+      "personId": "council-gyeongnam-chair-holder",
+      "startsOn": "2026-07-06",
+      "endsOn": null,
+      "label": "국민의힘",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
+    },
+    {
+      "officeId": "council-jeju-chair",
+      "personId": "council-jeju-chair-holder",
+      "startsOn": "2026-07-01",
+      "endsOn": null,
+      "label": "더불어민주당",
+      "sourceIds": [
+        "local-council-chairs-2026"
+      ],
+      "lastVerifiedOn": "2026-12-18",
+      "verificationSourceIds": [
+        "local-council-chairs-2026"
+      ]
     }
   ],
   "sources": [
@@ -54170,6 +55345,125 @@
       "title": "제주특별자치도교육감 고의숙 사진 원본",
       "url": "https://www.jje.go.kr/index.jje?menuCd=DOM_000001101001000000",
       "kind": "official",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "local-council-chairs-2026",
+      "kind": "reference",
+      "title": "각 시도의회 공식 홈페이지·뉴스 · 시도의회 의장 명단 (2026-12-18 확인)",
+      "url": "https://www.smc.seoul.kr/main/index.do",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-seoul-portrait-source",
+      "kind": "official",
+      "title": "서울특별시의회 의장 임만균 자료",
+      "url": "https://www.smc.seoul.kr/main/index.do",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-busan-portrait-source",
+      "kind": "official",
+      "title": "부산광역시의회 의장 강무길 자료",
+      "url": "https://council.busan.go.kr/kangmugil",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-daegu-portrait-source",
+      "kind": "official",
+      "title": "대구광역시의회 의장 임인환 자료",
+      "url": "http://council.daegu.go.kr/member/intro/profile?search_code=1281",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-incheon-portrait-source",
+      "kind": "official",
+      "title": "인천광역시의회 의장 박종혁 자료",
+      "url": "http://www.icouncil.go.kr/main/parliament/greeting.jsp",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-jeonnam-gwangju-portrait-source",
+      "kind": "official",
+      "title": "전남광주통합특별시의회 의장 송형곤 자료",
+      "url": "https://www.newsis.com/view/NISX20260701_0003690483",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-daejeon-portrait-source",
+      "kind": "official",
+      "title": "대전광역시의회 의장 조성칠 자료",
+      "url": "https://council.daejeon.go.kr/svc/cmp/ChairmanGreeting.do",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-ulsan-portrait-source",
+      "kind": "official",
+      "title": "울산광역시의회 의장 이영해 자료",
+      "url": "https://council.ulsan.kr/mem/sub/introduce.do?memCode=9630713",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-sejong-portrait-source",
+      "kind": "official",
+      "title": "세종특별자치시의회 의장 안신일 자료",
+      "url": "https://council.sejong.go.kr/mnu/aoc/chairmanComposite.do",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-gyeonggi-portrait-source",
+      "kind": "official",
+      "title": "경기도의회 의장 남종섭 자료",
+      "url": "https://www.ggc.go.kr/site/lwmkr/blog/9027/12/",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-gangwon-portrait-source",
+      "kind": "official",
+      "title": "강원특별자치도의회 의장 박길선 자료",
+      "url": "https://council.gangwon.kr/member/09005/profile.do",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-chungbuk-portrait-source",
+      "kind": "official",
+      "title": "충청북도의회 의장 이상식 자료",
+      "url": "https://council.chungbuk.kr/kr/chairman/profile.do",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-chungnam-portrait-source",
+      "kind": "official",
+      "title": "충청남도의회 의장 조철기 자료",
+      "url": "https://council.chungnam.go.kr/popup/profile.do?uid=517",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-jeonbuk-portrait-source",
+      "kind": "official",
+      "title": "전북특별자치도의회 의장 김희수 자료",
+      "url": "https://www.jbstatecouncil.jeonbuk.kr/jbassem/board/17/read/70220",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-gyeongbuk-portrait-source",
+      "kind": "official",
+      "title": "경상북도의회 의장 김희수 자료",
+      "url": "https://council.gb.go.kr/kr/cms/profile",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-gyeongnam-portrait-source",
+      "kind": "official",
+      "title": "경상남도의회 의장 박준 자료",
+      "url": "https://council.gyeongnam.go.kr/member/10030/main.do",
+      "datedOn": "2026-12-18"
+    },
+    {
+      "id": "council-jeju-portrait-source",
+      "kind": "official",
+      "title": "제주특별자치도의회 의장 송영훈 자료",
+      "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260702010000638",
       "datedOn": "2026-12-18"
     }
   ]

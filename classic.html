@@ -31,6 +31,7 @@
             <a class="scope-link" href="./classic.html?scope=governors" id="scope-governors">광역자치단체장</a>
             <a class="scope-link scope-link-child" href="./classic.html?scope=local-heads" id="scope-local-heads">기초자치단체장</a>
             <a class="scope-link scope-link-child" href="./classic.html?scope=education" id="scope-education">시도교육감</a>
+            <a class="scope-link scope-link-child" href="./classic.html?scope=council-chairs" id="scope-council-chairs">시도의회 의장</a>
             <a class="scope-link" href="./classic.html?scope=parties" id="scope-parties">정당 지도부</a>
           </div>
         </div>
@@ -156,7 +157,7 @@
     const scope = params.get('scope');
     search.value = params.get('q') ?? '';
     date.value = '';
-    const scopeRoots = { executive: ['executive'], governors: ['local-governors'], 'local-heads': ['local-governors'], education: ['local-education-superintendents'], 'north-korea': ['north-korea'], assembly: ['legislature'], nis: ['national-intelligence'],
+    const scopeRoots = { executive: ['executive'], governors: ['local-governors'], 'local-heads': ['local-governors'], education: ['local-education-superintendents'], 'council-chairs': ['local-council-chairs'], 'north-korea': ['north-korea'], assembly: ['legislature'], nis: ['national-intelligence'],
       judiciary: ['judiciary', 'constitutional-court'], parties: [], world: ['world-leaders'], whitehouse: ['us-government'],
       prosecution: ['public-prosecution-service'], police: ['national-police-agency'] };
     const rootIds = Object.hasOwn(scopeRoots, scope) ? scopeRoots[scope] : null;

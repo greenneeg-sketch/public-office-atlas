@@ -2177,6 +2177,15 @@ function localHeadsSection() {
     <p style="text-align:center"><button class="tile" type="button" data-local-map style="padding:10px 22px;min-width:200px"><b>지도에서 지역별로 보기</b></button></p>
     ${sections}`;
 }
+function localCouncilChairsSection() {
+  const list = atlas.search(searchOpts({ q: '시도의회 의장', limit: 30 })).data
+    .flatMap(person => person.roles.filter(role => /^council-[a-z-]+-chair$/.test(role.id ?? ''))
+      .map(role => ({ person, role })));
+  const order = ['seoul','busan','daegu','incheon','jeonnam-gwangju','daejeon','ulsan','sejong','gyeonggi','gangwon','chungbuk','chungnam','jeonbuk','gyeongbuk','gyeongnam','jeju'];
+  list.sort((a, b) => order.indexOf(a.role.id.slice(8, -6)) - order.indexOf(b.role.id.slice(8, -6)));
+  return `<div class="section-title">시도의회 의장 ${list.length}명</div>
+    <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
+}
 function educationSuperintendentsSection() {
   const list = atlas.search(searchOpts({ q: '시도교육감', limit: 30 })).data
     .flatMap(person => person.roles.filter(role => /^edu-[a-z-]+-superintendent$/.test(role.id ?? ''))
@@ -2257,7 +2266,7 @@ function selectBuilding(b, moveCamera = true) {
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}
-    ${b.id === 'bluehouse' ? executiveChart() + localHeadsSection() + educationSuperintendentsSection() : ''}
+    ${b.id === 'bluehouse' ? executiveChart() + localHeadsSection() + educationSuperintendentsSection() + localCouncilChairsSection() : ''}
     ${b.buildingSource ? `<a class="building-reference" href="${esc(b.buildingSource)}" target="_blank" rel="noopener">공식 청사 사진·안내</a>` : ''}
     ${b.id === 'nkcabinet' ? `<button class="tile" type="button" data-play-building-scene="ufo">UFO 연출 보기</button>
       <a class="building-reference" href="./classic.html?scope=north-korea${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">북한 권력기구 인물·조직도에서 보기</a>` : ''}
