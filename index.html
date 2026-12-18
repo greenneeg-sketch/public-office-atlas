@@ -240,10 +240,10 @@ const BUILDINGS = [
     roles: [{ id: 'donald-trump', label: '대통령' }, { id: 'jd-vance', label: '부통령' }] },
   { id: 'nkcabinet', name: '북한 인물', sub: '', x: -18.2, z: -5.2, labelHeight: 3.05, focusHeight: 1.1,
     org: '북한 인물', roles: ['내각 총리', '제1부총리'] },
-  { id: 'police', name: '경찰청', sub: '행정안전부 외청', x: -17.5, z: 4.5, labelHeight: 4.35, focusHeight: 1.6,
+  { id: 'police', name: '경찰청', sub: '행정안전부 외청', x: -17.5, z: 4.5, labelHeight: 6.15, focusHeight: 2.2,
     query: '경찰청장', org: '경찰청', roles: ['경찰청장'],
     sections: [{ title: '시·도경찰청장', query: '경찰청장', exclude: '해양', limit: 18 }] },
-  { id: 'prosecution', name: '공소청', sub: '법무부 소속', x: 16, z: 5.5, labelHeight: 5.15, focusHeight: 2,
+  { id: 'prosecution', name: '공소청', sub: '법무부 소속', x: 16, z: 5.5, labelHeight: 5.35, focusHeight: 2.2,
     query: '검찰총장 직무대행', org: '공소청', roles: ['검찰총장 직무대행', '검찰총장'],
     sections: [{ title: '광역공소청장', query: '광역공소청장', limit: 6 },
       { title: '지방공소청장', query: '지방공소청장', limit: 18 },
@@ -850,54 +850,158 @@ function signBoard(text, width, bg, fg) {
     [mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), mat(0xdddddd),
      new THREE.MeshStandardMaterial({ map: tex, roughness: .7 }), mat(0xdddddd)]);
 }
+function facadePlane(group, width, height, texture, x, y, z, rotation = 0) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(width, height),
+    enableWindowLight(new THREE.MeshStandardMaterial({ map: texture, roughness: .55, metalness: .25 }), .5));
+  m.position.set(x, y, z); m.rotation.y = rotation; group.add(m); return m;
+}
 function policeHQ() {
-  // 미근동 경찰청: 밝은 석재 본관, 중앙탑과 파란 지붕, 정면 경찰 상징·간판
+  // 미근동 경찰청 본관(지상 15층): 세로 은색 핀이 전면을 덮는 어두운 슬래브,
+  // 양쪽 둥근 모서리 기둥, 최상층 검은 띠에 금색 독수리 상징과 '경찰청' 글자,
+  // 평지붕 위 통신 안테나 2기, 정면 아래 녹색 유리 현관 캐노피.
   const g = new THREE.Group();
-  const stone = 0xe8e4da, trim = 0xf4f1e8, blue = 0x1d4e9e;
-  g.add(box(6.4, .16, 4.2, 0xc9c4b4, 0, .08, .2));
-  g.add(texturedBox(5.6, 1.5, 2.2, texStone, 0, .91, -.3));       // 낮은 본관
-  glassWindow(g, 12, 3, 5.0, .5, .42, .82, .26, .3);
-  g.add(box(5.8, .14, 2.4, trim, 0, 1.73, -.3));
-  g.add(texturedBox(2.3, 2.2, 2.0, texStone, 0, 2.9, -.35));      // 중앙탑
-  glassWindow(g, 4, 5, 1.7, 2.05, .4, .67, .24, .28);
-  const roofM = roof(2.9, 2.5, .75, blue); roofM.position.set(0, 4.37, -.35); g.add(roofM);
-  g.add(box(2.5, .12, 2.2, blue, 0, 4.02, -.35));
-  const emblem = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .07, 24),
-    new THREE.MeshStandardMaterial({ color: 0xffd23e, emissive: 0x8a6a00, emissiveIntensity: .35, roughness: .4 }));
-  emblem.rotation.x = Math.PI / 2; emblem.position.set(0, 3.62, .7); g.add(emblem);
-  const sign = signBoard('경찰청', 1.7, '#1d4e9e', '#ffffff');
-  sign.position.set(0, 1.32, .86); g.add(sign);
-  g.add(box(1.3, .85, .1, 0x2c4a55, 0, .58, .82));                // 현관
-  stairs(g, 2.2, 3, 1.0);
-  hedge(g, 3.4, -2.2, 1.9); hedge(g, 3.4, 2.2, 1.9);
-  koreanFlag(g, -2.9, .16, 1.5); koreanFlag(g, 2.9, .16, 1.5);
+  const silver = 0xb9bfc2, dark = 0x2e3236;
+  g.add(box(6.5, .16, 4.3, 0xb7b2a4, 0, .08, .25));
+  // 본관 슬래브
+  g.add(box(5.5, 4.15, 2.05, dark, 0, 2.24, -.35));
+  const finFacade = canvasTexture((x, w, h) => {
+    x.fillStyle = '#3b3a36'; x.fillRect(0, 0, w, h);              // 갈회색 창면
+    for (let r = 0; r < 14; r++) {                                 // 층별 창 띠
+      const y = h * (r + .18) / 14;
+      const grad = x.createLinearGradient(0, y, 0, y + h / 14 * .64);
+      grad.addColorStop(0, '#5a564c'); grad.addColorStop(1, '#33312d');
+      x.fillStyle = grad; x.fillRect(0, y, w, h / 14 * .64);
+    }
+    for (let i = 0; i <= 22; i++) {                                // 세로 은색 핀
+      const fx = w * i / 22;
+      const grad = x.createLinearGradient(fx - 7, 0, fx + 7, 0);
+      grad.addColorStop(0, '#7e858a'); grad.addColorStop(.5, '#d7dbdd'); grad.addColorStop(1, '#7e858a');
+      x.fillStyle = grad; x.fillRect(fx - 6, 0, 12, h);
+    }
+  }, 1024, 768, 1, 1);
+  facadePlane(g, 5.5, 4.15, finFacade, 0, 2.24, .685);
+  facadePlane(g, 5.5, 4.15, finFacade, 0, 2.24, -1.385, Math.PI);
+  facadePlane(g, 2.05, 4.15, finFacade, -2.76, 2.24, -.35, -Math.PI / 2);
+  facadePlane(g, 2.05, 4.15, finFacade, 2.76, 2.24, -.35, Math.PI / 2);
+  // 둥근 모서리 기둥(가로 줄무늬)
+  for (const sx of [-1, 1]) {
+    const corner = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 4.3, 20),
+      new THREE.MeshStandardMaterial({ color: silver, roughness: .35, metalness: .55 }));
+    corner.position.set(sx * 2.78, 2.31, .62); g.add(corner);
+    for (let i = 0; i < 7; i++) {
+      const ringM = new THREE.Mesh(new THREE.TorusGeometry(.302, .012, 6, 24), mat(0x8b9296));
+      ringM.rotation.x = Math.PI / 2;
+      ringM.position.set(sx * 2.78, .7 + i * .58, .62); g.add(ringM);
+    }
+  }
+  // 최상층 검은 띠 + 금색 상징·경찰청 글자
+  const topBand = canvasTexture((x, w, h) => {
+    x.fillStyle = '#22262a'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i <= 22; i++) { x.fillStyle = '#9aa1a5'; x.fillRect(w * i / 22 - 4, 0, 8, h); }
+    // 금색 독수리 상징(양날개 + 태극 원)
+    x.save(); x.translate(w * .335, h * .52); x.fillStyle = '#d9a92c';
+    for (const s of [-1, 1]) {
+      x.beginPath();
+      x.moveTo(0, -h * .05);
+      x.quadraticCurveTo(s * w * .055, -h * .42, s * w * .085, -h * .30);
+      x.quadraticCurveTo(s * w * .05, -h * .02, s * w * .07, h * .16);
+      x.quadraticCurveTo(s * w * .03, h * .08, 0, h * .18);
+      x.closePath(); x.fill();
+    }
+    x.beginPath(); x.arc(0, -h * .30, h * .13, 0, 7); x.fill();   // 머리
+    x.fillStyle = '#c8102e'; x.beginPath(); x.arc(0, h * .02, h * .17, Math.PI, 0); x.fill();
+    x.fillStyle = '#024fa2'; x.beginPath(); x.arc(0, h * .02, h * .17, 0, Math.PI); x.fill();
+    x.restore();
+    x.fillStyle = '#c7ccd0'; x.font = `900 ${h * .72}px sans-serif`;
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('경', w * .47, h * .54);
+    x.fillText('찰', w * .60, h * .54);
+    x.fillText('청', w * .73, h * .54);
+  }, 1024, 128, 1, 1);
+  g.add(box(5.62, .42, 2.16, dark, 0, 4.52, -.35));
+  facadePlane(g, 5.62, .42, topBand, 0, 4.52, .735);
+  facadePlane(g, 5.62, .42, topBand, 0, 4.52, -1.435, Math.PI);
+  g.add(box(5.8, .1, 2.3, 0x8b9296, 0, 4.78, -.35));              // 평지붕 파라펫
+  // 옥상 통신 안테나 2기
+  for (const ax of [-1.9, 1.9]) {
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(.02, .045, 1.05, 8), mat(0x6e767b));
+    mast.position.set(ax, 5.35, -.55); g.add(mast);
+    for (let i = 0; i < 3; i++)
+      g.add(box(.42 - i * .1, .025, .025, 0x6e767b, ax, 5.25 + i * .26, -.55));
+    const dish = new THREE.Mesh(new THREE.CircleGeometry(.13, 16), mat(0xaab1b5));
+    dish.position.set(ax + .14, 5.45, -.5); dish.rotation.y = .7; g.add(dish);
+  }
+  // 정면 녹색 유리 현관 캐노피와 입구
+  g.add(box(2.5, .62, .12, 0x24333a, 0, .47, .7));
+  const canopy = box(2.9, .07, .85, 0x2e7d74, 0, .86, 1.02);
+  canopy.rotation.x = .1; g.add(canopy);
+  for (const sx of [-1.3, 1.3]) g.add(box(.06, .82, .06, silver, sx, .45, 1.36));
+  stairs(g, 2.6, 2, 1.15);
+  hedge(g, 3.2, -2.5, 1.85); hedge(g, 3.2, 2.5, 1.85);
+  // 정면 국기·경찰기(파란 깃발)
+  koreanFlag(g, -.55, .16, 1.75);
+  for (const fx of [-1.45, .95]) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.018, .023, 1.56, 10), mat(0xa5afb0));
+    pole.position.set(fx, .94, 1.75); g.add(pole);
+    g.add(box(.68, .45, .02, 0x1d4e9e, fx + .36, 1.42, 1.75));
+  }
   return g;
 }
 function prosecutionHQ() {
-  // 서초동 공소청(옛 대검찰청): 화강석 고층 본관, 수직 유리띠, 옥상 크라운과 검찰 상징
+  // 서초동 공소청(옛 대검찰청 본관, 지상 15층): 밝은 화강석 슬래브에 작은
+  // 네모창이 격자로 뚫린 입면, 아래층은 세로로 긴 창, 1층은 기둥 뒤로
+  // 물러난 현관, 평지붕. 앞마당 잔디와 조형물, 정문 표지석.
   const g = new THREE.Group();
-  const granite = 0xd8d2c6, trim = 0xe9e2d2, dark = 0x35434a;
-  g.add(box(6.2, .16, 4.2, 0xc2beb3, 0, .08, .2));
-  for (const sign of [-1, 1]) {                                    // 낮은 양쪽 별관
-    g.add(texturedBox(1.7, 1.35, 2.4, texStone, sign * 2.35, .84, -.2));
-    const wing = new THREE.Group(); wing.position.x = sign * 2.35; g.add(wing);
-    glassWindow(wing, 3, 3, 1.2, .45, .4, 1.02, .24, .28);
-    g.add(box(1.8, .12, 2.5, trim, sign * 2.35, 1.57, -.2));
-  }
-  g.add(texturedBox(2.7, 4.3, 2.2, texStone, 0, 2.31, -.35));     // 본관 타워
-  for (let i = -2; i <= 2; i++)
-    g.add(box(.3, 3.9, .06, dark, i * .52, 2.35, .78));           // 수직 유리띠
-  g.add(box(2.95, .22, 2.45, trim, 0, 4.57, -.35));               // 옥상 크라운
-  g.add(box(2.2, .34, 1.8, granite, 0, 4.85, -.35));
-  const emblem = new THREE.Mesh(new THREE.CylinderGeometry(.36, .36, .07, 24),
-    new THREE.MeshStandardMaterial({ color: 0xc9a227, emissive: 0x6a5200, emissiveIntensity: .35, roughness: .35, metalness: .4 }));
-  emblem.rotation.x = Math.PI / 2; emblem.position.set(0, 4.05, .82); g.add(emblem);
-  const sign = signBoard('공소청', 1.7, '#26343c', '#f4e9c8');
-  sign.position.set(0, 1.28, .86); g.add(sign);
-  g.add(box(1.35, .9, .1, dark, 0, .6, .8));
-  stairs(g, 2.4, 3, 1.0);
-  hedge(g, 3.2, -2.3, 1.9); hedge(g, 3.2, 2.3, 1.9);
-  koreanFlag(g, -3.0, .16, 1.5); koreanFlag(g, 3.0, .16, 1.5);
+  const granite = 0xe6e2d8, trim = 0xd8d2c4, dark = 0x35434a;
+  g.add(box(6.5, .16, 4.4, 0xc2beb3, 0, .08, .3));
+  // 본관 슬래브
+  g.add(box(5.7, 4.35, 2.2, granite, 0, 2.34, -.45));
+  const gridFacade = cols => canvasTexture((x, w, h) => {
+    x.fillStyle = '#e9e5db'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = 'rgba(140,132,115,.35)'; x.lineWidth = 2;
+    for (let i = 0; i <= cols; i++) { x.beginPath(); x.moveTo(w * i / cols, 0); x.lineTo(w * i / cols, h); x.stroke(); }
+    for (let r = 0; r <= 15; r++) { x.beginPath(); x.moveTo(0, h * r / 15); x.lineTo(w, h * r / 15); x.stroke(); }
+    for (let r = 0; r < 12; r++) for (let c = 0; c < cols; c++) {   // 작은 네모창 격자
+      const wx = w * (c + .5) / cols, wy = h * (r + .5) / 15;
+      const grad = x.createLinearGradient(wx, wy - 14, wx, wy + 14);
+      grad.addColorStop(0, '#4d5f66'); grad.addColorStop(1, '#2c383e');
+      x.fillStyle = grad; x.fillRect(wx - 11, wy - 13, 22, 26);
+    }
+    for (let c = 0; c < cols; c++) {                                // 아래층 세로 긴 창
+      const wx = w * (c + .5) / cols;
+      x.fillStyle = '#33434b';
+      x.fillRect(wx - 8, h * 12.15 / 15, 16, h * 1.7 / 15);
+    }
+  }, 1024, 768, 1, 1);
+  facadePlane(g, 5.7, 4.35, gridFacade(18), 0, 2.34, .655);
+  facadePlane(g, 5.7, 4.35, gridFacade(18), 0, 2.34, -1.555, Math.PI);
+  facadePlane(g, 2.2, 4.35, gridFacade(7), -2.855, 2.34, -.45, -Math.PI / 2);
+  facadePlane(g, 2.2, 4.35, gridFacade(7), 2.855, 2.34, -.45, Math.PI / 2);
+  g.add(box(5.86, .14, 2.36, trim, 0, 4.58, -.45));               // 평지붕 파라펫
+  g.add(box(2.4, .32, 1.3, granite, -.6, 4.8, -.7));              // 옥상 설비동(뒤로 물러남)
+  // 1층 기둥 현관(뒤로 물러난 유리 입구 + 차양 슬래브)
+  g.add(box(3.4, .78, .1, dark, 0, .55, .62));
+  for (let i = 0; i < 6; i++)
+    g.add(box(.17, .95, .17, trim, -1.65 + i * .66, .64, .92));
+  g.add(box(3.9, .13, .75, trim, 0, 1.18, .82));
+  stairs(g, 3.2, 2, 1.05);
+  // 낮은 별관(지상 4층, 뒤쪽 오른쪽)
+  g.add(box(2.2, 1.25, 1.7, granite, 2.15, .79, -1.85));
+  facadePlane(g, 2.2, 1.25, gridFacade(7), 2.15, .79, -.99);
+  g.add(box(2.32, .1, 1.82, trim, 2.15, 1.46, -1.85));
+  // 앞마당 잔디·조형물·표지석
+  const lawn = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.4, .1, 36), mat(0x5d8a52));
+  lawn.scale.z = .55; lawn.position.set(.7, .2, 1.95); g.add(lawn);
+  const sculpture = box(.16, .72, .5, 0x2c3438, 1.55, .55, 1.8);
+  sculpture.rotation.z = .32; sculpture.rotation.y = -.4; g.add(sculpture);
+  const stoneSign = signBoard('공소청', 1.35, '#2b3136', '#ffffff');
+  stoneSign.position.set(-2.35, .48, 1.85); stoneSign.rotation.y = .25; g.add(stoneSign);
+  g.add(box(1.1, .14, .3, 0x9a958a, -2.35, .2, 1.85));
+  hedge(g, 2.8, -2.6, 1.55);
+  koreanFlag(g, -1.15, .16, 1.7);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.018, .023, 1.56, 10), mat(0xa5afb0));
+  pole.position.set(2.35, .94, 1.7); g.add(pole);
+  g.add(box(.68, .45, .02, 0xf2f0e8, 2.71, 1.42, 1.7));          // 검찰기(흰 바탕)
   return g;
 }
 function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 기와 처마, 옥상 국기·구호판
