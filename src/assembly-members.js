@@ -135,7 +135,7 @@ export function assemblyOn(snapshot, date, latest) {
   const vacancies = (history?.vacancies ?? []).filter(record => includesDate(record, selectedDate));
   const confirmed = memberships.map(({ memberId, name, party, district }) => ({ id: memberId, name, party, district }));
   const members = isCurrent ? snapshot.members : (archive?.members ?? confirmed);
-  const hasCurrentRoles = selectedDate === snapshot.leadership?.asOf;
+  const hasCurrentRoles = Boolean(snapshot.leadership) && (isCurrent || selectedDate >= snapshot.leadership.asOf);
   const roles = hasCurrentRoles
     ? Object.entries(snapshot.leadership.parties).flatMap(([party, records]) =>
       records.map(record => ({ ...record, party })))
