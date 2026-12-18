@@ -2307,6 +2307,72 @@
    "aliases": [
     "광주회생"
    ]
+  },
+  {
+   "id": "high-court-seoul",
+   "name": "서울고등법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://slgodung.scourt.go.kr/",
+   "aliases": [
+    "서울고법"
+   ]
+  },
+  {
+   "id": "high-court-suwon",
+   "name": "수원고등법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://swgodung.scourt.go.kr/",
+   "aliases": [
+    "수원고법"
+   ]
+  },
+  {
+   "id": "high-court-daejeon",
+   "name": "대전고등법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://djgodung.scourt.go.kr/",
+   "aliases": [
+    "대전고법"
+   ]
+  },
+  {
+   "id": "high-court-daegu",
+   "name": "대구고등법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://dggodung.scourt.go.kr/",
+   "aliases": [
+    "대구고법"
+   ]
+  },
+  {
+   "id": "high-court-busan",
+   "name": "부산고등법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://bsgodung.scourt.go.kr/",
+   "aliases": [
+    "부산고법"
+   ]
+  },
+  {
+   "id": "high-court-gwangju",
+   "name": "광주고등법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://gjgodung.scourt.go.kr/",
+   "aliases": [
+    "광주고법"
+   ]
   }
  ],
  "offices": [
@@ -8601,6 +8667,84 @@
    "aliases": [
     "전문법원장",
     "회생법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "high-court-seoul-chief",
+   "organizationId": "high-court-seoul",
+   "title": "서울고등법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "고등법원장",
+    "서울고법장",
+    "서울고법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "high-court-suwon-chief",
+   "organizationId": "high-court-suwon",
+   "title": "수원고등법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "고등법원장",
+    "수원고법장",
+    "수원고법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "high-court-daejeon-chief",
+   "organizationId": "high-court-daejeon",
+   "title": "대전고등법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "고등법원장",
+    "대전고법장",
+    "대전고법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "high-court-daegu-chief",
+   "organizationId": "high-court-daegu",
+   "title": "대구고등법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "고등법원장",
+    "대구고법장",
+    "대구고법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "high-court-busan-chief",
+   "organizationId": "high-court-busan",
+   "title": "부산고등법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "고등법원장",
+    "부산고법장",
+    "부산고법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "high-court-gwangju-chief",
+   "organizationId": "high-court-gwangju",
+   "title": "광주고등법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "고등법원장",
+    "광주고법장",
+    "광주고법원장"
    ],
    "asOf": "2026-12-18"
   }
@@ -23136,6 +23280,138 @@
     ],
     "source": "rehabilitation-court-gwangju-chief-record"
    }
+  },
+  {
+   "id": "high-court-seoul-chief-holder",
+   "name": "김대웅",
+   "relatedSourceIds": [],
+   "profileUrl": "https://slgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739150291236_101811.jpg",
+    "sourceId": "high-court-seoul-portrait-source",
+    "credit": "서울고등법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1965",
+    "career": [
+     {
+      "title": "서울고등법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "high-court-seoul-chief-record"
+   }
+  },
+  {
+   "id": "high-court-suwon-chief-holder",
+   "name": "배준현",
+   "relatedSourceIds": [],
+   "profileUrl": "https://swgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739147305865_092825.jpg",
+    "sourceId": "high-court-suwon-portrait-source",
+    "credit": "수원고등법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1965",
+    "career": [
+     {
+      "title": "수원고등법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "high-court-suwon-chief-record"
+   }
+  },
+  {
+   "id": "high-court-daejeon-chief-holder",
+   "name": "이원범",
+   "relatedSourceIds": [],
+   "profileUrl": "https://djgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739355963279_192603.png",
+    "sourceId": "high-court-daejeon-portrait-source",
+    "credit": "대전고등법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1965",
+    "career": [
+     {
+      "title": "대전고등법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "high-court-daejeon-chief-record"
+   }
+  },
+  {
+   "id": "high-court-daegu-chief-holder",
+   "name": "윤종구",
+   "relatedSourceIds": [],
+   "profileUrl": "https://dggodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770591441576_075721.jpg",
+    "sourceId": "high-court-daegu-portrait-source",
+    "credit": "대구고등법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1963",
+    "career": [
+     {
+      "title": "대구고등법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "high-court-daegu-chief-record"
+   }
+  },
+  {
+   "id": "high-court-busan-chief-holder",
+   "name": "최수환",
+   "relatedSourceIds": [],
+   "profileUrl": "https://bsgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770594760173_085240.jpg",
+    "sourceId": "high-court-busan-portrait-source",
+    "credit": "부산고등법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1964",
+    "career": [
+     {
+      "title": "부산고등법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "high-court-busan-chief-record"
+   }
+  },
+  {
+   "id": "high-court-gwangju-chief-holder",
+   "name": "설범식",
+   "relatedSourceIds": [],
+   "profileUrl": "https://gjgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1738911918116_160518.jpg",
+    "sourceId": "high-court-gwangju-portrait-source",
+    "credit": "광주고등법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1962",
+    "career": [
+     {
+      "title": "광주고등법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "high-court-gwangju-chief-record"
+   }
   }
  ],
  "terms": [
@@ -31728,6 +32004,84 @@
    "verificationSourceIds": [
     "rehabilitation-court-gwangju-chief-record"
    ]
+  },
+  {
+   "officeId": "high-court-seoul-chief",
+   "personId": "high-court-seoul-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "high-court-seoul-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "high-court-seoul-chief-record"
+   ]
+  },
+  {
+   "officeId": "high-court-suwon-chief",
+   "personId": "high-court-suwon-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "high-court-suwon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "high-court-suwon-chief-record"
+   ]
+  },
+  {
+   "officeId": "high-court-daejeon-chief",
+   "personId": "high-court-daejeon-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "high-court-daejeon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "high-court-daejeon-chief-record"
+   ]
+  },
+  {
+   "officeId": "high-court-daegu-chief",
+   "personId": "high-court-daegu-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "high-court-daegu-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "high-court-daegu-chief-record"
+   ]
+  },
+  {
+   "officeId": "high-court-busan-chief",
+   "personId": "high-court-busan-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "high-court-busan-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "high-court-busan-chief-record"
+   ]
+  },
+  {
+   "officeId": "high-court-gwangju-chief",
+   "personId": "high-court-gwangju-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "high-court-gwangju-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "high-court-gwangju-chief-record"
+   ]
   }
  ],
  "sources": [
@@ -36708,6 +37062,90 @@
    "id": "rehabilitation-court-gwangju-portrait-source",
    "title": "광주회생법원 · 김성주 사진 원본",
    "url": "https://gjb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-seoul-chief-record",
+   "title": "서울고등법원 · 법원장 인사말 (김대웅)",
+   "url": "https://slgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-seoul-portrait-source",
+   "title": "서울고등법원 · 김대웅 사진 원본",
+   "url": "https://slgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-suwon-chief-record",
+   "title": "수원고등법원 · 법원장 인사말 (배준현)",
+   "url": "https://swgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-suwon-portrait-source",
+   "title": "수원고등법원 · 배준현 사진 원본",
+   "url": "https://swgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-daejeon-chief-record",
+   "title": "대전고등법원 · 법원장 인사말 (이원범)",
+   "url": "https://djgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-daejeon-portrait-source",
+   "title": "대전고등법원 · 이원범 사진 원본",
+   "url": "https://djgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-daegu-chief-record",
+   "title": "대구고등법원 · 법원장 인사말 (윤종구)",
+   "url": "https://dggodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-daegu-portrait-source",
+   "title": "대구고등법원 · 윤종구 사진 원본",
+   "url": "https://dggodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-busan-chief-record",
+   "title": "부산고등법원 · 법원장 인사말 (최수환)",
+   "url": "https://bsgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-busan-portrait-source",
+   "title": "부산고등법원 · 최수환 사진 원본",
+   "url": "https://bsgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-gwangju-chief-record",
+   "title": "광주고등법원 · 법원장 인사말 (설범식)",
+   "url": "https://gjgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "high-court-gwangju-portrait-source",
+   "title": "광주고등법원 · 설범식 사진 원본",
+   "url": "https://gjgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
    "kind": "official",
    "datedOn": "2026-12-18"
   }
