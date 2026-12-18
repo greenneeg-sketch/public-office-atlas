@@ -262,12 +262,12 @@ test('June 2026 by-election districts connect predecessors, vacancies, and succe
   }
   // 강릉 vacancy is still open at the latest verified date
   const gangneung = api.search({ q: '강릉', date: '2026-12-12' });
-  assert.equal(gangneung.data.length, 0);
+  assert.deepEqual(gangneung.data.map(person => person.name), ['김중남']); // 강릉시장 (기초단체장 추가 후)
   assert.equal(gangneung.meta.assemblyVacancies.length, 1);
   assert.equal(gangneung.meta.assemblyVacancies[0].startsOn, '2026-07-16');
   assert.equal(gangneung.meta.assemblyVacancies[0].endsBefore, null);
   assert.equal(gangneung.meta.assemblyVacancies[0].lastVerifiedOn, '2026-12-12');
-  assert.deepEqual(api.search({ q: '강릉', date: '2026-07-15' }).data.map(person => person.name), ['권성동']);
+  assert.deepEqual(api.search({ q: '강릉', date: '2026-07-15' }).data.map(person => person.name).sort(), ['권성동', '김중남'].sort()); // 국회의원 + 강릉시장
 });
 
 test('party-change lookup follows departure, expulsion, and return dates', () => {

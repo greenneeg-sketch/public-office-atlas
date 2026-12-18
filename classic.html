@@ -29,6 +29,7 @@
             <a class="scope-link" href="./classic.html?scope=assembly" id="scope-assembly">국회</a>
             <a class="scope-link" href="./classic.html?scope=judiciary" id="scope-judiciary">법원·헌법재판소</a>
             <a class="scope-link" href="./classic.html?scope=governors" id="scope-governors">광역자치단체장</a>
+            <a class="scope-link scope-link-child" href="./classic.html?scope=local-heads" id="scope-local-heads">기초자치단체장</a>
             <a class="scope-link" href="./classic.html?scope=parties" id="scope-parties">정당 지도부</a>
           </div>
         </div>
@@ -154,7 +155,7 @@
     const scope = params.get('scope');
     search.value = params.get('q') ?? '';
     date.value = '';
-    const scopeRoots = { executive: ['executive'], governors: ['local-governors'], 'north-korea': ['north-korea'], assembly: ['legislature'], nis: ['national-intelligence'],
+    const scopeRoots = { executive: ['executive'], governors: ['local-governors'], 'local-heads': ['local-governors'], 'north-korea': ['north-korea'], assembly: ['legislature'], nis: ['national-intelligence'],
       judiciary: ['judiciary', 'constitutional-court'], parties: [], world: ['world-leaders'], whitehouse: ['us-government'],
       prosecution: ['public-prosecution-service'], police: ['national-police-agency'] };
     const rootIds = Object.hasOwn(scopeRoots, scope) ? scopeRoots[scope] : null;
@@ -669,9 +670,9 @@
         if (org.structureFrom && directory.date < org.structureFrom) return;
         if (org.regionalScope && !query && scope !== org.regionalScope) return;
         const isCommitteeGroup = org.kind === 'committee-group';
-        const collapsible = isCommitteeGroup || org.regionalScope;
+        const collapsible = isCommitteeGroup || org.regionalScope || ((scope === 'governors' || scope === 'local-heads') && org.parentId === 'local-governors');
         const body = element(collapsible ? 'details' : level === 2 ? 'article' : 'section');
-        if (collapsible) body.open = Boolean(query);
+        if (collapsible) body.open = Boolean(query) || (scope === 'local-heads' && ['local-seoul','local-busan'].includes(org.id));
         if (org.regionalScope) body.classList.add('regional-agency');
         if (level === 2) body.classList.add('org-panel');
         element(collapsible ? 'summary' : 'h' + Math.min(level + 1, 6), org.name, body);

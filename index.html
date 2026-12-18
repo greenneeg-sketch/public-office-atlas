@@ -120,6 +120,7 @@
   .executive-role img { width: 30px; height: 38px; object-fit: cover; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
   .executive-role small { margin-left: 5px; color: #465e5a; }
   .executive-roles li ul { border-left: 1px solid #bed5cd; margin-top: 6px; }
+  .local-region { margin: 6px 0; } .local-region summary { cursor: pointer; font-weight: 700; color: #075f52; padding: 8px 4px; }
   .executive-role-empty { display: block; padding: 4px 8px; font-size: 13px; color: #465e5a; }
   .executive-role-empty a { color: #075f52; text-underline-offset: .2em; }
   .official-sources { margin: 18px 0 0; padding: 0 12px; border: 1px solid #bed5cd; border-radius: 10px;
@@ -1925,6 +1926,80 @@ function whiteHouseSources() {
     ${links.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('')}
     </ul></details>`;
 }
+
+// 기초자치단체장 227명: 시·도별 섹션 + 지도 연동 (로컬 준비본)
+const LOCAL_REGION_ORDER = ['seoul','busan','daegu','incheon','jeonnam-gwangju','daejeon','ulsan','sejong','gyeonggi','gangwon','chungbuk','chungnam','jeonbuk','gyeongbuk','gyeongnam','jeju'];
+const LOCAL_REGION_CODE = { seoul:'11', busan:'21', daegu:'22', incheon:'23', 'jeonnam-gwangju':['24','36'], daejeon:'25', ulsan:'26', sejong:'29', gyeonggi:'31', gangwon:'32', chungbuk:'33', chungnam:'34', jeonbuk:'35', gyeongbuk:'37', gyeongnam:'38', jeju:'39' };
+function localHeadsByRegion() {
+  const groups = new Map(LOCAL_REGION_ORDER.map(slug => [slug, []]));
+  for (let page = 1; page <= 3; page++) {
+    const { data } = atlas.search(searchOpts({ q: '기초자치단체장', limit: 100, page }));
+    for (const person of data) for (const role of person.roles) {
+      const m = /^local-([a-z-]+)-\d+-head$/.exec(role.id ?? '');
+      if (m && groups.has(m[1])) groups.get(m[1]).push({ person, role });
+    }
+  }
+  for (const list of groups.values()) list.sort((a, b) => a.role.id.localeCompare(b.role.id));
+  return groups;
+}
+function localRegionName(slug) {
+  return catalog.organizations.find(org => org.id === 'local-' + slug)?.name ?? slug;
+}
+function localHeadsSection() {
+  const groups = localHeadsByRegion();
+  const total = [...groups.values()].reduce((n, list) => n + list.length, 0);
+  const sections = LOCAL_REGION_ORDER.filter(slug => groups.get(slug).length).map((slug, i) => {
+    const list = groups.get(slug);
+    return `<details class="local-region"${i < 2 ? ' open' : ''}><summary>${esc(localRegionName(slug))} ${list.length}명</summary>
+      <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></details>`;
+  }).join('');
+  return `<div class="section-title">기초자치단체장 ${total}명</div>
+    <p style="text-align:center"><button class="tile" type="button" data-local-map style="padding:10px 22px;min-width:200px"><b>지도에서 지역별로 보기</b></button></p>
+    ${sections}`;
+}
+let districtMapData = null;
+async function showLocalMap() {
+  if (!districtMapData) districtMapData = await (await fetch('./data/district-map.json')).json();
+  const groups = localHeadsByRegion();
+  const partyColors = { '더불어민주당': '#2e6fd8', '국민의힘': '#d83a34', '조국혁신당': '#1b3a6b', '무소속': '#9aa5a1' };
+  const colorOf = slug => {
+    const byParty = {};
+    for (const { role } of groups.get(slug) ?? []) byParty[role.term?.label] = (byParty[role.term?.label] ?? 0) + 1;
+    const top = Object.entries(byParty).sort((a, b) => b[1] - a[1])[0];
+    return top ? (partyColors[top[0]] ?? '#b9c6c0') : '#dfe6e2';
+  };
+  const paths = LOCAL_REGION_ORDER.flatMap(slug => {
+    const codes = [LOCAL_REGION_CODE[slug]].flat();
+    return codes.flatMap(code => (districtMapData[code] ?? []).map(d =>
+      `<path d="${d.d}" fill="${colorOf(slug)}" fill-opacity=".75" stroke="#fff" stroke-width=".35" data-local-region="${slug}" style="cursor:pointer"><title>${esc(localRegionName(slug))} 기초자치단체장 ${groups.get(slug).length}명</title></path>`));
+  }).join('');
+  const tiles = LOCAL_REGION_ORDER.filter(slug => groups.get(slug).length).map(slug =>
+    `<button class="tile" type="button" data-local-region="${slug}"><b>${esc(localRegionName(slug))}</b><span>${groups.get(slug).length}명</span></button>`).join('');
+  panel.scrollTop = 0;
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button>
+    <button class="tile" type="button" data-local-back>← 청와대 조직도</button>
+    <h2>기초자치단체장 지도</h2>
+    <div class="sub">지역을 클릭하면 그 지역 시장·군수·구청장이 나옵니다 · 색은 기초단체장 다수 정당</div>
+    <svg class="korea-map" viewBox="30 -2 172 224" role="img" aria-label="기초자치단체장 지역 지도"><g class="zoomable">${paths}</g></svg>
+    <div class="legend"><span><i style="background:#2e6fd8"></i>민주당 다수</span><span><i style="background:#d83a34"></i>국민의힘 다수</span></div>
+    <div class="people" style="gap:6px">${tiles}</div></section>`;
+  bindMapZoom(panel.querySelector('svg.korea-map'));
+  panel.querySelector('[data-local-back]').addEventListener('click', () => selectBuilding(blueHouseBuilding, false));
+  panel.querySelectorAll('[data-local-region]').forEach(el =>
+    el.addEventListener('click', () => showLocalRegion(el.dataset.localRegion)));
+}
+function showLocalRegion(slug) {
+  const list = localHeadsByRegion().get(slug) ?? [];
+  panel.scrollTop = 0;
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button>
+    <button class="tile" type="button" data-local-map-back>← 지도</button>
+    <h2>${esc(localRegionName(slug))} 기초자치단체장 ${list.length}명</h2>
+    <div class="sub">인물을 클릭하면 상세가 열립니다</div>
+    <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div></section>`;
+  bindPeople(panel);
+  panel.querySelector('[data-local-map-back]').addEventListener('click', showLocalMap);
+}
+
 function selectBuilding(b, moveCamera = true) {
   current = b; backTo = null; openPanel();
   if (moveCamera) flyTo(new THREE.Vector3(b.x, b.focusHeight ?? 1.1, b.z), 11.5, .95);
@@ -1954,7 +2029,7 @@ function selectBuilding(b, moveCamera = true) {
       return `<div class="section-title">${esc(sec.title)} ${list.length}명</div>
         <div class="people">${list.map(({ person, role }) => personCard(person, role.title, role)).join('')}</div>`;
     }).join('')}
-    ${b.id === 'bluehouse' ? executiveChart() : ''}
+    ${b.id === 'bluehouse' ? executiveChart() + localHeadsSection() : ''}
     ${b.buildingSource ? `<a class="building-reference" href="${esc(b.buildingSource)}" target="_blank" rel="noopener">공식 청사 사진·안내</a>` : ''}
     ${b.id === 'nkcabinet' ? `<button class="tile" type="button" data-play-building-scene="ufo">UFO 연출 보기</button>
       <a class="building-reference" href="./classic.html?scope=north-korea${selectedDate ? '&amp;date=' + esc(selectedDate) : ''}">북한 권력기구 인물·조직도에서 보기</a>` : ''}
@@ -1963,6 +2038,7 @@ function selectBuilding(b, moveCamera = true) {
       ${whiteHouseSources()}` : ''}
     </section>`;
   bindPeople(panel);
+  panel.querySelector('[data-local-map]')?.addEventListener('click', showLocalMap);
 }
 function showMap() {
   const counts = {};
