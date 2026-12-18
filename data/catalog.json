@@ -2133,6 +2133,180 @@
    "aliases": [
     "제주지법"
    ]
+  },
+  {
+   "id": "patent-court",
+   "name": "특허법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://patent.scourt.go.kr/",
+   "aliases": []
+  },
+  {
+   "id": "family-court-seoul",
+   "name": "서울가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://slfamily.scourt.go.kr/",
+   "aliases": [
+    "서울가정"
+   ]
+  },
+  {
+   "id": "family-court-busan",
+   "name": "부산가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://bsfamily.scourt.go.kr/",
+   "aliases": [
+    "부산가정"
+   ]
+  },
+  {
+   "id": "family-court-daejeon",
+   "name": "대전가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://djfamily.scourt.go.kr/",
+   "aliases": [
+    "대전가정"
+   ]
+  },
+  {
+   "id": "family-court-daegu",
+   "name": "대구가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://dgfamily.scourt.go.kr/",
+   "aliases": [
+    "대구가정"
+   ]
+  },
+  {
+   "id": "family-court-gwangju",
+   "name": "광주가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://gjfamily.scourt.go.kr/",
+   "aliases": [
+    "광주가정"
+   ]
+  },
+  {
+   "id": "family-court-incheon",
+   "name": "인천가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://icfamily.scourt.go.kr/",
+   "aliases": [
+    "인천가정"
+   ]
+  },
+  {
+   "id": "family-court-ulsan",
+   "name": "울산가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://usfamily.scourt.go.kr/",
+   "aliases": [
+    "울산가정"
+   ]
+  },
+  {
+   "id": "family-court-suwon",
+   "name": "수원가정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://swfamily.scourt.go.kr/",
+   "aliases": [
+    "수원가정"
+   ]
+  },
+  {
+   "id": "administrative-court-seoul",
+   "name": "서울행정법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://sladmin.scourt.go.kr/",
+   "aliases": [
+    "서울행정"
+   ]
+  },
+  {
+   "id": "rehabilitation-court-seoul",
+   "name": "서울회생법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://slb.scourt.go.kr/",
+   "aliases": [
+    "서울회생"
+   ]
+  },
+  {
+   "id": "rehabilitation-court-suwon",
+   "name": "수원회생법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://swb.scourt.go.kr/",
+   "aliases": [
+    "수원회생"
+   ]
+  },
+  {
+   "id": "rehabilitation-court-busan",
+   "name": "부산회생법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://bsb.scourt.go.kr/",
+   "aliases": [
+    "부산회생"
+   ]
+  },
+  {
+   "id": "rehabilitation-court-daejeon",
+   "name": "대전회생법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://djb.scourt.go.kr/",
+   "aliases": [
+    "대전회생"
+   ]
+  },
+  {
+   "id": "rehabilitation-court-daegu",
+   "name": "대구회생법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://dgb.scourt.go.kr/",
+   "aliases": [
+    "대구회생"
+   ]
+  },
+  {
+   "id": "rehabilitation-court-gwangju",
+   "name": "광주회생법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://gjb.scourt.go.kr/",
+   "aliases": [
+    "광주회생"
+   ]
   }
  ],
  "offices": [
@@ -8235,6 +8409,198 @@
    "aliases": [
     "지방법원장",
     "제주지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "patent-court-chief",
+   "organizationId": "patent-court",
+   "title": "특허법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "특허법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-seoul-chief",
+   "organizationId": "family-court-seoul",
+   "title": "서울가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-busan-chief",
+   "organizationId": "family-court-busan",
+   "title": "부산가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-daejeon-chief",
+   "organizationId": "family-court-daejeon",
+   "title": "대전가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-daegu-chief",
+   "organizationId": "family-court-daegu",
+   "title": "대구가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-gwangju-chief",
+   "organizationId": "family-court-gwangju",
+   "title": "광주가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-incheon-chief",
+   "organizationId": "family-court-incheon",
+   "title": "인천가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-ulsan-chief",
+   "organizationId": "family-court-ulsan",
+   "title": "울산가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "family-court-suwon-chief",
+   "organizationId": "family-court-suwon",
+   "title": "수원가정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "가정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "administrative-court-seoul-chief",
+   "organizationId": "administrative-court-seoul",
+   "title": "서울행정법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "행정법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-seoul-chief",
+   "organizationId": "rehabilitation-court-seoul",
+   "title": "서울회생법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "회생법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-suwon-chief",
+   "organizationId": "rehabilitation-court-suwon",
+   "title": "수원회생법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "회생법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-busan-chief",
+   "organizationId": "rehabilitation-court-busan",
+   "title": "부산회생법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "회생법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-daejeon-chief",
+   "organizationId": "rehabilitation-court-daejeon",
+   "title": "대전회생법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "회생법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-daegu-chief",
+   "organizationId": "rehabilitation-court-daegu",
+   "title": "대구회생법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "회생법원장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-gwangju-chief",
+   "organizationId": "rehabilitation-court-gwangju",
+   "title": "광주회생법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "전문법원장",
+    "회생법원장"
    ],
    "asOf": "2026-12-18"
   }
@@ -22376,6 +22742,400 @@
     ],
     "source": "district-court-jeju-chief-record"
    }
+  },
+  {
+   "id": "patent-court-chief-holder",
+   "name": "한규현",
+   "relatedSourceIds": [],
+   "profileUrl": "https://patent.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739161406991_132326.jpg",
+    "sourceId": "patent-court-portrait-source",
+    "credit": "특허법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "특허법원 수석부장판사"
+     },
+     {
+      "title": "특허법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "patent-court-chief-record"
+   }
+  },
+  {
+   "id": "family-court-seoul-chief-holder",
+   "name": "이원형",
+   "relatedSourceIds": [],
+   "profileUrl": "https://slfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739147918424_093838.jpg",
+    "sourceId": "family-court-seoul-portrait-source",
+    "credit": "서울가정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1962",
+    "career": [
+     {
+      "title": "서울고등법원 부장판사"
+     },
+     {
+      "title": "서울가정법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "family-court-seoul-chief-record"
+   }
+  },
+  {
+   "id": "family-court-busan-chief-holder",
+   "name": "박양준",
+   "relatedSourceIds": [],
+   "profileUrl": "https://bsfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739410048573_102728.jpg",
+    "sourceId": "family-court-busan-portrait-source",
+    "credit": "부산가정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1964",
+    "career": [
+     {
+      "title": "의정부지방법원 부장판사"
+     },
+     {
+      "title": "부산가정법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "family-court-busan-chief-record"
+   }
+  },
+  {
+   "id": "family-court-daejeon-chief-holder",
+   "name": "김정민",
+   "relatedSourceIds": [],
+   "profileUrl": "https://djfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770710523440_170203.jpg",
+    "sourceId": "family-court-daejeon-portrait-source",
+    "credit": "대전가정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "서울동부지방법원 수석부장판사"
+     },
+     {
+      "title": "대전가정법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "family-court-daejeon-chief-record"
+   }
+  },
+  {
+   "id": "family-court-daegu-chief-holder",
+   "name": "임해지",
+   "relatedSourceIds": [],
+   "profileUrl": "https://dgfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1751522645214_150405.jpg",
+    "sourceId": "family-court-daegu-portrait-source",
+    "credit": "대구가정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1968",
+    "career": [
+     {
+      "title": "서울중앙지방법원 민사제2수석부장판사"
+     },
+     {
+      "title": "대구가정법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "family-court-daegu-chief-record"
+   }
+  },
+  {
+   "id": "family-court-gwangju-chief-holder",
+   "name": "김승정",
+   "relatedSourceIds": [],
+   "profileUrl": "https://gjfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "bio": {
+    "bornOn": "1970",
+    "career": [
+     {
+      "title": "서울중앙지방법원 부장판사"
+     },
+     {
+      "title": "광주가정법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "family-court-gwangju-chief-record"
+   }
+  },
+  {
+   "id": "family-court-incheon-chief-holder",
+   "name": "김도균",
+   "relatedSourceIds": [],
+   "profileUrl": "https://icfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770592291370_081131.jpg",
+    "sourceId": "family-court-incheon-portrait-source",
+    "credit": "인천가정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "서울중앙지방법원 부장판사"
+     },
+     {
+      "title": "인천가정법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "family-court-incheon-chief-record"
+   }
+  },
+  {
+   "id": "family-court-ulsan-chief-holder",
+   "name": "안종화",
+   "relatedSourceIds": [],
+   "profileUrl": "https://usfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1771562238293_133718.jpg",
+    "sourceId": "family-court-ulsan-portrait-source",
+    "credit": "울산가정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "의정부지방법원 부장판사"
+     },
+     {
+      "title": "울산가정법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "family-court-ulsan-chief-record"
+   }
+  },
+  {
+   "id": "family-court-suwon-chief-holder",
+   "name": "김래니",
+   "relatedSourceIds": [],
+   "profileUrl": "https://swfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1773100937849_090217.jpg",
+    "sourceId": "family-court-suwon-portrait-source",
+    "credit": "수원가정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "대구지방법원 부장판사"
+     },
+     {
+      "title": "수원가정법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "family-court-suwon-chief-record"
+   }
+  },
+  {
+   "id": "administrative-court-seoul-chief-holder",
+   "name": "정선재",
+   "relatedSourceIds": [],
+   "profileUrl": "https://sladmin.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1771547179379_092619.jpg",
+    "sourceId": "administrative-court-seoul-portrait-source",
+    "credit": "서울행정법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "서울고등법원 부장판사"
+     },
+     {
+      "title": "서울행정법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "administrative-court-seoul-chief-record"
+   }
+  },
+  {
+   "id": "rehabilitation-court-seoul-chief-holder",
+   "name": "정준영",
+   "relatedSourceIds": [],
+   "profileUrl": "https://slb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739949150764_161230.jpg",
+    "sourceId": "rehabilitation-court-seoul-portrait-source",
+    "credit": "서울회생법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "서울고등법원 부장판사"
+     },
+     {
+      "title": "서울회생법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "rehabilitation-court-seoul-chief-record"
+   }
+  },
+  {
+   "id": "rehabilitation-court-suwon-chief-holder",
+   "name": "이성용",
+   "relatedSourceIds": [],
+   "profileUrl": "https://swb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1775104441564_133401.jpg",
+    "sourceId": "rehabilitation-court-suwon-portrait-source",
+    "credit": "수원회생법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     25,
+     35,
+     35,
+     25
+    ]
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "수원지방법원 부장판사"
+     },
+     {
+      "title": "수원회생법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "rehabilitation-court-suwon-chief-record"
+   }
+  },
+  {
+   "id": "rehabilitation-court-busan-chief-holder",
+   "name": "성익경",
+   "relatedSourceIds": [],
+   "profileUrl": "https://bsb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770597756271_094236.JPG",
+    "sourceId": "rehabilitation-court-busan-portrait-source",
+    "credit": "부산회생법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "부산지방법원 부장판사"
+     },
+     {
+      "title": "부산회생법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "rehabilitation-court-busan-chief-record"
+   }
+  },
+  {
+   "id": "rehabilitation-court-daejeon-chief-holder",
+   "name": "성보기",
+   "relatedSourceIds": [],
+   "profileUrl": "https://djb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1792117448105_112408.png",
+    "sourceId": "rehabilitation-court-daejeon-portrait-source",
+    "credit": "대전회생법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     5,
+     35,
+     40,
+     5
+    ]
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "전주지방법원 부장판사"
+     },
+     {
+      "title": "대전회생법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "rehabilitation-court-daejeon-chief-record"
+   }
+  },
+  {
+   "id": "rehabilitation-court-daegu-chief-holder",
+   "name": "심현욱",
+   "relatedSourceIds": [],
+   "profileUrl": "https://dgb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1772065329085_092209.png",
+    "sourceId": "rehabilitation-court-daegu-portrait-source",
+    "credit": "대구회생법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "울산지방법원 수석부장판사"
+     },
+     {
+      "title": "대구회생법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "rehabilitation-court-daegu-chief-record"
+   }
+  },
+  {
+   "id": "rehabilitation-court-gwangju-chief-holder",
+   "name": "김성주",
+   "relatedSourceIds": [],
+   "profileUrl": "https://gjb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1772697859817_170419.jpg",
+    "sourceId": "rehabilitation-court-gwangju-portrait-source",
+    "credit": "광주회생법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "광주지방법원 부장판사"
+     },
+     {
+      "title": "광주회생법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "rehabilitation-court-gwangju-chief-record"
+   }
   }
  ],
  "terms": [
@@ -30760,6 +31520,214 @@
    "verificationSourceIds": [
     "district-court-jeju-chief-record"
    ]
+  },
+  {
+   "officeId": "patent-court-chief",
+   "personId": "patent-court-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "patent-court-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "patent-court-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-seoul-chief",
+   "personId": "family-court-seoul-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-seoul-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-seoul-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-busan-chief",
+   "personId": "family-court-busan-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-busan-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-busan-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-daejeon-chief",
+   "personId": "family-court-daejeon-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-daejeon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-daejeon-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-daegu-chief",
+   "personId": "family-court-daegu-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-daegu-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-daegu-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-gwangju-chief",
+   "personId": "family-court-gwangju-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-gwangju-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-gwangju-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-incheon-chief",
+   "personId": "family-court-incheon-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-incheon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-incheon-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-ulsan-chief",
+   "personId": "family-court-ulsan-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-ulsan-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-ulsan-chief-record"
+   ]
+  },
+  {
+   "officeId": "family-court-suwon-chief",
+   "personId": "family-court-suwon-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "family-court-suwon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "family-court-suwon-chief-record"
+   ]
+  },
+  {
+   "officeId": "administrative-court-seoul-chief",
+   "personId": "administrative-court-seoul-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "administrative-court-seoul-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "administrative-court-seoul-chief-record"
+   ]
+  },
+  {
+   "officeId": "rehabilitation-court-seoul-chief",
+   "personId": "rehabilitation-court-seoul-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "rehabilitation-court-seoul-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "rehabilitation-court-seoul-chief-record"
+   ]
+  },
+  {
+   "officeId": "rehabilitation-court-suwon-chief",
+   "personId": "rehabilitation-court-suwon-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "rehabilitation-court-suwon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "rehabilitation-court-suwon-chief-record"
+   ]
+  },
+  {
+   "officeId": "rehabilitation-court-busan-chief",
+   "personId": "rehabilitation-court-busan-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "rehabilitation-court-busan-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "rehabilitation-court-busan-chief-record"
+   ]
+  },
+  {
+   "officeId": "rehabilitation-court-daejeon-chief",
+   "personId": "rehabilitation-court-daejeon-chief-holder",
+   "startsOn": "2026-03-01",
+   "endsOn": null,
+   "sourceIds": [
+    "rehabilitation-court-daejeon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "rehabilitation-court-daejeon-chief-record"
+   ]
+  },
+  {
+   "officeId": "rehabilitation-court-daegu-chief",
+   "personId": "rehabilitation-court-daegu-chief-holder",
+   "startsOn": "2026-03-01",
+   "endsOn": null,
+   "sourceIds": [
+    "rehabilitation-court-daegu-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "rehabilitation-court-daegu-chief-record"
+   ]
+  },
+  {
+   "officeId": "rehabilitation-court-gwangju-chief",
+   "personId": "rehabilitation-court-gwangju-chief-holder",
+   "startsOn": "2026-03-01",
+   "endsOn": null,
+   "sourceIds": [
+    "rehabilitation-court-gwangju-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "rehabilitation-court-gwangju-chief-record"
+   ]
   }
  ],
  "sources": [
@@ -35523,6 +36491,223 @@
    "id": "district-court-jeju-portrait-source",
    "title": "제주지방법원 · 이흥권 사진 원본",
    "url": "https://jeju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "patent-court-chief-record",
+   "title": "특허법원 · 법원장 인사말 (한규현)",
+   "url": "https://patent.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "patent-court-portrait-source",
+   "title": "특허법원 · 한규현 사진 원본",
+   "url": "https://patent.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-seoul-chief-record",
+   "title": "서울가정법원 · 법원장 인사말 (이원형)",
+   "url": "https://slfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-seoul-portrait-source",
+   "title": "서울가정법원 · 이원형 사진 원본",
+   "url": "https://slfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-busan-chief-record",
+   "title": "부산가정법원 · 법원장 인사말 (박양준)",
+   "url": "https://bsfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-busan-portrait-source",
+   "title": "부산가정법원 · 박양준 사진 원본",
+   "url": "https://bsfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-daejeon-chief-record",
+   "title": "대전가정법원 · 법원장 인사말 (김정민)",
+   "url": "https://djfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-daejeon-portrait-source",
+   "title": "대전가정법원 · 김정민 사진 원본",
+   "url": "https://djfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-daegu-chief-record",
+   "title": "대구가정법원 · 법원장 인사말 (임해지)",
+   "url": "https://dgfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-daegu-portrait-source",
+   "title": "대구가정법원 · 임해지 사진 원본",
+   "url": "https://dgfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-gwangju-chief-record",
+   "title": "광주가정법원 · 법원장 인사말 (김승정)",
+   "url": "https://gjfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-incheon-chief-record",
+   "title": "인천가정법원 · 법원장 인사말 (김도균)",
+   "url": "https://icfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-incheon-portrait-source",
+   "title": "인천가정법원 · 김도균 사진 원본",
+   "url": "https://icfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-ulsan-chief-record",
+   "title": "울산가정법원 · 법원장 인사말 (안종화)",
+   "url": "https://usfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-ulsan-portrait-source",
+   "title": "울산가정법원 · 안종화 사진 원본",
+   "url": "https://usfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-suwon-chief-record",
+   "title": "수원가정법원 · 법원장 인사말 (김래니)",
+   "url": "https://swfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "family-court-suwon-portrait-source",
+   "title": "수원가정법원 · 김래니 사진 원본",
+   "url": "https://swfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "administrative-court-seoul-chief-record",
+   "title": "서울행정법원 · 법원장 인사말 (정선재)",
+   "url": "https://sladmin.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "administrative-court-seoul-portrait-source",
+   "title": "서울행정법원 · 정선재 사진 원본",
+   "url": "https://sladmin.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-seoul-chief-record",
+   "title": "서울회생법원 · 법원장 인사말 (정준영)",
+   "url": "https://slb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-seoul-portrait-source",
+   "title": "서울회생법원 · 정준영 사진 원본",
+   "url": "https://slb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-suwon-chief-record",
+   "title": "수원회생법원 · 법원장 인사말 (이성용)",
+   "url": "https://swb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-suwon-portrait-source",
+   "title": "수원회생법원 · 이성용 사진 원본",
+   "url": "https://swb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-busan-chief-record",
+   "title": "부산회생법원 · 법원장 인사말 (성익경)",
+   "url": "https://bsb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-busan-portrait-source",
+   "title": "부산회생법원 · 성익경 사진 원본",
+   "url": "https://bsb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-daejeon-chief-record",
+   "title": "대전회생법원 · 법원장 인사말 (성보기)",
+   "url": "https://djb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-daejeon-portrait-source",
+   "title": "대전회생법원 · 성보기 사진 원본",
+   "url": "https://djb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-daegu-chief-record",
+   "title": "대구회생법원 · 법원장 인사말 (심현욱)",
+   "url": "https://dgb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-daegu-portrait-source",
+   "title": "대구회생법원 · 심현욱 사진 원본",
+   "url": "https://dgb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-gwangju-chief-record",
+   "title": "광주회생법원 · 법원장 인사말 (김성주)",
+   "url": "https://gjb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "rehabilitation-court-gwangju-portrait-source",
+   "title": "광주회생법원 · 김성주 사진 원본",
+   "url": "https://gjb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
    "kind": "official",
    "datedOn": "2026-12-18"
   }
