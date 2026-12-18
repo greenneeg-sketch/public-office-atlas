@@ -1930,6 +1930,209 @@
    "aliases": [
     "제주경찰청"
    ]
+  },
+  {
+   "id": "district-court-seoul-central",
+   "name": "서울중앙지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://seoul.scourt.go.kr/",
+   "aliases": [
+    "중앙지법",
+    "서울중앙지법"
+   ]
+  },
+  {
+   "id": "district-court-seoul-east",
+   "name": "서울동부지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://sldongbu.scourt.go.kr/",
+   "aliases": [
+    "동부지법",
+    "서울동부지법"
+   ]
+  },
+  {
+   "id": "district-court-seoul-south",
+   "name": "서울남부지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://slnambu.scourt.go.kr/",
+   "aliases": [
+    "남부지법",
+    "서울남부지법"
+   ]
+  },
+  {
+   "id": "district-court-seoul-north",
+   "name": "서울북부지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://slbukbu.scourt.go.kr/",
+   "aliases": [
+    "북부지법",
+    "서울북부지법"
+   ]
+  },
+  {
+   "id": "district-court-seoul-west",
+   "name": "서울서부지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://slseobu.scourt.go.kr/",
+   "aliases": [
+    "서부지법",
+    "서울서부지법"
+   ]
+  },
+  {
+   "id": "district-court-uijeongbu",
+   "name": "의정부지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://uijeongbu.scourt.go.kr/",
+   "aliases": [
+    "의정부지법"
+   ]
+  },
+  {
+   "id": "district-court-incheon",
+   "name": "인천지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://incheon.scourt.go.kr/",
+   "aliases": [
+    "인천지법"
+   ]
+  },
+  {
+   "id": "district-court-suwon",
+   "name": "수원지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://suwon.scourt.go.kr/",
+   "aliases": [
+    "수원지법"
+   ]
+  },
+  {
+   "id": "district-court-chuncheon",
+   "name": "춘천지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://chuncheon.scourt.go.kr/",
+   "aliases": [
+    "춘천지법"
+   ]
+  },
+  {
+   "id": "district-court-daejeon",
+   "name": "대전지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://daejeon.scourt.go.kr/",
+   "aliases": [
+    "대전지법"
+   ]
+  },
+  {
+   "id": "district-court-cheongju",
+   "name": "청주지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://cheongju.scourt.go.kr/",
+   "aliases": [
+    "청주지법"
+   ]
+  },
+  {
+   "id": "district-court-daegu",
+   "name": "대구지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://daegu.scourt.go.kr/",
+   "aliases": [
+    "대구지법"
+   ]
+  },
+  {
+   "id": "district-court-busan",
+   "name": "부산지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://busan.scourt.go.kr/",
+   "aliases": [
+    "부산지법"
+   ]
+  },
+  {
+   "id": "district-court-ulsan",
+   "name": "울산지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://ulsan.scourt.go.kr/",
+   "aliases": [
+    "울산지법"
+   ]
+  },
+  {
+   "id": "district-court-changwon",
+   "name": "창원지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://changwon.scourt.go.kr/",
+   "aliases": [
+    "창원지법"
+   ]
+  },
+  {
+   "id": "district-court-gwangju",
+   "name": "광주지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://gwangju.scourt.go.kr/",
+   "aliases": [
+    "광주지법"
+   ]
+  },
+  {
+   "id": "district-court-jeonju",
+   "name": "전주지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://jeonju.scourt.go.kr/",
+   "aliases": [
+    "전주지법"
+   ]
+  },
+  {
+   "id": "district-court-jeju",
+   "name": "제주지방법원",
+   "kind": "agency-unit",
+   "country": "KR",
+   "parentId": "judiciary",
+   "website": "https://jeju.scourt.go.kr/",
+   "aliases": [
+    "제주지법"
+   ]
   }
  ],
  "offices": [
@@ -7813,6 +8016,227 @@
     "regional-police-directory"
    ],
    "asOf": "2026-12-14"
+  },
+  {
+   "id": "district-court-seoul-central-chief",
+   "organizationId": "district-court-seoul-central",
+   "title": "서울중앙지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "중앙지법장",
+    "서울중앙지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-east-chief",
+   "organizationId": "district-court-seoul-east",
+   "title": "서울동부지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "동부지법장",
+    "서울동부지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-south-chief",
+   "organizationId": "district-court-seoul-south",
+   "title": "서울남부지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "남부지법장",
+    "서울남부지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-north-chief",
+   "organizationId": "district-court-seoul-north",
+   "title": "서울북부지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "북부지법장",
+    "서울북부지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-west-chief",
+   "organizationId": "district-court-seoul-west",
+   "title": "서울서부지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "서부지법장",
+    "서울서부지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-uijeongbu-chief",
+   "organizationId": "district-court-uijeongbu",
+   "title": "의정부지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "의정부지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-incheon-chief",
+   "organizationId": "district-court-incheon",
+   "title": "인천지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "인천지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-suwon-chief",
+   "organizationId": "district-court-suwon",
+   "title": "수원지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "수원지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-chuncheon-chief",
+   "organizationId": "district-court-chuncheon",
+   "title": "춘천지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "춘천지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-daejeon-chief",
+   "organizationId": "district-court-daejeon",
+   "title": "대전지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "대전지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-cheongju-chief",
+   "organizationId": "district-court-cheongju",
+   "title": "청주지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "청주지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-daegu-chief",
+   "organizationId": "district-court-daegu",
+   "title": "대구지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "대구지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-busan-chief",
+   "organizationId": "district-court-busan",
+   "title": "부산지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "부산지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-ulsan-chief",
+   "organizationId": "district-court-ulsan",
+   "title": "울산지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "울산지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-changwon-chief",
+   "organizationId": "district-court-changwon",
+   "title": "창원지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "창원지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-gwangju-chief",
+   "organizationId": "district-court-gwangju",
+   "title": "광주지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "광주지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-jeonju-chief",
+   "organizationId": "district-court-jeonju",
+   "title": "전주지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "전주지법장"
+   ],
+   "asOf": "2026-12-18"
+  },
+  {
+   "id": "district-court-jeju-chief",
+   "organizationId": "district-court-jeju",
+   "title": "제주지방법원장",
+   "country": "KR",
+   "parentId": null,
+   "aliases": [
+    "지방법원장",
+    "제주지법장"
+   ],
+   "asOf": "2026-12-18"
   }
  ],
  "people": [
@@ -21287,6 +21711,671 @@
     "rights": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
    }
+  },
+  {
+   "id": "district-court-seoul-central-chief-holder",
+   "name": "오민석",
+   "relatedSourceIds": [],
+   "profileUrl": "https://seoul.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739143095919_081815.jpg",
+    "sourceId": "district-court-seoul-central-portrait-source",
+    "credit": "서울중앙지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1969",
+    "education": [
+     "서울고등학교",
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "서울지방법원 판사 임관",
+      "from": "1997"
+     },
+     {
+      "title": "법원행정처 민사심의관"
+     },
+     {
+      "title": "수원지방법원 성남지원장"
+     },
+     {
+      "title": "대법원 수석재판연구관"
+     },
+     {
+      "title": "서울중앙지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-seoul-central-chief-record"
+   }
+  },
+  {
+   "id": "district-court-seoul-east-chief-holder",
+   "name": "고종영",
+   "relatedSourceIds": [],
+   "profileUrl": "https://sldongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770870634632_133034.jpg",
+    "sourceId": "district-court-seoul-east-portrait-source",
+    "credit": "서울동부지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1968-02-07",
+    "education": [
+     "숭실고등학교",
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "대전지방법원 판사 임관",
+      "from": "1997"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "부산지방법원 부장판사"
+     },
+     {
+      "title": "서울동부지방법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "district-court-seoul-east-chief-record"
+   }
+  },
+  {
+   "id": "district-court-seoul-south-chief-holder",
+   "name": "윤경아",
+   "relatedSourceIds": [],
+   "profileUrl": "https://slnambu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://kbhvfnyo14945.edge.naverncp.com/data2/content/image/2023/02/03/.cache/512/2023020366679200.jpg",
+    "sourceId": "district-court-seoul-south-portrait-source",
+    "credit": "강원일보 · 법률신문",
+    "rights": "출처 표시 · 언론/기관 제공 사진"
+   },
+   "bio": {
+    "education": [
+     "진명여자고등학교",
+     "서울대학교 사법학과"
+    ],
+    "career": [
+     {
+      "title": "춘천지방법원 판사"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "법원행정처 윤리감사관"
+     },
+     {
+      "title": "춘천지방법원 수석부장판사"
+     },
+     {
+      "title": "서울남부지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-seoul-south-chief-record"
+   }
+  },
+  {
+   "id": "district-court-seoul-north-chief-holder",
+   "name": "윤상도",
+   "relatedSourceIds": [
+    "yoon-sang-do-resignation-offer"
+   ],
+   "profileUrl": "https://slbukbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1738979009457_104329.jpg",
+    "sourceId": "district-court-seoul-north-portrait-source",
+    "credit": "서울북부지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1969",
+    "birthPlace": "전라북도 익산시",
+    "education": [
+     "남성고등학교",
+     "연세대학교"
+    ],
+    "career": [
+     {
+      "title": "수원지방법원 판사 임관",
+      "from": "1998"
+     },
+     {
+      "title": "법원행정처 사법정책심의관"
+     },
+     {
+      "title": "서울중앙·남부·동부지방법원 부장판사"
+     },
+     {
+      "title": "서울북부지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-seoul-north-chief-record"
+   }
+  },
+  {
+   "id": "district-court-seoul-west-chief-holder",
+   "name": "김태업",
+   "relatedSourceIds": [],
+   "profileUrl": "https://slseobu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1738283791064_093631.jpg",
+    "sourceId": "district-court-seoul-west-portrait-source",
+    "credit": "서울서부지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1968",
+    "education": [
+     "서울대학교 공법학과"
+    ],
+    "career": [
+     {
+      "title": "전주지방법원 판사 임용",
+      "from": "1999"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "사법연수원 교수"
+     },
+     {
+      "title": "서울남부지방법원 수석부장판사"
+     },
+     {
+      "title": "서울서부지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-seoul-west-chief-record"
+   }
+  },
+  {
+   "id": "district-court-uijeongbu-chief-holder",
+   "name": "황병헌",
+   "relatedSourceIds": [],
+   "profileUrl": "https://uijeongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1740727059359_161739.jpg",
+    "sourceId": "district-court-uijeongbu-portrait-source",
+    "credit": "의정부지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1970",
+    "education": [
+     "경희고등학교",
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "서울지방법원 판사 임관",
+      "from": "1999"
+     },
+     {
+      "title": "사법연수원 교수"
+     },
+     {
+      "title": "인천지방법원 부천지원장"
+     },
+     {
+      "title": "울산지방법원 수석부장판사"
+     },
+     {
+      "title": "의정부지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-uijeongbu-chief-record"
+   }
+  },
+  {
+   "id": "district-court-incheon-chief-holder",
+   "name": "강성수",
+   "relatedSourceIds": [],
+   "profileUrl": "https://incheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770686278613_101758.JPG",
+    "sourceId": "district-court-incheon-portrait-source",
+    "credit": "인천지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1970",
+    "education": [
+     "성남고등학교",
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "서울지방법원 서부지원 판사 임관",
+      "from": "2001"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "대전지방법원 천안지원장"
+     },
+     {
+      "title": "인천지방법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "district-court-incheon-chief-record"
+   }
+  },
+  {
+   "id": "district-court-suwon-chief-holder",
+   "name": "임상기",
+   "relatedSourceIds": [],
+   "profileUrl": "https://suwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1771563470742_135750.jpg",
+    "sourceId": "district-court-suwon-portrait-source",
+    "credit": "수원지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1966",
+    "birthPlace": "경상북도 예천군",
+    "education": [
+     "대구 영신고등학교",
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "대구지방법원 판사 임관",
+      "from": "1994"
+     },
+     {
+      "title": "대구지방법원 수석부장판사"
+     },
+     {
+      "title": "수원고등법원 부장판사·수석부장판사"
+     },
+     {
+      "title": "수원지방법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "district-court-suwon-chief-record"
+   }
+  },
+  {
+   "id": "district-court-chuncheon-chief-holder",
+   "name": "김재호",
+   "relatedSourceIds": [],
+   "profileUrl": "https://chuncheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1740111995751_132635.jpg",
+    "sourceId": "district-court-chuncheon-portrait-source",
+    "credit": "춘천지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1963-12-04",
+    "birthPlace": "서울특별시",
+    "education": [
+     "경성고등학교",
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "수원지방법원 판사",
+      "from": "1992"
+     },
+     {
+      "title": "대전지방법원 서산지원장"
+     },
+     {
+      "title": "서울고등법원 부장판사"
+     },
+     {
+      "title": "춘천지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-chuncheon-chief-record"
+   }
+  },
+  {
+   "id": "district-court-daejeon-chief-holder",
+   "name": "오영표",
+   "relatedSourceIds": [],
+   "profileUrl": "https://daejeon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1772495502357_085142.jpg",
+    "sourceId": "district-court-daejeon-portrait-source",
+    "credit": "대전지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1965",
+    "birthPlace": "전라남도 화순군",
+    "education": [
+     "광주제일고등학교",
+     "서울대학교 공법학과"
+    ],
+    "career": [
+     {
+      "title": "광주지방법원 판사",
+      "from": "1999"
+     },
+     {
+      "title": "대전고등법원 판사"
+     },
+     {
+      "title": "대전지방법원 수석부장판사"
+     },
+     {
+      "title": "대전지방법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "district-court-daejeon-chief-record"
+   }
+  },
+  {
+   "id": "district-court-cheongju-chief-holder",
+   "name": "조미연",
+   "relatedSourceIds": [],
+   "profileUrl": "https://cheongju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1740128365120_175925.jpg",
+    "sourceId": "district-court-cheongju-portrait-source",
+    "credit": "청주지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1967-01-20",
+    "birthPlace": "광주광역시",
+    "education": [
+     "휘경여자고등학교",
+     "성균관대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "광주지방법원 목포지원 판사"
+     },
+     {
+      "title": "청주·수원·서울행정·춘천지방법원 부장판사"
+     },
+     {
+      "title": "청주지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-cheongju-chief-record"
+   }
+  },
+  {
+   "id": "district-court-daegu-chief-holder",
+   "name": "강동명",
+   "relatedSourceIds": [],
+   "profileUrl": "https://daegu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739432209397_163649.JPG",
+    "sourceId": "district-court-daegu-portrait-source",
+    "credit": "대구지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     2,
+     28,
+     38,
+     28
+    ]
+   },
+   "bio": {
+    "bornOn": "1964-01-29",
+    "birthPlace": "대구광역시",
+    "education": [
+     "경북대학교 사범대학 부설고등학교",
+     "서울대학교 사법학과"
+    ],
+    "career": [
+     {
+      "title": "판사 임용",
+      "from": "1992"
+     },
+     {
+      "title": "대구지방법원 김천·포항지원장"
+     },
+     {
+      "title": "대구고등법원 수석부장판사"
+     },
+     {
+      "title": "대구지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-daegu-chief-record"
+   }
+  },
+  {
+   "id": "district-court-busan-chief-holder",
+   "name": "김문관",
+   "relatedSourceIds": [],
+   "profileUrl": "https://busan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739342424804_154024.jpg",
+    "sourceId": "district-court-busan-portrait-source",
+    "credit": "부산지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1964",
+    "birthPlace": "부산광역시",
+    "education": [
+     "배정고등학교",
+     "서울대학교 공법학과",
+     "서울대학교 대학원 석사"
+    ],
+    "career": [
+     {
+      "title": "서울형사지방법원 판사"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "부산고등법원 수석부장판사"
+     },
+     {
+      "title": "부산지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-busan-chief-record"
+   }
+  },
+  {
+   "id": "district-court-ulsan-chief-holder",
+   "name": "유진현",
+   "relatedSourceIds": [],
+   "profileUrl": "https://ulsan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1740379894486_155134.jpg",
+    "sourceId": "district-court-ulsan-portrait-source",
+    "credit": "울산지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1971",
+    "birthPlace": "서울특별시",
+    "education": [
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "서울지방법원 판사"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "대전·서울행정·서울남부·울산지방법원 부장판사"
+     },
+     {
+      "title": "울산지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-ulsan-chief-record"
+   }
+  },
+  {
+   "id": "district-court-changwon-chief-holder",
+   "name": "이영훈",
+   "relatedSourceIds": [],
+   "profileUrl": "https://changwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739151394018_103634.jpg",
+    "sourceId": "district-court-changwon-portrait-source",
+    "credit": "창원지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1970",
+    "birthPlace": "대전광역시",
+    "education": [
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "서울남부지방법원 판사"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "법원행정처 형사심의관·전산정보관리국장"
+     },
+     {
+      "title": "창원지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-changwon-chief-record"
+   }
+  },
+  {
+   "id": "district-court-gwangju-chief-holder",
+   "name": "장용기",
+   "relatedSourceIds": [],
+   "profileUrl": "https://gwangju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739755927375_103207.jpg",
+    "sourceId": "district-court-gwangju-portrait-source",
+    "credit": "광주지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "birthPlace": "전라북도 남원시",
+    "education": [
+     "금호고등학교",
+     "서울대학교 공법학과"
+    ],
+    "career": [
+     {
+      "title": "검사·변호사"
+     },
+     {
+      "title": "전주지방법원 판사 임용",
+      "from": "2004"
+     },
+     {
+      "title": "광주지방법원 해남·목포지원장"
+     },
+     {
+      "title": "광주지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-gwangju-chief-record"
+   }
+  },
+  {
+   "id": "district-court-jeonju-chief-holder",
+   "name": "김상곤",
+   "relatedSourceIds": [],
+   "profileUrl": "https://jeonju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1770704150477_151550.jpg",
+    "sourceId": "district-court-jeonju-portrait-source",
+    "credit": "전주지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1965",
+    "birthPlace": "전라북도 부안군",
+    "education": [
+     "서울대학교 법학과"
+    ],
+    "career": [
+     {
+      "title": "전주지방법원 군산지원 판사",
+      "from": "1997"
+     },
+     {
+      "title": "전주지방법원 정읍지원장"
+     },
+     {
+      "title": "전주지방법원 수석부장판사"
+     },
+     {
+      "title": "전주지방법원장",
+      "from": "2026"
+     }
+    ],
+    "source": "district-court-jeonju-chief-record"
+   }
+  },
+  {
+   "id": "district-court-jeju-chief-holder",
+   "name": "이흥권",
+   "relatedSourceIds": [],
+   "profileUrl": "https://jeju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "photo": {
+    "url": "https://file.scourt.go.kr/chiefcourt/1739145083493_085123.jpg",
+    "sourceId": "district-court-jeju-portrait-source",
+    "credit": "제주지방법원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1969",
+    "education": [
+     "서울대학교"
+    ],
+    "career": [
+     {
+      "title": "대전지방법원 판사",
+      "from": "1998"
+     },
+     {
+      "title": "대법원 재판연구관"
+     },
+     {
+      "title": "인천지방법원 수석부장판사"
+     },
+     {
+      "title": "제주지방법원장",
+      "from": "2025"
+     }
+    ],
+    "source": "district-court-jeju-chief-record"
+   }
   }
  ],
  "terms": [
@@ -29425,6 +30514,252 @@
     "auto-foreign-affairs-minister-2026-12-17"
    ],
    "verificationSourceIds": []
+  },
+  {
+   "officeId": "district-court-seoul-central-chief",
+   "personId": "district-court-seoul-central-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-seoul-central-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-seoul-central-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-seoul-east-chief",
+   "personId": "district-court-seoul-east-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-seoul-east-chief-record",
+    "court-chiefs-2026-appointments"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-seoul-east-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-seoul-south-chief",
+   "personId": "district-court-seoul-south-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-seoul-south-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-seoul-south-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-seoul-north-chief",
+   "personId": "district-court-seoul-north-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-seoul-north-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-seoul-north-chief-record"
+   ],
+   "status": {
+    "label": "사의 표명",
+    "startsOn": "2026-12-14",
+    "sourceIds": [
+     "yoon-sang-do-resignation-offer"
+    ]
+   }
+  },
+  {
+   "officeId": "district-court-seoul-west-chief",
+   "personId": "district-court-seoul-west-chief-holder",
+   "startsOn": "2025-01-31",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-seoul-west-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-seoul-west-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-uijeongbu-chief",
+   "personId": "district-court-uijeongbu-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-uijeongbu-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-uijeongbu-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-incheon-chief",
+   "personId": "district-court-incheon-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-incheon-chief-record",
+    "court-chiefs-2026-appointments"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-incheon-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-suwon-chief",
+   "personId": "district-court-suwon-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-suwon-chief-record",
+    "court-chiefs-2026-appointments"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-suwon-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-chuncheon-chief",
+   "personId": "district-court-chuncheon-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-chuncheon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-chuncheon-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-daejeon-chief",
+   "personId": "district-court-daejeon-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-daejeon-chief-record",
+    "court-chiefs-2026-appointments"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-daejeon-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-cheongju-chief",
+   "personId": "district-court-cheongju-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-cheongju-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-cheongju-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-daegu-chief",
+   "personId": "district-court-daegu-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-daegu-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-daegu-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-busan-chief",
+   "personId": "district-court-busan-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-busan-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-busan-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-ulsan-chief",
+   "personId": "district-court-ulsan-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-ulsan-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-ulsan-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-changwon-chief",
+   "personId": "district-court-changwon-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-changwon-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-changwon-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-gwangju-chief",
+   "personId": "district-court-gwangju-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-gwangju-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-gwangju-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-jeonju-chief",
+   "personId": "district-court-jeonju-chief-holder",
+   "startsOn": "2026-02-09",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-jeonju-chief-record",
+    "court-chiefs-2026-appointments"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-jeonju-chief-record"
+   ]
+  },
+  {
+   "officeId": "district-court-jeju-chief",
+   "personId": "district-court-jeju-chief-holder",
+   "startsOn": "2025-02-10",
+   "endsOn": null,
+   "sourceIds": [
+    "district-court-jeju-chief-record"
+   ],
+   "lastVerifiedOn": "2026-12-18",
+   "verificationSourceIds": [
+    "district-court-jeju-chief-record"
+   ]
   }
  ],
  "sources": [
@@ -33924,6 +35259,272 @@
    "title": "임웅순 임명 확정 보도 (자동 반영)",
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9vVUpfQXJFYUhmcHVaMHFybF9nVV9qYi1OdlpKTGFTUWJxd05lTVFCOUNxaTZmblRLd1lveENfVFRIWnR1Slh2eVRUTmRmMlM2NGt6LVVLVmZ1b0pwZlpNWDdpYS1WcFlZV1Z4WkdXMWd2Vm85UU9sRkt30gF6QVVfeXFMTUxHTl93SkZGM3R4eEVQSUhBRTg2TmtsUk55eXR1d1B3LVZLU3ZDSDRoV0dSY0pRRkt0NDY1dFI2ejNhaGZTUVM4OGtzejduWDNmWE9BajZlRWVyWTZNUkJoT0xKQTJxR1h6NWtkVGdMQWRPelVnbnc2Z2c?oc=5",
    "datedOn": "2026-12-17"
+  },
+  {
+   "id": "court-chiefs-2026-appointments",
+   "title": "대법원 · 법원장 등 인사 보도자료 (2026-01-30, 2월 9일자)",
+   "url": "https://www.scourt.go.kr/portal/news/NewsViewAction.work?seqnum=2927&gubun=6",
+   "kind": "official",
+   "datedOn": "2026-01-30"
+  },
+  {
+   "id": "yoon-sang-do-resignation-offer",
+   "title": "뉴시스 · 윤상도 서울북부지법원장 사의 표명 (2026-12-16)",
+   "url": "https://mobile.newsis.com/view.html?ar_id=NISX20261216_0003911135",
+   "kind": "article",
+   "datedOn": "2026-12-16"
+  },
+  {
+   "id": "district-court-seoul-central-chief-record",
+   "title": "서울중앙지방법원 · 법원장 인사말 (오민석)",
+   "url": "https://seoul.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-central-portrait-source",
+   "title": "서울중앙지방법원 · 오민석 사진 원본",
+   "url": "https://seoul.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-east-chief-record",
+   "title": "서울동부지방법원 · 법원장 인사말 (고종영)",
+   "url": "https://sldongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-east-portrait-source",
+   "title": "서울동부지방법원 · 고종영 사진 원본",
+   "url": "https://sldongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-south-chief-record",
+   "title": "서울남부지방법원 · 법원장 인사말 (윤경아)",
+   "url": "https://slnambu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-south-portrait-source",
+   "title": "강원일보 · 법률신문 · 윤경아 사진 원본",
+   "url": "https://kwnews.co.kr/page/view/2023020316574666792",
+   "kind": "article",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-north-chief-record",
+   "title": "서울북부지방법원 · 법원장 인사말 (윤상도)",
+   "url": "https://slbukbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-north-portrait-source",
+   "title": "서울북부지방법원 · 윤상도 사진 원본",
+   "url": "https://slbukbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-west-chief-record",
+   "title": "서울서부지방법원 · 법원장 인사말 (김태업)",
+   "url": "https://slseobu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-seoul-west-portrait-source",
+   "title": "서울서부지방법원 · 김태업 사진 원본",
+   "url": "https://slseobu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-uijeongbu-chief-record",
+   "title": "의정부지방법원 · 법원장 인사말 (황병헌)",
+   "url": "https://uijeongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-uijeongbu-portrait-source",
+   "title": "의정부지방법원 · 황병헌 사진 원본",
+   "url": "https://uijeongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-incheon-chief-record",
+   "title": "인천지방법원 · 법원장 인사말 (강성수)",
+   "url": "https://incheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-incheon-portrait-source",
+   "title": "인천지방법원 · 강성수 사진 원본",
+   "url": "https://incheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-suwon-chief-record",
+   "title": "수원지방법원 · 법원장 인사말 (임상기)",
+   "url": "https://suwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-suwon-portrait-source",
+   "title": "수원지방법원 · 임상기 사진 원본",
+   "url": "https://suwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-chuncheon-chief-record",
+   "title": "춘천지방법원 · 법원장 인사말 (김재호)",
+   "url": "https://chuncheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-chuncheon-portrait-source",
+   "title": "춘천지방법원 · 김재호 사진 원본",
+   "url": "https://chuncheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-daejeon-chief-record",
+   "title": "대전지방법원 · 법원장 인사말 (오영표)",
+   "url": "https://daejeon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-daejeon-portrait-source",
+   "title": "대전지방법원 · 오영표 사진 원본",
+   "url": "https://daejeon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-cheongju-chief-record",
+   "title": "청주지방법원 · 법원장 인사말 (조미연)",
+   "url": "https://cheongju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-cheongju-portrait-source",
+   "title": "청주지방법원 · 조미연 사진 원본",
+   "url": "https://cheongju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-daegu-chief-record",
+   "title": "대구지방법원 · 법원장 인사말 (강동명)",
+   "url": "https://daegu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-daegu-portrait-source",
+   "title": "대구지방법원 · 강동명 사진 원본",
+   "url": "https://daegu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-busan-chief-record",
+   "title": "부산지방법원 · 법원장 인사말 (김문관)",
+   "url": "https://busan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-busan-portrait-source",
+   "title": "부산지방법원 · 김문관 사진 원본",
+   "url": "https://busan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-ulsan-chief-record",
+   "title": "울산지방법원 · 법원장 인사말 (유진현)",
+   "url": "https://ulsan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-ulsan-portrait-source",
+   "title": "울산지방법원 · 유진현 사진 원본",
+   "url": "https://ulsan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-changwon-chief-record",
+   "title": "창원지방법원 · 법원장 인사말 (이영훈)",
+   "url": "https://changwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-changwon-portrait-source",
+   "title": "창원지방법원 · 이영훈 사진 원본",
+   "url": "https://changwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-gwangju-chief-record",
+   "title": "광주지방법원 · 법원장 인사말 (장용기)",
+   "url": "https://gwangju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-gwangju-portrait-source",
+   "title": "광주지방법원 · 장용기 사진 원본",
+   "url": "https://gwangju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-jeonju-chief-record",
+   "title": "전주지방법원 · 법원장 인사말 (김상곤)",
+   "url": "https://jeonju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-jeonju-portrait-source",
+   "title": "전주지방법원 · 김상곤 사진 원본",
+   "url": "https://jeonju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-jeju-chief-record",
+   "title": "제주지방법원 · 법원장 인사말 (이흥권)",
+   "url": "https://jeju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
+  },
+  {
+   "id": "district-court-jeju-portrait-source",
+   "title": "제주지방법원 · 이흥권 사진 원본",
+   "url": "https://jeju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+   "kind": "official",
+   "datedOn": "2026-12-18"
   }
  ]
 }
