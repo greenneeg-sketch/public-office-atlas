@@ -1252,6 +1252,9 @@ kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
 let robotEvent = null, nextRobotAt = 9;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
+const kaijuKeys = new Set();
+addEventListener('keydown', e => { if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)) { kaijuKeys.add(e.code); if (kaijuEvent) e.preventDefault(); } });
+addEventListener('keyup', e => kaijuKeys.delete(e.code));
 function destroyCabinet(t) {
   const g = cabinetBuilding.group;
   g.visible = false; g.scale.setScalar(1); g.position.x = cabinetBuilding.x;
@@ -1320,9 +1323,26 @@ function updateKaiju(t) {
     const speed = Math.abs(dx);                         // 양끝에서 느려짐
     f.step = (f.step ?? 0) + Math.min(.05, t - (f.lastT ?? t)) * (1.2 + speed * 2.6);
     f.lastT = t;
-    kaiju.position.set(x, -.9, z);
-    kaiju.rotation.y += ((dx >= 0 ? Math.PI / 2 : -Math.PI / 2) - kaiju.rotation.y) * .04;
-    poseKaiju(t, f.step, .25 + speed * .75);
+    if (kaijuKeys.size) {  // 방향키/WASD로 괴수 직접 조종
+      f.manual = f.manual ?? { x: kaiju.position.x, z: kaiju.position.z };
+      const mv = .09;
+      if (kaijuKeys.has('ArrowLeft') || kaijuKeys.has('KeyA')) f.manual.x -= mv;
+      if (kaijuKeys.has('ArrowRight') || kaijuKeys.has('KeyD')) f.manual.x += mv;
+      if (kaijuKeys.has('ArrowUp') || kaijuKeys.has('KeyW')) f.manual.z -= mv;
+      if (kaijuKeys.has('ArrowDown') || kaijuKeys.has('KeyS')) f.manual.z += mv;
+      f.manual.x = Math.max(-20, Math.min(20, f.manual.x));
+      f.manual.z = Math.max(-12, Math.min(12, f.manual.z));
+      kaiju.position.set(f.manual.x, -.9, f.manual.z);
+      const dirX = (kaijuKeys.has('ArrowRight') || kaijuKeys.has('KeyD') ? 1 : 0) - (kaijuKeys.has('ArrowLeft') || kaijuKeys.has('KeyA') ? 1 : 0);
+      const dirZ = (kaijuKeys.has('ArrowDown') || kaijuKeys.has('KeyS') ? 1 : 0) - (kaijuKeys.has('ArrowUp') || kaijuKeys.has('KeyW') ? 1 : 0);
+      if (dirX || dirZ) kaiju.rotation.y = Math.atan2(dirX, dirZ);
+      poseKaiju(t, f.step, 1);
+    } else {
+      f.manual = null;
+      kaiju.position.set(x, -.9, z);
+      kaiju.rotation.y += ((dx >= 0 ? Math.PI / 2 : -Math.PI / 2) - kaiju.rotation.y) * .04;
+      poseKaiju(t, f.step, .25 + speed * .75);
+    }
     if (k >= 1) { f.phase = 'sink'; f.start = t; f.sinkFrom = kaiju.position.clone(); }
   } else {
     const k = Math.min(1, (t - f.start) / 3.4);
