@@ -29164,6 +29164,30 @@
         "url": "https://img1.newsis.com/2026/07/02/NISI20260702_0002176905_web.jpg",
         "sourceId": "police-investigation-bureau-chief-portrait",
         "rights": "경찰청 제공 · 뉴시스 게재 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1969",
+        "birthPlace": "충청북도 제천",
+        "education": [
+          "제천고등학교",
+          "경찰대학교 법학과(8기)",
+          "연세대학교 대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "충청북도경찰청장"
+          },
+          {
+            "title": "경찰청 국가수사본부 사이버수사심의관"
+          },
+          {
+            "title": "경찰청 교통기획과장"
+          },
+          {
+            "title": "경찰청 수사국장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29184,6 +29208,26 @@
           4,
           50
         ]
+      },
+      "bio": {
+        "bornOn": "1970",
+        "birthPlace": "전라남도 목포",
+        "education": [
+          "문태고등학교",
+          "경찰대학교 행정학과(8기)"
+        ],
+        "career": [
+          {
+            "title": "서울특별시경찰청 기동본부장"
+          },
+          {
+            "title": "경찰청 경비국장"
+          },
+          {
+            "title": "전라남도경찰청장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29198,6 +29242,32 @@
         "url": "https://www.spo.go.kr/upload/general/202610070656286370",
         "sourceId": "seoul-central-prosecution-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1971",
+        "birthPlace": "전라남도 목포",
+        "education": [
+          "목포 문태고등학교",
+          "서울대학교 외교학과"
+        ],
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 범죄수익환수부장검사"
+          },
+          {
+            "from": "2020",
+            "title": "법무부 대변인"
+          },
+          {
+            "from": "2021",
+            "title": "서울중앙지방검찰청 제2차장검사"
+          },
+          {
+            "from": "2025",
+            "title": "대검찰청 반부패부장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29210,6 +29280,35 @@
         "url": "https://www.spo.go.kr/upload/general/202309270148576080",
         "sourceId": "prosecution-public-safety-director-portrait",
         "rights": "공소청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1975",
+        "birthPlace": "서울",
+        "education": [
+          "잠실고등학교",
+          "서울대학교 사법학과"
+        ],
+        "career": [
+          {
+            "title": "부산지방검찰청 공공수사부장검사"
+          },
+          {
+            "from": "2022",
+            "title": "대구지방검찰청 제2차장검사"
+          },
+          {
+            "from": "2024",
+            "title": "서울고등검찰청 감찰부장검사"
+          },
+          {
+            "from": "2025",
+            "title": "법무부 기획조정실장"
+          },
+          {
+            "title": "대검찰청 공공수사부장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29222,6 +29321,30 @@
         "url": "https://www.spo.go.kr/upload/general/202406030217180780",
         "sourceId": "prosecution-major-crimes-director-portrait",
         "rights": "공소청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "전라남도 진도군",
+        "education": [
+          "고려대학교 법과대학"
+        ],
+        "career": [
+          {
+            "title": "감사원 부감사관"
+          },
+          {
+            "title": "광주지방검찰청 반부패·강력수사부장검사"
+          },
+          {
+            "title": "대검찰청 법과학분석과장"
+          },
+          {
+            "title": "서울남부지방검찰청 제2차장검사"
+          },
+          {
+            "title": "법무연수원 기획부장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29233,6 +29356,35 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=%EC%82%AC%EC%A7%84_2025112713091382.jpg",
         "sourceId": "regional-prosecution-highseoul-portrait-source",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1975",
+        "birthPlace": "서울",
+        "education": [
+          "영등포고등학교",
+          "서울대학교 경영학과"
+        ],
+        "career": [
+          {
+            "from": "2018",
+            "title": "대구지방검찰청 영덕지청장"
+          },
+          {
+            "from": "2021",
+            "title": "서울중앙지방검찰청 반부패·강력수사1부장검사"
+          },
+          {
+            "title": "광주지방검찰청 인권보호부장검사"
+          },
+          {
+            "title": "서울고등검찰청 감찰부장검사"
+          },
+          {
+            "from": "2025",
+            "title": "서울고등검찰청 차장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29244,6 +29396,27 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=com.nanum.nbrm.servlet_2026120216474859.jpg",
         "sourceId": "regional-prosecution-eastseoul-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "법무연수원 용인분원 교수"
+          },
+          {
+            "title": "서울동부지방검찰청 형사3부장검사"
+          },
+          {
+            "title": "제주지방검찰청 형사1부장검사"
+          },
+          {
+            "title": "법무연수원 법무교육과장"
+          },
+          {
+            "from": "2026",
+            "title": "서울동부지방검찰청 차장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29255,6 +29428,32 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=%EC%84%B1%EC%83%81%ED%97%8C%20%EA%B2%80%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%82%AC%EC%A7%84_2026020209593207.jpg",
         "sourceId": "regional-prosecution-southseoul-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "서울",
+        "education": [
+          "영동고등학교",
+          "서울대학교 공법학과"
+        ],
+        "career": [
+          {
+            "from": "2022",
+            "title": "서울중앙지방검찰청 제1차장검사"
+          },
+          {
+            "from": "2023",
+            "title": "대검찰청 기획조정부장"
+          },
+          {
+            "from": "2024",
+            "title": "대전지방검찰청 검사장"
+          },
+          {
+            "from": "2025",
+            "title": "법무부 검찰국장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29266,6 +29465,30 @@
         "url": "https://www.spo.go.kr/upload/general/202610070449268190",
         "sourceId": "regional-prosecution-northseoul-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1970",
+        "birthPlace": "경상북도 예천",
+        "education": [
+          "김천고등학교",
+          "연세대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "법무부 정책기획단장"
+          },
+          {
+            "title": "인천지방검찰청 부천지청장"
+          },
+          {
+            "title": "서울고등검찰청 형사부장검사"
+          },
+          {
+            "from": "2025",
+            "title": "대검찰청 기획조정부장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29277,6 +29500,30 @@
         "url": "https://www.spo.go.kr/upload/general/202610130149496290",
         "sourceId": "regional-prosecution-westseoul-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1973",
+        "birthPlace": "전라북도 익산",
+        "education": [
+          "대전 호수돈여자고등학교",
+          "숙명여자대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 형사11부장검사"
+          },
+          {
+            "title": "대검찰청 형사선임연구관"
+          },
+          {
+            "title": "부산지방검찰청 제1차장검사"
+          },
+          {
+            "from": "2025",
+            "title": "청주지방검찰청 검사장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29288,6 +29535,37 @@
         "url": "https://www.spo.go.kr/upload/general/202601280304234640",
         "sourceId": "regional-prosecution-uijeongbu-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1973",
+        "birthPlace": "제주",
+        "education": [
+          "배명고등학교",
+          "서울대학교 공법학과",
+          "서울대학교 대학원 법학 석사"
+        ],
+        "career": [
+          {
+            "title": "대검찰청 디지털수사과장"
+          },
+          {
+            "from": "2022",
+            "title": "대구지방검찰청 경주지청장"
+          },
+          {
+            "from": "2023",
+            "title": "광주지방검찰청 차장검사"
+          },
+          {
+            "from": "2024",
+            "title": "대검찰청 인권정책관"
+          },
+          {
+            "from": "2025",
+            "title": "창원지방검찰청 검사장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29299,6 +29577,32 @@
         "url": "https://www.spo.go.kr/upload/general/202602040351326770",
         "sourceId": "regional-prosecution-goyang-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "경상북도 경주",
+        "education": [
+          "경주고등학교",
+          "경희대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "대전지방검찰청 논산지청장"
+          },
+          {
+            "title": "법무부 법조인력과장"
+          },
+          {
+            "title": "대검찰청 형사1과장"
+          },
+          {
+            "title": "서울중앙지방검찰청 공보담당관"
+          },
+          {
+            "from": "2025",
+            "title": "서울중앙지방검찰청 제4차장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29310,6 +29614,26 @@
         "url": "https://www.spo.go.kr/upload/general/202602040740355040",
         "sourceId": "regional-prosecution-namyangju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1979",
+        "birthPlace": "서울",
+        "education": [
+          "고려대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "대검찰청 마약조직범죄과장"
+          },
+          {
+            "from": "2023",
+            "title": "대검찰청 마약과장"
+          },
+          {
+            "title": "서울중앙지방검찰청 강력범죄수사부장검사(마약범죄 특별수사팀장)"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29321,6 +29645,30 @@
         "url": "https://www.spo.go.kr/upload/general/202610140255249130",
         "sourceId": "regional-prosecution-incheon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1975",
+        "birthPlace": "인천",
+        "education": [
+          "서인천고등학교",
+          "서울대학교 사법학과"
+        ],
+        "career": [
+          {
+            "title": "춘천지방검찰청 속초지청장"
+          },
+          {
+            "title": "서울남부지방검찰청 제1차장검사"
+          },
+          {
+            "title": "대전고등검찰청 차장검사"
+          },
+          {
+            "from": "2025",
+            "title": "법무부 법무실장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29332,6 +29680,19 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=kimeunha_2026100715374650.jpg",
         "sourceId": "regional-prosecution-bucheon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1977",
+        "career": [
+          {
+            "title": "서울북부지방검찰청 형사1부장검사"
+          },
+          {
+            "from": "2026",
+            "title": "인천지방검찰청 부천지청 차장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29343,6 +29704,34 @@
         "url": "https://www.spo.go.kr/upload/general/202601271051409390",
         "sourceId": "regional-prosecution-chuncheon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1972",
+        "birthPlace": "충청북도 단양군",
+        "education": [
+          "서울 경성고등학교",
+          "서울대학교 경제학과",
+          "미국 노스캐롤라이나주립대학교 로스쿨"
+        ],
+        "career": [
+          {
+            "title": "법무연수원 기획부장",
+            "from": "2025-07"
+          },
+          {
+            "title": "대전지방검찰청 차장검사",
+            "from": "2024-06"
+          },
+          {
+            "title": "대검찰청 감찰부 감찰1과장",
+            "from": "2023-09"
+          },
+          {
+            "title": "서울북부지방검찰청 형사5부장검사",
+            "from": "2021-06"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29354,6 +29743,23 @@
         "url": "https://www.spo.go.kr/upload/general/202602030501236660",
         "sourceId": "regional-prosecution-gangneung-portrait-source",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1978",
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 형사1부장검사",
+            "from": "2025-08"
+          },
+          {
+            "title": "대검찰청 정책기획과장",
+            "from": "2024-06"
+          },
+          {
+            "title": "대검찰청 형사정책담당관"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29365,6 +29771,23 @@
         "url": "https://www.spo.go.kr/upload/general/202602090448026820",
         "sourceId": "regional-prosecution-wonju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1976",
+        "career": [
+          {
+            "title": "법무부 형사사법공통시스템운영단장",
+            "from": "2025-08"
+          },
+          {
+            "title": "법무연수원 용인분원 교수",
+            "from": "2024-06"
+          },
+          {
+            "title": "서울동부지방검찰청 사이버범죄수사부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29376,6 +29799,26 @@
         "url": "https://www.spo.go.kr/upload/general/202602050948568200",
         "sourceId": "regional-prosecution-sokcho-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "대검찰청 공판1과장",
+            "from": "2025-08"
+          },
+          {
+            "title": "인천지방검찰청 공판송무2부장검사"
+          },
+          {
+            "title": "전주지방검찰청 군산지청 형사2부장검사",
+            "from": "2023-09"
+          },
+          {
+            "title": "법무연수원 용인분원 교수",
+            "from": "2023-02"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29387,6 +29830,25 @@
         "url": "https://www.spo.go.kr/upload/general/202611040304588600",
         "sourceId": "regional-prosecution-yeongwol-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "대검찰청 형사4과장",
+            "from": "2025-08"
+          },
+          {
+            "title": "제주지방검찰청 부부장검사"
+          },
+          {
+            "title": "법무부 감찰담당관실 검사",
+            "from": "2023-09"
+          },
+          {
+            "title": "서울중앙지방검찰청 조사부 검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29398,6 +29860,33 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=%EA%B2%80%EC%82%AC%EC%9E%A5%EC%A7%81%EB%AC%B4%EB%8C%80%EB%A6%AC_%EC%9E%A5%ED%98%9C%EC%98%81_2026100715131695.jpg",
         "sourceId": "regional-prosecution-highsuwon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1975",
+        "birthPlace": "제주특별자치도",
+        "education": [
+          "제주대학교 사범대학 부설고등학교",
+          "이화여자대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "대검찰청 과학수사부장",
+            "from": "2026-01"
+          },
+          {
+            "title": "서울중앙지방검찰청 제2차장검사",
+            "from": "2025-08"
+          },
+          {
+            "title": "부산지방검찰청 서부지청 차장검사",
+            "from": "2024-06"
+          },
+          {
+            "title": "대검찰청 형사4과장",
+            "from": "2021-06"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29409,6 +29898,33 @@
         "url": "https://www.spo.go.kr/upload/general/202512120635336870",
         "sourceId": "regional-prosecution-suwon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1973",
+        "birthPlace": "전라남도 신안군",
+        "education": [
+          "목포고등학교",
+          "한양대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "광주고등검찰청 검사",
+            "from": "2024-06"
+          },
+          {
+            "title": "대구지방검찰청 중요경제범죄조사단 부장검사",
+            "from": "2022-07"
+          },
+          {
+            "title": "수원지방검찰청 안양지청 차장검사",
+            "from": "2021-06"
+          },
+          {
+            "title": "대검찰청 형사1과장",
+            "from": "2020-08"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29420,6 +29936,24 @@
         "url": "https://www.spo.go.kr/upload/general/202602041016183570",
         "sourceId": "regional-prosecution-seongnam-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "대검찰청 인권정책관",
+            "from": "2025-08"
+          },
+          {
+            "title": "춘천지방검찰청 차장검사"
+          },
+          {
+            "title": "수원지방검찰청 안양지청 차장검사"
+          },
+          {
+            "title": "국회 법제사법위원회 자문위원"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29431,6 +29965,30 @@
         "url": "https://www.spo.go.kr/upload/general/202602040900385740",
         "sourceId": "regional-prosecution-yeoju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1976",
+        "education": [
+          "서울대학교 법과대학"
+        ],
+        "career": [
+          {
+            "title": "대전지방검찰청 차장검사"
+          },
+          {
+            "title": "법무부 인권구조과장",
+            "from": "2022-11"
+          },
+          {
+            "title": "법무부 인권조사과장",
+            "from": "2022-07"
+          },
+          {
+            "title": "광주지방검찰청 여성아동범죄조사부장검사",
+            "from": "2020"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29442,6 +30000,25 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=%EC%84%9C%ED%9A%A8%EC%9B%90%20%EC%A7%80%EC%B2%AD%EC%9E%A5_2026100622215642.jpg",
         "sourceId": "regional-prosecution-pyeongtaek-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "부산지방검찰청 제2차장검사"
+          },
+          {
+            "title": "법무부 정책기획단장",
+            "from": "2025-08"
+          },
+          {
+            "title": "법무부 행정소송과장",
+            "from": "2024-06"
+          },
+          {
+            "title": "부산지방검찰청 형사3부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29453,6 +30030,27 @@
         "url": "https://www.spo.go.kr/upload/general/202610081044399570",
         "sourceId": "regional-prosecution-ansan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1973",
+        "career": [
+          {
+            "title": "수원지방검찰청 여주지청장",
+            "from": "2025-08"
+          },
+          {
+            "title": "서울중앙지방검찰청 공공수사1부장검사",
+            "from": "2024-06"
+          },
+          {
+            "title": "대검찰청 공안수사지원과장"
+          },
+          {
+            "title": "의정부지방검찰청 남양주지청 형사1부장검사",
+            "from": "2022-03"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29464,6 +30062,31 @@
         "url": "https://www.spo.go.kr/upload/general/202610220451523980",
         "sourceId": "regional-prosecution-anyang-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1977",
+        "birthPlace": "서울특별시",
+        "education": [
+          "서울 대원외국어고등학교",
+          "서울대학교 정치학과",
+          "서울대학교 대학원 법학과 석사과정 수료"
+        ],
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 제1차장검사",
+            "from": "2025-08"
+          },
+          {
+            "title": "대구지방검찰청 김천지청장"
+          },
+          {
+            "title": "서울남부지방검찰청 여성아동범죄조사부장검사"
+          },
+          {
+            "title": "법무부 법무과장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29475,6 +30098,32 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=%EA%B9%80%ED%83%9C%ED%9B%88%EA%B3%A0%EA%B2%80%EC%9E%A5%EB%8B%98%20%EC%82%AC%EC%A7%84%28%EC%88%98%EC%A0%95%29_2026090810472073.jpg",
         "sourceId": "regional-prosecution-highdaejeon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1971",
+        "birthPlace": "충청북도 진천군",
+        "education": [
+          "경기고등학교",
+          "서울대학교 법과대학 사법학과"
+        ],
+        "career": [
+          {
+            "title": "서울남부지방검찰청 검사장",
+            "from": "2025-07"
+          },
+          {
+            "title": "서울중앙지방검찰청 제4차장검사"
+          },
+          {
+            "title": "법무부 검찰과장",
+            "from": "2020-02"
+          },
+          {
+            "title": "대검찰청 정책기획과장",
+            "from": "2018"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29486,6 +30135,33 @@
         "url": "https://www.spo.go.kr/upload/general/202610060822318060",
         "sourceId": "regional-prosecution-daejeon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1972",
+        "birthPlace": "경상북도 의성군",
+        "education": [
+          "대구 오성고등학교",
+          "서울대학교 정치학과"
+        ],
+        "career": [
+          {
+            "title": "대검찰청 공공수사부장",
+            "from": "2025-07"
+          },
+          {
+            "title": "법무부 감찰관",
+            "from": "2025-05"
+          },
+          {
+            "title": "수원지방검찰청 안산지청장",
+            "from": "2024-06"
+          },
+          {
+            "title": "인천지방검찰청 제1차장검사",
+            "from": "2023-09"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29497,6 +30173,26 @@
         "url": "https://www.spo.go.kr/upload/general/202602031021316620",
         "sourceId": "regional-prosecution-hongseong-portrait-source",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1978",
+        "career": [
+          {
+            "title": "제주지방검찰청 차장검사"
+          },
+          {
+            "title": "서울중앙지방검찰청 형사9부장검사",
+            "from": "2024-02"
+          },
+          {
+            "title": "서울서부지방검찰청 형사1부장검사",
+            "from": "2023-09"
+          },
+          {
+            "title": "인천지방검찰청 형사5부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29508,6 +30204,18 @@
         "url": "https://www.spo.go.kr/upload/general/202610090805455520",
         "sourceId": "regional-prosecution-gongju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1984",
+        "career": [
+          {
+            "title": "법무부 형사법제과 검사"
+          },
+          {
+            "title": "부산지방검찰청 서부지청 형사3부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29519,6 +30227,18 @@
         "url": "https://www.spo.go.kr/upload/general/202602050924597390",
         "sourceId": "regional-prosecution-nonsan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1982",
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 부부장검사"
+          },
+          {
+            "title": "대검찰청 검찰연구관"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29530,6 +30250,29 @@
         "url": "https://www.spo.go.kr/upload/general/202602190512155020",
         "sourceId": "regional-prosecution-seosan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "부산광역시",
+        "education": [
+          "브니엘고등학교",
+          "서울대학교 언론정보학과"
+        ],
+        "career": [
+          {
+            "title": "서울남부지방검찰청 형사4부장검사"
+          },
+          {
+            "title": "춘천지방검찰청 형사1부장검사"
+          },
+          {
+            "title": "서울서부지방검찰청 형사1부장검사"
+          },
+          {
+            "title": "전주지방검찰청 차장검사",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29541,6 +30284,31 @@
         "url": "https://www.spo.go.kr/upload/general/202610101226201110",
         "sourceId": "regional-prosecution-cheonan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "충청남도 보령시",
+        "education": [
+          "대신고등학교",
+          "서강대학교 정치외교학과"
+        ],
+        "career": [
+          {
+            "title": "법무부 법조인력과장",
+            "from": "2021"
+          },
+          {
+            "title": "울산지방검찰청 형사3부장검사",
+            "from": "2022"
+          },
+          {
+            "title": "서울동부지방검찰청 형사1부장검사"
+          },
+          {
+            "title": "서울북부지방검찰청 차장검사",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29552,6 +30320,29 @@
         "url": "https://www.spo.go.kr/upload/general/202610260213396490",
         "sourceId": "regional-prosecution-cheongju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1971",
+        "birthPlace": "경기도 수원시",
+        "education": [
+          "유신고등학교",
+          "서울대학교 외교학과"
+        ],
+        "career": [
+          {
+            "title": "대전지방검찰청 공판부장검사"
+          },
+          {
+            "title": "서울중앙지방검찰청 조세범죄조사부장검사"
+          },
+          {
+            "title": "법무부 감찰담당관"
+          },
+          {
+            "title": "대전고등검찰청 차장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29563,6 +30354,26 @@
         "url": "https://www.spo.go.kr/upload/general/202602040224488730",
         "sourceId": "regional-prosecution-chungju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "education": [
+          "대원외국어고등학교",
+          "서울대학교 법과대학"
+        ],
+        "career": [
+          {
+            "title": "서울서부지방검찰청 공판부장검사",
+            "from": "2022"
+          },
+          {
+            "title": "수원지방검찰청 안산지청 형사2부장검사"
+          },
+          {
+            "title": "부산지방검찰청 인권보호부장검사",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29574,6 +30385,19 @@
         "url": "https://www.spo.go.kr/upload/general/202602030220425980",
         "sourceId": "regional-prosecution-jecheon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1980",
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 부부장검사"
+          },
+          {
+            "title": "대검찰청 디엔에이·화학분석과장",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29585,6 +30409,21 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=%EC%98%A4%EC%B0%BD%EB%AA%85%20%EC%A7%80%EC%B2%AD%EC%9E%A5%EB%8B%98_2026020409163816.jpg",
         "sourceId": "regional-prosecution-yeongdong-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1982",
+        "career": [
+          {
+            "title": "법무부 공공형사과 검사"
+          },
+          {
+            "title": "수원지방검찰청 안산지청 부부장검사"
+          },
+          {
+            "title": "춘천지방검찰청 원주지청 형사2부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29596,6 +30435,30 @@
         "url": "https://www.spo.go.kr/upload/general/202610020434318600",
         "sourceId": "regional-prosecution-highdaegu-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1974",
+        "education": [
+          "창원고등학교",
+          "서울대학교 공법학과",
+          "서울대학교 융합기술대학원 디지털포렌식 석사"
+        ],
+        "career": [
+          {
+            "title": "창원지방검찰청 거창지청장"
+          },
+          {
+            "title": "서울중앙지방검찰청 경제범죄형사부장검사"
+          },
+          {
+            "title": "법무부 검찰과장"
+          },
+          {
+            "title": "대검찰청 반부패부장",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29607,6 +30470,29 @@
         "url": "https://www.spo.go.kr/upload/general/202610070254343930",
         "sourceId": "regional-prosecution-daegu-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1975",
+        "education": [
+          "광주 송원여자고등학교",
+          "고려대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "법무부 법무과장"
+          },
+          {
+            "title": "서울중앙지방검찰청 공판2부장검사"
+          },
+          {
+            "title": "인천지방검찰청 인권보호관"
+          },
+          {
+            "title": "의정부지방검찰청 고양지청장",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29618,6 +30504,26 @@
         "url": "https://www.spo.go.kr/upload/general/202602031243012600",
         "sourceId": "regional-prosecution-westdaegu-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1973",
+        "career": [
+          {
+            "title": "수원지방검찰청 안산지청 형사4부장검사"
+          },
+          {
+            "title": "의정부지방검찰청 형사1부장검사",
+            "from": "2023"
+          },
+          {
+            "title": "울산지방검찰청 형사2부장검사"
+          },
+          {
+            "title": "제주지방검찰청 인권보호관",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29629,6 +30535,21 @@
         "url": "https://www.spo.go.kr/upload/general/202602040933571190",
         "sourceId": "regional-prosecution-andong-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 공공수사3부 부부장검사"
+          },
+          {
+            "title": "울산지방검찰청 형사5부장검사"
+          },
+          {
+            "title": "인천지방검찰청 형사6부장검사",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29640,6 +30561,28 @@
         "url": "https://www.spo.go.kr/upload/general/202602041155030790",
         "sourceId": "regional-prosecution-gyeongju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "education": [
+          "대구여자고등학교",
+          "경북대학교 법과대학 법학부"
+        ],
+        "career": [
+          {
+            "title": "법무연수원 진천본원 교수"
+          },
+          {
+            "title": "대구지방검찰청 상주지청장"
+          },
+          {
+            "title": "대구지방검찰청 공판1부장검사"
+          },
+          {
+            "title": "대구지방검찰청 서부지청 차장검사",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29651,6 +30594,26 @@
         "url": "https://www.spo.go.kr/upload/general/202602021220278760",
         "sourceId": "regional-prosecution-pohang-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "서울서부지방검찰청 형사4부장검사"
+          },
+          {
+            "title": "법무부 법조인력과장",
+            "from": "2023"
+          },
+          {
+            "title": "서울중앙지방검찰청 공판3부장검사",
+            "from": "2024"
+          },
+          {
+            "title": "대검찰청 감찰1과장",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29662,6 +30625,26 @@
         "url": "https://www.spo.go.kr/ckeditor/fileDownload.do?file_name=%EC%9E%A5%EC%9C%A4%EC%98%81_%EC%82%AC%EC%A7%84_2026020908184047.jfif",
         "sourceId": "regional-prosecution-gimcheon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "광주지방검찰청 형사3부장검사",
+            "from": "2021"
+          },
+          {
+            "title": "수원지방검찰청 형사5부장검사"
+          },
+          {
+            "title": "서울북부지방검찰청 형사1부장검사",
+            "from": "2023"
+          },
+          {
+            "title": "수원지방검찰청 인권보호관",
+            "from": "2025"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29673,6 +30656,20 @@
         "url": "https://www.spo.go.kr/upload/general/202602040618418760",
         "sourceId": "regional-prosecution-sangju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1979",
+        "career": [
+          {
+            "title": "법무부 검찰과 검사",
+            "from": "2025-08-27"
+          },
+          {
+            "title": "서울남부지방검찰청 부부장검사",
+            "from": "2025-02-03"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29684,6 +30681,18 @@
         "url": "https://www.spo.go.kr/upload/general/202602040246343520",
         "sourceId": "regional-prosecution-uiseong-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "대전지방검찰청 천안지청 형사3부장검사"
+          },
+          {
+            "title": "서울동부지방검찰청 부부장검사(고용노동부 파견)",
+            "from": "2024-06-03"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29695,6 +30704,22 @@
         "url": "https://www.spo.go.kr/upload/general/202611020413532020",
         "sourceId": "regional-prosecution-yeongdeok-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1980",
+        "career": [
+          {
+            "title": "창원지방검찰청 마산지청 형사2부장검사"
+          },
+          {
+            "title": "대구지방검찰청 포항지청 검사"
+          },
+          {
+            "title": "울산지방검찰청 검사",
+            "from": "2013-04-01"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29706,6 +30731,33 @@
         "url": "https://www.spo.go.kr/upload/general/202610081115080300",
         "sourceId": "regional-prosecution-highbusan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1967",
+        "birthPlace": "서울특별시",
+        "education": [
+          "선덕고등학교",
+          "서울대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "부산고등검찰청 검사장",
+            "from": "2025-07"
+          },
+          {
+            "title": "광주지방검찰청 검사장",
+            "from": "2024-05"
+          },
+          {
+            "title": "서울고등검찰청 차장검사",
+            "from": "2023-09"
+          },
+          {
+            "title": "수원지방검찰청 안산지청장",
+            "from": "2022-06"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29717,6 +30769,27 @@
         "url": "https://www.spo.go.kr/upload/general/202610060845046910",
         "sourceId": "regional-prosecution-busan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "강원도 강릉시",
+        "education": [
+          "가톨릭관동대학교 경찰행정학과"
+        ],
+        "career": [
+          {
+            "title": "부산고등검찰청 울산지부 검사"
+          },
+          {
+            "title": "법무연수원 진천본원 총괄교수"
+          },
+          {
+            "title": "서울북부지방검찰청 차장검사"
+          },
+          {
+            "title": "서울남부지방검찰청 형사1부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29728,6 +30801,26 @@
         "url": "https://www.spo.go.kr/upload/general/202602230429233950",
         "sourceId": "regional-prosecution-eastbusan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "법무부 송무심의관",
+            "from": "2025-08-27"
+          },
+          {
+            "title": "창원지방검찰청 거창지청장",
+            "from": "2024-02-13",
+            "to": "2025-08-26"
+          },
+          {
+            "title": "부산지방검찰청 공공·국제범죄수사부장검사"
+          },
+          {
+            "title": "대검찰청 노동수사지원과장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29739,6 +30832,28 @@
         "url": "https://www.spo.go.kr/upload/general/202602040153206200",
         "sourceId": "regional-prosecution-westbusan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "education": [
+          "서울 배명고등학교",
+          "고려대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "인천지방검찰청 제2차장검사",
+            "from": "2025-08-27"
+          },
+          {
+            "title": "대검찰청 감찰1과장"
+          },
+          {
+            "title": "인천지방검찰청 형사6부장검사"
+          },
+          {
+            "title": "대구지방검찰청 서부지청 형사3부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29750,6 +30865,29 @@
         "url": "https://www.spo.go.kr/upload/general/202610070529435330",
         "sourceId": "regional-prosecution-ulsan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1978",
+        "birthPlace": "서울특별시",
+        "education": [
+          "선덕고등학교",
+          "서울대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "수원고등검찰청 차장검사"
+          },
+          {
+            "title": "대검찰청 형사선임연구관"
+          },
+          {
+            "title": "대전지방검찰청 천안지청 차장검사"
+          },
+          {
+            "title": "서울서부지방검찰청 공판부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29761,6 +30899,31 @@
         "url": "https://www.spo.go.kr/upload/general/202611040334486010",
         "sourceId": "regional-prosecution-changwon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "경상북도 영천시",
+        "education": [
+          "대구 경신고등학교",
+          "서울대학교 경제학과"
+        ],
+        "career": [
+          {
+            "title": "서울서부지방검찰청 검사장"
+          },
+          {
+            "title": "광주고등검찰청 차장검사",
+            "from": "2024-09"
+          },
+          {
+            "title": "부산고등검찰청 차장검사",
+            "from": "2024-05"
+          },
+          {
+            "title": "대구지방검찰청 제1차장검사",
+            "from": "2023-09"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29772,6 +30935,23 @@
         "url": "https://www.spo.go.kr/upload/general/202610020352188880",
         "sourceId": "regional-prosecution-masan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1973",
+        "career": [
+          {
+            "title": "부산지방검찰청 형사1부장검사",
+            "from": "2025-08-27"
+          },
+          {
+            "title": "대구지방검찰청 형사3부장검사",
+            "from": "2023-09-25"
+          },
+          {
+            "title": "의정부지방검찰청 공판송무부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29783,6 +30963,25 @@
         "url": "https://www.spo.go.kr/upload/general/202602040428134160",
         "sourceId": "regional-prosecution-jinju-portrait-source",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "서울북부지방검찰청 인권보호관",
+            "from": "2025-08-27"
+          },
+          {
+            "title": "서울남부지방검찰청 형사2부장검사",
+            "from": "2024-06-03"
+          },
+          {
+            "title": "수원지방검찰청 부부장검사(금융정보분석원 파견)"
+          },
+          {
+            "title": "광주지방검찰청 형사3부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29794,6 +30993,27 @@
         "url": "https://www.spo.go.kr/upload/general/202602030504474580",
         "sourceId": "regional-prosecution-tongyeong-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1976",
+        "career": [
+          {
+            "title": "서울남부지방검찰청 형사1부장검사",
+            "from": "2025-08-27"
+          },
+          {
+            "title": "서울북부지방검찰청 형사4부장검사",
+            "from": "2023-09-25"
+          },
+          {
+            "title": "수원지방검찰청 성남지청 형사2부장검사",
+            "from": "2022-07-04"
+          },
+          {
+            "title": "청주지방검찰청 충주지청 형사부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29805,6 +31025,25 @@
         "url": "https://www.spo.go.kr/upload/general/202602041058288850",
         "sourceId": "regional-prosecution-miryang-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 부부장검사",
+            "from": "2025-08-27"
+          },
+          {
+            "title": "수원지방검찰청 안양지청 부부장검사",
+            "from": "2025-02-03"
+          },
+          {
+            "title": "수원지방검찰청 안양지청 검사"
+          },
+          {
+            "title": "제주지방검찰청 검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29816,6 +31055,16 @@
         "url": "https://www.spo.go.kr/upload/general/202602030145473410",
         "sourceId": "regional-prosecution-geochang-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1982",
+        "career": [
+          {
+            "title": "서울서부지방검찰청 부부장검사",
+            "from": "2025-02-03"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29827,6 +31076,32 @@
         "url": "https://www.spo.go.kr/upload/general/202511210824123280",
         "sourceId": "regional-prosecution-highgwangju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1972",
+        "birthPlace": "서울특별시",
+        "education": [
+          "서울 명일여자고등학교",
+          "한양대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "법무연수원 연구위원",
+            "from": "2022"
+          },
+          {
+            "title": "춘천지방검찰청 검사장",
+            "from": "2021"
+          },
+          {
+            "title": "대검찰청 공판송무부장",
+            "from": "2020"
+          },
+          {
+            "title": "서울서부지방검찰청 차장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29838,6 +31113,28 @@
         "url": "https://www.spo.go.kr/upload/general/202610070511440030",
         "sourceId": "regional-prosecution-gwangju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "서울",
+        "education": [
+          "서울 세화고등학교",
+          "서울대학교 사법학과"
+        ],
+        "career": [
+          {
+            "title": "대검찰청 정책기획과장"
+          },
+          {
+            "title": "서울중앙지방검찰청 공보담당관"
+          },
+          {
+            "title": "서울남부지방검찰청 제2차장검사"
+          },
+          {
+            "title": "인천지방검찰청 부천지청장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29849,6 +31146,24 @@
         "url": "https://www.spo.go.kr/upload/general/202602030320109720",
         "sourceId": "regional-prosecution-mokpo-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1976",
+        "career": [
+          {
+            "title": "의정부지방검찰청 고양지청 형사2부장검사"
+          },
+          {
+            "title": "법무연수원 용인분원 교수"
+          },
+          {
+            "title": "전주지방검찰청 형사1부장검사"
+          },
+          {
+            "title": "광주지방검찰청 인권보호관"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29860,6 +31175,18 @@
         "url": "https://www.spo.go.kr/upload/general/202610230313177330",
         "sourceId": "regional-prosecution-jangheung-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1981",
+        "career": [
+          {
+            "title": "수원지방검찰청 안양지청 부부장검사"
+          },
+          {
+            "title": "부산지방검찰청 공판부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29871,6 +31198,21 @@
         "url": "https://www.spo.go.kr/upload/general/202602030603446820",
         "sourceId": "regional-prosecution-suncheon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1976",
+        "education": [
+          "고려대학교 법학 전공"
+        ],
+        "career": [
+          {
+            "title": "대구지방검찰청 부장검사"
+          },
+          {
+            "title": "대전지방검찰청 홍성지청장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29882,6 +31224,18 @@
         "url": "https://www.spo.go.kr/upload/general/202602110142570290",
         "sourceId": "regional-prosecution-haenam-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1977",
+        "career": [
+          {
+            "title": "대전지방검찰청 검사"
+          },
+          {
+            "title": "서울북부지방검찰청 부부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29893,6 +31247,29 @@
         "url": "https://www.spo.go.kr/upload/general/202610020316215200",
         "sourceId": "regional-prosecution-jeonju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1977",
+        "birthPlace": "서울",
+        "education": [
+          "서울 상문고등학교",
+          "서울대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "서울중앙지방검찰청 공판3부장검사"
+          },
+          {
+            "title": "서울남부지방검찰청 가상자산범죄합동수사단장"
+          },
+          {
+            "title": "춘천지방검찰청 강릉지청장"
+          },
+          {
+            "title": "인천지방검찰청 제1차장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29904,6 +31281,23 @@
         "url": "https://www.spo.go.kr/upload/general/202610060455161450",
         "sourceId": "regional-prosecution-gunsan-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "대전지방검찰청 형사2부장검사"
+          },
+          {
+            "title": "광주지방검찰청 공공수사부장검사"
+          },
+          {
+            "title": "수원지방검찰청 형사1부장검사"
+          },
+          {
+            "title": "대검찰청 공공수사기획관"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29915,6 +31309,20 @@
         "url": "https://www.spo.go.kr/upload/general/202602130235532420",
         "sourceId": "regional-prosecution-jeongeup-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "career": [
+          {
+            "title": "대전지방검찰청 천안지청 부부장검사"
+          },
+          {
+            "title": "수원지방검찰청 여주지청 형사부장검사"
+          },
+          {
+            "title": "법무부 법무과장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29926,6 +31334,23 @@
         "url": "https://www.spo.go.kr/upload/general/202602041030053420",
         "sourceId": "regional-prosecution-namwon-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1981",
+        "birthPlace": "전라남도 장흥",
+        "education": [
+          "순천 효천고등학교",
+          "전남대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "대검찰청 검찰연구관(부대변인)"
+          },
+          {
+            "title": "대구지방검찰청 서부지청 형사3부장검사"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29937,6 +31362,28 @@
         "url": "https://www.spo.go.kr/upload/general/202601270838094480",
         "sourceId": "regional-prosecution-jeju-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "경상북도 의성",
+        "education": [
+          "경북대학교 사범대학 부설고등학교",
+          "연세대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "대검찰청 공판1과장"
+          },
+          {
+            "title": "서울중앙지방검찰청 형사4부장검사"
+          },
+          {
+            "title": "법무부 송무심의관"
+          },
+          {
+            "title": "전주지방검찰청 검사장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29954,6 +31401,30 @@
           11,
           61
         ]
+      },
+      "bio": {
+        "bornOn": "1970",
+        "birthPlace": "전북특별자치도 부안",
+        "education": [
+          "덕암고등학교",
+          "동국대학교 경찰행정학과",
+          "동국대학교 행정대학원"
+        ],
+        "career": [
+          {
+            "title": "전북특별자치도경찰청 자치경찰부장"
+          },
+          {
+            "title": "강원특별자치도경찰청 공공안전부장"
+          },
+          {
+            "title": "서울특별시경찰청 경비부장"
+          },
+          {
+            "title": "경찰청 경비국장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29971,6 +31442,27 @@
           60,
           4
         ]
+      },
+      "bio": {
+        "birthPlace": "전라남도 장흥",
+        "education": [
+          "동국대학교 경찰행정학과"
+        ],
+        "career": [
+          {
+            "title": "전라남도경찰청 장흥경찰서장"
+          },
+          {
+            "title": "서울특별시경찰청 경찰특공대장"
+          },
+          {
+            "title": "광주광역시경찰청 생활안전부장"
+          },
+          {
+            "title": "경찰청 국제치안협력국장 직무대리"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29982,6 +31474,30 @@
         "url": "https://www.icpolice.go.kr/assets/images/main-chief.jpg",
         "sourceId": "regional-police-icpolice-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1971",
+        "birthPlace": "경상남도 통영",
+        "education": [
+          "통영고등학교",
+          "경찰대학교 법학과",
+          "연세대학교 행정대학원"
+        ],
+        "career": [
+          {
+            "title": "서울특별시경찰청 서대문경찰서장"
+          },
+          {
+            "title": "경찰청 대변인"
+          },
+          {
+            "title": "경찰청 치안정보국장"
+          },
+          {
+            "title": "경찰청 국가수사본부 수사기획조정관"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -29993,6 +31509,29 @@
         "url": "https://www.gjpolice.go.kr/images/civil/top_22.png",
         "sourceId": "regional-police-gjpolice-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1969",
+        "birthPlace": "충청북도 청주",
+        "education": [
+          "청주 신흥고등학교",
+          "경찰대학교 법학과"
+        ],
+        "career": [
+          {
+            "title": "충청북도경찰청 생활안전부장"
+          },
+          {
+            "title": "대구광역시경찰청 공공안전부장"
+          },
+          {
+            "title": "대통령경호처 경찰관리관"
+          },
+          {
+            "title": "서울특별시경찰청 101경비단장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30004,6 +31543,30 @@
         "url": "https://www.djpolice.go.kr/assets/images/djpolice-chief.jpg",
         "sourceId": "regional-police-djpolice-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "bornOn": "1968",
+        "birthPlace": "대구",
+        "education": [
+          "대구 영신고등학교",
+          "경북대학교 법학과",
+          "연세대학교 행정대학원 행정학 석사"
+        ],
+        "career": [
+          {
+            "title": "부산광역시경찰청 제3부장"
+          },
+          {
+            "title": "울산광역시경찰청 수사부장"
+          },
+          {
+            "title": "경찰청 국가수사본부 안보수사국장"
+          },
+          {
+            "title": "경찰청 국가수사본부 형사국장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30021,6 +31584,29 @@
           42,
           50
         ]
+      },
+      "bio": {
+        "bornOn": "1970",
+        "birthPlace": "전남 여수",
+        "education": [
+          "동국대학교 법학과",
+          "연세대학교 행정대학원"
+        ],
+        "career": [
+          {
+            "title": "제주특별자치도경찰청 서귀포경찰서장"
+          },
+          {
+            "title": "서울특별시경찰청 강력범죄수사대장"
+          },
+          {
+            "title": "전라남도경찰청 수사부장"
+          },
+          {
+            "title": "서울특별시경찰청 수사차장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30032,6 +31618,27 @@
         "url": "https://www.sjpolice.go.kr/assets/images/main-chief.jpg",
         "sourceId": "regional-police-sjpolice-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "충남 논산",
+        "education": [
+          "경찰대학 8기"
+        ],
+        "career": [
+          {
+            "title": "서울특별시경찰청 치안정보부장"
+          },
+          {
+            "title": "부산광역시경찰청 공공안전부장"
+          },
+          {
+            "title": "경찰청 국가수사본부 안보수사심의관"
+          },
+          {
+            "title": "경찰청 3대 특검 인계사건 특별수사본부장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30049,6 +31656,30 @@
           22,
           47
         ]
+      },
+      "bio": {
+        "bornOn": "1969",
+        "birthPlace": "충북 진천",
+        "education": [
+          "충북고등학교",
+          "경찰대학 행정학과(7기)",
+          "충북대학교 행정대학원 석사"
+        ],
+        "career": [
+          {
+            "title": "서울 송파경찰서장"
+          },
+          {
+            "title": "경기도남부경찰청 생활안전부장"
+          },
+          {
+            "title": "충청북도경찰청장"
+          },
+          {
+            "title": "청와대 국민안전비서관"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30066,6 +31697,31 @@
           25,
           56
         ]
+      },
+      "bio": {
+        "bornOn": "1968",
+        "birthPlace": "경북 경주",
+        "education": [
+          "포항제철고등학교",
+          "경찰대학 행정학과(7기)",
+          "미국 카네기멜론대학교 정책학 석사",
+          "성균관대학교 행정학 박사"
+        ],
+        "career": [
+          {
+            "title": "서울특별시경찰청 안보수사부장"
+          },
+          {
+            "title": "경찰청 국가수사본부 안보수사국장"
+          },
+          {
+            "title": "대구광역시경찰청장"
+          },
+          {
+            "title": "경찰청 범죄예방대응국장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30083,6 +31739,30 @@
           21,
           61
         ]
+      },
+      "bio": {
+        "bornOn": "1970",
+        "birthPlace": "대구",
+        "education": [
+          "대구고등학교",
+          "경찰대학 법학과(8기)",
+          "고려대학교 법무대학원 수료"
+        ],
+        "career": [
+          {
+            "title": "서울특별시경찰청 홍보담당관"
+          },
+          {
+            "title": "제주특별자치도경찰청 차장"
+          },
+          {
+            "title": "경찰청 치안상황관리관"
+          },
+          {
+            "title": "경찰청 대변인"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30094,6 +31774,28 @@
         "url": "https://www.cbpolice.go.kr/assets/images/cbpolice-chief.jpg",
         "sourceId": "regional-police-cbpolice-head-record",
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+      },
+      "bio": {
+        "birthPlace": "경북 포항",
+        "education": [
+          "포항 동지상업고등학교",
+          "동국대학교 회계학과"
+        ],
+        "career": [
+          {
+            "title": "경상북도경찰청 홍보담당관"
+          },
+          {
+            "title": "서울특별시경찰청 경찰특공대장"
+          },
+          {
+            "title": "경북 구미경찰서장"
+          },
+          {
+            "title": "서울특별시경찰청 생활안전차장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30111,6 +31813,29 @@
           48,
           28
         ]
+      },
+      "bio": {
+        "bornOn": "1969",
+        "birthPlace": "전북 완주",
+        "education": [
+          "전주 전일고등학교",
+          "경찰대학 행정학과(8기)"
+        ],
+        "career": [
+          {
+            "title": "전북 순창경찰서장"
+          },
+          {
+            "title": "경찰청 교통기획과장"
+          },
+          {
+            "title": "울산광역시경찰청 생활안전부장"
+          },
+          {
+            "title": "경찰청 생활안전교통국장 직무대리"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30128,6 +31853,29 @@
           33,
           68
         ]
+      },
+      "bio": {
+        "bornOn": "1969",
+        "birthPlace": "충북 괴산",
+        "education": [
+          "청주 청석고등학교",
+          "충북대학교 행정학과"
+        ],
+        "career": [
+          {
+            "title": "강원특별자치도경찰청 수사부장"
+          },
+          {
+            "title": "경상남도경찰청 수사부장"
+          },
+          {
+            "title": "경찰청 국가수사본부 전기통신금융사기 통합대응단장"
+          },
+          {
+            "title": "충청북도경찰청장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30145,6 +31893,30 @@
           27,
           58
         ]
+      },
+      "bio": {
+        "bornOn": "1969",
+        "birthPlace": "대전",
+        "education": [
+          "대전 대성고등학교",
+          "동국대학교 경찰행정학과",
+          "동국대학교 경찰학 석사"
+        ],
+        "career": [
+          {
+            "title": "경찰청 감사담당관"
+          },
+          {
+            "title": "경기도북부경찰청장"
+          },
+          {
+            "title": "경찰청 생활안전교통국장"
+          },
+          {
+            "title": "충청남도경찰청장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30162,6 +31934,30 @@
           29,
           74
         ]
+      },
+      "bio": {
+        "bornOn": "1968",
+        "birthPlace": "전북 익산",
+        "education": [
+          "이리고등학교",
+          "전북대학교 법학과",
+          "원광대학교 행정대학원 경찰학 석사"
+        ],
+        "career": [
+          {
+            "title": "전북 익산경찰서장"
+          },
+          {
+            "title": "전북특별자치도경찰청 수사부장"
+          },
+          {
+            "title": "인천광역시경찰청 수사부장"
+          },
+          {
+            "title": "경찰청 마약범죄 정부합동수사본부 제2본부장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30179,6 +31975,30 @@
           14,
           0
         ]
+      },
+      "bio": {
+        "bornOn": "1968",
+        "birthPlace": "전북 완주",
+        "education": [
+          "전주동암고등학교",
+          "동국대학교 경찰행정학과",
+          "고려대학교 정보보호대학원 정보보호 박사"
+        ],
+        "career": [
+          {
+            "title": "서울 방배경찰서장"
+          },
+          {
+            "title": "경찰청 국가수사본부 사이버범죄수사과장"
+          },
+          {
+            "title": "전북특별자치도경찰청 수사부장"
+          },
+          {
+            "title": "경기도남부경찰청 광역수사단장"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -30196,6 +32016,30 @@
           48,
           44
         ]
+      },
+      "bio": {
+        "bornOn": "1968",
+        "birthPlace": "경북 경주",
+        "education": [
+          "경주고등학교",
+          "경찰대학 행정학과(7기)",
+          "순천향대학교 법학 석사"
+        ],
+        "career": [
+          {
+            "title": "서울특별시경찰청 광역수사단장"
+          },
+          {
+            "title": "서울특별시경찰청 수사부장"
+          },
+          {
+            "title": "경찰청 국가수사본부 수사국장"
+          },
+          {
+            "title": "경찰청 경무인사기획관"
+          }
+        ],
+        "source": "police-prosecution-bios-2026"
       }
     },
     {
@@ -60389,6 +62233,13 @@
       "title": "연합뉴스 · 설범식 광주고등법원장",
       "url": "https://www.yna.co.kr/view/AKR20250210059200054",
       "kind": "news"
+    },
+    {
+      "id": "police-prosecution-bios-2026",
+      "kind": "reference",
+      "title": "법률신문 한국법조인대관·법무부/경찰청 인사 발표·뉴스 프로필 · 경찰청·공소청 인물 소개 (2026-12-19 확인)",
+      "url": "https://www.lawtimes.co.kr/",
+      "datedOn": "2026-12-19"
     }
   ]
 }
