@@ -59,7 +59,7 @@ function precipitation(scene, count, fallingAsSnow) {
   };
 }
 
-export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, reducedMotion }) {
+export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion }) {
   const seoulWeather = connectSeoulWeather();
   const rain = precipitation(scene, 720, false);
   const snow = precipitation(scene, 420, true);
@@ -121,7 +121,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     lampMaterial.color.lerpColors(offBulb, onBulb, power);
     lampMaterial.emissiveIntensity = power * 1.9;
     lampGlow.opacity = power * .66;
-    for (const material of windowMaterials) material.emissiveIntensity = power * material.userData.nightGlow;
+    for (const material of nightMaterials) material.emissiveIntensity = power * material.userData.nightGlow;
 
     rain(reduce ? 0 : time, rainOpacity * (reduce ? .42 : 1));
     snow(reduce ? 0 : time, snowOpacity * (reduce ? .48 : 1));
