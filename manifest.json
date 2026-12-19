@@ -1,0 +1,11 @@
+{
+  "name": "공직 인물 지도",
+  "short_name": "공직 인물 지도",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#132e36",
+  "theme_color": "#132e36",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

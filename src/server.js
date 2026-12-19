@@ -12,6 +12,8 @@ const staticFiles = new Map([
   ['/data/district-map.json', { path: '../data/district-map.json', type: json }],
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/assets/favicon.png', { path: '../assets/favicon.png', type: 'image/png' }],
+  ['/assets/icon.svg', { path: '../assets/icon.svg', type: 'image/svg+xml' }],
+  ['/manifest.json', { path: '../manifest.json', type: 'application/manifest+json; charset=utf-8' }],
   ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/blue-dragon.js', { path: './blue-dragon.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-environment.js', { path: './map-environment.js', type: 'text/javascript; charset=utf-8' }],
