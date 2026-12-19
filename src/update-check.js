@@ -100,6 +100,8 @@ function mountUpdateCheck(widget) {
       });
       const payload = await response.json().catch(() => null);
       if (!payload || !Number.isFinite(payload.now ?? 0)) throw new Error('Invalid status');
+      // 구버전 Worker(토큰·배포 전)는 스캔을 못 하므로 설정 안내로 취급한다
+      if (payload.error === 'not_found' || payload.result) payload = { error: 'token_missing', phase: 'idle' };
       state = { now: Date.now(), ...payload };
       syncedAt = performance.now();
       failed = false;
