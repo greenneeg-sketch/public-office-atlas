@@ -29,6 +29,19 @@ test('한 매체만으로는 확정하지 않는다', () => {
   ], entry), null);
 });
 
+test('임기 시작일이 기사에 없으면 첫 임명 확인일을 따로 기록한다', () => {
+  const confirmed = confirmFromArticles([
+    art('강유정 문체부 장관 임명 재가 - 연합뉴스'),
+    art('강유정 문체부 장관 임명 재가 - 뉴시스', 15)
+  ], entry);
+  assert.equal(confirmed.startsOn, null);
+  assert.equal(confirmed.approvalOn, '2026-12-14');
+  const catalog = { offices: [{ id: entry.officeId }], terms: [], people: [], sources: [] };
+  applyAppointment(catalog, entry, confirmed);
+  assert.equal(catalog.terms[0].startsOn, undefined);
+  assert.equal(catalog.terms[0].firstVerifiedOn, '2026-12-14');
+});
+
 test('두 매체가 청문요청안 재가를 보도해도 임명으로 처리하지 않는다', () => {
   assert.equal(confirmFromArticles([
     art('강유정 문체부 장관 후보자 인사청문요청안 재가 - 연합뉴스'),

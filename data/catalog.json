@@ -8174,7 +8174,7 @@
    "organizationId": "executive",
    "title": "국가안보실 제2차장",
    "parentId": "national-security-director",
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-17",
    "structureFrom": "2026-12-14",
    "structureSourceIds": [
     "national-security-office-roster"
@@ -43961,22 +43961,23 @@
    "officeId": "foreign-affairs-minister",
    "personId": "cho-hyun",
    "firstVerifiedOn": "2026-12-11",
-   "endsOn": "2026-12-17",
-   "lastVerifiedOn": "2026-12-17",
+   "endsOn": "2026-12-16",
+   "lastVerifiedOn": "2026-12-16",
    "sourceIds": [
     "foreign-affairs-profile"
    ],
    "verificationSourceIds": [
     "foreign-affairs-profile",
     "ministry-cabinet-crosscheck",
-    "auto-foreign-affairs-minister-2026-12-17"
+    "auto-foreign-affairs-minister-2026-12-17",
+    "im-woong-soon-minister-dec17"
    ]
   },
   {
    "officeId": "unification-minister",
    "personId": "chung-dong-young",
-   "endsOn": "2026-12-19",
-   "lastVerifiedOn": "2026-12-19",
+   "endsOn": "2026-12-18",
+   "lastVerifiedOn": "2026-12-18",
    "sourceIds": [
     "unification-start"
    ],
@@ -44822,8 +44823,8 @@
    "officeId": "nis-director",
    "personId": "lee-jong-seok-nis",
    "firstVerifiedOn": "2026-10-29",
-   "endsOn": "2026-12-19",
-   "lastVerifiedOn": "2026-12-19",
+   "endsOn": "2026-12-18",
+   "lastVerifiedOn": "2026-12-18",
    "sourceIds": [
     "nis-director-profile"
    ],
@@ -47062,12 +47063,14 @@
   {
    "officeId": "national-security-deputy-2",
    "personId": "im-woong-soon",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "endsOn": "2026-12-16",
+   "lastVerifiedOn": "2026-12-16",
    "sourceIds": [
     "national-security-office-roster"
    ],
-   "verificationSourceIds": [],
+   "verificationSourceIds": [
+    "im-woong-soon-minister-dec17"
+   ],
    "firstVerifiedOn": "2026-12-14"
   },
   {
@@ -50763,13 +50766,16 @@
    "officeId": "foreign-affairs-minister",
    "personId": "im-woong-soon",
    "appointmentAnnouncedOn": "2026-12-17",
-   "startsOn": "2026-12-18",
+   "startsOn": "2026-12-17",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-18",
    "sourceIds": [
+    "im-woong-soon-minister-dec17",
     "auto-foreign-affairs-minister-2026-12-17"
    ],
-   "verificationSourceIds": []
+   "verificationSourceIds": [
+    "im-woong-soon-minister-dec17"
+   ]
   },
   {
    "officeId": "district-court-seoul-central-chief",
@@ -55229,25 +55235,27 @@
    "officeId": "unification-minister",
    "personId": "auto-unification-minister-holder",
    "appointmentAnnouncedOn": "2026-12-19",
-   "startsOn": "2026-12-20",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-20",
+   "lastVerifiedOn": "2026-12-19",
    "sourceIds": [
+    "dec19-minister-nis-approval",
     "auto-unification-minister-2026-12-19"
    ],
-   "verificationSourceIds": []
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-19"
   },
   {
    "officeId": "nis-director",
    "personId": "auto-nis-director-holder",
    "appointmentAnnouncedOn": "2026-12-19",
-   "startsOn": "2026-12-20",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-20",
+   "lastVerifiedOn": "2026-12-19",
    "sourceIds": [
+    "dec19-minister-nis-approval",
     "auto-nis-director-2026-12-19"
    ],
-   "verificationSourceIds": []
+   "verificationSourceIds": [],
+   "firstVerifiedOn": "2026-12-19"
   }
  ],
  "sources": [
@@ -62304,6 +62312,20 @@
    "title": "강금실 임명 확정 보도 (자동 반영)",
    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFByQnRUUWlkbjVla2xSRmVFNXptT2pnQm9SMFJDcFh1MjBmRkdQTi1KVVVFQlozaWp5eERiXzRtVkJuY0hDeldrb3VCU3o2ZlBnVHRQMkJCa24xbDRoU29WVnI5eUNRdw?oc=5",
    "datedOn": "2026-12-19"
+  },
+  {
+   "id": "dec19-minister-nis-approval",
+   "title": "연합뉴스 · 홍익표 통일부 장관과 강금실 국가정보원장 임명 재가",
+   "url": "https://www.yna.co.kr/amp/view/AKR20261219029900001",
+   "kind": "article",
+   "datedOn": "2026-12-19"
+  },
+  {
+   "id": "im-woong-soon-minister-dec17",
+   "title": "연합뉴스 · 임웅순 외교부 장관 임명 당일 출국",
+   "url": "https://www.yna.co.kr/view/AKR20261217040400504",
+   "kind": "article",
+   "datedOn": "2026-12-17"
   }
  ]
 }

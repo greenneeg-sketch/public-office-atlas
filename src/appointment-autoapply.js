@@ -21,9 +21,9 @@ export function confirmFromArticles(articles, entry) {
   });
   const outlets = new Set(hits.map(a => outletOf(a.title)).filter(Boolean));
   if (hits.length < 2 || outlets.size < 2) return null;
-  const latest = hits.reduce((a, b) => (a.date > b.date ? a : b));
-  const approvalOn = new Date(latest.date.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
-  // 임기 시작일: 제목의 "15일 0시부터/15일부터" 패턴, 없으면 재가 다음 날
+  const earliest = hits.reduce((a, b) => (a.date < b.date ? a : b));
+  const approvalOn = new Date(earliest.date.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+  // 명시된 효력일만 임기 시작일로 기록한다.
   let startsOn = null;
   for (const a of hits) {
     const m = a.title.match(/(\d{1,2})일\s*(?:0시|부터|취임)/);
@@ -35,16 +35,12 @@ export function confirmFromArticles(articles, entry) {
       break;
     }
   }
-  if (!startsOn) {
-    const d = new Date(approvalOn + 'T00:00:00Z');
-    d.setUTCDate(d.getUTCDate() + 1);
-    startsOn = d.toISOString().slice(0, 10);
-  }
   return { approvalOn, startsOn, articles: hits.slice(0, 3) };
 }
 
 export function applyAppointment(catalog, entry, confirmed, photo = null) {
-  const dayBefore = new Date(confirmed.startsOn + 'T00:00:00Z');
+  const observedOn = confirmed.startsOn ?? confirmed.approvalOn;
+  const dayBefore = new Date(observedOn + 'T00:00:00Z');
   dayBefore.setUTCDate(dayBefore.getUTCDate() - 1);
   const endsOn = dayBefore.toISOString().slice(0, 10);
   const sourceId = `auto-${entry.officeId}-${confirmed.approvalOn}`;
@@ -76,13 +72,13 @@ export function applyAppointment(catalog, entry, confirmed, photo = null) {
     catalog.terms.push({
       officeId: entry.officeId, personId: person.id,
       appointmentAnnouncedOn: confirmed.approvalOn,
-      startsOn: confirmed.startsOn, endsOn: null,
-      lastVerifiedOn: confirmed.startsOn,
+      ...(confirmed.startsOn ? { startsOn: confirmed.startsOn } : { firstVerifiedOn: observedOn }),
+      endsOn: null, lastVerifiedOn: observedOn,
       sourceIds: [sourceId], verificationSourceIds: []
     });
   }
   const office = catalog.offices.find(o => o.id === entry.officeId);
-  if (office) office.asOf = endsOn;
+  if (office) office.asOf = confirmed.startsOn ? endsOn : observedOn;
   return person;
 }
 

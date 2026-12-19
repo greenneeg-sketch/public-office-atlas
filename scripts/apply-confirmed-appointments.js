@@ -82,7 +82,8 @@ for (const entry of [...watchlist]) {
     }
     applyAppointment(catalog, entry, confirmed, photo);
     watchlist = watchlist.filter(w => w !== entry);
-    applied.push(`${entry.name} (${entry.officeId}) 임기 시작 ${confirmed.startsOn}`);
+    const date = confirmed.startsOn ? `임기 시작 ${confirmed.startsOn}` : `임명 확인 ${confirmed.approvalOn}`;
+    applied.push(`${entry.name} (${entry.officeId}) ${date}`);
     console.log(`적용: ${applied[applied.length - 1]}`);
   } catch (e) {
     console.error(`${entry.name}: 확인 실패 ${e.message}`);
