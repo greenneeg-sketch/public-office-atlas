@@ -136,7 +136,7 @@
   <script type="module">
     import { agencyGuides, matchAgencySections } from "./src/agency-guides.js";
     import { isDate, latestOfficeDate, officeholdersOn, portraitViewBox } from "./src/catalog.js?v=regional-agencies";
-    import { assemblyPhoto, createPeopleApi } from "./src/people-api.js?v=appointments";
+    import { assemblyPhoto, createPeopleApi, loadAtlasData } from "./src/people-api.js?v=live-data";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
     import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=assembly-map-print";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
@@ -825,12 +825,10 @@
       if (emptyAction.dataset.mode === 'date') resetDate.click();
     });
     try {
-      const [response, roster] = await Promise.all([
-        fetch('./data/catalog.json', { cache: 'no-cache' }),
-        fetch('./data/assembly-members.json', { cache: 'no-cache' }).then(result => result.ok ? result.json() : null).catch(() => null)
+      const [catalog, roster] = await Promise.all([
+        loadAtlasData('data/catalog.json', siteBase),
+        loadAtlasData('data/assembly-members.json', siteBase).catch(() => null)
       ]);
-      if (!response.ok) throw new Error('목록 조회 실패');
-      const catalog = await response.json();
       committeeCatalog = catalog;
       assemblyRoster = roster;
       if (roster?.members?.length) {

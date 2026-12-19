@@ -221,7 +221,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
-import { assemblyPhoto, createPeopleApi } from './src/people-api.js?v=regional-agencies';
+import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=live-data';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=regional-agencies';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
@@ -2055,12 +2055,10 @@ const clock = new THREE.Clock();
   }
 })();
 
-const [catalog, roster] = await Promise.all(['catalog', 'assembly-members'].map(async name => {
-  const response = await fetch('./data/' + name + '.json', { cache: 'no-cache' });
-  if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + name);
-  return response.json();
-}));
 const siteBase = new URL('./', location.href);
+const [catalog, roster] = await Promise.all([
+  loadAtlasData('data/catalog.json', siteBase), loadAtlasData('data/assembly-members.json', siteBase)
+]);
 const atlas = createPeopleApi(catalog, roster, siteBase);
 const selectedDate = '';
 const searchOpts = extra => selectedDate ? { ...extra, date: selectedDate } : extra;

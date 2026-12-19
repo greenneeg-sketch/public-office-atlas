@@ -8,8 +8,13 @@ const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import
 const article = (title, date = '2026-12-19T01:00:00Z') => ({ title, link: 'https://example.com', date: new Date(date) });
 
 test('holdersFromCatalog와 diffHolders가 반영 변동을 찾는다', () => {
-  const before = holdersFromCatalog(catalog);
-  const changed = structuredClone(catalog);
+  const fixture = {
+    offices: [{ id: 'unification-minister', title: '통일부 장관' }],
+    people: [{ id: 'test-old', name: '전임자', relatedSourceIds: [] }],
+    terms: [{ officeId: 'unification-minister', personId: 'test-old', startsOn: '2025-07-25', endsOn: null }]
+  };
+  const before = holdersFromCatalog(fixture);
+  const changed = structuredClone(fixture);
   const term = changed.terms.find(t => t.officeId === 'unification-minister' && !t.endsOn);
   changed.people.push({ id: 'test-new', name: '홍익표', relatedSourceIds: [] });
   term.endsOn = '2026-12-19';

@@ -26,7 +26,7 @@ export function diffHolders(before, after) {
 export function pickRun(runs, startedAt) {
   const candidates = (runs ?? [])
     .filter(run => run.event === 'workflow_dispatch')
-    .filter(run => new Date(run.created_at).getTime() >= startedAt - 120_000)
+    .filter(run => new Date(run.created_at).getTime() >= Math.floor(startedAt / 1000) * 1000)
     .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
   return candidates[0] ?? null;
 }

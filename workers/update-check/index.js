@@ -57,25 +57,30 @@ export class UpdateCheck extends DurableObject {
   async start(env) {
     const now = Date.now();
     const state = this.read();
-    if (state.phase === 'queued' || state.phase === 'running') {
+    const current = this.status(now);
+    if (current.phase === 'queued' || current.phase === 'running') {
       return { accepted: false, status: this.status(now) };
     }
     if (state.nextAllowedAt > now) return { accepted: false, status: this.status(now) };
+    const queued = this.save({
+      phase: 'queued', startedAt: now, finishedAt: null,
+      nextAllowedAt: now + COOLDOWN_MS, runId: null, runUrl: null,
+      changes: null, error: null, before: null
+    });
     const before = await fetchHolders(env).catch(() => null);
     const dispatch = await github(env,
       `/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
-      { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
-    if (!dispatch.ok) {
-      const error = dispatch.status === 401 || dispatch.status === 403
-        ? 'token_rejected' : `dispatch_http_${dispatch.status}`;
+      { method: 'POST', body: JSON.stringify({ ref: 'main' }) }).catch(() => null);
+    if (!dispatch?.ok) {
+      const error = dispatch?.status === 401 || dispatch?.status === 403
+        ? 'token_rejected' : dispatch ? `dispatch_http_${dispatch.status}` : 'dispatch_unavailable';
       this.save({ ...state, phase: 'failed', startedAt: now, finishedAt: now, error, changes: null });
       return { accepted: false, status: this.status(now) };
     }
-    this.save({
-      phase: 'queued', startedAt: now, finishedAt: null,
-      nextAllowedAt: now + COOLDOWN_MS, runId: null, runUrl: null,
-      changes: null, error: null, before
-    });
+    const running = this.read();
+    if (running.startedAt === queued.startedAt && ['queued', 'running'].includes(running.phase)) {
+      this.save({ ...running, before });
+    }
     return { accepted: true, status: this.status(now) };
   }
 
@@ -97,8 +102,10 @@ export class UpdateCheck extends DurableObject {
       if (phase === 'done' || phase === 'failed') {
         let changes = null;
         if (phase === 'done' && state.before) {
-          changes = diffHolders(state.before, await fetchHolders(env).catch(() => state.before));
+          const after = await fetchHolders(env).catch(() => null);
+          if (after) changes = diffHolders(state.before, after);
         }
+        if (this.read().startedAt !== state.startedAt) return this.status();
         this.save({
           ...state, phase, finishedAt: Date.now(),
           runId: run?.id ?? state.runId, runUrl: run?.html_url ?? state.runUrl,

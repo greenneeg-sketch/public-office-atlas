@@ -15,6 +15,7 @@ export function confirmFromArticles(articles, entry) {
     if (!t.includes(entry.name)) return false;
     if (!entry.keywords.some(k => t.includes(k))) return false;
     if (!CONFIRM.some(k => t.includes(k))) return false;
+    if (/(?:인사청문\s*(?:요청|요구)|인청\s*(?:요청|요구))안?서?\s*(?:를?\s*재가|승인)/.test(t)) return false;
     if (!t.includes('재가') && NOT_YET.some(k => t.includes(k))) return false;
     return true;
   });
@@ -81,7 +82,7 @@ export function applyAppointment(catalog, entry, confirmed, photo = null) {
     });
   }
   const office = catalog.offices.find(o => o.id === entry.officeId);
-  if (office) office.asOf = confirmed.startsOn;
+  if (office) office.asOf = endsOn;
   return person;
 }
 

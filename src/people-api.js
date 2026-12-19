@@ -203,6 +203,27 @@ export function createPeopleApi(catalog, roster, baseUrl) {
   };
 }
 
+const publicPages = 'https://greenneeg-sketch.github.io/public-office-atlas/';
+const publicData = 'https://raw.githubusercontent.com/greenneeg-sketch/public-office-atlas/main/';
+
+export async function loadAtlasData(path, base = root) {
+  const published = new URL(path, base);
+  if (published.href.startsWith(publicPages)) {
+    // A commit from the scheduled workflow is available on main before Pages republishes.
+    const latest = new URL(path, publicData);
+    latest.searchParams.set('v', Math.floor(Date.now() / 60_000));
+    try {
+      const response = await fetch(latest, { signal: AbortSignal.timeout(3000) });
+      if (response.ok) return await response.json();
+    } catch {
+      // Fall back to the deployed copy when the upstream snapshot is unavailable.
+    }
+  }
+  const response = await fetch(published, { cache: 'no-cache' });
+  if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + path + ' · HTTP ' + response.status);
+  return response.json();
+}
+
 export async function loadPeopleApi(baseUrl = root) {
   const base = new URL(baseUrl);
   const load = base.protocol === 'file:'
@@ -212,11 +233,7 @@ export async function loadPeopleApi(baseUrl = root) {
         ]);
         return JSON.parse(await readFile(fileURLToPath(new URL(path, base)), 'utf8'));
       }
-    : async path => {
-        const response = await fetch(new URL(path, base), { cache: 'no-cache' });
-        if (!response.ok) throw new Error('자료를 불러오지 못했습니다. ' + path + ' · HTTP ' + response.status);
-        return response.json();
-      };
+    : path => loadAtlasData(path, base);
   const [catalog, roster] = await Promise.all([load('data/catalog.json'), load('data/assembly-members.json')]);
   return createPeopleApi(catalog, roster, base);
 }
