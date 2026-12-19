@@ -6,11 +6,15 @@ import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectP
   applyVacancy, applySuccessor, applyActing, applyPartyLeadership } from '../src/extended-autoapply.js';
 
 const dryRun = process.argv.includes('--dry-run');
+// '최신 정보 확인' 버튼(workflow_dispatch)으로 실행되면 전 직위 심층 스캔:
+// 질의를 넓히고 기간을 7일로 늘리고, 구글 뉴스 과부하를 피해 간격을 둔다.
+const fullScan = process.argv.includes('--full') || process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
 let watchlist = JSON.parse(await readFile('data/appointment-watchlist.json', 'utf8'));
 
 async function articlesFor(entry) {
-  const q = encodeURIComponent(`${entry.name} ${entry.keywords[0]} 임명 재가 when:3d`);
+  const q = encodeURIComponent(`${entry.name} ${entry.keywords[0]} 임명 재가 when:${fullScan ? '7d' : '3d'}`);
   const res = await fetch(`https://news.google.com/rss/search?q=${q}&hl=ko&gl=KR&ceid=KR:ko`,
     { headers: { 'user-agent': 'public-office-atlas appointment check' }, signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -42,12 +46,21 @@ async function commonsPhoto(name) {
   return null;
 }
 
+async function broadArticles(queries) {
+  const seen = new Map();
+  for (const q of queries) {
+    for (const a of await articlesFor({ name: '', keywords: [q] }).catch(() => [])) {
+      if (!seen.has(a.title)) seen.set(a.title, a);
+    }
+    if (fullScan) await sleep(700);
+  }
+  return [...seen.values()];
+}
+
 // 1) 모르는 인사 발견: 넓은 인사 뉴스를 훑어 새 후보자를 watchlist에 추가
 try {
-  const broad = [];
-  for (const q of ['장관 지명', '장관 임명 재가', '국정원장 지명', '합참의장 내정', '대통령비서실장 임명']) {
-    broad.push(...await articlesFor({ name: '', keywords: [q] }).catch(() => []));
-  }
+  const broad = await broadArticles(['장관 지명', '장관 임명 재가', '국정원장 지명', '합참의장 내정', '대통령비서실장 임명',
+    ...(fullScan ? ['장관 사임', '장관 해임', '국무총리 사임'] : [])]);
   const discovered = discoverFromArticles(broad, catalog, watchlist);
   for (const d of discovered) { watchlist.push(d); console.log(`발견: ${d.name} (${d.officeId}) watchlist 추가`); }
   if (discovered.length && !dryRun) {
@@ -83,14 +96,22 @@ if (applied.length && !dryRun) {
 // 확정(매체 2곳 이상, 직책+지역 정확 일치)일 때만 반영하고 애매하면 건너뛴다.
 const extended = [];
 try {
-  const broad = [];
-  for (const q of ['시장 사임', '군수 사임', '구청장 사임', '기초자치단체장 별세', '시장 직무정지',
+  const queries = ['시장 사임', '군수 사임', '구청장 사임', '기초자치단체장 별세', '시장 직무정지',
     '보궐선거 시장 당선', '보궐선거 군수 당선', '교육감 사임', '교육감 취임', '교육감 당선',
     '지방법원장 보임', '고등법원장 보임', '법원장 취임', '당대표 선출', '원내대표 선출',
-    '시장 권한대행', '군수 권한대행', '시의회 의장 선출', '도의회 의장 선출', '시의회 의장 사임', '도의회 의장 사임']) {
-    broad.push(...await articlesFor({ name: '', keywords: [q] }).catch(() => []));
-  }
+    '시장 권한대행', '군수 권한대행', '시의회 의장 선출', '도의회 의장 선출', '시의회 의장 사임', '도의회 의장 사임',
+    // 나머지 국내 직책 전부: 차관·외청장·청와대·시도지사·경찰/공소청·헌법기관 등
+    '차관 임명', '차관 사임', '외청장 임명', '청장 임명', '청장 취임', '처장 임명', '원장 임명',
+    '수석비서관 임명', '비서관 임명', '청와대 대변인 임명', '국가안보실장 임명', '대통령경호처장 임명',
+    '시도지사 사임', '도지사 사임', '광역시장 사임', '보궐선거 도지사 당선', '시도지사 권한대행',
+    '경찰청장 임명', '시도경찰청장 인사', '검찰총장 임명', '공소청장 인사', '지방공소청장 인사',
+    '대법원장 임명', '법원행정처장 임명', '헌법재판소장 임명', '감사원장 임명', '선관위원장 선출',
+    '공정거래위원장 임명', '금융위원장 임명', '국무조정실장 임명', '법제처장 임명',
+    '국정원 차장 임명', '합참의장 임명', '참모총장 임명', '대사 임명', '주미대사 임명',
+    '국회의장 선출', '상임위원장 선출', '위원장 선출 국회', '인사이동 임명 취임'];
+  const broad = await broadArticles(fullScan ? queries : queries.slice(0, 20));
   const targets = officeTargets(catalog);
+  console.log(`스캔 대상 직책 ${targets.length}개, 기사 ${broad.length}건 (${fullScan ? '전 직위 심층' : '정기'})`);
   for (const change of detectVacancies(broad, targets)) {
     if (applyVacancy(catalog, change)) extended.push(`${change.title} ${change.name} ${change.type}`);
   }

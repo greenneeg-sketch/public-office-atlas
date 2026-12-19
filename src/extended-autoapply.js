@@ -1,8 +1,10 @@
-// 기초자치단체장·교육감·법원장·시도의회 의장·정당 지도부 변동의 자동 반영 판정.
+// 기초자치단체장·교육감·법원장·시도의회 의장·정당 지도부에 더해,
+// 나머지 국내 직책(차관·외청장·청와대 수석/비서관·시도지사·경찰/공소청 등)
+// 변동의 자동 반영 판정. 북한·해외 직책은 소스 한계로 제외한다(검토 이슈만).
 // 기존 장관급 자동 반영과 같은 엄격함: 확정 표현 + 서로 다른 매체 2곳 이상,
 // 직책(지역 포함)이 정확히 일치할 때만 반영하고, 애매하면 반영하지 않는다
 // (애매한 건은 인사 검토 이슈가 잡는다).
-import { outletOf } from './appointment-autoapply.js';
+import { outletOf, OFFICE_KEYWORDS } from './appointment-autoapply.js';
 
 const NOT_YET = ['사의', '검토', '전망', '예정', '촉구', '요구', '후보', '출마', '경선', '가능성', '논란', '반대', '철회'];
 const NAME_STOP = new Set(['대통령', '시장', '군수', '구청장', '교육감', '법원장', '의장', '시의회', '도의회', '당대표', '원내대표', '후보', '신임', '후임', '전임', '현직', '차기', '권한대행', '직무대행', '부시장', '부군수', '부구청장', '선거', '보궐선거', '당선', '취임', '선출', '보임', '임명', '사임', '사퇴', '정기인사', '인사', '발표', '확정', '최종', '유력', '거론', '물망', '압축', '검토', '추진', '논란', '반대', '찬성', '여당', '야당', '국회', '정부', '대법원', '법원', '정당', '지도부', '최고위원', '사무총장', '정책위의장', '비상대책위원장', '위원장', '대표', '의원', '총리', '장관', '청장', '원장', '본부장', '실장', '국장', '과장', '팀장', '소장', '처장', '차장', '부장', '단장', '센터장', '지사', '도지사', '특별시장', '광역시장', '자치시장', '통합특별시장', '맡아', '맡는', '맡게', '지정', '수행', '대행', '체제', '전환', '돌입']);
@@ -16,26 +18,81 @@ const shiftDay = (iso, days) => {
 const cleanTitle = title => title.replace(/\s+-\s+[^-]+$/, '').trim();
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// 자동 반영 대상 직책: 기초자치단체장, 법원장(대법원장 제외), 시도교육감, 시도의회 의장.
+// 자동 반영 대상 직책: 기초자치단체장, 법원장(대법원장 제외), 시도교육감,
+// 시도의회 의장, 그리고 나머지 국내(KR) 직책 전부.
+// 제외: 북한·해외 직책(소스 한계), 권한대행/직무대행 직책(대행 판정이 따로 처리),
+// 여러 명이 동시에 맡는 직책(대법관·헌법재판관 등 — 후임 반영 시 전원 종료 위험),
+// 정당 당대표(지도부 판정이 따로 처리).
+const GENERIC_TITLES = new Set(['대통령', '위원장', '위원', '대표', '의장', '부의장', '장관', '차관', '청장', '원장', '실장', '본부장', '지사', '시장', '군수', '구청장', '교육감', '법원장', '대법관', '재판관']);
 export function officeTargets(catalog) {
+  const orgs = new Map((catalog.organizations ?? []).map(o => [o.id, o]));
+  const openTerms = new Map();
+  for (const t of catalog.terms) if (!t.endsOn) openTerms.set(t.officeId, (openTerms.get(t.officeId) ?? 0) + 1);
+  // 키워드 후보를 먼저 모아, 두 직책 이상이 공유하는 표기는 혼동 위험이라 버린다
+  // (예: '제1차관', '재정경제부 차관'은 1·2차관이 함께 쓴다).
+  const candidates = new Map();
+  const addCandidate = (office, keyword) => {
+    if (!keyword || keyword.length < 3) return;
+    if (!candidates.has(keyword)) candidates.set(keyword, new Set());
+    candidates.get(keyword).add(office.id);
+  };
+  for (const office of catalog.offices) {
+    const org = orgs.get(office.organizationId);
+    for (const a of office.aliases ?? []) addCandidate(office, a);
+    if (org) addCandidate(office, `${org.name} ${office.title}`);
+    // 같은 이름의 지역이 둘인 경우(강원·경남 고성군) 시도명을 붙인 표기를 만든다
+    for (const a of org?.aliases ?? []) {
+      addCandidate(office, `${a} ${office.title}`);
+      if (/(군|시|구)$/.test(a) && /(군수|시장|구청장)$/.test(office.title)) {
+        addCandidate(office, a.replace(/(군|시|구)$/, office.title.slice(-2)));
+        const short = { '강원특별자치도': '강원', '경상남도': '경남', '경상북도': '경북',
+          '전라남도': '전남', '전북특별자치도': '전북', '충청남도': '충남', '충청북도': '충북',
+          '경기도': '경기', '제주특별자치도': '제주' };
+        const [province, ...rest] = a.split(' ');
+        if (short[province] && rest.length) {
+          addCandidate(office, `${short[province]} ${rest.join(' ').replace(/(군|시|구)$/, office.title.slice(-2))}`);
+        }
+      }
+    }
+    if (!GENERIC_TITLES.has(office.title)) addCandidate(office, office.title);
+  }
+  const uniqueKeywords = office => [...candidates.entries()]
+    .filter(([, ids]) => ids.size === 1 && ids.has(office.id))
+    .map(([keyword]) => keyword)
+    .filter(k => k.length >= 4 || /[가-힣]{3}/.test(k));
+
   const targets = [];
   for (const office of catalog.offices) {
     const aliases = office.aliases ?? [];
+    const org = orgs.get(office.organizationId);
+    const country = office.country ?? org?.country ?? 'KR';
     const isLocalHead = aliases.includes('기초자치단체장');
     const isCourtChief = /법원장$/.test(office.title) && office.title !== '대법원장';
     const isSuperintendent = /교육감$/.test(office.title);
     const isCouncilChair = /의회 의장$/.test(office.title);
-    if (!isLocalHead && !isCourtChief && !isSuperintendent && !isCouncilChair) continue;
+    const special = isLocalHead || isCourtChief || isSuperintendent || isCouncilChair;
+    if (!special) {
+      if (country !== 'KR') continue;
+      if (/(권한대행|직무대행)$/.test(office.title)) continue;
+      if ((openTerms.get(office.id) ?? 0) > 1) continue;
+      if (org?.kind === 'party') continue;
+      if (office.id in OFFICE_KEYWORDS) continue; // 장관급은 기존 임명 확정 경로가 처리
+    }
     const term = catalog.terms.find(t => t.officeId === office.id && !t.endsOn);
     const holder = term ? catalog.people.find(p => p.id === term.personId) : null;
-    // 제목에서 쓸 수 있는 직책 표기: 정식 명칭 + 지역이 붙은 별칭만
-    // ('군수'·'지방법원장' 같은 일반 명칭은 지역 혼동 위험이라 제외)
-    const keywords = [office.title, ...aliases.filter(a =>
-      a.length > 3 && /(시장|군수|구청장|법원장|지법장|교육감|의회 의장)$/.test(a))];
+    // 제목에서 쓸 수 있는 직책 표기: 이 직책만 가리키는 표기만
+    // ('군수'·'제1차관' 같은 일반 명칭은 지역·부처 혼동 위험이라 제외)
+    let keywords = uniqueKeywords(office);
+    if (special) {
+      keywords = keywords.filter(k =>
+        k === office.title || (k.length > 3 && /(시장|군수|구청장|법원장|지법장|교육감|의회 의장)$/.test(k)));
+    }
+    if (!keywords.length) continue;
     targets.push({
       officeId: office.id, title: office.title, keywords: [...new Set(keywords)],
       holderName: holder?.name ?? null, vacant: Boolean(office.vacant) || !term,
-      kind: isLocalHead ? 'local-head' : isCourtChief ? 'court-chief' : isCouncilChair ? 'council-chair' : 'superintendent'
+      kind: isLocalHead ? 'local-head' : isCourtChief ? 'court-chief'
+        : isCouncilChair ? 'council-chair' : isSuperintendent ? 'superintendent' : 'general'
     });
   }
   return targets;
@@ -51,7 +108,7 @@ function twoOutlets(hits) {
 const VACANCY = [
   { type: 'suspension', words: ['직무정지', '직무 정지'] },
   { type: 'death', words: ['별세', '사망', '숨져', '숨진', '타계'] },
-  { type: 'resignation', words: ['사임했다', '사퇴했다', '사임서 수리', '직을 사임', '직을 사퇴', '당선무효', '직 상실', '직을 잃'] }
+  { type: 'resignation', words: ['사임했다', '사퇴했다', '사임서 수리', '직을 사임', '직을 사퇴', '당선무효', '직 상실', '직을 잃', '해임됐다', '해임했다', '면직', '파면'] }
 ];
 
 export function detectVacancies(articles, targets) {

@@ -19,3 +19,6 @@
 .atlas-update-dialog button:focus-visible { outline: 2px solid #075f52; outline-offset: 2px; }
 @media (max-width: 640px) { .atlas-update-widget [data-update-summary] { display: none; } }
 @media print { .atlas-update-widget, .atlas-update-dialog { display: none !important; } }
+.atlas-update-changes { margin: 0 0 .85rem; padding-left: 1.2rem; max-height: 40dvh; overflow: auto; }
+.atlas-update-dialog button[data-reload] { background: #075f52; border-color: #075f52; color: white; }
+.atlas-update-dialog button:disabled { opacity: .5; cursor: default; }

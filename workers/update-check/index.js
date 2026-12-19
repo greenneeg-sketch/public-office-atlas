@@ -1,76 +1,121 @@
 import { DurableObject } from 'cloudflare:workers';
-import { checkSources } from './check-sources.js';
-import { checkDirectPersonnelNews } from '../../src/personnel-observations.js';
+import { holdersFromCatalog, diffHolders, pickRun, runPhase } from './scan-logic.js';
 
-const COOLDOWN_MS = 3 * 60 * 60 * 1000;
-const MAX_RUN_MS = 40_000;
+// '최신 정보 확인' 버튼: GitHub Actions 자동 반영 워크플로를 즉시 실행해
+// 전 직위를 스캔하고, 완료되면 반영된 변동 목록을 돌려준다.
+// 필요한 비밀값: GITHUB_TOKEN (이 저장소 Actions 읽기/쓰기 권한의 fine-grained PAT).
+// 토큰이 없으면 token_missing을 돌려주고 프론트가 설정 안내를 보여준다.
+const REPO = 'greenneeg-sketch/public-office-atlas';
+const WORKFLOW = 'assembly-observations.yml';
+const COOLDOWN_MS = 10 * 60 * 1000;
+const MAX_RUN_MS = 30 * 60 * 1000;
 const PUBLIC_ORIGIN = 'https://greenneeg-sketch.github.io';
 const LOCAL_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/;
-const STORAGE_KEY = 'state';
+const STORAGE_KEY = 'scan-state';
+
+async function github(env, path, init = {}) {
+  return fetch(`https://api.github.com${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'public-office-atlas-update-check',
+      ...(init.headers ?? {})
+    },
+    signal: AbortSignal.timeout(15_000)
+  });
+}
+
+async function fetchHolders(env) {
+  const response = await github(env, `/repos/${REPO}/contents/data/catalog.json?ref=main`, {
+    headers: { Accept: 'application/vnd.github.raw+json' }
+  });
+  if (!response.ok) throw new Error(`catalog HTTP ${response.status}`);
+  return holdersFromCatalog(await response.json());
+}
 
 export class UpdateCheck extends DurableObject {
   read() {
     return this.ctx.storage.kv.get(STORAGE_KEY) ?? {
-      lastStartedAt: null, lastCheckedAt: null, nextAllowedAt: 0,
-      completedAt: null, publishedAt: null, result: null
+      phase: 'idle', startedAt: null, finishedAt: null, nextAllowedAt: 0,
+      runId: null, runUrl: null, changes: null, error: null, before: null
     };
+  }
+
+  save(state) {
+    this.ctx.storage.kv.put(STORAGE_KEY, state);
+    return state;
   }
 
   status(now = Date.now()) {
-    const state = this.read();
-    const pending = state.lastStartedAt !== null && state.completedAt === null;
-    return {
-      ...state,
-      now,
-      phase: pending ? now - state.lastStartedAt <= MAX_RUN_MS ? 'running' : 'interrupted' : 'idle'
-    };
+    const { before, ...state } = this.read();
+    const phase = (state.phase === 'queued' || state.phase === 'running')
+      && now - state.startedAt > MAX_RUN_MS ? 'failed' : state.phase;
+    return { ...state, phase, now };
   }
 
-  start() {
+  async start(env) {
     const now = Date.now();
     const state = this.read();
+    if (state.phase === 'queued' || state.phase === 'running') {
+      return { accepted: false, status: this.status(now) };
+    }
     if (state.nextAllowedAt > now) return { accepted: false, status: this.status(now) };
-    this.ctx.storage.kv.put(STORAGE_KEY, {
-      ...state, lastStartedAt: now, nextAllowedAt: now + COOLDOWN_MS,
-      completedAt: null, personnelRetried: false
+    const before = await fetchHolders(env).catch(() => null);
+    const dispatch = await github(env,
+      `/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
+      { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
+    if (!dispatch.ok) {
+      const error = dispatch.status === 401 || dispatch.status === 403
+        ? 'token_rejected' : `dispatch_http_${dispatch.status}`;
+      this.save({ ...state, phase: 'failed', startedAt: now, finishedAt: now, error, changes: null });
+      return { accepted: false, status: this.status(now) };
+    }
+    this.save({
+      phase: 'queued', startedAt: now, finishedAt: null,
+      nextAllowedAt: now + COOLDOWN_MS, runId: null, runUrl: null,
+      changes: null, error: null, before
     });
     return { accepted: true, status: this.status(now) };
   }
 
-  complete(startedAt, result) {
+  // 실행 상태를 GitHub에서 가져와 갱신한다. 완료되면 catalog를 다시 읽어 변동을 계산한다.
+  async refresh(env) {
     const state = this.read();
-    if (state.lastStartedAt !== startedAt || state.completedAt !== null) return;
-    const { publishedAt, ...sources } = result;
-    const completedAt = Date.now();
-    const checked = sources.roster.status !== 'unavailable' || sources.personnel.status !== 'unavailable';
-    this.ctx.storage.kv.put(STORAGE_KEY, {
-      ...state,
-      lastCheckedAt: checked ? completedAt : state.lastCheckedAt,
-      completedAt,
-      publishedAt: publishedAt ?? state.publishedAt,
-      result: sources
-    });
-  }
-
-  async run(startedAt) {
-    this.complete(startedAt, await checkSources(startedAt));
-  }
-
-  async retryPersonnel() {
-    const state = this.read();
-    if (!state.completedAt || state.personnelRetried || state.nextAllowedAt <= Date.now() ||
-        state.result?.personnel.status !== 'unavailable') return;
-    this.ctx.storage.kv.put(STORAGE_KEY, { ...state, personnelRetried: true });
-    const personnel = await checkDirectPersonnelNews();
-    const current = this.read();
-    if (current.lastStartedAt === state.lastStartedAt && personnel.status !== 'unavailable') {
-      this.ctx.storage.kv.put(STORAGE_KEY, { ...current, result: { ...current.result, personnel } });
+    if (state.phase !== 'queued' && state.phase !== 'running') return this.status();
+    try {
+      let run = null;
+      if (state.runId) {
+        const res = await github(env, `/repos/${REPO}/actions/runs/${state.runId}`);
+        if (res.ok) run = await res.json();
+      } else {
+        const res = await github(env,
+          `/repos/${REPO}/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&per_page=5`);
+        if (res.ok) run = pickRun((await res.json()).workflow_runs, state.startedAt);
+      }
+      const phase = runPhase(run);
+      if (phase === 'done' || phase === 'failed') {
+        let changes = null;
+        if (phase === 'done' && state.before) {
+          changes = diffHolders(state.before, await fetchHolders(env).catch(() => state.before));
+        }
+        this.save({
+          ...state, phase, finishedAt: Date.now(),
+          runId: run?.id ?? state.runId, runUrl: run?.html_url ?? state.runUrl,
+          changes, error: phase === 'failed' ? 'workflow_failed' : null, before: null
+        });
+      } else if (run) {
+        this.save({ ...state, phase, runId: run.id, runUrl: run.html_url });
+      }
+    } catch (error) {
+      console.error('Scan refresh failed', error);
     }
+    return this.status();
   }
 }
 
 export default {
-  async fetch(request, env, context) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
     const allowed = origin === PUBLIC_ORIGIN || (env.ATLAS_ALLOW_LOCAL === '1' && LOCAL_ORIGIN.test(origin ?? ''));
@@ -78,7 +123,7 @@ export default {
     if (allowed) headers.set('Access-Control-Allow-Origin', origin);
     const reply = (data, status = 200) => Response.json(data, { status, headers });
 
-    if (url.pathname !== '/status') return reply({ error: 'not_found' }, 404);
+    if (!['/status', '/scan'].includes(url.pathname)) return reply({ error: 'not_found' }, 404);
     if (origin && !allowed) return reply({ error: 'origin_denied' }, 403);
     if (request.method === 'OPTIONS') {
       if (!allowed) return reply({ error: 'origin_denied' }, 403);
@@ -87,35 +132,24 @@ export default {
       headers.set('Access-Control-Max-Age', '3600');
       return new Response(null, { status: 204, headers });
     }
-    if (!['GET', 'POST'].includes(request.method)) {
-      headers.set('Allow', 'GET, POST, OPTIONS');
-      return reply({ error: 'method_not_allowed' }, 405);
-    }
-    if (request.method === 'POST' && (!allowed || request.headers.get('X-Atlas-Check') !== '1')) {
-      return reply({ error: 'confirmation_required' }, 403);
-    }
-
     const state = env.UPDATE_CHECK.getByName('public-office-atlas');
     try {
-      if (request.method === 'GET') {
-        const status = await state.status();
-        if (status.completedAt && !status.personnelRetried && status.nextAllowedAt > status.now &&
-            status.result?.personnel.status === 'unavailable') {
-          context.waitUntil(state.retryPersonnel().catch(error => console.error('Personnel retry failed', error)));
+      if (url.pathname === '/status' && request.method === 'GET') {
+        if (!env.GITHUB_TOKEN) return reply({ error: 'token_missing', phase: 'idle', now: Date.now() });
+        return reply(await state.refresh(env));
+      }
+      if (url.pathname === '/scan' && request.method === 'POST') {
+        if (!allowed || request.headers.get('X-Atlas-Check') !== '1') {
+          return reply({ error: 'confirmation_required' }, 403);
         }
-        return reply(status);
+        if (!env.GITHUB_TOKEN) return reply({ error: 'token_missing' }, 501);
+        const { accepted, status } = await state.start(env);
+        return reply(status, accepted ? 202 : 429);
       }
-      const { accepted, status } = await state.start();
-      if (!accepted) {
-        headers.set('Retry-After', String(Math.max(1, Math.ceil((status.nextAllowedAt - status.now) / 1000))));
-        return reply(status, 429);
-      }
-      const startedAt = status.lastStartedAt;
-      context.waitUntil(state.run(startedAt)
-        .catch(error => console.error('Update check failed', error)));
-      return reply(status, 202);
+      headers.set('Allow', 'GET, POST, OPTIONS');
+      return reply({ error: 'method_not_allowed' }, 405);
     } catch (error) {
-      console.error('Update check state unavailable', error);
+      console.error('Update scan unavailable', error);
       return reply({ error: 'unavailable' }, 503);
     }
   }
