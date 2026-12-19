@@ -229,7 +229,7 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
-import { createMapEnvironment } from './src/map-environment.js?v=single-toolbar';
+import { createMapEnvironment } from './src/map-environment.js?v=clear-buildings';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -296,7 +296,6 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xe6f2ec, 72, 150); // 초기 거리에서 건물이 안개에 묻히지 않게
 const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 24, 14),
   new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
     uniforms: { top: { value: new THREE.Color(0x9fd3e8) }, bottom: { value: new THREE.Color(0xeaf5ee) } },
