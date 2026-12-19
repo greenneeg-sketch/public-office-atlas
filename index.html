@@ -42,7 +42,7 @@
   .bridge-view:focus-visible { outline: 2px solid #075f52; outline-offset: 3px; }
   .bridge-guide i { width: 9px; height: 9px; border: 1px solid #60736f; border-radius: 2px; }
   .bridge-source { display: inline-block; margin: 8px 0 0 8px; color: #075f52; font-size: 13px; }
-  #scene { position: fixed; inset: 0; }
+  #scene { position: fixed; inset: 0; background: #183954; }
   #scene canvas { display: block; touch-action: none; }
   .label { position: absolute; transform: translate(-50%,-100%); background: #132e36; color: #fff;
     padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; pointer-events: auto;
@@ -72,6 +72,8 @@
     header { padding-inline: 10px; gap: 6px; }
     header .bldg-btn, header .directory-link { font-size: 12px; padding-inline: 9px; }
     #search-q { width: 7rem; font-size: 13px; }
+    .label { padding: 4px 8px; font-size: 12px; }
+    .label small { font-size: 10px; }
     .card { background: rgba(255,255,255,.97); }
     #hint { white-space: normal; text-align: center; width: max-content; }
     body.panel-open #hint { display: none; }
@@ -229,7 +231,8 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
-import { createMapEnvironment } from './src/map-environment.js?v=clear-buildings';
+import { createMapEnvironment } from './src/map-environment.js?v=island';
+import { createIsland, createOcean, seaLevel } from './src/map-island.js?v=island';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -239,13 +242,13 @@ const BUILDINGS = [
     buildingSource: 'https://www.scourt.go.kr/supreme/building/overview/index.html', query: '대법원장 권한대행', org: '대법원',
     roles: ['대법원장 권한대행', '법원행정처장'],
     sections: [{ title: '대법관', query: '대법관', limit: 14 }, { title: '고등법원장', query: '고등법원장', limit: 6 }, { title: '지방법원장', query: '지방법원장', limit: 18 }, { title: '전문법원장', query: '전문법원장', limit: 16 }] },
-  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.8, z: -6.7, labelHeight: 3.72, focusHeight: 1.45,
+  { id: 'constitutional', name: '헌법재판소', sub: '헌법재판소', x: 7.8, z: -6.7, labelHeight: 6.4, focusHeight: 1.45,
     buildingSource: 'https://www.ccourt.go.kr/site/history/02/10203000000002020101203.jsp', query: '헌법재판소장', org: '헌법재판소',
     roles: ['헌법재판소장'],
     sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] },
   { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, org: '미국 행정부',
     roles: [{ id: 'donald-trump', label: '대통령' }, { id: 'jd-vance', label: '부통령' }] },
-  { id: 'nkcabinet', name: '북한 인물', sub: '', x: -18.2, z: -5.2, labelHeight: 3.05, focusHeight: 1.1,
+  { id: 'nkcabinet', name: '북한 인물', sub: '', x: -18.2, z: -5.2, labelHeight: 5.2, focusHeight: 1.1,
     org: '북한 인물', roles: ['내각 총리', '제1부총리'] },
   { id: 'police', name: '경찰청', sub: '행정안전부 외청', x: -17.5, z: 4.5, labelHeight: 6.15, focusHeight: 2.2,
     query: '경찰청장', org: '경찰청', roles: ['경찰청장'],
@@ -296,33 +299,55 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
 const scene = new THREE.Scene();
-const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 24, 14),
-  new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
-    uniforms: { top: { value: new THREE.Color(0x9fd3e8) }, bottom: { value: new THREE.Color(0xeaf5ee) } },
-    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float t = clamp(vP.y / 34.0 + .18, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }' }));
+const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 14),
+  new THREE.ShaderMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false,
+    uniforms: { top: { value: new THREE.Color(0x69b0dc) }, bottom: { value: new THREE.Color(0xb7dbe4) },
+      cloudCover: { value: .48 } },
+    vertexShader: `varying vec3 direction;
+      void main() {
+        direction = position;
+        vec4 projected = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0);
+        gl_Position = projected.xyww;
+      }`,
+    fragmentShader: `uniform vec3 top, bottom;
+      uniform float cloudCover;
+      varying vec3 direction;
+      void main() {
+        vec3 ray = normalize(direction);
+        float height = smoothstep(-.02, .52, ray.y);
+        float azimuth = atan(ray.z, ray.x);
+        float layers = sin(ray.y * 82.0 + sin(azimuth * 4.0) * 2.1);
+        float patches = sin(azimuth * 12.0 + ray.y * 34.0) * .37 + sin(azimuth * 5.0) * .24;
+        float cloud = smoothstep(.73, 1.24, layers + patches) * smoothstep(.018, .09, ray.y)
+          * (1.0 - smoothstep(.22, .48, ray.y));
+        vec3 skyColor = mix(bottom, top, height);
+        gl_FragColor = vec4(mix(skyColor, bottom * 1.15, cloud * cloudCover * .55), 1.0);
+        #include <colorspace_fragment>
+      }` }));
+sky.frustumCulled = false;
+sky.renderOrder = -100;
 scene.add(sky);
+const baseFov = 49;
 // 양끝 건물(경찰청 왼쪽 끝 약 -20.6 ~ 공소청 오른쪽 끝 약 19.2)이
 // 화면 너비와 무관하게 온전히 들어오도록 거리 계산 (여유 18%)
 function homeDistance() {
   const aspect = Math.max(.3, innerWidth / Math.max(1, innerHeight));
   // 세로 화면은 resize()가 FOV를 넓혀 가로 시야를 이미 확보하므로
   // 거리까지 늘리면 건물이 너무 작아진다. 가시성 우선으로 거리를 제한한다.
-  if (aspect < .75) return 56;
-  const horizHalfTan = Math.tan(THREE.MathUtils.degToRad(21)) * Math.max(aspect, .89);
-  return Math.min(68, Math.max(34, 21.5 / horizHalfTan * 1.18));
+  if (aspect < .75) return 63;
+  const horizHalfTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) * Math.max(aspect, .89);
+  return Math.min(68, Math.max(49, 26.5 / horizHalfTan * 1.12));
 }
 function homePolar() {
   const aspect = innerWidth / Math.max(1, innerHeight);
-  return aspect < .75 ? .98 : .72; // 세로 화면은 더 비스듬히 봐서 건물이 서 보이게
+  return aspect < .75 ? .98 : 1.33;
 }
-const homeTarget = new THREE.Vector3(-.7, .8, 0);
+const homeTarget = new THREE.Vector3(-.7, 1.3, 0);
 function homePosition() {
   const d = homeDistance(), polar = homePolar();
   return homeTarget.clone().add(new THREE.Vector3(0, Math.cos(polar), Math.sin(polar)).multiplyScalar(d));
 }
-// Keep the back of the sky sphere inside the camera range even when zoomed out.
-const camera = new THREE.PerspectiveCamera(42, 1, .1, 250);
+const camera = new THREE.PerspectiveCamera(baseFov, 1, .1, 450);
 camera.position.copy(homePosition());
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .06;
@@ -1247,20 +1272,17 @@ for (const x of [-10, -5, 0, 5, 10]) {
   lamp.add(pool);
   lamp.position.set(x * 1.7, 0, 3.3); scene.add(lamp);
 }
-const ground = new THREE.Mesh(new THREE.CircleGeometry(26, 56), mat(0xa9cfb6));
-ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; ground.receiveShadow = true; scene.add(ground);
+const island = createIsland(scene, mat(0xa9cfb6));
+const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock);
 // 한강
 const riverShape = new THREE.Shape();
-riverShape.moveTo(-27, -2.6);
+riverShape.moveTo(-29, -2.6);
 riverShape.bezierCurveTo(-14, -4.2, -6, -.6, 2, -2.2);
-riverShape.bezierCurveTo(10, -3.8, 18, -1.2, 27, -2.8);
-riverShape.lineTo(27, 1.6);
+riverShape.bezierCurveTo(10, -3.8, 18, -1.2, 29, -2.8);
+riverShape.lineTo(29, 1.6);
 riverShape.bezierCurveTo(16, .2, 8, 2.6, 0, 1.2);
-riverShape.bezierCurveTo(-9, -.4, -18, 2.2, -27, .8);
+riverShape.bezierCurveTo(-9, -.4, -18, 2.2, -29, .8);
 riverShape.closePath();
-const river = new THREE.Mesh(new THREE.ShapeGeometry(riverShape, 24),
-  new THREE.MeshStandardMaterial({ color: 0x4d9fc4, roughness: .25, metalness: .15, transparent: true, opacity: .92 }));
-river.rotation.x = -Math.PI / 2; river.position.y = .015; river.receiveShadow = true; scene.add(river);
 // 강의 윤곽으로 각 교량의 길이와 괴수의 물길을 맞춘다.
 const riverOutline = riverShape.getPoints(32);
 function riverBanks(x) {
@@ -1272,6 +1294,26 @@ function riverBanks(x) {
   }
   return [Math.min(...crossings), Math.max(...crossings)];
 }
+const riverHeight = x => THREE.MathUtils.lerp(.015, seaLevel - .12, THREE.MathUtils.smoothstep(Math.abs(x), 26.7, 29));
+const riverVertices = [], riverIndices = [];
+for (let i = 0; i <= 160; i++) {
+  const x = THREE.MathUtils.lerp(-28.999, 28.999, i / 160);
+  const [near, far] = riverBanks(x);
+  const y = riverHeight(x);
+  riverVertices.push(x, y, near, x, y, far);
+  if (i < 160) {
+    const a = i * 2;
+    riverIndices.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
+  }
+}
+const riverGeometry = new THREE.BufferGeometry();
+riverGeometry.setAttribute('position', new THREE.Float32BufferAttribute(riverVertices, 3));
+riverGeometry.setIndex(riverIndices);
+riverGeometry.computeVertexNormals();
+const river = new THREE.Mesh(riverGeometry,
+  new THREE.MeshStandardMaterial({ color: 0x4d9fc4, roughness: .25, metalness: .15, transparent: true, opacity: .92 }));
+river.receiveShadow = true;
+scene.add(river);
 
 // A repeatable field of short strokes follows the two river banks.
 const ripples = [];
@@ -1285,7 +1327,7 @@ for (let i = 0; i < 108; i++) {
   const lane = .13 + waveSample(i + 1) * .74;
   const point = offset => {
     const [near, far] = riverBanks(x + offset);
-    return [x + offset, .027, THREE.MathUtils.lerp(near, far, lane)];
+    return [x + offset, riverHeight(x + offset) + .012, THREE.MathUtils.lerp(near, far, lane)];
   };
   ripples.push(...point(0), ...point(length));
 }
@@ -1358,8 +1400,8 @@ function resize() {
   const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
   renderer.setSize(w, h);
   camera.aspect = w / h;
-  const widthRatio = camera.aspect < .75 ? 1.04 : .89;
-  const halfView = Math.tan(THREE.MathUtils.degToRad(21)) * Math.max(1, widthRatio / camera.aspect);
+  const widthRatio = camera.aspect < .75 ? .95 : .89;
+  const halfView = Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) * Math.max(1, widthRatio / camera.aspect);
   camera.fov = Math.min(102, THREE.MathUtils.radToDeg(2 * Math.atan(halfView)));
   camera.updateProjectionMatrix();
 }
@@ -2012,7 +2054,7 @@ function updateRobot(t) {
 const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const updateMapEnvironment = createMapEnvironment({
-  scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, reducedMotion
+  scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, reducedMotion
 });
 const clock = new THREE.Clock();
 (function animate() {

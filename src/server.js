@@ -17,6 +17,7 @@ const staticFiles = new Map([
   ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/blue-dragon.js', { path: './blue-dragon.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-environment.js', { path: './map-environment.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/map-island.js', { path: './map-island.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/seoul-weather.js', { path: './seoul-weather.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/rooftop-duel.js', { path: './rooftop-duel.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],

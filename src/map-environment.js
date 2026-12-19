@@ -59,15 +59,18 @@ function precipitation(scene, count, fallingAsSnow) {
   };
 }
 
-export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, reducedMotion }) {
+export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, windowMaterials, reducedMotion }) {
   const seoulWeather = connectSeoulWeather();
   const rain = precipitation(scene, 720, false);
   const snow = precipitation(scene, 420, true);
   const color = value => new THREE.Color(value);
   const palette = {
-    top: [color(0x9fd3e8), color(0x25375f), color(0x91a5b2), color(0x303d58)],
-    bottom: [color(0xeaf5ee), color(0x53668b), color(0xc2cdd3), color(0x465873)]
+    top: [color(0x69b0dc), color(0x142844), color(0x829faf), color(0x192c49)],
+    bottom: [color(0xb7dbe4), color(0x476887), color(0x9fbbc7), color(0x3b5471)],
+    sea: [color(0x328ba6), color(0x18465f), color(0x417a90), color(0x1f435a)]
   };
+  const glintDay = color(0xa2d7dd), glintNight = color(0x4f8194);
+  const foamDay = color(0xd8eeea), foamNight = color(0x709ca4);
   const moon = color(0xa8bff7);
   const daylight = sun.color.clone();
   const cloudDay = color(0xffffff), cloudNight = color(0x7284a6);
@@ -104,6 +107,11 @@ export function createMapEnvironment({ scene, sky, sun, ambient, cloudMaterial, 
 
     blendSky(sky.material.uniforms.top.value, palette.top, night, haze);
     blendSky(sky.material.uniforms.bottom.value, palette.bottom, night, haze);
+    sky.material.uniforms.cloudCover.value = cover;
+    blendSky(ocean.seaColor, palette.sea, night, haze);
+    ocean.glint.lerpColors(glintDay, glintNight, night);
+    island.foamTint.lerpColors(foamDay, foamNight, night);
+    island.clock.value = reduce ? 0 : time;
     sun.color.lerpColors(daylight, moon, night);
     sun.intensity = blend(2.1, .31, night) * (1 - .56 * haze);
     ambient.intensity = blend(.8, .52, night) + .08 * haze;
