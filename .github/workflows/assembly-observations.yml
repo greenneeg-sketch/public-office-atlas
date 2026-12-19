@@ -2,6 +2,7 @@ name: 국회의원 명부 대조 + 인사 자동 반영
 on:
   schedule:
     - cron: '23 */3 * * *'
+    - cron: '43 0 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -127,3 +128,44 @@ jobs:
           path: ${{ runner.temp }}/assembly-report/
           retention-days: 30
           if-no-files-found: error
+  coverage:
+    name: Verify all organization chart positions
+    needs: observe
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '43 0 * * *') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check each position and write coverage report
+        run: |
+          node scripts/check-office-coverage.js --report "$RUNNER_TEMP/coverage"
+          cat "$RUNNER_TEMP/coverage/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the coverage report
+        run: |
+          if git ls-remote --exit-code --heads origin assembly-observations >/dev/null; then
+            git fetch --no-tags origin assembly-observations
+            git switch --detach FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git switch --orphan assembly-observations
+          fi
+          mkdir -p coverage
+          cp "$RUNNER_TEMP/coverage/latest.json" "$RUNNER_TEMP/coverage/latest.csv" coverage/
+          git add coverage/latest.json coverage/latest.csv
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]' \
+            commit -m 'Publish organization chart coverage'
+          git push origin HEAD:refs/heads/assembly-observations
+      - name: Keep this run's coverage report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: office-coverage-report
+          path: ${{ runner.temp }}/coverage/
+          retention-days: 30
+          if-no-files-found: warn
