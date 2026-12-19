@@ -321,7 +321,8 @@ function homePosition() {
   const d = homeDistance(), polar = homePolar();
   return homeTarget.clone().add(new THREE.Vector3(0, Math.cos(polar), Math.sin(polar)).multiplyScalar(d));
 }
-const camera = new THREE.PerspectiveCamera(42, 1, .1, 160);
+// Keep the back of the sky sphere inside the camera range even when zoomed out.
+const camera = new THREE.PerspectiveCamera(42, 1, .1, 250);
 camera.position.copy(homePosition());
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .06;
@@ -1357,8 +1358,9 @@ function resize() {
   const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
   renderer.setSize(w, h);
   camera.aspect = w / h;
-  const halfView = Math.tan(THREE.MathUtils.degToRad(21)) * Math.max(1, .89 / camera.aspect);
-  camera.fov = Math.min(88, THREE.MathUtils.radToDeg(2 * Math.atan(halfView)));
+  const widthRatio = camera.aspect < .75 ? 1.04 : .89;
+  const halfView = Math.tan(THREE.MathUtils.degToRad(21)) * Math.max(1, widthRatio / camera.aspect);
+  camera.fov = Math.min(102, THREE.MathUtils.radToDeg(2 * Math.atan(halfView)));
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
