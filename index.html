@@ -233,6 +233,7 @@ import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
 import { createMapEnvironment } from './src/map-environment.js?v=police-signs';
 import { createIsland, createOcean, seaLevel } from './src/map-island.js?v=island';
+import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -563,32 +564,7 @@ function drawTaegeukgi(ctx, width, height) {
   ctx.restore();
 }
 
-const taegeukgi = canvasTexture(drawTaegeukgi, 768, 512, 1, 1);
-const flagFabric = new THREE.MeshBasicMaterial({ map: taegeukgi, side: THREE.DoubleSide, toneMapped: false });
-function koreanFlag(group, x, y, z) {
-  const width = .75;
-  const height = width * 2 / 3;
-  const poleHeight = 1.56;
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.018, .023, poleHeight, 12), mat(0xa5afb0));
-  pole.position.set(x, y + poleHeight / 2, z);
-  const poleTop = new THREE.Mesh(new THREE.SphereGeometry(height / 20, 12, 8), mat(0xc9a34d));
-  poleTop.scale.y = 1.24;
-  poleTop.position.set(x, y + poleHeight + .015, z);
-
-  const fabric = new THREE.PlaneGeometry(width, height, 24, 8);
-  const vertices = fabric.attributes.position;
-  for (let i = 0; i < vertices.count; i++) {
-    const u = fabric.attributes.uv.getX(i);
-    const v = fabric.attributes.uv.getY(i);
-    vertices.setY(i, vertices.getY(i) - .043 * u * u);
-    vertices.setZ(i, u * .055 * Math.sin(u * Math.PI * 3 - v * .7));
-  }
-  fabric.computeVertexNormals();
-  const cloth = new THREE.Mesh(fabric, flagFabric);
-  cloth.name = '태극기';
-  cloth.position.set(x + .012 + width / 2, y + poleHeight - .054 - height / 2, z);
-  group.add(pole, poleTop, cloth);
-}
+const buildingFlags = makeBuildingFlags(drawTaegeukgi);
 
 // 단청 띠 텍스처
 const texDancheong = canvasTexture((x, w, h) => {
@@ -691,7 +667,9 @@ function blueHouse() {
   stairs(g, 1.9, 3, 1.8);
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.5);
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
-  koreanFlag(g, 0, 3.1, -.45);
+  // The two forecourt masts stand left of the main portico in the front view.
+  addFlagpole(g, { x: -2.47, z: 2.22, height: 2.65, width: .86, flags: [buildingFlags.korea] });
+  addFlagpole(g, { x: -1.39, z: 2.22, height: 2.58, width: .82, flags: [buildingFlags.phoenix] });
   return g;
 }
 
@@ -719,7 +697,8 @@ function assemblyHall() {
   finial.position.set(0, 4.0, -.35); g.add(finial);
   stairs(g, 3.0, 3, 1.55);
   hedge(g, 4.2, -2.4, 2.4); hedge(g, 4.2, 2.4, 2.4);
-  koreanFlag(g, -3.1, .28, 1.8); koreanFlag(g, 3.1, .28, 1.8);
+  addFlagpole(g, { x: -.96, z: 2.25, height: 2.70, width: .88, flags: [buildingFlags.korea] });
+  addFlagpole(g, { x: .94, z: 2.25, height: 2.56, width: .83, flags: [buildingFlags.assembly] });
   return g;
 }
 // A repeating window bay keeps the office facades legible at the map's scale.
@@ -803,6 +782,8 @@ function supremeCourt() {
   sculpture.rotation.z = Math.PI;
   sculpture.position.set(0, .60, 1.91);
   group.add(sculpture, box(.055, .57, .085, 0x38484d, 0, .59, 1.91));
+  addFlagpole(group, { x: -.91, z: 2.53, height: 3.20, width: .86, flags: [buildingFlags.korea] });
+  addFlagpole(group, { x: .89, z: 2.53, height: 3.10, width: .82, flags: [buildingFlags.court] });
   return group;
 }
 
@@ -858,6 +839,8 @@ function constitutionalCourt() {
   group.add(box(1.14, .11, 1.91, trim, -2.47, 1.29, 1.30));
   group.add(box(1.86, .13, .62, trim, .19, .225, 1.82));
   group.add(box(1.65, .026, .45, 0x83aea9, .19, .304, 1.82));
+  addFlagpole(group, { x: -1.17, y: .16, z: 2.23, height: 1.96, width: .76, flags: [buildingFlags.korea] });
+  addFlagpole(group, { x: 1.36, y: .16, z: 2.23, height: 1.87, width: .72, flags: [buildingFlags.constitution] });
   return group;
 }
 
@@ -878,12 +861,13 @@ function whiteHouse() {
   gable.position.set(0, 1.89, 1.28);
   group.add(gable);
   stairs(group, 2.5, 3, 2.25, limestone);
-  group.add(box(.035, .85, .035, 0xa1aab0, 0, 2.76, 0));
-  group.add(box(.62, .32, .03, limestone, .31, 3.0, 0));
-  for (let stripe = 0; stripe < 4; stripe++) {
-    group.add(box(.62, .035, .034, 0xb72e3b, .31, 2.88 + stripe * .08, 0));
-  }
-  group.add(box(.25, .17, .041, 0x264774, .13, 3.08, 0));
+  addFlagpole(group, { x: 0, y: 2.37, z: 0, height: 1.39, width: .86,
+    flags: [buildingFlags.american, buildingFlags.powMia], gold: false });
+  // The model faces the North Lawn; the South Lawn is behind the residence.
+  addFlagpole(group, { x: -1.78, z: 3.18, height: 2.95, width: 1.08,
+    flags: [buildingFlags.american], gold: false });
+  addFlagpole(group, { x: 1.67, z: -2.94, height: 2.95, width: 1.08,
+    flags: [buildingFlags.american], gold: false });
   return group;
 }
 
@@ -988,6 +972,7 @@ function addPoliceSigns(group) {
       group.add(sign);
     }
   }
+  return eagle.image;
 }
 function policeHQ() {
   // 미근동 경찰청 본관(지상 15층): 세로 은색 핀이 전면을 덮는 어두운 슬래브,
@@ -1043,7 +1028,7 @@ function policeHQ() {
   g.add(box(5.62, .52, 2.16, dark, 0, 4.48, -.35));
   facadePlane(g, 5.62, .52, topBand, 0, 4.48, .738);
   facadePlane(g, 5.62, .52, topBand, 0, 4.48, -1.438, Math.PI);
-  addPoliceSigns(g);
+  const policeEmblem = addPoliceSigns(g);
   g.add(box(5.8, .1, 2.3, 0x8b9296, 0, 4.78, -.35));              // 평지붕 파라펫
   // 옥상 통신 안테나 2기
   for (const ax of [-1.9, 1.9]) {
@@ -1061,13 +1046,17 @@ function policeHQ() {
   for (const sx of [-1.3, 1.3]) g.add(box(.06, .82, .06, silver, sx, .45, 1.36));
   stairs(g, 2.6, 2, 1.15);
   hedge(g, 3.2, -2.5, 1.85); hedge(g, 3.2, 2.5, 1.85);
-  // 정면 국기·경찰기(파란 깃발)
-  koreanFlag(g, -.55, .16, 1.75);
-  for (const fx of [-1.45, .95]) {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.018, .023, 1.56, 10), mat(0xa5afb0));
-    pole.position.set(fx, .94, 1.75); g.add(pole);
-    g.add(box(.68, .45, .02, 0x1d4e9e, fx + .36, 1.42, 1.75));
-  }
+  // The Taegeukgi is centered between the two police flags at the entrance.
+  addFlagpole(g, { x: 0, y: .16, z: 2.07, height: 1.90, width: .79, flags: [buildingFlags.korea] });
+  const policeFlag = makeFlagDesign('경찰기', (ctx, w, h) => {
+    ctx.fillStyle = '#104686'; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(policeEmblem, w * .27, h * .17, w * .46, h * .46);
+    ctx.fillStyle = '#ffffff'; ctx.font = `700 ${h * .112}px sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('경 찰', w / 2, h * .72);
+  });
+  for (const x of [-1.19, 1.19])
+    addFlagpole(g, { x, y: .16, z: 2.07, height: 1.72, width: .73, flags: [policeFlag] });
   return g;
 }
 function prosecutionHQ() {
@@ -1134,10 +1123,8 @@ function prosecutionHQ() {
   stoneSign.position.set(-2.28, .48, 2.28); stoneSign.rotation.y = .15; g.add(stoneSign);
   g.add(box(1.15, .14, .32, 0x9a958a, -2.28, .24, 2.28));
   hedge(g, 2.8, -2.6, 1.55);
-  koreanFlag(g, -1.15, .16, 1.7);
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.018, .023, 1.56, 10), mat(0xa5afb0));
-  pole.position.set(2.35, .94, 1.7); g.add(pole);
-  g.add(box(.68, .45, .02, 0xf2f0e8, 2.71, 1.42, 1.7));          // 검찰기(흰 바탕)
+  addFlagpole(g, { x: -2.42, y: .16, z: 1.59, height: 1.98, width: .79, flags: [buildingFlags.korea] });
+  addFlagpole(g, { x: -1.32, y: .16, z: 1.59, height: 1.84, width: .74, flags: [buildingFlags.prosecution] });
   return g;
 }
 function prosecutionMonument() {
@@ -1191,21 +1178,22 @@ function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 
     x.fillText('인민공화국만세!', w * .655, h * .54);
     const fx = w * .375, fw = w * .25;                        // 인공기
     x.fillStyle = '#024fa2'; x.fillRect(fx, 0, fw, h);
-    x.fillStyle = '#fff'; x.fillRect(fx, h * .14, fw, h * .72);
-    x.fillStyle = '#ed1c27'; x.fillRect(fx, h * .2, fw, h * .6);
+    x.fillStyle = '#fff'; x.fillRect(fx, h / 6, fw, h * 2 / 3);
+    x.fillStyle = '#ed1c27'; x.fillRect(fx, h * 5 / 24, fw, h * 7 / 12);
     x.fillStyle = '#fff'; x.beginPath();
-    x.arc(fx + fw * .32, h * .5, h * .24, 0, 7); x.fill();
+    x.ellipse(fx + fw / 3, h * .5, fw / 10, h * .2, 0, 0, Math.PI * 2); x.fill();
     x.fillStyle = '#ed1c27'; x.beginPath();
-    for (let i = 0; i < 5; i++) {
-      const a = -Math.PI / 2 + i * Math.PI * 4 / 5;
-      const px = fx + fw * .32 + Math.cos(a) * h * .19, py = h * .5 + Math.sin(a) * h * .19;
-      i ? x.lineTo(px, py) : x.moveTo(px, py);
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+      const tip = i % 2 ? .382 : 1;
+      x.lineTo(fx + fw / 3 + Math.cos(a) * fw * .086 * tip, h * .5 + Math.sin(a) * h * .172 * tip);
     }
     x.closePath(); x.fill();
   }, 2048, 256, 1, 1);
   const board = new THREE.Mesh(new THREE.BoxGeometry(6.6, .82, .12),
     [mat(trim), mat(trim), mat(trim), mat(trim),
      new THREE.MeshStandardMaterial({ map: sign, roughness: .8 }), mat(trim)]);
+  board.name = '북한 국기와 구호판';
   board.position.set(0, 4.0, .55); group.add(board);
   // Keep the model's baseline size independent of the outer UFO animation scale.
   group.scale.setScalar(.6);
@@ -1391,7 +1379,9 @@ for (const b of BUILDINGS) {
       g.visible = false;
       const holder = new THREE.Group();
       holder.position.set(b.x, 0, b.z); holder.rotation.y = .35;
-      holder.add(model); scene.add(holder);
+      holder.add(model);
+      for (const pole of g.children.filter(child => child.name === 'flagpole')) holder.add(pole.clone(true));
+      scene.add(holder);
       b.group = holder;
     });
   }
