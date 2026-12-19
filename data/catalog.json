@@ -30881,7 +30881,9 @@
     {
       "id": "patent-court-chief-holder",
       "name": "한규현",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "patent-court-chief-holder-bio"
+      ],
       "profileUrl": "https://patent.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1739161406991_132326.jpg",
@@ -30890,22 +30892,42 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1964",
+        "birthPlace": "경상북도 울진군",
+        "education": [
+          "대구 영남고등학교",
+          "고려대학교 법학과"
+        ],
         "career": [
           {
-            "title": "특허법원 수석부장판사"
+            "title": "전주지방법원 판사",
+            "from": "1994"
+          },
+          {
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "특허법원 수석부장판사",
+            "from": "2015"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "to": "2025"
           },
           {
             "title": "특허법원장",
             "from": "2025"
           }
         ],
-        "source": "patent-court-chief-record"
+        "source": "patent-court-chief-holder-bio"
       }
     },
     {
       "id": "family-court-seoul-chief-holder",
       "name": "이원형",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-seoul-chief-holder-bio"
+      ],
       "profileUrl": "https://slfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1739147918424_093838.jpg",
@@ -30914,23 +30936,40 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
-        "bornOn": "1962",
+        "birthPlace": "강원특별자치도 춘천시",
+        "education": [
+          "춘천고등학교",
+          "서울대학교 사법학과"
+        ],
         "career": [
           {
-            "title": "서울고등법원 부장판사"
+            "title": "춘천지방법원 판사",
+            "from": "1991"
+          },
+          {
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "사법연수원 교수"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "to": "2025"
           },
           {
             "title": "서울가정법원장",
             "from": "2025"
           }
         ],
-        "source": "family-court-seoul-chief-record"
+        "source": "family-court-seoul-chief-holder-bio"
       }
     },
     {
       "id": "family-court-busan-chief-holder",
       "name": "박양준",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-busan-chief-holder-bio"
+      ],
       "profileUrl": "https://bsfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1739410048573_102728.jpg",
@@ -30940,22 +30979,39 @@
       },
       "bio": {
         "bornOn": "1964",
+        "education": [
+          "서울대학교 공법학과"
+        ],
         "career": [
           {
-            "title": "의정부지방법원 부장판사"
+            "title": "서울지방법원 판사",
+            "from": "1998"
+          },
+          {
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "수원지방법원·수원가정법원 성남지원장",
+            "from": "2022"
+          },
+          {
+            "title": "의정부지방법원 부장판사",
+            "to": "2025"
           },
           {
             "title": "부산가정법원장",
             "from": "2025"
           }
         ],
-        "source": "family-court-busan-chief-record"
+        "source": "family-court-busan-chief-holder-bio"
       }
     },
     {
       "id": "family-court-daejeon-chief-holder",
       "name": "김정민",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-daejeon-chief-holder-bio"
+      ],
       "profileUrl": "https://djfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1770710523440_170203.jpg",
@@ -30964,22 +31020,40 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1973-05",
+        "education": [
+          "경기여자고등학교",
+          "서울대학교 사법학과"
+        ],
         "career": [
           {
-            "title": "서울동부지방법원 수석부장판사"
+            "title": "서울지방법원 판사"
+          },
+          {
+            "title": "사법연수원 교수"
+          },
+          {
+            "title": "서울중앙지방법원 부장판사"
+          },
+          {
+            "title": "서울동부지방법원 수석부장판사",
+            "from": "2024",
+            "to": "2026"
           },
           {
             "title": "대전가정법원장",
             "from": "2026"
           }
         ],
-        "source": "family-court-daejeon-chief-record"
+        "source": "family-court-daejeon-chief-holder-bio"
       }
     },
     {
       "id": "family-court-daegu-chief-holder",
       "name": "임해지",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-daegu-chief-holder-bio"
+      ],
       "profileUrl": "https://dgfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1751522645214_150405.jpg",
@@ -30991,39 +31065,64 @@
         "bornOn": "1968",
         "career": [
           {
-            "title": "서울중앙지방법원 민사제2수석부장판사"
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "인천지방법원·인천가정법원 부천지원 부장판사",
+            "to": "2021"
+          },
+          {
+            "title": "서울남부지방법원 부장판사",
+            "from": "2021",
+            "to": "2023"
+          },
+          {
+            "title": "서울중앙지방법원 민사제2수석부장판사",
+            "from": "2023",
+            "to": "2025"
           },
           {
             "title": "대구가정법원장",
             "from": "2025"
           }
         ],
-        "source": "family-court-daegu-chief-record"
+        "source": "family-court-daegu-chief-holder-bio"
       }
     },
     {
       "id": "family-court-gwangju-chief-holder",
       "name": "김승정",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-gwangju-chief-holder-bio"
+      ],
       "profileUrl": "https://gjfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "bio": {
-        "bornOn": "1970",
         "career": [
           {
-            "title": "서울중앙지방법원 부장판사"
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "서울중앙지방법원 형사합의29부 부장판사",
+            "from": "2022"
+          },
+          {
+            "title": "서울중앙지방법원 부장판사",
+            "to": "2025"
           },
           {
             "title": "광주가정법원장",
             "from": "2025"
           }
         ],
-        "source": "family-court-gwangju-chief-record"
+        "source": "family-court-gwangju-chief-holder-bio"
       }
     },
     {
       "id": "family-court-incheon-chief-holder",
       "name": "김도균",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-incheon-chief-holder-bio"
+      ],
       "profileUrl": "https://icfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1770592291370_081131.jpg",
@@ -31032,22 +31131,41 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1970-01",
+        "birthPlace": "경상북도 경산시",
+        "education": [
+          "대구 영진고등학교",
+          "서울대학교 공법학과"
+        ],
         "career": [
           {
-            "title": "서울중앙지방법원 부장판사"
+            "title": "서울지방법원 남부지원 판사",
+            "from": "2001"
+          },
+          {
+            "title": "서울가정법원 판사"
+          },
+          {
+            "title": "사법연수원 교수"
+          },
+          {
+            "title": "서울중앙지방법원 부장판사",
+            "to": "2026"
           },
           {
             "title": "인천가정법원장",
             "from": "2026"
           }
         ],
-        "source": "family-court-incheon-chief-record"
+        "source": "family-court-incheon-chief-holder-bio"
       }
     },
     {
       "id": "family-court-ulsan-chief-holder",
       "name": "안종화",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-ulsan-chief-holder-bio"
+      ],
       "profileUrl": "https://usfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1771562238293_133718.jpg",
@@ -31056,22 +31174,43 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1966-03",
+        "birthPlace": "대구광역시",
+        "education": [
+          "대구 계성고등학교",
+          "고려대학교 법학과",
+          "고려대학교 대학원 법학과 수료"
+        ],
         "career": [
           {
-            "title": "의정부지방법원 부장판사"
+            "title": "수원지방법원 판사"
+          },
+          {
+            "title": "서울행정법원 부장판사",
+            "from": "2019",
+            "to": "2022"
+          },
+          {
+            "title": "수원지방법원·수원가정법원 안산지원장"
+          },
+          {
+            "title": "의정부지방법원 부장판사",
+            "to": "2026"
           },
           {
             "title": "울산가정법원장",
             "from": "2026"
           }
         ],
-        "source": "family-court-ulsan-chief-record"
+        "source": "family-court-ulsan-chief-holder-bio"
       }
     },
     {
       "id": "family-court-suwon-chief-holder",
       "name": "김래니",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "family-court-suwon-chief-holder-bio"
+      ],
       "profileUrl": "https://swfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1773100937849_090217.jpg",
@@ -31080,22 +31219,42 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1969-04",
+        "birthPlace": "경상북도 봉화군",
+        "education": [
+          "대구 정화여자고등학교",
+          "서울대학교 사법학과"
+        ],
         "career": [
           {
-            "title": "대구지방법원 부장판사"
+            "title": "대구지방법원 판사",
+            "from": "1998"
+          },
+          {
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "수원지방법원·수원가정법원 안양지원장",
+            "from": "2022"
+          },
+          {
+            "title": "대구지방법원 부장판사",
+            "to": "2026"
           },
           {
             "title": "수원가정법원장",
             "from": "2026"
           }
         ],
-        "source": "family-court-suwon-chief-record"
+        "source": "family-court-suwon-chief-holder-bio"
       }
     },
     {
       "id": "administrative-court-seoul-chief-holder",
       "name": "정선재",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "administrative-court-seoul-chief-holder-bio"
+      ],
       "profileUrl": "https://sladmin.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1771547179379_092619.jpg",
@@ -31104,22 +31263,41 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1965-04",
+        "birthPlace": "서울특별시",
+        "education": [
+          "영동고등학교",
+          "서울대학교 공법학과"
+        ],
         "career": [
           {
-            "title": "서울고등법원 부장판사"
+            "title": "수원지방법원 판사",
+            "from": "1994"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "from": "2016",
+            "to": "2026"
+          },
+          {
+            "title": "서울고등법원 수석부장판사",
+            "from": "2021",
+            "to": "2023"
           },
           {
             "title": "서울행정법원장",
             "from": "2026"
           }
         ],
-        "source": "administrative-court-seoul-chief-record"
+        "source": "administrative-court-seoul-chief-holder-bio"
       }
     },
     {
       "id": "rehabilitation-court-seoul-chief-holder",
       "name": "정준영",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "rehabilitation-court-seoul-chief-holder-bio"
+      ],
       "profileUrl": "https://slb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1739949150764_161230.jpg",
@@ -31128,22 +31306,44 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1967",
+        "birthPlace": "서울특별시",
+        "education": [
+          "청량고등학교",
+          "서울대학교 사법학과",
+          "서울대학교 대학원 석사"
+        ],
         "career": [
           {
-            "title": "서울고등법원 부장판사"
+            "title": "서울지방법원 북부지원 판사",
+            "from": "1994"
+          },
+          {
+            "title": "특허법원 부장판사"
+          },
+          {
+            "title": "서울회생법원 초대 수석부장판사",
+            "from": "2017",
+            "to": "2019"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "to": "2025"
           },
           {
             "title": "서울회생법원장",
             "from": "2025"
           }
         ],
-        "source": "rehabilitation-court-seoul-chief-record"
+        "source": "rehabilitation-court-seoul-chief-holder-bio"
       }
     },
     {
       "id": "rehabilitation-court-suwon-chief-holder",
       "name": "이성용",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "rehabilitation-court-suwon-chief-holder-bio"
+      ],
       "profileUrl": "https://swb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1775104441564_133401.jpg",
@@ -31158,22 +31358,36 @@
         ]
       },
       "bio": {
+        "bornOn": "1970-01",
+        "education": [
+          "휘문고등학교",
+          "서울대학교 사법학과"
+        ],
         "career": [
           {
-            "title": "수원지방법원 부장판사"
+            "title": "청주지방법원 판사"
+          },
+          {
+            "title": "부산회생법원 수석부장판사"
+          },
+          {
+            "title": "수원지방법원 부장판사",
+            "to": "2026"
           },
           {
             "title": "수원회생법원장",
             "from": "2026"
           }
         ],
-        "source": "rehabilitation-court-suwon-chief-record"
+        "source": "rehabilitation-court-suwon-chief-holder-bio"
       }
     },
     {
       "id": "rehabilitation-court-busan-chief-holder",
       "name": "성익경",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "rehabilitation-court-busan-chief-holder-bio"
+      ],
       "profileUrl": "https://bsb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1770597756271_094236.JPG",
@@ -31182,22 +31396,38 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1970-05",
+        "birthPlace": "충청남도 공주시",
+        "education": [
+          "고려고등학교",
+          "한양대학교 법학과"
+        ],
         "career": [
           {
-            "title": "부산지방법원 부장판사"
+            "title": "인천지방법원 판사",
+            "from": "2000"
+          },
+          {
+            "title": "울산지방법원 수석부장판사"
+          },
+          {
+            "title": "부산지방법원 부장판사",
+            "to": "2026"
           },
           {
             "title": "부산회생법원장",
             "from": "2026"
           }
         ],
-        "source": "rehabilitation-court-busan-chief-record"
+        "source": "rehabilitation-court-busan-chief-holder-bio"
       }
     },
     {
       "id": "rehabilitation-court-daejeon-chief-holder",
       "name": "성보기",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "rehabilitation-court-daejeon-chief-holder-bio"
+      ],
       "profileUrl": "https://djb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1792117448105_112408.png",
@@ -31212,22 +31442,44 @@
         ]
       },
       "bio": {
+        "birthPlace": "부산광역시",
+        "education": [
+          "부산고등학교",
+          "서울대학교 공법학과",
+          "부산외국어대학교 대학원 법학과"
+        ],
         "career": [
           {
-            "title": "전주지방법원 부장판사"
+            "title": "서울지방법원 판사",
+            "from": "1998"
+          },
+          {
+            "title": "대전지방법원 서산지원장",
+            "from": "2013"
+          },
+          {
+            "title": "인천지방법원 수석부장판사",
+            "to": "2025"
+          },
+          {
+            "title": "전주지방법원 부장판사",
+            "from": "2025",
+            "to": "2026"
           },
           {
             "title": "대전회생법원장",
             "from": "2026"
           }
         ],
-        "source": "rehabilitation-court-daejeon-chief-record"
+        "source": "rehabilitation-court-daejeon-chief-holder-bio"
       }
     },
     {
       "id": "rehabilitation-court-daegu-chief-holder",
       "name": "심현욱",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "rehabilitation-court-daegu-chief-holder-bio"
+      ],
       "profileUrl": "https://dgb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1772065329085_092209.png",
@@ -31236,22 +31488,38 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1973-09",
+        "birthPlace": "경상남도 진주시",
+        "education": [
+          "진주 명신고등학교",
+          "서울대학교 정치학과"
+        ],
         "career": [
           {
-            "title": "울산지방법원 수석부장판사"
+            "title": "부산지방법원 판사",
+            "from": "2003"
+          },
+          {
+            "title": "부산지방법원 서부지원장"
+          },
+          {
+            "title": "울산지방법원 수석부장판사",
+            "to": "2026"
           },
           {
             "title": "대구회생법원장",
             "from": "2026"
           }
         ],
-        "source": "rehabilitation-court-daegu-chief-record"
+        "source": "rehabilitation-court-daegu-chief-holder-bio"
       }
     },
     {
       "id": "rehabilitation-court-gwangju-chief-holder",
       "name": "김성주",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "rehabilitation-court-gwangju-chief-holder-bio"
+      ],
       "profileUrl": "https://gjb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1772697859817_170419.jpg",
@@ -31260,22 +31528,41 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
+        "bornOn": "1967",
+        "birthPlace": "광주광역시",
+        "education": [
+          "연세대학교 법학과"
+        ],
         "career": [
           {
-            "title": "광주지방법원 부장판사"
+            "title": "광주지방법원 판사",
+            "from": "1997"
+          },
+          {
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "광주고등법원 수석판사",
+            "from": "2022"
+          },
+          {
+            "title": "광주지방법원 부장판사",
+            "to": "2026"
           },
           {
             "title": "광주회생법원장",
             "from": "2026"
           }
         ],
-        "source": "rehabilitation-court-gwangju-chief-record"
+        "source": "rehabilitation-court-gwangju-chief-holder-bio"
       }
     },
     {
       "id": "high-court-seoul-chief-holder",
       "name": "김대웅",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "high-court-seoul-chief-holder-bio"
+      ],
       "profileUrl": "https://slgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1739150291236_101811.jpg",
@@ -31284,20 +31571,41 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
-        "bornOn": "1965",
+        "bornOn": "1965-11-19",
+        "birthPlace": "서울특별시",
+        "education": [
+          "서울대학교 사법학과"
+        ],
         "career": [
+          {
+            "title": "수원지방법원 판사",
+            "from": "1993"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "from": "2014"
+          },
+          {
+            "title": "인천지방법원 수석부장판사"
+          },
           {
             "title": "서울고등법원장",
             "from": "2025"
+          },
+          {
+            "title": "중앙선거관리위원회 위원",
+            "from": "2025"
           }
         ],
-        "source": "high-court-seoul-chief-record"
+        "source": "high-court-seoul-chief-holder-bio"
       }
     },
     {
       "id": "high-court-suwon-chief-holder",
       "name": "배준현",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "high-court-suwon-chief-holder-bio"
+      ],
       "profileUrl": "https://swgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1739147305865_092825.jpg",
@@ -31307,19 +31615,39 @@
       },
       "bio": {
         "bornOn": "1965",
+        "birthPlace": "경상남도 산청군",
+        "education": [
+          "고려대학교 법학과"
+        ],
         "career": [
+          {
+            "title": "대전지방법원 판사",
+            "from": "1993"
+          },
+          {
+            "title": "서울중앙지방법원 부장판사",
+            "from": "2010"
+          },
+          {
+            "title": "특허법원 수석부장판사"
+          },
+          {
+            "title": "수원지방법원 수석부장판사"
+          },
           {
             "title": "수원고등법원장",
             "from": "2025"
           }
         ],
-        "source": "high-court-suwon-chief-record"
+        "source": "high-court-suwon-chief-holder-bio"
       }
     },
     {
       "id": "high-court-daejeon-chief-holder",
       "name": "이원범",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "high-court-daejeon-chief-holder-bio"
+      ],
       "profileUrl": "https://djgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1739355963279_192603.png",
@@ -31329,19 +31657,41 @@
       },
       "bio": {
         "bornOn": "1965",
+        "birthPlace": "대구광역시 달성군",
+        "education": [
+          "서울대학교 사법학과"
+        ],
         "career": [
+          {
+            "title": "서울지방법원 의정부지원 판사",
+            "from": "1994"
+          },
+          {
+            "title": "대전고등법원 부장판사",
+            "from": "2013",
+            "to": "2016"
+          },
+          {
+            "title": "대법원 재판연구관"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "to": "2025"
+          },
           {
             "title": "대전고등법원장",
             "from": "2025"
           }
         ],
-        "source": "high-court-daejeon-chief-record"
+        "source": "high-court-daejeon-chief-holder-bio"
       }
     },
     {
       "id": "high-court-daegu-chief-holder",
       "name": "윤종구",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "high-court-daegu-chief-holder-bio"
+      ],
       "profileUrl": "https://dggodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1770591441576_075721.jpg",
@@ -31351,19 +31701,40 @@
       },
       "bio": {
         "bornOn": "1963",
+        "birthPlace": "경상북도 영천시",
+        "education": [
+          "서울대학교 사법학과",
+          "대구대학교 대학원 법학과 석사"
+        ],
         "career": [
+          {
+            "title": "수원지방법원 판사",
+            "from": "1992"
+          },
+          {
+            "title": "대구지방법원 부장판사"
+          },
+          {
+            "title": "서울중앙지방법원 부장판사"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "to": "2026"
+          },
           {
             "title": "대구고등법원장",
             "from": "2026"
           }
         ],
-        "source": "high-court-daegu-chief-record"
+        "source": "high-court-daegu-chief-holder-bio"
       }
     },
     {
       "id": "high-court-busan-chief-holder",
       "name": "최수환",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "high-court-busan-chief-holder-bio"
+      ],
       "profileUrl": "https://bsgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1770594760173_085240.jpg",
@@ -31372,20 +31743,40 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
-        "bornOn": "1964",
+        "bornOn": "1964-07",
+        "birthPlace": "광주광역시",
+        "education": [
+          "서울대학교 사법학과"
+        ],
         "career": [
+          {
+            "title": "광주지방법원 판사",
+            "from": "1991"
+          },
+          {
+            "title": "광주지방법원 순천지원장"
+          },
+          {
+            "title": "법원행정처 사법지원실장"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "to": "2026"
+          },
           {
             "title": "부산고등법원장",
             "from": "2026"
           }
         ],
-        "source": "high-court-busan-chief-record"
+        "source": "high-court-busan-chief-holder-bio"
       }
     },
     {
       "id": "high-court-gwangju-chief-holder",
       "name": "설범식",
-      "relatedSourceIds": [],
+      "relatedSourceIds": [
+        "high-court-gwangju-chief-holder-bio"
+      ],
       "profileUrl": "https://gjgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
       "photo": {
         "url": "https://file.scourt.go.kr/chiefcourt/1738911918116_160518.jpg",
@@ -31394,14 +31785,35 @@
         "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
       },
       "bio": {
-        "bornOn": "1962",
+        "bornOn": "1962-12-10",
+        "birthPlace": "충청남도 태안군",
+        "education": [
+          "한국외국어대학교 법학과 학사·석사"
+        ],
         "career": [
+          {
+            "title": "서울중앙지방법원 부장판사",
+            "from": "2012"
+          },
+          {
+            "title": "특허법원 부장판사",
+            "from": "2014"
+          },
+          {
+            "title": "대법원장 비서실장",
+            "from": "2015",
+            "to": "2018"
+          },
+          {
+            "title": "서울고등법원 부장판사",
+            "to": "2025"
+          },
           {
             "title": "광주고등법원장",
             "from": "2025"
           }
         ],
-        "source": "high-court-gwangju-chief-record"
+        "source": "high-court-gwangju-chief-holder-bio"
       }
     },
     {
@@ -59845,6 +60257,138 @@
       "title": "제주특별자치도의회 의장 송영훈 자료",
       "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260702010000638",
       "datedOn": "2026-12-18"
+    },
+    {
+      "id": "patent-court-chief-holder-bio",
+      "title": "법률신문 · 한규현 특허법원장 프로필",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=231166",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-seoul-chief-holder-bio",
+      "title": "강원일보 · 이원형 서울가정법원장",
+      "url": "https://kwnews.co.kr/page/view/2025020316055898154",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-busan-chief-holder-bio",
+      "title": "경인일보 · 박양준 프로필",
+      "url": "https://www.kyeongin.com/article/1580464",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-daejeon-chief-holder-bio",
+      "title": "법률신문 · 2026 법원장 인사",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=215510",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-daegu-chief-holder-bio",
+      "title": "매일신문 · 임해지 대구가정법원장",
+      "url": "https://imaeil.com/page/view/2025013116102034742",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-gwangju-chief-holder-bio",
+      "title": "법률신문 · 법원 인사",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=193388",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-incheon-chief-holder-bio",
+      "title": "경인일보 · 김도균 인천가정법원장",
+      "url": "https://www.kyeongin.com/article/1758488",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-ulsan-chief-holder-bio",
+      "title": "법률신문 · 안종화 울산가정법원장",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=216314",
+      "kind": "news"
+    },
+    {
+      "id": "family-court-suwon-chief-holder-bio",
+      "title": "경기일보 · 김래니 수원가정법원장",
+      "url": "https://www.kyeonggi.com/article/20260201580213",
+      "kind": "news"
+    },
+    {
+      "id": "administrative-court-seoul-chief-holder-bio",
+      "title": "법률신문 · 정선재 프로필",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=169173",
+      "kind": "news"
+    },
+    {
+      "id": "rehabilitation-court-seoul-chief-holder-bio",
+      "title": "법률신문 · 정준영 서울회생법원장",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=205448",
+      "kind": "news"
+    },
+    {
+      "id": "rehabilitation-court-suwon-chief-holder-bio",
+      "title": "중부일보 · 이성용 수원회생법원장",
+      "url": "https://www.joongboo.com/news/articleView.html?idxno=363715875",
+      "kind": "news"
+    },
+    {
+      "id": "rehabilitation-court-busan-chief-holder-bio",
+      "title": "법률신문 · 2026 법원장 인사",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=215510",
+      "kind": "news"
+    },
+    {
+      "id": "rehabilitation-court-daejeon-chief-holder-bio",
+      "title": "법률신문 · 회생법원장 프로필",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=217130",
+      "kind": "news"
+    },
+    {
+      "id": "rehabilitation-court-daegu-chief-holder-bio",
+      "title": "법률신문 · 회생법원장 프로필",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=217130",
+      "kind": "news"
+    },
+    {
+      "id": "rehabilitation-court-gwangju-chief-holder-bio",
+      "title": "법률신문 · 회생법원장 프로필",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=217130",
+      "kind": "news"
+    },
+    {
+      "id": "high-court-seoul-chief-holder-bio",
+      "title": "중앙일보 · 김대웅 서울고등법원장",
+      "url": "https://www.joongang.co.kr/article/25310846",
+      "kind": "news"
+    },
+    {
+      "id": "high-court-suwon-chief-holder-bio",
+      "title": "경기일보 · 배준현 수원고등법원장",
+      "url": "https://m.kyeonggi.com/article/20250131580076",
+      "kind": "news"
+    },
+    {
+      "id": "high-court-daejeon-chief-holder-bio",
+      "title": "뉴스 · 이원범 대전고등법원장",
+      "url": "https://m.newspic.kr:443/view.html?nid=2025020317380095345&pn=638",
+      "kind": "news"
+    },
+    {
+      "id": "high-court-daegu-chief-holder-bio",
+      "title": "매일신문 · 윤종구 대구고등법원장",
+      "url": "https://m.imaeil.com/page/view/2026020917325644681",
+      "kind": "news"
+    },
+    {
+      "id": "high-court-busan-chief-holder-bio",
+      "title": "파이낸셜뉴스 · 최수환 부산고등법원장",
+      "url": "https://www.fnnews.com/news/202601301725277645",
+      "kind": "news"
+    },
+    {
+      "id": "high-court-gwangju-chief-holder-bio",
+      "title": "연합뉴스 · 설범식 광주고등법원장",
+      "url": "https://www.yna.co.kr/view/AKR20250210059200054",
+      "kind": "news"
     }
   ]
 }
