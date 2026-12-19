@@ -54,7 +54,8 @@ export class UpdateCheck extends DurableObject {
     return { ...state, phase, now };
   }
 
-  async start(env) {
+  async start() {
+    const env = this.env;
     const now = Date.now();
     const state = this.read();
     const current = this.status(now);
@@ -85,7 +86,8 @@ export class UpdateCheck extends DurableObject {
   }
 
   // 실행 상태를 GitHub에서 가져와 갱신한다. 완료되면 catalog를 다시 읽어 변동을 계산한다.
-  async refresh(env) {
+  async refresh() {
+    const env = this.env;
     const state = this.read();
     if (state.phase !== 'queued' && state.phase !== 'running') return this.status();
     try {
@@ -143,14 +145,14 @@ export default {
     try {
       if (url.pathname === '/status' && request.method === 'GET') {
         if (!env.GITHUB_TOKEN) return reply({ error: 'token_missing', phase: 'idle', now: Date.now() });
-        return reply(await state.refresh(env));
+        return reply(await state.refresh());
       }
       if (url.pathname === '/scan' && request.method === 'POST') {
         if (!allowed || request.headers.get('X-Atlas-Check') !== '1') {
           return reply({ error: 'confirmation_required' }, 403);
         }
         if (!env.GITHUB_TOKEN) return reply({ error: 'token_missing' }, 501);
-        const { accepted, status } = await state.start(env);
+        const { accepted, status } = await state.start();
         return reply(status, accepted ? 202 : 429);
       }
       headers.set('Allow', 'GET, POST, OPTIONS');
