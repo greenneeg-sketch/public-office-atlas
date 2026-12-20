@@ -283,6 +283,8 @@ const REGIONS = [ // [이름, 열, 행]
 
 const sceneEl = document.querySelector('#scene');
 const panel = document.querySelector('#panel');
+let panelsReady = false;
+let pendingSelection = null;
 const header = document.querySelector('header');
 // Keep the detail panel below the toolbar, including its scrollbar.
 const syncPanelHeight = () => {
@@ -2495,6 +2497,10 @@ function showLocalRegion(slug) {
 }
 
 function selectBuilding(b, moveCamera = true) {
+  if (!panelsReady) {
+    pendingSelection = { building: b, moveCamera };
+    return;
+  }
   current = b; backTo = null; openPanel();
   if (moveCamera) flyTo(new THREE.Vector3(b.x, b.focusHeight ?? 1.1, b.z), 11.5, .95);
   ring.visible = true; ring.position.set(b.x, .03, b.z);
@@ -2867,6 +2873,12 @@ document.querySelector('#search-q').addEventListener('input', () => {
 });
 panel.scrollTop = 0; panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>건물을 클릭해 보세요</h2>
   <div class="sub">${BUILDINGS.map(building => esc(building.name)).join(' · ')} 중 하나를 누르면 조직도와 인물이 열립니다.</div></section>`;
+panelsReady = true;
+if (pendingSelection) {
+  const { building, moveCamera } = pendingSelection;
+  pendingSelection = null;
+  selectBuilding(building, moveCamera);
+}
 </script>
 </body>
 </html>
