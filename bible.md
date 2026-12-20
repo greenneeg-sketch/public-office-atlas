@@ -128,6 +128,9 @@
   경찰청 청사 상단의 참수리와 한글 간판에는 야간 조명을 적용한다.
 - 청사 앞 깃발은 사진과 기관기 규정을 기준으로 배치한다. 백악관은 본관 지붕과
   남·북쪽 잔디밭의 깃대를 구분하며, 지도 축척에 맞게 깃대 간격을 조정한다.
+- 건물 재질 첫 적용은 공소청 외벽의 [Granite Tile 03](https://polyhaven.com/a/granite_tile_03)과
+  경찰청 앞 광장의 [Concrete Pavement](https://polyhaven.com/a/concrete_pavement)로 한다.
+  두 재질은 Poly Haven CC0 원본을 512px JPEG로 변환해 사이트에서 직접 제공한다.
 
 ## glossary (용어집)
 

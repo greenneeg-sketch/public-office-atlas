@@ -13,6 +13,8 @@ const staticFiles = new Map([
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/assets/favicon.png', { path: '../assets/favicon.png', type: 'image/png' }],
   ['/assets/icon.svg', { path: '../assets/icon.svg', type: 'image/svg+xml' }],
+  ['/assets/materials/police-pavement.jpg', { path: '../assets/materials/police-pavement.jpg', type: 'image/jpeg' }],
+  ['/assets/materials/prosecution-granite.jpg', { path: '../assets/materials/prosecution-granite.jpg', type: 'image/jpeg' }],
   ['/manifest.json', { path: '../manifest.json', type: 'application/manifest+json; charset=utf-8' }],
   ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/blue-dragon.js', { path: './blue-dragon.js', type: 'text/javascript; charset=utf-8' }],

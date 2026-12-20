@@ -980,7 +980,21 @@ function policeHQ() {
   // 평지붕 위 통신 안테나 2기, 정면 아래 녹색 유리 현관 캐노피.
   const g = new THREE.Group();
   const silver = 0xb9bfc2, dark = 0x2e3236;
-  g.add(box(6.5, .16, 4.3, 0xb7b2a4, 0, .08, .25));
+  const plaza = box(6.5, .16, 4.3, 0xb7b2a4, 0, .08, .25);
+  const edge = plaza.material;
+  const paving = edge.clone();
+  paving.name = 'police-plaza-paving';
+  plaza.material = [edge, edge, paving, edge, edge, edge];
+  new THREE.TextureLoader().load('./assets/materials/police-pavement.jpg', texture => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(1.4, 1);
+    texture.anisotropy = 4;
+    paving.map = texture;
+    paving.color.setHex(0xffffff);
+    paving.needsUpdate = true;
+  });
+  g.add(plaza);
   // 본관 슬래브
   g.add(box(5.5, 4.15, 2.05, dark, 0, 2.24, -.35));
   const finFacade = canvasTexture((x, w, h) => {
@@ -1068,8 +1082,17 @@ function prosecutionHQ() {
   g.add(box(6.5, .16, 4.4, 0xc2beb3, 0, .08, .3));
   // 본관 슬래브
   g.add(box(5.7, 4.35, 2.2, granite, 0, 2.34, -.45));
-  const gridFacade = cols => [canvasTexture((x, w, h) => {
+  const drawGrid = (x, w, h, cols, stone) => {
     x.fillStyle = '#e9e5db'; x.fillRect(0, 0, w, h);
+    if (stone) {
+      // Three columns and two rows per source tile align its pattern to the façade bays.
+      const width = w * 3 / cols, height = h * 2 / 15;
+      x.save(); x.globalAlpha = .34;
+      for (let row = 0; row < 15; row += 2) for (let col = 0; col < cols; col += 3) {
+        x.drawImage(stone, w * col / cols, h * row / 15, width, height);
+      }
+      x.restore();
+    }
     x.strokeStyle = 'rgba(140,132,115,.35)'; x.lineWidth = 2;
     for (let i = 0; i <= cols; i++) { x.beginPath(); x.moveTo(w * i / cols, 0); x.lineTo(w * i / cols, h); x.stroke(); }
     for (let r = 0; r <= 15; r++) { x.beginPath(); x.moveTo(0, h * r / 15); x.lineTo(w, h * r / 15); x.stroke(); }
@@ -1084,7 +1107,8 @@ function prosecutionHQ() {
       x.fillStyle = '#33434b';
       x.fillRect(wx - 8, h * 12.15 / 15, 16, h * 1.7 / 15);
     }
-  }, 1024, 768, 1, 1), canvasTexture((x, w, h) => {
+  };
+  const gridFacade = cols => [canvasTexture((x, w, h) => drawGrid(x, w, h, cols), 1024, 768, 1, 1), canvasTexture((x, w, h) => {
     x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
     x.fillStyle = '#fff';
     for (let r = 0; r < 12; r++) for (let c = 0; c < cols; c++) {
@@ -1096,10 +1120,21 @@ function prosecutionHQ() {
       x.fillRect(wx - 8, h * 12.15 / 15, 16, h * 1.7 / 15);
     }
   }, 1024, 768, 1, 1)];
-  facadePlane(g, 5.7, 4.35, gridFacade(18)[0], 0, 2.34, .655, 0, gridFacade(18)[1]);
-  facadePlane(g, 5.7, 4.35, gridFacade(18)[0], 0, 2.34, -1.555, Math.PI, gridFacade(18)[1]);
-  facadePlane(g, 2.2, 4.35, gridFacade(7)[0], -2.855, 2.34, -.45, -Math.PI / 2, gridFacade(7)[1]);
-  facadePlane(g, 2.2, 4.35, gridFacade(7)[0], 2.855, 2.34, -.45, Math.PI / 2, gridFacade(7)[1]);
+  const [frontGrid, frontLights] = gridFacade(18);
+  const [sideGrid, sideLights] = gridFacade(7);
+  const stone = new Image();
+  stone.onload = () => {
+    for (const [texture, cols] of [[frontGrid, 18], [sideGrid, 7]]) {
+      const { width, height } = texture.image;
+      drawGrid(texture.image.getContext('2d'), width, height, cols, stone);
+      texture.needsUpdate = true;
+    }
+  };
+  stone.src = './assets/materials/prosecution-granite.jpg';
+  facadePlane(g, 5.7, 4.35, frontGrid, 0, 2.34, .655, 0, frontLights);
+  facadePlane(g, 5.7, 4.35, frontGrid, 0, 2.34, -1.555, Math.PI, frontLights);
+  facadePlane(g, 2.2, 4.35, sideGrid, -2.855, 2.34, -.45, -Math.PI / 2, sideLights);
+  facadePlane(g, 2.2, 4.35, sideGrid, 2.855, 2.34, -.45, Math.PI / 2, sideLights);
   g.add(box(5.86, .14, 2.36, trim, 0, 4.58, -.45));               // 평지붕 파라펫
   g.add(box(2.4, .32, 1.3, granite, -.6, 4.8, -.7));              // 옥상 설비동(뒤로 물러남)
   // 1층 기둥 현관(뒤로 물러난 유리 입구 + 차양 슬래브)
@@ -1110,7 +1145,7 @@ function prosecutionHQ() {
   stairs(g, 3.2, 2, 1.05);
   // 낮은 별관(지상 4층, 뒤쪽 오른쪽)
   g.add(box(2.2, 1.25, 1.7, granite, 2.15, .79, -1.85));
-  facadePlane(g, 2.2, 1.25, gridFacade(7)[0], 2.15, .79, -.99, 0, gridFacade(7)[1]);
+  facadePlane(g, 2.2, 1.25, sideGrid, 2.15, .79, -.99, 0, sideLights);
   g.add(box(2.32, .1, 1.82, trim, 2.15, 1.46, -1.85));
   // 앞마당 잔디·조형물·표지석
   const lawn = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.4, .1, 36), mat(0x5d8a52));
