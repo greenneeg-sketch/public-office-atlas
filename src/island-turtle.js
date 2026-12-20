@@ -1,16 +1,119 @@
 import * as THREE from 'three';
 
 const smooth = THREE.MathUtils.smoothstep;
-const stoneColors = [0x5c633f, 0x49543a, 0x6e6b42, 0x4f5940];
+const turn = Math.PI * 2;
+
+function patternedMaterial({ columns, rows, palette, seam, shell = false }) {
+  const canvas = document.createElement('canvas');
+  canvas.width = shell ? 1024 : 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const width = canvas.width / columns, height = canvas.height / rows;
+  const noise = (x, y) => {
+    const value = Math.sin(x * 43.873 + y * 19.137) * 37721.49;
+    return value - Math.floor(value);
+  };
+  const vertex = (column, row) => [
+    (column + (noise(column % columns, row) - .5) * .28) * width,
+    (row + (noise(row, column % columns) - .5) * .25) * height
+  ];
+  ctx.fillStyle = seam;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = seam;
+  ctx.lineWidth = shell ? 2.3 : 1.1;
+  for (let row = -1; row <= rows; row++) {
+    for (let column = -2; column <= columns + 1; column++) {
+      const shift = shell ? (row % 2) * .42 : (row % 2) * .5;
+      const vertices = [vertex(column + shift, row), vertex(column + 1 + shift, row),
+        vertex(column + 1 + shift, row + 1), vertex(column + shift, row + 1)];
+      const shade = palette[Math.floor(noise((column + columns) % columns, row) * palette.length)];
+      const [x, y] = vertices[0];
+      const gradient = ctx.createLinearGradient(x, y, x + width * .7, y + height);
+      gradient.addColorStop(0, shade);
+      gradient.addColorStop(1, palette[palette.length - 1]);
+      ctx.beginPath();
+      for (const [index, [px, py]] of vertices.entries()) {
+        if (index === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.anisotropy = 4;
+  return new THREE.MeshStandardMaterial({
+    map: texture, bumpMap: texture, bumpScale: shell ? .2 : .08,
+    roughness: .79, side: THREE.DoubleSide,
+    emissive: shell ? 0x4b3d23 : 0x233f39, emissiveIntensity: .30
+  });
+}
+
+// Smooth cross sections trace the volume from the hidden root to the tip.
+function loft(parent, rows, material) {
+  const points = [], uv = [], indices = [];
+  const segments = 24;
+  for (const [row, [x, y, z, width, depth]] of rows.entries()) {
+    const before = rows[Math.max(0, row - 1)], after = rows[Math.min(rows.length - 1, row + 1)];
+    const dx = after[0] - before[0], dz = after[2] - before[2];
+    const length = Math.hypot(dx, dz);
+    for (let i = 0; i <= segments; i++) {
+      const angle = turn * i / segments;
+      const across = width * Math.cos(angle);
+      points.push(x + dz / length * across, y + depth * Math.sin(angle), z - dx / length * across);
+      uv.push(i / segments, row / (rows.length - 1));
+      if (row === rows.length - 1 || i === segments) continue;
+      const a = row * (segments + 1) + i, b = a + segments + 1;
+      indices.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  return meshFromGrid(parent, points, uv, indices, material, segments + 1);
+}
+
+function meshFromGrid(parent, points, uv, indices, material, stride) {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const normal = geometry.attributes.normal;
+  const joined = new THREE.Vector3(), end = new THREE.Vector3();
+  for (let first = 0; first < normal.count; first += stride) {
+    const last = first + stride - 1;
+    joined.fromBufferAttribute(normal, first).add(end.fromBufferAttribute(normal, last)).normalize();
+    normal.setXYZ(first, joined.x, joined.y, joined.z);
+    normal.setXYZ(last, joined.x, joined.y, joined.z);
+  }
+  const mesh = new THREE.Mesh(geometry, material);
+  parent.add(mesh);
+  return mesh;
+}
+
+function shellBand(parent, shoreline, rings, material) {
+  const points = [], uv = [], indices = [];
+  const stride = shoreline.length + 1;
+  for (const [ring, [radius, height]] of rings.entries()) {
+    for (let index = 0; index < stride; index++) {
+      const point = shoreline[index % shoreline.length];
+      points.push(point.x * radius, height, point.y * radius);
+      uv.push(index / shoreline.length, 1 - ring / (rings.length - 1));
+      if (ring === rings.length - 1 || index === stride - 1) continue;
+      const a = ring * stride + index, b = a + stride;
+      indices.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  meshFromGrid(parent, points, uv, indices, material, stride);
+}
 
 export function createIslandTurtle(island, scene, shoreline, seaLevel) {
   const shellLength = Math.max(...shoreline.map(point => point.y)) - Math.min(...shoreline.map(point => point.y));
   const shellWidth = Math.max(...shoreline.map(point => point.x)) - Math.min(...shoreline.map(point => point.x));
-  // Measure against the existing island, then scale the sculpted head and flipper profiles.
-  const headScale = shellLength * .18 / 3.76;
-  const frontFlipperLength = shellLength * .43 / 7.69;
-  const frontFlipperWidth = shellLength * .12 / 2.64;
-  const shellLift = shellLength * .0375;
+  const headScale = shellLength * .19 / 3.6;
+  const shellLift = shellLength * .085;
   const shell = new THREE.Group();
   shell.name = 'island-turtle-shell';
   const body = new THREE.Group();
@@ -19,100 +122,98 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
   island.add(shell);
   scene.add(body, water);
 
-  // Split the shell edge into plates following the existing outline of the island.
-  const shellPoints = [], shellColors = [];
-  for (let i = 0; i < shoreline.length; i++) {
-    const a = shoreline[i], b = shoreline[(i + 1) % shoreline.length];
-    const point = (p, scale, y) => [p.x * scale, y, p.y * scale];
-    const [topA, topB] = [a, b].map(p => point(p, 1.035, -.17));
-    const [rimA, rimB] = [a, b].map(p => point(p, 1.111, -.60));
-    const [midA, midB] = [a, b].map(p => point(p, 1.097, -1.46));
-    const [bottomA, bottomB] = [a, b].map(p => point(p, 1.014, -2.46));
-    const tone = new THREE.Color(stoneColors[Math.floor(i / 7) % stoneColors.length]);
-    if (i % 7 === 0) tone.multiplyScalar(.71);
-    for (const [points, brightness] of [[[topA, topB, rimA, rimA, topB, rimB], 1.18],
-      [[rimA, rimB, midA, midA, rimB, midB], .95],
-      [[midA, midB, bottomA, bottomA, midB, bottomB], .78]]) {
-      for (const vertex of points) {
-        shellPoints.push(...vertex);
-        shellColors.push(tone.r * brightness, tone.g * brightness, tone.b * brightness);
-      }
-    }
-  }
-  const shellGeometry = new THREE.BufferGeometry();
-  shellGeometry.setAttribute('position', new THREE.Float32BufferAttribute(shellPoints, 3));
-  shellGeometry.setAttribute('color', new THREE.Float32BufferAttribute(shellColors, 3));
-  shellGeometry.computeVertexNormals();
-  const plates = new THREE.Mesh(shellGeometry, new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: .82, side: THREE.DoubleSide,
-    emissive: 0x3d4927, emissiveIntensity: .30
-  }));
-  shell.add(plates);
+  const plates = patternedMaterial({
+    columns: 22, rows: 2, seam: '#b6a27b', shell: true,
+    palette: ['#84724e', '#9a7448', '#666648', '#705834', '#625737']
+  });
+  const rim = new THREE.MeshStandardMaterial({
+    color: 0xa49670, roughness: .85, side: THREE.DoubleSide, emissive: 0x53472c, emissiveIntensity: .35
+  });
+  shellBand(shell, shoreline, [[1.034, -.14], [1.067, -.47], [1.105, -1.12],
+    [1.142, -2.06], [1.164, -3.04], [1.160, -3.87]], plates);
+  shellBand(shell, shoreline, [[1.160, -3.87], [1.151, -4.07], [1.137, -4.26]], rim);
+  shellBand(shell, shoreline, [[1.137, -4.26], [1.100, -4.61], [1.033, -5.04], [.92, -5.42]], plates);
 
-  const skin = new THREE.MeshStandardMaterial({ color: 0x66836a, roughness: .82, emissive: 0x294b3f, emissiveIntensity: .48 });
-  const belly = new THREE.MeshStandardMaterial({ color: 0x8b8f66, roughness: .83, emissive: 0x454b31, emissiveIntensity: .22 });
-  const marking = new THREE.MeshStandardMaterial({ color: 0x4a7059, roughness: .89 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x263e36, roughness: .74 });
-  const eyes = new THREE.MeshStandardMaterial({ color: 0x172a26, roughness: .30 });
-  const eyeGlint = new THREE.MeshBasicMaterial({ color: 0xdce6ce });
-  const smoothShape = new THREE.SphereGeometry(1, 18, 12);
+  const skin = patternedMaterial({
+    columns: 10, rows: 12, seam: '#90936b',
+    palette: ['#667852', '#4d6250', '#748362', '#516744', '#3d5847']
+  });
+  const finSkin = patternedMaterial({
+    columns: 12, rows: 12, seam: '#798b74',
+    palette: ['#4a6c5b', '#3b514a', '#577563', '#426250', '#344e45']
+  });
+  const belly = new THREE.MeshStandardMaterial({
+    color: 0xa2aa7e, roughness: .83, side: THREE.DoubleSide, emissive: 0x454b31, emissiveIntensity: .29
+  });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x283b31, roughness: .74 });
+  const iris = new THREE.MeshStandardMaterial({ color: 0x9e7f45, roughness: .46 });
+  const pupil = new THREE.MeshStandardMaterial({ color: 0x101d1c, roughness: .25 });
+  const eyeGlint = new THREE.MeshBasicMaterial({ color: 0xe9eee0 });
+  const sphere = new THREE.SphereGeometry(1, 24, 16);
   function oval(parent, material, x, y, z, sx, sy, sz) {
-    const shape = new THREE.Mesh(smoothShape, material);
-    shape.position.set(x, y, z);
-    shape.scale.set(sx, sy, sz);
-    parent.add(shape);
-    return shape;
+    const mesh = new THREE.Mesh(sphere, material);
+    mesh.position.set(x, y, z);
+    mesh.scale.set(sx, sy, sz);
+    parent.add(mesh);
+    return mesh;
   }
 
   const head = new THREE.Group();
   head.name = 'island-turtle-head';
-  head.scale.set(headScale, headScale * .72, headScale * .62);
+  head.scale.set(headScale, headScale * .86, headScale * .86);
   body.add(head);
-  oval(head, skin, 0, -.26, -1.8, 1.58, 1.09, 2.71);
-  oval(head, belly, 0, -.58, .42, 1.78, .79, 2.15);
-  oval(head, dark, 0, -.18, .65, 1.81, .44, 1.87);
-  oval(head, skin, 0, .20, .47, 1.88, 1.13, 2.09);
-  oval(head, skin, 0, .06, 1.68, 1.36, .71, .96);
-  const eyelids = [];
-  for (const sign of [-1, 1]) {
-    oval(head, skin, sign * 1.13, .77, 1.10, .54, .44, .54);
+  loft(head, [[0, -1.25, -6.1, .42, .33], [0, -.98, -4.9, 1.10, .70],
+    [0, -.65, -3.80, 1.18, .79], [0, -.3, -2.67, 1.14, .88], [0, .02, -1.69, 1.29, .99],
+    [0, .22, -.79, 1.61, 1.21], [0, .31, .12, 1.77, 1.22], [0, .25, .91, 1.67, 1.08],
+    [0, .12, 1.62, 1.41, .83], [0, -.02, 2.23, 1.11, .61],
+    [0, -.15, 2.65, .68, .39], [0, -.23, 2.85, .02, .03]], skin);
+  loft(head, [[0, -.74, -2.29, .66, .43], [0, -.83, -.49, 1.35, .62],
+    [0, -.86, .54, 1.50, .61], [0, -.79, 1.45, 1.29, .50],
+    [0, -.63, 2.23, .94, .34], [0, -.51, 2.70, .46, .17], [0, -.45, 2.80, .02, .02]], belly);
+  const eyes = [];
+  for (const side of [-1, 1]) {
+    const contour = [[1.62, -.33, .35], [1.57, -.43, .94], [1.34, -.49, 1.64],
+      [1.02, -.47, 2.23], [.55, -.45, 2.67], [0, -.45, 2.81]]
+      .map(([x, y, z]) => new THREE.Vector3(side * x, y, z));
+    head.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(contour), 20, .037, 6), dark));
+    const socket = new THREE.Group();
+    socket.position.set(side * 1.38, .76, .81);
+    socket.rotation.y = side * 1.09;
+    head.add(socket);
+    oval(socket, skin, 0, 0, 0, .58, .41, .23);
+    oval(socket, belly, 0, .01, .195, .40, .30, .08);
+    oval(socket, dark, 0, .01, .247, .34, .25, .07);
     const eye = new THREE.Group();
-    eye.position.set(sign * 1.24, .83, 1.45);
-    eye.rotation.y = sign * .55;
-    oval(eye, belly, 0, 0, 0, .34, .29, .14);
-    oval(eye, eyes, 0, 0, .094, .20, .23, .105);
-    oval(eye, eyeGlint, -.05, .077, .176, .060, .060, .027);
-    head.add(eye);
-    eyelids.push(eye);
-    oval(head, dark, sign * .36, .42, 2.49, .093, .073, .057);
-    for (let i = 0; i < 3; i++) {
-      const patch = oval(head, marking, sign * (.45 + i * .31), 1.215 - i * .090, -.50 + i * .42, .22, .032, .34);
-      patch.rotation.y = sign * .25;
-    }
+    eye.position.set(.018, .012, .304);
+    socket.add(eye);
+    oval(eye, iris, 0, 0, 0, .283, .24, .112);
+    oval(eye, pupil, .025, .01, .084, .189, .209, .071);
+    oval(eye, eyeGlint, -.056, .093, .139, .048, .041, .019);
+    eyes.push(eye);
+    oval(head, dark, side * .40, .24, 2.65, .104, .056, .056).rotation.y = side * .34;
   }
 
   const flippers = [];
   for (const [side, front] of [[-1, true], [1, true], [-1, false], [1, false]]) {
     const pivot = new THREE.Group();
-    pivot.rotation.y = side * (front ? .19 : 1.84);
-    const flipper = new THREE.Group();
-    oval(flipper, skin, 0, 0, 1.40, 1.16, .48, 3.40);
-    oval(flipper, skin, .47, -.02, 3.69, .94, .39, 2.00).rotation.y = .39;
-    oval(flipper, belly, 0, -.25, 1.68, 1.01, .26, 3.12);
-    for (let i = 0; i < 3; i++) oval(flipper, marking, -.40 + i * .34, .374, 1.9 + i * .53, .115, .10, .33);
-    flipper.scale.set(side * frontFlipperWidth * (front ? 1 : .53), front ? 1.30 : .91,
-      frontFlipperLength * (front ? 1 : .42));
-    pivot.position.set(side * shellWidth * (front ? .14 : .38), seaLevel - 1.65,
-      shellLength * (front ? .303 : -.29));
-    pivot.add(flipper);
+    pivot.name = front ? 'island-turtle-foreflipper' : 'island-turtle-hindflipper';
+    pivot.position.set(side * shellWidth * (front ? .335 : .355), seaLevel - 2.65,
+      shellLength * (front ? .155 : -.284));
+    pivot.scale.x = side;
     body.add(pivot);
-    flippers.push({ pivot, flipper, front });
+    const length = shellLength * (front ? .57 : .245);
+    const outline = [[-.095, 0, -.065, .040, .030], [.025, .10, .020, .110, .049],
+      [.177, .22, .158, .135, .042], [.370, .10, .246, .131, .035],
+      [.538, -.14, .255, .101, .026], [.649, -.47, .211, .066, .016],
+      [.708, -.90, .138, .028, .009], [.724, -1.18, .080, .002, .002]];
+    loft(pivot, outline.map(([x, y, z, width, depth]) =>
+      [x * length, y * (front ? 1 : .6), z * length * (front ? 1 : -1), width * length, depth * length]), finSkin);
+    flippers.push({ pivot, side, front });
   }
 
-  const rippleOffset = shellWidth * .198;
-  const ripples = [[0, shellLength * .57, 1.45], [-rippleOffset, shellLength * .54, 1],
-    [rippleOffset, shellLength * .54, 1]].flatMap(([x, z, size]) =>
-    Array.from({ length: 2 }, (_, index) => {
+  const ripples = [[shellWidth * .12, shellLength * .56, 1.42],
+    [-shellWidth * .66, shellLength * .24, 1.38], [shellWidth * .66, shellLength * .24, 1.38]]
+    .flatMap(([x, z, size]) => Array.from({ length: 2 }, (_, index) => {
       const mesh = new THREE.Mesh(new THREE.RingGeometry(.947, 1, 48), new THREE.MeshBasicMaterial({
         color: 0xc1e6df, transparent: true, opacity: 0, depthWrite: false
       }));
@@ -134,6 +235,7 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
 
   return {
     get active() { return started !== null; },
+    get framing() { return emergence; },
     cancel(time) { if (started !== null) rest(time); },
     update(time, canStart, shouldHide) {
       if (started === null && canStart && time >= nextAt) started = time;
@@ -145,13 +247,15 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
       emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
       island.position.y = emergence * (shellLift + .06 * Math.sin(elapsed * 2));
       body.visible = shell.visible = emergence > .01;
-      head.position.set(0, seaLevel - 2.70 + emergence * 5.06, shellLength * (.475 + emergence * .065));
-      head.rotation.x = .09 - emergence * .15;
+      head.position.set(shellWidth * (.05 + emergence * .085), seaLevel - 3.15 + emergence * 6.08,
+        shellLength * (.445 + emergence * .050));
+      head.rotation.set(.06 - emergence * .14, .70 + .095 * Math.sin(elapsed * .82), -.06);
       const blink = 1 - .91 * (smooth(elapsed, 6.85, 7.03) - smooth(elapsed, 7.08, 7.29));
-      for (const eye of eyelids) eye.scale.y = blink;
-      for (const [index, { pivot, flipper, front }] of flippers.entries()) {
-        pivot.position.y = seaLevel - 1.65 + emergence * (front ? 2.65 : 1.99);
-        flipper.rotation.x = -.04 - emergence * (.072 + .047 * Math.sin(elapsed * 1.8 + index));
+      for (const eye of eyes) eye.scale.y = blink;
+      for (const [index, { pivot, side, front }] of flippers.entries()) {
+        pivot.position.y = seaLevel - 2.65 + emergence * (front ? 5.26 : 3.60);
+        pivot.rotation.z = side * emergence * (-.04 + .048 * Math.sin(elapsed * 1.45 + index));
+        pivot.rotation.y = side * emergence * (.09 + .07 * Math.sin(elapsed * 1.16 + index));
       }
       water.visible = !hiding;
       for (const { mesh, index, size } of ripples) {

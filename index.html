@@ -238,7 +238,7 @@ import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
 import { createMapEnvironment } from './src/map-environment.js?v=police-signs';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
-import { createIslandTurtle } from './src/island-turtle.js?v=shell-proportions';
+import { createIslandTurtle } from './src/island-turtle.js?v=sea-turtle-sculpture';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 
 const BUILDINGS = [
@@ -2301,11 +2301,16 @@ const clock = new THREE.Clock();
   updateMapEnvironment(t);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;
-  const interrupted = document.hidden || reducedMotion.matches || panel.classList.contains('open')
+  const interrupted = document.hidden || reducedMotion.matches || downAt !== null || panel.classList.contains('open')
     || Boolean(document.querySelector('.atlas-update-dialog[open]'));
   const wideView = !fly && camera.position.z > 13 && controls.target.distanceToSquared(homeTarget) < 38
     && camera.position.distanceTo(controls.target) > homeDistance() * .78;
-  islandTurtle.update(t, quiet && wideView && !interrupted, interrupted || !quiet);
+  islandTurtle.update(t, quiet && wideView && !interrupted, interrupted || !quiet || !wideView);
+  const turtleZoom = 1 - islandTurtle.framing * (camera.aspect < .75 ? .45 : .40);
+  if (camera.zoom !== turtleZoom) {
+    camera.zoom = turtleZoom;
+    camera.updateProjectionMatrix();
+  }
   for (const b of BUILDINGS) {
     b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;
   }
