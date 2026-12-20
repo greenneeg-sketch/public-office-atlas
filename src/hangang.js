@@ -3,7 +3,7 @@ import * as THREE from 'three';
 export const hangangBridges = [
   { name: '성산대교', type: 'truss', description: '붉은 반달형 트러스', x: -11.8, color: 0xbf5b43, width: 1.1 },
   { name: '당산철교', type: 'rail', description: '지하철 2호선 복선 철교', x: -9.0, color: 0x49806d, width: .78 },
-  { name: '서강대교', type: 'arch', description: '붉은 닐센 아치', x: -6.0, color: 0xc44132, width: 1.0 },
+  { name: '서강대교', type: 'arch', description: '붉은 닐센 아치', x: -4.8, color: 0xc44132, width: 1.0 },
   { name: '마포대교', type: 'girder', description: '낮고 넓은 거더교', x: -.3, color: 0x59848d, width: 1.52 },
   { name: '반포대교·잠수교', type: 'double', description: '상층 반포대교와 하층 잠수교', x: 5.6, color: 0x648582, width: 1.3 },
   { name: '올림픽대교', type: 'cable', description: '중앙 주탑과 부채꼴 케이블', x: 11.4, color: 0xe0ded0, width: 1.06 }
@@ -82,6 +82,8 @@ export function createHangangBridge(bridge, nearBank, farBank) {
   const span = water * .73;
   const approach = water / 2 + 1.05;
   const deck = type === 'double' ? .83 : .51;
+  const rampOffset = .62, rampLength = 1.45;
+  const rampSlope = Math.atan2(deck, 2 * rampOffset);
 
   const railway = type === 'rail';
   crossingDeck(mainSpan, width, -span / 2, span / 2, deck, railway);
@@ -89,11 +91,11 @@ export function createHangangBridge(bridge, nearBank, farBank) {
   crossingDeck(group, width, span / 2, approach, deck, railway);
   for (const sign of [-1, 1]) {
     const end = sign * approach;
-    const ramp = part(group, steel, 0, deck / 2, end + sign * .62, width - .11, .08, 1.45);
-    ramp.rotation.x = sign * Math.atan2(deck, 1.24);
+    const ramp = part(group, steel, 0, deck / 2, end + sign * rampOffset, width - .11, .08, rampLength);
+    ramp.rotation.x = sign * rampSlope;
     if (railway) {
       for (const x of [-.261, -.129, .129, .261]) {
-        const rail = part(group, stripe, x, ramp.position.y + .052, ramp.position.z, .021, .04, 1.45);
+        const rail = part(group, stripe, x, ramp.position.y + .052, ramp.position.z, .021, .04, rampLength);
         rail.rotation.x = ramp.rotation.x;
       }
     }
@@ -163,7 +165,8 @@ export function createHangangBridge(bridge, nearBank, farBank) {
     mesh.receiveShadow = true;
   });
   group.add(spray);
-  return { ...bridge, group, mainSpan, spray, hitAt: null };
+  const southLanding = new THREE.Vector2(x, group.position.z + approach + rampOffset + rampLength / 2 * Math.cos(rampSlope));
+  return { ...bridge, group, mainSpan, spray, southLanding, hitAt: null };
 }
 
 export function animateHangangBridges(bridges, previousX, x, time) {

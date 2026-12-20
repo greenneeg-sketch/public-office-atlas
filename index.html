@@ -222,7 +222,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js';
+import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=assembly-walkway';
 import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=live-data';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=regional-agencies';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
@@ -271,6 +271,7 @@ const US_DEPARTMENTS = [
   ['homeland', '국토안보부', 'www.dhs.gov']
 ];
 const assemblyBuilding = BUILDINGS.find(building => building.id === 'assembly');
+const assemblyRotation = .35;
 const cabinetBuilding = BUILDINGS.find(building => building.id === 'nkcabinet');
 const blueHouseBuilding = BUILDINGS.find(building => building.id === 'bluehouse');
 const whiteHouseBuilding = BUILDINGS.find(building => building.id === 'whitehouse');
@@ -393,10 +394,10 @@ function roof(w, d, h, color) { // hip-roof-ish pyramid, stretched
   const m = new THREE.Mesh(new THREE.ConeGeometry(1, h, 4), mat(color));
   m.rotation.y = Math.PI / 4; m.scale.set(w / Math.SQRT2, 1, d / Math.SQRT2); return m;
 }
-function columns(group, count, width, height, z, color = 0xf4f1e8) {
+function columns(group, count, width, height, z, color = 0xf4f1e8, base = 0) {
   for (let i = 0; i < count; i++) {
     const c = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, height, 10), mat(color));
-    c.position.set(-width / 2 + width * i / (count - 1), height / 2, z); group.add(c);
+    c.position.set(-width / 2 + width * i / (count - 1), base + height / 2, z); group.add(c);
   }
 }
 
@@ -701,10 +702,15 @@ function blueHouse() {
     blueHouseEaves(g, 1.50, sx, 1.035, .625);
   }
   // 현관 포치: 흰 기둥 + 작은 청기와 지붕 (사진의 핵심)
-  g.add(box(1.9, .18, 1.15, 0xe9e2d2, 0, .35, 1.05));
-  columns(g, 4, 1.45, 1.25, 1.5, 0xf5f1e6);
+  const porchFloor = .44, beamBottom = 1.58;
+  g.add(box(1.9, .18, 1.15, 0xe9e2d2, 0, porchFloor - .09, 1.05));
+  columns(g, 4, 1.45, beamBottom - porchFloor + .012, 1.5, 0xf5f1e6, porchFloor);
+  for (let i = 0; i < 4; i++) {
+    const x = 1.45 * (i / 3 - .5);
+    g.add(box(.225, .048, .22, 0xebe5d5, x, beamBottom - .021, 1.5));
+  }
   door(g, .72, 1.0, .85, .78, 0x4a3a2a);
-  g.add(box(2.05, .16, 1.3, 0xe9e2d2, 0, 1.66, 1.05));
+  g.add(box(2.05, .16, 1.3, 0xe9e2d2, 0, beamBottom + .08, 1.05));
   const hr = blueTileRoof(2.30, 1.55, .46);
   hr.position.set(0, 2.0, 1.05); g.add(hr);
   blueHouseEaves(g, 2.0, 0, 1.615, 1.729);
@@ -767,7 +773,7 @@ function assemblyHall() {
   const finial = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .5, 8), mat(0xc9a227));
   finial.position.set(0, 4.0, -.35); g.add(finial);
   stairs(g, 3.0, 3, 1.55);
-  hedge(g, 4.2, -2.4, 2.4); hedge(g, 4.2, 2.4, 2.4);
+  hedge(g, 2.6, -2.23, 2.4); hedge(g, 2.6, 2.23, 2.4);
   addFlagpole(g, { x: -.96, z: 2.25, height: 2.70, width: .88, flags: [buildingFlags.korea] });
   addFlagpole(g, { x: .94, z: 2.25, height: 2.56, width: .83, flags: [buildingFlags.assembly] });
   return g;
@@ -1488,6 +1494,83 @@ const riverCenter = x => {
   const [near, far] = riverBanks(x);
   return (near + far) / 2;
 };
+// Both plaza edges and the bridge landing are in the same map coordinates.
+const assemblyFront = (x, z) => new THREE.Vector2(
+  assemblyBuilding.x + x * Math.cos(assemblyRotation) + z * Math.sin(assemblyRotation),
+  assemblyBuilding.z - x * Math.sin(assemblyRotation) + z * Math.cos(assemblyRotation)
+);
+const bridgeLanding = bridges.find(bridge => bridge.name === '서강대교').southLanding;
+const assemblyWalkway = new THREE.CubicBezierCurve(
+  bridgeLanding.clone().add(new THREE.Vector2(0, -.12)),
+  bridgeLanding.clone().add(new THREE.Vector2(.20, 1.1)),
+  assemblyFront(4.0, 3.06), assemblyFront(2.54, 3.50)
+);
+const paverMap = stoneTexture('#ded9c9', '#9b97816b');
+const paving = new THREE.MeshStandardMaterial({ map: paverMap, roughness: .91 });
+const pavingEdge = new THREE.MeshStandardMaterial({ color: 0x969d8b, roughness: .94 });
+function walkwayStrip(halfWidth, height, material) {
+  const positions = [], uv = [], indices = [];
+  const segments = 32;
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const point = assemblyWalkway.getPointAt(t), tangent = assemblyWalkway.getTangentAt(t);
+    for (const side of [-1, 1]) {
+      positions.push(point.x + tangent.y * halfWidth * side, height, point.y - tangent.x * halfWidth * side);
+      uv.push((side + 1) / 2, t * 1.45);
+    }
+    if (i < segments) {
+      const a = i * 2;
+      indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const strip = new THREE.Mesh(geometry, material);
+  strip.receiveShadow = true;
+  return strip;
+}
+const promenade = new THREE.Group();
+promenade.name = 'assembly-bridge-promenade';
+promenade.add(walkwayStrip(.51, .052, pavingEdge), walkwayStrip(.43, .057, paving));
+const court = new THREE.Group();
+court.position.set(assemblyBuilding.x, 0, assemblyBuilding.z);
+court.rotation.y = assemblyRotation;
+for (const [width, depth, height, material] of [[6.54, 2.79, .030, pavingEdge], [6.39, 2.64, .039, paving]]) {
+  const plaza = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), material);
+  plaza.rotation.x = -Math.PI / 2;
+  plaza.position.set(0, height, 3.02);
+  plaza.receiveShadow = true;
+  court.add(plaza);
+}
+promenade.add(court);
+
+const bollardPost = new THREE.CylinderGeometry(.031, .05, .31, 8);
+const bollardLens = new THREE.CylinderGeometry(.050, .050, .072, 8);
+const bollardCap = new THREE.CylinderGeometry(.059, .054, .024, 8);
+const bollardMetal = mat(0x45595a);
+function placeBollard(point) {
+  const post = new THREE.Mesh(bollardPost, bollardMetal);
+  const lens = new THREE.Mesh(bollardLens, lampMaterial);
+  const cap = new THREE.Mesh(bollardCap, bollardMetal);
+  post.position.set(point.x, .16, point.y);
+  lens.position.set(point.x, .347, point.y);
+  cap.position.set(point.x, .395, point.y);
+  const glow = new THREE.Mesh(lampGlowGeometry, lampGlow);
+  glow.rotation.x = -Math.PI / 2;
+  glow.scale.setScalar(.45);
+  glow.position.set(point.x, .070, point.y);
+  promenade.add(post, lens, cap, glow);
+}
+for (const t of [.14, .42, .71]) {
+  const point = assemblyWalkway.getPointAt(t), tangent = assemblyWalkway.getTangentAt(t);
+  placeBollard(point.add(new THREE.Vector2(tangent.y, -tangent.x).multiplyScalar(.58)));
+}
+for (const x of [-2.78, -.86, .86, 2.78]) placeBollard(assemblyFront(x, 4.21));
+scene.add(promenade);
+const walkwayClearance = assemblyWalkway.getPoints(18);
 // 도로
 for (const [w, d, x, z, ry] of [[30, .9, 0, -4.6, 0], [30, .9, 0, 2.6, 0], [.9, 15, -4, -4, 0],
   [.9, 13, 6, 3.5, 0], [.9, 12, -13, 1, 0], [16, .8, 2, 8.6, 0]]) {
@@ -1499,6 +1582,7 @@ for (let i = 0; i < 90; i++) {
   const x = (rand() - .5) * 42, z = (rand() - .5) * 30;
   if (Math.abs(z + .7) < 2.6) continue;                       // 강 위 제외
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
+  if (walkwayClearance.some(point => Math.hypot(point.x - x, point.y - z) < .76)) continue;
   scene.add(tree(x, z, .7 + rand() * .8));
 }
 for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-20.5, 9.5, 3.6], [19.5, 10.5, 3.2], [0, -11, 4.4]]) {
@@ -1509,7 +1593,7 @@ const pickables = [], labels = [];
 renderer.localClippingEnabled = true;
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
-  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? .35 : b.id === 'supreme' ? -.3 : .12;
+  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? assemblyRotation : b.id === 'supreme' ? -.3 : .12;
   if (b === assemblyBuilding) b.halves = createAssemblyHalves(g);
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
@@ -1523,7 +1607,7 @@ for (const b of BUILDINGS) {
       model.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
       g.visible = false;
       const holder = new THREE.Group();
-      holder.position.set(b.x, 0, b.z); holder.rotation.y = .35;
+      holder.position.set(b.x, 0, b.z); holder.rotation.y = assemblyRotation;
       holder.add(model);
       for (const pole of g.children.filter(child => child.name === 'flagpole')) holder.add(pole.clone(true));
       scene.add(holder);
