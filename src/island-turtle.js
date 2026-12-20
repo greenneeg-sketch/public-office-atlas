@@ -4,6 +4,13 @@ const smooth = THREE.MathUtils.smoothstep;
 const stoneColors = [0x5c633f, 0x49543a, 0x6e6b42, 0x4f5940];
 
 export function createIslandTurtle(island, scene, shoreline, seaLevel) {
+  const shellLength = Math.max(...shoreline.map(point => point.y)) - Math.min(...shoreline.map(point => point.y));
+  const shellWidth = Math.max(...shoreline.map(point => point.x)) - Math.min(...shoreline.map(point => point.x));
+  // Measure against the existing island, then scale the sculpted head and flipper profiles.
+  const headScale = shellLength * .18 / 3.76;
+  const frontFlipperLength = shellLength * .43 / 7.69;
+  const frontFlipperWidth = shellLength * .12 / 2.64;
+  const shellLift = shellLength * .0375;
   const shell = new THREE.Group();
   shell.name = 'island-turtle-shell';
   const body = new THREE.Group();
@@ -17,13 +24,15 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
   for (let i = 0; i < shoreline.length; i++) {
     const a = shoreline[i], b = shoreline[(i + 1) % shoreline.length];
     const point = (p, scale, y) => [p.x * scale, y, p.y * scale];
-    const [topA, topB] = [a, b].map(p => point(p, 1.037, -.265));
-    const [midA, midB] = [a, b].map(p => point(p, 1.102, -.64));
-    const [bottomA, bottomB] = [a, b].map(p => point(p, 1.079, -1.16));
+    const [topA, topB] = [a, b].map(p => point(p, 1.035, -.17));
+    const [rimA, rimB] = [a, b].map(p => point(p, 1.111, -.60));
+    const [midA, midB] = [a, b].map(p => point(p, 1.097, -1.46));
+    const [bottomA, bottomB] = [a, b].map(p => point(p, 1.014, -2.46));
     const tone = new THREE.Color(stoneColors[Math.floor(i / 7) % stoneColors.length]);
     if (i % 7 === 0) tone.multiplyScalar(.71);
-    for (const [points, brightness] of [[[topA, topB, midA, midA, topB, midB], 1],
-      [[midA, midB, bottomA, bottomA, midB, bottomB], .72]]) {
+    for (const [points, brightness] of [[[topA, topB, rimA, rimA, topB, rimB], 1.18],
+      [[rimA, rimB, midA, midA, rimB, midB], .95],
+      [[midA, midB, bottomA, bottomA, midB, bottomB], .78]]) {
       for (const vertex of points) {
         shellPoints.push(...vertex);
         shellColors.push(tone.r * brightness, tone.g * brightness, tone.b * brightness);
@@ -35,7 +44,8 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
   shellGeometry.setAttribute('color', new THREE.Float32BufferAttribute(shellColors, 3));
   shellGeometry.computeVertexNormals();
   const plates = new THREE.Mesh(shellGeometry, new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: .82, side: THREE.DoubleSide
+    vertexColors: true, roughness: .82, side: THREE.DoubleSide,
+    emissive: 0x3d4927, emissiveIntensity: .30
   }));
   shell.add(plates);
 
@@ -56,6 +66,7 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
 
   const head = new THREE.Group();
   head.name = 'island-turtle-head';
+  head.scale.set(headScale, headScale * .72, headScale * .62);
   body.add(head);
   oval(head, skin, 0, -.26, -1.8, 1.58, 1.09, 2.71);
   oval(head, belly, 0, -.58, .42, 1.78, .79, 2.15);
@@ -81,23 +92,26 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
   }
 
   const flippers = [];
-  for (const [x, z, yaw, size] of [[-12.5, 21.6, -.31, 1], [12.5, 21.6, .31, 1],
-    [-21.2, -15.6, -1.84, .76], [21.2, -15.6, 1.84, .76]]) {
+  for (const [side, front] of [[-1, true], [1, true], [-1, false], [1, false]]) {
     const pivot = new THREE.Group();
-    pivot.rotation.y = yaw;
+    pivot.rotation.y = side * (front ? .19 : 1.84);
     const flipper = new THREE.Group();
     oval(flipper, skin, 0, 0, 1.40, 1.16, .48, 3.40);
     oval(flipper, skin, .47, -.02, 3.69, .94, .39, 2.00).rotation.y = .39;
     oval(flipper, belly, 0, -.25, 1.68, 1.01, .26, 3.12);
     for (let i = 0; i < 3; i++) oval(flipper, marking, -.40 + i * .34, .374, 1.9 + i * .53, .115, .10, .33);
-    flipper.scale.setScalar(size);
-    pivot.position.set(x, seaLevel - 1.05, z);
+    flipper.scale.set(side * frontFlipperWidth * (front ? 1 : .53), front ? 1.30 : .91,
+      frontFlipperLength * (front ? 1 : .42));
+    pivot.position.set(side * shellWidth * (front ? .14 : .38), seaLevel - 1.65,
+      shellLength * (front ? .303 : -.29));
     pivot.add(flipper);
     body.add(pivot);
-    flippers.push({ pivot, flipper });
+    flippers.push({ pivot, flipper, front });
   }
 
-  const ripples = [[0, 29.4, 1], [-13.9, 26.0, .74], [13.9, 26.0, .74]].flatMap(([x, z, size]) =>
+  const rippleOffset = shellWidth * .198;
+  const ripples = [[0, shellLength * .57, 1.45], [-rippleOffset, shellLength * .54, 1],
+    [rippleOffset, shellLength * .54, 1]].flatMap(([x, z, size]) =>
     Array.from({ length: 2 }, (_, index) => {
       const mesh = new THREE.Mesh(new THREE.RingGeometry(.947, 1, 48), new THREE.MeshBasicMaterial({
         color: 0xc1e6df, transparent: true, opacity: 0, depthWrite: false
@@ -129,15 +143,15 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
       if (elapsed >= 12 || (hiding && time - hiding.time >= .65)) { rest(time); return; }
       const surfaced = smooth(elapsed, 1.15, 4.25) * (1 - smooth(elapsed, 8.20, 11.50));
       emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
-      island.position.y = emergence * (.63 + .035 * Math.sin(elapsed * 2));
+      island.position.y = emergence * (shellLift + .06 * Math.sin(elapsed * 2));
       body.visible = shell.visible = emergence > .01;
-      head.position.set(0, seaLevel - 1.42 + emergence * 2.82, 26.35 + emergence * 1.74);
+      head.position.set(0, seaLevel - 2.70 + emergence * 5.06, shellLength * (.475 + emergence * .065));
       head.rotation.x = .09 - emergence * .15;
       const blink = 1 - .91 * (smooth(elapsed, 6.85, 7.03) - smooth(elapsed, 7.08, 7.29));
       for (const eye of eyelids) eye.scale.y = blink;
-      for (const [index, { pivot, flipper }] of flippers.entries()) {
-        pivot.position.y = seaLevel - 1.05 + emergence * (index < 2 ? 1.48 : 1.21);
-        flipper.rotation.x = -.04 - emergence * (.105 + .055 * Math.sin(elapsed * 1.8 + index));
+      for (const [index, { pivot, flipper, front }] of flippers.entries()) {
+        pivot.position.y = seaLevel - 1.65 + emergence * (front ? 2.65 : 1.99);
+        flipper.rotation.x = -.04 - emergence * (.072 + .047 * Math.sin(elapsed * 1.8 + index));
       }
       water.visible = !hiding;
       for (const { mesh, index, size } of ripples) {
