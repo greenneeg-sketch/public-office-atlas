@@ -224,10 +224,12 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
     }));
 
   let nextAt = 30, started = null, hiding = null, emergence = 0, firstPending = true;
+  let pausedAt = null, pausedTotal = 0, lastTime = null;
   function rest(time, retryFirst = false) {
     island.position.y = 0;
     body.visible = shell.visible = water.visible = false;
-    started = hiding = null;
+    started = hiding = pausedAt = null;
+    pausedTotal = 0;
     emergence = 0;
     if (retryFirst) {
       // 첫 등장 직후 조직도 등으로 바로 숨으면 오래 기다리지 않게 다시 예약한다.
@@ -245,22 +247,47 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
     get dueAt() { return nextAt; },
     get firstPending() { return firstPending && started === null; },
     cancel(time) {
-      if (started !== null) rest(time, firstPending && time - started < 4.25);
+      if (started !== null) rest(time, firstPending && emergence < 1);
     },
-    update(time, canStart, shouldHide) {
+    update(time, canStart, shouldHide, urgentHide = false) {
+      // 탭이 숨겨져 프레임이 멈췄다 돌아오면 그 공백만큼 시계를 밀어
+      // 돌아오자마자 이벤트가 끝나 버리지 않게 한다.
+      if (lastTime !== null && time - lastTime > 1 && started !== null) {
+        const gap = time - lastTime;
+        started += gap;
+        if (pausedAt !== null) pausedAt += gap;
+        if (hiding) hiding.time += gap;
+      }
+      lastTime = time;
       if (started === null && canStart && time >= nextAt) started = time;
       if (started === null) return;
-      const elapsed = time - started;
-      if (shouldHide && hiding === null) hiding = { time, lift: emergence };
+      // 일시 중단(터치·카메라 조건 흔들림·다른 이벤트)은 종료가 아니라
+      // 시계 멈춤이다. 풀리면 멈춘 지점부터 이어진다. 조직도 패널을
+      // 연 경우(urgentHide)만 빠르게 숨긴다.
+      if (urgentHide && hiding === null) hiding = { time, lift: emergence, elapsed: time - started - pausedTotal };
+      if (!hiding) {
+        if (shouldHide && pausedAt === null) pausedAt = time;
+        if (!shouldHide && pausedAt !== null) {
+          pausedTotal += time - pausedAt;
+          pausedAt = null;
+        }
+        // 중단이 길게 이어지면(확대해 둔 채 방치 등) 다른 이벤트를
+        // 무기한 막지 않도록 숨기고 다시 예약한다.
+        if (pausedAt !== null && time - pausedAt >= 15) {
+          rest(time, firstPending && emergence < 1);
+          return;
+        }
+      }
+      const elapsed = time - started - pausedTotal - (pausedAt !== null ? time - pausedAt : 0);
       if (elapsed >= 15 || (hiding && time - hiding.time >= .65)) {
-        rest(time, Boolean(hiding) && firstPending && hiding.time - started < 4.25);
+        rest(time, Boolean(hiding) && firstPending && hiding.elapsed < 3.4);
         return;
       }
-      const surfaced = smooth(elapsed, 1.15, 4.25) * (1 - smooth(elapsed, 11.20, 14.50));
+      const surfaced = smooth(elapsed, .30, 3.40) * (1 - smooth(elapsed, 11.20, 14.50));
       emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
       island.position.y = emergence * (shellLift + .06 * Math.sin(elapsed * 2));
       body.visible = shell.visible = emergence > .01;
-      head.position.set(shellWidth * (.05 + emergence * .085), seaLevel - 3.15 + emergence * 6.08,
+      head.position.set(shellWidth * (.05 + emergence * .085), seaLevel - 2.95 + emergence * 6.08,
         shellLength * (.445 + emergence * .050));
       head.rotation.set(.06 - emergence * .14, .70 + .095 * Math.sin(elapsed * .82), -.06);
       const blink = 1 - .91 * (smooth(elapsed, 6.85, 7.03) - smooth(elapsed, 7.08, 7.29));

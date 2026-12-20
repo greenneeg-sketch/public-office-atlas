@@ -238,7 +238,7 @@ import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
 import { createMapEnvironment } from './src/map-environment.js?v=police-signs';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
-import { createIslandTurtle } from './src/island-turtle.js?v=turtle-hold-3s';
+import { createIslandTurtle } from './src/island-turtle.js?v=turtle-pause-resume';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 
 const BUILDINGS = [
@@ -2302,8 +2302,9 @@ const clock = new THREE.Clock();
   updateMapEnvironment(t);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;
-  const interrupted = document.hidden || reducedMotion.matches || downAt !== null || panel.classList.contains('open')
+  const panelOpen = panel.classList.contains('open')
     || Boolean(document.querySelector('.atlas-update-dialog[open]'));
+  const interrupted = document.hidden || reducedMotion.matches || downAt !== null || panelOpen;
   const wideView = !fly && camera.position.z > 13 && controls.target.distanceToSquared(homeTarget) < 38
     && camera.position.distanceTo(controls.target) > homeDistance() * .78;
   // 거북이 첫 등장 15초 전부터 예약 구간: 넓은 화면을 보고 있으면 다른 이벤트가
@@ -2311,7 +2312,9 @@ const clock = new THREE.Clock();
   // 조작하면 예약이 풀리고, 돌아오면 다음 빈틈에 거북이가 먼저 등장한다.
   turtleReserved = islandTurtle.firstPending && wideView && !interrupted
     && t >= islandTurtle.dueAt - 15;
-  islandTurtle.update(t, quiet && wideView && !interrupted, interrupted || !quiet || !wideView);
+  // 터치·카메라 흔들림 같은 일시 중단은 거북이 시계만 멈추고, 조직도를
+  // 연 경우에만 빠르게 숨긴다.
+  islandTurtle.update(t, quiet && wideView && !interrupted, interrupted || !quiet || !wideView, panelOpen);
   const turtleZoom = 1 - islandTurtle.framing * (camera.aspect < .75 ? .45 : .40);
   if (camera.zoom !== turtleZoom) {
     camera.zoom = turtleZoom;
