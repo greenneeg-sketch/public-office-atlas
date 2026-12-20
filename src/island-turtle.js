@@ -252,11 +252,11 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
       if (started === null) return;
       const elapsed = time - started;
       if (shouldHide && hiding === null) hiding = { time, lift: emergence };
-      if (elapsed >= 12 || (hiding && time - hiding.time >= .65)) {
+      if (elapsed >= 15 || (hiding && time - hiding.time >= .65)) {
         rest(time, Boolean(hiding) && firstPending && hiding.time - started < 4.25);
         return;
       }
-      const surfaced = smooth(elapsed, 1.15, 4.25) * (1 - smooth(elapsed, 8.20, 11.50));
+      const surfaced = smooth(elapsed, 1.15, 4.25) * (1 - smooth(elapsed, 11.20, 14.50));
       emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
       island.position.y = emergence * (shellLift + .06 * Math.sin(elapsed * 2));
       body.visible = shell.visible = emergence > .01;
@@ -275,7 +275,7 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
         const phase = (elapsed * .42 + index * .42) % 1;
         const spread = (.90 + phase * 4.65) * size;
         mesh.scale.set(spread, spread * .73, 1);
-        mesh.material.opacity = .50 * Math.sin(Math.PI * phase) * smooth(elapsed, 0, .9) * (1 - smooth(elapsed, 9.2, 12));
+        mesh.material.opacity = .50 * Math.sin(Math.PI * phase) * smooth(elapsed, 0, .9) * (1 - smooth(elapsed, 12.2, 15));
       }
     }
   };
