@@ -2,13 +2,13 @@ import * as THREE from 'three';
 
 export const seaLevel = -.38;
 
-const shoreline = Array.from({ length: 112 }, (_, index) => {
+export const shoreline = Array.from({ length: 112 }, (_, index) => {
   const angle = index / 112 * Math.PI * 2;
   const outline = 1 + .045 * Math.sin(angle * 3 + .5) + .025 * Math.sin(angle * 7 - .8);
   return new THREE.Vector2(25.7 * outline * Math.cos(angle), 25.5 * outline * Math.sin(angle));
 });
 
-export function createIsland(scene, groundMaterial) {
+export function createIsland(scene, groundMaterial, waterline = scene) {
   const outline = new THREE.Shape(shoreline.map(point => new THREE.Vector2(point.x, -point.y)));
   const ground = new THREE.Mesh(new THREE.ShapeGeometry(outline), groundMaterial);
   ground.rotation.x = -Math.PI / 2;
@@ -16,7 +16,7 @@ export function createIsland(scene, groundMaterial) {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  function band(inner, outer, innerY, outerY, material) {
+  function band(inner, outer, innerY, outerY, material, parent = scene) {
     const positions = [], uv = [], indices = [];
     for (let i = 0; i <= shoreline.length; i++) {
       const point = shoreline[i % shoreline.length];
@@ -33,7 +33,7 @@ export function createIsland(scene, groundMaterial) {
     geometry.computeVertexNormals();
     const mesh = new THREE.Mesh(geometry, material);
     mesh.receiveShadow = true;
-    scene.add(mesh);
+    parent.add(mesh);
   }
 
   band(1, 1.036, -.02, -.16, new THREE.MeshStandardMaterial({ color: 0xcbb994, roughness: .93 }));
@@ -60,7 +60,7 @@ export function createIsland(scene, groundMaterial) {
         #include <colorspace_fragment>
       }`
   });
-  band(1.047, 1.126, seaLevel + .014, seaLevel + .014, foam);
+  band(1.047, 1.126, seaLevel + .014, seaLevel + .014, foam, waterline);
   return { clock, foamTint: foam.uniforms.tint.value };
 }
 

@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { holdersFromCatalog, diffHolders, pickRun, runPhase } from './scan-logic.js';
+import { initializeVisits, readVisits, recordVisit } from './visitor-counts.js';
 
 // '최신 정보 확인' 버튼: GitHub Actions 자동 반영 워크플로를 즉시 실행해
 // 전 직위를 스캔하고, 완료되면 반영된 변동 목록을 돌려준다.
@@ -35,6 +36,16 @@ async function fetchHolders(env) {
 }
 
 export class UpdateCheck extends DurableObject {
+  visits(browser = null) {
+    const storage = this.ctx.storage;
+    if (!this.visitsInitialized) {
+      initializeVisits(storage.sql);
+      this.visitsInitialized = true;
+    }
+    if (!browser) return readVisits(storage.sql);
+    return storage.transactionSync(() => recordVisit(storage.sql, browser));
+  }
+
   read() {
     return this.ctx.storage.kv.get(STORAGE_KEY) ?? {
       phase: 'idle', startedAt: null, finishedAt: null, nextAllowedAt: 0,
@@ -128,18 +139,42 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
     const allowed = origin === PUBLIC_ORIGIN || (env.ATLAS_ALLOW_LOCAL === '1' && LOCAL_ORIGIN.test(origin ?? ''));
+    const visits = url.pathname === '/visitors';
+    const readingVisits = visits && request.method === 'GET';
     const headers = new Headers({ 'Cache-Control': 'no-store', Vary: 'Origin' });
-    if (allowed) headers.set('Access-Control-Allow-Origin', origin);
+    if (readingVisits) headers.set('Access-Control-Allow-Origin', '*');
+    else if (allowed) headers.set('Access-Control-Allow-Origin', origin);
     const reply = (data, status = 200) => Response.json(data, { status, headers });
 
-    if (!['/status', '/scan'].includes(url.pathname)) return reply({ error: 'not_found' }, 404);
-    if (origin && !allowed) return reply({ error: 'origin_denied' }, 403);
+    if (!visits && !['/status', '/scan'].includes(url.pathname)) return reply({ error: 'not_found' }, 404);
+    if (origin && !allowed && !readingVisits) return reply({ error: 'origin_denied' }, 403);
     if (request.method === 'OPTIONS') {
       if (!allowed) return reply({ error: 'origin_denied' }, 403);
       headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      headers.set('Access-Control-Allow-Headers', 'X-Atlas-Check');
+      headers.set('Access-Control-Allow-Headers', visits ? 'Content-Type' : 'X-Atlas-Check');
       headers.set('Access-Control-Max-Age', '3600');
       return new Response(null, { status: 204, headers });
+    }
+    if (visits) {
+      const counter = env.UPDATE_CHECK.getByName('public-office-atlas-visitors');
+      try {
+        if (readingVisits) return reply(await counter.visits());
+        if (request.method !== 'POST') {
+          headers.set('Allow', 'GET, POST, OPTIONS');
+          return reply({ error: 'method_not_allowed' }, 405);
+        }
+        if (origin !== PUBLIC_ORIGIN) return reply({ error: 'origin_denied' }, 403);
+        const type = request.headers.get('Content-Type')?.split(';')[0];
+        if (type !== 'application/json') return reply({ error: 'invalid_visit' }, 400);
+        const { browser } = await request.json().catch(() => ({})) ?? {};
+        if (typeof browser !== 'string' || !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(browser)) {
+          return reply({ error: 'invalid_visit' }, 400);
+        }
+        return reply(await counter.visits(browser));
+      } catch (error) {
+        console.error('Visitor count unavailable', error);
+        return reply({ error: 'unavailable' }, 503);
+      }
     }
     const state = env.UPDATE_CHECK.getByName('public-office-atlas');
     try {

@@ -12,9 +12,10 @@
 </script>
 <meta name="theme-color" content="#132e36">
 <meta name="apple-mobile-web-app-title" content="공직 인물 지도">
-  <link rel="stylesheet" href="./src/atlas.css?v=regional-agencies">
+  <link rel="stylesheet" href="./src/atlas.css?v=visits">
   <link rel="stylesheet" href="./src/update-check.css">
   <script type="module" src="./src/update-check.js"></script>
+  <script type="module" src="./src/visit-count.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#search">검색으로 건너뛰기</a>
@@ -52,6 +53,7 @@
         </div>
         <a class="scope-link" href="./" id="scope-prototype">3D 지도</a>
       </nav>
+      <p class="visit-count" data-visit-count aria-live="polite">오늘 방문 — · 누적 방문 —</p>
       <div id="assembly-links" class="scope-links" hidden>
         <a href="#assembly-members" id="scope-members">의원 명부</a>
         <a href="#chart" id="scope-committees">의장단·위원회</a>

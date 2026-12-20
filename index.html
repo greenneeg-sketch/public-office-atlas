@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="공직 인물 지도">
 <link rel="stylesheet" href="./src/update-check.css">
 <script type="module" src="./src/update-check.js"></script>
+<script type="module" src="./src/visit-count.js"></script>
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -28,6 +29,9 @@
   header a { color: #075f52; font-weight: 600; }
   header .bldg-btn { min-height: 44px; }
   header [data-update-summary] { display: none; }
+  #visit-count { position: fixed; top: var(--toolbar-height, 62px); left: 12px; z-index: 19; margin: 2px 0 0;
+    color: #f4fbfa; text-shadow: 0 1px 2px #132e36, 0 0 4px #132e36; font-size: 12px;
+    font-variant-numeric: tabular-nums; pointer-events: none; }
   #building-buttons, #search { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
   #search-q { width: 9rem; min-height: 44px; font: inherit; padding: 6px 10px;
     border: 1.5px solid #9fc6ba; border-radius: 999px; }
@@ -211,6 +215,7 @@
   </div>
   <nav id="building-buttons" aria-label="지도 건물"></nav>
 </header>
+<p id="visit-count" data-visit-count aria-live="polite">오늘 방문 — · 누적 방문 —</p>
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint">드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다
   <a href="https://open-meteo.com/" target="_blank" rel="noopener">기상 데이터 Open-Meteo</a>
@@ -232,7 +237,8 @@ import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print'
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
 import { createMapEnvironment } from './src/map-environment.js?v=police-signs';
-import { createIsland, createOcean, seaLevel } from './src/map-island.js?v=island';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
+import { createIslandTurtle } from './src/island-turtle.js';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 
 const BUILDINGS = [
@@ -289,7 +295,9 @@ let pendingSelection = null;
 const header = document.querySelector('header');
 // Keep the detail panel below the toolbar, including its scrollbar.
 const syncPanelHeight = () => {
-  panel.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  const height = Math.ceil(header.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--toolbar-height', height + 'px');
+  panel.style.setProperty('--header-height', (height + 16) + 'px');
 };
 syncPanelHeight();
 new ResizeObserver(syncPanelHeight).observe(header, { box: 'border-box' });
@@ -303,6 +311,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
 const scene = new THREE.Scene();
+const islandStage = new THREE.Group();
+scene.add(islandStage);
 const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 14),
   new THREE.ShaderMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false,
     uniforms: { top: { value: new THREE.Color(0x69b0dc) }, bottom: { value: new THREE.Color(0xb7dbe4) },
@@ -1370,16 +1380,16 @@ function tree(x, z, s = 1) {
 }
 for (const [x, z, s] of [[-11,-2,1.2],[-5.2,-2.6,1],[-.2,-3,1.3],[4.8,-2.6,1],[10.8,-2,1.2],
   [-10.6,2.4,.9],[-4.9,2.8,1.1],[.1,3,.9],[5.1,2.8,1.1],[10.6,2.4,.9],[-7.5,-3.4,.8],[7.5,-3.4,.8]])
-  scene.add(tree(x, z, s));
+  islandStage.add(tree(x, z, s));
 const ring = new THREE.Mesh(new THREE.RingGeometry(2.95, 3.25, 48),
   new THREE.MeshBasicMaterial({ color: 0x075f52, side: THREE.DoubleSide }));
-ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; scene.add(ring);
+ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; islandStage.add(ring);
 for (const [x, z, h, r, c] of [[-15,-13.6,5.5,5,0x7fae94],[-7,-15.5,7,6,0x6b9c82],[1,-12,6,6.5,0x7fae94],
   [8,-16.5,7.5,6,0x63937b],[17,-13,5,5,0x7fae94]]) {
   const mtn = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mat(c));
-  mtn.position.set(x, h / 2 - .3, z); scene.add(mtn);
+  mtn.position.set(x, h / 2 - .3, z); islandStage.add(mtn);
   const cap = new THREE.Mesh(new THREE.ConeGeometry(r * .32, h * .3, 7), mat(0xf4f8f6));
-  cap.position.set(x, h - h * .15 - .3, z); scene.add(cap);
+  cap.position.set(x, h - h * .15 - .3, z); islandStage.add(cap);
 }
 const cloudMaterial = new THREE.MeshStandardMaterial({
   color: 0xffffff, roughness: 1, transparent: true, opacity: .48, depthWrite: false
@@ -1417,9 +1427,9 @@ for (const x of [-10, -5, 0, 5, 10]) {
   pool.rotation.x = -Math.PI / 2;
   pool.position.y = .065;
   lamp.add(pool);
-  lamp.position.set(x * 1.7, 0, 3.3); scene.add(lamp);
+  lamp.position.set(x * 1.7, 0, 3.3); islandStage.add(lamp);
 }
-const island = createIsland(scene, mat(0xa9cfb6));
+const island = createIsland(islandStage, mat(0xa9cfb6), scene);
 const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock);
 // 한강
 const riverShape = new THREE.Shape();
@@ -1460,7 +1470,7 @@ riverGeometry.computeVertexNormals();
 const river = new THREE.Mesh(riverGeometry,
   new THREE.MeshStandardMaterial({ color: 0x4d9fc4, roughness: .25, metalness: .15, transparent: true, opacity: .92 }));
 river.receiveShadow = true;
-scene.add(river);
+islandStage.add(river);
 
 // A repeatable field of short strokes follows the two river banks.
 const ripples = [];
@@ -1483,11 +1493,11 @@ rippleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(ripples
 const rippleMaterial = new THREE.LineBasicMaterial({
   color: 0xc5eaf1, transparent: true, opacity: .3, depthWrite: false
 });
-scene.add(new THREE.LineSegments(rippleGeometry, rippleMaterial));
+islandStage.add(new THREE.LineSegments(rippleGeometry, rippleMaterial));
 
 const bridges = hangangBridges.map(spec => {
   const bridge = createHangangBridge(spec, ...riverBanks(spec.x));
-  scene.add(bridge.group);
+  islandStage.add(bridge.group);
   return bridge;
 });
 const riverCenter = x => {
@@ -1569,12 +1579,12 @@ for (const t of [.14, .42, .71]) {
   placeBollard(point.add(new THREE.Vector2(tangent.y, -tangent.x).multiplyScalar(.58)));
 }
 for (const x of [-2.78, -.86, .86, 2.78]) placeBollard(assemblyFront(x, 4.21));
-scene.add(promenade);
+islandStage.add(promenade);
 const walkwayClearance = assemblyWalkway.getPoints(18);
 // 도로
 for (const [w, d, x, z, ry] of [[30, .9, 0, -4.6, 0], [30, .9, 0, 2.6, 0], [.9, 15, -4, -4, 0],
   [.9, 13, 6, 3.5, 0], [.9, 12, -13, 1, 0], [16, .8, 2, 8.6, 0]]) {
-  const road = box(w, .035, d, 0xcfd4cd, x, .02, z); road.rotation.y = ry; road.receiveShadow = true; scene.add(road);
+  const road = box(w, .035, d, 0xcfd4cd, x, .02, z); road.rotation.y = ry; road.receiveShadow = true; islandStage.add(road);
 }
 // 흩어진 나무·공원
 let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1583,11 +1593,11 @@ for (let i = 0; i < 90; i++) {
   if (Math.abs(z + .7) < 2.6) continue;                       // 강 위 제외
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
   if (walkwayClearance.some(point => Math.hypot(point.x - x, point.y - z) < .76)) continue;
-  scene.add(tree(x, z, .7 + rand() * .8));
+  islandStage.add(tree(x, z, .7 + rand() * .8));
 }
 for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-20.5, 9.5, 3.6], [19.5, 10.5, 3.2], [0, -11, 4.4]]) {
   const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12), mat(0x8fbf9e));
-  hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; scene.add(hill);
+  hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; islandStage.add(hill);
 }
 const pickables = [], labels = [];
 renderer.localClippingEnabled = true;
@@ -1597,7 +1607,7 @@ for (const b of BUILDINGS) {
   if (b === assemblyBuilding) b.halves = createAssemblyHalves(g);
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
-  plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; scene.add(plaza, g);
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; islandStage.add(plaza, g);
   b.group = g;
   if (b.id === 'assembly' && new URLSearchParams(location.search).get('model') === 'blender') {
     new GLTFLoader().load('./assets/models/assembly.gltf', gltf => {
@@ -1610,14 +1620,14 @@ for (const b of BUILDINGS) {
       holder.position.set(b.x, 0, b.z); holder.rotation.y = assemblyRotation;
       holder.add(model);
       for (const pole of g.children.filter(child => child.name === 'flagpole')) holder.add(pole.clone(true));
-      scene.add(holder);
+      islandStage.add(holder);
       b.group = holder;
     });
   }
   const hitArea = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 5.5, 12),
     new THREE.MeshBasicMaterial({ visible: false }));
   hitArea.position.set(b.x, 2.4, b.z); hitArea.userData.building = b;
-  scene.add(hitArea); pickables.push(hitArea);
+  islandStage.add(hitArea); pickables.push(hitArea);
   const el = document.createElement('div');
   el.className = 'label'; el.innerHTML = `${b.name}<small>${b.sub}</small>`;
   el.addEventListener('click', () => selectBuilding(b));
@@ -1696,7 +1706,7 @@ function updateUfo(t) {
     if (d.piece.position.y < .12) { d.piece.position.y = .12; d.piece.userData.v.set(0, 0, 0); }
     if (age > 5) removeDebris(i);
   }
-  if (t > nextUfoAt && !kaijuEvent && !robotEvent && !blueDragon.active && !rooftopDuel.active && !reducedMotion.matches) startUfo(t);
+  if (t > nextUfoAt && !kaijuEvent && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startUfo(t);
   if (!ufoFlight) return;
   const f = ufoFlight, beam = ufo.getObjectByName('beam');
   const ease = k => 1 - Math.pow(1 - k, 3);
@@ -1912,7 +1922,7 @@ function poseKaiju(t, step, amp) {
   head.rotation.y = Math.sin(t * .4) * .18;
 }
 function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !reducedMotion.matches) startKaiju(t);
+  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   if (f.phase === 'rise') {
@@ -2053,7 +2063,7 @@ const assemblyDock = box(1.82, .28, 4.25, 0x657f7b, 0, .16, .74);
 assemblyDock.visible = false;
 assemblyDock.receiveShadow = true;
 assemblyHangar.add(assemblyDock);
-scene.add(assemblyHangar);
+islandStage.add(assemblyHangar);
 robot.visible = false;
 
 function createAssemblyHalves(model) {
@@ -2074,7 +2084,7 @@ function createAssemblyHalves(model) {
       mesh.castShadow = mesh.receiveShadow = true;
     });
     group.visible = false;
-    scene.add(group);
+    islandStage.add(group);
     return { group, plane, side };
   });
 }
@@ -2255,7 +2265,7 @@ function finishRobot(t) {
 }
 
 function updateRobot(t) {
-  if (!robotEvent && t > nextRobotAt && !ufoFlight && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !reducedMotion.matches) startRobot(t);
+  if (!robotEvent && t > nextRobotAt && !ufoFlight && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startRobot(t);
   if (!robotEvent) return;
   const elapsed = t - robotEvent.start;
   const ease = (from, to) => THREE.MathUtils.smoothstep(elapsed, from, to);
@@ -2280,6 +2290,7 @@ function updateRobot(t) {
 
 const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
+const islandTurtle = createIslandTurtle(islandStage, scene, shoreline, seaLevel);
 const updateMapEnvironment = createMapEnvironment({
   scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion
 });
@@ -2289,6 +2300,12 @@ const clock = new THREE.Clock();
   const t = clock.getElapsedTime();
   updateMapEnvironment(t);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
+  const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;
+  const interrupted = document.hidden || reducedMotion.matches || panel.classList.contains('open')
+    || Boolean(document.querySelector('.atlas-update-dialog[open]'));
+  const wideView = !fly && camera.position.z > 13 && controls.target.distanceToSquared(homeTarget) < 38
+    && camera.position.distanceTo(controls.target) > homeDistance() * .78;
+  islandTurtle.update(t, quiet && wideView && !interrupted, interrupted || !quiet);
   for (const b of BUILDINGS) {
     b.group.position.y = Math.sin(t * 1.1 + b.x) * .04;
   }
@@ -2311,13 +2328,13 @@ const clock = new THREE.Clock();
     finishKaiju(t);
     nextKaijuAt = t + 20;
   }
-  const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !reducedMotion.matches;
+  const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !islandTurtle.active && !reducedMotion.matches;
   blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active);
   rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
   controls.update();
   renderer.render(scene, camera);
   for (const { el, b } of labels) {
-    const v = new THREE.Vector3(b.x, b.labelHeight ?? 4.6, b.z).project(camera);
+    const v = new THREE.Vector3(b.x, (b.labelHeight ?? 4.6) + islandStage.position.y, b.z).project(camera);
     const behind = v.z > 1;
     el.style.display = behind ? 'none' : '';
     el.style.left = Math.min(sceneEl.clientWidth - 62, Math.max(62, (v.x * .5 + .5) * sceneEl.clientWidth)) + 'px';
@@ -2445,6 +2462,7 @@ let current = null, backTo = null;
 panel.addEventListener('click', event => {
   const play = event.target.closest('[data-play-building-scene]');
   if (!play) return;
+  islandTurtle.cancel(clock.getElapsedTime());
   if (play.dataset.playBuildingScene === 'dragon') {
     closePanel();
     flyTo(new THREE.Vector3(blueHouseBuilding.x, 6.6, blueHouseBuilding.z - 4.5), 20, 1.03,

@@ -47,6 +47,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.26; text-wrap: balance; }
 .brand-mark::after { inset: .86rem .39rem; }
 .brand-title small { display: block; color: #a9c2bf; font-size: .72rem; font-weight: 600; letter-spacing: .01em; }
 .scopes { display: flex; flex-wrap: wrap; gap: .35rem; margin: .85rem 0 0; }
+.visit-count { margin: .45rem 0 0; color: var(--nav-ink); font-size: .7rem; font-variant-numeric: tabular-nums; }
 .scope-group, .scope-group-links { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
 .scope-group-title { color: #a9c2bf; font-size: .74rem; font-weight: 700; padding-inline: .72rem .22rem; white-space: nowrap; }
 .scope-link { display: flex; min-height: 44px; padding: .55rem .65rem; align-items: center; border: 1px solid transparent; border-radius: .4rem; text-decoration: none; color: #d4e4df; font-size: .86rem; font-weight: 650; line-height: 1.2; }
