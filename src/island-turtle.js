@@ -223,26 +223,39 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
       return { mesh, index, size };
     }));
 
-  let nextAt = 62, started = null, hiding = null, emergence = 0;
-  function rest(time) {
+  let nextAt = 30, started = null, hiding = null, emergence = 0, firstPending = true;
+  function rest(time, retryFirst = false) {
     island.position.y = 0;
     body.visible = shell.visible = water.visible = false;
     started = hiding = null;
     emergence = 0;
-    nextAt = time + 195 + Math.random() * 55;
+    if (retryFirst) {
+      // 첫 등장 직후 조직도 등으로 바로 숨으면 오래 기다리지 않게 다시 예약한다.
+      nextAt = time + 18;
+    } else {
+      firstPending = false;
+      nextAt = time + 195 + Math.random() * 55;
+    }
   }
   body.visible = shell.visible = water.visible = false;
 
   return {
     get active() { return started !== null; },
     get framing() { return emergence; },
-    cancel(time) { if (started !== null) rest(time); },
+    get dueAt() { return nextAt; },
+    get firstPending() { return firstPending && started === null; },
+    cancel(time) {
+      if (started !== null) rest(time, firstPending && time - started < 4.25);
+    },
     update(time, canStart, shouldHide) {
       if (started === null && canStart && time >= nextAt) started = time;
       if (started === null) return;
       const elapsed = time - started;
       if (shouldHide && hiding === null) hiding = { time, lift: emergence };
-      if (elapsed >= 12 || (hiding && time - hiding.time >= .65)) { rest(time); return; }
+      if (elapsed >= 12 || (hiding && time - hiding.time >= .65)) {
+        rest(time, Boolean(hiding) && firstPending && hiding.time - started < 4.25);
+        return;
+      }
       const surfaced = smooth(elapsed, 1.15, 4.25) * (1 - smooth(elapsed, 8.20, 11.50));
       emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
       island.position.y = emergence * (shellLift + .06 * Math.sin(elapsed * 2));

@@ -238,7 +238,7 @@ import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
 import { createMapEnvironment } from './src/map-environment.js?v=police-signs';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
-import { createIslandTurtle } from './src/island-turtle.js?v=sea-turtle-sculpture';
+import { createIslandTurtle } from './src/island-turtle.js?v=turtle-30s';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 
 const BUILDINGS = [
@@ -1706,7 +1706,7 @@ function updateUfo(t) {
     if (d.piece.position.y < .12) { d.piece.position.y = .12; d.piece.userData.v.set(0, 0, 0); }
     if (age > 5) removeDebris(i);
   }
-  if (t > nextUfoAt && !kaijuEvent && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startUfo(t);
+  if (t > nextUfoAt && !turtleReserved && !kaijuEvent && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startUfo(t);
   if (!ufoFlight) return;
   const f = ufoFlight, beam = ufo.getObjectByName('beam');
   const ease = k => 1 - Math.pow(1 - k, 3);
@@ -1922,7 +1922,7 @@ function poseKaiju(t, step, amp) {
   head.rotation.y = Math.sin(t * .4) * .18;
 }
 function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startKaiju(t);
+  if (!kaijuEvent && t > nextKaijuAt && !turtleReserved && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   if (f.phase === 'rise') {
@@ -2265,7 +2265,7 @@ function finishRobot(t) {
 }
 
 function updateRobot(t) {
-  if (!robotEvent && t > nextRobotAt && !ufoFlight && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startRobot(t);
+  if (!robotEvent && t > nextRobotAt && !turtleReserved && !ufoFlight && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startRobot(t);
   if (!robotEvent) return;
   const elapsed = t - robotEvent.start;
   const ease = (from, to) => THREE.MathUtils.smoothstep(elapsed, from, to);
@@ -2294,6 +2294,7 @@ const islandTurtle = createIslandTurtle(islandStage, scene, shoreline, seaLevel)
 const updateMapEnvironment = createMapEnvironment({
   scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion
 });
+let turtleReserved = false;
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -2305,6 +2306,11 @@ const clock = new THREE.Clock();
     || Boolean(document.querySelector('.atlas-update-dialog[open]'));
   const wideView = !fly && camera.position.z > 13 && controls.target.distanceToSquared(homeTarget) < 38
     && camera.position.distanceTo(controls.target) > homeDistance() * .78;
+  // 거북이 첫 등장 15초 전부터 예약 구간: 넓은 화면을 보고 있으면 다른 이벤트가
+  // 새로 시작하지 못하게 해 30초에 거북이가 나올 수 있게 한다. 패널을 열거나
+  // 조작하면 예약이 풀리고, 돌아오면 다음 빈틈에 거북이가 먼저 등장한다.
+  turtleReserved = islandTurtle.firstPending && wideView && !interrupted
+    && t >= islandTurtle.dueAt - 15;
   islandTurtle.update(t, quiet && wideView && !interrupted, interrupted || !quiet || !wideView);
   const turtleZoom = 1 - islandTurtle.framing * (camera.aspect < .75 ? .45 : .40);
   if (camera.zoom !== turtleZoom) {
@@ -2333,7 +2339,7 @@ const clock = new THREE.Clock();
     finishKaiju(t);
     nextKaijuAt = t + 20;
   }
-  const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !islandTurtle.active && !reducedMotion.matches;
+  const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !islandTurtle.active && !turtleReserved && !reducedMotion.matches;
   blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active);
   rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
   controls.update();
