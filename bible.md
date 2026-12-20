@@ -131,6 +131,9 @@
 - 건물 재질 첫 적용은 공소청 외벽의 [Granite Tile 03](https://polyhaven.com/a/granite_tile_03)과
   경찰청 앞 광장의 [Concrete Pavement](https://polyhaven.com/a/concrete_pavement)로 한다.
   두 재질은 Poly Haven CC0 원본을 512px JPEG로 변환해 사이트에서 직접 제공한다.
+- 대법원은 같은 화강석 원본을 밝은 표면에 옅게 겹치고 상단 창 틀에 돌출 석재를 둔다.
+  헌법재판소의 회색 입면은 [Granular Concrete](https://polyhaven.com/a/granular_concrete)를
+  바탕 질감으로 사용하고 푸른 세로창과 돌출 기둥을 살린다.
 
 ## glossary (용어집)
 

@@ -701,74 +701,109 @@ function assemblyHall() {
   addFlagpole(g, { x: .94, z: 2.25, height: 2.56, width: .83, flags: [buildingFlags.assembly] });
   return g;
 }
-// A repeating window bay keeps the office facades legible at the map's scale.
-function courtFacade(group, width, height, cols, rows, x, y, z, rotation = 0, fullHeight = false) {
-  const texture = canvasTexture((ctx, w, h) => {
-    const left = w * .17, right = w * .83;
-    const top = fullHeight ? 0 : h * .16;
-    const bottom = fullHeight ? h : h * .83;
-    ctx.fillStyle = '#dedbd3';
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#aaa9a2';
-    ctx.fillRect(left - 3, top, right - left + 6, bottom - top);
-    const glass = ctx.createLinearGradient(0, top, 0, bottom);
-    glass.addColorStop(0, '#394956');
-    glass.addColorStop(1, '#687b84');
-    ctx.fillStyle = glass;
-    ctx.fillRect(left + 3, top, right - left - 6, bottom - top);
-    if (fullHeight) {
-      ctx.fillStyle = '#9aa4a8';
-      ctx.fillRect(left + 3, h * .48, right - left - 6, 4);
+// Share each court's regular and tall window materials across its façades.
+function createCourtFacade(group, { stoneUrl, wall, glassTop, glassBottom, windowEdge, textureStrength }) {
+  const materials = new Map();
+  const stone = new Image();
+  stone.onload = () => {
+    for (const { map, draw } of materials.values()) {
+      draw(map.image.getContext('2d'), map.image.width, map.image.height);
+      map.needsUpdate = true;
     }
-  }, 64, 64, cols, rows);
-  const lightMask = canvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, w, h);
-    const top = fullHeight ? 0 : h * .16;
-    const bottom = fullHeight ? h : h * .83;
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(w * .17 + 3, top, w * .66 - 6, bottom - top);
-    if (fullHeight) {
-      ctx.fillStyle = '#000';
-      ctx.fillRect(w * .17 + 3, h * .48, w * .66 - 6, 4);
+  };
+  stone.src = stoneUrl;
+
+  return (width, height, cols, rows, x, y, z, rotation = 0, fullHeight = false) => {
+    if (!materials.has(fullHeight)) {
+      const draw = (ctx, w, h) => {
+        const left = w * windowEdge, right = w * (1 - windowEdge);
+        const top = h * (fullHeight ? .025 : .16), bottom = h * (fullHeight ? .975 : .83);
+        ctx.fillStyle = wall;
+        ctx.fillRect(0, 0, w, h);
+        if (stone.naturalWidth) {
+          ctx.save(); ctx.globalAlpha = textureStrength;
+          // The source patch stays inside a slab so the inset owns the visible seams.
+          ctx.drawImage(stone, 16, 16, 120, 142, 0, 0, w, h);
+          ctx.restore();
+        }
+        ctx.strokeStyle = 'rgba(80, 82, 81, .21)';
+        ctx.strokeRect(.5, .5, w - 1, h - 1);
+        ctx.fillStyle = '#a29e96';
+        ctx.fillRect(left - 1, top, right - left + 2, bottom - top);
+        const glass = ctx.createLinearGradient(0, top, 0, bottom);
+        glass.addColorStop(0, glassTop); glass.addColorStop(1, glassBottom);
+        ctx.fillStyle = glass;
+        ctx.fillRect(left + 4, top + 4, right - left - 8, bottom - top - 6);
+        ctx.fillStyle = '#737773';
+        ctx.fillRect(left + 1, top, right - left - 2, 3);
+        ctx.fillStyle = '#c6c6bd';
+        ctx.fillRect(left, bottom - 2, right - left, 2);
+        if (fullHeight) {
+          ctx.fillStyle = '#829194';
+          ctx.fillRect(left + 4, h * .49, right - left - 8, 3);
+        }
+      };
+      const map = canvasTexture(draw, 128, 128, 1, 1);
+      const lightMask = canvasTexture((ctx, w, h) => {
+        const left = w * windowEdge + 4, span = w * (1 - 2 * windowEdge) - 8;
+        const top = h * (fullHeight ? .025 : .16) + 4;
+        const bottom = h * (fullHeight ? .975 : .83) - 2;
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#fff'; ctx.fillRect(left, top, span, bottom - top);
+        if (fullHeight) {
+          ctx.fillStyle = '#000';
+          ctx.fillRect(left, h * .49, span, 3);
+        }
+      }, 128, 128, 1, 1);
+      const material = enableNightLight(new THREE.MeshStandardMaterial({ map, emissiveMap: lightMask, roughness: .8 }), .85);
+      materials.set(fullHeight, { map, draw, material });
     }
-  }, 64, 64, cols, rows);
-  const facade = new THREE.Mesh(new THREE.PlaneGeometry(width, height),
-    enableNightLight(new THREE.MeshStandardMaterial({ map: texture, emissiveMap: lightMask, roughness: .8 }), .85));
-  facade.position.set(x, y, z);
-  facade.rotation.y = rotation;
-  group.add(facade);
+    const geometry = new THREE.PlaneGeometry(width, height);
+    const uv = geometry.getAttribute('uv');
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * cols, uv.getY(i) * rows);
+    const facade = new THREE.Mesh(geometry, materials.get(fullHeight).material);
+    facade.position.set(x, y, z);
+    facade.rotation.y = rotation;
+    group.add(facade);
+  };
 }
 
 function supremeCourt() {
   // 서초 청사: 서울 서초동의 본관과 동·서관이 중앙 마당을 감싼다.
   const group = new THREE.Group();
+  const facade = createCourtFacade(group, {
+    stoneUrl: './assets/materials/prosecution-granite.jpg', wall: '#f0eee6',
+    glassTop: '#2a3944', glassBottom: '#56646c', windowEdge: .20, textureStrength: .23
+  });
   const granite = 0xd6d3cc;
   const trim = 0xe3dfd4;
   group.add(box(7.15, .16, 4.9, 0xc2beb3, 0, .08, .3));
 
   group.add(box(2.94, 4.48, 1.9, granite, 0, 2.40, -.68));
-  courtFacade(group, 2.73, 3.34, 16, 9, 0, 2.79, .277);
+  facade(2.73, 3.34, 16, 9, 0, 2.79, .277);
   for (const sign of [-1, 1]) {
-    courtFacade(group, 1.67, 3.55, 8, 10, sign * 1.477, 2.63, -.68, sign * Math.PI / 2);
+    facade(1.67, 3.55, 8, 10, sign * 1.477, 2.63, -.68, sign * Math.PI / 2);
     const crownX = sign * .76;
     group.add(box(1.27, .83, 1.68, trim, crownX, 4.98, -.66));
-    courtFacade(group, 1.13, .59, 7, 1, crownX, 4.94, .188, 0, true);
+    facade(1.13, .59, 7, 1, crownX, 4.94, .188, 0, true);
+    for (let i = 0; i <= 7; i++) {
+      group.add(box(.043, .59, .062, 0xf1eee5, crownX + (i / 7 - .5) * 1.13, 4.94, .218));
+    }
     group.add(box(1.28, .17, 1.69, granite, crownX, 5.33, -.66));
   }
   group.add(box(.26, .58, 1.59, granite, 0, 4.85, -.66));
   group.add(box(2.32, 2.94, .26, trim, 0, 2.34, .39));
-  courtFacade(group, 2.18, 2.73, 14, 7, 0, 2.34, .529);
+  facade(2.18, 2.73, 14, 7, 0, 2.34, .529);
 
   group.add(box(5.4, 1.33, .95, granite, 0, .825, .08));
-  courtFacade(group, 5.12, .77, 24, 2, 0, 1.04, .563);
+  facade(5.12, .77, 24, 2, 0, 1.04, .563);
   for (const sign of [-1, 1]) {
     const x = sign * 2.91;
     group.add(box(1.13, 1.82, 2.8, granite, x, 1.07, .77));
     group.add(box(1.16, .19, 2.83, trim, x, 1.90, .77));
-    courtFacade(group, .93, 1.35, 4, 4, x, 1.02, 2.178);
-    courtFacade(group, 2.56, 1.41, 10, 4, x - sign * .573, 1.06, .77, -sign * Math.PI / 2);
-    courtFacade(group, 2.56, 1.41, 10, 4, x + sign * .573, 1.06, .77, sign * Math.PI / 2);
+    facade(.93, 1.35, 4, 4, x, 1.02, 2.178);
+    facade(2.56, 1.41, 10, 4, x - sign * .573, 1.06, .77, -sign * Math.PI / 2);
+    facade(2.56, 1.41, 10, 4, x + sign * .573, 1.06, .77, sign * Math.PI / 2);
   }
   // 직사각형 현관과 앞마당의 원형 조경 및 조형물.
   group.add(box(1.52, .36, .33, trim, 0, 1.12, .69));
@@ -790,22 +825,26 @@ function supremeCourt() {
 function constitutionalCourt() {
   // 재동청사: 앞면의 수직창과 3선 코니스, 옥상 안쪽의 낮은 돔.
   const group = new THREE.Group();
-  const stone = 0xe3dfd5;
-  const trim = 0xd4cfc4;
+  const facade = createCourtFacade(group, {
+    stoneUrl: './assets/materials/constitutional-stone.jpg', wall: '#d8d9d5',
+    glassTop: '#304757', glassBottom: '#527387', windowEdge: .22, textureStrength: .31
+  });
+  const stone = 0xd4d7d5;
+  const trim = 0xc2c7c5;
   group.add(box(6.55, .16, 4.35, 0xc4c0b5, 0, .08, .29));
   group.add(box(5.85, 2.24, 2.15, stone, .19, 1.28, -.49));
   const front = .585;
-  courtFacade(group, 5.5, 1.36, 15, 1, .19, 1.10, front + .008, 0, true);
-  courtFacade(group, 5.5, 1.50, 15, 3, .19, 1.11, -1.573, Math.PI);
+  facade(5.5, 1.36, 15, 1, .19, 1.10, front + .008, 0, true);
+  facade(5.5, 1.50, 15, 3, .19, 1.11, -1.573, Math.PI);
   for (const sign of [-1, 1]) {
-    courtFacade(group, 1.9, 1.50, 5, 3, .19 + sign * 2.934, 1.11, -.49, sign * Math.PI / 2);
+    facade(1.9, 1.50, 5, 3, .19 + sign * 2.934, 1.11, -.49, sign * Math.PI / 2);
   }
   for (let i = 0; i <= 15; i++) {
     const x = .19 + (i / 15 - .5) * 5.5;
-    group.add(box(.096, 1.42, .09, stone, x, 1.10, front + .044));
+    group.add(box(.084, 1.42, .145, stone, x, 1.10, front + .064));
   }
   group.add(box(5.92, .15, 2.24, trim, .19, .345, -.49));
-  courtFacade(group, 5.5, .28, 15, 1, .19, 1.99, front + .008);
+  facade(5.5, .28, 15, 1, .19, 1.99, front + .008);
   for (let i = 0; i < 9; i++) {
     const x = .19 + (i - 4) * .59;
     group.add(box(.185, .22, .036, stone, x, 1.99, front + .02));
@@ -834,8 +873,8 @@ function constitutionalCourt() {
   for (const x of [-.59, -.07, .45, .97]) group.add(box(.15, .56, .23, stone, x, .44, .70));
   group.add(box(1.9, .11, .78, stone, .19, .76, .95));
   group.add(box(1.10, 1.13, 1.86, 0xc1a897, -2.47, .725, 1.30));
-  courtFacade(group, 1.68, .82, 7, 2, -1.913, .73, 1.30, Math.PI / 2);
-  courtFacade(group, .94, .82, 4, 2, -2.47, .73, 2.237);
+  facade(1.68, .82, 7, 2, -1.913, .73, 1.30, Math.PI / 2);
+  facade(.94, .82, 4, 2, -2.47, .73, 2.237);
   group.add(box(1.14, .11, 1.91, trim, -2.47, 1.29, 1.30));
   group.add(box(1.86, .13, .62, trim, .19, .225, 1.82));
   group.add(box(1.65, .026, .45, 0x83aea9, .19, .304, 1.82));

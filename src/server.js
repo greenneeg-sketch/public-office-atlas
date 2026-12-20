@@ -15,6 +15,7 @@ const staticFiles = new Map([
   ['/assets/icon.svg', { path: '../assets/icon.svg', type: 'image/svg+xml' }],
   ['/assets/materials/police-pavement.jpg', { path: '../assets/materials/police-pavement.jpg', type: 'image/jpeg' }],
   ['/assets/materials/prosecution-granite.jpg', { path: '../assets/materials/prosecution-granite.jpg', type: 'image/jpeg' }],
+  ['/assets/materials/constitutional-stone.jpg', { path: '../assets/materials/constitutional-stone.jpg', type: 'image/jpeg' }],
   ['/manifest.json', { path: '../manifest.json', type: 'application/manifest+json; charset=utf-8' }],
   ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/blue-dragon.js', { path: './blue-dragon.js', type: 'text/javascript; charset=utf-8' }],
