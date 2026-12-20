@@ -20164,7 +20164,20 @@
    "relatedSourceIds": [
     "han-jun-ho-interior-approval",
     "han-jun-ho-interior-start"
-   ]
+   ],
+   "photo": {
+    "capturedOn": "2026-12-17",
+    "credit": "뉴시스 · 배훈식 기자",
+    "crop": [
+     0,
+     28,
+     22,
+     28
+    ],
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "sourceId": "han-jun-ho-photo",
+    "url": "https://img1.newsis.com/2026/12/17/NISI20261217_0021571392_web.jpg"
+   }
   },
   {
    "id": "kwon-oh-eul",
@@ -42629,7 +42642,20 @@
    "name": "강금실",
    "relatedSourceIds": [
     "auto-nis-director-2026-12-19"
-   ]
+   ],
+   "photo": {
+    "capturedOn": "2026-12-11",
+    "credit": "뉴시스 · 최진석 기자",
+    "crop": [
+     2,
+     29,
+     30,
+     29
+    ],
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "sourceId": "gang-geum-sil-photo",
+    "url": "https://img1.newsis.com/2026/12/11/NISI20261211_0021564913_web.jpg"
+   }
   }
  ],
  "terms": [
@@ -62326,6 +62352,20 @@
    "url": "https://www.yna.co.kr/view/AKR20261217040400504",
    "kind": "article",
    "datedOn": "2026-12-17"
+  },
+  {
+   "datedOn": "2026-12-11",
+   "id": "gang-geum-sil-photo",
+   "kind": "article",
+   "title": "강금실 사진 출처 (뉴시스 · 밝은 표정의 강금실)",
+   "url": "https://www.newsis.com/view/NISI20261211_0021564913"
+  },
+  {
+   "datedOn": "2026-12-17",
+   "id": "han-jun-ho-photo",
+   "kind": "article",
+   "title": "한준호 사진 출처 (뉴시스 · 취임식 취임 선서)",
+   "url": "https://www.newsis.com/view/NISX20261217_0003913151"
   }
  ]
 }
