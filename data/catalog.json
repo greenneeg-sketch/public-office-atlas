@@ -8664,7 +8664,7 @@
    "organizationId": "defense",
    "title": "합동참모의장",
    "parentId": "defense-minister",
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-21",
    "structureFrom": "2026-12-14",
    "structureSourceIds": [
     "jcs-chair-source"
@@ -42656,6 +42656,13 @@
     "sourceId": "gang-geum-sil-photo",
     "url": "https://img1.newsis.com/2026/12/11/NISI20261211_0021564913_web.jpg"
    }
+  },
+  {
+   "id": "auto-jcs-chair-holder",
+   "name": "김규하",
+   "relatedSourceIds": [
+    "auto-jcs-chair-2026-12-21"
+   ]
   }
  ],
  "terms": [
@@ -47536,12 +47543,14 @@
   {
    "officeId": "jcs-chair",
    "personId": "jcs-chair-holder",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "endsOn": "2026-12-20",
+   "lastVerifiedOn": "2026-12-21",
    "sourceIds": [
     "jcs-chair-source"
    ],
-   "verificationSourceIds": [],
+   "verificationSourceIds": [
+    "auto-jcs-chair-2026-12-21"
+   ],
    "startsOn": "2025-09-30"
   },
   {
@@ -55282,6 +55291,18 @@
    ],
    "verificationSourceIds": [],
    "firstVerifiedOn": "2026-12-19"
+  },
+  {
+   "officeId": "jcs-chair",
+   "personId": "auto-jcs-chair-holder",
+   "appointmentAnnouncedOn": "2026-12-21",
+   "firstVerifiedOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-21",
+   "sourceIds": [
+    "auto-jcs-chair-2026-12-21"
+   ],
+   "verificationSourceIds": []
   }
  ],
  "sources": [
@@ -62366,6 +62387,12 @@
    "kind": "article",
    "title": "한준호 사진 출처 (뉴시스 · 취임식 취임 선서)",
    "url": "https://www.newsis.com/view/NISX20261217_0003913151"
+  },
+  {
+   "id": "auto-jcs-chair-2026-12-21",
+   "title": "김규하 임명 확정 보도 (자동 반영)",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE16aGQ5bnNxNi1GNUlfUjJIZkMtZzd2ckZUUHJQRE1pUVk1anBZLVZFRVhzLUdMZUJOQU9CNERlemxwYy1BSnVxMUEzSFE0SUhORDBDY3NldEU2WlBOVlRWZkQ5aUNJM2c?oc=5",
+   "datedOn": "2026-12-21"
   }
  ]
 }
