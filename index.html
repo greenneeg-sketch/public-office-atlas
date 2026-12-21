@@ -239,7 +239,7 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=event-polish-1221';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
-import { createMapEnvironment } from './src/map-environment.js?v=sun-arc-1221';
+import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
 import { createIslandTurtle } from './src/island-turtle.js?v=event-polish-1221';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
@@ -352,11 +352,26 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 14),
         float cloud = smoothstep(.73, 1.24, layers + patches) * smoothstep(.018, .09, ray.y)
           * (1.0 - smoothstep(.22, .48, ray.y));
         vec3 skyColor = mix(bottom, top, height);
-        // Warm glow pooled around the sun's azimuth at sunrise/sunset.
+        // Sunrise/sunset: layered 노을 bands pooled around the sun's
+        // azimuth — ember orange at the horizon, rose above it, violet
+        // higher still — plus a soft core glow around the sun itself.
         float towardSun = max(dot(normalize(vec3(ray.x, 0.0, ray.z)),
           normalize(vec3(sunDirection.x, 0.0, sunDirection.z))), 0.0);
-        float glow = pow(towardSun, 3.0) * (1.0 - smoothstep(0.0, .38, ray.y)) * twilight;
-        skyColor = mix(skyColor, vec3(1.0, .55, .28), glow * .55);
+        float pool = pow(towardSun, 2.4) * twilight;
+        float ember = pool * (1.0 - smoothstep(-.02, .13, ray.y));
+        float rose = pool * smoothstep(-.01, .1, ray.y) * (1.0 - smoothstep(.12, .3, ray.y));
+        float violet = pow(towardSun, 1.6) * twilight
+          * smoothstep(.06, .24, ray.y) * (1.0 - smoothstep(.3, .58, ray.y));
+        // A fainter all-around horizon band too: at Seoul's latitude the
+        // winter sun rises/sets behind the home camera, so the first
+        // screen still needs 노을 colour on the visible horizon.
+        float band = twilight * (1.0 - smoothstep(-.02, .17, ray.y));
+        skyColor = mix(skyColor, vec3(.94, .48, .26), band * .3);
+        skyColor = mix(skyColor, vec3(.98, .42, .18), ember * .72);
+        skyColor = mix(skyColor, vec3(.96, .52, .42), rose * .5);
+        skyColor = mix(skyColor, vec3(.45, .34, .62), violet * .38);
+        float core = pow(max(dot(ray, normalize(sunDirection)), 0.0), 90.0);
+        skyColor += vec3(1.0, .62, .34) * core * twilight * .8;
         gl_FragColor = vec4(mix(skyColor, bottom * 1.15, cloud * cloudCover * .55), 1.0);
         #include <colorspace_fragment>
       }` }));

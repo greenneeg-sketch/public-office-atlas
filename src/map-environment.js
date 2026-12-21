@@ -59,26 +59,161 @@ function precipitation(scene, count, fallingAsSnow) {
   };
 }
 
+
+// Deterministic pseudo-random so the moon's craters and the star field
+// look identical on every load (no shimmering reshuffle between visits).
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+function radialTexture(size, stops) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext('2d');
+  const gradient = context.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  for (const [offset, color] of stops) gradient.addColorStop(offset, color);
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+// Always a bright full moon at night: pale disc with maria/craters and a
+// soft halo, drawn on canvas so it needs no external asset.
+function moonTexture() {
+  const size = 256, random = seededRandom(20261221);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext('2d');
+  const disc = context.createRadialGradient(size * .42, size * .4, size * .05, size / 2, size / 2, size * .48);
+  disc.addColorStop(0, '#fffdf2');
+  disc.addColorStop(.72, '#f3ecd4');
+  disc.addColorStop(.94, '#ddd2ae');
+  disc.addColorStop(1, 'rgba(221,210,174,0)');
+  context.fillStyle = disc;
+  context.beginPath();
+  context.arc(size / 2, size / 2, size * .48, 0, Math.PI * 2);
+  context.fill();
+  context.save();
+  context.beginPath();
+  context.arc(size / 2, size / 2, size * .465, 0, Math.PI * 2);
+  context.clip();
+  // Maria: large soft grey patches.
+  for (let i = 0; i < 9; i++) {
+    const x = size * (.3 + random() * .42), y = size * (.26 + random() * .46);
+    const r = size * (.07 + random() * .13);
+    const patch = context.createRadialGradient(x, y, 0, x, y, r);
+    patch.addColorStop(0, 'rgba(148,150,142,.34)');
+    patch.addColorStop(1, 'rgba(148,150,142,0)');
+    context.fillStyle = patch;
+    context.beginPath(); context.arc(x, y, r, 0, Math.PI * 2); context.fill();
+  }
+  // Craters: small rimmed dots.
+  for (let i = 0; i < 46; i++) {
+    const angle = random() * Math.PI * 2, distance = Math.sqrt(random()) * size * .42;
+    const x = size / 2 + Math.cos(angle) * distance, y = size / 2 + Math.sin(angle) * distance;
+    const r = 1.6 + random() * 5.2;
+    context.fillStyle = 'rgba(150,148,138,.30)';
+    context.beginPath(); context.arc(x, y, r, 0, Math.PI * 2); context.fill();
+    context.strokeStyle = 'rgba(255,255,246,.35)';
+    context.lineWidth = 1;
+    context.beginPath(); context.arc(x - r * .22, y - r * .22, r * .82, Math.PI * .9, Math.PI * 1.75); context.stroke();
+  }
+  context.restore();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function skySprite(texture, scale, blending = THREE.NormalBlending) {
+  const material = new THREE.SpriteMaterial({
+    map: texture, transparent: true, opacity: 0, depthWrite: false,
+    blending, toneMapped: false
+  });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.setScalar(scale);
+  sprite.renderOrder = -90;
+  sprite.frustumCulled = false;
+  return sprite;
+}
+
+// Two star layers on a far dome so they can twinkle against each other.
+// One draw call each; sizes are in pixels (no attenuation) for phones.
+function starLayer(scene, count, seed, size) {
+  const random = seededRandom(seed);
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const tint = new THREE.Color();
+  let placed = 0;
+  while (placed < count) {
+    const y = random() * 1.04 - .04;              // keep stars above the sea
+    const angle = random() * Math.PI * 2;
+    const ring = Math.sqrt(Math.max(0, 1 - y * y));
+    positions.set([Math.cos(angle) * ring * 190, y * 190, Math.sin(angle) * ring * 190], placed * 3);
+    const warmth = random();
+    tint.setRGB(1, .92 + warmth * .08, .82 + warmth * .18)
+      .multiplyScalar(.45 + Math.pow(random(), 2.2) * .95);
+    colors.set([tint.r, tint.g, tint.b], placed * 3);
+    placed++;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const material = new THREE.PointsMaterial({
+    size, sizeAttenuation: false, vertexColors: true, transparent: true,
+    opacity: 0, depthWrite: false, toneMapped: false
+  });
+  const points = new THREE.Points(geometry, material);
+  points.renderOrder = -95;
+  points.frustumCulled = false;
+  scene.add(points);
+  return material;
+}
+
 export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer }) {
   const seoulWeather = connectSeoulWeather();
   const rain = precipitation(scene, 720, false);
   const snow = precipitation(scene, 420, true);
+  // Night sky: an always-full moon with halo, two twinkling star layers,
+  // and a visible sun disc that carries the sunrise/sunset glow.
+  const moonHalo = skySprite(radialTexture(256, [
+    [0, 'rgba(226,235,255,.85)'], [.32, 'rgba(196,212,248,.34)'], [1, 'rgba(180,200,245,0)']
+  ]), 86, THREE.AdditiveBlending);
+  const moonDisc = skySprite(moonTexture(), 30);
+  const sunHalo = skySprite(radialTexture(256, [
+    [0, 'rgba(255,214,150,.95)'], [.3, 'rgba(255,150,70,.42)'], [1, 'rgba(255,110,50,0)']
+  ]), 104, THREE.AdditiveBlending);
+  const sunDisc = skySprite(radialTexture(256, [
+    [0, 'rgba(255,246,220,1)'], [.62, 'rgba(255,205,130,.98)'],
+    [.86, 'rgba(255,150,70,.85)'], [1, 'rgba(255,120,55,0)']
+  ]), 34, THREE.AdditiveBlending);
+  for (const sprite of [moonHalo, moonDisc, sunHalo, sunDisc]) scene.add(sprite);
+  const starsA = starLayer(scene, 650, 1123, 1.7);
+  const starsB = starLayer(scene, 420, 9877, 2.6);
   const color = value => new THREE.Color(value);
   const palette = {
-    top: [color(0x69b0dc), color(0x142844), color(0x829faf), color(0x192c49)],
-    bottom: [color(0xb7dbe4), color(0x476887), color(0x9fbbc7), color(0x3b5471)],
-    sea: [color(0x328ba6), color(0x18465f), color(0x417a90), color(0x1f435a)]
+    top: [color(0x69b0dc), color(0x1d3862), color(0x829faf), color(0x192c49)],
+    bottom: [color(0xb7dbe4), color(0x5d81a6), color(0x9fbbc7), color(0x3b5471)],
+    sea: [color(0x328ba6), color(0x20546e), color(0x417a90), color(0x1f435a)]
   };
   const glintDay = color(0xa2d7dd), glintNight = color(0x4f8194);
   const foamDay = color(0xd8eeea), foamNight = color(0x709ca4);
-  const moon = color(0xa8bff7);
+  const moon = color(0xc9d9ff);
   const daylight = sun.color.clone();
   const lowSun = color(0xff9a4d);          // sunrise / sunset warmth
-  const skyDay = color(0xffffff), skyDusk = color(0xffd9b0), skyNight = color(0x8fa8cc);
-  const groundDay = color(0x9fc6ba), groundNight = color(0x33505c);
+  const skyDay = color(0xffffff), skyDusk = color(0xffd9b0), skyNight = color(0xa9c0e4);
+  const groundDay = color(0x9fc6ba), groundNight = color(0x46626e);
   const glintDusk = color(0xffc98a);
   const sunDirection = new THREE.Vector3(0, 1, 0);
-  const moonDirection = new THREE.Vector3(-.42, .72, .55).normalize();
+  // Visible moon sits upper-left in the home view; its light comes from a
+  // little higher on the same azimuth so night shadows stay readable.
+  const moonDirection = new THREE.Vector3(-.42, .18, -.87).normalize();
+  const moonLightDirection = new THREE.Vector3(-.42, .52, -.74).normalize();
   const cloudDay = color(0xffffff), cloudNight = color(0x7284a6);
   const offBulb = color(0xa7b4ad), onBulb = color(0xffe7b1);
   const overcast = color(0xd9e0e5);
@@ -138,18 +273,50 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
         -Math.cos(solar.azimuth) * Math.cos(altitude)
       ).normalize();
     }
-    sun.position.copy(sunDirection).lerp(moonDirection, night).normalize().multiplyScalar(34);
+    sun.position.copy(sunDirection).lerp(moonLightDirection, night).normalize().multiplyScalar(34);
+    // The visible sun follows the true altitude (below the horizon at
+    // night), while the shadow light above keeps its floored altitude.
+    const visualSun = sunDirection.clone();
+    if (solar) {
+      const altitude = Math.max(solar.altitude, -.14);
+      visualSun.set(
+        Math.sin(solar.azimuth) * Math.cos(altitude),
+        Math.sin(altitude),
+        -Math.cos(solar.azimuth) * Math.cos(altitude)
+      ).normalize();
+    }
     if (sky.material.uniforms.sunDirection) {
-      sky.material.uniforms.sunDirection.value.copy(sunDirection);
+      sky.material.uniforms.sunDirection.value.copy(visualSun);
       sky.material.uniforms.twilight.value = twilight * (1 - haze * .7);
     }
+    // Full moon and stars fade in through twilight; the moon stays bright
+    // even under cloud (only slightly dimmed) so the night is never murky.
+    const starlight = THREE.MathUtils.smoothstep(night, .35, .92)
+      * (1 - cover * .55) * (1 - haze * .75);
+    const twinkle = reduce ? .92 : .86 + Math.sin(time * 1.7) * .14;
+    starsA.opacity = starlight * twinkle;
+    starsB.opacity = starlight * (reduce ? .92 : .86 + Math.sin(time * 1.7 + Math.PI) * .14);
+    const moonlight = THREE.MathUtils.smoothstep(night, .18, .8);
+    moonDisc.position.copy(moonDirection).multiplyScalar(190);
+    moonHalo.position.copy(moonDisc.position);
+    moonDisc.material.opacity = moonlight * (1 - haze * .22);
+    moonHalo.material.opacity = moonlight * .8 * (1 - haze * .45);
+    // Sun disc + halo carry the sunrise/sunset moment; they sink with the
+    // true sun and are gone once it is well below the horizon.
+    const sunVisible = solar
+      ? THREE.MathUtils.smoothstep(solar.altitude, -.1, -.015) * (1 - haze * .55)
+      : 0;
+    sunDisc.position.copy(visualSun).multiplyScalar(190);
+    sunHalo.position.copy(sunDisc.position);
+    sunDisc.material.opacity = sunVisible * (.35 + twilight * .65);
+    sunHalo.material.opacity = sunVisible * twilight * .9;
     sun.color.lerpColors(daylight, lowSun, twilight * .85).lerp(moon, night);
     const sunHeight = solar ? THREE.MathUtils.clamp(Math.sin(Math.max(solar.altitude, 0)) * 2.4, .18, 1) : 1;
-    sun.intensity = blend(2.15 * sunHeight, .3, night) * (1 - .56 * haze);
+    sun.intensity = blend(2.15 * sunHeight, .95, night) * (1 - .56 * haze);
     ambient.color.lerpColors(skyDay, skyDusk, twilight * .6).lerp(skyNight, night);
     ambient.groundColor.lerpColors(groundDay, groundNight, night);
-    ambient.intensity = blend(.78, .5, night) + .1 * twilight + .08 * haze;
-    if (renderer) renderer.toneMappingExposure = blend(1.08, 1.0, night) + .05 * twilight;
+    ambient.intensity = blend(.78, .7, night) + .1 * twilight + .08 * haze;
+    if (renderer) renderer.toneMappingExposure = blend(1.08, 1.13, night) + .05 * twilight;
     cloudMaterial.color.lerpColors(cloudDay, cloudNight, night).lerp(overcast, haze * .23);
     cloudMaterial.opacity = cover;
     const power = THREE.MathUtils.smoothstep(night, .22, .78);
