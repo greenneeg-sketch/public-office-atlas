@@ -9,7 +9,7 @@
 | Blender MCP | 커뮤니티판 GPL-3.0(구버전 MIT), Blender Lab판 GPL-3.0 | 보류. 이미 Blender를 스크립트(bpy)로 직접 조작해 국회의사당을 만들었고, MCP는 같은 일을 대화형으로 하는 통로일 뿐이다. 상시 연결이 필요한데 이 환경에는 없다. |
 | TRELLIS.2 (Microsoft) | 코드·가중치 MIT | 보류. 라이선스는 가장 깨끗하지만 NVIDIA GPU 24GB 이상이 필수라 이 환경에서 실행 불가. Hunyuan3D는 라이선스가 EU·영국·한국을 제외하므로 한국에서 사용 불가. |
 | UniRig | MIT | 보류. NVIDIA GPU 8GB 이상 필요. 현재 괴수·로봇·거북이는 절차적 관절 애니메이션이라 리깅 대상 메시가 없다. |
-| Poly Haven | 전 자산 CC0 (상업 사용·재배포 가능, 출처 표기 불필요) | 적용. 'Plastered Wall' 회벽 질감을 512px로 줄여 데이터 URI로 내장하고 건물 석재 텍스처에 입혔다. 외부 요청 없이 오프라인 동작. |
+| Poly Haven | 전 자산 CC0 (상업 사용·재배포 가능, 출처 표기 불필요) | 적용. 'Plastered Wall' 회벽 질감을 512px로 줄여 데이터 URI로 내장하고 건물 석재 텍스처에 입혔다. 이어서 잔디(Grass Ground)·아스팔트(Clean Asphalt)·기와(Grey Roof Tiles)·콘크리트 포장(Concrete Pavement)을 256px 데이터 URI로 내장해 섬 지면·언덕·도로·기와지붕·광장 포장에 multiply로 얇게 입혔다. 외부 요청 없이 오프라인 동작. |
 
 GPU 환경이 생기면 TRELLIS.2로 건물·캐릭터 모델을 만들어 비교 경로
 (`?model=blender` 방식)에 먼저 올려 판단하는 순서를 권한다. 기본 화면은

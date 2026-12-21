@@ -240,7 +240,8 @@ import { createMapEnvironment } from './src/map-environment.js?v=sun-arc-1221';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
 import { createIslandTurtle } from './src/island-turtle.js?v=turtle-head-gap-2';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
-import { plasterWallDataUri } from './src/polyhaven-texture.js?v=polyhaven-plaster';
+import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
+  concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -431,18 +432,50 @@ function canvasTexture(draw, w = 256, h = 256, rx = 4, ry = 4) {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
 }
-const tileTexture = (base, dark, light) => canvasTexture((x, w, h) => {
-  x.fillStyle = base; x.fillRect(0, 0, w, h);
-  const cols = 8, cw = w / cols;
-  for (let i = 0; i < cols; i++) {
-    const grad = x.createLinearGradient(i * cw, 0, (i + 1) * cw, 0);
-    grad.addColorStop(0, dark); grad.addColorStop(.5, light); grad.addColorStop(1, dark);
-    x.fillStyle = grad; x.fillRect(i * cw, 0, cw, h);
-  }
-  x.fillStyle = 'rgba(0,0,0,.28)';
-  for (let y = 0; y < h; y += 32) x.fillRect(0, y, w, 3);
-}, 256, 256, 6, 3);
-const stoneTexture = (base, line) => {
+// Poly Haven CC0 사진 질감을 캔버스 바탕 위에 multiply로 얇게 입힌다.
+// 바탕색이 기존 색감을 지키고, 사진은 질감의 결만 더한다.
+function overlayPhoto(ctx, w, h, uri, alpha, redraw, texture) {
+  const img = new Image();
+  img.onload = () => {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(img, 0, 0, w, h);
+    ctx.restore();
+    redraw?.();
+    texture.needsUpdate = true;
+  };
+  img.src = uri;
+}
+const photoCanvasTexture = (uri, base, alpha, rx, ry) => {
+  let ctx = null;
+  const texture = canvasTexture((x, w, h) => {
+    ctx = x; x.fillStyle = base; x.fillRect(0, 0, w, h);
+  }, 256, 256, rx, ry);
+  overlayPhoto(ctx, 256, 256, uri, alpha, null, texture);
+  return texture;
+};
+const tileTexture = (base, dark, light) => {
+  let ctx = null;
+  const drawTiles = (x, w, h) => {
+    const cols = 8, cw = w / cols;
+    for (let i = 0; i < cols; i++) {
+      const grad = x.createLinearGradient(i * cw, 0, (i + 1) * cw, 0);
+      grad.addColorStop(0, dark); grad.addColorStop(.5, light); grad.addColorStop(1, dark);
+      x.fillStyle = grad; x.fillRect(i * cw, 0, cw, h);
+    }
+    x.fillStyle = 'rgba(0,0,0,.28)';
+    for (let y = 0; y < h; y += 32) x.fillRect(0, y, w, 3);
+  };
+  const texture = canvasTexture((x, w, h) => {
+    ctx = x; x.fillStyle = base; x.fillRect(0, 0, w, h); drawTiles(x, w, h);
+  }, 256, 256, 6, 3);
+  // 실제 기와 사진의 결을 얇게 입히고 기와 골을 다시 그린다.
+  overlayPhoto(ctx, 256, 256, greyRoofTilesDataUri, .45,
+    () => drawTiles(ctx, 256, 256), texture);
+  return texture;
+};
+const stoneTexture = (base, line, uri = plasterWallDataUri, alpha = .55) => {
   const drawJoints = (x, w, h) => {
     x.strokeStyle = line; x.lineWidth = 2;
     for (let y = 0; y <= h; y += 42) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
@@ -457,22 +490,13 @@ const stoneTexture = (base, line) => {
     x.fillStyle = base; x.fillRect(0, 0, w, h);
     drawJoints(x, w, h);
   }, 256, 256, 3, 2);
-  // Poly Haven CC0 회벽 질감을 석재 줄눈 위에 얇게 입혀 평면감을 줄인다.
-  const img = new Image();
-  img.onload = () => {
-    if (!ctx) return;
-    ctx.save();
-    ctx.globalAlpha = .55;
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.drawImage(img, 0, 0, 256, 256);
-    ctx.restore();
-    drawJoints(ctx, 256, 256);
-    texture.needsUpdate = true;
-  };
-  img.src = plasterWallDataUri;
+  // Poly Haven CC0 질감을 석재 줄눈 위에 얇게 입혀 평면감을 줄인다.
+  overlayPhoto(ctx, 256, 256, uri, alpha, () => drawJoints(ctx, 256, 256), texture);
   return texture;
 };
+let blueTileCtx = null;
 const texBlueTile = canvasTexture((ctx, w, h) => {
+  blueTileCtx = ctx;
   const pitch = w / 5, course = h / 4;
   ctx.fillStyle = '#275677'; ctx.fillRect(0, 0, w, h);
   for (let i = 0; i < 5; i++) {
@@ -487,7 +511,13 @@ const texBlueTile = canvasTexture((ctx, w, h) => {
     ctx.fillStyle = '#ffffff28'; ctx.fillRect(0, y + 3, w, 2);
   }
 }, 250, 160, 1, 1);
+// 청기와에도 실제 기와 사진의 결을 얇게 입힌다(청색은 바탕이 지킨다).
+overlayPhoto(blueTileCtx, 250, 160, greyRoofTilesDataUri, .35, null, texBlueTile);
 const texGreyTile = tileTexture('#46586a', '#2f3f50', '#5d7488');
+// 잔디·아스팔트 질감 (섬 지면 UV는 지도 좌표라 반복을 작게 잡는다)
+const texGrass = photoCanvasTexture(grassGroundDataUri, '#a9cfb6', .5, .22, .22);
+const texHillGrass = photoCanvasTexture(grassGroundDataUri, '#8fbf9e', .45, 4, 2);
+const texAsphalt = photoCanvasTexture(cleanAsphaltDataUri, '#969e97', .8, 14, 1);
 const texStone = stoneTexture('#e9e2d2', 'rgba(120,105,75,.45)');
 const texStoneGrey = stoneTexture('#dfe5e2', 'rgba(100,120,112,.4)');
 const texWall = stoneTexture('#f7f3ea', 'rgba(150,130,95,.30)');
@@ -1525,7 +1555,8 @@ for (const x of [-10, -5, 0, 5, 10]) {
   lamp.add(pool);
   lamp.position.set(x * 1.7, 0, 3.3); islandStage.add(lamp);
 }
-const island = createIsland(islandStage, mat(0xa9cfb6), scene);
+const island = createIsland(islandStage,
+  new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), scene);
 const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock);
 // 한강
 const riverShape = new THREE.Shape();
@@ -1611,7 +1642,7 @@ const assemblyWalkway = new THREE.CubicBezierCurve(
   bridgeLanding.clone().add(new THREE.Vector2(.20, 1.1)),
   assemblyFront(4.0, 3.06), assemblyFront(2.54, 3.50)
 );
-const paverMap = stoneTexture('#ded9c9', '#9b97816b');
+const paverMap = stoneTexture('#ded9c9', '#9b97816b', concretePavementDataUri, .5);
 const paving = new THREE.MeshStandardMaterial({ map: paverMap, roughness: .91 });
 const pavingEdge = new THREE.MeshStandardMaterial({ color: 0x969d8b, roughness: .94 });
 function walkwayStrip(halfWidth, height, material) {
@@ -1680,7 +1711,9 @@ const walkwayClearance = assemblyWalkway.getPoints(18);
 // 도로
 for (const [w, d, x, z, ry] of [[30, .9, 0, -4.6, 0], [30, .9, 0, 2.6, 0], [.9, 15, -4, -4, 0],
   [.9, 13, 6, 3.5, 0], [.9, 12, -13, 1, 0], [16, .8, 2, 8.6, 0]]) {
-  const road = box(w, .035, d, 0xcfd4cd, x, .02, z); road.rotation.y = ry; road.receiveShadow = true; islandStage.add(road);
+  const road = box(w, .035, d, 0xcfd4cd, x, .02, z);
+  road.material = new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: .94 });
+  road.rotation.y = ry; road.receiveShadow = true; islandStage.add(road);
 }
 // 흩어진 나무·공원
 let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1692,7 +1725,8 @@ for (let i = 0; i < 90; i++) {
   islandStage.add(tree(x, z, .7 + rand() * .8));
 }
 for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-20.5, 9.5, 3.6], [19.5, 10.5, 3.2], [0, -11, 4.4]]) {
-  const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12), mat(0x8fbf9e));
+  const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12),
+    new THREE.MeshStandardMaterial({ map: texHillGrass, roughness: .95 }));
   hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; islandStage.add(hill);
 }
 const pickables = [], labels = [];
