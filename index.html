@@ -1712,18 +1712,26 @@ const pedestrianRoutes = [
   { name: 'bluehouse-seogang', curve: blueHouseWalkway, halfWidth: .47 },
   { name: 'supreme-olympic', curve: supremeWalkway, halfWidth: .51 }
 ];
+const coastalWalkway = new THREE.SplineCurve(shoreline.slice(10, 47).map(point => point.clone().multiplyScalar(.896)));
+const coastJunction = coastalWalkway.getPointAt(.66);
+const plazaJunction = forecourtPoint(assemblyBuilding, .73, 4.29);
+const plazaToCoast = new THREE.CubicBezierCurve(
+  plazaJunction, plazaJunction.clone().add(new THREE.Vector2(.45, 5.3)),
+  coastJunction.clone().add(new THREE.Vector2(1.12, -4.4)), coastJunction
+);
 const paverMap = stoneTexture('#ded9c9', '#9b97816b', concretePavementDataUri, .5);
 const paving = new THREE.MeshStandardMaterial({ map: paverMap, roughness: .91 });
 const pavingEdge = new THREE.MeshStandardMaterial({ color: 0x969d8b, roughness: .94 });
 function walkwayStrip(curve, halfWidth, height, material) {
   const positions = [], uv = [], indices = [];
-  const segments = 32;
+  const length = curve.getLength();
+  const segments = Math.max(24, Math.ceil(length * 2.5));
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
     const point = curve.getPointAt(t), tangent = curve.getTangentAt(t);
     for (const side of [-1, 1]) {
       positions.push(point.x + tangent.y * halfWidth * side, height, point.y - tangent.x * halfWidth * side);
-      uv.push((side + 1) / 2, t * curve.getLength() / (halfWidth * 2));
+      uv.push((side + 1) / 2, t * length / (halfWidth * 2));
     }
     if (i < segments) {
       const a = i * 2;
@@ -1762,6 +1770,81 @@ addForecourt(assemblyBuilding, 6.54, 2.79, 0, 3.02);
 addForecourt(blueHouseBuildingForWalkway, 2.08, 1.40, 0, 2.68);
 addForecourt(supremeCourtBuilding, 2.28, 2.28, .05, 1.95);
 
+const coastalPark = new THREE.Group();
+coastalPark.name = 'coastal-walkway';
+for (const [curve, halfWidth] of [[coastalWalkway, .64], [plazaToCoast, .54]]) {
+  coastalPark.add(walkwayStrip(curve, halfWidth, .052, pavingEdge),
+    walkwayStrip(curve, halfWidth - .085, .057, paving));
+}
+function turningPad(point, radius, height, material) {
+  const mesh = new THREE.Mesh(new THREE.CircleGeometry(radius, 24), material);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(point.x, height, point.y);
+  mesh.receiveShadow = true;
+  coastalPark.add(mesh);
+}
+for (const t of [0, 1]) {
+  const end = coastalWalkway.getPointAt(t);
+  turningPad(end, .85, .054, pavingEdge);
+  turningPad(end, .76, .060, paving);
+}
+turningPad(coastJunction, .76, .060, paving);
+
+// Low timber overlook tied to the tangent of the path, with an open landward entry.
+const deckAlong = .36;
+const deckAnchor = coastalWalkway.getPointAt(deckAlong);
+const deckTangent = coastalWalkway.getTangentAt(deckAlong);
+const overlook = new THREE.Group();
+overlook.name = 'coastal-overlook';
+overlook.position.set(deckAnchor.x, 0, deckAnchor.y);
+overlook.rotation.y = Math.atan2(deckTangent.y, -deckTangent.x);
+const deckSlat = new THREE.BoxGeometry(3.32, .060, .176);
+const planks = new THREE.InstancedMesh(deckSlat, mat(0xffffff), 17);
+const deckDummy = new THREE.Object3D();
+const woodTones = [0x9b7b58, 0x977452, 0xa6815e, 0x9f8062].map(color => new THREE.Color(color));
+for (let i = 0; i < planks.count; i++) {
+  deckDummy.position.set(0, .146, .72 + i * .179);
+  deckDummy.updateMatrix();
+  planks.setMatrixAt(i, deckDummy.matrix);
+  planks.setColorAt(i, woodTones[(i * 7 + Math.floor(i / 3)) % woodTones.length]);
+}
+planks.receiveShadow = true;
+overlook.add(planks,
+  box(3.32, .06, .36, 0x826849, 0, .068, .47),
+  box(3.42, .12, .13, 0x554b39, 0, .067, 3.72));
+for (const x of [-1.57, 1.57]) {
+  overlook.add(box(.076, .066, 2.69, 0x6e604b, x, .65, 2.34));
+  for (const z of [1.00, 1.88, 2.77, 3.65])
+    overlook.add(box(.091, .51, .091, 0x716047, x, .42, z));
+  overlook.add(box(.14, .54, .14, 0x514a3e, x, -.12, 3.59));
+}
+overlook.add(box(3.21, .066, .076, 0x6e604b, 0, .65, 3.67));
+for (const x of [-.54, .54]) overlook.add(box(.076, .49, .078, 0x716047, x, .42, 3.66));
+overlook.add(box(1.38, .06, .29, 0xa17c55, 0, .37, 2.91));
+for (const x of [-.48, .48]) overlook.add(box(.092, .18, .22, 0x514a3e, x, .27, 2.91));
+coastalPark.add(overlook);
+
+const shoreRocks = [
+  [.11, 2.54, -.45, .42], [.11, 2.91, .34, .55], [.11, 2.81, .92, .28],
+  [.56, 2.52, -.68, .40], [.56, 2.86, -.10, .58], [.56, 2.74, .52, .33],
+  [.88, 2.62, -.35, .50], [.88, 2.88, .40, .35]
+];
+const rocks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), mat(0xffffff), shoreRocks.length);
+for (const [index, [t, offset, side, scale]] of shoreRocks.entries()) {
+  const point = coastalWalkway.getPointAt(t);
+  const tangent = coastalWalkway.getTangentAt(t);
+  point.addScaledVector(new THREE.Vector2(tangent.y, -tangent.x), offset).addScaledVector(tangent, side);
+  deckDummy.position.set(point.x, -.03, point.y);
+  deckDummy.rotation.set(index * .77, index * 1.4, .24 * Math.sin(index));
+  deckDummy.scale.set(scale * 1.14, scale * .71, scale);
+  deckDummy.updateMatrix();
+  rocks.setMatrixAt(index, deckDummy.matrix);
+  rocks.setColorAt(index, new THREE.Color(index % 2 ? 0x797b71 : 0x99988a));
+}
+rocks.receiveShadow = true;
+coastalPark.add(rocks);
+islandStage.add(coastalPark);
+
 const bollardPost = new THREE.CylinderGeometry(.031, .05, .31, 8);
 const bollardLens = new THREE.CylinderGeometry(.050, .050, .072, 8);
 const bollardCap = new THREE.CylinderGeometry(.059, .054, .024, 8);
@@ -1786,8 +1869,19 @@ for (const { curve, halfWidth } of pedestrianRoutes) {
   }
 }
 for (const x of [-2.78, -.86, .86, 2.78]) placeBollard(forecourtPoint(assemblyBuilding, x, 4.21));
+for (const t of [.06, .21, .45, .60, .76, .94]) {
+  const point = coastalWalkway.getPointAt(t);
+  const tangent = coastalWalkway.getTangentAt(t);
+  placeBollard(point.addScaledVector(new THREE.Vector2(tangent.y, -tangent.x), .81));
+}
+for (const t of [.28, .61, .85]) {
+  const point = plazaToCoast.getPointAt(t);
+  const tangent = plazaToCoast.getTangentAt(t);
+  placeBollard(point.addScaledVector(new THREE.Vector2(tangent.y, -tangent.x), .69));
+}
 islandStage.add(promenade);
-const walkwayClearance = pedestrianRoutes.flatMap(({ curve }) => curve.getSpacedPoints(24));
+const walkwayClearance = [...pedestrianRoutes.map(({ curve }) => curve), coastalWalkway, plazaToCoast]
+  .flatMap(curve => curve.getSpacedPoints(Math.max(16, Math.ceil(curve.getLength() * 4))));
 function clearOfFootpaths(x, z, radius) {
   return !walkwayClearance.some(point => Math.hypot(point.x - x, point.y - z) < .53 + radius)
     && !bridges.some(bridge => Math.abs(x - bridge.x) < bridge.width / 2 + radius
