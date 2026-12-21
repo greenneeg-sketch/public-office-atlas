@@ -125,7 +125,7 @@ export function createOcean(scene, horizon, clock) {
     fragmentShader: `${waterShading}
       varying vec2 waterUv;
       void main() {
-        float reach = abs(worldPosition.x);
+        float reach = abs(waterUv.x * 58.0 - 29.0);
         float mixIntoSea = smoothstep(19.0, 26.4, reach);
         float edge = smoothstep(0.0, .17, waterUv.y) * (1.0 - smoothstep(.83, 1.0, waterUv.y));
         vec3 sea = waterColor();

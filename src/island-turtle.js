@@ -109,7 +109,7 @@ function shellBand(parent, shoreline, rings, material) {
   meshFromGrid(parent, points, uv, indices, material, stride);
 }
 
-export function createIslandTurtle(island, scene, shoreline, seaLevel) {
+export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
   const shellLength = Math.max(...shoreline.map(point => point.y)) - Math.min(...shoreline.map(point => point.y));
   const shellWidth = Math.max(...shoreline.map(point => point.x)) - Math.min(...shoreline.map(point => point.x));
   const headScale = shellLength * .19 / 3.6;
@@ -120,7 +120,7 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
   body.name = 'island-turtle';
   const water = new THREE.Group();
   island.add(shell);
-  scene.add(body, water);
+  voyage.add(body, water);
 
   const plates = patternedMaterial({
     columns: 22, rows: 2, seam: '#b6a27b', shell: true,
@@ -223,15 +223,27 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
       return { mesh, index, size };
     }));
 
+  const headPickables = [];
+  head.traverse(mesh => { if (mesh.isMesh) headPickables.push(mesh); });
+  const headTouchArea = new THREE.Mesh(new THREE.SphereGeometry(1.65, 16, 10),
+    new THREE.MeshBasicMaterial({ visible: false }));
+  headTouchArea.position.set(0, .14, .67);
+  headTouchArea.scale.set(1.04, .82, 1.34);
+  head.add(headTouchArea);
+  headPickables.push(headTouchArea);
+
   let nextAt = 30, started = null, hiding = null, emergence = 0, firstPending = true;
-  let lastTime = null;
+  let lastTime = null, swimming = null, returning = null;
+  const turnToward = (from, to) => THREE.MathUtils.euclideanModulo(to - from + Math.PI, Math.PI * 2) - Math.PI;
   function rest(time, retryFirst = false) {
+    voyage.position.set(0, 0, 0);
+    voyage.rotation.y = 0;
     island.position.y = 0;
+    island.rotation.set(0, 0, 0);
     body.visible = shell.visible = water.visible = false;
-    started = hiding = null;
+    started = hiding = swimming = returning = null;
     emergence = 0;
     if (retryFirst) {
-      // 첫 등장 직후 조직도 등으로 바로 숨으면 오래 기다리지 않게 다시 예약한다.
       nextAt = time + 18;
     } else {
       firstPending = false;
@@ -240,67 +252,121 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
   }
   body.visible = shell.visible = water.visible = false;
 
+  function canControl() {
+    return body.visible && !hiding && !swimming && !returning
+      && emergence > .57 && lastTime - started < 11.65;
+  }
+
+  function updateSwimming(dt) {
+    const { dx, dz } = swimming;
+    const norm = Math.hypot(dx, dz) || 1;
+    swimming.vx = THREE.MathUtils.damp(swimming.vx, dx * 4.9 / norm, 2.0, dt);
+    swimming.vz = THREE.MathUtils.damp(swimming.vz, dz * 4.9 / norm, 2.0, dt);
+    const position = voyage.position;
+    position.x += swimming.vx * dt;
+    position.z += swimming.vz * dt;
+    const limit = Math.max(1, Math.hypot(position.x, position.z) / 23);
+    position.x /= limit;
+    position.z /= limit;
+    swimming.turn = dx || dz ? turnToward(voyage.rotation.y, Math.atan2(dx, dz)) : 0;
+    voyage.rotation.y += swimming.turn * (1 - Math.exp(-1.7 * dt));
+    swimming.pace = Math.min(1, Math.hypot(swimming.vx, swimming.vz) / 4.9);
+  }
+
   return {
     get active() { return started !== null; },
+    get operating() { return swimming !== null || returning !== null; },
     get framing() { return emergence; },
     get dueAt() { return nextAt; },
     get firstPending() { return firstPending && started === null; },
-    cancel(time) {
-      if (started !== null) rest(time, firstPending);
+    headPickables, canControl,
+    beginControl() {
+      if (!canControl()) return false;
+      swimming = { dx: 0, dz: 0, vx: 0, vz: 0, pace: 0, turn: 0 };
+      return true;
     },
-    update(time, canStart, shouldHide, urgentHide = false) {
-      // 탭이 숨겨져 프레임이 멈췄다 돌아오면 그 공백만큼 시계를 밀어
-      // 돌아오자마자 이벤트가 끝나 버리지 않게 한다.
+    steer(dx, dz) {
+      if (swimming) { swimming.dx = dx; swimming.dz = dz; }
+    },
+    returnHome(time) {
+      if (!swimming) return;
+      const { x, z } = voyage.position;
+      const yaw = voyage.rotation.y;
+      const distance = Math.hypot(x, z);
+      const homeHeading = distance > .85 ? Math.atan2(-x, -z) : 0;
+      returning = { time, x, z, yaw, lift: emergence, homeHeading, duration: Math.max(4.4, distance / 4.5 + 2.2) };
+      swimming = null;
+    },
+    cancel(time) {
+      if (started !== null) rest(time, firstPending && !swimming && !returning);
+    },
+    update(time, canStart, urgentHide, steady = false) {
+      const dt = THREE.MathUtils.clamp(time - (lastTime ?? time), 0, .05);
       if (lastTime !== null && time - lastTime > 1 && started !== null) {
         const gap = time - lastTime;
         started += gap;
         if (hiding) hiding.time += gap;
+        if (returning) returning.time += gap;
       }
       lastTime = time;
       if (started === null && canStart && time >= nextAt) started = time;
       if (started === null) return;
-      // 한 번 시작하면 터치·카메라 이동·확대·다른 이벤트로는 절대
-      // 중단하지 않는다. 예전에는 일시 중단 시 시계를 멈췄다가 15초가
-      // 지나면 숨겼는데, 모바일에서 화면을 만지거나 확대하면 거북이가
-      // 사라진 것처럼 보였다. 조직도 패널을 연 경우(urgentHide)만
-      // 빠르게 숨기고, 다 떠오르기 전이었으면 곧 다시 예약한다.
-      if (urgentHide && hiding === null) {
-        hiding = { time, lift: emergence, elapsed: time - started };
-      }
       const elapsed = time - started;
-      if (elapsed >= 15 || (hiding && time - hiding.time >= .65)) {
-        rest(time, Boolean(hiding) && firstPending && hiding.elapsed < 11.20);
-        return;
+      let pace = 0, steer = 0, rippleFade = 1;
+      if (swimming) {
+        updateSwimming(dt);
+        emergence = THREE.MathUtils.damp(emergence, 1, 3.5, dt);
+        pace = swimming.pace;
+        steer = swimming.turn;
+      } else if (returning) {
+        const { x, z, yaw, lift, homeHeading, duration } = returning;
+        const u = THREE.MathUtils.clamp((time - returning.time) / duration, 0, 1);
+        const travel = smooth(u, .05, .85);
+        voyage.position.set(x * (1 - travel), 0, z * (1 - travel));
+        const bearing = yaw + turnToward(yaw, homeHeading) * smooth(u, 0, .46);
+        voyage.rotation.y = bearing + turnToward(bearing, 0) * smooth(u, .55, .93);
+        emergence = THREE.MathUtils.lerp(lift, 1, smooth(u, 0, .27)) * (1 - smooth(u, .87, 1));
+        pace = smooth(u, 0, .25) * (1 - smooth(u, .68, .92));
+        rippleFade = 1 - smooth(u, .83, 1);
+        if (u >= 1) { rest(time); return; }
+      } else {
+        if (urgentHide && hiding === null) hiding = { time, lift: emergence, elapsed };
+        if (elapsed >= 15 || (hiding && time - hiding.time >= .65)) {
+          rest(time, Boolean(hiding) && firstPending && hiding.elapsed < 11.20);
+          return;
+        }
+        const surfaced = smooth(elapsed, .30, 3.40) * (1 - smooth(elapsed, 11.20, 14.50));
+        emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
+        rippleFade = 1 - smooth(elapsed, 12.2, 15);
       }
-      const surfaced = smooth(elapsed, .30, 3.40) * (1 - smooth(elapsed, 11.20, 14.50));
-      emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
-      island.position.y = emergence * (shellLift + .06 * Math.sin(elapsed * 2));
+      const motion = steady ? 0 : elapsed;
+      island.position.y = emergence * (shellLift + .06 * Math.sin(motion * 2));
+      island.rotation.x = Math.sin(motion * 2.0) * emergence * pace * .008;
+      island.rotation.z = Math.sin(motion * 1.6) * emergence * pace * .012;
       body.visible = shell.visible = emergence > .01;
-      // 머리는 등껍질 테두리에서 한눈에 떨어져 보이게 목을 길게 뺀다.
-      // 다 떠올랐을 때 머리 중심이 테두리보다 약 8단위 밖에 있고,
-      // 목 뿌리는 여전히 등껍질 아래에 숨어 자연스럽게 이어진다.
       head.position.set(shellWidth * (.05 + emergence * .085), seaLevel - 2.95 + emergence * 6.90,
         shellLength * (.660 + emergence * .050));
-      head.rotation.set(.06 - emergence * .14 + Math.sin(elapsed * 1.05) * .022 * emergence,
-        .70 + .095 * Math.sin(elapsed * .82), -.06 + Math.sin(elapsed * .63) * .03 * emergence);
-      const blink = 1 - .91 * (smooth(elapsed, 6.85, 7.03) - smooth(elapsed, 7.08, 7.29));
+      head.rotation.set(.06 - emergence * .14 + Math.sin(motion * 1.05) * .022 * emergence,
+        .70 + .095 * Math.sin(motion * .82) + .17 * THREE.MathUtils.clamp(steer, -1.4, 1.4),
+        -.06 + Math.sin(motion * .63) * .03 * emergence);
+      const blinkPhase = motion % 9.8;
+      const blink = 1 - .91 * (smooth(blinkPhase, 6.85, 7.03) - smooth(blinkPhase, 7.08, 7.29));
       for (const eye of eyes) eye.scale.y = blink;
       for (const [index, { pivot, side, front }] of flippers.entries()) {
         pivot.position.y = seaLevel - 2.65 + emergence * (front ? 5.26 : 3.60);
-        // 앞발은 크게 젓고 뒷발은 반 박자 늦게 따라온다. 젓는 구간은
-        // 빠르게, 돌아오는 구간은 느리게 shaped stroke.
-        const stroke = Math.sin(elapsed * 1.45 + index * 1.7 + (front ? 0 : 1.1));
+        const stroke = Math.sin(motion * 1.65 + index * 1.7 + (front ? 0 : 1.1));
         const shaped = Math.sign(stroke) * Math.pow(Math.abs(stroke), .72);
-        pivot.rotation.z = side * emergence * (-.04 + (front ? .062 : .04) * shaped);
-        pivot.rotation.y = side * emergence * (.09 + .07 * Math.sin(elapsed * 1.16 + index * 1.7));
-        pivot.rotation.x = emergence * (front ? .05 : .03) * Math.cos(elapsed * 1.45 + index * 1.7);
+        const paddle = 1 + .95 * pace;
+        pivot.rotation.z = side * emergence * (-.04 + (front ? .062 : .04) * shaped * paddle);
+        pivot.rotation.y = side * emergence * (.09 + .07 * paddle * Math.sin(motion * 1.16 + index * 1.7));
+        pivot.rotation.x = emergence * (front ? .05 : .03) * paddle * Math.cos(motion * 1.45 + index * 1.7);
       }
       water.visible = !hiding;
       for (const { mesh, index, size } of ripples) {
-        const phase = (elapsed * .42 + index * .33) % 1;
+        const phase = (motion * .42 + index * .33) % 1;
         const spread = (.90 + phase * 4.65) * size;
         mesh.scale.set(spread, spread * .73, 1);
-        mesh.material.opacity = .50 * Math.sin(Math.PI * phase) * smooth(elapsed, 0, .9) * (1 - smooth(elapsed, 12.2, 15));
+        mesh.material.opacity = (.50 + .15 * pace) * Math.sin(Math.PI * phase) * smooth(elapsed, 0, .9) * rippleFade;
       }
     }
   };

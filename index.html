@@ -278,8 +278,8 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=han-estuary';
-import { createIslandTurtle } from './src/island-turtle.js?v=event-polish-1221';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=swimming-shore';
+import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
@@ -365,8 +365,12 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
 const scene = new THREE.Scene();
+const islandVoyage = new THREE.Group();
+islandVoyage.name = 'island-voyage';
 const islandStage = new THREE.Group();
-scene.add(islandStage);
+islandStage.name = 'island-stage';
+islandVoyage.add(islandStage);
+scene.add(islandVoyage);
 const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 14),
   new THREE.ShaderMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false,
     uniforms: { top: { value: new THREE.Color(0x69b0dc) }, bottom: { value: new THREE.Color(0xb7dbe4) },
@@ -1640,7 +1644,7 @@ for (const x of [-10, -5, 0, 5, 10]) {
   lamp.position.set(x * 1.7, 0, 3.3); islandStage.add(lamp);
 }
 const island = createIsland(islandStage,
-  new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), scene);
+  new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), islandVoyage);
 const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock);
 // 한강
 const riverShape = new THREE.Shape();
@@ -2284,7 +2288,8 @@ addEventListener('pointerup', e => {
   const character = canControlKaiju() ? { meshes: kaijuPickables, start: startKaijuControl }
     : canControlRobot(t) ? { meshes: robotPickables, start: startRobotControl }
     : blueDragon.canControl() ? { meshes: blueDragon.pickables, start: startDragonControl }
-    : canControlUfo() ? { meshes: ufoPickables, start: startUfoControl } : null;
+    : canControlUfo() ? { meshes: ufoPickables, start: startUfoControl }
+    : islandTurtle.canControl() ? { meshes: islandTurtle.headPickables, start: startTurtleControl } : null;
   if (character) {
     const model = ray.intersectObjects(character.meshes)[0];
     const building = hits.find(({ object }) => object.material.visible !== false && object.userData.building.group.visible);
@@ -2737,7 +2742,7 @@ const characterActionLabel = characterActionButton.querySelector('span');
 const characterJumpLabel = characterJumpButton.querySelector('span');
 const characterStopButton = document.querySelector('#character-stop');
 const characterRiseButton = document.querySelector('#character-rise');
-const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO' };
+const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이' };
 function beginCharacterControl(kind) {
   if (characterView || panel.classList.contains('open') || updateDialog?.open) return false;
   characterView = { kind, target: (fly?.toT ?? controls.target).clone(), position: (fly?.toP ?? camera.position).clone() };
@@ -2745,13 +2750,14 @@ function beginCharacterControl(kind) {
   controls.enabled = false;
   characterControls.hidden = false;
   characterControls.setAttribute('aria-label', characterNames[kind] + ' 조종');
-  characterJumpButton.hidden = kind === 'robot';
+  characterJumpButton.hidden = kind === 'robot' || kind === 'turtle';
+  characterActionButton.hidden = kind === 'turtle';
   characterRiseButton.hidden = kind !== 'ufo';
   characterJumpButton.querySelector('kbd').hidden = kind !== 'ufo';
   characterJumpLabel.textContent = kind === 'dragon' || kind === 'ufo' ? '하강' : '점프';
-  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승', ufo: '빔 켜기' }[kind];
+  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승', ufo: '빔 켜기', turtle: '' }[kind];
   characterActionButton.removeAttribute('aria-pressed');
-  characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀' }[kind] ?? '조종 종료';
+  characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀', turtle: '원래 자리로' }[kind] ?? '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
   document.body.classList.add('character-controlling');
   renderer.domElement.focus({ preventScroll: true });
@@ -2769,7 +2775,7 @@ function restoreCharacterView() {
   controls.update();
   if (focusInControls) renderer.domElement.focus({ preventScroll: true });
 }
-function stopCharacter(time) {
+function stopCharacter(time, followReturn = true) {
   if (characterView?.kind === 'kaiju') finishKaiju(time);
   else if (characterView?.kind === 'robot') finishRobot(time);
   else if (characterView?.kind === 'dragon') {
@@ -2778,6 +2784,15 @@ function stopCharacter(time) {
   } else if (characterView?.kind === 'ufo') {
     sendUfoAway(time);
     restoreCharacterView();
+  } else if (characterView?.kind === 'turtle') {
+    islandTurtle.returnHome(time);
+    if (followReturn) {
+      clearCharacterInput();
+      characterControls.hidden = true;
+      renderer.domElement.focus({ preventScroll: true });
+    } else {
+      restoreCharacterView();
+    }
   }
 }
 function startKaijuControl(time) {
@@ -2786,7 +2801,7 @@ function startKaijuControl(time) {
     ground: Math.max(-.9, kaiju.position.y), jumpAt: null, breathAt: -Infinity };
 }
 function characterAction(action) {
-  if (!characterView) return;
+  if (!characterView || characterView.kind === 'turtle') return;
   const time = clock.getElapsedTime();
   if (characterView.kind === 'robot') {
     robotEvent.boosting = !robotEvent.boosting;
@@ -3493,7 +3508,26 @@ function updateDragonControl(time) {
   camera.position.copy(controls.target).add(dragonCameraOffset);
 }
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
-const islandTurtle = createIslandTurtle(islandStage, scene, shoreline, seaLevel);
+const islandTurtle = createIslandTurtle(islandStage, islandVoyage, shoreline, seaLevel);
+const turtleCameraOffset = new THREE.Vector3();
+function startTurtleControl() {
+  if (!islandTurtle.canControl() || !beginCharacterControl('turtle')) return;
+  turtleCameraOffset.copy(characterView.position).sub(characterView.target);
+  turtleCameraOffset.y = 0;
+  if (turtleCameraOffset.lengthSq() < .01) turtleCameraOffset.z = 1;
+  turtleCameraOffset.setLength(homeDistance() * Math.sin(homePolar()));
+  turtleCameraOffset.y = homeDistance() * Math.cos(homePolar());
+  islandTurtle.beginControl();
+}
+function steerTurtle() {
+  const directions = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
+  islandTurtle.steer(Number(directions.has('right')) - Number(directions.has('left')),
+    Number(directions.has('down')) - Number(directions.has('up')));
+}
+function followTurtle() {
+  controls.target.copy(homeTarget).add(islandVoyage.position);
+  camera.position.copy(controls.target).add(turtleCameraOffset);
+}
 const updateMapEnvironment = createMapEnvironment({
   scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer
 });
@@ -3528,20 +3562,16 @@ const clock = new THREE.Clock();
   const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;
   if (!updateDialog?.isConnected) updateDialog = document.querySelector('.atlas-update-dialog');
   const panelOpen = panel.classList.contains('open') || Boolean(updateDialog?.open);
-  if (panelOpen) stopCharacter(t);
-  const interrupted = document.hidden || reducedMotion.matches || downAt !== null || panelOpen;
-  const wideView = !fly && camera.position.z > 13 && controls.target.distanceToSquared(homeTarget) < 38
-    && camera.position.distanceTo(controls.target) > homeDistance() * .78;
-  // 거북이 첫 등장 15초 전부터 예약 구간: 넓은 화면을 보고 있으면 다른 이벤트가
-  // 새로 시작하지 못하게 해 30초에 거북이가 나올 수 있게 한다. 패널을 열거나
-  // 조작하면 예약이 풀리고, 돌아오면 다음 빈틈에 거북이가 먼저 등장한다.
+  if (panelOpen) stopCharacter(t, false);
   turtleReserved = islandTurtle.firstPending && !panelOpen && !document.hidden
     && !reducedMotion.matches && t >= islandTurtle.dueAt - 15;
-  // 거북이는 화면을 확대·이동한 상태에서도 30초에 시작하고, 한 번
-  // 시작하면 터치·카메라 이동으로 중단되지 않는다. 조직도를 연
-  // 경우에만 빠르게 숨긴다.
+  if (characterView?.kind === 'turtle') steerTurtle();
   islandTurtle.update(t, quiet && !panelOpen && !document.hidden && !reducedMotion.matches,
-    false, panelOpen);
+    panelOpen, reducedMotion.matches);
+  if (characterView?.kind === 'turtle') {
+    if (islandTurtle.operating) followTurtle();
+    else restoreCharacterView();
+  }
   const turtleZoom = 1 - islandTurtle.framing * (camera.aspect < .75 ? .45 : .40);
   if (camera.zoom !== turtleZoom) {
     camera.zoom = turtleZoom;
@@ -3578,7 +3608,8 @@ const clock = new THREE.Clock();
   const prompt = canControlKaiju() ? '괴수를 누르면 조종할 수 있어요 · '
     : canControlRobot(t) ? '로봇을 누르면 조종할 수 있어요 · '
     : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · '
-    : canControlUfo() ? 'UFO를 누르면 조종할 수 있어요 · ' : '';
+    : canControlUfo() ? 'UFO를 누르면 조종할 수 있어요 · '
+    : islandTurtle.canControl() ? '거북이 머리를 누르면 조종할 수 있어요 · ' : '';
   if (characterPrompt.textContent !== prompt) {
     characterPrompt.textContent = prompt;
     characterPrompt.hidden = !prompt;
@@ -3589,7 +3620,7 @@ const clock = new THREE.Clock();
   visibleLabels.length = 0;
   for (const label of labels) {
     const { el, b } = label;
-    const v = labelVector.set(b.x, (b.labelHeight ?? 4.6) + islandStage.position.y, b.z).project(camera);
+    const v = labelVector.set(b.x, b.labelHeight ?? 4.6, b.z).applyMatrix4(islandStage.matrixWorld).project(camera);
     const hidden = Boolean(characterView) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
     if (hidden !== el.hidden) el.hidden = hidden;
     if (hidden) continue;
@@ -3763,7 +3794,7 @@ for (const b of BUILDINGS) {
   b.button = btn; buttonsEl.append(btn);
 }
 function openPanel() {
-  stopCharacter(clock.getElapsedTime());
+  stopCharacter(clock.getElapsedTime(), false);
   panel.classList.add('open');
   panel.scrollTop = 0;
 }
