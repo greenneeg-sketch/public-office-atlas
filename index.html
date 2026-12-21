@@ -240,6 +240,7 @@ import { createMapEnvironment } from './src/map-environment.js?v=police-signs';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
 import { createIslandTurtle } from './src/island-turtle.js?v=turtle-head-gap-2';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
+import { plasterWallDataUri } from './src/polyhaven-texture.js?v=polyhaven-plaster';
 
 const BUILDINGS = [
   { id: 'bluehouse', name: '청와대', sub: '행정부', x: -8.5, z: -6.5, labelHeight: 5.05, query: '대통령', org: '행정부',
@@ -432,15 +433,36 @@ const tileTexture = (base, dark, light) => canvasTexture((x, w, h) => {
   x.fillStyle = 'rgba(0,0,0,.28)';
   for (let y = 0; y < h; y += 32) x.fillRect(0, y, w, 3);
 }, 256, 256, 6, 3);
-const stoneTexture = (base, line) => canvasTexture((x, w, h) => {
-  x.fillStyle = base; x.fillRect(0, 0, w, h);
-  x.strokeStyle = line; x.lineWidth = 2;
-  for (let y = 0; y <= h; y += 42) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
-  for (let r = 0; r < h / 42; r++)
-    for (let cx = (r % 2) * 42; cx < w; cx += 84) {
-      x.beginPath(); x.moveTo(cx, r * 42); x.lineTo(cx, r * 42 + 42); x.stroke();
-    }
-}, 256, 256, 3, 2);
+const stoneTexture = (base, line) => {
+  const drawJoints = (x, w, h) => {
+    x.strokeStyle = line; x.lineWidth = 2;
+    for (let y = 0; y <= h; y += 42) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
+    for (let r = 0; r < h / 42; r++)
+      for (let cx = (r % 2) * 42; cx < w; cx += 84) {
+        x.beginPath(); x.moveTo(cx, r * 42); x.lineTo(cx, r * 42 + 42); x.stroke();
+      }
+  };
+  let ctx = null;
+  const texture = canvasTexture((x, w, h) => {
+    ctx = x;
+    x.fillStyle = base; x.fillRect(0, 0, w, h);
+    drawJoints(x, w, h);
+  }, 256, 256, 3, 2);
+  // Poly Haven CC0 회벽 질감을 석재 줄눈 위에 얇게 입혀 평면감을 줄인다.
+  const img = new Image();
+  img.onload = () => {
+    if (!ctx) return;
+    ctx.save();
+    ctx.globalAlpha = .55;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(img, 0, 0, 256, 256);
+    ctx.restore();
+    drawJoints(ctx, 256, 256);
+    texture.needsUpdate = true;
+  };
+  img.src = plasterWallDataUri;
+  return texture;
+};
 const texBlueTile = canvasTexture((ctx, w, h) => {
   const pitch = w / 5, course = h / 4;
   ctx.fillStyle = '#275677'; ctx.fillRect(0, 0, w, h);

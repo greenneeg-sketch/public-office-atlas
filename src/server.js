@@ -23,6 +23,7 @@ const staticFiles = new Map([
   ['/src/map-island.js', { path: './map-island.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/island-turtle.js', { path: './island-turtle.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-flags.js', { path: './map-flags.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/polyhaven-texture.js', { path: './polyhaven-texture.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/seoul-weather.js', { path: './seoul-weather.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/rooftop-duel.js', { path: './rooftop-duel.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],
