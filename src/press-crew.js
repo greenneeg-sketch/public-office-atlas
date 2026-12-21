@@ -193,6 +193,12 @@ function travelDistance(phase, depart, length) {
   return length * (progress - ramp / 2) / (1 - ramp);
 }
 
+const pressLines = [
+  [[0, '국회 앞입니다.'], [1, '촬영 준비됐어요.']],
+  [[0, '현장 연결합니다.'], [2, '내용 확인했어요.']],
+  [[0, '질문 있습니다.'], [1, '카메라 돌릴게요.']]
+];
+
 function makeBriefing(stage, { doorway, speakerPoint }, plaza) {
   const speaker = makeReporter({ color: 0x363e54, skin: 0xcf9f82, hair: 0x332b29, speaker: true });
   const subject = speaker.person.position;
@@ -217,6 +223,8 @@ function makeBriefing(stage, { doorway, speakerPoint }, plaza) {
       speaker.legs[0].rotation.x = step;
       speaker.legs[1].rotation.x = -step;
       speaker.arms[1].rotation.x = Math.sin(phase * 4.9) * .22 * entry - .34 * entry;
+      speaker.arms[1].rotation.z = .26 * entry;
+      speaker.head.rotation.y = .18 * Math.sin(phase * 1.8) * entry;
     }
     for (const rig of cameras) {
       const raised = smoothstep(phase, 3.05, 4) * (1 - smoothstep(phase, 11.3, 12.15));
@@ -228,7 +236,7 @@ function makeBriefing(stage, { doorway, speakerPoint }, plaza) {
   };
 }
 
-export function createPressRotation(stage, { stops, paths, doorway, speakerPoint }) {
+export function createPressRotation(stage, { stops, paths, doorway, speakerPoint, speech }) {
   const routes = paths.map((path, index) =>
     makeRoute(path, stops[index].positions[0], stops[(index + 1) % stops.length].positions[0]));
   const departures = routes.map(route => Math.max(12.6, shiftLength - route.length / 1.48));
@@ -252,6 +260,7 @@ export function createPressRotation(stage, { stops, paths, doorway, speakerPoint
     const dt = Math.min(.05, Math.max(0, time - (last ?? time)));
     last = time;
     const elapsed = running && !steady ? dt : 0;
+    if (!running || steady) speech.position = null;
     if (initialized && !elapsed) return;
 
     for (const team of teams) {
@@ -278,6 +287,13 @@ export function createPressRotation(stage, { stops, paths, doorway, speakerPoint
     tripod.scale.y = .36 + .64 * setup;
     vanAge += elapsed;
     updateVan(vanAge);
+    const speechSlot = Math.floor(vanAge / 3.5);
+    const speechStop = speechSlot % stops.length;
+    const speechTime = vanAge % 3.5;
+    const opacity = smoothstep(speechTime, .15, .40) * (1 - smoothstep(speechTime, 2.62, 2.90));
+    const presenterSpeaking = subject && blue.phase >= 5.6 && blue.phase < 8.5;
+    const [speakerIndex, words] = pressLines[speechStop][Math.floor(speechSlot / stops.length) % 2];
+    let speechPosition = presenterSpeaking ? subject : null;
 
     for (const { members, stop, phase, stint, startStop } of teams) {
       const route = routes[stop], depart = departures[stop];
@@ -302,20 +318,41 @@ export function createPressRotation(stage, { stops, paths, doorway, speakerPoint
           destination.x - next.positions[0].x, spread);
         const z = sample.z + lerp((position.y - local.positions[0].y) * (1 - gather) - ahead.x * side * gather,
           destination.y - next.positions[0].y, spread);
-        person.position.set(x, sample.y + Math.abs(swing) * .021, z);
+        const working = !walking && !steady ? record : 0;
+        const activeSpeaker = !presenterSpeaking && stop === speechStop && i === speakerIndex && opacity > 0
+          && phase > .4 && phase < depart - 1.15;
+        const beat = phase * 2.25 + i * 2.11;
+        const glance = Math.sin(beat * .55) * working;
+        const gesture = Math.max(0, Math.sin(beat * 1.35)) ** 2 * working;
+        const emphasis = activeSpeaker ? opacity * (.55 + .45 * Math.sin(phase * 6.2)) : 0;
+        person.position.set(x + .055 * glance, sample.y + Math.abs(swing) * .021, z);
+        person.rotation.z = -.065 * glance;
+        if (activeSpeaker) speechPosition = person.position;
         const interview = stop === 2 && subject;
         const target = stop === 0 ? local.positions[i === 0 ? 1 : 0] : local.target;
         const reportYaw = Math.atan2((interview ? subject.x : target.x) - x, (interview ? subject.z : target.y) - z);
-        const direction = walking ? Math.atan2(ahead.x, ahead.z) : reportYaw;
+        const direction = walking ? Math.atan2(ahead.x, ahead.z) : reportYaw + .10 * glance;
         const turn = direction - person.rotation.y;
         person.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (initialized ? 1 - Math.exp(-9 * dt) : 1);
         legs[0].rotation.x = swing * .46;
         legs[1].rotation.x = -swing * .46;
-        arms[0].rotation.x = (camera ? -.76 * record : 0) - swing * .31;
-        arms[1].rotation.x = -(notebook ? 1.15 : camera ? .72 : 1.28) * record + swing * .36;
-        head.rotation.x = steady ? 0 : Math.sin(phase * 3.8 + i) * record * .08;
-        if (camera) equipment.rotation.y = interview || steady ? 0 : Math.sin(phase * 1.9) * record * .10;
+        arms[0].rotation.x = (camera ? -.76 * record : 0) - swing * .31
+          - (notebook ? .92 : .30) * gesture - .34 * emphasis;
+        arms[0].rotation.z = -(.21 * gesture + .27 * emphasis);
+        arms[1].rotation.x = -(notebook ? 1.15 : camera ? .72 : 1.28) * record + swing * .36
+          - (camera ? .09 : .31) * gesture;
+        arms[1].rotation.z = .12 * gesture + .17 * emphasis;
+        head.rotation.x = .16 * Math.sin(beat * 1.5) * working + (notebook ? .20 * gesture : 0);
+        head.rotation.y = .33 * glance;
+        if (camera) equipment.rotation.set(-.14 * gesture, interview ? 0 : .20 * glance, .055 * gesture);
       }
+    }
+    if (running && !steady) {
+      const briefingFade = presenterSpeaking
+        ? smoothstep(blue.phase, 5.6, 5.9) * (1 - smoothstep(blue.phase, 8.1, 8.5)) : 0;
+      speech.position = speechPosition;
+      speech.text = presenterSpeaking ? '브리핑을 시작합니다.' : words;
+      speech.opacity = presenterSpeaking ? briefingFade : opacity;
     }
     initialized = true;
   };

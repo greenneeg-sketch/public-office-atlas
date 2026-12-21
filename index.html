@@ -52,6 +52,17 @@
     transform: translate(var(--lx, 0px), var(--ly, 0px)) translate(-50%,-100%); background: #132e36; color: #fff;
     padding: 5px 12px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; pointer-events: auto;
     white-space: nowrap; box-shadow: 0 4px 14px rgba(19,46,54,.35); cursor: pointer; }
+  .press-speech {
+    position: absolute; top: 0; left: 0; width: 126px; height: 27px; padding: 0 6px;
+    transform: translate(var(--lx, 0px), var(--ly, 0px)) translate(-50%,-100%);
+    border-radius: 12px; background: #15333e; color: #f5fcff;
+    font-size: 12px; line-height: 27px; font-weight: 600; text-align: center;
+    pointer-events: none; white-space: nowrap; box-shadow: 0 2px 6px #0920254d;
+  }
+  .press-speech::after {
+    position: absolute; content: ''; left: 50%; top: 100%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: #15333e;
+  }
   .label small { display: block; font-weight: 500; font-size: 11px; color: #bfe3d8; text-align: center; }
   #hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 15;
     background: rgba(19,46,54,.78); color: #eaf5f0; font-size: 13px; margin: 0; padding: 8px 16px;
@@ -278,7 +289,7 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createPressRotation } from './src/press-crew.js?v=continuous-press-rotation';
+import { createPressRotation } from './src/press-crew.js?v=press-conversations';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=swimming-shore';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
@@ -1790,7 +1801,15 @@ const olympicNorthPressPath = new THREE.SplineCurve([
 function reverseWalkway(curve) {
   return new THREE.SplineCurve(curve.getSpacedPoints(40).reverse());
 }
+const pressSpeech = { position: null, text: '', opacity: 0 };
+const speechBubble = document.createElement('div');
+speechBubble.className = 'press-speech';
+speechBubble.setAttribute('aria-hidden', 'true');
+speechBubble.hidden = true;
+sceneEl.append(speechBubble);
+const speechLabel = { el: speechBubble, width: 126, height: 27 };
 const updatePressCrew = createPressRotation(islandStage, {
+  speech: pressSpeech,
   stops: pressStops,
   paths: [
     { sections: [southBankPressPath] },
@@ -3684,6 +3703,21 @@ const clock = new THREE.Clock();
   }
   // Place foreground labels first so farther buildings can use the rows above them.
   visibleLabels.sort((a, b) => b.anchorY - a.anchorY);
+  let showSpeech = false;
+  if (pressSpeech.position && pressSpeech.opacity > 0) {
+    const v = labelVector.copy(pressSpeech.position);
+    v.y += 1.07;
+    v.applyMatrix4(islandStage.matrixWorld).project(camera);
+    showSpeech = v.z >= -1 && v.z <= 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1;
+    if (showSpeech) {
+      speechLabel.anchorX = (v.x * .5 + .5) * sceneW;
+      speechLabel.anchorY = (-v.y * .5 + .5) * sceneH - 5;
+      if (speechBubble.textContent !== pressSpeech.text) speechBubble.textContent = pressSpeech.text;
+      speechBubble.style.opacity = pressSpeech.opacity;
+      visibleLabels.push(speechLabel);
+    }
+  }
+  speechBubble.hidden = !showSpeech;
   placeMapLabels(visibleLabels, sceneW, labelTop, labelBottom);
   for (const label of visibleLabels) {
     const x = Math.round(label.x * 2) / 2, y = Math.round(label.y * 2) / 2;
