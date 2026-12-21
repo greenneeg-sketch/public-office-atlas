@@ -237,7 +237,7 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
-import { createBlueDragon } from './src/blue-dragon.js?v=event-polish-1221';
+import { createBlueDragon } from './src/blue-dragon.js?v=ufo-dragon-1221';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
@@ -1862,9 +1862,11 @@ function startUfo(t) {
   const { x, z } = cabinetBuilding;
   ufoFlight = {
     start: t, phase: 'approach',
-    from: new THREE.Vector3(x - 8, 5.4, z - 3),
+    from: new THREE.Vector3(x - 24, 11.5, z - 11),
     hover: new THREE.Vector3(x, 6.1, z)
   };
+  ufo.position.copy(ufoFlight.from);
+  ufo.scale.setScalar(.3);
   ufo.visible = true;
 }
 let lastDebrisT = null;
@@ -1873,6 +1875,23 @@ function updateUfo(t) {
   lastDebrisT = t;
   for (let i = debris.length - 1; i >= 0; i--) {
     const d = debris[i], age = t - d.born, v = d.piece.userData.v;
+    if (d.piece.userData.absorb && ufo.visible) {
+      // 빔에 빨려 UFO 밑으로 소용돌이치며 올라간다
+      const target = new THREE.Vector3(ufo.position.x, ufo.position.y - .35, ufo.position.z);
+      const to = target.sub(d.piece.position);
+      const dist = to.length();
+      if (dist < .55 || age > 6) { removeDebris(i); continue; }
+      to.normalize();
+      const swirl = new THREE.Vector3(-to.z, 0, to.x).multiplyScalar(1.6);
+      v.addScaledVector(to, dt * (10 + age * 16));
+      v.addScaledVector(swirl, dt * 2.2);
+      v.multiplyScalar(Math.pow(.55, dt));
+      d.piece.position.addScaledVector(v, dt);
+      d.piece.rotation.x += d.piece.userData.spin * dt;
+      d.piece.rotation.z += d.piece.userData.spin * .8 * dt;
+      if (age > 3.4) d.piece.scale.setScalar(Math.max(.05, 1 - (age - 3.4) * .8));
+      continue;
+    }
     v.y -= 6.5 * dt;
     d.piece.position.addScaledVector(v, dt);
     d.piece.rotation.x += d.piece.userData.spin * dt;
@@ -1892,15 +1911,16 @@ function updateUfo(t) {
   const ease = k => 1 - Math.pow(1 - k, 3);
   const easeInOut = k => k * k * (3 - 2 * k);
   if (f.phase === 'approach') {
-    const k = Math.min(1, (t - f.start) / 5);
+    const k = Math.min(1, (t - f.start) / 6.5);
     ufo.position.lerpVectors(f.from, f.hover, easeInOut(k));
-    ufo.position.y += Math.sin(k * Math.PI * 3) * .22 * (1 - k);
+    ufo.position.y += Math.sin(k * Math.PI) * 1.1 + Math.sin(k * Math.PI * 3) * .18 * (1 - k);
+    ufo.scale.setScalar(.3 + easeInOut(k) * .89);   // 멀리서 작게 나타나 서서히 커진다
     ufo.rotation.z = Math.sin(Math.PI * k) * .16;   // 다가오며 기울었다 바로 선다
     ufo.rotation.x = Math.sin(Math.PI * k) * .07;
-    beam.scale.set(.35, .35, .35); beam.position.y = -.75; beam.material.opacity = .14;
-    if (k >= 1) { f.phase = 'beam'; f.start = t; }
+    beam.scale.set(.01, .01, .01); beam.position.y = -.3; beam.material.opacity = 0;
+    if (k >= 1) { f.phase = 'beam'; f.start = t; f.lastChip = 0; }
   } else if (f.phase === 'beam') {
-    const k = Math.min(1, (t - f.start) / 2.6);
+    const k = Math.min(1, (t - f.start) / 4.2);
     ufo.position.copy(f.hover);
     ufo.position.x += Math.sin(t * 2.3) * .05;
     ufo.position.y += Math.sin(t * 3.1) * .045;
@@ -1914,12 +1934,32 @@ function updateUfo(t) {
     const g = cabinetBuilding.group;
     if (g.visible) {
       g.position.x = cabinetBuilding.x + Math.sin(t * 34) * .055 * k * k;
-      g.scale.y = 1 - k * .25;
+      // 빔에 뜯기며 줄어들고 살짝 떠오른다
+      g.scale.set(1 - k * .38, 1 - k * .58, 1 - k * .38);
+      g.position.y += k * .4;
+      if (k > .25 && t - (f.lastChip ?? 0) > .14) {
+        f.lastChip = t;
+        spawnAbsorbDebris(cabinetBuilding.x, cabinetBuilding.z, t, 3);
+      }
     }
     if (k >= 1) {
       destroyCabinet(t);
-      f.phase = 'leave'; f.start = t;
+      f.phase = 'absorb'; f.start = t;
     }
+  } else if (f.phase === 'absorb') {
+    // 잔해가 다 빨려 올라갈 때까지 빔을 유지하며 머문다
+    const k = Math.min(1, (t - f.start) / 2.4);
+    ufo.position.copy(f.hover);
+    ufo.position.x += Math.sin(t * 2.3) * .05;
+    ufo.position.y += Math.sin(t * 3.1) * .045;
+    ufo.rotation.z = Math.sin(t * 1.7) * .035;
+    ufo.rotation.x = Math.cos(t * 1.3) * .025;
+    const pulse = 1 + Math.sin(t * 14) * .045;
+    const shrink = 1 - ease(Math.max(0, k - .55) / .45) * .85;
+    beam.scale.set(2.95 * pulse * shrink, 2.55, 2.95 * pulse * shrink);
+    beam.position.y = -.3 - beam.scale.y * 1.3;
+    beam.material.opacity = .48 * shrink + Math.sin(t * 14) * .035;
+    if (k >= 1) { f.phase = 'leave'; f.start = t; }
   } else {
     const k = Math.min(1, (t - f.start) / 4.5);
     ufo.position.lerpVectors(f.hover, new THREE.Vector3(26, 6.2, f.hover.z - 5), k * k * .7 + ease(k) * .3);
@@ -1928,7 +1968,7 @@ function updateUfo(t) {
     ufo.rotation.x = Math.sin(Math.PI * k) * .08;
     beam.scale.multiplyScalar(Math.pow(.06, dt));   // 프레임 속도와 무관하게 잦아든다
     beam.material.opacity *= Math.pow(.02, dt);
-    if (k >= 1) { ufoFlight = null; ufo.visible = false; nextUfoAt = t + 9 + Math.random() * 14; }
+    if (k >= 1) { ufoFlight = null; ufo.visible = false; ufo.scale.setScalar(1.19); nextUfoAt = t + 9 + Math.random() * 14; }
   }
   if (beamCore) {
     beamCore.scale.copy(beam.scale).multiplyScalar(.55);
@@ -2387,16 +2427,21 @@ function removeDebris(index) {
   piece.geometry.dispose();
   piece.material.dispose();
 }
-function burstDebris(x, z, time) {
-  for (let i = 0; i < 46; i++) {
-    const piece = box(.12 + Math.random() * .24, .1 + Math.random() * .22, .12 + Math.random() * .24,
-      [0xd8d2c2, 0x9fc6ba, 0x2a7d8c, 0xe9e2d2][i % 4], x, 1 + Math.random() * 2.6, z);
-    piece.userData.v = new THREE.Vector3((Math.random() - .5) * 3.6,
-      2.4 + Math.random() * 2.8, (Math.random() - .5) * 3.6);
+function spawnAbsorbDebris(x, z, time, count) {
+  for (let i = 0; i < count; i++) {
+    const piece = box(.12 + Math.random() * .26, .1 + Math.random() * .24, .12 + Math.random() * .26,
+      [0xb9b4a6, 0x8f8b80, 0x6e6a60, 0xd8d2c2, 0x3a4a52][i % 5],
+      x + (Math.random() - .5) * 3.4, .6 + Math.random() * 3.2, z + (Math.random() - .5) * 2.2);
+    piece.userData.v = new THREE.Vector3((Math.random() - .5) * 1.2,
+      .8 + Math.random() * 1.4, (Math.random() - .5) * 1.2);
     piece.userData.spin = (Math.random() - .5) * 9;
+    piece.userData.absorb = true;
     piece.castShadow = true; scene.add(piece);
     debris.push({ piece, born: time });
   }
+}
+function burstDebris(x, z, time) {
+  spawnAbsorbDebris(x, z, time, 52);
 }
 // 질감 텍스처 (비늘·금속 패널)
 function noiseTexture(base, fleck, n = 2600, size = 256) {
@@ -2643,9 +2688,9 @@ const clock = new THREE.Clock();
   }
   try { updateUfo(t); } catch (error) {
     console.error(error);
-    ufoFlight = null; ufo.visible = false; nextUfoAt = t + 16;
+    ufoFlight = null; ufo.visible = false; ufo.scale.setScalar(1.19); nextUfoAt = t + 16;
     cabinetBuilding.group.position.x = cabinetBuilding.x;
-    cabinetBuilding.group.scale.setScalar(1);
+    cabinetBuilding.group.scale.setScalar(1); cabinetBuilding.group.visible = true;
   }
   try { updateRobot(t); } catch (error) { console.error(error); finishRobot(t); }
   updateSmoke(t);

@@ -119,6 +119,55 @@ export function createBlueDragon(scene, building) {
   ].map(point => new THREE.Vector3(...point));
   const orbit = new THREE.CatmullRomCurve3(trail);
   orbit.arcLengthDivisions = 220;
+  // 청룡 등장 천둥 번개: 지그재그 번개 줄기 + 부드러운 섬광 (과도한 깜빡임 금지)
+  const boltMaterial = new THREE.MeshBasicMaterial({
+    color: 0xeaf4ff, transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const boltGlowMaterial = new THREE.MeshBasicMaterial({
+    color: 0x9fc8ff, transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  let bolt = null, boltGlow = null;
+  const flashLight = new THREE.PointLight(0xcfe6ff, 0, 60, 1.4);
+  flashLight.position.set(1.5, 11, -6);
+  root.add(flashLight);
+  const STRIKES = [0.12, 0.62, 3.1];   // 등장 직후 두 번, 한 바퀴 도는 중 한 번
+  let strikeIndex = 0, strikeAt = -10;
+  function makeBolt() {
+    for (const old of [bolt, boltGlow]) {
+      if (old) { old.removeFromParent(); old.geometry.dispose(); }
+    }
+    const topX = 1.5 + (Math.random() - .5) * 5;
+    const topZ = -9 + (Math.random() - .5) * 3;
+    const pts = [];
+    let x = topX, z = topZ;
+    for (let i = 0; i <= 7; i++) {
+      pts.push(new THREE.Vector3(x, 16.5 - i * 1.35, z));
+      x += (Math.random() - .5) * 1.15;
+      z += (Math.random() - .5) * .8;
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    bolt = new THREE.Mesh(new THREE.TubeGeometry(curve, 42, .045, 5, false), boltMaterial);
+    boltGlow = new THREE.Mesh(new THREE.TubeGeometry(curve, 42, .16, 5, false), boltGlowMaterial);
+    bolt.frustumCulled = boltGlow.frustumCulled = false;
+    root.add(boltGlow, bolt);
+  }
+  function updateLightning(elapsed) {
+    if (strikeIndex < STRIKES.length && elapsed >= STRIKES[strikeIndex]) {
+      strikeAt = elapsed;
+      strikeIndex++;
+      makeBolt();
+    }
+    const age = elapsed - strikeAt;
+    // 짧고 부드럽게: 빠르게 켜졌다 서서히 잦아든다 (스트로브 금지)
+    const flash = age < 0 || age > .55 ? 0
+      : Math.min(1, age / .05) * Math.pow(1 - age / .55, 1.6);
+    boltMaterial.opacity = flash * .9;
+    boltGlowMaterial.opacity = flash * .32;
+    flashLight.intensity = flash * 260;
+    if (bolt) bolt.visible = boltGlow.visible = flash > .01;
+  }
   const points = Array.from({ length: SECTION_COUNT }, () => new THREE.Vector3());
   const backwards = new THREE.Vector3();
   const right = new THREE.Vector3();
@@ -184,6 +233,8 @@ export function createBlueDragon(scene, building) {
   function play(time) {
     if (startedAt !== null) return;
     startedAt = time;
+    strikeIndex = 0;
+    strikeAt = -10;
     pose(0);
     root.visible = true;
   }
@@ -197,7 +248,10 @@ export function createBlueDragon(scene, building) {
       if (startedAt === null) return;
       const elapsed = time - startedAt;
       pose(Math.min(DURATION, elapsed));
+      updateLightning(elapsed);
       if (elapsed >= DURATION) {
+        boltMaterial.opacity = boltGlowMaterial.opacity = 0;
+        flashLight.intensity = 0;
         root.visible = false;
         pose(0);
         startedAt = null;
