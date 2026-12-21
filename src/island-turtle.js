@@ -211,7 +211,7 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
     flippers.push({ pivot, side, front });
   }
 
-  const ripples = [[shellWidth * .12, shellLength * .60, 1.42],
+  const ripples = [[shellWidth * .135, shellLength * .71, 1.42],
     [-shellWidth * .66, shellLength * .24, 1.38], [shellWidth * .66, shellLength * .24, 1.38]]
     .flatMap(([x, z, size]) => Array.from({ length: 2 }, (_, index) => {
       const mesh = new THREE.Mesh(new THREE.RingGeometry(.947, 1, 48), new THREE.MeshBasicMaterial({
@@ -276,8 +276,11 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
       emergence = hiding ? hiding.lift * (1 - smooth(time - hiding.time, 0, .65)) : surfaced;
       island.position.y = emergence * (shellLift + .06 * Math.sin(elapsed * 2));
       body.visible = shell.visible = emergence > .01;
-      head.position.set(shellWidth * (.05 + emergence * .085), seaLevel - 2.95 + emergence * 6.38,
-        shellLength * (.535 + emergence * .050));
+      // 머리는 등껍질 테두리에서 한눈에 떨어져 보이게 목을 길게 뺀다.
+      // 다 떠올랐을 때 머리 중심이 테두리보다 약 8단위 밖에 있고,
+      // 목 뿌리는 여전히 등껍질 아래에 숨어 자연스럽게 이어진다.
+      head.position.set(shellWidth * (.05 + emergence * .085), seaLevel - 2.95 + emergence * 6.90,
+        shellLength * (.660 + emergence * .050));
       head.rotation.set(.06 - emergence * .14, .70 + .095 * Math.sin(elapsed * .82), -.06);
       const blink = 1 - .91 * (smooth(elapsed, 6.85, 7.03) - smooth(elapsed, 7.08, 7.29));
       for (const eye of eyes) eye.scale.y = blink;
