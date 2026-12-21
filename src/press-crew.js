@@ -1,8 +1,8 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
-const face = new THREE.IcosahedronGeometry(1, 1);
 const paint = color => new THREE.MeshStandardMaterial({ color, roughness: .83 });
 const dark = paint(0x263743), gear = paint(0x22323b), shoes = paint(0x313737);
 const paper = paint(0xd4d4c4), lens = paint(0x7c9da4);
@@ -18,60 +18,148 @@ function piece(parent, geometry, material, position, scale) {
   return mesh;
 }
 
-function makeReporter({ color, skin, hair, camera, notebook, speaker = false, woman = false }) {
+const rounded = new THREE.SphereGeometry(1, 12, 8);
+const sleeve = new THREE.CapsuleGeometry(1, 1, 4, 10);
+const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .83 });
+const browColor = paint(0x342822);
+const microphoneFlag = paint(0x337e93);
+const highlight = paint(0xf0efe5);
+const recordingLight = paint(0xea5047);
+
+function bakeParts(parent) {
+  const parts = parent.children.filter(child => child.isMesh);
+  if (parts.length < 2) return;
+  const shapes = parts.map(part => {
+    part.updateMatrix();
+    const geometry = part.geometry.clone();
+    geometry.applyMatrix4(part.matrix);
+    const colors = new Float32Array(geometry.attributes.position.count * 3);
+    for (let i = 0; i < colors.length; i += 3) part.material.color.toArray(colors, i);
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    return geometry;
+  });
+  const geometry = mergeGeometries(shapes);
+  for (const shape of shapes) shape.dispose();
+  parent.remove(...parts);
+  parent.add(new THREE.Mesh(geometry, cloth));
+}
+
+function makeFace(head, skinTone, hairColor, style) {
+  const cheek = paint(skinTone.color.clone().multiplyScalar(.94));
+  const lip = paint(skinTone.color.clone().lerp(new THREE.Color(0x723f38), .43));
+  const faceWidth = style === 'cropped' ? .086 : .096;
+  piece(head, rounded, skinTone, [0, .004, 0], [faceWidth, .105, .091]);
+  piece(head, rounded, skinTone, [0, -.043, .013], [.071, .062, .069]);
+  piece(head, rounded, skinTone, [0, -.014, .092], [.016, .024, .020]);
+  piece(head, rounded, lip, [0, -.045, .078], [.028, .006, .007]);
+  for (const side of [-1, 1]) {
+    piece(head, rounded, cheek, [side * .087, -.008, -.002], [.020, .031, .018]);
+    piece(head, rounded, highlight, [side * .034, .011, .084], [.016, .008, .005]);
+    piece(head, rounded, browColor, [side * .032, .011, .088], [.008, .008, .004]);
+    const eyebrow = piece(head, rounded, hairColor, [side * .036, .030, .083], [.022, .005, .005]);
+    eyebrow.rotation.z = side * -.12;
+  }
+
+  const long = style === 'bob';
+  const cropped = style === 'cropped';
+  piece(head, rounded, hairColor, [0, .066, -.020],
+    [faceWidth + .010, cropped ? .047 : .059, .092]);
+  piece(head, rounded, hairColor, [0, long ? -.060 : .022, -.059],
+    [faceWidth + .01, long ? .131 : .079, .050]);
+  for (const side of [-1, 1]) {
+    const lock = piece(head, rounded, hairColor, [side * (faceWidth - .005), long ? -.055 : .033, -.010],
+      [long ? .037 : .021, long ? .119 : .053, long ? .068 : .050]);
+    lock.rotation.z = side * (long ? -.13 : .08);
+  }
+  if (!cropped) {
+    const part = style === 'part-left' ? -1 : 1;
+    const fringe = piece(head, rounded, hairColor, [part * .021, .073, .050], [.078, .031, .053]);
+    fringe.rotation.z = part * -.30;
+  }
+}
+
+function makeCamera(equipment, compact = false) {
+  piece(equipment, box, gear, [0, 0, 0], [.143, .142, .242]);
+  piece(equipment, box, dark, [.072, .005, -.045], [.028, .080, .107]);
+  const barrel = piece(equipment, cylinder, dark, [0, .009, .148], [.060, .092, .060]);
+  barrel.rotation.x = Math.PI / 2;
+  const glass = piece(equipment, cylinder, lens, [0, .009, .198], [.042, .009, .042]);
+  glass.rotation.x = Math.PI / 2;
+  piece(equipment, box, gear, [0, .103, -.018], [.056, .044, .146]);
+  piece(equipment, box, recordingLight, [.045, .052, .125], [.017, .014, .012]);
+  if (!compact) piece(equipment, box, gear, [-.092, .028, -.045], [.041, .041, .065]);
+}
+
+function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1, camera, notebook, speaker = false, woman = false }) {
   const person = new THREE.Group();
   if (woman) person.name = 'woman-field-reporter';
+  person.scale.setScalar(stature);
   const jacket = paint(color), skinTone = paint(skin), hairColor = paint(hair);
-  piece(person, box, jacket, [0, .56, 0], [.244, .328, .163]);
-  piece(person, box, paper, [0, .655, .088], [.067, .123, .021]);
+  const lapel = paint(jacket.color.clone().multiplyScalar(.73));
+  const body = new THREE.Group();
+  person.add(body);
+  piece(body, rounded, jacket, [0, .555, 0], [.129, .171, .089]);
+  piece(body, rounded, jacket, [0, .462, -.006], [.119, .092, .085]);
+  piece(body, cylinder, skinTone, [0, .739, .002], [.044, .100, .044]);
+  piece(body, rounded, speaker ? highlight : paper, [0, .655, .071], [.055, .077, .026]);
+  for (const side of [-1, 1]) {
+    const collar = piece(body, box, lapel, [side * .041, .663, .083], [.030, .125, .022]);
+    collar.rotation.z = side * -.30;
+  }
+  if (speaker) {
+    piece(body, box, paint(0x754952), [0, .641, .100], [.024, .079, .012]);
+  } else {
+    piece(body, box, highlight, [-.067, .606, .083], [.046, .037, .012]);
+    piece(body, box, microphoneFlag, [-.067, .614, .091], [.033, .009, .010]);
+  }
   const head = new THREE.Group();
   head.position.set(0, .824, 0);
   person.add(head);
-  piece(head, face, skinTone, [0, 0, 0], [.098, .105, .092]);
-  piece(head, face, hairColor, [0, .048, -.014], [.103, .070, .094]);
-  if (woman) {
-    // Keep the face clear and shape the longer cut around the sides and back.
-    piece(head, face, hairColor, [0, -.057, -.065], [.115, .136, .059]);
-    for (const side of [-1, 1]) {
-      const lock = piece(head, face, hairColor, [side * .087, -.041, -.014], [.043, .121, .075]);
-      lock.rotation.z = side * -.12;
-    }
-    const fringe = piece(head, face, hairColor, [.025, .070, .050], [.080, .031, .060]);
-    fringe.rotation.z = -.28;
-  }
+  makeFace(head, skinTone, hairColor, woman ? 'bob' : hairstyle);
   const arms = [], legs = [];
   for (const side of [-1, 1]) {
     const arm = new THREE.Group();
-    arm.position.set(side * .133, .65, 0);
+    arm.position.set(side * .122, .658, 0);
     person.add(arm);
-    piece(arm, box, jacket, [0, -.101, 0], [.068, .218, .076]);
-    piece(arm, face, skinTone, [0, -.224, .008], [.039, .047, .037]);
+    piece(arm, sleeve, jacket, [0, -.087, 0], [.043, .082, .049]);
+    piece(arm, cylinder, lapel, [0, -.180, 0], [.033, .034, .036]);
+    piece(arm, rounded, skinTone, [0, -.218, .010], [.032, .043, .034]);
+    piece(arm, rounded, skinTone, [side * -.023, -.210, .031], [.016, .025, .015]);
     arms.push(arm);
     const leg = new THREE.Group();
-    leg.position.set(side * .064, .365, 0);
+    leg.position.set(side * .060, .365, 0);
     person.add(leg);
-    piece(leg, box, dark, [0, -.167, 0], [.100, .331, .094]);
-    piece(leg, box, shoes, [0, -.333, .033], [.110, .064, .161]);
+    piece(leg, sleeve, dark, [0, -.142, .002], [.057, .112, .054]);
+    piece(leg, rounded, shoes, [0, -.326, .028], [.057, .037, .084]);
+    piece(leg, rounded, gear, [0, -.350, .036], [.057, .015, .085]);
     legs.push(leg);
   }
   const equipment = new THREE.Group();
   if (camera) {
-    equipment.position.set(-.127, .717, .10);
+    equipment.position.set(-.128, .717, .10);
     person.add(equipment);
-    piece(equipment, box, gear, [0, 0, 0], [.143, .144, .258]);
-    piece(equipment, box, lens, [0, .014, .157], [.091, .090, .082]);
-    piece(equipment, box, gear, [0, .096, -.023], [.057, .065, .114]);
+    makeCamera(equipment);
   } else {
     arms[1].add(equipment);
     equipment.position.set(0, -.217, .046);
     if (notebook) {
-      piece(equipment, box, paper, [.008, 0, .055], [.088, .025, .112]);
-    } else {
-      piece(equipment, box, gear, [0, -.028, .013], [.030, .097, .033]);
-      piece(equipment, face, gear, [0, -.081, .013], [.047, .043, .048]);
+      piece(equipment, box, microphoneFlag, [0, 0, .048], [.105, .025, .138]);
+      piece(equipment, box, paper, [0, .016, .051], [.091, .009, .119]);
+      for (const z of [.024, .052, .079])
+        piece(equipment, box, lens, [0, .021, z], [.066, .003, .005]);
+    } else if (!speaker) {
+      piece(equipment, cylinder, gear, [0, -.030, .014], [.015, .103, .015]);
+      piece(equipment, box, microphoneFlag, [0, -.061, .014], [.045, .032, .045]);
+      piece(equipment, rounded, dark, [0, -.094, .014], [.028, .036, .028]);
     }
-    if (!speaker) piece(person, box, gear, [-.168, .411, -.039], [.103, .168, .204]);
+    if (!speaker) {
+      const strap = piece(body, box, gear, [-.048, .558, .097], [.024, .238, .013]);
+      strap.rotation.z = -.29;
+      piece(body, rounded, gear, [-.127, .406, -.034], [.058, .104, .089]);
+    }
   }
+  // Combine static details within each moving part to keep draw calls low.
+  for (const part of [body, head, ...arms, ...legs, equipment]) bakeParts(part);
   return { person, head, arms, legs, equipment, camera, notebook };
 }
 
@@ -89,8 +177,11 @@ function makeTripod(parent) {
     leg.rotation.x = -.31;
     rig.add(mount);
   }
-  piece(rig, box, gear, [0, .69, 0], [.14, .135, .215]);
-  piece(rig, box, lens, [0, .704, .129], [.084, .085, .061]);
+  const camera = new THREE.Group();
+  camera.position.y = .69;
+  rig.add(camera);
+  makeCamera(camera, true);
+  bakeParts(camera);
   return rig;
 }
 
@@ -147,15 +238,22 @@ function makePressVan(stage) {
   };
 }
 
-function makeCrew(stage, name, colors, womanLead) {
+const crewProfiles = [
+  { skins: [0xdca184, 0xbf866d, 0xc99270], heights: [1, 1.04, .98] },
+  { skins: [0xc59272, 0xdca385, 0xb67d60], heights: [1.03, .98, 1.02] },
+  { skins: [0xd9a07d, 0xae745b, 0xe0ae8f], heights: [1.01, 1.04, .97] }
+];
+
+function makeCrew(stage, index, colors) {
   const group = new THREE.Group();
-  group.name = name;
+  group.name = `rotating-press-team-${index + 1}`;
   stage.add(group);
+  const { skins, heights } = crewProfiles[index];
   const members = [
-    { color: colors[0], skin: 0xdca184, hair: 0x302b29, woman: womanLead },
-    { color: colors[1], skin: 0xbf866d, hair: 0x48332b, camera: true },
-    { color: colors[2], skin: 0xc99270, hair: 0x242a30, notebook: true }
-  ].map(makeReporter);
+    { hair: 0x302b29, woman: index === 0 },
+    { hair: 0x48332b, hairstyle: 'cropped', camera: true },
+    { hair: 0x242a30, hairstyle: 'part-right', notebook: true }
+  ].map((role, i) => makeReporter({ ...role, color: colors[i], skin: skins[i], stature: heights[i] }));
   for (const { person } of members) group.add(person);
   return members;
 }
@@ -254,7 +352,7 @@ export function createPressRotation(stage, { stops, paths, doorway, speakerPoint
   const teamColors = [[0x9d464b, 0x507991, 0x386a58], [0x7d598c, 0x46627a, 0xb39158],
     [0x377e79, 0x4e8291, 0x776087]];
   const teams = teamColors.map((colors, index) => ({
-    members: makeCrew(stage, `rotating-press-team-${index + 1}`, colors, index === 0),
+    members: makeCrew(stage, index, colors),
     startStop: index,
     age: index * (shiftLength + .65)
   }));
