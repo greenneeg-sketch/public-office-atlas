@@ -48,7 +48,8 @@
   .bridge-source { display: inline-block; margin: 8px 0 0 8px; color: #075f52; font-size: 13px; }
   #scene { position: fixed; inset: 0; background: #183954; }
   #scene canvas { display: block; touch-action: none; }
-  .label { position: absolute; transform: translate(-50%,-100%); background: #132e36; color: #fff;
+  .label { position: absolute; left: 0; top: 0; will-change: transform;
+    transform: translate(var(--lx, 0px), var(--ly, 0px)) translate(-50%,-100%); background: #132e36; color: #fff;
     padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; pointer-events: auto;
     white-space: nowrap; box-shadow: 0 4px 14px rgba(19,46,54,.35); cursor: pointer; }
   .label small { display: block; font-weight: 500; font-size: 11px; color: #bfe3d8; text-align: center; }
@@ -164,11 +165,13 @@
 
   /* emil-design-eng polish */
   :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
-  .bldg-btn, .person, .tile, .label, .card .close, .back, .map-zoom-bar button, .executive-role {
+  .bldg-btn, .person, .tile, .card .close, .back, .map-zoom-bar button, .executive-role {
     transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+  /* 라벨 위치는 매 프레임 transform으로 갱신되므로 전환을 걸면 뒤처진다 */
+  .label { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
   .bldg-btn:active, .person:active, .tile:active, .card .close:active, .back:active,
   .map-zoom-bar button:active, .executive-role:active { transform: scale(0.97); }
-  .label:active { transform: translate(-50%,-100%) scale(0.96); }
+  .label:active { transform: translate(var(--lx, 0px), var(--ly, 0px)) translate(-50%,-100%) scale(0.96); }
   @media (hover: hover) and (pointer: fine) {
     .person:hover, .tile:hover { transform: translateY(-2px); }
     .bldg-btn:hover { background: #e3f2ec; }
@@ -305,9 +308,20 @@ syncPanelHeight();
 new ResizeObserver(syncPanelHeight).observe(header, { box: 'border-box' });
 new MutationObserver(() => document.body.classList.toggle('panel-open', panel.classList.contains('open')))
   .observe(panel, { attributes: true, attributeFilter: ['class'] });
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// 모바일 성능: 작은 화면·터치 기기는 픽셀 비율 상한을 낮추고, 프레임이
+// 떨어지면 동적 해상도로 더 낮춘다(animate의 적응 로직). 하늘 돔이 화면을
+// 전부 덮으므로 캔버스 알파는 끈다.
+const smallScreen = Math.min(innerWidth, innerHeight) < 600;
+const coarsePointer = matchMedia('(pointer: coarse)').matches;
+const pixelRatioCap = Math.min(devicePixelRatio || 1, smallScreen || coarsePointer ? 1.75 : 2);
+let pixelRatio = pixelRatioCap;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(pixelRatio);
+renderer.setClearColor(0x183954);
 renderer.shadowMap.enabled = true;
+// 작은 화면에서는 그림자 맵을 두 프레임에 한 번만 다시 그린다.
+// 태양·건물 움직임이 느려 30Hz 그림자로도 체감 차이가 없다.
+if (smallScreen) renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
@@ -389,7 +403,7 @@ scene.add(ambient);
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
 sun.castShadow = true;
-const shadowMapSize = Math.min(innerWidth, innerHeight) < 600 ? 1024 : 2048;
+const shadowMapSize = smallScreen ? 1024 : 2048;
 sun.shadow.mapSize.set(shadowMapSize, shadowMapSize);
 sun.shadow.camera.left = -28; sun.shadow.camera.right = 28;
 sun.shadow.camera.top = 18; sun.shadow.camera.bottom = -16;
@@ -398,7 +412,13 @@ sun.shadow.bias = -0.0002;
 sun.shadow.normalBias = .03;
 scene.add(sun);
 
-const mat = color => new THREE.MeshStandardMaterial({ color, roughness: .75 });
+// 같은 색의 단색 재질은 공유한다. 재질을 직접 바꾸는 코드는 없고
+// (조명 재질은 별도 생성, 국회의사당 반쪽은 복제 후 클리핑) 안전하다.
+const matCache = new Map();
+const mat = color => {
+  if (!matCache.has(color)) matCache.set(color, new THREE.MeshStandardMaterial({ color, roughness: .75 }));
+  return matCache.get(color);
+};
 const nightMaterials = new Set();
 function enableNightLight(material, power, color = 0xffbc70) {
   material.emissive.setHex(color);
@@ -1763,8 +1783,10 @@ for (const b of BUILDINGS) {
   el.addEventListener('click', () => selectBuilding(b));
   sceneEl.append(el); labels.push({ el, b });
 }
+let sceneW = innerWidth, sceneH = innerHeight;
 function resize() {
   const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
+  sceneW = w; sceneH = h;
   renderer.setSize(w, h);
   camera.aspect = w / h;
   const widthRatio = camera.aspect < .75 ? .95 : .89;
@@ -2547,15 +2569,35 @@ const updateMapEnvironment = createMapEnvironment({
   scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer
 });
 let turtleReserved = false;
+let updateDialog = null;
+let frameCount = 0, frameTimeEma = 16.7, lastFrameAt = performance.now();
+const labelVector = new THREE.Vector3();
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
+  // 동적 해상도: 프레임 시간이 길면 픽셀 비율을 단계적으로 낮추고,
+  // 여유가 생기면 상한까지 되돌린다. 평가 간격을 둬 진동을 막는다.
+  const frameNow = performance.now();
+  const frameMs = frameNow - lastFrameAt;
+  lastFrameAt = frameNow;
+  if (frameMs > 0 && frameMs < 250) frameTimeEma += (frameMs - frameTimeEma) * .05;
+  frameCount++;
+  if (frameCount % 120 === 0) {
+    const next = frameTimeEma > 19.5 && pixelRatio > 1 ? Math.max(1, pixelRatio - .25)
+      : frameTimeEma < 15 && pixelRatio < pixelRatioCap ? Math.min(pixelRatioCap, pixelRatio + .25)
+      : pixelRatio;
+    if (next !== pixelRatio) {
+      pixelRatio = next;
+      renderer.setPixelRatio(pixelRatio);
+      renderer.setSize(sceneW, sceneH);
+    }
+  }
   updateMapEnvironment(t);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;
-  const panelOpen = panel.classList.contains('open')
-    || Boolean(document.querySelector('.atlas-update-dialog[open]'));
+  if (!updateDialog?.isConnected) updateDialog = document.querySelector('.atlas-update-dialog');
+  const panelOpen = panel.classList.contains('open') || Boolean(updateDialog?.open);
   const interrupted = document.hidden || reducedMotion.matches || downAt !== null || panelOpen;
   const wideView = !fly && camera.position.z > 13 && controls.target.distanceToSquared(homeTarget) < 38
     && camera.position.distanceTo(controls.target) > homeDistance() * .78;
@@ -2601,13 +2643,21 @@ const clock = new THREE.Clock();
   blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active);
   rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
   controls.update();
+  if (smallScreen && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
   renderer.render(scene, camera);
-  for (const { el, b } of labels) {
-    const v = new THREE.Vector3(b.x, (b.labelHeight ?? 4.6) + islandStage.position.y, b.z).project(camera);
+  for (const label of labels) {
+    const { el, b } = label;
+    const v = labelVector.set(b.x, (b.labelHeight ?? 4.6) + islandStage.position.y, b.z).project(camera);
     const behind = v.z > 1;
-    el.style.display = behind ? 'none' : '';
-    el.style.left = Math.min(sceneEl.clientWidth - 62, Math.max(62, (v.x * .5 + .5) * sceneEl.clientWidth)) + 'px';
-    el.style.top = (-v.y * .5 + .5) * sceneEl.clientHeight + 'px';
+    if (behind !== label.behind) { label.behind = behind; el.style.display = behind ? 'none' : ''; }
+    if (behind) continue;
+    const x = Math.min(sceneW - 62, Math.max(62, (v.x * .5 + .5) * sceneW));
+    const y = (-v.y * .5 + .5) * sceneH;
+    if (Math.abs(x - (label.x ?? -999)) > .5 || Math.abs(y - (label.y ?? -999)) > .5) {
+      label.x = x; label.y = y;
+      el.style.setProperty('--lx', x.toFixed(1) + 'px');
+      el.style.setProperty('--ly', y.toFixed(1) + 'px');
+    }
   }
 })();
 
