@@ -50,7 +50,7 @@
   #scene canvas { display: block; touch-action: none; }
   .label { position: absolute; left: 0; top: 0; will-change: transform;
     transform: translate(var(--lx, 0px), var(--ly, 0px)) translate(-50%,-100%); background: #132e36; color: #fff;
-    padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; pointer-events: auto;
+    padding: 5px 12px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; pointer-events: auto;
     white-space: nowrap; box-shadow: 0 4px 14px rgba(19,46,54,.35); cursor: pointer; }
   .label small { display: block; font-weight: 500; font-size: 11px; color: #bfe3d8; text-align: center; }
   #hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 15;
@@ -239,9 +239,10 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=ufo-dragon-1221';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
+import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=han-estuary';
 import { createIslandTurtle } from './src/island-turtle.js?v=event-polish-1221';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
@@ -1141,16 +1142,20 @@ function whiteHouse() {
 }
 
 
-function signBoard(text, width, bg, fg) {
-  const tex = canvasTexture((x, w, h) => {
-    x.fillStyle = bg; x.fillRect(0, 0, w, h);
-    x.fillStyle = fg; x.font = `900 ${h * .62}px sans-serif`;
+function signBoard(text, width, bg, fg, nightPower = 0) {
+  const paint = (background, foreground) => canvasTexture((x, w, h) => {
+    x.fillStyle = background; x.fillRect(0, 0, w, h);
+    x.fillStyle = foreground; x.font = `900 ${h * .62}px sans-serif`;
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(text, w / 2, h * .54);
   }, 512, 128, 1, 1);
+  const face = new THREE.MeshStandardMaterial({ map: paint(bg, fg), roughness: .7 });
+  if (nightPower > 0) {
+    face.emissiveMap = paint('#000', '#fff');
+    enableNightLight(face, nightPower, 0xffe7ba);
+  }
   return new THREE.Mesh(new THREE.BoxGeometry(width, width * .25, .08),
-    [mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), mat(0xdddddd),
-     new THREE.MeshStandardMaterial({ map: tex, roughness: .7 }), mat(0xdddddd)]);
+    [mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), face, mat(0xdddddd)]);
 }
 function facadePlane(group, width, height, texture, x, y, z, rotation = 0, lightMask = null, lightPower = .85) {
   // lightMask가 없으면 발광하지 않는다. 마스크 없이 enableNightLight를 걸면
@@ -1439,7 +1444,7 @@ function prosecutionHQ() {
   sculpture.position.set(.78, .25, 2.19);
   sculpture.rotation.y = -.15;
   g.add(sculpture);
-  const stoneSign = signBoard('공소청', 1.35, '#2b3136', '#ffffff');
+  const stoneSign = signBoard('공소청', 1.35, '#2b3136', '#ffffff', 1.38);
   stoneSign.position.set(-2.28, .48, 2.28); stoneSign.rotation.y = .15; g.add(stoneSign);
   g.add(box(1.15, .14, .32, 0x9a958a, -2.28, .24, 2.28));
   hedge(g, 2.8, -2.6, 1.55);
@@ -1606,15 +1611,18 @@ function riverBanks(x) {
     if (x < Math.min(a.x, b.x) || x >= Math.max(a.x, b.x)) continue;
     crossings.push(-THREE.MathUtils.lerp(a.y, b.y, (x - a.x) / (b.x - a.x)));
   }
-  return [Math.min(...crossings), Math.max(...crossings)];
+  const flare = 1.0 * THREE.MathUtils.smoothstep(Math.abs(x), 20, 28);
+  const [near, far] = [Math.min(...crossings), Math.max(...crossings)];
+  return [near - flare, far + flare];
 }
-const riverHeight = x => THREE.MathUtils.lerp(.015, seaLevel - .12, THREE.MathUtils.smoothstep(Math.abs(x), 26.7, 29));
-const riverVertices = [], riverIndices = [];
+const riverHeight = x => THREE.MathUtils.lerp(.015, seaLevel - .12, THREE.MathUtils.smoothstep(Math.abs(x), 26.4, 29));
+const riverVertices = [], riverUV = [], riverIndices = [];
 for (let i = 0; i <= 160; i++) {
   const x = THREE.MathUtils.lerp(-28.999, 28.999, i / 160);
   const [near, far] = riverBanks(x);
   const y = riverHeight(x);
   riverVertices.push(x, y, near, x, y, far);
+  riverUV.push(i / 160, 0, i / 160, 1);
   if (i < 160) {
     const a = i * 2;
     riverIndices.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
@@ -1622,11 +1630,10 @@ for (let i = 0; i <= 160; i++) {
 }
 const riverGeometry = new THREE.BufferGeometry();
 riverGeometry.setAttribute('position', new THREE.Float32BufferAttribute(riverVertices, 3));
+riverGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(riverUV, 2));
 riverGeometry.setIndex(riverIndices);
 riverGeometry.computeVertexNormals();
-const river = new THREE.Mesh(riverGeometry,
-  new THREE.MeshStandardMaterial({ color: 0x4d9fc4, roughness: .25, metalness: .15, transparent: true, opacity: .92 }));
-river.receiveShadow = true;
+const river = new THREE.Mesh(riverGeometry, ocean.riverMaterial);
 islandStage.add(river);
 
 // A repeatable field of short strokes follows the two river banks.
@@ -1647,8 +1654,14 @@ for (let i = 0; i < 108; i++) {
 }
 const rippleGeometry = new THREE.BufferGeometry();
 rippleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(ripples, 3));
+const rippleColors = new Float32Array(ripples.length / 3 * 4);
+for (let i = 0; i < ripples.length; i += 3) {
+  const strength = 1 - THREE.MathUtils.smoothstep(Math.abs(ripples[i]), 20, 25.7);
+  rippleColors.set([1, 1, 1, strength], i / 3 * 4);
+}
+rippleGeometry.setAttribute('color', new THREE.BufferAttribute(rippleColors, 4));
 const rippleMaterial = new THREE.LineBasicMaterial({
-  color: 0xc5eaf1, transparent: true, opacity: .3, depthWrite: false
+  color: 0xc5eaf1, vertexColors: true, transparent: true, opacity: .26, depthWrite: false
 });
 islandStage.add(new THREE.LineSegments(rippleGeometry, rippleMaterial));
 
@@ -1956,7 +1969,39 @@ addPeak({ x: 13.95, z: -14.45, h: 4.8, r: 3.55, seed: 18.3,
   grass: 0x639a68, forest: 0x416a45, rock: 0x858879, noise: .1, sx: .99, sz: .77 });
 craterLake(10.5, 8.2 * .88 - .5, -14.8, .96, 0x7fb6c4, .94, .82);
 
+// Local fixture positions follow the existing porticos and stair tops.
+const entranceFixtures = {
+  bluehouse: [0, .46, 1.45, 1.85, 1.65], assembly: [0, .44, 1.48, 2.6, 2.30],
+  supreme: [0, .18, .88, 1.15, 1.02], constitutional: [.19, .19, .86, 1.55, .69],
+  whitehouse: [0, .22, 1.85, 2.16, 1.71], police: [0, .20, 1.24, 2.28, .84],
+  prosecution: [0, .22, 1.12, 3.12, 1.06]
+};
+const entranceLightGeometry = new THREE.PlaneGeometry(1, 1);
+const fixtureGeometry = new THREE.BoxGeometry(.16, .038, .12);
+function addEntranceLight(group, fixture) {
+  const [x, y, z, width, lintel] = fixture;
+  const pool = new THREE.Mesh(entranceLightGeometry, lampGlow);
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.set(x, y, z + .20);
+  pool.scale.set(width * 1.22, width * .76, 1);
+  group.add(pool);
+  for (const side of [-1, 1]) {
+    const light = new THREE.Mesh(fixtureGeometry, lampMaterial);
+    light.position.set(x + side * width * .28, lintel, z - .12);
+    group.add(light);
+  }
+}
+
 const pickables = [], labels = [];
+const labelSizes = new Map();
+const measureLabels = new ResizeObserver(entries => {
+  for (const { target, borderBoxSize } of entries) {
+    const size = borderBoxSize?.[0];
+    const width = size?.inlineSize ?? target.offsetWidth;
+    const height = size?.blockSize ?? target.offsetHeight;
+    if (width > 0) labelSizes.set(target, { width: Math.ceil(width), height: Math.ceil(height) });
+  }
+});
 renderer.localClippingEnabled = true;
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
@@ -1966,6 +2011,7 @@ for (const b of BUILDINGS) {
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
   plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; islandStage.add(plaza, g);
   b.group = g;
+  if (entranceFixtures[b.id]) addEntranceLight(g, entranceFixtures[b.id]);
   if (b.id === 'assembly' && new URLSearchParams(location.search).get('model') === 'blender') {
     new GLTFLoader().load('./assets/models/assembly.gltf', gltf => {
       const model = gltf.scene;
@@ -1985,15 +2031,28 @@ for (const b of BUILDINGS) {
     new THREE.MeshBasicMaterial({ visible: false }));
   hitArea.position.set(b.x, 2.4, b.z); hitArea.userData.building = b;
   islandStage.add(hitArea); pickables.push(hitArea);
-  const el = document.createElement('div');
+  const el = document.createElement('button');
+  el.type = 'button';
   el.className = 'label'; el.innerHTML = `${b.name}<small>${b.sub}</small>`;
   el.addEventListener('click', () => selectBuilding(b));
-  sceneEl.append(el); labels.push({ el, b });
+  sceneEl.append(el);
+  labels.push({ el, b });
+  measureLabels.observe(el);
 }
 let sceneW = innerWidth, sceneH = innerHeight;
+let labelTop = 78, labelBottom = innerHeight - 60;
+function measureLabelArea() {
+  labelTop = document.querySelector('header').getBoundingClientRect().bottom + 21;
+  const hint = document.querySelector('#hint').getBoundingClientRect();
+  labelBottom = hint.height ? hint.top - 6 : sceneH - 6;
+}
+const measureLabelBounds = new ResizeObserver(measureLabelArea);
+measureLabelBounds.observe(document.querySelector('header'));
+measureLabelBounds.observe(document.querySelector('#hint'));
 function resize() {
   const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
   sceneW = w; sceneH = h;
+  measureLabelArea();
   renderer.setSize(w, h);
   camera.aspect = w / h;
   const widthRatio = camera.aspect < .75 ? .95 : .89;
@@ -2824,6 +2883,7 @@ let turtleReserved = false;
 let updateDialog = null;
 let frameCount = 0, frameTimeEma = 16.7, lastFrameAt = performance.now();
 const labelVector = new THREE.Vector3();
+const visibleLabels = [];
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
@@ -2897,19 +2957,28 @@ const clock = new THREE.Clock();
   controls.update();
   if (smallScreen && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
   renderer.render(scene, camera);
+  visibleLabels.length = 0;
   for (const label of labels) {
     const { el, b } = label;
     const v = labelVector.set(b.x, (b.labelHeight ?? 4.6) + islandStage.position.y, b.z).project(camera);
-    const behind = v.z > 1;
-    if (behind !== label.behind) { label.behind = behind; el.style.display = behind ? 'none' : ''; }
-    if (behind) continue;
-    const x = Math.min(sceneW - 62, Math.max(62, (v.x * .5 + .5) * sceneW));
-    const y = (-v.y * .5 + .5) * sceneH;
-    if (Math.abs(x - (label.x ?? -999)) > .5 || Math.abs(y - (label.y ?? -999)) > .5) {
-      label.x = x; label.y = y;
-      el.style.setProperty('--lx', x.toFixed(1) + 'px');
-      el.style.setProperty('--ly', y.toFixed(1) + 'px');
-    }
+    const hidden = v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
+    if (hidden !== el.hidden) el.hidden = hidden;
+    if (hidden) continue;
+    const size = labelSizes.get(el);
+    if (!size) continue;
+    label.width = size.width;
+    label.height = size.height;
+    label.anchorX = (v.x * .5 + .5) * sceneW;
+    label.anchorY = (-v.y * .5 + .5) * sceneH;
+    visibleLabels.push(label);
+  }
+  // Place foreground labels first so farther buildings can use the rows above them.
+  visibleLabels.sort((a, b) => b.anchorY - a.anchorY);
+  placeMapLabels(visibleLabels, sceneW, labelTop, labelBottom);
+  for (const label of visibleLabels) {
+    const x = Math.round(label.x * 2) / 2, y = Math.round(label.y * 2) / 2;
+    if (x !== label.drawX) label.el.style.setProperty('--lx', (label.drawX = x) + 'px');
+    if (y !== label.drawY) label.el.style.setProperty('--ly', (label.drawY = y) + 'px');
   }
 })();
 
