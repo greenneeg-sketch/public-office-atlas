@@ -140,7 +140,7 @@ export function createHangangBridge(bridge, nearBank, farBank) {
   } else if (type === 'double') {
     for (const section of [[mainSpan, -span / 2, span / 2], [group, -approach, -span / 2], [group, span / 2, approach]]) {
       const [structure, start, end] = section;
-      crossingDeck(structure, width * .77, start, end, .21);
+      crossingDeck(structure, width * .77, start, end, .36);
     }
     for (const z of [-span / 3, 0, span / 3]) {
       part(mainSpan, paint, 0, .50, z, width * .75, .12, .08);

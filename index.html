@@ -266,7 +266,7 @@ import * as THREE from 'three';
 import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=interactive-breath';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=pedestrian-approaches';
+import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=cruise-clearance';
 import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=live-data';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=regional-agencies';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
@@ -278,6 +278,7 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
+import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=swimming-shore';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
@@ -1727,6 +1728,7 @@ const riverCenter = x => {
   const [near, far] = riverBanks(x);
   return (near + far) / 2;
 };
+const updateCruise = createRiverCruise(islandVoyage, riverCenter, riverHeight, seaLevel);
 const buildingFacing = building => building === assemblyBuilding ? assemblyRotation : building.id === 'supreme' ? -.3 : .12;
 function forecourtPoint(building, x, z) {
   const angle = buildingFacing(building);
@@ -3572,6 +3574,7 @@ const clock = new THREE.Clock();
     if (islandTurtle.operating) followTurtle();
     else restoreCharacterView();
   }
+  updateCruise(t, lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches, islandStage.position.y);
   const cameraPullback = islandTurtle.operating ? (camera.aspect < .75 ? .53 : .44)
     : (camera.aspect < .75 ? .45 : .40);
   const turtleZoom = 1 - islandTurtle.framing * cameraPullback;
