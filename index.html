@@ -252,7 +252,8 @@
     <button type="button" data-direction="right" aria-label="오른쪽">→</button>
   </div>
   <div class="character-actions">
-    <button type="button" id="character-jump"><span>점프</span></button>
+    <button type="button" id="character-rise" hidden>상승<kbd>E</kbd></button>
+    <button type="button" id="character-jump"><span>점프</span><kbd hidden>Q</kbd></button>
     <button type="button" id="character-action"><span>브레스</span><kbd>F</kbd></button>
     <button type="button" id="character-stop">조종 종료</button>
   </div>
@@ -2282,7 +2283,8 @@ addEventListener('pointerup', e => {
   const t = clock.getElapsedTime();
   const character = canControlKaiju() ? { meshes: kaijuPickables, start: startKaijuControl }
     : canControlRobot(t) ? { meshes: robotPickables, start: startRobotControl }
-    : blueDragon.canControl() ? { meshes: blueDragon.pickables, start: startDragonControl } : null;
+    : blueDragon.canControl() ? { meshes: blueDragon.pickables, start: startDragonControl }
+    : canControlUfo() ? { meshes: ufoPickables, start: startUfoControl } : null;
   if (character) {
     const model = ray.intersectObjects(character.meshes)[0];
     const building = hits.find(({ object }) => object.material.visible !== false && object.userData.building.group.visible);
@@ -2296,6 +2298,7 @@ addEventListener('pointerup', e => {
 
 // 가끔 하늘을 지나가는 UFO
 const ufo = new THREE.Group();
+ufo.name = 'atlas-ufo';
 {
   const saucer = new THREE.Mesh(new THREE.SphereGeometry(1.15, 28, 14),
     new THREE.MeshStandardMaterial({ color: 0xb8c4cc, roughness: .3, metalness: .75 }));
@@ -2317,10 +2320,131 @@ const ufo = new THREE.Group();
       blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
   beamCore.position.y = -2.1; beamCore.name = 'beamCore'; ufo.add(beamCore);
 }
+const ufoBeam = ufo.getObjectByName('beam');
+const ufoBeamCore = ufo.getObjectByName('beamCore');
+const ufoTouchArea = new THREE.Mesh(new THREE.SphereGeometry(1.37, 14, 9),
+  new THREE.MeshBasicMaterial({ visible: false }));
+ufoTouchArea.scale.y = .48;
+ufo.add(ufoTouchArea);
+const ufoPickables = ufo.children.filter(mesh => mesh !== ufoBeam && mesh !== ufoBeamCore);
+const ufoBeamAxis = new THREE.Vector3();
 ufo.visible = false; ufo.scale.setScalar(1.19); scene.add(ufo);
 let ufoFlight = null, nextUfoAt = 5 + Math.random() * 8;
+function canControlUfo() {
+  return Boolean(ufoFlight && ufo.visible &&
+    (ufoFlight.phase === 'beam' || ufoFlight.phase === 'absorb'
+      || (ufoFlight.phase === 'approach' && ufo.scale.x >= .54 && Math.hypot(ufo.position.x, ufo.position.z) < 36)));
+}
+function resetCabinetBeam() {
+  const model = cabinetBuilding.group;
+  if (!model.visible) return;
+  model.position.x = cabinetBuilding.x;
+  model.scale.setScalar(1);
+}
+function animateCabinetBeam(state, time, progress) {
+  const model = cabinetBuilding.group;
+  model.position.x = cabinetBuilding.x + Math.sin(time * 34) * .055 * progress * progress;
+  model.scale.set(1 - progress * .38, 1 - progress * .58, 1 - progress * .38);
+  model.position.y += progress * .4;
+  if (progress > .25 && time - (state.lastChip ?? 0) > .14) {
+    state.lastChip = time;
+    spawnAbsorbDebris(cabinetBuilding.x, cabinetBuilding.z, time, 3);
+  }
+}
+function clearUfoBeam() {
+  ufoBeam.material.opacity = ufoBeamCore.material.opacity = 0;
+  ufoBeam.quaternion.identity();
+  ufoBeamCore.quaternion.identity();
+  ufoBeam.position.set(0, -.30, 0);
+  ufoBeamCore.position.copy(ufoBeam.position);
+}
+function startUfoControl(time) {
+  if (!canControlUfo() || !beginCharacterControl('ufo')) return;
+  if (ufoFlight.phase === 'beam') resetCabinetBeam();
+  clearUfoBeam();
+  ufo.scale.setScalar(1.19);
+  ufoFlight = { phase: 'controlled', start: time, altitude: ufo.position.y,
+    vx: 0, vz: 0, beamOn: false, beamStrength: 0, capture: 0, hitCabinet: false };
+  characterActionButton.setAttribute('aria-pressed', 'false');
+}
+function sendUfoAway(time) {
+  const f = ufoFlight;
+  if (f?.phase !== 'controlled') return;
+  if (f.capture > 0 && !f.hitCabinet) resetCabinetBeam();
+  clearUfoBeam();
+  const from = ufo.position.clone();
+  const sign = from.x > 0 ? 1 : -1;
+  ufoFlight = { phase: 'piloted-departure', start: time, from,
+    destination: from.clone().add(new THREE.Vector3(sign * 30, 12, -13)) };
+}
+function ufoAction(action) {
+  if (action === 'primary') {
+    ufoFlight.beamOn = !ufoFlight.beamOn;
+    if (ufoFlight.beamOn) ufoFlight.hitCabinet = false;
+    characterActionButton.setAttribute('aria-pressed', String(ufoFlight.beamOn));
+    characterActionLabel.textContent = ufoFlight.beamOn ? '빔 끄기' : '빔 켜기';
+    return;
+  }
+  const up = action === 'rise';
+  const altitude = up ? Math.max(ufoFlight.altitude, ufo.position.y) : ufoFlight.altitude;
+  ufoFlight.altitude = THREE.MathUtils.clamp(altitude + (up ? 2.7 : -2.7), 5.75, 18.5);
+}
+function updateControlledUfo(f, time, dt) {
+  const dirs = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
+  const dx = Number(dirs.has('right')) - Number(dirs.has('left'));
+  const dz = Number(dirs.has('down')) - Number(dirs.has('up'));
+  const norm = Math.hypot(dx, dz) || 1;
+  const speed = f.beamOn ? 5.7 : 10.2;
+  f.vx = THREE.MathUtils.damp(f.vx, dx / norm * speed, 5.5, dt);
+  f.vz = THREE.MathUtils.damp(f.vz, dz / norm * speed, 5.5, dt);
+  const position = ufo.position;
+  position.x += f.vx * dt;
+  position.z += f.vz * dt;
+  const edge = Math.max(1, Math.hypot(position.x, position.z) / 27);
+  position.x /= edge;
+  position.z /= edge;
+  let clearance = dragonFlightFloor(position.x, position.z) + .38;
+  for (const b of BUILDINGS) {
+    if (Math.hypot(position.x - b.x, position.z - b.z) < 3.8)
+      clearance = Math.max(clearance, (b.labelHeight ?? 4.6) + .44);
+  }
+  position.y = Math.max(clearance, THREE.MathUtils.damp(position.y, Math.max(f.altitude, clearance), 4.8, dt));
+  const banner = f.beamOn ? 0 : .14;
+  ufo.rotation.x = THREE.MathUtils.damp(ufo.rotation.x, f.vz / speed * banner, 7, dt);
+  ufo.rotation.z = THREE.MathUtils.damp(ufo.rotation.z, -f.vx / speed * banner, 7, dt);
+  ufo.rotation.y = time * 1.6;
+
+  f.beamStrength = THREE.MathUtils.damp(f.beamStrength, f.beamOn ? 1 : 0, 10, dt);
+  const scale = ufo.scale.x;
+  const length = Math.max(.18, position.y - .22);
+  const spread = THREE.MathUtils.clamp(length * .27, 1.35, 3.20);
+  const pulse = reducedMotion.matches ? 1 : 1 + Math.sin(time * 12) * .042;
+  ufoBeam.quaternion.copy(ufo.quaternion).invert();
+  ufoBeamAxis.set(0, -(.30 + length / 2) / scale, 0).applyQuaternion(ufoBeam.quaternion);
+  ufoBeam.position.copy(ufoBeamAxis);
+  ufoBeam.scale.set(spread * pulse / (.85 * scale), length / (2.6 * scale), spread * pulse / (.85 * scale));
+  ufoBeam.material.opacity = f.beamStrength * .46;
+
+  const targetDistance = Math.hypot(position.x - cabinetBuilding.x, position.z - cabinetBuilding.z);
+  const overCabinet = f.beamOn && cabinetBuilding.group.visible && targetDistance < spread * .76 && !f.hitCabinet;
+  if (overCabinet) {
+    f.capture = Math.min(1, f.capture + dt / 2.55);
+    animateCabinetBeam(f, time, f.capture);
+    if (f.capture >= 1) {
+      destroyCabinet(time);
+      f.hitCabinet = true;
+      f.capture = 0;
+    }
+  } else if (f.capture > 0) {
+    f.capture = 0;
+    resetCabinetBeam();
+  }
+  controls.target.set(position.x, position.y * .58, position.z);
+  camera.position.set(position.x, controls.target.y + 6.4 + position.y * .27, position.z + 12.5 + position.y * .23);
+}
 function startUfo(t) {
   if (ufoFlight || !cabinetBuilding.group.visible) return;
+  clearUfoBeam();
   const { x, z } = cabinetBuilding;
   ufoFlight = {
     start: t, phase: 'approach',
@@ -2368,11 +2492,19 @@ function updateUfo(t) {
   }
   if (t > nextUfoAt && !turtleReserved && !kaijuEvent && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startUfo(t);
   if (!ufoFlight) return;
-  const f = ufoFlight, beam = ufo.getObjectByName('beam');
-  const beamCore = ufo.getObjectByName('beamCore');
+  const f = ufoFlight, beam = ufoBeam, beamCore = ufoBeamCore;
   const ease = k => 1 - Math.pow(1 - k, 3);
   const easeInOut = k => k * k * (3 - 2 * k);
-  if (f.phase === 'approach') {
+  if (f.phase === 'controlled') {
+    updateControlledUfo(f, t, dt);
+  } else if (f.phase === 'piloted-departure') {
+    const k = Math.min(1, (t - f.start) / 3.0);
+    ufo.position.lerpVectors(f.from, f.destination, k * (.32 + .68 * k));
+    ufo.scale.setScalar(1.19 - .85 * k);
+    ufo.rotation.z = Math.sin(Math.PI * k) * .19;
+    ufo.rotation.x = -.12 * k;
+    if (k >= 1) { ufoFlight = null; ufo.visible = false; nextUfoAt = t + 15; }
+  } else if (f.phase === 'approach') {
     const k = Math.min(1, (t - f.start) / 6.5);
     ufo.position.lerpVectors(f.from, f.hover, easeInOut(k));
     ufo.position.y += Math.sin(k * Math.PI) * 1.1 + Math.sin(k * Math.PI * 3) * .18 * (1 - k);
@@ -2393,17 +2525,7 @@ function updateUfo(t) {
     beam.scale.set((.35 + grow * 2.6) * pulse, .35 + grow * 2.2, (.35 + grow * 2.6) * pulse);
     beam.position.y = -.3 - beam.scale.y * 1.3;   // 빔 윗끝을 본체 밑에 고정
     beam.material.opacity = .14 + grow * .34 + Math.sin(t * 14) * .035 * grow;
-    const g = cabinetBuilding.group;
-    if (g.visible) {
-      g.position.x = cabinetBuilding.x + Math.sin(t * 34) * .055 * k * k;
-      // 빔에 뜯기며 줄어들고 살짝 떠오른다
-      g.scale.set(1 - k * .38, 1 - k * .58, 1 - k * .38);
-      g.position.y += k * .4;
-      if (k > .25 && t - (f.lastChip ?? 0) > .14) {
-        f.lastChip = t;
-        spawnAbsorbDebris(cabinetBuilding.x, cabinetBuilding.z, t, 3);
-      }
-    }
+    if (cabinetBuilding.group.visible) animateCabinetBeam(f, t, k);
     if (k >= 1) {
       destroyCabinet(t);
       f.phase = 'absorb'; f.start = t;
@@ -2434,7 +2556,9 @@ function updateUfo(t) {
   }
   if (beamCore) {
     beamCore.scale.copy(beam.scale).multiplyScalar(.55);
-    beamCore.position.y = beam.position.y;
+    if (f.phase === 'controlled') beamCore.scale.y = beam.scale.y;
+    beamCore.position.copy(beam.position);
+    beamCore.quaternion.copy(beam.quaternion);
     beamCore.material.opacity = beam.material.opacity * 1.5;
   }
   ufo.rotation.y = t * 1.6;
@@ -2612,7 +2736,8 @@ const characterJumpButton = document.querySelector('#character-jump');
 const characterActionLabel = characterActionButton.querySelector('span');
 const characterJumpLabel = characterJumpButton.querySelector('span');
 const characterStopButton = document.querySelector('#character-stop');
-const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡' };
+const characterRiseButton = document.querySelector('#character-rise');
+const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO' };
 function beginCharacterControl(kind) {
   if (characterView || panel.classList.contains('open') || updateDialog?.open) return false;
   characterView = { kind, target: (fly?.toT ?? controls.target).clone(), position: (fly?.toP ?? camera.position).clone() };
@@ -2621,9 +2746,12 @@ function beginCharacterControl(kind) {
   characterControls.hidden = false;
   characterControls.setAttribute('aria-label', characterNames[kind] + ' 조종');
   characterJumpButton.hidden = kind === 'robot';
-  characterJumpLabel.textContent = kind === 'dragon' ? '하강' : '점프';
-  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승' }[kind];
-  characterStopButton.textContent = kind === 'dragon' ? '북악산 복귀' : '조종 종료';
+  characterRiseButton.hidden = kind !== 'ufo';
+  characterJumpButton.querySelector('kbd').hidden = kind !== 'ufo';
+  characterJumpLabel.textContent = kind === 'dragon' || kind === 'ufo' ? '하강' : '점프';
+  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승', ufo: '빔 켜기' }[kind];
+  characterActionButton.removeAttribute('aria-pressed');
+  characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀' }[kind] ?? '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
   document.body.classList.add('character-controlling');
   renderer.domElement.focus({ preventScroll: true });
@@ -2647,6 +2775,9 @@ function stopCharacter(time) {
   else if (characterView?.kind === 'dragon') {
     blueDragon.returnToPeak(time);
     restoreCharacterView();
+  } else if (characterView?.kind === 'ufo') {
+    sendUfoAway(time);
+    restoreCharacterView();
   }
 }
 function startKaijuControl(time) {
@@ -2662,6 +2793,8 @@ function characterAction(action) {
     characterActionLabel.textContent = robotEvent.boosting ? '착륙' : '부스터';
   } else if (characterView.kind === 'dragon') {
     blueDragon.changeAltitude(action === 'jump' ? -2.6 : 2.6);
+  } else if (characterView.kind === 'ufo') {
+    ufoAction(action);
   } else if (action === 'jump') {
     if (kaijuEvent.jumpAt === null) kaijuEvent.jumpAt = time;
   } else if (time - kaijuEvent.breathAt >= 1.15) {
@@ -2672,6 +2805,7 @@ renderer.domElement.tabIndex = -1;
 renderer.domElement.setAttribute('aria-label', '3D 지도');
 characterActionButton.addEventListener('click', () => characterAction('primary'));
 characterJumpButton.addEventListener('click', () => characterAction('jump'));
+characterRiseButton.addEventListener('click', () => characterAction('rise'));
 characterStopButton.addEventListener('click', () => stopCharacter(clock.getElapsedTime()));
 addEventListener('keydown', event => {
   if (!characterView || event.isComposing || event.metaKey || event.ctrlKey || event.altKey
@@ -2679,6 +2813,11 @@ addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     event.preventDefault();
     stopCharacter(clock.getElapsedTime());
+    return;
+  }
+  if (characterView.kind === 'ufo' && (event.code === 'KeyE' || event.code === 'KeyQ')) {
+    event.preventDefault();
+    if (!event.repeat) characterAction(event.code === 'KeyE' ? 'rise' : 'jump');
     return;
   }
   if (event.code === 'KeyF' || (event.code === 'Space' && !event.target.closest?.('button'))) {
@@ -3421,6 +3560,7 @@ const clock = new THREE.Clock();
   try { updateUfo(t); } catch (error) {
     console.error(error);
     ufoFlight = null; ufo.visible = false; ufo.scale.setScalar(1.19); nextUfoAt = t + 16;
+    if (characterView?.kind === 'ufo') restoreCharacterView();
     cabinetBuilding.group.position.x = cabinetBuilding.x;
     cabinetBuilding.group.scale.setScalar(1); cabinetBuilding.group.visible = true;
   }
@@ -3437,7 +3577,8 @@ const clock = new THREE.Clock();
   rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
   const prompt = canControlKaiju() ? '괴수를 누르면 조종할 수 있어요 · '
     : canControlRobot(t) ? '로봇을 누르면 조종할 수 있어요 · '
-    : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · ' : '';
+    : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · '
+    : canControlUfo() ? 'UFO를 누르면 조종할 수 있어요 · ' : '';
   if (characterPrompt.textContent !== prompt) {
     characterPrompt.textContent = prompt;
     characterPrompt.hidden = !prompt;
