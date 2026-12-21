@@ -1219,14 +1219,25 @@ function addPoliceSigns(group) {
   }, 648, 390, 1, 1);
 
   const lettering = mask => canvasTexture((ctx, width, height) => {
-    ctx.font = `700 ${height * .86}px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-    ctx.lineWidth = height * .035;
+    const syllables = [...'경찰청'];
+    ctx.font = `750 ${height * .80}px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = height * .042;
+    const bounds = syllables.map(syllable => ctx.measureText(syllable));
+    const ascent = Math.max(...bounds.map(glyph => glyph.actualBoundingBoxAscent));
+    const descent = Math.max(...bounds.map(glyph => glyph.actualBoundingBoxDescent));
+    // Center the Korean glyphs by their ink bounds and leave space above their strokes.
+    ctx.translate(0, height / 2);
+    ctx.scale(1, Math.min(1, height * .74 / (ascent + descent + ctx.lineWidth)));
+    const baseline = (ascent - descent) / 2;
     ctx.strokeStyle = mask ? '#202b3b' : '#d5e6f3';
     ctx.fillStyle = mask ? '#e3f4ff' : '#23548e';
-    for (const [index, syllable] of [...'경찰청'].entries()) {
-      const x = width * (.17 + index * .33);
-      ctx.strokeText(syllable, x, height * .51); ctx.fillText(syllable, x, height * .51);
+    for (const [index, syllable] of syllables.entries()) {
+      const x = width * (index + .5) / syllables.length;
+      ctx.strokeText(syllable, x, baseline);
+      ctx.fillText(syllable, x, baseline);
     }
   }, 768, 208, 1, 1);
 
@@ -1235,13 +1246,14 @@ function addPoliceSigns(group) {
   const nameMaterial = enableNightLight(new THREE.MeshStandardMaterial({ map: lettering(false), emissiveMap: lettering(true),
     alphaTest: .16, roughness: .52 }), 1.42, 0x8fcfff);
   for (const face of [-1, 1]) {
-    for (const [name, material, width, height, x] of [
-      ['police-eagle', emblemMaterial, 1.04, .626, -1.04],
-      ['police-lettering', nameMaterial, 1.98, .536, .52]
+    for (const [name, material, width, height, x, y, depth] of [
+      ['police-eagle', emblemMaterial, 1.04, .626, -1.04, 4.51, 1.124],
+      // Set the letters just ahead of the parapet so it cannot mask the upper strokes.
+      ['police-lettering', nameMaterial, 2.04, .52, .52, 4.48, 1.164]
     ]) {
       const sign = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
       sign.name = name;
-      sign.position.set(face * x, 4.51, -.35 + face * 1.124);
+      sign.position.set(face * x, y, -.35 + face * depth);
       sign.rotation.y = face < 0 ? Math.PI : 0;
       group.add(sign);
     }
