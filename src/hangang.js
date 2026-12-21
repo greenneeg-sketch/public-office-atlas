@@ -168,7 +168,12 @@ export function createHangangBridge(bridge, nearBank, farBank) {
   const rampReach = approach + rampOffset + rampLength / 2 * Math.cos(rampSlope);
   const northLanding = new THREE.Vector2(x, group.position.z - rampReach);
   const southLanding = new THREE.Vector2(x, group.position.z + rampReach);
-  return { ...bridge, group, mainSpan, spray, northLanding, southLanding, hitAt: null };
+  function walkHeightAt(z) {
+    const inward = rampReach - Math.abs(z - group.position.z);
+    const ramp = THREE.MathUtils.clamp(inward / (rampReach - approach), 0, 1);
+    return THREE.MathUtils.lerp(.045, deck + .02, ramp);
+  }
+  return { ...bridge, group, mainSpan, spray, northLanding, southLanding, walkHeightAt, hitAt: null };
 }
 
 export function animateHangangBridges(bridges, previousX, x, time) {

@@ -266,7 +266,7 @@ import * as THREE from 'three';
 import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=interactive-breath';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=cruise-clearance';
+import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=press-crew-bridge';
 import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=live-data';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=regional-agencies';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
@@ -278,6 +278,7 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
+import { createPressCrew } from './src/press-crew.js?v=press-footsteps';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=swimming-shore';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
@@ -1751,6 +1752,12 @@ const blueHouseWalkway = new THREE.CubicBezierCurve(
   seogang.northLanding.clone().add(new THREE.Vector2(0, -1.26)),
   forecourtPoint(blueHouseBuildingForWalkway, 2.80, 3.23), forecourtPoint(blueHouseBuildingForWalkway, .50, 3.19)
 );
+const updatePressCrew = createPressCrew(islandStage, {
+  southPath: assemblyWalkway, northPath: blueHouseWalkway, bridge: seogang,
+  southPlaza: forecourtPoint(assemblyBuilding, 1.16, 3.82),
+  northPlaza: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.92),
+  house: blueHouseBuildingForWalkway
+});
 const supremeWalkway = new THREE.CurvePath();
 const olympicApproach = olympic.southLanding.clone();
 const courtBend = new THREE.Vector2(11.07, 7.51);
@@ -3575,6 +3582,7 @@ const clock = new THREE.Clock();
     else restoreCharacterView();
   }
   updateCruise(t, lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches, islandStage.position.y);
+  updatePressCrew(t, !panelOpen && !characterView && !document.hidden, reducedMotion.matches);
   const cameraPullback = islandTurtle.operating ? (camera.aspect < .75 ? .53 : .44)
     : (camera.aspect < .75 ? .45 : .40);
   const turtleZoom = 1 - islandTurtle.framing * cameraPullback;
