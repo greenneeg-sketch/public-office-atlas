@@ -92,7 +92,7 @@ function dragonBody() {
   return body;
 }
 
-export function createBlueDragon(island, building, summit) {
+export function createBlueDragon(island, building, summit, flightFloor) {
   const root = new THREE.Group();
   root.name = 'blue-dragon';
   root.position.set(summit.x, 0, summit.z);
@@ -102,6 +102,14 @@ export function createBlueDragon(island, building, summit) {
   const head = dragonHead();
   head.name = 'blue-dragon-head';
   root.add(body, head);
+  const pickGeometry = new THREE.SphereGeometry(.57, 10, 8);
+  const pickMaterial = new THREE.MeshBasicMaterial({ visible: false });
+  const picks = [0, 5, 10, 16, 23, 29].map(section => {
+    const mesh = new THREE.Mesh(pickGeometry, pickMaterial);
+    root.add(mesh);
+    return { section, mesh };
+  });
+  const pickables = picks.map(({ mesh }) => mesh);
   const spines = Array.from({ length: 14 }, (_, i) => {
     const fin = new THREE.Mesh(new THREE.ConeGeometry(.07, .21, 4), i % 3 === 0 ? jade : blue);
     root.add(fin);
@@ -127,6 +135,7 @@ export function createBlueDragon(island, building, summit) {
   ].map(point => new THREE.Vector3(...point));
   const orbit = new THREE.CatmullRomCurve3(trail);
   orbit.arcLengthDivisions = 220;
+  const bodyLength = orbit.getLength() * BODY_LAG;
   // 청룡 등장 천둥 번개: 지그재그 번개 줄기 + 부드러운 섬광 (과도한 깜빡임 금지)
   const boltMaterial = new THREE.MeshBasicMaterial({
     color: 0xeaf4ff, transparent: true, opacity: 0,
@@ -181,24 +190,28 @@ export function createBlueDragon(island, building, summit) {
   const right = new THREE.Vector3();
   const upper = new THREE.Vector3();
   const radial = new THREE.Vector3();
-  const target = new THREE.Vector3();
-  let startedAt = null;
-  let nextAt = 24;
+  const history = [];
+  let startedAt = null, controlled = null, returning = null;
+  let nextAt = 24, flightElapsed = 0;
+  const approach = new THREE.Vector3();
 
   function pose(elapsed) {
-    const { position, normal } = body.geometry.attributes;
     const progress = THREE.MathUtils.clamp(elapsed / DURATION, 0, 1);
-    // 나올 때와 사라질 때는 천천히, 한 바퀴 도는 동안은 빠르게
     const eased = progress * progress * (3 - 2 * progress);
     const travel = progress * .35 + eased * .65;
-    const swell = Math.sin(Math.PI * progress);   // 몸통 물결은 중간에 가장 크게
+    const swell = Math.sin(Math.PI * progress);
     for (const [i, point] of points.entries()) {
       const s = i / (SECTION_COUNT - 1);
-      orbit.getPointAt(Math.max(0, travel - s * BODY_LAG), target);
-      target.y += Math.sin(s * 9.2 - elapsed * 5.2) * .28 * Math.sin(Math.PI * s) * (.45 + .55 * swell);
-      target.z += Math.cos(s * 10 - elapsed * 4.2) * .14 * Math.sin(Math.PI * s) * (.45 + .55 * swell);
-      point.copy(target);
+      orbit.getPointAt(Math.max(0, travel - s * BODY_LAG), point);
+      point.y += Math.sin(s * 9.2 - elapsed * 5.2) * .28 * Math.sin(Math.PI * s) * (.45 + .55 * swell);
+      point.z += Math.cos(s * 10 - elapsed * 4.2) * .14 * Math.sin(Math.PI * s) * (.45 + .55 * swell);
     }
+    shapeDragon(elapsed);
+  }
+
+  function shapeDragon(elapsed, steady = false) {
+    const { position, normal } = body.geometry.attributes;
+    for (const { section, mesh } of picks) mesh.position.copy(points[section]);
     for (const [i, point] of points.entries()) {
       backwards.subVectors(points[Math.min(i + 1, SECTION_COUNT - 1)], points[Math.max(i - 1, 0)]);
       if (backwards.lengthSq() < .00001) backwards.set(-1, 0, 0);
@@ -225,17 +238,108 @@ export function createBlueDragon(island, building, summit) {
         if (i !== section) continue;
         mesh.position.copy(point);
         mesh.quaternion.setFromUnitVectors(FORWARD, backwards.clone().negate());
-        mesh.rotateX(Math.sin(elapsed * 4.6 + section) * .28);   // 발로 노 젓듯
+        mesh.rotateX(steady ? 0 : Math.sin(elapsed * 4.6 + section) * .28);   // 발로 노 젓듯
       }
       if (i === 0) {
         head.position.copy(point);
         head.quaternion.setFromUnitVectors(FORWARD, backwards.negate());
-        head.rotateZ(Math.sin(elapsed * 1.15) * .16);   // 방향을 틀 때 몸을 기울인다
-        head.rotateX(Math.sin(elapsed * 2.3) * .05);
+        head.rotateZ(steady ? 0 : Math.sin(elapsed * 1.15) * .16);   // 방향을 틀 때 몸을 기울인다
+        head.rotateX(steady ? 0 : Math.sin(elapsed * 2.3) * .05);
       }
     }
     position.needsUpdate = true;
     normal.needsUpdate = true;
+  }
+
+  function remember(point) {
+    const last = history.at(-1);
+    const distance = last ? point.distanceTo(last.point) : 0;
+    if (last && distance < .008) return;
+    const length = (last?.length ?? 0) + distance;
+    history.push({ point: point.clone(), length });
+    while (history.length > 2 && history[1].length < length - bodyLength - .32) history.shift();
+  }
+
+  // Sample the turns by distance so the body follows the head around bends.
+  function trailBehind(point, elapsed, steady) {
+    remember(point);
+    const length = history.at(-1).length;
+    let index = history.length - 1;
+    for (const [section, bodyPoint] of points.entries()) {
+      const distance = length - bodyLength * section / (SECTION_COUNT - 1);
+      while (index > 0 && history[index - 1].length > distance) index--;
+      const upper = history[index], lower = history[Math.max(0, index - 1)];
+      const interval = upper.length - lower.length;
+      const t = interval ? THREE.MathUtils.clamp((distance - lower.length) / interval, 0, 1) : 0;
+      bodyPoint.lerpVectors(lower.point, upper.point, t);
+      if (!steady && section) bodyPoint.y += Math.sin(section * .26 - elapsed * 4.5) * .095 * Math.sin(section / SECTION_COUNT * Math.PI);
+    }
+    shapeDragon(elapsed, steady);
+  }
+
+  function guide(time, dx, dz, steady) {
+    const dt = THREE.MathUtils.clamp(time - controlled.time, 0, .05);
+    controlled.time = time;
+    const factor = Math.hypot(dx, dz) || 1;
+    controlled.vx = THREE.MathUtils.damp(controlled.vx, dx / factor * 8.3, 5.4, dt);
+    controlled.vz = THREE.MathUtils.damp(controlled.vz, dz / factor * 8.3, 5.4, dt);
+    const point = controlled.point;
+    const x = point.x + root.position.x + controlled.vx * dt;
+    const z = point.z + root.position.z + controlled.vz * dt;
+    const limit = Math.max(1, Math.hypot(x, z) / 25.8);
+    point.x = x / limit - root.position.x;
+    point.z = z / limit - root.position.z;
+    const floor = flightFloor(point.x + root.position.x, point.z + root.position.z);
+    const y = Math.max(controlled.altitude, floor);
+    point.y = Math.max(floor, THREE.MathUtils.damp(point.y, y, 4.4, dt));
+    trailBehind(point, time - startedAt, steady);
+  }
+
+  function beginControl(time) {
+    if (!canControl()) return false;
+    const velocity = points[0].clone().sub(points[2]);
+    velocity.y = 0;
+    velocity.normalize().multiplyScalar(3.5);
+    controlled = { time, point: points[0].clone(), altitude: points[0].y, vx: velocity.x, vz: velocity.z };
+    history.length = 0;
+    for (let i = points.length - 1; i >= 0; i--) remember(points[i]);
+    clearLightning();
+    return true;
+  }
+
+  function returnToPeak(time) {
+    if (!controlled) return;
+    const from = controlled.point.clone();
+    let height = Math.max(from.y, peak + 2.6);
+    const edge = trail[11];
+    const halfway = from.clone().lerp(edge, .50);
+    for (const point of [from, halfway, edge]) height = Math.max(height, flightFloor(point.x + root.position.x, point.z + root.position.z) + .9);
+    const climb = from.clone().add(new THREE.Vector3(controlled.vx * .12, 0, controlled.vz * .12));
+    climb.y = height;
+    halfway.y = height;
+    const path = new THREE.CatmullRomCurve3([from, climb, halfway, ...trail.slice(11)]);
+    returning = { time, path, duration: Math.max(2.55, path.getLength() / 9.6) };
+    controlled = null;
+  }
+
+  function canControl() {
+    return root.visible && !controlled && !returning && flightElapsed >= 2.96 && flightElapsed < 10.55;
+  }
+
+  function clearLightning() {
+    boltMaterial.opacity = boltGlowMaterial.opacity = 0;
+    flashLight.intensity = 0;
+    if (bolt) bolt.visible = boltGlow.visible = false;
+  }
+
+  function finish(time) {
+    clearLightning();
+    root.visible = false;
+    pose(0);
+    controlled = returning = null;
+    startedAt = null;
+    flightElapsed = 0;
+    nextAt = time + 32;
   }
 
   function play(time) {
@@ -250,21 +354,25 @@ export function createBlueDragon(island, building, summit) {
   pose(0);
   return {
     get active() { return startedAt !== null; },
-    play,
-    update(time, allowAuto) {
+    head, pickables, canControl, beginControl, guide, returnToPeak, play,
+    changeAltitude(amount) {
+      if (!controlled) return;
+      const current = amount > 0 ? Math.max(controlled.altitude, controlled.point.y) : controlled.altitude;
+      controlled.altitude = THREE.MathUtils.clamp(current + amount, 5.35, 17.5);
+    },
+    update(time, allowAuto, steady = false) {
       if (startedAt === null && allowAuto && time >= nextAt) play(time);
-      if (startedAt === null) return;
-      const elapsed = time - startedAt;
-      pose(Math.min(DURATION, elapsed));
-      updateLightning(elapsed);
-      if (elapsed >= DURATION) {
-        boltMaterial.opacity = boltGlowMaterial.opacity = 0;
-        flashLight.intensity = 0;
-        root.visible = false;
-        pose(0);
-        startedAt = null;
-        nextAt = time + 32;
+      if (startedAt === null || controlled) return;
+      if (returning) {
+        const progress = Math.min(1, (time - returning.time) / returning.duration);
+        trailBehind(returning.path.getPointAt(progress, approach), time - startedAt, steady);
+        if (progress >= 1) finish(time);
+        return;
       }
+      flightElapsed = time - startedAt;
+      pose(Math.min(DURATION, flightElapsed));
+      updateLightning(flightElapsed);
+      if (flightElapsed >= DURATION) finish(time);
     }
   };
 }

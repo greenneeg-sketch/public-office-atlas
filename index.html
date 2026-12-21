@@ -252,7 +252,7 @@
     <button type="button" data-direction="right" aria-label="오른쪽">→</button>
   </div>
   <div class="character-actions">
-    <button type="button" id="character-jump">점프</button>
+    <button type="button" id="character-jump"><span>점프</span></button>
     <button type="button" id="character-action"><span>브레스</span><kbd>F</kbd></button>
     <button type="button" id="character-stop">조종 종료</button>
   </div>
@@ -272,7 +272,7 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
-import { createBlueDragon } from './src/blue-dragon.js?v=bugaksan-flight';
+import { createBlueDragon } from './src/blue-dragon.js?v=piloted-bugaksan';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
@@ -2281,7 +2281,8 @@ addEventListener('pointerup', e => {
   const hits = ray.intersectObjects(pickables);
   const t = clock.getElapsedTime();
   const character = canControlKaiju() ? { meshes: kaijuPickables, start: startKaijuControl }
-    : canControlRobot(t) ? { meshes: robotPickables, start: startRobotControl } : null;
+    : canControlRobot(t) ? { meshes: robotPickables, start: startRobotControl }
+    : blueDragon.canControl() ? { meshes: blueDragon.pickables, start: startDragonControl } : null;
   if (character) {
     const model = ray.intersectObjects(character.meshes)[0];
     const building = hits.find(({ object }) => object.material.visible !== false && object.userData.building.group.visible);
@@ -2609,16 +2610,20 @@ function clearCharacterInput() {
 }
 const characterJumpButton = document.querySelector('#character-jump');
 const characterActionLabel = characterActionButton.querySelector('span');
+const characterJumpLabel = characterJumpButton.querySelector('span');
+const characterStopButton = document.querySelector('#character-stop');
+const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡' };
 function beginCharacterControl(kind) {
   if (characterView || panel.classList.contains('open') || updateDialog?.open) return false;
   characterView = { kind, target: (fly?.toT ?? controls.target).clone(), position: (fly?.toP ?? camera.position).clone() };
   fly = null;
   controls.enabled = false;
   characterControls.hidden = false;
-  const flyingRobot = kind === 'robot';
-  characterControls.setAttribute('aria-label', flyingRobot ? '로봇 조종' : '괴수 조종');
-  characterJumpButton.hidden = flyingRobot;
-  characterActionLabel.textContent = flyingRobot ? '부스터' : '브레스';
+  characterControls.setAttribute('aria-label', characterNames[kind] + ' 조종');
+  characterJumpButton.hidden = kind === 'robot';
+  characterJumpLabel.textContent = kind === 'dragon' ? '하강' : '점프';
+  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승' }[kind];
+  characterStopButton.textContent = kind === 'dragon' ? '북악산 복귀' : '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
   document.body.classList.add('character-controlling');
   renderer.domElement.focus({ preventScroll: true });
@@ -2639,6 +2644,10 @@ function restoreCharacterView() {
 function stopCharacter(time) {
   if (characterView?.kind === 'kaiju') finishKaiju(time);
   else if (characterView?.kind === 'robot') finishRobot(time);
+  else if (characterView?.kind === 'dragon') {
+    blueDragon.returnToPeak(time);
+    restoreCharacterView();
+  }
 }
 function startKaijuControl(time) {
   if (!canControlKaiju() || !beginCharacterControl('kaiju')) return;
@@ -2651,6 +2660,8 @@ function characterAction(action) {
   if (characterView.kind === 'robot') {
     robotEvent.boosting = !robotEvent.boosting;
     characterActionLabel.textContent = robotEvent.boosting ? '착륙' : '부스터';
+  } else if (characterView.kind === 'dragon') {
+    blueDragon.changeAltitude(action === 'jump' ? -2.6 : 2.6);
   } else if (action === 'jump') {
     if (kaijuEvent.jumpAt === null) kaijuEvent.jumpAt = time;
   } else if (time - kaijuEvent.breathAt >= 1.15) {
@@ -2661,7 +2672,7 @@ renderer.domElement.tabIndex = -1;
 renderer.domElement.setAttribute('aria-label', '3D 지도');
 characterActionButton.addEventListener('click', () => characterAction('primary'));
 characterJumpButton.addEventListener('click', () => characterAction('jump'));
-document.querySelector('#character-stop').addEventListener('click', () => stopCharacter(clock.getElapsedTime()));
+characterStopButton.addEventListener('click', () => stopCharacter(clock.getElapsedTime()));
 addEventListener('keydown', event => {
   if (!characterView || event.isComposing || event.metaKey || event.ctrlKey || event.altKey
       || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
@@ -3314,7 +3325,34 @@ bugaksan.geometry.computeBoundingBox();
 const bugaksanSummit = new THREE.Vector3(
   bugaksan.position.x, bugaksan.position.y + bugaksan.geometry.boundingBox.max.y, bugaksan.position.z
 );
-const blueDragon = createBlueDragon(islandStage, blueHouseBuilding, bugaksanSummit);
+const dragonPeaks = [
+  [bugaksanSummit.x, bugaksanSummit.z, bugaksanSummit.y, 4.9],
+  [-14.6, -16, 5.85, 3.5], [0, -15.3, 8.25, 5.5], [10.5, -14.8, 7.65, 5.7]
+];
+function dragonFlightFloor(x, z) {
+  let floor = 5.35;
+  for (const [px, pz, height, radius] of dragonPeaks) {
+    const distance = Math.hypot(x - px, z - pz);
+    floor = Math.max(floor, THREE.MathUtils.lerp(height + .74, 5.35,
+      THREE.MathUtils.smoothstep(distance, 1.16, radius)));
+  }
+  return floor;
+}
+const blueDragon = createBlueDragon(islandStage, blueHouseBuilding, bugaksanSummit, dragonFlightFloor);
+const dragonCameraOffset = new THREE.Vector3(0, 5.4, 11.5);
+const dragonCameraTarget = new THREE.Vector3();
+function startDragonControl(time) {
+  if (blueDragon.canControl() && beginCharacterControl('dragon')) blueDragon.beginControl(time);
+}
+function updateDragonControl(time) {
+  const directions = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
+  const x = Number(directions.has('right')) - Number(directions.has('left'));
+  const z = Number(directions.has('down')) - Number(directions.has('up'));
+  blueDragon.guide(time, x, z, reducedMotion.matches);
+  blueDragon.head.getWorldPosition(dragonCameraTarget);
+  controls.target.copy(dragonCameraTarget);
+  camera.position.copy(controls.target).add(dragonCameraOffset);
+}
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const islandTurtle = createIslandTurtle(islandStage, scene, shoreline, seaLevel);
 const updateMapEnvironment = createMapEnvironment({
@@ -3394,10 +3432,12 @@ const clock = new THREE.Clock();
     nextKaijuAt = t + 20;
   }
   const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !islandTurtle.active && !turtleReserved && !reducedMotion.matches;
-  blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active);
+  if (characterView?.kind === 'dragon') updateDragonControl(t);
+  else blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active, reducedMotion.matches);
   rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
   const prompt = canControlKaiju() ? '괴수를 누르면 조종할 수 있어요 · '
-    : canControlRobot(t) ? '로봇을 누르면 조종할 수 있어요 · ' : '';
+    : canControlRobot(t) ? '로봇을 누르면 조종할 수 있어요 · '
+    : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · ' : '';
   if (characterPrompt.textContent !== prompt) {
     characterPrompt.textContent = prompt;
     characterPrompt.hidden = !prompt;
