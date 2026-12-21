@@ -606,20 +606,25 @@ export function createPressRotation(stage, { stops, paths, briefingDoors, briefi
       const local = stops[stop], next = stops[(stop + 1) % stops.length];
       const distance = travelDistance(phase, depart, route.length);
       const walking = phase > depart;
-      route.at(distance, sample);
-      route.at(distance + .20, ahead);
-      route.at(distance - .20, behind);
-      ahead.sub(behind).normalize();
-      const gather = smoothstep(distance, 0, 1.2);
-      const spread = smoothstep(distance, route.length - 1.2, route.length);
-      const onBridge = route.bridge && Math.abs(sample.x - route.bridge.x) < .36
-        && sample.z > route.bridge.northLanding.y && sample.z < route.bridge.southLanding.y;
+      const singleFile = route.bridge
+        ? smoothstep(distance, route.bridgeEntry - 1.75, route.bridgeEntry - .58)
+          * (1 - smoothstep(distance, route.bridgeExit + .58, route.bridgeExit + 1.75))
+        : 0;
       const settled = stint === startStop ? 1 : smoothstep(phase, 0, 1.2);
       const record = settled * (1 - smoothstep(phase, depart - 1.25, depart));
       for (const [i, { person, head, legs, arms, equipment, camera, notebook, microphone, tally }] of members.entries()) {
         const position = local.positions[i], destination = next.positions[i];
-        const side = (i - 1) * (onBridge ? .21 : .39);
-        const swing = walking ? Math.sin(distance * 8.2 + i * .8) * gather * (1 - spread) : 0;
+        const gather = smoothstep(distance, i * .10, 1.26 + i * .14);
+        const spread = smoothstep(distance, route.length - 1.55 + i * .16, route.length);
+        const formation = gather * (1 - spread);
+        const following = (1 - i) * lerp(.23, .61, singleFile) * formation;
+        const individualDistance = clamp(distance + following, 0, route.length);
+        route.at(individualDistance, sample);
+        route.at(individualDistance + .20, ahead);
+        route.at(individualDistance - .20, behind);
+        ahead.sub(behind).normalize();
+        const side = (i - 1) * .34 * (1 - singleFile);
+        const swing = walking ? Math.sin(individualDistance * (8.0 + i * .28) + i * 1.3) * formation : 0;
         const x = sample.x + lerp((position.x - local.positions[0].x) * (1 - gather) + ahead.z * side * gather,
           destination.x - next.positions[0].x, spread);
         const z = sample.z + lerp((position.y - local.positions[0].y) * (1 - gather) - ahead.x * side * gather,
@@ -637,8 +642,8 @@ export function createPressRotation(stage, { stops, paths, briefingDoors, briefi
         const jot = notebook && onBriefing ? Math.max(asking, answering) : 0;
         const assemble = camera && stop === 1 && setup > 0 && !vanStatus.rolling
           ? Math.sin(setup * Math.PI) : 0;
-        person.position.set(x + .055 * glance, sample.y + Math.abs(swing) * .021, z);
-        person.rotation.z = -.065 * glance;
+        person.position.set(x + .055 * glance, sample.y + Math.abs(swing) * (.019 + i * .004), z);
+        person.rotation.z = -.065 * glance + .035 * swing;
         if (activeSpeaker) speechPosition = person.position;
         const interview = onBriefing;
         const target = stop === 0 ? local.positions[i === 0 ? 1 : 0] : local.target;
@@ -646,13 +651,13 @@ export function createPressRotation(stage, { stops, paths, briefingDoors, briefi
         const direction = walking ? Math.atan2(ahead.x, ahead.z) : reportYaw + .10 * glance;
         const turn = direction - person.rotation.y;
         person.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (initialized ? 1 - Math.exp(-9 * dt) : 1);
-        legs[0].rotation.x = swing * .46;
-        legs[1].rotation.x = -swing * .46;
-        arms[0].rotation.x = (camera ? -.76 * record : 0) - swing * .31
+        legs[0].rotation.x = swing * (.48 - i * .026);
+        legs[1].rotation.x = -legs[0].rotation.x;
+        arms[0].rotation.x = (camera ? -.76 * record : 0) - swing * (camera ? .16 : .34)
           - (notebook ? .92 : .30) * gesture - .34 * emphasis - .63 * assemble
           - jot * (.21 + .25 * Math.sin(phase * 11));
         arms[0].rotation.z = -(.21 * gesture + .27 * emphasis);
-        arms[1].rotation.x = -(notebook ? 1.15 : camera ? .72 : 1.28) * record + swing * .36
+        arms[1].rotation.x = -(notebook ? 1.15 : camera ? .72 : 1.28) * record + swing * (notebook ? .21 : .36)
           - (camera ? .09 : .31) * gesture - .44 * assemble;
         arms[1].rotation.z = .12 * gesture + .17 * emphasis;
         head.rotation.x = .16 * Math.sin(beat * 1.5) * working + (notebook ? .20 * gesture : 0) + .23 * jot + .24 * assemble;

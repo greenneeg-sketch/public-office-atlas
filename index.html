@@ -92,6 +92,17 @@
   @media (pointer: coarse) { .character-actions kbd { display: none; } }
   body.character-controlling #hint { visibility: hidden; }
   body.character-controlling #scene canvas:focus { outline: none; }
+  #drone-bearing[hidden], #drone-photo-status:empty { display: none; }
+  #drone-bearing, #drone-photo-status {
+    position: fixed; top: calc(var(--toolbar-height, 62px) + 18px); z-index: 16;
+    left: 50%; transform: translateX(-50%); border-radius: 999px; padding: 6px 11px;
+    background: #102a34eb; color: #f6fafb; font-size: 12px; font-weight: 700;
+    white-space: nowrap; pointer-events: none;
+  }
+  #drone-bearing { display: flex; align-items: center; gap: 5px; }
+  #drone-arrow { display: inline-block; color: #ffdc8a; font-size: 16px;
+    transform: rotate(var(--bearing, 0deg)); }
+  #drone-photo-status { top: calc(var(--toolbar-height, 62px) + 55px); }
   body.drone-controlling #scene canvas { cursor: grab; }
   body.drone-controlling #scene canvas:active { cursor: grabbing; }
   #panel { --panel-top: calc(var(--header-height, 66px) + 10px); --panel-bottom: 14px;
@@ -259,6 +270,8 @@
 <p id="hint"><span id="character-prompt" hidden></span>드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다
   <a href="https://open-meteo.com/" target="_blank" rel="noopener">기상 데이터 Open-Meteo</a>
 </p>
+<div id="drone-bearing" hidden><span id="drone-arrow" aria-hidden="true">▲</span>섬 방향</div>
+<p id="drone-photo-status" role="status"></p>
 <section id="character-controls" hidden aria-label="캐릭터 조종">
   <div class="character-dpad" role="group" aria-label="이동">
     <button type="button" data-direction="up" aria-label="앞으로">↑</button>
@@ -294,7 +307,7 @@ import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
-import { createPressRotation } from './src/press-crew.js?v=continuous-briefing-dialogue';
+import { createPressRotation } from './src/press-crew.js?v=single-file-crossing';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
@@ -2819,14 +2832,15 @@ function beginCharacterControl(kind) {
   characterControls.setAttribute('aria-label', characterNames[kind] + ' 조종');
   const altitudeControls = kind === 'ufo' || kind === 'drone';
   characterJumpButton.hidden = kind === 'robot' || kind === 'turtle';
-  characterActionButton.hidden = kind === 'turtle' || kind === 'drone';
+  characterActionButton.hidden = kind === 'turtle';
   characterRiseButton.hidden = !altitudeControls;
   characterJumpButton.querySelector('kbd').hidden = !altitudeControls;
   characterJumpLabel.textContent = kind === 'dragon' || altitudeControls ? '하강' : '점프';
-  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승', ufo: '빔 켜기', turtle: '', drone: '' }[kind];
+  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승', ufo: '빔 켜기', turtle: '', drone: '사진 저장' }[kind];
   characterActionButton.removeAttribute('aria-pressed');
   characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀', turtle: '원래 자리로', drone: '지도 시점으로' }[kind] ?? '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
+  characterActionButton.disabled = kind === 'drone' && dronePhotoBusy;
   characterControls.querySelector('[data-direction="left"]').setAttribute('aria-label', kind === 'drone' ? '왼쪽 회전' : '왼쪽');
   characterControls.querySelector('[data-direction="right"]').setAttribute('aria-label', kind === 'drone' ? '오른쪽 회전' : '오른쪽');
   document.body.classList.add('character-controlling');
@@ -2857,6 +2871,10 @@ function stopCharacter(time, followReturn = true) {
   } else if (characterView?.kind === 'drone') {
     endDroneLook();
     document.body.classList.remove('drone-controlling');
+    dronePhotoPending = false;
+    dronePhotoBusy = false;
+    characterActionButton.disabled = false;
+    dronePhotoStatus.textContent = '';
     drone.release();
     restoreCharacterView();
   } else if (characterView?.kind === 'turtle') {
@@ -2886,7 +2904,8 @@ function characterAction(action) {
   } else if (characterView.kind === 'ufo') {
     ufoAction(action);
   } else if (characterView.kind === 'drone') {
-    if (action !== 'primary') drone.changeAltitude(action === 'rise' ? 1 : -1);
+    if (action === 'primary') requestDronePhoto();
+    else drone.changeAltitude(action === 'rise' ? 1 : -1);
   } else if (action === 'jump') {
     if (kaijuEvent.jumpAt === null) kaijuEvent.jumpAt = time;
   } else if (time - kaijuEvent.breathAt >= 1.15) {
@@ -3591,6 +3610,64 @@ droneTag.addEventListener('click', startDroneControl);
 sceneEl.append(droneTag);
 const droneLabel = { el: droneTag, width: 50, height: 32 };
 const droneEmptyInput = new Set();
+const droneBearing = document.querySelector('#drone-bearing');
+const droneArrow = document.querySelector('#drone-arrow');
+const dronePhotoStatus = document.querySelector('#drone-photo-status');
+const islandBearing = new THREE.Vector3(), droneForward = new THREE.Vector3();
+let displayedBearing, dronePhotoPending = false, dronePhotoBusy = false, dronePhotoMessageTimer;
+
+function updateDroneBearing(piloted) {
+  if (!piloted) {
+    droneBearing.hidden = true;
+    return;
+  }
+  islandStage.getWorldPosition(islandBearing).sub(drone.camera.position);
+  const offshore = Math.hypot(islandBearing.x, islandBearing.z);
+  // Separate entry and exit distances so the indicator doesn't flicker at the edge.
+  droneBearing.hidden = offshore < (droneBearing.hidden ? 36 : 32);
+  if (droneBearing.hidden) return;
+  drone.camera.getWorldDirection(droneForward);
+  const viewYaw = Math.atan2(droneForward.x, droneForward.z);
+  const islandYaw = Math.atan2(islandBearing.x, islandBearing.z);
+  const bearing = Math.round(THREE.MathUtils.radToDeg(viewYaw - islandYaw));
+  if (bearing !== displayedBearing) {
+    droneArrow.style.setProperty('--bearing', bearing + 'deg');
+    displayedBearing = bearing;
+  }
+}
+
+function requestDronePhoto() {
+  if (dronePhotoBusy) return;
+  dronePhotoPending = true;
+  dronePhotoBusy = true;
+  characterActionButton.disabled = true;
+  dronePhotoStatus.textContent = '';
+}
+
+function saveDronePhoto() {
+  dronePhotoPending = false;
+  // Read the frame before the browser clears the WebGL drawing buffer.
+  renderer.domElement.toBlob(blob => {
+    dronePhotoBusy = false;
+    characterActionButton.disabled = false;
+    if (blob) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const timestamp = new Date().toISOString().slice(0, 19).replaceAll(':', '-');
+      link.href = url;
+      link.download = `atlas-drone-${timestamp}.png`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    }
+    if (characterView?.kind !== 'drone') return;
+    dronePhotoStatus.textContent = blob ? '사진을 저장했어요' : '사진을 저장하지 못했어요';
+    clearTimeout(dronePhotoMessageTimer);
+    dronePhotoMessageTimer = setTimeout(() => { dronePhotoStatus.textContent = ''; }, 2100);
+  }, 'image/png');
+}
+
 function startDroneControl() {
   if (!beginCharacterControl('drone')) return;
   drone.begin();
@@ -3757,6 +3834,8 @@ const clock = new THREE.Clock();
   const renderCamera = dronePiloted ? drone.camera : camera;
   ocean.followCamera(renderCamera);
   renderer.render(scene, renderCamera);
+  if (dronePiloted && dronePhotoPending) saveDronePhoto();
+  updateDroneBearing(dronePiloted);
   visibleLabels.length = 0;
   for (const label of labels) {
     const { el, b } = label;
