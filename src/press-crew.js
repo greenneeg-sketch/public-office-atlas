@@ -18,16 +18,27 @@ function piece(parent, geometry, material, position, scale) {
   return mesh;
 }
 
-function makeReporter({ color, skin, hair, camera, notebook, speaker = false }) {
+function makeReporter({ color, skin, hair, camera, notebook, speaker = false, woman = false }) {
   const person = new THREE.Group();
-  const jacket = paint(color), skinTone = paint(skin);
+  if (woman) person.name = 'woman-field-reporter';
+  const jacket = paint(color), skinTone = paint(skin), hairColor = paint(hair);
   piece(person, box, jacket, [0, .56, 0], [.244, .328, .163]);
   piece(person, box, paper, [0, .655, .088], [.067, .123, .021]);
   const head = new THREE.Group();
   head.position.set(0, .824, 0);
   person.add(head);
   piece(head, face, skinTone, [0, 0, 0], [.098, .105, .092]);
-  piece(head, face, paint(hair), [0, .048, -.014], [.103, .070, .094]);
+  piece(head, face, hairColor, [0, .048, -.014], [.103, .070, .094]);
+  if (woman) {
+    // Keep the face clear and shape the longer cut around the sides and back.
+    piece(head, face, hairColor, [0, -.057, -.065], [.115, .136, .059]);
+    for (const side of [-1, 1]) {
+      const lock = piece(head, face, hairColor, [side * .087, -.041, -.014], [.043, .121, .075]);
+      lock.rotation.z = side * -.12;
+    }
+    const fringe = piece(head, face, hairColor, [.025, .070, .050], [.080, .031, .060]);
+    fringe.rotation.z = -.28;
+  }
   const arms = [], legs = [];
   for (const side of [-1, 1]) {
     const arm = new THREE.Group();
@@ -136,12 +147,12 @@ function makePressVan(stage) {
   };
 }
 
-function makeCrew(stage, name, colors) {
+function makeCrew(stage, name, colors, womanLead) {
   const group = new THREE.Group();
   group.name = name;
   stage.add(group);
   const members = [
-    { color: colors[0], skin: 0xdca184, hair: 0x302b29 },
+    { color: colors[0], skin: 0xdca184, hair: 0x302b29, woman: womanLead },
     { color: colors[1], skin: 0xbf866d, hair: 0x48332b, camera: true },
     { color: colors[2], skin: 0xc99270, hair: 0x242a30, notebook: true }
   ].map(makeReporter);
@@ -240,10 +251,10 @@ export function createPressRotation(stage, { stops, paths, doorway, speakerPoint
   const routes = paths.map((path, index) =>
     makeRoute(path, stops[index].positions[0], stops[(index + 1) % stops.length].positions[0]));
   const departures = routes.map(route => Math.max(12.6, shiftLength - route.length / 1.48));
-  const teamColors = [[0xb7583e, 0x507991, 0x386a58], [0x7d598c, 0x46627a, 0xb39158],
+  const teamColors = [[0x9d464b, 0x507991, 0x386a58], [0x7d598c, 0x46627a, 0xb39158],
     [0x377e79, 0x4e8291, 0x776087]];
   const teams = teamColors.map((colors, index) => ({
-    members: makeCrew(stage, `rotating-press-team-${index + 1}`, colors),
+    members: makeCrew(stage, `rotating-press-team-${index + 1}`, colors, index === 0),
     startStop: index,
     age: index * (shiftLength + .65)
   }));
