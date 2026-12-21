@@ -278,7 +278,7 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createPressCrew } from './src/press-crew.js?v=press-footsteps';
+import { createPressRotation } from './src/press-crew.js?v=rotating-press-desks';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=swimming-shore';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
@@ -1752,11 +1752,15 @@ const blueHouseWalkway = new THREE.CubicBezierCurve(
   seogang.northLanding.clone().add(new THREE.Vector2(0, -1.26)),
   forecourtPoint(blueHouseBuildingForWalkway, 2.80, 3.23), forecourtPoint(blueHouseBuildingForWalkway, .50, 3.19)
 );
-const updatePressCrew = createPressCrew(islandStage, {
+const updatePressCrew = createPressRotation(islandStage, {
   southPath: assemblyWalkway, northPath: blueHouseWalkway, bridge: seogang,
   southPlaza: forecourtPoint(assemblyBuilding, 1.16, 3.82),
   northPlaza: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.92),
-  house: blueHouseBuildingForWalkway
+  house: blueHouseBuildingForWalkway,
+  doorway: forecourtPoint(blueHouseBuildingForWalkway, 0, 1.07),
+  speakerPoint: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.18),
+  assemblyPositions: [[.32, 3.29], [1.31, 3.76], [-.48, 3.74]].map(([x, z]) => forecourtPoint(assemblyBuilding, x, z)),
+  courtPositions: [[.55, 2.66], [1.31, 2.75], [-.55, 2.74]].map(([x, z]) => forecourtPoint(supremeCourtBuilding, x, z))
 });
 const supremeWalkway = new THREE.CurvePath();
 const olympicApproach = olympic.southLanding.clone();
@@ -1977,6 +1981,7 @@ for (let i = 0; i < 90; i++) {
   const x = (rand() - .5) * 42, z = (rand() - .5) * 30;
   if (Math.abs(z + .7) < 2.6) continue;                       // 강 위 제외
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
+  if (Math.abs(z - 8.6) < .83 && x > -6.1 && x < 10.1) continue; // 중계차가 다니는 남쪽 도로
   if (z < -7.6) continue;                                      // 뒷산 비탈 제외
   if (!clearOfFootpaths(x, z, .36)) continue;
   islandStage.add(tree(x, z, .7 + rand() * .8));
