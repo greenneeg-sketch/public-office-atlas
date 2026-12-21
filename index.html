@@ -237,7 +237,7 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
-import { createBlueDragon } from './src/blue-dragon.js?v=ufo-dragon-1221';
+import { createBlueDragon } from './src/blue-dragon.js?v=bugaksan-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
@@ -2091,7 +2091,7 @@ function addFoothill({ x, z, r, h = 1.7, seed = 0, grass = 0x6fae7d, forest = 0x
 
 // 북악산: 청와대 바로 뒤, 화강암 암봉과 능선 (왼쪽 산괴)
 addFoothill({ x: -10.5, z: -14.6, r: 6.6, seed: 3.3 });
-addPeak({ x: -10.5, z: -14.8, h: 9.0, r: 5.4, shape: 'jagged', seed: 4.1, snowAt: 1.1,
+const bugaksan = addPeak({ x: -10.5, z: -14.8, h: 9.0, r: 5.4, shape: 'jagged', seed: 4.1, snowAt: 1.1,
   grass: 0x548c5e, forest: 0x2c6340, rock: 0xa09c90, noise: .2, sx: 1.0, sz: .82 });
 addPeak({ x: -14.6, z: -16.0, h: 6.4, r: 4.1, shape: 'jagged', seed: 6.4, snowAt: 1.1,
   grass: 0x548c5e, rock: 0x9a968a, noise: .2, sx: 1.0, sz: .82 });
@@ -3035,7 +3035,12 @@ function updateRobot(t) {
   if (elapsed >= launchEnd) finishRobot(t);
 }
 
-const blueDragon = createBlueDragon(scene, blueHouseBuilding);
+// Use the existing peak mesh in island coordinates for both the flight and the replay camera.
+bugaksan.geometry.computeBoundingBox();
+const bugaksanSummit = new THREE.Vector3(
+  bugaksan.position.x, bugaksan.position.y + bugaksan.geometry.boundingBox.max.y, bugaksan.position.z
+);
+const blueDragon = createBlueDragon(islandStage, blueHouseBuilding, bugaksanSummit);
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const islandTurtle = createIslandTurtle(islandStage, scene, shoreline, seaLevel);
 const updateMapEnvironment = createMapEnvironment({
@@ -3267,8 +3272,8 @@ panel.addEventListener('click', event => {
   islandTurtle.cancel(clock.getElapsedTime());
   if (play.dataset.playBuildingScene === 'dragon') {
     closePanel();
-    flyTo(new THREE.Vector3(blueHouseBuilding.x, 6.6, blueHouseBuilding.z - 4.5), 20, 1.03,
-      new THREE.Vector3(.25, .64, 1));
+    const view = bugaksanSummit.clone().lerp(new THREE.Vector3(blueHouseBuilding.x, 6.6, blueHouseBuilding.z), .50);
+    flyTo(view, 21, 1.03, new THREE.Vector3(.25, .64, 1));
     blueDragon.play(clock.getElapsedTime());
     return;
   }

@@ -92,13 +92,15 @@ function dragonBody() {
   return body;
 }
 
-export function createBlueDragon(scene, building) {
+export function createBlueDragon(island, building, summit) {
   const root = new THREE.Group();
-  root.position.set(building.x, 0, building.z);
+  root.name = 'blue-dragon';
+  root.position.set(summit.x, 0, summit.z);
   root.visible = false;
-  scene.add(root);
+  island.add(root);
   const body = dragonBody();
   const head = dragonHead();
+  head.name = 'blue-dragon-head';
   root.add(body, head);
   const spines = Array.from({ length: 14 }, (_, i) => {
     const fin = new THREE.Mesh(new THREE.ConeGeometry(.07, .21, 4), i % 3 === 0 ? jade : blue);
@@ -110,12 +112,18 @@ export function createBlueDragon(scene, building) {
     root.add(mesh);
     return { mesh, section };
   }));
-  // The peak behind the Blue House is at local x = 1.5, z = -9 and is 6.7 units high.
+  const peak = summit.y;
+  const houseX = building.x - summit.x, houseZ = building.z - summit.z;
+  // Both ends of the flight pass inside the peak on its far slope. The
+  // final descent leaves enough distance for the entire trailing body to enter.
   const trail = [
-    [1.45, .75, -17], [1.45, 1.35, -14.5], [1.4, 4.1, -11.9], [1.5, 7.35, -9.2],
-    [2.9, 7.8, -5.3], [4.6, 6.85, -.4], [2.55, 6.35, 3.65], [-1.3, 6.8, 4],
-    [-4.55, 6.25, 1.8], [-4.9, 6.6, -2.4], [-2.45, 7.6, -5.9], [1.5, 7.3, -9.25],
-    [1.45, 4.35, -12.4], [1.45, 1.15, -15.7], [1.45, .45, -18.6]
+    [-.30, .74, -.96], [-.36, 3.9, -.74], [-.34, peak - .52, -.43],
+    [-.12, peak + .66, -.22], [1.32, peak + .94, 1.75],
+    [houseX + 4.6, 6.85, houseZ - .4], [houseX + 2.55, 6.35, houseZ + 3.65],
+    [houseX - 1.3, 6.8, houseZ + 4], [houseX - 4.55, 6.25, houseZ + 1.8],
+    [houseX - 4.9, 6.6, houseZ - 2.4], [houseX - 2.45, peak + .46, houseZ - 5.9],
+    [-.23, peak + .83, -.31], [.16, peak - .57, -.52], [.29, 4.75, -.68],
+    [.31, 1.65, -.72], [.31, .25, -.74]
   ].map(point => new THREE.Vector3(...point));
   const orbit = new THREE.CatmullRomCurve3(trail);
   orbit.arcLengthDivisions = 220;
@@ -130,20 +138,20 @@ export function createBlueDragon(scene, building) {
   });
   let bolt = null, boltGlow = null;
   const flashLight = new THREE.PointLight(0xcfe6ff, 0, 60, 1.4);
-  flashLight.position.set(1.5, 11, -6);
+  flashLight.position.set(.3, peak + 4, -.45);
   root.add(flashLight);
-  const STRIKES = [0.12, 0.62, 3.1];   // 등장 직후 두 번, 한 바퀴 도는 중 한 번
+  const strikes = [2.24, 2.78, 4.85]; // Two strikes near the summit, then one on the way out.
   let strikeIndex = 0, strikeAt = -10;
   function makeBolt() {
     for (const old of [bolt, boltGlow]) {
       if (old) { old.removeFromParent(); old.geometry.dispose(); }
     }
-    const topX = 1.5 + (Math.random() - .5) * 5;
-    const topZ = -9 + (Math.random() - .5) * 3;
+    const topX = (Math.random() - .5) * 4;
+    const topZ = -.7 + (Math.random() - .5) * 2.4;
     const pts = [];
     let x = topX, z = topZ;
     for (let i = 0; i <= 7; i++) {
-      pts.push(new THREE.Vector3(x, 16.5 - i * 1.35, z));
+      pts.push(new THREE.Vector3(x, peak + 8.7 - i * 1.35, z));
       x += (Math.random() - .5) * 1.15;
       z += (Math.random() - .5) * .8;
     }
@@ -154,7 +162,7 @@ export function createBlueDragon(scene, building) {
     root.add(boltGlow, bolt);
   }
   function updateLightning(elapsed) {
-    if (strikeIndex < STRIKES.length && elapsed >= STRIKES[strikeIndex]) {
+    if (strikeIndex < strikes.length && elapsed >= strikes[strikeIndex]) {
       strikeAt = elapsed;
       strikeIndex++;
       makeBolt();
@@ -182,7 +190,7 @@ export function createBlueDragon(scene, building) {
     const progress = THREE.MathUtils.clamp(elapsed / DURATION, 0, 1);
     // 나올 때와 사라질 때는 천천히, 한 바퀴 도는 동안은 빠르게
     const eased = progress * progress * (3 - 2 * progress);
-    const travel = THREE.MathUtils.lerp(BODY_LAG, 1, progress * .35 + eased * .65);
+    const travel = progress * .35 + eased * .65;
     const swell = Math.sin(Math.PI * progress);   // 몸통 물결은 중간에 가장 크게
     for (const [i, point] of points.entries()) {
       const s = i / (SECTION_COUNT - 1);
