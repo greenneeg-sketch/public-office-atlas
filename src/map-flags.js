@@ -22,40 +22,15 @@ function label(ctx, text, x, y, size, color) {
   ctx.fillText(text, x, y);
 }
 
-function mugunghwa(ctx, text, petals, center, ink, rays = false) {
-  ctx.fillStyle = petals;
-  for (let i = 0; i < 5; i++) {
-    ctx.save();
-    ctx.rotate(i * Math.PI * 2 / 5);
-    ctx.beginPath(); ctx.moveTo(0, -17);
-    ctx.bezierCurveTo(-39, -34, -51, -87, -22, -91);
-    ctx.quadraticCurveTo(-8, -101, 5, -91);
-    ctx.bezierCurveTo(33, -100, 48, -66, 21, -35);
-    ctx.closePath(); ctx.fill();
-    if (rays) { ctx.strokeStyle = '#deaf66'; ctx.lineWidth = 3.3; ctx.stroke(); }
-    ctx.restore();
-  }
-  if (rays) {
-    ctx.fillStyle = '#f0c97d';
-    for (let i = 0; i < 15; i++) {
-      ctx.save(); ctx.rotate(i * Math.PI * 2 / 15);
-      ctx.beginPath(); ctx.moveTo(-6, -28); ctx.lineTo(1, -59); ctx.lineTo(5, -29); ctx.fill();
-      ctx.restore();
-    }
-  }
-  circle(ctx, 0, 0, 33, center);
-  label(ctx, text, 0, 1, 28, ink);
-}
-
 function institution(ctx, w, h, background, draw) {
   ctx.fillStyle = background; ctx.fillRect(0, 0, w, h);
   ctx.save(); ctx.translate(w / 2, h / 2); ctx.scale(h / 360, h / 360);
   draw(ctx); ctx.restore();
 }
 
-function presidentialStandard() {
-  const flag = makeFlagDesign('봉황기', (ctx, w, h) => {
-    ctx.fillStyle = '#006d9d';
+function vectorFlag(name, file, fieldColor) {
+  const flag = makeFlagDesign(name, (ctx, w, h) => {
+    ctx.fillStyle = fieldColor;
     ctx.fillRect(0, 0, w, h);
   });
   const texture = flag.material.map;
@@ -65,22 +40,8 @@ function presidentialStandard() {
     canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
     texture.needsUpdate = true;
   }, { once: true });
-  image.src = new URL('../assets/flags/presidential-standard.svg', import.meta.url).href;
+  image.src = new URL(`../assets/flags/${file}`, import.meta.url).href;
   return flag;
-}
-
-function court(ctx) {
-  ctx.fillStyle = '#eed550';
-  for (let i = 0; i < 25; i++) {
-    ctx.save(); ctx.rotate(i * Math.PI * 2 / 25);
-    ctx.beginPath(); ctx.ellipse(0, i % 5 === 0 ? -61 : -56, i % 5 === 0 ? 11 : 6, i % 5 === 0 ? 32 : 19, 0, 0, Math.PI * 2);
-    ctx.fill(); ctx.restore();
-  }
-  ctx.fillStyle = '#fff9dd';
-  ctx.beginPath(); ctx.moveTo(-39, -22); ctx.quadraticCurveTo(-16, -31, 0, -20);
-  ctx.quadraticCurveTo(16, -31, 39, -22); ctx.lineTo(39, 23);
-  ctx.quadraticCurveTo(15, 15, 0, 25); ctx.quadraticCurveTo(-15, 15, -39, 23); ctx.closePath(); ctx.fill();
-  label(ctx, '법원', 0, 1, 31, '#635723');
 }
 
 function prosecution(ctx, w, h) {
@@ -143,12 +104,10 @@ export function makeFlagDesign(name, painter, ratio = 1.5) {
 export function makeBuildingFlags(drawTaegeukgi) {
   return {
     korea: makeFlagDesign('태극기', drawTaegeukgi),
-    phoenix: presidentialStandard(),
-    assembly: makeFlagDesign('국회기', (ctx, w, h) => institution(ctx, w, h, '#76bde4', ink =>
-      mugunghwa(ink, '국회', '#e3b743', '#f8e7b3', '#6b5422'))),
-    court: makeFlagDesign('법원기', (ctx, w, h) => institution(ctx, w, h, '#29266b', court)),
-    constitution: makeFlagDesign('헌법재판소기', (ctx, w, h) => institution(ctx, w, h, '#21355f', ink =>
-      mugunghwa(ink, '헌법', '#872c2c', '#fff5d2', '#6e2626', true))),
+    phoenix: vectorFlag('봉황기', 'presidential-standard.svg', '#006d9d'),
+    assembly: vectorFlag('국회기', 'national-assembly.svg', '#0c2b80'),
+    court: vectorFlag('법원기', 'korean-courts.svg', '#003478'),
+    constitution: vectorFlag('헌법재판소기', 'constitutional-court.svg', '#003478'),
     prosecution: makeFlagDesign('공소청기', prosecution),
     american: makeFlagDesign('성조기', american, 1.9),
     powMia: makeFlagDesign('POW/MIA기', powMia)

@@ -183,12 +183,17 @@
 - 3D 지도는 바다로 둘러싸인 섬으로 표현한다. 한강은 섬 양쪽 해안에서 바다와
   이어지고, 서울 날씨와 낮·밤에 따라 바다와 하늘의 색이 바뀐다.
 - 공소청 앞 정원에는 청사 사진을 참고한 ‘정의·질서·평화’ 조형물을 두고,
-  경찰청 청사 상단의 참수리와 한글 간판에는 야간 조명을 적용한다.
+  명판은 글자를 키워 앞쪽으로 배치하고 밤에도 읽히게 한다. 경찰청 청사 상단의
+  참수리와 한글 간판에는 야간 조명을 적용한다.
   참수리·저울·태극 무궁화는 [경찰청 상징 안내](https://www.police.go.kr/www/agency/intro/intro02.jsp)를
   기준으로 한다. [Lee6597이 벡터화한 경찰청 휘장](https://commons.wikimedia.org/wiki/File:Korean_National_Police_Agency_Emblem.svg)
   중앙 문양을 분리해 옥상 표지와 정문 깃발에 적용한다.
 - 청사 앞 깃발은 사진과 기관기 규정을 기준으로 배치한다. 백악관은 본관 지붕과
-  남·북쪽 잔디밭의 깃대를 구분하며, 지도 축척에 맞게 깃대 간격을 조정한다.
+  앞 잔디밭의 깃대를 구분한다. 러시모어산 쪽 뒤 잔디밭의 성조기는 제거한다.
+  [국회기](https://commons.wikimedia.org/wiki/File:Flag_of_the_National_Assembly_of_Korea.svg),
+  [법원기](https://commons.wikimedia.org/wiki/File:Flag_of_Korean_Courts.svg),
+  [헌법재판소기](https://commons.wikimedia.org/wiki/File:Flag_of_the_Constitutional_Court_of_Korea.svg)는
+  각 기관 문양을 담은 벡터 도안을 쓴다.
   청와대 봉황기는 [대통령표장에 관한 공고](https://law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000191838)를
   따르는 [Great Brightstar의 벡터 도안](https://commons.wikimedia.org/wiki/File:Flag_of_the_President_of_South_Korea.svg)을
   담는다. 현수막 비율은 3:2이며, 두 봉황의 날개·꼬리와 중앙 무궁화가 보이게 한다.
@@ -241,6 +246,8 @@
   눈꺼풀과 입술로 표정을 표현한다. 정수리의 머리 표면을 닫아 두피 점을
   가리고 피부는 한 톤 밝힌다. 헤어스타일, 재킷과 출입증은 확대해 볼 수 있다.
   마이크·카메라·수첩의 모양으로 각 역할을 구분한다.
+  중계차·마이크·카메라에 [SBS 심볼과 로고타입](https://about.sbs.co.kr/ci)을
+  달고 마이크는 손의 움직임을 따라가면서도 위를 향하게 한다.
   드론 카메라 시점에서도 기자들의 이동·취재와 말풍선이 이어진다.
   취재를 마치면 남쪽 보도와 올림픽대교·서강대교를 걸어서 다음 장소로 이동한다.
   국회의사당에서는 스탠딩, 대법원에서는 중계차·현장 취재, 청와대에서는 취재와

@@ -294,11 +294,11 @@ import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
-import { createPressRotation } from './src/press-crew.js?v=closed-hair-crowns';
+import { createPressRotation } from './src/press-crew.js?v=sbs-press-equipment';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
-import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=presidential-standard';
+import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=institutional-standards';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
 
@@ -1191,10 +1191,8 @@ function whiteHouse() {
   stairs(group, 2.5, 3, 2.25, limestone);
   addFlagpole(group, { x: 0, y: 2.37, z: 0, height: 1.39, width: .86,
     flags: [buildingFlags.american, buildingFlags.powMia], gold: false });
-  // The model faces the North Lawn; the South Lawn is behind the residence.
+  // Keep the flag on the North Lawn in front of the residence.
   addFlagpole(group, { x: -1.78, z: 3.18, height: 2.95, width: 1.08,
-    flags: [buildingFlags.american], gold: false });
-  addFlagpole(group, { x: 1.67, z: -2.94, height: 2.95, width: 1.08,
     flags: [buildingFlags.american], gold: false });
   return group;
 }
@@ -1205,7 +1203,7 @@ function signBoard(text, width, bg, fg, nightPower = 0) {
     x.fillStyle = background; x.fillRect(0, 0, w, h);
     x.fillStyle = foreground; x.font = `900 ${h * .62}px sans-serif`;
     x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText(text, w / 2, h * .54);
+    x.fillText(text, w / 2, h * .54, w * .90);
   }, 512, 128, 1, 1);
   const face = new THREE.MeshStandardMaterial({ map: paint(bg, fg), roughness: .7 });
   if (nightPower > 0) {
@@ -1505,8 +1503,11 @@ function prosecutionMonument() {
   geometry.computeVertexNormals();
   const metal = new THREE.MeshStandardMaterial({ color: 0x41474a, metalness: .27, roughness: .52, side: THREE.DoubleSide });
   monument.add(new THREE.Mesh(geometry, metal));
-  const plaque = signBoard('정의 · 질서 · 평화', .62, '#30373b', '#e9dbb5');
-  plaque.scale.y = .64; plaque.position.set(0, .077, .40); plaque.rotation.x = -.42;
+  const plaque = signBoard('정의 · 질서 · 평화', 1.36, '#23292d', '#fff0c6', .8);
+  plaque.name = 'justice-order-peace-inscription';
+  plaque.scale.y = .70;
+  plaque.position.set(0, .145, .42);
+  plaque.rotation.x = -.30;
   monument.add(plaque);
   return monument;
 }
@@ -2002,7 +2003,10 @@ for (let i = 0; i < 90; i++) {
   if (Math.abs(z - 8.6) < .83 && x > -6.1 && x < 10.1) continue; // 중계차가 다니는 남쪽 도로
   if (z < -7.6) continue;                                      // 뒷산 비탈 제외
   if (!clearOfFootpaths(x, z, .36)) continue;
-  islandStage.add(tree(x, z, .7 + rand() * .8));
+  // Leave the view of the prosecution monument's inscription clear from the path.
+  const nearInscription = z > 10.4 && z < 12 && Math.abs(x - 17) < 1.25;
+  const treeX = nearInscription ? x + Math.sign(x - 17) * 1.35 : x;
+  islandStage.add(tree(treeX, z, .7 + rand() * .8));
 }
 // 건물 뒷편 세 산: 북악산·러시모어산·한라산 (2026-12-21 사용자 요청)
 // 설악산·백두산은 제거하고 세 산을 균형 있게 배치한다: 청와대 뒤 북악산

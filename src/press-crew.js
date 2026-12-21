@@ -27,8 +27,36 @@ const highlight = paint(0xf0efe5);
 const recordingLight = paint(0xea5047);
 const warmSkinLight = new THREE.Color(0xffecd9);
 
+const signatures = document.createElement('canvas');
+signatures.width = 384;
+signatures.height = 162;
+const signatureContext = signatures.getContext('2d');
+signatureContext.fillStyle = '#ffffff';
+signatureContext.fillRect(0, 0, signatures.width, signatures.height);
+const signatureTexture = new THREE.CanvasTexture(signatures);
+signatureTexture.colorSpace = THREE.SRGBColorSpace;
+signatureTexture.anisotropy = 4;
+const signatureImage = new Image();
+signatureImage.addEventListener('load', () => {
+  const width = signatures.width * .88;
+  const height = width * signatureImage.naturalHeight / signatureImage.naturalWidth;
+  signatureContext.drawImage(signatureImage, (signatures.width - width) / 2,
+    (signatures.height - height) / 2, width, height);
+  signatureTexture.needsUpdate = true;
+}, { once: true });
+signatureImage.src = new URL('../assets/sbs-signature.svg', import.meta.url).href;
+const signatureMaterial = new THREE.MeshBasicMaterial({ map: signatureTexture, toneMapped: false });
+
+function pressSignature(parent, width, x, y, z, yaw = 0) {
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(width, width * (162 / 384)), signatureMaterial);
+  badge.name = 'sbs-signature';
+  badge.position.set(x, y, z);
+  badge.rotation.y = yaw;
+  parent.add(badge);
+}
+
 function bakeParts(parent) {
-  const parts = parent.children.filter(child => child.isMesh);
+  const parts = parent.children.filter(child => child.isMesh && !child.material.map);
   if (parts.length < 2) return;
   const shapes = parts.map(part => {
     part.updateMatrix();
@@ -184,6 +212,8 @@ function makeCamera(equipment, compact = false) {
   piece(equipment, box, gear, [0, .103, -.018], [.056, .044, .146]);
   piece(equipment, box, recordingLight, [.045, .052, .125], [.017, .014, .012]);
   if (!compact) piece(equipment, box, gear, [-.092, .028, -.045], [.041, .041, .065]);
+  pressSignature(equipment, .137, .089, -.020, -.020, Math.PI / 2);
+  pressSignature(equipment, .128, -.076, -.020, .027, -Math.PI / 2);
 }
 
 function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1, camera, notebook, speaker = false, woman = false }) {
@@ -232,6 +262,7 @@ function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1,
     legs.push(leg);
   }
   const equipment = new THREE.Group();
+  const microphone = !camera && !notebook && !speaker;
   if (camera) {
     equipment.position.set(-.128, .717, .10);
     person.add(equipment);
@@ -244,10 +275,15 @@ function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1,
       piece(equipment, box, paper, [0, .016, .051], [.091, .009, .119]);
       for (const z of [.024, .052, .079])
         piece(equipment, box, lens, [0, .021, z], [.066, .003, .005]);
-    } else if (!speaker) {
-      piece(equipment, cylinder, gear, [0, -.030, .014], [.015, .103, .015]);
-      piece(equipment, box, microphoneFlag, [0, -.061, .014], [.045, .032, .045]);
-      piece(equipment, rounded, dark, [0, -.094, .014], [.028, .036, .028]);
+    } else if (microphone) {
+      equipment.name = 'reporter-microphone';
+      piece(equipment, cylinder, gear, [0, .018, 0], [.015, .136, .015]);
+      piece(equipment, box, highlight, [0, .058, 0], [.090, .055, .087]);
+      piece(equipment, rounded, dark, [0, .118, 0], [.031, .038, .031]);
+      for (const side of [-1, 1]) {
+        pressSignature(equipment, .082, side * .046, .058, 0, side * Math.PI / 2);
+        pressSignature(equipment, .082, 0, .058, side * .044, side < 0 ? Math.PI : 0);
+      }
     }
     if (!speaker) {
       const strap = piece(body, box, gear, [-.048, .558, .097], [.024, .238, .013]);
@@ -257,7 +293,7 @@ function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1,
   }
   // Combine static details within each moving part to keep draw calls low.
   for (const part of [body, head, ...arms, ...legs, equipment]) bakeParts(part);
-  return { person, head, arms, legs, equipment, camera, notebook };
+  return { person, head, arms, legs, equipment, camera, notebook, microphone };
 }
 
 function aim(object, x, z) {
@@ -286,13 +322,16 @@ function makePressVan(stage) {
   const van = new THREE.Group();
   van.name = 'satellite-press-van';
   stage.add(van);
-  const white = paint(0xe7ece5), stripe = paint(0x2b7587), glass = paint(0x3b6776);
+  const white = paint(0xe7ece5), stripe = paint(0x005192), glass = paint(0x3b6776);
   const warm = new THREE.MeshBasicMaterial({ color: 0xffdfa1 });
   piece(van, box, white, [0, .365, -.24], [.70, .51, 1.10]);
   piece(van, box, white, [0, .255, .41], [.70, .32, .48]);
   const windshield = piece(van, box, glass, [0, .459, .405], [.62, .225, .052]);
   windshield.rotation.x = -.31;
   piece(van, box, stripe, [0, .248, -.19], [.711, .115, 1.06]);
+  for (const side of [-1, 1])
+    pressSignature(van, .81, side * .356, .453, -.25, side * Math.PI / 2);
+  pressSignature(van, .50, 0, .441, -.795, Math.PI);
   const wheels = [];
   for (const x of [-.32, .32]) {
     for (const z of [-.52, .38]) {
@@ -516,7 +555,7 @@ export function createPressRotation(stage, { stops, paths, doorway, speakerPoint
         && sample.z > route.bridge.northLanding.y && sample.z < route.bridge.southLanding.y;
       const settled = stint === startStop ? 1 : smoothstep(phase, 0, 1.2);
       const record = settled * (1 - smoothstep(phase, depart - 1.25, depart));
-      for (const [i, { person, head, legs, arms, equipment, camera, notebook }] of members.entries()) {
+      for (const [i, { person, head, legs, arms, equipment, camera, notebook, microphone }] of members.entries()) {
         const position = local.positions[i], destination = next.positions[i];
         const side = (i - 1) * (onBridge ? .21 : .39);
         const swing = walking ? Math.sin(distance * 8.2 + i * .8) * gather * (1 - spread) : 0;
@@ -551,6 +590,8 @@ export function createPressRotation(stage, { stops, paths, doorway, speakerPoint
         head.rotation.x = .16 * Math.sin(beat * 1.5) * working + (notebook ? .20 * gesture : 0);
         head.rotation.y = .33 * glance;
         if (camera) equipment.rotation.set(-.14 * gesture, interview ? 0 : .20 * glance, .055 * gesture);
+        // Follow the hand position while cancelling the arm swing so the mic points up.
+        if (microphone) equipment.quaternion.copy(arms[1].quaternion).invert();
       }
     }
     if (running && !steady) {
