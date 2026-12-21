@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { connectSeoulWeather } from './seoul-weather.js?v=single-toolbar';
+import { connectSeoulWeather } from './seoul-weather.js?v=sun-arc-1221';
 
 const blend = THREE.MathUtils.lerp;
 const wrap = THREE.MathUtils.euclideanModulo;
@@ -59,7 +59,7 @@ function precipitation(scene, count, fallingAsSnow) {
   };
 }
 
-export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion }) {
+export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer }) {
   const seoulWeather = connectSeoulWeather();
   const rain = precipitation(scene, 720, false);
   const snow = precipitation(scene, 420, true);
@@ -73,6 +73,12 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const foamDay = color(0xd8eeea), foamNight = color(0x709ca4);
   const moon = color(0xa8bff7);
   const daylight = sun.color.clone();
+  const lowSun = color(0xff9a4d);          // sunrise / sunset warmth
+  const skyDay = color(0xffffff), skyDusk = color(0xffd9b0), skyNight = color(0x8fa8cc);
+  const groundDay = color(0x9fc6ba), groundNight = color(0x33505c);
+  const glintDusk = color(0xffc98a);
+  const sunDirection = new THREE.Vector3(0, 1, 0);
+  const moonDirection = new THREE.Vector3(-.42, .72, .55).normalize();
   const cloudDay = color(0xffffff), cloudNight = color(0x7284a6);
   const offBulb = color(0xa7b4ad), onBulb = color(0xffe7b1);
   const overcast = color(0xd9e0e5);
@@ -85,7 +91,9 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   let nextReading = Date.now();
   let reading = seoulWeather(nextReading);
   let previous = 0;
-  let night = Number(reading.night), cover = reading.weather.cover, haze = reading.weather.haze;
+  let night = 1 - (reading.sun?.daylight ?? Number(!reading.night));
+  let twilight = reading.sun?.twilight ?? 0;
+  let cover = reading.weather.cover, haze = reading.weather.haze;
   let rainOpacity = 0, snowOpacity = 0;
 
   return time => {
@@ -99,7 +107,10 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     const delta = THREE.MathUtils.clamp(time - previous, 0, .1);
     const rate = reduce ? 1 : 1 - Math.exp(-delta * 2.1);
     previous = time;
-    night = blend(night, Number(reading.night), rate);
+    // Continuous daylight from the sun's altitude: dawn and dusk now
+    // fade through twilight instead of flipping day/night at once.
+    night = blend(night, 1 - (reading.sun?.daylight ?? Number(!reading.night)), rate);
+    twilight = blend(twilight, reading.sun?.twilight ?? 0, rate);
     cover = blend(cover, target.cover, rate);
     haze = blend(haze, target.haze, rate);
     rainOpacity = blend(rainOpacity, target.rain, rate);
@@ -109,15 +120,39 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     blendSky(sky.material.uniforms.bottom.value, palette.bottom, night, haze);
     sky.material.uniforms.cloudCover.value = cover;
     blendSky(ocean.seaColor, palette.sea, night, haze);
-    ocean.glint.lerpColors(glintDay, glintNight, night);
+    ocean.glint.lerpColors(glintDay, glintNight, night).lerp(glintDusk, twilight * .55);
     island.foamTint.lerpColors(foamDay, foamNight, night);
     island.clock.value = reduce ? 0 : time;
-    sun.color.lerpColors(daylight, moon, night);
-    sun.intensity = blend(2.1, .31, night) * (1 - .56 * haze);
-    ambient.intensity = blend(.8, .52, night) + .08 * haze;
+
+    // Sun arc: the directional light (and therefore every building
+    // shadow) follows Seoul's real sun azimuth/altitude, warming and
+    // lengthening shadows near sunrise/sunset, then handing over to a
+    // fixed cool moonlight at night. Altitude is floored so shadows
+    // stay readable instead of stretching across the whole island.
+    const solar = reading.sun;
+    if (solar) {
+      const altitude = Math.max(solar.altitude, .12);
+      sunDirection.set(
+        Math.sin(solar.azimuth) * Math.cos(altitude),
+        Math.sin(altitude),
+        -Math.cos(solar.azimuth) * Math.cos(altitude)
+      ).normalize();
+    }
+    sun.position.copy(sunDirection).lerp(moonDirection, night).normalize().multiplyScalar(34);
+    if (sky.material.uniforms.sunDirection) {
+      sky.material.uniforms.sunDirection.value.copy(sunDirection);
+      sky.material.uniforms.twilight.value = twilight * (1 - haze * .7);
+    }
+    sun.color.lerpColors(daylight, lowSun, twilight * .85).lerp(moon, night);
+    const sunHeight = solar ? THREE.MathUtils.clamp(Math.sin(Math.max(solar.altitude, 0)) * 2.4, .18, 1) : 1;
+    sun.intensity = blend(2.15 * sunHeight, .3, night) * (1 - .56 * haze);
+    ambient.color.lerpColors(skyDay, skyDusk, twilight * .6).lerp(skyNight, night);
+    ambient.groundColor.lerpColors(groundDay, groundNight, night);
+    ambient.intensity = blend(.78, .5, night) + .1 * twilight + .08 * haze;
+    if (renderer) renderer.toneMappingExposure = blend(1.08, 1.0, night) + .05 * twilight;
     cloudMaterial.color.lerpColors(cloudDay, cloudNight, night).lerp(overcast, haze * .23);
     cloudMaterial.opacity = cover;
-    const power = THREE.MathUtils.smoothstep(night, .3, .82);
+    const power = THREE.MathUtils.smoothstep(night, .22, .78);
     lampMaterial.color.lerpColors(offBulb, onBulb, power);
     lampMaterial.emissiveIntensity = power * 1.9;
     lampGlow.opacity = power * .66;

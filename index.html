@@ -236,7 +236,7 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=mountain-flight';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=tailored-duel';
-import { createMapEnvironment } from './src/map-environment.js?v=police-signs';
+import { createMapEnvironment } from './src/map-environment.js?v=sun-arc-1221';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
 import { createIslandTurtle } from './src/island-turtle.js?v=turtle-head-gap-2';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
@@ -317,15 +317,16 @@ scene.add(islandStage);
 const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 14),
   new THREE.ShaderMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false,
     uniforms: { top: { value: new THREE.Color(0x69b0dc) }, bottom: { value: new THREE.Color(0xb7dbe4) },
-      cloudCover: { value: .48 } },
+      cloudCover: { value: .48 }, sunDirection: { value: new THREE.Vector3(0, 1, 0) },
+      twilight: { value: 0 } },
     vertexShader: `varying vec3 direction;
       void main() {
         direction = position;
         vec4 projected = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0);
         gl_Position = projected.xyww;
       }`,
-    fragmentShader: `uniform vec3 top, bottom;
-      uniform float cloudCover;
+    fragmentShader: `uniform vec3 top, bottom, sunDirection;
+      uniform float cloudCover, twilight;
       varying vec3 direction;
       void main() {
         vec3 ray = normalize(direction);
@@ -336,6 +337,11 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 14),
         float cloud = smoothstep(.73, 1.24, layers + patches) * smoothstep(.018, .09, ray.y)
           * (1.0 - smoothstep(.22, .48, ray.y));
         vec3 skyColor = mix(bottom, top, height);
+        // Warm glow pooled around the sun's azimuth at sunrise/sunset.
+        float towardSun = max(dot(normalize(vec3(ray.x, 0.0, ray.z)),
+          normalize(vec3(sunDirection.x, 0.0, sunDirection.z))), 0.0);
+        float glow = pow(towardSun, 3.0) * (1.0 - smoothstep(0.0, .38, ray.y)) * twilight;
+        skyColor = mix(skyColor, vec3(1.0, .55, .28), glow * .55);
         gl_FragColor = vec4(mix(skyColor, bottom * 1.15, cloud * cloudCover * .55), 1.0);
         #include <colorspace_fragment>
       }` }));
@@ -382,10 +388,13 @@ scene.add(ambient);
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
 sun.position.set(9, 15, 7);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -23; sun.shadow.camera.right = 23;
-sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -8;
-sun.shadow.bias = -0.0004;
+const shadowMapSize = Math.min(innerWidth, innerHeight) < 600 ? 1024 : 2048;
+sun.shadow.mapSize.set(shadowMapSize, shadowMapSize);
+sun.shadow.camera.left = -28; sun.shadow.camera.right = 28;
+sun.shadow.camera.top = 18; sun.shadow.camera.bottom = -16;
+sun.shadow.camera.near = 4; sun.shadow.camera.far = 80;
+sun.shadow.bias = -0.0002;
+sun.shadow.normalBias = .03;
 scene.add(sun);
 
 const mat = color => new THREE.MeshStandardMaterial({ color, roughness: .75 });
@@ -2379,7 +2388,7 @@ const blueDragon = createBlueDragon(scene, blueHouseBuilding);
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const islandTurtle = createIslandTurtle(islandStage, scene, shoreline, seaLevel);
 const updateMapEnvironment = createMapEnvironment({
-  scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion
+  scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer
 });
 let turtleReserved = false;
 const clock = new THREE.Clock();

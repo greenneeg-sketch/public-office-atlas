@@ -62,6 +62,44 @@ export function seoulIsNight(now, forecast = []) {
   return cosZenith < Math.cos(90.833 * degrees);
 }
 
+const smoothstep = (value, min, max) => {
+  const t = Math.min(1, Math.max(0, (value - min) / (max - min)));
+  return t * t * (3 - 2 * t);
+};
+
+// NOAA general solar position: altitude/azimuth (radians, azimuth from
+// north clockwise) plus continuous daylight/twilight factors so lighting
+// can follow the sun instead of switching day/night in one step.
+export function seoulSunPosition(now) {
+  const startOfDay = Math.floor((now + seoulOffset) / day) * day - seoulOffset;
+  const date = new Date(now + seoulOffset);
+  const january = Date.UTC(date.getUTCFullYear(), 0, 1);
+  const yearLength = (Date.UTC(date.getUTCFullYear() + 1, 0, 1) - january) / day;
+  const gamma = 2 * Math.PI / yearLength * ((now + seoulOffset - january) / day - .5);
+  const cos = Math.cos(gamma), sin = Math.sin(gamma), cos2 = Math.cos(2 * gamma), sin2 = Math.sin(2 * gamma);
+  const equation = 229.18 * (.000075 + .001868 * cos - .032077 * sin - .014615 * cos2 - .040849 * sin2);
+  const declination = .006918 - .399912 * cos + .070257 * sin - .006758 * cos2 + .000907 * sin2
+    - .002697 * Math.cos(3 * gamma) + .00148 * Math.sin(3 * gamma);
+  const localMinutes = (now - startOfDay) / minute;
+  const hourAngle = (localMinutes + equation + 4 * longitude - seoulOffset / minute - 720) / 4 * degrees;
+  const lat = latitude * degrees;
+  const sinAltitude = Math.sin(lat) * Math.sin(declination)
+    + Math.cos(lat) * Math.cos(declination) * Math.cos(hourAngle);
+  const altitude = Math.asin(Math.min(1, Math.max(-1, sinAltitude)));
+  const azimuth = Math.atan2(
+    Math.sin(hourAngle),
+    Math.cos(hourAngle) * Math.sin(lat) - Math.tan(declination) * Math.cos(lat)
+  ) + Math.PI;
+  const altitudeDegrees = altitude / degrees;
+  return {
+    altitude, azimuth,
+    // 0 below the horizon, 1 once the sun is well up.
+    daylight: smoothstep(altitudeDegrees, -1.5, 11),
+    // Peaks around sunrise/sunset for warm sky and long shadows.
+    twilight: smoothstep(altitudeDegrees, -7, -1) * (1 - smoothstep(altitudeDegrees, 2.5, 12))
+  };
+}
+
 export function connectSeoulWeather() {
   let latest;
   let refreshing = false;
@@ -87,6 +125,6 @@ export function connectSeoulWeather() {
     const night = seoulIsNight(now, latest?.forecast);
     const recent = latest && now - latest.observedAt <= 45 * minute;
     const weather = recent ? latest.weather : noWeather;
-    return { night, weather };
+    return { night, weather, sun: seoulSunPosition(now) };
   };
 }
