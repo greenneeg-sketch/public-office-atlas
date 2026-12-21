@@ -294,11 +294,11 @@ import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
-import { createPressRotation } from './src/press-crew.js?v=transparent-sbs-signatures';
+import { createPressRotation } from './src/press-crew.js?v=continuous-briefing';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
-import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=institutional-standards';
+import { addFlagpole, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=gentle-breeze';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
 
@@ -856,12 +856,21 @@ function door(group, w, h, y, z, color = 0x5a3a28) {
 
 
 
+const blueHouseDoors = [];
 function blueHouse() {
   // 사진 기준: 낮고 넓은 청기와 팔작지붕, 밝은 석벽, 흰 기둥 현관 포치, 좌우 낮은 별채
   const g = new THREE.Group();
   g.add(box(7.2, .26, 3.6, 0xd8d2c2, 0, .13, -.2));
-  g.add(texturedBox(4.6, 1.55, 2.3, texStone, 0, 1.04, -.45));   // 본채(낮은 2층)
-  glassWindow(g, 9, 2, 3.9, .72, .62, .72, .3, .44);
+  // Recess the center behind the door while keeping the rest of the front wall.
+  g.add(texturedBox(4.6, 1.55, 1.98, texStone, 0, 1.04, -.61));
+  for (const side of [-1, 1])
+    g.add(texturedBox(1.89, 1.55, .32, texStone, side * 1.355, 1.04, .54));
+  g.add(texturedBox(.82, .275, .32, texStone, 0, 1.6775, .54));
+  g.add(box(.81, 1.10, .035, 0x302922, 0, .99, .39));
+  glassWindow(g, 1, 1, 0, 1.67, 0, .72, .30, .18);
+  for (let i = -4; i <= 4; i++) {
+    if (i !== 0) glassWindow(g, 1, 2, 0, .72, .62, .72, .28, .44, 0, i * .50);
+  }
   for (const sx of [-1, 1]) glassWindow(g, 3, 2, 1.5, .72, .62, -.45, .3, .44, sx * Math.PI / 2, sx * 2.31);
   g.add(box(4.85, .3, 2.55, 0xe9e2d2, 0, 1.95, -.45));           // 공포층(밝은 회백)
   for (let i = 0; i < 13; i++)                                   // 공포 살대
@@ -889,12 +898,23 @@ function blueHouse() {
     const x = 1.45 * (i / 3 - .5);
     g.add(box(.225, .048, .22, 0xebe5d5, x, beamBottom - .021, 1.5));
   }
-  door(g, .72, 1.0, .85, .78, 0x4a3a2a);
+  for (const side of [-1, 1]) {
+    const leaf = new THREE.Group();
+    leaf.name = 'briefing-door-leaf';
+    leaf.position.set(side * .38, porchFloor, .78);
+    leaf.add(box(.374, 1.07, .055, 0x4a3a2a, -side * .187, .535, 0));
+    leaf.add(box(.28, .69, .015, 0x624837, -side * .187, .57, .034));
+    leaf.add(box(.023, .065, .027, 0xc7a252, -side * .325, .53, .048));
+    g.add(leaf, box(.055, 1.10, .085, 0xd8d2c2, side * .41, .99, .77));
+    blueHouseDoors.push(leaf);
+  }
+  g.add(box(.875, .055, .085, 0xd8d2c2, 0, 1.54, .77));
   g.add(box(2.05, .16, 1.3, 0xe9e2d2, 0, beamBottom + .08, 1.05));
   const hr = blueTileRoof(2.30, 1.55, .46);
   hr.position.set(0, 2.0, 1.05); g.add(hr);
   blueHouseEaves(g, 2.0, 0, 1.615, 1.729);
-  stairs(g, 1.9, 3, 1.8);
+  for (const [i, height] of [.33, .22, .11].entries())
+    g.add(box(1.60 + i * .13, height, .20, 0xd8d2c2, 0, height / 2, 1.71 + i * .19));
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.24);
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
   // The two forecourt masts stand left of the main portico in the front view.
@@ -1503,11 +1523,13 @@ function prosecutionMonument() {
   geometry.computeVertexNormals();
   const metal = new THREE.MeshStandardMaterial({ color: 0x41474a, metalness: .27, roughness: .52, side: THREE.DoubleSide });
   monument.add(new THREE.Mesh(geometry, metal));
-  const plaque = signBoard('정의 · 질서 · 평화', 1.36, '#23292d', '#fff0c6', .8);
+  const plaque = signBoard('정의  ·  질서  ·  평화', 1.52, '#182228', '#fff3d1', 1.04);
   plaque.name = 'justice-order-peace-inscription';
-  plaque.scale.y = .70;
-  plaque.position.set(0, .145, .42);
-  plaque.rotation.x = -.30;
+  plaque.scale.y = .68;
+  plaque.position.set(0, .192, .51);
+  plaque.rotation.x = -.17;
+  for (const x of [-.57, .57])
+    monument.add(box(.085, .16, .085, 0x61554a, x, .08, .49));
   monument.add(plaque);
   return monument;
 }
@@ -1753,7 +1775,7 @@ const pressStops = [
   },
   {
     positions: [[.02, 2.92], [.42, 3.08], [-.46, 3.02]].map(([x, z]) => forecourtPoint(blueHouseBuildingForWalkway, x, z)),
-    target: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.18)
+    target: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.31)
   }
 ];
 const [assemblyPress, courtPress, blueHousePress] = pressStops.map(stop => stop.positions[0]);
@@ -1788,8 +1810,12 @@ const updatePressCrew = createPressRotation(islandStage, {
       reverseWalkway(blueHouseWalkway), new THREE.LineCurve(seogang.northLanding, seogang.southLanding), assemblyWalkway
     ], bridge: seogang }
   ],
-  doorway: forecourtPoint(blueHouseBuildingForWalkway, 0, 1.07),
-  speakerPoint: pressStops[2].target
+  briefingDoors: blueHouseDoors,
+  briefingWalk: [[.48, .44], [1.60, .44], [1.71, .33], [1.90, .22], [2.09, .11], [2.31, .055]]
+    .map(([z, y]) => {
+      const point = forecourtPoint(blueHouseBuildingForWalkway, .02, z);
+      return new THREE.Vector3(point.x, y, point.y);
+    })
 });
 const pedestrianRoutes = [
   { name: 'assembly-seogang', curve: assemblyWalkway, halfWidth: .51 },
@@ -3660,6 +3686,7 @@ const clock = new THREE.Clock();
     }
   }
   updateMapEnvironment(t);
+  if (frameCount % 2 === 0) updateBuildingFlags(t, reducedMotion.matches);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;
   if (!updateDialog?.isConnected) updateDialog = document.querySelector('.atlas-update-dialog');

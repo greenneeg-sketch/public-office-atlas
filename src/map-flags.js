@@ -114,6 +114,26 @@ export function makeBuildingFlags(drawTaegeukgi) {
   };
 }
 
+const flutteringFlags = [];
+let lastFlagTime;
+export function updateBuildingFlags(time, steady) {
+  const phase = steady ? 0 : time;
+  if (phase === lastFlagTime) return;
+  lastFlagTime = phase;
+  for (const { fabric, span, hoist, offset } of flutteringFlags) {
+    const { position, uv } = fabric.attributes;
+    const gust = steady ? 0 : .63 + .37 * Math.sin(time * .74 + offset);
+    for (let i = 0; i < position.count; i++) {
+      const u = uv.getX(i), v = uv.getY(i);
+      // Keep the edge on the mast fixed and leave the graphic's width intact.
+      const wave = phase * 2.4 - u * 6.6 + v * .65 + offset;
+      position.setY(i, (v - .5) * hoist - hoist * .032 * u * u + gust * hoist * .027 * u * Math.sin(wave));
+      position.setZ(i, span * u ** 1.45 * (.025 * Math.sin(u * 4.8) + .065 * gust * Math.sin(wave)));
+    }
+    position.needsUpdate = true;
+  }
+}
+
 const poleMaterial = new THREE.MeshStandardMaterial({ color: 0xa5afb0, roughness: .58, metalness: .26 });
 const finialMaterial = new THREE.MeshStandardMaterial({ color: 0xc9a34d, roughness: .57, metalness: .2 });
 
@@ -133,12 +153,9 @@ export function addFlagpole(group, { x, y = 0, z, height, width, flags, gold = t
     const span = index === 0 ? width : width * .74;
     const hoist = span / flag.ratio;
     const fabric = new THREE.PlaneGeometry(span, hoist, 16, 6);
-    const vertices = fabric.attributes.position;
-    for (let i = 0; i < vertices.count; i++) {
-      const u = fabric.attributes.uv.getX(i), v = fabric.attributes.uv.getY(i);
-      vertices.setY(i, vertices.getY(i) - hoist * .085 * u * u);
-      vertices.setZ(i, span * .074 * u * Math.sin(u * Math.PI * 3 - v * .7));
-    }
+    fabric.computeBoundingSphere();
+    fabric.boundingSphere.radius += span * .10;
+    flutteringFlags.push({ fabric, span, hoist, offset: flutteringFlags.length * .61 });
     const cloth = new THREE.Mesh(fabric, flag.material);
     cloth.name = flag.name;
     cloth.position.set(.016 + span / 2, top - hoist / 2, 0);
