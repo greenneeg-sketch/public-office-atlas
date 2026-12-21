@@ -3572,7 +3572,9 @@ const clock = new THREE.Clock();
     if (islandTurtle.operating) followTurtle();
     else restoreCharacterView();
   }
-  const turtleZoom = 1 - islandTurtle.framing * (camera.aspect < .75 ? .45 : .40);
+  const cameraPullback = islandTurtle.operating ? (camera.aspect < .75 ? .53 : .44)
+    : (camera.aspect < .75 ? .45 : .40);
+  const turtleZoom = 1 - islandTurtle.framing * cameraPullback;
   if (camera.zoom !== turtleZoom) {
     camera.zoom = turtleZoom;
     camera.updateProjectionMatrix();
