@@ -44,38 +44,132 @@ function bakeParts(parent) {
   parent.add(new THREE.Mesh(geometry, cloth));
 }
 
-function makeFace(head, skinTone, hairColor, style) {
-  const cheek = paint(skinTone.color.clone().multiplyScalar(.94));
-  const lip = paint(skinTone.color.clone().lerp(new THREE.Color(0x723f38), .43));
-  const faceWidth = style === 'cropped' ? .086 : .096;
-  piece(head, rounded, skinTone, [0, .004, 0], [faceWidth, .105, .091]);
-  piece(head, rounded, skinTone, [0, -.043, .013], [.071, .062, .069]);
-  piece(head, rounded, skinTone, [0, -.014, .092], [.016, .024, .020]);
-  piece(head, rounded, lip, [0, -.045, .078], [.028, .006, .007]);
-  for (const side of [-1, 1]) {
-    piece(head, rounded, cheek, [side * .087, -.008, -.002], [.020, .031, .018]);
-    piece(head, rounded, highlight, [side * .034, .011, .084], [.016, .008, .005]);
-    piece(head, rounded, browColor, [side * .032, .011, .088], [.008, .008, .004]);
-    const eyebrow = piece(head, rounded, hairColor, [side * .036, .030, .083], [.022, .005, .005]);
-    eyebrow.rotation.z = side * -.12;
-  }
+// Height, half-width, front depth and rear depth of the head at each landmark.
+const headSections = [
+  [-.113, .018, .037, .039],
+  [-.104, .040, .058, .053],
+  [-.082, .055, .067, .066],
+  [-.056, .068, .071, .077],
+  [-.026, .078, .070, .086],
+  [ .003, .086, .072, .091],
+  [ .032, .085, .069, .094],
+  [ .057, .084, .070, .092],
+  [ .083, .077, .066, .085],
+  [ .106, .059, .049, .068],
+  [ .121, .036, .028, .043],
+  [ .130, .002, .001, .003]
+];
 
-  const long = style === 'bob';
+const gaussian = (value, center, radius) => Math.exp(-(((value - center) / radius) ** 2));
+
+function headSize(y, jaw) {
+  const upper = headSections.findIndex(section => section[0] > y);
+  const b = upper < 0 ? headSections.at(-1) : headSections[Math.max(1, upper)];
+  const a = upper < 0 ? headSections.at(-2) : headSections[Math.max(0, upper - 1)];
+  const fraction = clamp((y - a[0]) / (b[0] - a[0]), 0, 1);
+  const w = lerp(a[1], b[1], fraction) * lerp(jaw, 1, smoothstep(y, -.085, .024));
+  return [w, lerp(a[2], b[2], fraction), lerp(a[3], b[3], fraction)];
+}
+
+function facialRelief(x, y) {
+  const side = Math.abs(x);
+  const bridge = .020 * gaussian(x, 0, .014) * gaussian(y, -.006, .040);
+  const nose = .026 * gaussian(x, 0, .017) * gaussian(y, -.029, .015);
+  const wings = .010 * gaussian(side, .019, .008) * gaussian(y, -.038, .008);
+  const eyeSocket = .011 * gaussian(side, .038, .024) * gaussian(y, .018, .014);
+  const cheekbone = .008 * gaussian(side, .058, .026) * gaussian(y, -.010, .020);
+  const mouth = .011 * gaussian(x, 0, .036) * gaussian(y, -.064, .013);
+  return bridge + nose + wings - eyeSocket + cheekbone + mouth;
+}
+
+function frontDepth(x, y, jaw) {
+  const [width, depth] = headSize(y, jaw);
+  const plane = Math.sqrt(Math.max(0, 1 - (x / width) ** 2));
+  return depth * plane ** .63 + facialRelief(x, y) * plane;
+}
+
+function surfaceGrid(columns, rows, point) {
+  const vertices = [], uvs = [], triangles = [];
+  const stride = columns + 1;
+  for (let row = 0; row <= rows; row++) {
+    for (let column = 0; column <= columns; column++) {
+      const u = column / columns, v = row / rows;
+      vertices.push(...point(u, v));
+      uvs.push(u, v);
+      if (row === rows || column === columns) continue;
+      const index = row * stride + column;
+      triangles.push(index, index + 1, index + stride, index + 1, index + stride + 1, index + stride);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(triangles);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function makeFace(head, skinTone, hairColor, style) {
+  const bob = style === 'bob';
   const cropped = style === 'cropped';
-  piece(head, rounded, hairColor, [0, .066, -.020],
-    [faceWidth + .010, cropped ? .047 : .059, .092]);
-  piece(head, rounded, hairColor, [0, long ? -.060 : .022, -.059],
-    [faceWidth + .01, long ? .131 : .079, .050]);
+  const jaw = bob ? .90 : cropped ? 1.06 : 1;
+  const lipTone = paint(skinTone.color.clone().lerp(new THREE.Color(0x874b45), .52));
+  const socketTone = paint(skinTone.color.clone().lerp(browColor.color, .45));
+  const sclera = paint(0xccbfb4);
+
+  const skull = surfaceGrid(48, 44, (u, v) => {
+    const theta = (u - .5) * Math.PI * 2;
+    const y = lerp(headSections[0][0], headSections.at(-1)[0], v);
+    const [width, , rear] = headSize(y, jaw);
+    const x = Math.sin(theta) * width;
+    const cosine = Math.cos(theta);
+    return [x, y, cosine >= 0 ? frontDepth(x, y, jaw) : cosine * rear];
+  });
+  head.add(new THREE.Mesh(skull, skinTone));
+
+  // Lids and lips share the face contour so the features read as surfaces in profile.
+  const ribbon = (material, center, width, baseline, thickness, offset) => {
+    const geometry = surfaceGrid(14, 2, (u, v) => {
+      const t = 2 * u - 1;
+      const x = center + t * width;
+      const y = baseline(t) + (v * 2 - 1) * thickness * Math.sqrt(1 - t * t);
+      return [x, y, frontDepth(x, y, jaw) + offset];
+    });
+    head.add(new THREE.Mesh(geometry, material));
+  };
   for (const side of [-1, 1]) {
-    const lock = piece(head, rounded, hairColor, [side * (faceWidth - .005), long ? -.055 : .033, -.010],
-      [long ? .037 : .021, long ? .119 : .053, long ? .068 : .050]);
-    lock.rotation.z = side * (long ? -.13 : .08);
+    const eyeX = side * .038;
+    const eyeLine = t => .016 + side * t * .003;
+    ribbon(socketTone, eyeX, .020, t => eyeLine(t) + .0018, .0064, .0011);
+    ribbon(sclera, eyeX, .018, eyeLine, .0049, .0026);
+    ribbon(browColor, eyeX + side * .001, .0065, eyeLine, .005, .0038);
+    ribbon(hairColor, eyeX, .022, t => .034 + .004 * (1 - t * t) - side * t * .0015, .0026, .0014);
+    if (!bob) {
+      const ear = piece(head, rounded, skinTone, [side * .080, -.015, -.008], [.014, .026, .014]);
+      ear.rotation.z = side * -.13;
+      piece(head, rounded, socketTone, [side * .090, -.014, -.002], [.005, .013, .007]);
+    }
   }
-  if (!cropped) {
-    const part = style === 'part-left' ? -1 : 1;
-    const fringe = piece(head, rounded, hairColor, [part * .021, .073, .050], [.078, .031, .053]);
-    fringe.rotation.z = part * -.30;
-  }
+  ribbon(lipTone, 0, .028, t => -.063 - .003 * t * t, .0045, .0013);
+  ribbon(socketTone, 0, .026, t => -.064 - .002 * t * t, .0011, .0024);
+
+  const hairPart = style === 'part-left' ? -1 : 1;
+  const cap = surfaceGrid(48, 24, (u, v) => {
+    const theta = (u - .5) * Math.PI * 2;
+    const cosine = Math.cos(theta), side = Math.sin(theta);
+    const temple = smoothstep(cosine, -.12, .86);
+    const hairline = lerp(bob ? -.169 : -.047, cropped ? .079 : .071, temple)
+      + (cropped ? 0 : .012 * hairPart * side * temple);
+    const y = lerp(hairline, .130, v);
+    const headY = clamp(y - .014, headSections[0][0], headSections.at(-1)[0]);
+    const [width, front, rear] = headSize(headY, jaw);
+    const fall = bob ? .076 * (1 - smoothstep(y, -.087, -.015)) * (1 - temple) : 0;
+    const crown = smoothstep(y, .113, .130);
+    const volume = lerp(cropped ? .005 : .011, -.028, crown);
+    return [side * (width + volume + fall), y,
+      cosine * ((cosine >= 0 ? front : rear) + volume * .8 + fall * .62)];
+  });
+  head.add(new THREE.Mesh(cap, hairColor));
 }
 
 function makeCamera(equipment, compact = false) {
