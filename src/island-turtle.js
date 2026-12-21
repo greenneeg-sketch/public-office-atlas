@@ -213,7 +213,7 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
 
   const ripples = [[shellWidth * .135, shellLength * .71, 1.42],
     [-shellWidth * .66, shellLength * .24, 1.38], [shellWidth * .66, shellLength * .24, 1.38]]
-    .flatMap(([x, z, size]) => Array.from({ length: 2 }, (_, index) => {
+    .flatMap(([x, z, size]) => Array.from({ length: 3 }, (_, index) => {
       const mesh = new THREE.Mesh(new THREE.RingGeometry(.947, 1, 48), new THREE.MeshBasicMaterial({
         color: 0xc1e6df, transparent: true, opacity: 0, depthWrite: false
       }));
@@ -281,17 +281,23 @@ export function createIslandTurtle(island, scene, shoreline, seaLevel) {
       // 목 뿌리는 여전히 등껍질 아래에 숨어 자연스럽게 이어진다.
       head.position.set(shellWidth * (.05 + emergence * .085), seaLevel - 2.95 + emergence * 6.90,
         shellLength * (.660 + emergence * .050));
-      head.rotation.set(.06 - emergence * .14, .70 + .095 * Math.sin(elapsed * .82), -.06);
+      head.rotation.set(.06 - emergence * .14 + Math.sin(elapsed * 1.05) * .022 * emergence,
+        .70 + .095 * Math.sin(elapsed * .82), -.06 + Math.sin(elapsed * .63) * .03 * emergence);
       const blink = 1 - .91 * (smooth(elapsed, 6.85, 7.03) - smooth(elapsed, 7.08, 7.29));
       for (const eye of eyes) eye.scale.y = blink;
       for (const [index, { pivot, side, front }] of flippers.entries()) {
         pivot.position.y = seaLevel - 2.65 + emergence * (front ? 5.26 : 3.60);
-        pivot.rotation.z = side * emergence * (-.04 + .048 * Math.sin(elapsed * 1.45 + index));
-        pivot.rotation.y = side * emergence * (.09 + .07 * Math.sin(elapsed * 1.16 + index));
+        // 앞발은 크게 젓고 뒷발은 반 박자 늦게 따라온다. 젓는 구간은
+        // 빠르게, 돌아오는 구간은 느리게 shaped stroke.
+        const stroke = Math.sin(elapsed * 1.45 + index * 1.7 + (front ? 0 : 1.1));
+        const shaped = Math.sign(stroke) * Math.pow(Math.abs(stroke), .72);
+        pivot.rotation.z = side * emergence * (-.04 + (front ? .062 : .04) * shaped);
+        pivot.rotation.y = side * emergence * (.09 + .07 * Math.sin(elapsed * 1.16 + index * 1.7));
+        pivot.rotation.x = emergence * (front ? .05 : .03) * Math.cos(elapsed * 1.45 + index * 1.7);
       }
       water.visible = !hiding;
       for (const { mesh, index, size } of ripples) {
-        const phase = (elapsed * .42 + index * .42) % 1;
+        const phase = (elapsed * .42 + index * .33) % 1;
         const spread = (.90 + phase * 4.65) * size;
         mesh.scale.set(spread, spread * .73, 1);
         mesh.material.opacity = .50 * Math.sin(Math.PI * phase) * smooth(elapsed, 0, .9) * (1 - smooth(elapsed, 12.2, 15));

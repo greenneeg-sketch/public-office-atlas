@@ -131,12 +131,15 @@ export function createBlueDragon(scene, building) {
   function pose(elapsed) {
     const { position, normal } = body.geometry.attributes;
     const progress = THREE.MathUtils.clamp(elapsed / DURATION, 0, 1);
-    const travel = THREE.MathUtils.lerp(BODY_LAG, 1, progress);
+    // 나올 때와 사라질 때는 천천히, 한 바퀴 도는 동안은 빠르게
+    const eased = progress * progress * (3 - 2 * progress);
+    const travel = THREE.MathUtils.lerp(BODY_LAG, 1, progress * .35 + eased * .65);
+    const swell = Math.sin(Math.PI * progress);   // 몸통 물결은 중간에 가장 크게
     for (const [i, point] of points.entries()) {
       const s = i / (SECTION_COUNT - 1);
       orbit.getPointAt(Math.max(0, travel - s * BODY_LAG), target);
-      target.y += Math.sin(s * 9.2 - elapsed * 5.2) * .28 * Math.sin(Math.PI * s);
-      target.z += Math.cos(s * 10 - elapsed * 4.2) * .14 * Math.sin(Math.PI * s);
+      target.y += Math.sin(s * 9.2 - elapsed * 5.2) * .28 * Math.sin(Math.PI * s) * (.45 + .55 * swell);
+      target.z += Math.cos(s * 10 - elapsed * 4.2) * .14 * Math.sin(Math.PI * s) * (.45 + .55 * swell);
       point.copy(target);
     }
     for (const [i, point] of points.entries()) {
@@ -165,10 +168,13 @@ export function createBlueDragon(scene, building) {
         if (i !== section) continue;
         mesh.position.copy(point);
         mesh.quaternion.setFromUnitVectors(FORWARD, backwards.clone().negate());
+        mesh.rotateX(Math.sin(elapsed * 4.6 + section) * .28);   // 발로 노 젓듯
       }
       if (i === 0) {
         head.position.copy(point);
         head.quaternion.setFromUnitVectors(FORWARD, backwards.negate());
+        head.rotateZ(Math.sin(elapsed * 1.15) * .16);   // 방향을 틀 때 몸을 기울인다
+        head.rotateX(Math.sin(elapsed * 2.3) * .05);
       }
     }
     position.needsUpdate = true;

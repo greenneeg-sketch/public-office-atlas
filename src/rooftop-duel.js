@@ -352,8 +352,14 @@ export function createRooftopDuel(building) {
       const spread = 1.37 - .59 * combat - .2 * pulse * combat;
       const lift = ROOF_Y * (1 - (1 - jump) ** 2) + .8 * Math.sin(jump * Math.PI);
       const down = .72 * Math.sin(retreat * Math.PI) - ROOF_Y * retreat ** 2;
-      actor.root.position.set(side * spread, lift + down, -2.33 + 1.54 * landingZ - 1.6 * retreat);
+      const recoil = pulse * combat;
+      actor.root.position.set(side * (spread + recoil * .13), lift + down, -2.33 + 1.54 * landingZ - 1.6 * retreat);
       actor.root.rotation.y = -side * .76 * ease(1.38 + offset, 2.25) + side * .4 * ease(8.1, 8.9);
+      actor.root.rotation.x = -recoil * .09;   // 맞부딪힐 때 뒤로 젖혀진다
+      actor.root.rotation.z = side * recoil * .05;
+      const landSquash = Math.exp(-Math.pow((jump - 1) * 6, 2)) * .07
+        + Math.exp(-Math.pow((retreat - 1) * 6, 2)) * .07;
+      actor.root.scale.set(1 + landSquash * .5, 1 - landSquash, 1 + landSquash * .5);
       const stride = Math.sin(elapsed * 13 + i) * .24 * combat * (1 - pulse);
       actor.legs[0].rotation.x = stride + .52 * Math.sin(jump * Math.PI);
       actor.legs[1].rotation.x = -stride - .4 * Math.sin(jump * Math.PI);
@@ -391,6 +397,8 @@ export function createRooftopDuel(building) {
         }
       }
       actor.sword.blade.scale.y = THREE.MathUtils.smoothstep(age, 1.35, 1.92) * (1 - ease(8.05, 8.47));
+      const flicker = .92 + .08 * Math.sin(elapsed * 47 + i * 9) + pulse * .25;
+      actor.sword.blade.scale.x = actor.sword.blade.scale.z = flicker;
     }
 
     const flashAge = elapsed - nearest;
@@ -406,7 +414,10 @@ export function createRooftopDuel(building) {
       const r = Math.sqrt(Math.max(0, 1 - y * y));
       const v = [Math.cos(a) * r, y, Math.sin(a) * r];
       const reach = flashAge * (2.9 + (i % 4) * .55);
-      sparkArray.set(v.map(value => value * reach).concat(v.map(value => value * (reach + .12 * fade))), i * 6);
+      const droop = flashAge * flashAge * 2.4;   // 불꽃이 중력으로 처진다
+      const tail = v.map(value => value * reach), head2 = v.map(value => value * (reach + .12 * fade));
+      tail[1] -= droop; head2[1] -= droop * 1.15;
+      sparkArray.set(tail.concat(head2), i * 6);
     }
     sparkGeometry.attributes.position.needsUpdate = true;
   }
