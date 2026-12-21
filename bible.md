@@ -184,6 +184,9 @@
   이어지고, 서울 날씨와 낮·밤에 따라 바다와 하늘의 색이 바뀐다.
 - 공소청 앞 정원에는 청사 사진을 참고한 ‘정의·질서·평화’ 조형물을 두고,
   경찰청 청사 상단의 참수리와 한글 간판에는 야간 조명을 적용한다.
+  참수리·저울·태극 무궁화는 [경찰청 상징 안내](https://www.police.go.kr/www/agency/intro/intro02.jsp)를
+  기준으로 한다. [Lee6597이 벡터화한 경찰청 휘장](https://commons.wikimedia.org/wiki/File:Korean_National_Police_Agency_Emblem.svg)
+  중앙 문양을 분리해 옥상 표지와 정문 깃발에 적용한다.
 - 청사 앞 깃발은 사진과 기관기 규정을 기준으로 배치한다. 백악관은 본관 지붕과
   남·북쪽 잔디밭의 깃대를 구분하며, 지도 축척에 맞게 깃대 간격을 조정한다.
   청와대 봉황기는 [대통령표장에 관한 공고](https://law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000191838)를

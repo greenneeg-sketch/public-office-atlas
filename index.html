@@ -1224,57 +1224,13 @@ function facadePlane(group, width, height, texture, x, y, z, rotation = 0, light
     lightMask ? enableNightLight(material, lightPower) : material);
   m.position.set(x, y, z); m.rotation.y = rotation; group.add(m); return m;
 }
-function addPoliceSigns(group) {
-  const eagle = canvasTexture((ctx, width, height) => {
-    ctx.scale(width / 540, height / 325);
-    const gold = ctx.createLinearGradient(0, 31, 0, 293);
-    gold.addColorStop(0, '#ffe786'); gold.addColorStop(.53, '#e0a62b'); gold.addColorStop(1, '#a56817');
-    ctx.fillStyle = gold;
-    ctx.strokeStyle = '#7c5014';
-    ctx.lineWidth = 3;
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.translate(270, 0); ctx.scale(side, 1);
-      ctx.beginPath(); ctx.moveTo(12, 116);
-      ctx.bezierCurveTo(70, 102, 157, 116, 244, 26);
-      ctx.bezierCurveTo(253, 16, 256, 18, 253, 33);
-      for (let i = 0; i < 7; i++) {
-        const x = 253 - i * 20, y = 38 + i * 24 - i * i * 1.45;
-        ctx.quadraticCurveTo(x - 6, y + 40, x - 23, y + 40);
-        ctx.lineTo(x - 21, y + 24);
-      }
-      ctx.quadraticCurveTo(72, 216, 29, 202);
-      ctx.quadraticCurveTo(9, 163, 12, 116); ctx.closePath(); ctx.fill(); ctx.stroke();
-      for (let i = 0; i < 7; i++) {
-        const x = 235 - i * 24, y = 56 + i * 19 - i * i * 1.1;
-        ctx.beginPath(); ctx.moveTo(43 + i * 5, 126 + i * 6);
-        ctx.quadraticCurveTo(x * .75, y + 32, x, y);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-    // The central crest stays separate from the broad, upward-tipped wings.
-    ctx.beginPath(); ctx.moveTo(231, 141); ctx.lineTo(241, 115);
-    ctx.quadraticCurveTo(244, 95, 235, 81); ctx.quadraticCurveTo(231, 63, 253, 55);
-    ctx.lineTo(268, 43); ctx.lineTo(271, 60); ctx.quadraticCurveTo(305, 67, 299, 98);
-    ctx.lineTo(306, 145); ctx.lineTo(314, 202); ctx.lineTo(291, 252); ctx.lineTo(249, 252);
-    ctx.lineTo(226, 202); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(242, 74); ctx.quadraticCurveTo(209, 71, 211, 103);
-    ctx.quadraticCurveTo(226, 86, 240, 91); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#4e2d12'; ctx.beginPath(); ctx.arc(250, 76, 4.7, 0, Math.PI * 2); ctx.fill();
-    // Five mugunghwa petals with a red and blue taegeuk medallion.
-    const cx = 270, cy = 225;
-    ctx.fillStyle = '#f6c453';
-    for (let i = 0; i < 5; i++) {
-      const angle = -Math.PI / 2 + i * Math.PI * 2 / 5;
-      ctx.beginPath(); ctx.ellipse(cx + 29 * Math.cos(angle), cy + 29 * Math.sin(angle), 20, 17, angle, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-    }
-    ctx.fillStyle = '#185ba6'; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#e42b3e'; ctx.beginPath(); ctx.arc(cx, cy, 24, Math.PI, 0);
-    ctx.bezierCurveTo(cx + 14, cy + 13, cx - 4, cy + 13, cx, cy);
-    ctx.bezierCurveTo(cx + 2, cy - 13, cx - 15, cy - 13, cx - 24, cy); ctx.fill();
-  }, 648, 390, 1, 1);
+function addPoliceSigns(group, artwork) {
+  const eagle = canvasTexture(() => {}, 846, 531, 1, 1);
+  artwork.addEventListener('load', () => {
+    const canvas = eagle.image;
+    canvas.getContext('2d').drawImage(artwork, 0, 0, canvas.width, canvas.height);
+    eagle.needsUpdate = true;
+  }, { once: true });
 
   const lettering = mask => canvasTexture((ctx, width, height) => {
     const syllables = [...'경찰청'];
@@ -1300,12 +1256,12 @@ function addPoliceSigns(group) {
   }, 768, 208, 1, 1);
 
   const emblemMaterial = enableNightLight(new THREE.MeshStandardMaterial({ map: eagle, emissiveMap: eagle,
-    alphaTest: .22, roughness: .45, metalness: .20 }), 1.42, 0xffdfa1);
+    alphaTest: .22, roughness: .45, metalness: .14 }), 1.20, 0xffefd9);
   const nameMaterial = enableNightLight(new THREE.MeshStandardMaterial({ map: lettering(false), emissiveMap: lettering(true),
     alphaTest: .16, roughness: .52 }), 1.42, 0x8fcfff);
   for (const face of [-1, 1]) {
     for (const [name, material, width, height, x, y, depth] of [
-      ['police-eagle', emblemMaterial, 1.04, .626, -1.04, 4.51, 1.124],
+      ['police-eagle', emblemMaterial, 1.02, .640, -1.04, 4.49, 1.19],
       // Set the letters just ahead of the parapet so it cannot mask the upper strokes.
       ['police-lettering', nameMaterial, 2.04, .52, .52, 4.48, 1.164]
     ]) {
@@ -1316,11 +1272,10 @@ function addPoliceSigns(group) {
       group.add(sign);
     }
   }
-  return eagle.image;
 }
 function policeHQ() {
   // 미근동 경찰청 본관(지상 15층): 세로 은색 핀이 전면을 덮는 어두운 슬래브,
-  // 양쪽 둥근 모서리 기둥, 최상층 검은 띠에 금색 독수리 상징과 '경찰청' 글자,
+  // 양쪽 둥근 모서리 기둥, 최상층 검은 띠에 금색 참수리 상징과 '경찰청' 글자,
   // 평지붕 위 통신 안테나 2기, 정면 아래 녹색 유리 현관 캐노피.
   const g = new THREE.Group();
   const silver = 0xb9bfc2, dark = 0x2e3236;
@@ -1394,7 +1349,8 @@ function policeHQ() {
   g.add(box(5.62, .52, 2.16, dark, 0, 4.48, -.35));
   facadePlane(g, 5.62, .52, topBand, 0, 4.48, .738);
   facadePlane(g, 5.62, .52, topBand, 0, 4.48, -1.438, Math.PI);
-  const policeEmblem = addPoliceSigns(g);
+  const policeEmblem = new Image();
+  addPoliceSigns(g, policeEmblem);
   g.add(box(5.8, .1, 2.3, 0x8b9296, 0, 4.78, -.35));              // 평지붕 파라펫
   // 옥상 통신 안테나 2기
   for (const ax of [-1.9, 1.9]) {
@@ -1416,11 +1372,17 @@ function policeHQ() {
   addFlagpole(g, { x: 0, y: .16, z: 2.07, height: 1.90, width: .79, flags: [buildingFlags.korea] });
   const policeFlag = makeFlagDesign('경찰기', (ctx, w, h) => {
     ctx.fillStyle = '#104686'; ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(policeEmblem, w * .27, h * .17, w * .46, h * .46);
     ctx.fillStyle = '#ffffff'; ctx.font = `700 ${h * .112}px sans-serif`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('경 찰', w / 2, h * .72);
   });
+  policeEmblem.addEventListener('load', () => {
+    const map = policeFlag.material.map, canvas = map.image;
+    const h = canvas.height * .46, w = h * policeEmblem.naturalWidth / policeEmblem.naturalHeight;
+    canvas.getContext('2d').drawImage(policeEmblem, (canvas.width - w) / 2, canvas.height * .14, w, h);
+    map.needsUpdate = true;
+  }, { once: true });
+  policeEmblem.src = './assets/flags/police-eagle.svg';
   for (const x of [-1.19, 1.19])
     addFlagpole(g, { x, y: .16, z: 2.07, height: 1.72, width: .73, flags: [policeFlag] });
   return g;
