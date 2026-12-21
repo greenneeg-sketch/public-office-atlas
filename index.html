@@ -307,7 +307,7 @@ import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
-import { createPressRotation } from './src/press-crew.js?v=single-file-crossing';
+import { createPressRotation } from './src/press-crew.js?v=court-access-road';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
@@ -869,6 +869,72 @@ function door(group, w, h, y, z, color = 0x5a3a28) {
 
 
 
+function addGlassEntrance(group, { x = 0, z, bottom, width, height, panels = 2 }) {
+  const entry = new THREE.Group();
+  entry.name = 'glazed-entrance';
+  entry.position.set(x, bottom, z);
+  group.add(entry);
+  const panelWidth = width / panels;
+  for (let i = 0; i < panels; i++) {
+    const center = (i + .5) * panelWidth - width / 2;
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(panelWidth - .022, height - .045), entranceGlass);
+    panel.position.set(center, height / 2, .015);
+    const handleX = center + (i % 2 ? -1 : 1) * panelWidth * .28;
+    entry.add(panel, box(.024, height * .29, .037, 0xd4d9d5, handleX, height * .49, .039));
+    entry.add(box(.024, height, .043, 0x44545a, center - panelWidth / 2, height / 2, .024));
+  }
+  entry.add(box(.023, height, .043, 0x44545a, width / 2, height / 2, .024));
+  for (const y of [.018, height - .017])
+    entry.add(box(width + .026, .035, .046, 0x657174, 0, y, .028));
+  entry.add(box(width + .08, .022, .10, 0xadb3ae, 0, .016, .057));
+}
+
+function finishEntranceSteps(group, { x = 0, z, width, steps, rise, base = 0, spacing = .18, stone = 0xd8d2c2 }) {
+  const approach = new THREE.Group();
+  approach.name = 'entrance-approach';
+  approach.position.set(x, 0, z);
+  group.add(approach);
+  for (let i = 0; i < steps; i++) {
+    const height = (steps - i) * rise;
+    const stepWidth = width + i * .08;
+    const stepZ = spacing * i;
+    approach.add(box(stepWidth, height, spacing + .045, stone, 0, base + height / 2, stepZ));
+    const lip = box(stepWidth + .018, .018, .038, 0xb1b8ad, 0, base + height - .008, stepZ + spacing / 2);
+    lip.name = 'entrance-step-edge';
+    approach.add(lip);
+    const light = new THREE.Mesh(lampGlowGeometry, lampGlow);
+    light.rotation.x = -Math.PI / 2;
+    light.scale.set(stepWidth * .44, spacing * .45, 1);
+    light.position.set(0, base + height + .005, stepZ - .01);
+    approach.add(light);
+  }
+  const lastZ = spacing * (steps - 1), railHeight = .34;
+  for (const side of [-1, 1]) {
+    const railX = side * (width / 2 - .18);
+    const high = new THREE.Vector3(railX, base + steps * rise + railHeight, -.05);
+    const low = new THREE.Vector3(railX, base + rise + railHeight, lastZ + .09);
+    const bar = box(.043, high.distanceTo(low), .043, 0x536466);
+    bar.name = 'entrance-handrail';
+    bar.position.copy(high).lerp(low, .5);
+    bar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), low.clone().sub(high).normalize());
+    approach.add(bar);
+    for (const i of [0, steps - 1]) {
+      const handrailY = base + (steps - i) * rise;
+      const postZ = spacing * i;
+      approach.add(box(.035, railHeight, .038, 0x536466, railX, handrailY + railHeight / 2, postZ));
+      const fixture = new THREE.Mesh(new THREE.BoxGeometry(.080, .028, .037), lampMaterial);
+      fixture.position.set(railX, handrailY + .025, postZ + .062);
+      approach.add(fixture);
+    }
+  }
+  const pool = new THREE.Mesh(lampGlowGeometry, lampGlow);
+  pool.name = 'entrance-walkway-light';
+  pool.rotation.x = -Math.PI / 2;
+  pool.scale.set(width * .59, .50, 1);
+  pool.position.set(0, Math.max(.061, base + .009), lastZ + .54);
+  approach.add(pool);
+}
+
 const blueHouseDoors = [];
 function blueHouse() {
   // 사진 기준: 낮고 넓은 청기와 팔작지붕, 밝은 석벽, 흰 기둥 현관 포치, 좌우 낮은 별채
@@ -926,8 +992,7 @@ function blueHouse() {
   const hr = blueTileRoof(2.30, 1.55, .46);
   hr.position.set(0, 2.0, 1.05); g.add(hr);
   blueHouseEaves(g, 2.0, 0, 1.615, 1.729);
-  for (const [i, height] of [.33, .22, .11].entries())
-    g.add(box(1.60 + i * .13, height, .20, 0xd8d2c2, 0, height / 2, 1.71 + i * .19));
+  finishEntranceSteps(g, { z: 1.71, width: 1.60, steps: 3, rise: .11, spacing: .19 });
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.24);
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
   // The two forecourt masts stand left of the main portico in the front view.
@@ -957,7 +1022,7 @@ function assemblyHall() {
   g.add(texturedBox(5.60, 1.9, 2.38, texStone, 0, 1.23, -.20));
   glassWindow(g, 11, 4, 5.0, .62, .44, 1.012, .30, .32);
   for (const sx of [-1, 1]) glassWindow(g, 4, 4, 1.8, .62, .44, -.2, .3, .32, sx * Math.PI / 2, sx * 2.81);
-  g.add(box(1.05, 1.7, .1, 0x8a6a4a, 0, 1.15, 1.015));
+  addGlassEntrance(g, { z: 1.052, bottom: .28, width: 1.15, height: 1.55 });
   const positions = [];
   for (const z of [-1.50, 1.41]) {
     for (let i = 0; i < 8; i++) positions.push([(i / 7 - .5) * 5.91, z]);
@@ -998,7 +1063,7 @@ function assemblyHall() {
   rim.position.set(0, 2.905, -.35); g.add(rim);
   const finial = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .5, 8), mat(0xc9a227));
   finial.position.set(0, 4.0, -.35); g.add(finial);
-  stairs(g, 3.0, 3, 1.55);
+  finishEntranceSteps(g, { z: 1.72, width: 3.0, steps: 3, rise: .09, spacing: .17 });
   hedge(g, 2.6, -2.23, 2.4); hedge(g, 2.6, 2.23, 2.4);
   addFlagpole(g, { x: -.96, z: 2.25, height: 2.70, width: .88, flags: [buildingFlags.korea] });
   addFlagpole(g, { x: .94, z: 2.25, height: 2.56, width: .83, flags: [buildingFlags.assembly] });
@@ -1119,7 +1184,9 @@ function supremeCourt() {
   // 직사각형 현관과 앞마당의 원형 조경 및 조형물.
   group.add(box(1.52, .36, .33, trim, 0, 1.12, .69));
   for (const x of [-.69, .69]) group.add(box(.16, .82, .33, trim, x, .57, .69));
-  group.add(box(1.15, .76, .05, 0x35434a, 0, .55, .58));
+  addGlassEntrance(group, { z: .671, bottom: .265, width: 1.16, height: .69 });
+  group.add(box(1.44, .105, .24, trim, 0, .2125, .79));
+  finishEntranceSteps(group, { z: .96, width: 1.42, steps: 2, rise: .0525, base: .16, spacing: .18, stone: trim });
   const planting = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .13, 32), mat(0x58795a));
   planting.scale.z = .72;
   planting.position.set(0, .23, 1.91);
@@ -1180,15 +1247,16 @@ function constitutionalCourt() {
   }
 
   // 세 칸으로 나뉜 현관 아래의 얇은 차양과 낮은 별관.
-  group.add(box(1.61, .46, .14, 0x414d52, .19, .45, .65));
+  addGlassEntrance(group, { x: .19, z: .839, bottom: .254, width: 1.61, height: .50, panels: 3 });
+  group.add(box(1.9, .094, .38, trim, .19, .207, 1.01));
+  finishEntranceSteps(group, { x: .19, z: 1.26, width: 1.85, steps: 2, rise: .047, base: .16, spacing: .20, stone });
   for (const x of [-.59, -.07, .45, .97]) group.add(box(.15, .56, .23, stone, x, .44, .70));
   group.add(box(1.9, .11, .78, stone, .19, .76, .95));
   group.add(box(1.10, 1.13, 1.86, 0xc1a897, -2.47, .725, 1.30));
   facade(1.68, .82, 7, 2, -1.913, .73, 1.30, Math.PI / 2);
   facade(.94, .82, 4, 2, -2.47, .73, 2.237);
   group.add(box(1.14, .11, 1.91, trim, -2.47, 1.29, 1.30));
-  group.add(box(1.86, .13, .62, trim, .19, .225, 1.82));
-  group.add(box(1.65, .026, .45, 0x83aea9, .19, .304, 1.82));
+  group.add(box(1.65, .020, .27, 0x83aea9, .19, .265, 1.005));
   addFlagpole(group, { x: -1.17, y: .16, z: 2.23, height: 1.96, width: .76, flags: [buildingFlags.korea] });
   addFlagpole(group, { x: 1.36, y: .16, z: 2.23, height: 1.87, width: .72, flags: [buildingFlags.constitution] });
   return group;
@@ -1393,11 +1461,12 @@ function policeHQ() {
     dish.position.set(ax + .14, 5.45, -.5); dish.rotation.y = .7; g.add(dish);
   }
   // 정면 녹색 유리 현관 캐노피와 입구
-  g.add(box(2.5, .62, .12, 0x24333a, 0, .47, .7));
+  addGlassEntrance(g, { z: .77, bottom: .18, width: 2.38, height: .59, panels: 4 });
+  g.add(box(2.5, .18, .54, 0xb9bbb3, 0, .09, 1.01));
   const canopy = box(2.9, .07, .85, 0x2e7d74, 0, .86, 1.02);
   canopy.rotation.x = .1; g.add(canopy);
   for (const sx of [-1.3, 1.3]) g.add(box(.06, .82, .06, silver, sx, .45, 1.36));
-  stairs(g, 2.6, 2, 1.15);
+  finishEntranceSteps(g, { z: 1.32, width: 2.50, steps: 2, rise: .09, spacing: .17 });
   hedge(g, 3.2, -2.5, 1.85); hedge(g, 3.2, 2.5, 1.85);
   // The Taegeukgi is centered between the two police flags at the entrance.
   addFlagpole(g, { x: 0, y: .16, z: 2.07, height: 1.90, width: .79, flags: [buildingFlags.korea] });
@@ -1491,11 +1560,12 @@ function prosecutionHQ() {
   g.add(box(5.86, .14, 2.36, trim, 0, 4.58, -.45));               // 평지붕 파라펫
   g.add(box(2.4, .32, 1.3, granite, -.6, 4.8, -.7));              // 옥상 설비동(뒤로 물러남)
   // 1층 기둥 현관(뒤로 물러난 유리 입구 + 차양 슬래브)
-  g.add(box(3.4, .78, .1, dark, 0, .55, .62));
+  addGlassEntrance(g, { z: .715, bottom: .18, width: 3.20, height: .76, panels: 6 });
+  g.add(box(3.16, .18, .45, trim, 0, .09, .93));
   for (let i = 0; i < 6; i++)
     g.add(box(.17, .95, .17, trim, -1.65 + i * .66, .64, .92));
   g.add(box(3.9, .13, .75, trim, 0, 1.18, .82));
-  stairs(g, 3.2, 2, 1.05);
+  finishEntranceSteps(g, { z: 1.22, width: 3.05, steps: 2, rise: .09, spacing: .17, stone: trim });
   // 낮은 별관(지상 4층, 뒤쪽 오른쪽)
   g.add(box(2.2, 1.25, 1.7, granite, 2.15, .79, -1.85));
   facadePlane(g, 2.2, 1.25, sideGrid, 2.15, .79, -.99, 0, sideLights);
@@ -1647,6 +1717,24 @@ const lampGlow = new THREE.MeshBasicMaterial({
   transparent: true, opacity: 0, depthWrite: false, toneMapped: false
 });
 const lampGlowGeometry = new THREE.PlaneGeometry(2.2, 2.2);
+const entranceGlassMap = canvasTexture((ctx, w, h) => {
+    const light = ctx.createLinearGradient(0, 0, w, h);
+    light.addColorStop(0, '#a2c6ca');
+    light.addColorStop(.49, '#4b6b70');
+    light.addColorStop(1, '#243840');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#e6eeeb45';
+    ctx.beginPath();
+    ctx.moveTo(w * .64, 0); ctx.lineTo(w * .87, 0);
+    ctx.lineTo(w * .23, h); ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+}, 96, 128, 1, 1);
+const entranceGlass = enableNightLight(new THREE.MeshStandardMaterial({
+  map: entranceGlassMap, emissiveMap: entranceGlassMap, roughness: .29, metalness: .15
+}), .35, 0xffe1b6);
+
 for (const x of [-10, -5, 0, 5, 10]) {
   const lamp = new THREE.Group();
   const post = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, 1.15, 8), mat(0x35565e));
@@ -1792,10 +1880,39 @@ const pressStops = [
   }
 ];
 const [assemblyPress, courtPress, blueHousePress] = pressStops.map(stop => stop.positions[0]);
+const courtAccess = { z: 9.6, width: 1.72, west: -5.42, east: 8.92, crossing: 7.45, bayZ: 10.51 };
+const southLane = courtAccess.z + .43, northLane = courtAccess.z - .43;
+const crossingSouth = new THREE.Vector2(courtAccess.crossing, courtAccess.z + courtAccess.width / 2);
+const crossingNorth = new THREE.Vector2(courtAccess.crossing, courtAccess.z - courtAccess.width / 2);
 const southBankPressPath = new THREE.SplineCurve([
-  assemblyPress, new THREE.Vector2(-6.05, 9.46), new THREE.Vector2(-2.5, 9.60),
-  new THREE.Vector2(4.4, 9.58), new THREE.Vector2(6.45, 9.3), courtPress
+  assemblyPress, new THREE.Vector2(-6.78, 10.35), new THREE.Vector2(-4.36, 11.32),
+  new THREE.Vector2(2.80, 11.34), new THREE.Vector2(6.50, 11.34),
+  new THREE.Vector2(7.29, 11.12), crossingSouth
 ]);
+const courtCrossing = new THREE.LineCurve(crossingSouth, crossingNorth);
+const courtCrossingExit = new THREE.CubicBezierCurve(
+  crossingNorth, crossingNorth.clone().add(new THREE.Vector2(0, -.25)),
+  courtPress.clone().add(new THREE.Vector2(.30, .09)), courtPress
+);
+
+const accessPoint = (x, z) => new THREE.Vector2(x, z);
+const vanApproach = new THREE.CurvePath();
+vanApproach.add(new THREE.LineCurve(accessPoint(courtAccess.west, southLane), accessPoint(3.72, southLane)));
+vanApproach.add(new THREE.CubicBezierCurve(accessPoint(3.72, southLane), accessPoint(4.20, southLane),
+  accessPoint(4.53, courtAccess.bayZ), accessPoint(5.02, courtAccess.bayZ)));
+vanApproach.add(new THREE.LineCurve(accessPoint(5.02, courtAccess.bayZ), accessPoint(5.50, courtAccess.bayZ)));
+const vanDeparture = new THREE.CurvePath();
+vanDeparture.add(new THREE.LineCurve(accessPoint(5.50, courtAccess.bayZ), accessPoint(6.12, courtAccess.bayZ)));
+vanDeparture.add(new THREE.CubicBezierCurve(accessPoint(6.12, courtAccess.bayZ), accessPoint(6.58, courtAccess.bayZ),
+  accessPoint(6.91, southLane), accessPoint(7.29, southLane)));
+vanDeparture.add(new THREE.LineCurve(accessPoint(7.29, southLane), accessPoint(courtAccess.east, southLane)));
+vanDeparture.add(new THREE.CubicBezierCurve(accessPoint(courtAccess.east, southLane), accessPoint(10.11, southLane),
+  accessPoint(10.11, northLane), accessPoint(courtAccess.east, northLane)));
+vanDeparture.add(new THREE.LineCurve(accessPoint(courtAccess.east, northLane), accessPoint(courtAccess.west, northLane)));
+const vanTurnaround = new THREE.CubicBezierCurve(
+  accessPoint(courtAccess.west, northLane), accessPoint(-6.66, northLane),
+  accessPoint(-6.66, southLane), accessPoint(courtAccess.west, southLane)
+);
 const olympicNorthPressPath = new THREE.SplineCurve([
   olympic.northLanding, new THREE.Vector2(10.43, -3.12), new THREE.Vector2(7.04, -3.04),
   new THREE.Vector2(3.58, -2.96), new THREE.Vector2(-1.9, -2.94),
@@ -1815,7 +1932,7 @@ const updatePressCrew = createPressRotation(islandStage, {
   speech: pressSpeech,
   stops: pressStops,
   paths: [
-    { sections: [southBankPressPath] },
+    { sections: [southBankPressPath, courtCrossing, courtCrossingExit] },
     { sections: [
       reverseWalkway(supremeWalkway), new THREE.LineCurve(olympic.southLanding, olympic.northLanding), olympicNorthPressPath
     ], bridge: olympic },
@@ -1823,6 +1940,7 @@ const updatePressCrew = createPressRotation(islandStage, {
       reverseWalkway(blueHouseWalkway), new THREE.LineCurve(seogang.northLanding, seogang.southLanding), assemblyWalkway
     ], bridge: seogang }
   ],
+  vanRoad: { approach: vanApproach, departure: vanDeparture, turnaround: vanTurnaround },
   briefingDoors: blueHouseDoors,
   briefingWalk: [[.48, .44], [1.60, .44], [1.71, .33], [1.90, .22], [2.09, .11], [2.31, .055]]
     .map(([z, y]) => {
@@ -1835,6 +1953,7 @@ const pedestrianRoutes = [
   { name: 'bluehouse-seogang', curve: blueHouseWalkway, halfWidth: .47 },
   { name: 'supreme-olympic', curve: supremeWalkway, halfWidth: .51 },
   { name: 'south-press-walk', curve: southBankPressPath, halfWidth: .44 },
+  { name: 'court-crossing-exit', curve: courtCrossingExit, halfWidth: .46 },
   { name: 'olympic-north-press-walk', curve: olympicNorthPressPath, halfWidth: .44 }
 ];
 const coastalWalkway = new THREE.SplineCurve(shoreline.slice(10, 47).map(point => point.clone().multiplyScalar(.896)));
@@ -2024,7 +2143,7 @@ function roadStrip(width, depth, x, z) {
   road.receiveShadow = true;
   islandStage.add(road);
 }
-for (const [width, depth, x, z] of [[30, .9, 0, -4.6], [30, .9, 0, 2.6], [16, .8, 2, 8.6]]) {
+for (const [width, depth, x, z] of [[30, .9, 0, -4.6], [30, .9, 0, 2.6]]) {
   roadStrip(width, depth, x, z);
 }
 for (const [x, start, end] of [[-4, -11.5, 3.5], [6, -3, 10], [-13, -5, 7]]) {
@@ -2033,13 +2152,45 @@ for (const [x, start, end] of [[-4, -11.5, 3.5], [6, -3, 10], [-13, -5, 7]]) {
   roadStrip(.9, northEnd - start, x, (start + northEnd) / 2);
   roadStrip(.9, end - southStart, x, (southStart + end) / 2);
 }
+const courtRoad = new THREE.Group();
+courtRoad.name = 'court-access-road';
+function courtPavement(width, depth, x, z) {
+  const road = box(width, .035, depth, 0xcfd4cd, x, .02, z);
+  road.material = roadMaterial;
+  road.receiveShadow = true;
+  courtRoad.add(road);
+}
+courtPavement(courtAccess.east - courtAccess.west + 2.60, courtAccess.width,
+  (courtAccess.east + courtAccess.west) / 2, courtAccess.z);
+courtPavement(2.74, .62, 5.39, courtAccess.bayZ + .045);
+for (const x of [courtAccess.west - .38, courtAccess.east + .38])
+  courtPavement(1.84, 2.13, x, courtAccess.z);
+function roadPaint(width, depth, x, z, color = 0xf4f0dd) {
+  const stripe = new THREE.Mesh(new THREE.PlaneGeometry(width, depth),
+    new THREE.MeshStandardMaterial({ color, roughness: .86 }));
+  stripe.rotation.x = -Math.PI / 2;
+  stripe.position.set(x, .040, z);
+  courtRoad.add(stripe);
+}
+for (let x = -5.12; x < 8.9; x += 1.05) {
+  if (Math.abs(x - courtAccess.crossing) > .88) roadPaint(.57, .034, x, courtAccess.z, 0xf0cc6d);
+}
+for (let i = 0; i < 6; i++)
+  roadPaint(1.04, .122, courtAccess.crossing, crossingNorth.y + .16 + i * .28);
+roadPaint(2.44, .045, 5.39, 10.81);
+for (const x of [4.19, 6.59]) roadPaint(.045, .25, x, 10.68);
+for (const x of [courtAccess.crossing - .66, courtAccess.crossing + .66]) {
+  placeBollard(new THREE.Vector2(x, crossingNorth.y - .16));
+  placeBollard(new THREE.Vector2(x, crossingSouth.y + .19));
+}
+islandStage.add(courtRoad);
 // 흩어진 나무·공원
 let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 for (let i = 0; i < 90; i++) {
   const x = (rand() - .5) * 42, z = (rand() - .5) * 30;
   if (Math.abs(z + .7) < 2.6) continue;                       // 강 위 제외
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
-  if (Math.abs(z - 8.6) < .83 && x > -6.1 && x < 10.1) continue; // 중계차가 다니는 남쪽 도로
+  if (Math.abs(z - courtAccess.z) < 1.44 && x > -7.1 && x < 10.9) continue; // 중계차가 다니는 남쪽 도로
   if (z < -7.6) continue;                                      // 뒷산 비탈 제외
   if (!clearOfFootpaths(x, z, .36)) continue;
   // Leave the view of the prosecution monument's inscription clear from the path.

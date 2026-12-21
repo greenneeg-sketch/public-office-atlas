@@ -349,7 +349,7 @@ function deployTripod(rig, amount, recording) {
   rig.children[3].getObjectByName('camera-tally').visible = recording;
 }
 
-function makePressVan(stage) {
+function makePressVan(stage, { approach, departure, turnaround }) {
   const van = new THREE.Group();
   van.name = 'satellite-press-van';
   stage.add(van);
@@ -393,17 +393,29 @@ function makePressVan(stage) {
   antenna.add(bowl);
   piece(antenna, box, gear, [0, .43, .095], [.049, .080, .045]);
 
+  const point = new THREE.Vector2();
+  const approachLength = approach.getLength();
+  const departureLength = departure.getLength();
+  const turnaroundLength = turnaround.getLength();
   return (age, steady) => {
     const phase = steady ? 10 : age % shiftLength;
-    const arriving = smoothstep(phase, .30, 5.2);
-    const leaving = smoothstep(phase, 18.7, 24.8);
-    van.position.set(lerp(-5.1, 5.12, arriving - leaving), .045, 8.60);
-    const turnWest = smoothstep(phase, 17.5, 18.7);
-    const turnEast = smoothstep(phase, 34.2, 37.4);
-    van.rotation.y = Math.PI / 2 + Math.PI * (turnWest - turnEast);
-    const traveled = 10.22 * (Math.floor(age / shiftLength) * 2 + arriving + leaving);
+    const lap = Math.floor(age / shiftLength);
+    const arriving = lap === 0 ? smoothstep(phase, .25, 5.2) : 1;
+    const leaving = smoothstep(phase, 18.7, 29.2);
+    const turning = smoothstep(phase, 29.65, 32.65);
+    const nextArrival = smoothstep(phase, 32.65, 37.2);
+    const road = phase < 18.7 || phase >= 32.65 ? approach : phase < 29.65 ? departure : turnaround;
+    const progress = road === approach ? (phase >= 32.65 ? nextArrival : arriving)
+      : road === departure ? leaving : turning;
+    road.getPointAt(progress, point);
+    van.position.set(point.x, .045, point.y);
+    road.getTangentAt(progress, point);
+    van.rotation.y = Math.atan2(point.x, point.y);
+    const traveled = lap * (approachLength + departureLength + turnaroundLength)
+      + approachLength * (arriving + nextArrival) + departureLength * leaving + turnaroundLength * turning;
     for (const wheel of wheels) wheel.rotation.x = -traveled / .125;
-    const braking = phase > 3.9 && phase < 5.6 || phase > 23 && phase < 24.9;
+    const braking = (lap === 0 && phase > 3.9 && phase < 5.6)
+      || (phase > 27.3 && phase < 29.3) || (phase > 36.1 && phase < 37.6);
     for (const light of rearLights) light.material = brake[braking ? 0 : 1];
     const raised = smoothstep(phase, 5.45, 7.5) * (1 - smoothstep(phase, 15.2, 17.4));
     antenna.scale.set(1, .16 + .84 * raised, 1);
@@ -541,7 +553,7 @@ function makeBriefing(stage, doors, walk, plaza) {
   };
 }
 
-export function createPressRotation(stage, { stops, paths, briefingDoors, briefingWalk, speech }) {
+export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoors, briefingWalk, speech }) {
   const routes = paths.map((path, index) =>
     makeRoute(path, stops[index].positions[0], stops[(index + 1) % stops.length].positions[0]));
   const departures = routes.map(route => Math.max(12.6, shiftLength - route.length / 1.48));
@@ -557,7 +569,7 @@ export function createPressRotation(stage, { stops, paths, briefingDoors, briefi
   tripod.name = 'court-press-tripod';
   tripod.position.set(court.positions[1].x + .30, .055, court.positions[1].y - .32);
   aim(tripod, court.target.x, court.target.y);
-  const updateVan = makePressVan(stage);
+  const updateVan = makePressVan(stage, vanRoad);
   const updateBriefing = makeBriefing(stage, briefingDoors, briefingWalk, stops[2].positions[0]);
 
   const sample = new THREE.Vector3(), ahead = new THREE.Vector3(), behind = new THREE.Vector3();
