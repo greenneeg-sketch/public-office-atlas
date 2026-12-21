@@ -25,6 +25,7 @@ const browColor = paint(0x342822);
 const microphoneFlag = paint(0x337e93);
 const highlight = paint(0xf0efe5);
 const recordingLight = paint(0xea5047);
+const warmSkinLight = new THREE.Color(0xffecd9);
 
 function bakeParts(parent) {
   const parts = parent.children.filter(child => child.isMesh);
@@ -160,14 +161,15 @@ function makeFace(head, skinTone, hairColor, style) {
     const temple = smoothstep(cosine, -.12, .86);
     const hairline = lerp(bob ? -.169 : -.047, cropped ? .079 : .071, temple)
       + (cropped ? 0 : .012 * hairPart * side * temple);
-    const y = lerp(hairline, .130, v);
+    // Sample the crown at the same heights around the head and close it at one point.
+    const y = v < .75 ? lerp(hairline, .105, v / .75) : lerp(.105, .140, (v - .75) / .25);
     const headY = clamp(y - .014, headSections[0][0], headSections.at(-1)[0]);
     const [width, front, rear] = headSize(headY, jaw);
     const fall = bob ? .076 * (1 - smoothstep(y, -.087, -.015)) * (1 - temple) : 0;
-    const crown = smoothstep(y, .113, .130);
-    const volume = lerp(cropped ? .005 : .011, -.028, crown);
-    return [side * (width + volume + fall), y,
-      cosine * ((cosine >= 0 ? front : rear) + volume * .8 + fall * .62)];
+    const tip = 1 - smoothstep(y, .130, .140);
+    const volume = cropped ? .005 : .011;
+    return [side * (width + volume + fall) * tip, y,
+      cosine * ((cosine >= 0 ? front : rear) + volume * .8 + fall * .62) * tip];
   });
   head.add(new THREE.Mesh(cap, hairColor));
 }
@@ -188,7 +190,8 @@ function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1,
   const person = new THREE.Group();
   if (woman) person.name = 'woman-field-reporter';
   person.scale.setScalar(stature);
-  const jacket = paint(color), skinTone = paint(skin), hairColor = paint(hair);
+  const jacket = paint(color), hairColor = paint(hair);
+  const skinTone = paint(new THREE.Color(skin).lerp(warmSkinLight, .15));
   const lapel = paint(jacket.color.clone().multiplyScalar(.73));
   const body = new THREE.Group();
   person.add(body);
