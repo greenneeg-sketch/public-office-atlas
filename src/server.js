@@ -20,6 +20,7 @@ const staticFiles = new Map([
   ['/src/hangang.js', { path: './hangang.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/blue-dragon.js', { path: './blue-dragon.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-environment.js', { path: './map-environment.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/map-rushmore.js', { path: './map-rushmore.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-island.js', { path: './map-island.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/island-turtle.js', { path: './island-turtle.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-flags.js', { path: './map-flags.js', type: 'text/javascript; charset=utf-8' }],

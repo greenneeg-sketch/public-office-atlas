@@ -239,6 +239,7 @@ import { createEditingRecord, editingMemo, editingFilename } from './src/editing
 import { setUpAssemblyPrint } from './src/research-desk.js?v=assembly-map-print';
 import { createBlueDragon } from './src/blue-dragon.js?v=ufo-dragon-1221';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
+import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=turtle-island';
 import { createIslandTurtle } from './src/island-turtle.js?v=event-polish-1221';
@@ -1778,7 +1779,7 @@ function mountainGeometry(profile, { segments = 110, noise = .16, seedOff = 0,
   const pos = geometry.attributes.position, colors = [];
   const cForest = new THREE.Color(forest), cGrass = new THREE.Color(grass);
   const cRock = new THREE.Color(rock), cSnow = new THREE.Color(0xf6f9f9);
-  const cGround = new THREE.Color(0x9cc7a8); // 섬 지면 잔디색과 잇는 밑동 색
+  const cGround = new THREE.Color(0x798967); // 섬 지면 잔디색과 잇는 밑동 색
   for (let i = 0; i < pos.count; i++) {
     let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
     const r = Math.hypot(x, z), angle = Math.atan2(z, x);
@@ -1822,7 +1823,7 @@ function peakProfile(h, r, shape) {
     [r * .58, h * .8], [r * .74, h * .52], [r * .86, h * .26], ...foot];
   if (shape === 'shield') return [[0, h * .88], [r * .16, h * .87], [r * .27, h * .97], [r * .38, h],
     [r * .55, h * .8], [r * .72, h * .55], [r * .85, h * .28], ...foot];
-  if (shape === 'jagged') return [[0, h], [r * .1, h * .9], [r * .24, h * .7], [r * .4, h * .52],
+  if (shape === 'jagged') return [[0, h], [r * .14, h * .965], [r * .26, h * .77], [r * .43, h * .54],
     [r * .58, h * .34], [r * .76, h * .17], ...foot];
   return [[0, h], [r * .16, h * .85], [r * .34, h * .64], [r * .54, h * .42],
     [r * .72, h * .22], [r * .86, h * .11], ...foot];
@@ -1850,7 +1851,7 @@ function craterLake(x, y, z, r, color, sx = 1.28, sz = .76) {
   islandStage.add(rim);
 }
 function rockSpire(x, y, z, h, r, color = 0x96938a, tilt = 0) {
-  const geo = new THREE.ConeGeometry(r, h, 7, 3);
+  const geo = new THREE.CylinderGeometry(r * .31, r, h, 8, 4);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const py = pos.getY(i);
@@ -1919,223 +1920,40 @@ addPeak({ x: -10.5, z: -14.8, h: 9.0, r: 5.4, shape: 'jagged', seed: 4.1, snowAt
   grass: 0x548c5e, forest: 0x2c6340, rock: 0xa09c90, noise: .2, sx: 1.0, sz: .82 });
 addPeak({ x: -14.6, z: -16.0, h: 6.4, r: 4.1, shape: 'jagged', seed: 6.4, snowAt: 1.1,
   grass: 0x548c5e, rock: 0x9a968a, noise: .2, sx: 1.0, sz: .82 });
-for (const [dx, dz, h, r, y] of [[-1.5, 1.1, 4.6, 1.05, 4.6], [.2, .7, 5.4, 1.2, 5.3],
-  [1.7, 1.2, 3.9, .9, 4.0], [-.8, -.9, 5.8, 1.15, 5.6], [1.1, -.7, 4.8, 1.0, 4.9]])
+for (const [dx, dz, h, r, y] of [[-1.4, .9, 3.7, 1.17, 4.8], [.16, .43, 4.2, 1.38, 5.68],
+  [1.30, 1.02, 3.1, 1.16, 4.42], [-.75, -.58, 4.5, 1.22, 5.62]])
   rockSpire(-10.5 + dx, y, -14.8 + dz, h, r, 0xa8a498, dx * .05);
 waterfall(-8.9, 3.4, -12.6, 4.4);
 
-// 러시모어산: 백악관 뒤. 실제 사진 비율대로 산 전체(바위 봉우리와
-// 너덜 경사)가 대부분을 차지하고, 대통령 얼굴 4개는 상부 중앙에 작게
-// 모인다(워싱턴 왼쪽 크게, 제퍼슨·루스벨트 가운데 겹침, 링컨 오른쪽).
-// 조각면은 밝은 화강암, 주변 바위는 거칠고 어둡게 구분한다.
-addFoothill({ x: 0, z: -14.9, r: 6.9, h: 1.5, seed: 8.8,
-  grass: 0x93a37e, forest: 0x71805f, sx: .98, sz: .78 });
+// 백악관 뒤 러시모어산과 화강암 조각 아래 너덜 경사.
+addFoothill({ x: 0, z: -14.9, r: 6.65, h: 1.35, seed: 8.8,
+  grass: 0x858e75, forest: 0x71805f, sx: .98, sz: .78 });
+islandStage.add(createRushmore());
+// 앞쪽 너덜(자갈) 경사: 사진처럼 산 아래 절반을 차지한다
+addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 1.1,
+  grass: 0x8d8578, forest: 0x6f6a5e, rock: 0x9a9284, noise: .24, sx: 1.04, sz: .84 });
+// 너덜 비탈의 자갈·바위 (인스턴스 1회 드로우)
 {
-  const cliffGeo = new THREE.BoxGeometry(9.6, 8.4, 3.9, 72, 48, 14);
-  const pos = cliffGeo.attributes.position, colors = [];
-  const cBase = new THREE.Color(0x46543f), cGranite = new THREE.Color(0x8f7a5f),
-    cRock = new THREE.Color(0xa08a6d), cCarved = new THREE.Color(0xdcc7a8),
-    cScree = new THREE.Color(0x8d8578);
-  // 정상 능선: 왼쪽 봉우리가 가장 높고 가운데가 살짝 꺼지며 오른쪽으로
-  // 바위 봉우리가 이어지는 실제 산 실루엣.
-  const ridgeDrop = x => .55 * Math.exp(-(((x + .4) / 1.7) ** 2))
-    + .3 * Math.exp(-(((x - 2.2) / 1.1) ** 2))
-    + 1.9 * Math.pow(THREE.MathUtils.smoothstep(Math.abs(x), 3.4, 4.8), 1.6);
-  for (let i = 0; i < pos.count; i++) {
-    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    const front = z > 1.9;
-    // 조각 패널(상부 중앙): 얼굴이 앉는 밝고 매끈한 면
-    const panel = Math.exp(-((((x + .1) / 2.0) ** 2) + (((y - 2.5) / 1.3) ** 2)));
-    const n = Math.sin(x * 2.2 + y * 1.7) * .5 + Math.sin(x * 5.3 - y * 3.1) * .3
-      + Math.sin(y * 8.5 + x * 1.4) * .2 + Math.sin(x * 11.7 + y * 6.9) * .16;
-    if (!front) { x += n * .2; z += n * .26; }
-    else {
-      // 패널 밖 앞면은 거친 바위결, 패널 안은 잔결만
-      z += (Math.sin(x * 7.9 + y * 4.6) * .11 + Math.sin(x * 17.3 - y * 11.1) * .06
-        + Math.sin(x * 31.7 + y * 23.9) * .03) * (1 - panel * .88)
-        + .3 * Math.max(0, 1 - (x / 4.8) ** 2);                  // 앞면 볼록
-    }
-    y -= ridgeDrop(x) * THREE.MathUtils.smoothstep(y, 2.4, 4.2); // 능선 실루엣
-    x *= 1 + .07 * THREE.MathUtils.smoothstep(-y, .5, 4.2);      // 아래로 넓어지는 산자락
-    if (y < -.8) z += (-.8 - y) * .3;                             // 너덜 경사
-    pos.setXYZ(i, x, y, z);
-    const t = THREE.MathUtils.clamp((y + 4.2) / 8.4, 0, 1);
-    const c = cBase.clone().lerp(cGranite, THREE.MathUtils.smoothstep(t, .12, .4))
-      .lerp(cRock, THREE.MathUtils.smoothstep(t, .55, .95));
-    c.lerp(cScree, THREE.MathUtils.smoothstep(-y, .6, 2.6) * .75); // 아래쪽 자갈 비탈
-    if (front) c.lerp(cCarved, panel * .82);                      // 밝은 조각면
-    // 화강암 층리·반점·골 그림자
-    c.multiplyScalar(.8 + .17 * (.5 + .5 * Math.sin(x * 12.9 + y * 8.7))
-      + .07 * Math.sin(y * 6.4 + Math.sin(x * 2.1) * 1.3)
-      + .05 * Math.sin(x * 43.1 + y * 39.7)
-      - .1 * Math.max(0, Math.sin(x * 3.4 + 1.2)) * (1 - panel));
-    colors.push(c.r, c.g, c.b);
+  const scree = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.16, 0),
+    new THREE.MeshStandardMaterial({ color: 0x958b7a, roughness: .97, flatShading: true }), 90);
+  const dummy = new THREE.Object3D(); let s2 = 31;
+  const rnd = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 90; i++) {
+    const bx = (rnd() - .5) * 8.2, bt = rnd();
+    dummy.position.set(bx, .25 + bt * 2.5, -10.4 - bt * 2.3 - Math.abs(bx) * .12);
+    dummy.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
+    dummy.scale.setScalar(.5 + rnd() * 1.7);
+    dummy.updateMatrix(); scree.setMatrixAt(i, dummy.matrix);
   }
-  cliffGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  cliffGeo.computeVertexNormals();
-  const cliff = new THREE.Mesh(cliffGeo, mountainMaterial);
-  cliff.position.set(0, 3.55, -15.5); cliff.receiveShadow = true;
-  islandStage.add(cliff);
-  // 양옆 바위 봉우리: 얼굴보다 높게 솟아 산 전체 실루엣을 만든다
-  for (const [sx, sy, sh, sr, tilt] of [[-4.15, 5.1, 5.6, 1.45, -.06], [-3.35, 4.5, 4.4, 1.1, .05],
-    [3.45, 4.7, 4.9, 1.25, .07], [4.3, 4.2, 4.1, 1.15, -.05], [2.75, 4.0, 3.4, .9, .04]])
-    rockSpire(sx, sy, -14.7, sh, sr, 0x9a8668, tilt);
-  // 앞쪽 너덜(자갈) 경사: 사진처럼 산 아래 절반을 차지한다
-  addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 1.1,
-    grass: 0x8d8578, forest: 0x6f6a5e, rock: 0x9a9284, noise: .24, sx: 1.04, sz: .84 });
-  // 너덜 비탈의 자갈·바위 (인스턴스 1회 드로우)
-  {
-    const scree = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.16, 0),
-      new THREE.MeshStandardMaterial({ color: 0x958b7a, roughness: .97, flatShading: true }), 90);
-    const dummy = new THREE.Object3D(); let s2 = 31;
-    const rnd = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 90; i++) {
-      const bx = (rnd() - .5) * 8.2, bt = rnd();
-      dummy.position.set(bx, .25 + bt * 2.5, -10.4 - bt * 2.3 - Math.abs(bx) * .12);
-      dummy.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      dummy.scale.setScalar(.5 + rnd() * 1.7);
-      dummy.updateMatrix(); scree.setMatrixAt(i, dummy.matrix);
-    }
-    scree.receiveShadow = true; islandStage.add(scree);
-  }
-  // 바위 균열 줄기 (조각 패널 밖)
-  for (const [cx, cy, len] of [[-4.35, 4.6, 3.6], [-3.1, 2.9, 2.4], [3.2, 5.2, 2.8], [4.4, 3.9, 3.9], [2.55, 2.2, 1.9]]) {
-    const crack = box(.07, len, .05, 0x5e4f3c, cx, cy, -13.35);
-    crack.rotation.z = cx * .03; islandStage.add(crack);
-  }
-  // 대통령 얼굴: 구·상자를 붙인 방식은 허접해 보여, 높이맵 부조로 조각한다.
-  // 평면 격자의 z를 얼굴 해부 구조(이마·눈썹뼈·눈구멍·콧대·볼·입·턱)와
-  // 인물 특징(옆머리 롤·안경·콧수염·수염) 높이 함수로 밀어내 절벽에서
-  // 솟아오른 조각처럼 보이게 하고, 오목한 곳은 정점 색으로 어둡게 한다.
-  const gauss = (x, y, cx, cy, sx, sy) =>
-    Math.exp(-(((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2));
-  function faceRelief(who) {
-    const W = 1.7, H = 2.15;
-    const geo = new THREE.PlaneGeometry(W, H, 128, 160);
-    const pos = geo.attributes.position, colors = [];
-    const cStone = new THREE.Color(0xdcc7a8), cHair = new THREE.Color(0x9d8768);
-    const cDeep = new THREE.Color(0x7d6750);
-    const longFace = who === 'lincoln' ? 1.12 : who === 'washington' ? 1.04 : 1;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), y = pos.getY(i) / longFace;
-      // 머리 윤곽: 위는 넓고 턱으로 갈수록 좁아지는 달걀형
-      const taper = 1 - .26 * THREE.MathUtils.smoothstep(-y, .05, .62);
-      const e = (x / (.48 * taper)) ** 2 + ((y - .08) / .58) ** 2;
-      let hgt = e < 1 ? .26 * Math.sqrt(1 - e) : 0;               // 두개골 돔
-      const onFace = e < 1.15;
-      if (onFace) {
-        hgt += .07 * gauss(x, y, 0, .46, .3, .16);                // 이마
-        hgt -= .018 * gauss(x, y, 0, .52, .26, .012);             // 이마 주름
-        hgt -= .015 * gauss(x, y, 0, .44, .24, .01);
-        hgt += .03 * gauss(x, y, 0, .36, .07, .05);               // 미간
-        hgt += .095 * gauss(x, y, 0, .3, .34, .05);               // 눈썹뼈
-        for (const side of [-1, 1]) {
-          hgt -= .13 * gauss(x, y, side * .175, .19, .105, .07);
-          hgt += .045 * gauss(x, y, side * .175, .25, .1, .028);   // 눈꺼풀 능선 // 눈구멍
-          hgt += .055 * gauss(x, y, side * .175, .185, .05, .04);  // 눈알
-          hgt += .085 * gauss(x, y, side * .26, -.06, .14, .17);    // 광대·볼
-          hgt -= .03 * gauss(x, y, side * .2, -.3, .09, .12);      // 입가 그늘
-          hgt -= .035 * gauss(x, y, side * .15, -.27, .03, .11);   // 팔자 주름
-          hgt -= .04 * gauss(x, y, side * .045, -.225, .028, .025); // 콧구멍 그늘
-          hgt += .025 * gauss(x, y, side * .3, -.34, .07, .1);     // 턱 근육
-          hgt += .065 * gauss(x, y, side * .09, -.17, .06, .05); // 콧방울
-        }
-        // 콧대: 미간에서 코끝까지 이어지는 능선, 코끝이 가장 솟는다
-        const noseT = THREE.MathUtils.clamp((.3 - y) / .46, 0, 1);
-        if (y < .32 && y > -.22)
-          hgt += (.03 + .2 * noseT) * Math.exp(-((x / (.034 + .03 * noseT)) ** 2));
-        hgt += .09 * gauss(x, y, 0, -.17, .075, .06);             // 코끝
-        hgt -= .025 * gauss(x, y, 0, -.245, .07, .03);            // 인중 그늘
-        hgt += .06 * gauss(x, y, 0, -.305, .1, .032);            // 윗입술
-        hgt -= .07 * gauss(x, y, 0, -.345, .085, .018);           // 입술 사이 홈
-        hgt += .065 * gauss(x, y, 0, -.395, .09, .038);            // 아랫입술
-        hgt += .09 * gauss(x, y, 0, -.55, .15, .1);
-        hgt -= .02 * gauss(x, y, 0, -.6, .02, .05);               // 턱 홈
-        for (const side of [-1, 1]) hgt += .055 * gauss(x, y, side * .23, -.42, .1, .13); // 턱선               // 턱
-      }
-      // 머리카락: 헤어라인 위와 옆머리. 색을 달리해 조각 결을 구분한다.
-      const hairline = .58 - .3 * (x / .48) ** 2;
-      let hair = 0;
-      if (e < 1.25 && y > hairline) hair = .15 * THREE.MathUtils.smoothstep(y, hairline, hairline + .07);
-      for (const side of [-1, 1]) hair = Math.max(hair, .09 * gauss(x, y, side * .45, .28, .12, .3)); // 옆머리 덩어리
-      if (who === 'washington' || who === 'jefferson')            // 옆머리 롤
-        for (const side of [-1, 1])
-          hair = Math.max(hair, .18 * gauss(x, y, side * .48, -.12, .13, .44)
-            * (1 + .25 * Math.sin(y * 22)));
-      if (who === 'jefferson')                                    // 물결 머리
-        hair += .02 * Math.sin(x * 26 + y * 8) * THREE.MathUtils.smoothstep(y, .45, .65);
-      let beard = 0;
-      if (who === 'lincoln' && e < 1.3 && y < -.3)                // 턱수염(입술 아래)
-        beard = .19 * THREE.MathUtils.smoothstep(-y, .28, .44)
-          * (1 - .5 * gauss(x, y, 0, -.36, .16, .06))
-          * (1 + .3 * Math.sin(x * 44));
-      let mustache = 0;
-      if (who === 'roosevelt')                                    // 콧수염
-        mustache = .15 * gauss(x, y, 0, -.265, .17, .045) * (1 + .3 * Math.sin(x * 48));
-      hgt = Math.max(hgt, 0) + hair + beard + mustache;
-      pos.setZ(i, hgt * 1.4);
-      // 색: 솟은 곳 밝게, 오목한 곳 어둡게, 머리·수염은 한 톤 가라앉게
-      const c = cStone.clone();
-      const feature = Math.max(hair, beard, mustache);
-      if (feature > .015) c.lerp(cHair, Math.min(1, feature * 7));
-      c.lerp(cDeep, THREE.MathUtils.clamp(.34 - hgt * 1.15, 0, .55));
-      // 화강암 반점과 머리결 줄무늬
-      c.multiplyScalar(1 + .04 * Math.sin(x * 91 + y * 73)
-        + (feature > .015 ? .05 * Math.sin(x * 64 + y * 18) : 0));
-      colors.push(c.r, c.g, c.b);
-    }
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-      vertexColors: true, roughness: .92, flatShading: false }));
-    mesh.receiveShadow = true;
-    return mesh;
-  }
-  const darkStone = mat(0x5f4e3a), shadeStone = mat(0xb49b7c);
-  // 사진 비율 배치: 얼굴은 산 상부 중앙에 작게 모이고, 워싱턴이 왼쪽에서
-  // 가장 크며 제퍼슨·루스벨트가 가운데 겹치고 링컨이 오른쪽에 선다.
-  // 작아진 만큼 부조 깊이(z)를 키워 눈·코·입 디테일이 읽히게 한다.
-  const presidents = [
-    ['washington', -1.38, 6.38, .84, .14],
-    ['jefferson', -.53, 6.2, .71, -.06],
-    ['roosevelt', .19, 6.08, .65, .04],
-    ['lincoln', 1.12, 6.28, .77, -.15],
-  ];
-  presidents.forEach(([who, px, py, scale, rotY]) => {
-    const g = new THREE.Group();
-    g.add(faceRelief(who));
-    for (const side of [-1, 1]) {                                  // 귀
-      const ear = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 10), shadeStone);
-      ear.scale.set(.45, 1.25, .75); ear.position.set(side * .47, .02, .06); g.add(ear);
-    }
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(.26, .38, .55, 14), shadeStone);
-    neck.position.set(0, -.95, .02); g.add(neck);
-    const shoulders = new THREE.Mesh(new THREE.CylinderGeometry(.46, .92, .8, 18), mat(0xc9b99e));
-    shoulders.scale.z = .5; shoulders.position.set(0, -1.5, -.02); g.add(shoulders);
-    if (who === 'roosevelt') {                                     // 안경
-      for (const side of [-1, 1]) {
-        const lens = new THREE.Mesh(new THREE.TorusGeometry(.135, .02, 8, 26), darkStone);
-        lens.position.set(side * .175, .19, .34); g.add(lens);
-        g.add(box(.16, .028, .03, 0x5f4e3a, side * .38, .24, .26)); // 안경 다리
-      }
-      g.add(box(.11, .03, .035, 0x5f4e3a, 0, .23, .35));           // 안경 브리지
-    }
-    if (who === 'lincoln')
-      g.add(box(.22, .1, .07, 0x5f4e3a, 0, -1.28, .3));            // 나비넥타이
-    g.scale.set(scale, scale, scale * 1.55);
-    g.rotation.y = rotY;
-    g.position.set(px, py, -13.32);
-    g.traverse(o => { if (o.isMesh) o.receiveShadow = true; });
-    islandStage.add(g);
-  });
+  scree.receiveShadow = true; islandStage.add(scree);
 }
 
 // 한라산: 넓고 완만한 방패형 산체와 백록담 (오른쪽 산괴, 북악산과 대칭)
 addFoothill({ x: 10.5, z: -14.6, r: 6.6, seed: 5.1, grass: 0x77b183, forest: 0x4f8a61 });
 addPeak({ x: 10.5, z: -14.8, h: 8.2, r: 5.9, shape: 'shield', seed: 2.6, snowAt: .8,
   grass: 0x639a68, forest: 0x356b45, rock: 0x8a8d7c, noise: .09, sx: .94, sz: .82 });
-addPeak({ x: 14.6, z: -16.0, h: 6.0, r: 4.3, shape: 'shield', seed: 18.3, snowAt: .9,
-  grass: 0x639a68, rock: 0x8a8d7c, noise: .1, sx: .94, sz: .82 });
+addPeak({ x: 13.95, z: -14.45, h: 4.8, r: 3.55, seed: 18.3,
+  grass: 0x639a68, forest: 0x416a45, rock: 0x858879, noise: .1, sx: .99, sz: .77 });
 craterLake(10.5, 8.2 * .88 - .5, -14.8, .96, 0x7fb6c4, .94, .82);
 
 const pickables = [], labels = [];
