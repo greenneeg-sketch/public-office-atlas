@@ -536,7 +536,8 @@ function makeBriefing(stage, doors, walk, plaza) {
       aim(rig, lerp(subject.x, asker?.x ?? subject.x, coverAsker), lerp(subject.z, asker?.z ?? subject.z, coverAsker));
       rig.children[3].rotation.x = lerp(-.05, .12, progress);
     }
-    return { subject: visible ? subject : null, asking, answering };
+    const exchanging = visible && phase >= 7.05 && phase < 12.2;
+    return { subject: visible ? subject : null, asking, answering, exchanging };
   };
 }
 
@@ -585,7 +586,7 @@ export function createPressRotation(stage, { stops, paths, briefingDoors, briefi
 
     const blue = teams.find(team => team.stop === 2 && team.phase < departures[2]);
     const briefingScheduled = blue && (blue.stint - blue.startStop) % 3 === 0;
-    const { subject, asking, answering } = updateBriefing(blue?.phase ?? 0, !steady && briefingScheduled, blue?.members);
+    const { subject, asking, answering, exchanging } = updateBriefing(blue?.phase ?? 0, !steady && briefingScheduled, blue?.members);
     const courtDuty = teams.find(team => team.stop === 1 && team.phase < departures[1]);
     vanAge += elapsed;
     const vanStatus = updateVan(vanAge, steady);
@@ -626,7 +627,7 @@ export function createPressRotation(stage, { stops, paths, briefingDoors, briefi
         const working = !walking && !steady ? record : 0;
         const onBriefing = stop === 2 && Boolean(subject);
         const activeSpeaker = (onBriefing && i === 0 && asking > 0)
-          || (!briefingDialogue && stop === speechStop && i === speakerIndex && opacity > 0
+          || (!exchanging && stop === speechStop && i === speakerIndex && opacity > 0
             && phase > .4 && phase < depart - 1.15);
         const speakWeight = onBriefing && asking > 0 ? asking : opacity;
         const beat = phase * 2.25 + i * 2.11;
@@ -667,7 +668,7 @@ export function createPressRotation(stage, { stops, paths, briefingDoors, briefi
     if (running && !steady) {
       speech.position = speechPosition;
       speech.text = asking > 0 ? '발표는 언제인가요?' : answering > 0 ? '곧 안내하겠습니다.' : words;
-      speech.opacity = briefingDialogue ? Math.max(asking, answering) : opacity;
+      speech.opacity = exchanging ? Math.max(asking, answering) : opacity;
     }
     initialized = true;
   };
