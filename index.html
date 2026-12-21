@@ -1756,14 +1756,156 @@ for (let i = 0; i < 90; i++) {
   const x = (rand() - .5) * 42, z = (rand() - .5) * 30;
   if (Math.abs(z + .7) < 2.6) continue;                       // 강 위 제외
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
+  if (z < -7.6) continue;                                      // 뒷산 비탈 제외
   if (walkwayClearance.some(point => Math.hypot(point.x - x, point.y - z) < .76)) continue;
   islandStage.add(tree(x, z, .7 + rand() * .8));
 }
-for (const [x, z, r] of [[-15, -8, 3.4], [16, -9, 4], [-20.5, 9.5, 3.6], [19.5, 10.5, 3.2], [0, -11, 4.4]]) {
-  const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12),
-    new THREE.MeshStandardMaterial({ map: texHillGrass, roughness: .95 }));
-  hill.scale.y = .32; hill.position.set(x, -.15, z); hill.receiveShadow = true; islandStage.add(hill);
+// 건물 뒷편 다섯 산: 백두산·북악산·러시모어산·설악산·한라산 (2026-12-21 사용자 요청)
+// 청와대 뒤는 북악산, 백악관 뒤는 러시모어산(대통령 4명 조각).
+const mountainMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .96, side: THREE.DoubleSide });
+function mountainGeometry(profile, { segments = 72, noise = .12, seedOff = 0, squashZ = .82,
+  grass = 0x6fae7e, rock = 0x8d8a80, snowAt = 1.1, peakY = 3 } = {}) {
+  const points = profile.map(([r, y]) => new THREE.Vector2(Math.max(r, .001), y));
+  const geometry = new THREE.LatheGeometry(points, segments);
+  const pos = geometry.attributes.position, colors = [];
+  const cGrass = new THREE.Color(grass), cRock = new THREE.Color(rock), cSnow = new THREE.Color(0xf4f7f7);
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const r = Math.hypot(x, z), angle = Math.atan2(z, x);
+    if (r > .05) {
+      const n = Math.sin(angle * 5 + seedOff) * .55 + Math.sin(angle * 11 + seedOff * 2.7) * .3
+        + Math.sin(angle * 23 + y * 2.1 + seedOff) * .15;
+      const amp = noise * Math.min(1, r / 1.6) * (1 - Math.max(0, y / peakY - .82) * 2.2);
+      const rr = r * (1 + n * amp);
+      x = Math.cos(angle) * rr; z = Math.sin(angle) * rr * squashZ;
+      y += n * noise * .35 * Math.min(1, r);
+      pos.setXYZ(i, x, Math.max(y, -.05), z);
+    } else pos.setZ(i, z * squashZ);
+    const t = THREE.MathUtils.clamp(y / peakY, 0, 1);
+    const c = cGrass.clone().lerp(cRock, THREE.MathUtils.smoothstep(t, .34, .72));
+    if (t > snowAt) c.lerp(cSnow, THREE.MathUtils.smoothstep(t, snowAt, Math.min(1, snowAt + .16)));
+    colors.push(c.r, c.g, c.b);
+  }
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  return geometry;
 }
+function mountainName(name, x, y, z) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = 'rgba(18,42,40,.58)';
+  ctx.beginPath(); ctx.roundRect(28, 8, 200, 48, 24); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 30px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(name, 128, 33);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+  sprite.scale.set(2.3, .58, 1); sprite.position.set(x, y, z);
+  islandStage.add(sprite);
+}
+function addMountain(geometry, x, z, name, labelY) {
+  const m = new THREE.Mesh(geometry, mountainMaterial);
+  m.position.set(x, -.04, z); m.castShadow = true; m.receiveShadow = true;
+  islandStage.add(m); mountainName(name, x, labelY, z + .4);
+  return m;
+}
+function craterLake(x, y, z, r, color) {
+  const lake = new THREE.Mesh(new THREE.CircleGeometry(r, 36),
+    new THREE.MeshStandardMaterial({ color, roughness: .18, metalness: .1 }));
+  lake.rotation.x = -Math.PI / 2; lake.scale.y = .82; lake.position.set(x, y, z);
+  lake.receiveShadow = true; islandStage.add(lake);
+}
+// 백두산: 정상 천지 분화구와 눈 덮인 외륜산
+addMountain(mountainGeometry([[0, 2.52], [.85, 2.48], [1.3, 2.95], [1.75, 3.08], [2.45, 2.3], [3.3, 1.2], [4.3, 0]],
+  { noise: .1, seedOff: 1.3, snowAt: .72, peakY: 3.08, rock: 0x7e7a72 }), -17.2, -10.6, '백두산', 3.85);
+craterLake(-17.2, 2.5, -10.6, .92, 0x2e7fa8);
+// 북악산: 청와대 바로 뒤, 바위 봉우리
+addMountain(mountainGeometry([[0, 2.92], [.45, 2.6], [1.05, 1.95], [1.85, 1.18], [2.75, .5], [3.6, 0]],
+  { noise: .2, seedOff: 4.1, snowAt: 1.1, peakY: 2.92, grass: 0x5f9e6e, rock: 0x96938a }), -8.5, -11.4, '북악산', 3.7);
+for (const [dx, dz, h, r] of [[-.7, .5, 1.5, .42], [.75, .35, 1.15, .34], [.1, -.7, 1.75, .46]]) {
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mat(0x9a978c));
+  spire.position.set(-8.5 + dx, 1.55 + h / 2 - .5, -11.4 + dz);
+  spire.rotation.z = dx * .14; spire.castShadow = true; islandStage.add(spire);
+}
+// 러시모어산: 백악관 뒤, 절벽에 새긴 대통령 4명
+{
+  const cliffGeo = new THREE.BoxGeometry(5.7, 3.05, 2.7, 26, 14, 10);
+  const pos = cliffGeo.attributes.position, colors = [];
+  const cBase = new THREE.Color(0x6f9a72), cGranite = new THREE.Color(0xa89276), cTop = new THREE.Color(0xbfb09a);
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const front = z > 1.3;
+    const n = Math.sin(x * 3.1 + y * 2.3) * .5 + Math.sin(x * 7.7 - y * 4.1) * .3 + Math.sin(y * 11 + x) * .2;
+    if (!front) { x += n * .09; z += n * .12; }
+    if (y > 1.45) y -= Math.pow(Math.abs(x) / 2.85, 3) * .55;      // 둥근 정상선
+    pos.setXYZ(i, x, y, z);
+    const t = THREE.MathUtils.clamp((y + 1.52) / 3.05, 0, 1);
+    const c = cBase.clone().lerp(cGranite, THREE.MathUtils.smoothstep(t, .12, .4))
+      .lerp(cTop, THREE.MathUtils.smoothstep(t, .75, 1));
+    colors.push(c.r, c.g, c.b);
+  }
+  cliffGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  cliffGeo.computeVertexNormals();
+  const cliff = new THREE.Mesh(cliffGeo, mountainMaterial);
+  cliff.position.set(0, 1.42, -11.5); cliff.castShadow = true; cliff.receiveShadow = true;
+  islandStage.add(cliff); mountainName('러시모어산', 0, 3.75, -11.1);
+  const faceStone = mat(0xd3bfa2), darkStone = mat(0x6e5c48);
+  const presidents = ['washington', 'jefferson', 'roosevelt', 'lincoln'];
+  presidents.forEach((who, i) => {
+    const g = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.54, 20, 16), faceStone);
+    head.scale.set(.8, 1.06, .58); g.add(head);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(.11, .34, 8), faceStone);
+    nose.rotation.x = Math.PI / 2.25; nose.position.set(0, -.05, .34); g.add(nose);
+    const brow = box(.52, .09, .1, 0xc4ab8c, 0, .17, .29); g.add(brow);
+    for (const side of [-1, 1]) {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 8), darkStone);
+      eye.scale.z = .45; eye.position.set(side * .17, .08, .3); g.add(eye);
+    }
+    g.add(box(.24, .045, .06, 0x8a7358, 0, -.3, .3));               // 입
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(.56, 18, 12), mat(0xbfae97));
+    hair.scale.set(.84, .72, .6); hair.position.set(0, .3, -.07); g.add(hair);
+    if (who === 'washington' || who === 'jefferson')
+      for (const side of [-1, 1]) {
+        const roll = new THREE.Mesh(new THREE.CylinderGeometry(.13, .15, .62, 10), mat(0xbfae97));
+        roll.position.set(side * .44, -.18, .02); g.add(roll);
+      }
+    if (who === 'roosevelt') {
+      for (const side of [-1, 1]) {
+        const lens = new THREE.Mesh(new THREE.TorusGeometry(.13, .022, 8, 20), darkStone);
+        lens.position.set(side * .18, .08, .33); g.add(lens);
+      }
+      g.add(box(.4, .1, .09, 0x9a8468, 0, -.21, .32));              // 콧수염
+    }
+    if (who === 'lincoln') {
+      const beard = new THREE.Mesh(new THREE.ConeGeometry(.34, .72, 12), mat(0xa8937a));
+      beard.scale.z = .55; beard.rotation.x = Math.PI; beard.position.set(0, -.62, .12); g.add(beard);
+    }
+    g.position.set(-2.02 + i * 1.35, 2.02 - (i % 2) * .1, -10.08);
+    g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    islandStage.add(g);
+  });
+}
+// 설악산: 뾰족한 바위 봉우리들과 울산바위
+addMountain(mountainGeometry([[0, 1.7], [.8, 1.45], [1.7, .95], [2.8, .42], [3.9, 0]],
+  { noise: .16, seedOff: 7.9, snowAt: 1.1, peakY: 1.7, grass: 0x649a70, rock: 0x8f8c84 }), 8.6, -11, '설악산', 4.05);
+for (const [dx, dz, h, r] of [[-1.5, -.4, 2.5, .85], [-.45, .25, 3.25, 1.0], [.65, -.3, 2.85, .9], [1.65, .3, 2.2, .75], [.1, -.95, 2.6, .8]]) {
+  const peak = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mat(0x8f8c84));
+  peak.position.set(8.6 + dx, h / 2 + .25, -11 + dz);
+  peak.rotation.y = dx * 1.7; peak.castShadow = true; islandStage.add(peak);
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(r * .34, h * .3, 7), mat(0xf4f7f7));
+  cap.position.set(8.6 + dx, h + .25 - h * .15, -11 + dz);
+  cap.rotation.y = dx * 1.7; islandStage.add(cap);
+}
+{
+  const ulsan = new THREE.Mesh(new THREE.SphereGeometry(1.05, 18, 14), mat(0xa9a294));
+  ulsan.scale.set(1.25, .95, .7); ulsan.position.set(6.35, .78, -9.35);
+  ulsan.castShadow = true; ulsan.receiveShadow = true; islandStage.add(ulsan);
+}
+// 한라산: 완만한 방패형, 정상 백록담
+addMountain(mountainGeometry([[0, 2.02], [.55, 2.0], [.85, 2.28], [1.5, 2.05], [2.5, 1.35], [3.6, .62], [4.7, 0]],
+  { noise: .05, seedOff: 2.6, snowAt: .9, peakY: 2.28, grass: 0x74b07f, rock: 0x8a8d7c }), 16.8, -10.4, '한라산', 3.15);
+craterLake(16.8, 2.03, -10.4, .58, 0x7fb6c4);
 const pickables = [], labels = [];
 renderer.localClippingEnabled = true;
 for (const b of BUILDINGS) {
