@@ -165,8 +165,10 @@ export function createHangangBridge(bridge, nearBank, farBank) {
     mesh.receiveShadow = true;
   });
   group.add(spray);
-  const southLanding = new THREE.Vector2(x, group.position.z + approach + rampOffset + rampLength / 2 * Math.cos(rampSlope));
-  return { ...bridge, group, mainSpan, spray, southLanding, hitAt: null };
+  const rampReach = approach + rampOffset + rampLength / 2 * Math.cos(rampSlope);
+  const northLanding = new THREE.Vector2(x, group.position.z - rampReach);
+  const southLanding = new THREE.Vector2(x, group.position.z + rampReach);
+  return { ...bridge, group, mainSpan, spray, northLanding, southLanding, hitAt: null };
 }
 
 export function animateHangangBridges(bridges, previousX, x, time) {

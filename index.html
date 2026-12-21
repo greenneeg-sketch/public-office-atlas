@@ -230,7 +230,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=assembly-walkway';
+import { hangangBridges, createHangangBridge, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=pedestrian-approaches';
 import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=live-data';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=regional-agencies';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
@@ -837,7 +837,7 @@ function blueHouse() {
   hr.position.set(0, 2.0, 1.05); g.add(hr);
   blueHouseEaves(g, 2.0, 0, 1.615, 1.729);
   stairs(g, 1.9, 3, 1.8);
-  hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.5);
+  hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.24);
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
   // The two forecourt masts stand left of the main portico in the front view.
   addFlagpole(g, { x: -2.47, z: 2.22, height: 2.65, width: .86, flags: [buildingFlags.korea] });
@@ -1545,9 +1545,8 @@ function tree(x, z, s = 1) {
   g.position.set(x, 0, z); g.scale.setScalar(s);
   return g;
 }
-for (const [x, z, s] of [[-11,-2,1.2],[-5.2,-2.6,1],[-.2,-3,1.3],[4.8,-2.6,1],[10.8,-2,1.2],
-  [-10.6,2.4,.9],[-4.9,2.8,1.1],[.1,3,.9],[5.1,2.8,1.1],[10.6,2.4,.9],[-7.5,-3.4,.8],[7.5,-3.4,.8]])
-  islandStage.add(tree(x, z, s));
+const riversideTrees = [[-11,-2,1.2],[-5.2,-2.6,1],[-.2,-3,1.3],[4.8,-2.6,1],[10.8,-2,1.2],
+  [-10.6,2.4,.9],[-4.9,2.8,1.1],[.1,3,.9],[5.1,2.8,1.1],[10.6,2.4,.9],[-7.5,-3.4,.8],[7.5,-3.4,.8]];
 const ring = new THREE.Mesh(new THREE.RingGeometry(2.95, 3.25, 48),
   new THREE.MeshBasicMaterial({ color: 0x075f52, side: THREE.DoubleSide }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; islandStage.add(ring);
@@ -1674,29 +1673,57 @@ const riverCenter = x => {
   const [near, far] = riverBanks(x);
   return (near + far) / 2;
 };
-// Both plaza edges and the bridge landing are in the same map coordinates.
-const assemblyFront = (x, z) => new THREE.Vector2(
-  assemblyBuilding.x + x * Math.cos(assemblyRotation) + z * Math.sin(assemblyRotation),
-  assemblyBuilding.z - x * Math.sin(assemblyRotation) + z * Math.cos(assemblyRotation)
-);
-const bridgeLanding = bridges.find(bridge => bridge.name === '서강대교').southLanding;
+const buildingFacing = building => building === assemblyBuilding ? assemblyRotation : building.id === 'supreme' ? -.3 : .12;
+function forecourtPoint(building, x, z) {
+  const angle = buildingFacing(building);
+  return new THREE.Vector2(
+    building.x + x * Math.cos(angle) + z * Math.sin(angle),
+    building.z - x * Math.sin(angle) + z * Math.cos(angle)
+  );
+}
+const blueHouseBuildingForWalkway = BUILDINGS.find(building => building.id === 'bluehouse');
+const supremeCourtBuilding = BUILDINGS.find(building => building.id === 'supreme');
+const seogang = bridges.find(bridge => bridge.name === '서강대교');
+const olympic = bridges.find(bridge => bridge.name === '올림픽대교');
 const assemblyWalkway = new THREE.CubicBezierCurve(
-  bridgeLanding.clone().add(new THREE.Vector2(0, -.12)),
-  bridgeLanding.clone().add(new THREE.Vector2(.20, 1.1)),
-  assemblyFront(4.0, 3.06), assemblyFront(2.54, 3.50)
+  seogang.southLanding.clone().add(new THREE.Vector2(0, -.14)),
+  seogang.southLanding.clone().add(new THREE.Vector2(.20, 1.1)),
+  forecourtPoint(assemblyBuilding, 4.0, 3.06), forecourtPoint(assemblyBuilding, 2.54, 3.50)
 );
+const blueHouseWalkway = new THREE.CubicBezierCurve(
+  seogang.northLanding.clone().add(new THREE.Vector2(0, .14)),
+  seogang.northLanding.clone().add(new THREE.Vector2(0, -1.26)),
+  forecourtPoint(blueHouseBuildingForWalkway, 2.80, 3.23), forecourtPoint(blueHouseBuildingForWalkway, .50, 3.19)
+);
+const supremeWalkway = new THREE.CurvePath();
+const olympicApproach = olympic.southLanding.clone();
+const courtBend = new THREE.Vector2(11.07, 7.51);
+supremeWalkway.add(new THREE.CubicBezierCurve(
+  olympicApproach.clone().add(new THREE.Vector2(0, -.14)),
+  olympicApproach.clone().add(new THREE.Vector2(0, 1.15)),
+  new THREE.Vector2(11.45, 6.55), courtBend
+));
+supremeWalkway.add(new THREE.CubicBezierCurve(
+  courtBend, new THREE.Vector2(10.69, 8.26),
+  forecourtPoint(supremeCourtBuilding, 2.40, 2.58), forecourtPoint(supremeCourtBuilding, .26, 2.77)
+));
+const pedestrianRoutes = [
+  { name: 'assembly-seogang', curve: assemblyWalkway, halfWidth: .51 },
+  { name: 'bluehouse-seogang', curve: blueHouseWalkway, halfWidth: .47 },
+  { name: 'supreme-olympic', curve: supremeWalkway, halfWidth: .51 }
+];
 const paverMap = stoneTexture('#ded9c9', '#9b97816b', concretePavementDataUri, .5);
 const paving = new THREE.MeshStandardMaterial({ map: paverMap, roughness: .91 });
 const pavingEdge = new THREE.MeshStandardMaterial({ color: 0x969d8b, roughness: .94 });
-function walkwayStrip(halfWidth, height, material) {
+function walkwayStrip(curve, halfWidth, height, material) {
   const positions = [], uv = [], indices = [];
   const segments = 32;
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const point = assemblyWalkway.getPointAt(t), tangent = assemblyWalkway.getTangentAt(t);
+    const point = curve.getPointAt(t), tangent = curve.getTangentAt(t);
     for (const side of [-1, 1]) {
       positions.push(point.x + tangent.y * halfWidth * side, height, point.y - tangent.x * halfWidth * side);
-      uv.push((side + 1) / 2, t * 1.45);
+      uv.push((side + 1) / 2, t * curve.getLength() / (halfWidth * 2));
     }
     if (i < segments) {
       const a = i * 2;
@@ -1713,19 +1740,27 @@ function walkwayStrip(halfWidth, height, material) {
   return strip;
 }
 const promenade = new THREE.Group();
-promenade.name = 'assembly-bridge-promenade';
-promenade.add(walkwayStrip(.51, .052, pavingEdge), walkwayStrip(.43, .057, paving));
-const court = new THREE.Group();
-court.position.set(assemblyBuilding.x, 0, assemblyBuilding.z);
-court.rotation.y = assemblyRotation;
-for (const [width, depth, height, material] of [[6.54, 2.79, .030, pavingEdge], [6.39, 2.64, .039, paving]]) {
-  const plaza = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), material);
-  plaza.rotation.x = -Math.PI / 2;
-  plaza.position.set(0, height, 3.02);
-  plaza.receiveShadow = true;
-  court.add(plaza);
+promenade.name = 'bridge-promenades';
+for (const { name, curve, halfWidth } of pedestrianRoutes) {
+  const route = new THREE.Group();
+  route.name = name;
+  route.add(walkwayStrip(curve, halfWidth, .052, pavingEdge),
+    walkwayStrip(curve, halfWidth - .075, .057, paving));
+  promenade.add(route);
 }
-promenade.add(court);
+function addForecourt(building, width, depth, x, z) {
+  const center = forecourtPoint(building, x, z);
+  for (const [inset, height, material] of [[0, .030, pavingEdge], [.15, .039, paving]]) {
+    const plaza = new THREE.Mesh(new THREE.PlaneGeometry(width - inset, depth - inset), material);
+    plaza.rotation.set(-Math.PI / 2, buildingFacing(building), 0, 'YXZ');
+    plaza.position.set(center.x, height, center.y);
+    plaza.receiveShadow = true;
+    promenade.add(plaza);
+  }
+}
+addForecourt(assemblyBuilding, 6.54, 2.79, 0, 3.02);
+addForecourt(blueHouseBuildingForWalkway, 2.08, 1.40, 0, 2.68);
+addForecourt(supremeCourtBuilding, 2.28, 2.28, .05, 1.95);
 
 const bollardPost = new THREE.CylinderGeometry(.031, .05, .31, 8);
 const bollardLens = new THREE.CylinderGeometry(.050, .050, .072, 8);
@@ -1744,19 +1779,40 @@ function placeBollard(point) {
   glow.position.set(point.x, .070, point.y);
   promenade.add(post, lens, cap, glow);
 }
-for (const t of [.14, .42, .71]) {
-  const point = assemblyWalkway.getPointAt(t), tangent = assemblyWalkway.getTangentAt(t);
-  placeBollard(point.add(new THREE.Vector2(tangent.y, -tangent.x).multiplyScalar(.58)));
+for (const { curve, halfWidth } of pedestrianRoutes) {
+  for (const t of [.22, .52, .79]) {
+    const point = curve.getPointAt(t), tangent = curve.getTangentAt(t);
+    placeBollard(point.add(new THREE.Vector2(tangent.y, -tangent.x).multiplyScalar(halfWidth + .11)));
+  }
 }
-for (const x of [-2.78, -.86, .86, 2.78]) placeBollard(assemblyFront(x, 4.21));
+for (const x of [-2.78, -.86, .86, 2.78]) placeBollard(forecourtPoint(assemblyBuilding, x, 4.21));
 islandStage.add(promenade);
-const walkwayClearance = assemblyWalkway.getPoints(18);
-// 도로
-for (const [w, d, x, z, ry] of [[30, .9, 0, -4.6, 0], [30, .9, 0, 2.6, 0], [.9, 15, -4, -4, 0],
-  [.9, 13, 6, 3.5, 0], [.9, 12, -13, 1, 0], [16, .8, 2, 8.6, 0]]) {
-  const road = box(w, .035, d, 0xcfd4cd, x, .02, z);
-  road.material = new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: .94 });
-  road.rotation.y = ry; road.receiveShadow = true; islandStage.add(road);
+const walkwayClearance = pedestrianRoutes.flatMap(({ curve }) => curve.getSpacedPoints(24));
+function clearOfFootpaths(x, z, radius) {
+  return !walkwayClearance.some(point => Math.hypot(point.x - x, point.y - z) < .53 + radius)
+    && !bridges.some(bridge => Math.abs(x - bridge.x) < bridge.width / 2 + radius
+      && z > bridge.northLanding.y - radius && z < bridge.southLanding.y + radius);
+}
+for (const [x, z, scale] of riversideTrees) {
+  if (clearOfFootpaths(x, z, .42 * scale)) islandStage.add(tree(x, z, scale));
+}
+// Vehicle approaches stay on the banks and leave the water gap to the bridges.
+const roadMaterial = new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: .94 });
+function roadStrip(width, depth, x, z) {
+  if (depth < .55) return;
+  const road = box(width, .035, depth, 0xcfd4cd, x, .02, z);
+  road.material = roadMaterial;
+  road.receiveShadow = true;
+  islandStage.add(road);
+}
+for (const [width, depth, x, z] of [[30, .9, 0, -4.6], [30, .9, 0, 2.6], [16, .8, 2, 8.6]]) {
+  roadStrip(width, depth, x, z);
+}
+for (const [x, start, end] of [[-4, -11.5, 3.5], [6, -3, 10], [-13, -5, 7]]) {
+  const [near, far] = riverBanks(x);
+  const northEnd = Math.min(end, near - .10), southStart = Math.max(start, far + .10);
+  roadStrip(.9, northEnd - start, x, (start + northEnd) / 2);
+  roadStrip(.9, end - southStart, x, (southStart + end) / 2);
 }
 // 흩어진 나무·공원
 let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1765,7 +1821,7 @@ for (let i = 0; i < 90; i++) {
   if (Math.abs(z + .7) < 2.6) continue;                       // 강 위 제외
   if (BUILDINGS.some(b => Math.hypot(b.x - x, b.z - z) < 4.2)) continue;
   if (z < -7.6) continue;                                      // 뒷산 비탈 제외
-  if (walkwayClearance.some(point => Math.hypot(point.x - x, point.y - z) < .76)) continue;
+  if (!clearOfFootpaths(x, z, .36)) continue;
   islandStage.add(tree(x, z, .7 + rand() * .8));
 }
 // 건물 뒷편 세 산: 북악산·러시모어산·한라산 (2026-12-21 사용자 요청)
@@ -2005,7 +2061,7 @@ const measureLabels = new ResizeObserver(entries => {
 renderer.localClippingEnabled = true;
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
-  g.position.set(b.x, 0, b.z); g.rotation.y = b.id === 'assembly' ? assemblyRotation : b.id === 'supreme' ? -.3 : .12;
+  g.position.set(b.x, 0, b.z); g.rotation.y = buildingFacing(b);
   if (b === assemblyBuilding) b.halves = createAssemblyHalves(g);
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
