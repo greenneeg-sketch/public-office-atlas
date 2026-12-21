@@ -23,32 +23,47 @@ const sleeve = new THREE.CapsuleGeometry(1, 1, 4, 10);
 const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .83 });
 const browColor = paint(0x342822);
 const microphoneFlag = paint(0x337e93);
+const microphoneHousing = paint(0x344956);
 const highlight = paint(0xf0efe5);
 const recordingLight = paint(0xea5047);
 const warmSkinLight = new THREE.Color(0xffecd9);
 
-const signatures = document.createElement('canvas');
-signatures.width = 384;
-signatures.height = 162;
-const signatureContext = signatures.getContext('2d');
-signatureContext.fillStyle = '#ffffff';
-signatureContext.fillRect(0, 0, signatures.width, signatures.height);
-const signatureTexture = new THREE.CanvasTexture(signatures);
-signatureTexture.colorSpace = THREE.SRGBColorSpace;
-signatureTexture.anisotropy = 4;
+const signatureWidth = 384, signatureHeight = 162;
+function signatureMaterial() {
+  const canvas = document.createElement('canvas');
+  canvas.width = signatureWidth;
+  canvas.height = signatureHeight;
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  return new THREE.MeshBasicMaterial({
+    map, transparent: true, alphaTest: .03, depthWrite: false, toneMapped: false
+  });
+}
+const vehicleSignature = signatureMaterial();
+const equipmentSignature = signatureMaterial();
 const signatureImage = new Image();
 signatureImage.addEventListener('load', () => {
-  const width = signatures.width * .88;
+  const width = signatureWidth * .88;
   const height = width * signatureImage.naturalHeight / signatureImage.naturalWidth;
-  signatureContext.drawImage(signatureImage, (signatures.width - width) / 2,
-    (signatures.height - height) / 2, width, height);
-  signatureTexture.needsUpdate = true;
+  const x = (signatureWidth - width) / 2, y = (signatureHeight - height) / 2;
+  for (const material of [vehicleSignature, equipmentSignature]) {
+    const ctx = material.map.image.getContext('2d');
+    ctx.drawImage(signatureImage, x, y, width, height);
+    if (material === equipmentSignature) {
+      // The wordmark starts right of the circular symbol, which keeps its original colors.
+      const wordmarkX = x + width * .45;
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(wordmarkX, 0, signatureWidth - wordmarkX, signatureHeight);
+    }
+    material.map.needsUpdate = true;
+  }
 }, { once: true });
 signatureImage.src = new URL('../assets/sbs-signature.svg', import.meta.url).href;
-const signatureMaterial = new THREE.MeshBasicMaterial({ map: signatureTexture, toneMapped: false });
 
-function pressSignature(parent, width, x, y, z, yaw = 0) {
-  const badge = new THREE.Mesh(new THREE.PlaneGeometry(width, width * (162 / 384)), signatureMaterial);
+function pressSignature(parent, width, x, y, z, yaw = 0, material = equipmentSignature) {
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(width, width * signatureHeight / signatureWidth), material);
   badge.name = 'sbs-signature';
   badge.position.set(x, y, z);
   badge.rotation.y = yaw;
@@ -278,7 +293,7 @@ function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1,
     } else if (microphone) {
       equipment.name = 'reporter-microphone';
       piece(equipment, cylinder, gear, [0, .018, 0], [.015, .136, .015]);
-      piece(equipment, box, highlight, [0, .058, 0], [.090, .055, .087]);
+      piece(equipment, box, microphoneHousing, [0, .058, 0], [.090, .055, .087]);
       piece(equipment, rounded, dark, [0, .118, 0], [.031, .038, .031]);
       for (const side of [-1, 1]) {
         pressSignature(equipment, .082, side * .046, .058, 0, side * Math.PI / 2);
@@ -330,8 +345,8 @@ function makePressVan(stage) {
   windshield.rotation.x = -.31;
   piece(van, box, stripe, [0, .248, -.19], [.711, .115, 1.06]);
   for (const side of [-1, 1])
-    pressSignature(van, .81, side * .356, .453, -.25, side * Math.PI / 2);
-  pressSignature(van, .50, 0, .441, -.795, Math.PI);
+    pressSignature(van, .56, side * .356, .453, -.25, side * Math.PI / 2, vehicleSignature);
+  pressSignature(van, .34, 0, .441, -.795, Math.PI, vehicleSignature);
   const wheels = [];
   for (const x of [-.32, .32]) {
     for (const z of [-.52, .38]) {
