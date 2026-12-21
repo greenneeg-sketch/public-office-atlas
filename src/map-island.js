@@ -113,7 +113,7 @@ export function createOcean(scene, horizon, clock) {
       return mix(water, horizon * .91, smoothstep(65.0, 340.0, distanceToCamera));
     }`;
   const surface = new THREE.ShaderMaterial({
-    uniforms, vertexShader,
+    uniforms, vertexShader, side: THREE.DoubleSide,
     fragmentShader: `${waterShading}
       void main() {
         gl_FragColor = vec4(waterColor(), 1.0);
@@ -143,5 +143,14 @@ export function createOcean(scene, horizon, clock) {
   ocean.rotation.x = -Math.PI / 2;
   ocean.position.y = seaLevel;
   scene.add(ocean);
-  return { seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, riverMaterial };
+  return {
+    seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, riverMaterial,
+    followCamera(camera) {
+      // Center only the mesh. The shader still uses world coordinates for a continuous wave field.
+      ocean.position.x = camera.position.x;
+      ocean.position.z = camera.position.z;
+      const scale = Math.max(1, camera.far / 450);
+      ocean.scale.set(scale, scale, 1);
+    }
+  };
 }

@@ -92,6 +92,8 @@
   @media (pointer: coarse) { .character-actions kbd { display: none; } }
   body.character-controlling #hint { visibility: hidden; }
   body.character-controlling #scene canvas:focus { outline: none; }
+  body.drone-controlling #scene canvas { cursor: grab; }
+  body.drone-controlling #scene canvas:active { cursor: grabbing; }
   #panel { --panel-top: calc(var(--header-height, 66px) + 10px); --panel-bottom: 14px;
     position: fixed; z-index: 18; top: var(--panel-top); right: 14px; width: min(702px, calc(100vw - 28px));
     max-height: max(0px, calc(100dvh - var(--panel-top) - var(--panel-bottom)));
@@ -291,10 +293,10 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createMapDrone } from './src/map-drone.js?v=fpv-patrol';
+import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
 import { createPressRotation } from './src/press-crew.js?v=closed-hair-crowns';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=swimming-shore';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign } from './src/map-flags.js?v=building-flags';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
@@ -2799,6 +2801,7 @@ const characterDirection = {
   ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down'
 };
+const droneKeyDirections = { KeyA: 'strafe-left', KeyD: 'strafe-right', KeyE: 'rise', KeyQ: 'descend' };
 const kaijuCameraOffset = new THREE.Vector3(0, 5.8, 10.0);
 let characterView = null;
 
@@ -2860,6 +2863,8 @@ function stopCharacter(time, followReturn = true) {
     sendUfoAway(time);
     restoreCharacterView();
   } else if (characterView?.kind === 'drone') {
+    endDroneLook();
+    document.body.classList.remove('drone-controlling');
     drone.release();
     restoreCharacterView();
   } else if (characterView?.kind === 'turtle') {
@@ -2910,7 +2915,7 @@ addEventListener('keydown', event => {
     stopCharacter(clock.getElapsedTime());
     return;
   }
-  if ((characterView.kind === 'ufo' || characterView.kind === 'drone') && (event.code === 'KeyE' || event.code === 'KeyQ')) {
+  if (characterView.kind === 'ufo' && (event.code === 'KeyE' || event.code === 'KeyQ')) {
     event.preventDefault();
     if (!event.repeat) characterAction(event.code === 'KeyE' ? 'rise' : 'jump');
     return;
@@ -2920,7 +2925,8 @@ addEventListener('keydown', event => {
     if (!event.repeat) characterAction(event.code === 'KeyF' ? 'primary' : 'jump');
     return;
   }
-  const direction = characterDirection[event.code]
+  const flightDirection = characterView.kind === 'drone' ? droneKeyDirections[event.code] : undefined;
+  const direction = flightDirection ?? characterDirection[event.code]
     ?? ((event.code === 'Space' || event.code === 'Enter') ? event.target.dataset?.direction : null);
   if (!direction) return;
   event.preventDefault();
@@ -3594,8 +3600,35 @@ sceneEl.append(droneTag);
 const droneLabel = { el: droneTag, width: 50, height: 32 };
 const droneEmptyInput = new Set();
 function startDroneControl() {
-  if (beginCharacterControl('drone')) drone.begin();
+  if (!beginCharacterControl('drone')) return;
+  drone.begin();
+  document.body.classList.add('drone-controlling');
 }
+
+const droneCanvas = renderer.domElement;
+let droneLook = null;
+function endDroneLook(event) {
+  if (!droneLook || (event && droneLook.id !== event.pointerId)) return;
+  const id = droneLook.id;
+  droneLook = null;
+  if (droneCanvas.hasPointerCapture(id)) droneCanvas.releasePointerCapture(id);
+}
+droneCanvas.addEventListener('pointerdown', event => {
+  if (characterView?.kind !== 'drone' || !event.isPrimary || event.button !== 0) return;
+  downAt = null;
+  droneLook = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  droneCanvas.setPointerCapture(event.pointerId);
+});
+droneCanvas.addEventListener('pointermove', event => {
+  if (!droneLook || droneLook.id !== event.pointerId) return;
+  drone.look(event.clientX - droneLook.x, event.clientY - droneLook.y);
+  droneLook.x = event.clientX;
+  droneLook.y = event.clientY;
+});
+for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  droneCanvas.addEventListener(event, endDroneLook);
+addEventListener('blur', () => endDroneLook());
+document.addEventListener('visibilitychange', () => { if (document.hidden) endDroneLook(); });
 const dragonCameraOffset = new THREE.Vector3(0, 5.4, 11.5);
 const dragonCameraTarget = new THREE.Vector3();
 function startDragonControl(time) {
@@ -3727,7 +3760,9 @@ const clock = new THREE.Clock();
   }
   controls.update();
   if (smallScreen && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
-  renderer.render(scene, dronePiloted ? drone.camera : camera);
+  const renderCamera = dronePiloted ? drone.camera : camera;
+  ocean.followCamera(renderCamera);
+  renderer.render(scene, renderCamera);
   visibleLabels.length = 0;
   for (const label of labels) {
     const { el, b } = label;

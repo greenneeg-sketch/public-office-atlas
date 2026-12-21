@@ -2,7 +2,8 @@ import * as THREE from 'three';
 
 const { clamp, damp, euclideanModulo, smoothstep } = THREE.MathUtils;
 const patrolX = 21, patrolZ = 12.5, patrolCenterZ = 1.4;
-const maxAltitude = 23;
+const lookSpeed = .004;
+const pitchLimit = Math.PI * .497;
 
 function makeDroneModel() {
   const model = new THREE.Group();
@@ -58,9 +59,11 @@ export function createMapDrone(stage, flightFloor) {
   model.add(hitArea);
   const camera = new THREE.PerspectiveCamera(67, 1, .08, 450);
   const route = new THREE.Vector3(), resumeFrom = new THREE.Vector3();
-  const viewTarget = new THREE.Vector3();
+  const viewTarget = new THREE.Vector3(), forward = new THREE.Vector3();
+  const cameraPosition = camera.position;
+  const velocity = new THREE.Vector3();
   let elapsed = 0, angle = -.16, yaw = 0, resumeYaw = 0, resumeTime = 2.6;
-  let last = null, piloted = false, speed = 0, altitude = 8.4;
+  let last = null, piloted = false, pitch = 0, altitudeOffset = 0;
 
   function patrolPoint() {
     const x = patrolX * Math.sin(angle), z = patrolCenterZ + patrolZ * Math.cos(angle);
@@ -79,8 +82,9 @@ export function createMapDrone(stage, flightFloor) {
   function begin() {
     piloted = true;
     model.visible = false;
-    speed = 0;
-    altitude = model.position.y;
+    pitch = -.30;
+    velocity.set(0, 0, 0);
+    altitudeOffset = 0;
   }
   function release() {
     piloted = false;
@@ -91,8 +95,11 @@ export function createMapDrone(stage, flightFloor) {
     resumeTime = 0;
   }
   function changeAltitude(direction) {
-    altitude = clamp(altitude + direction * 1.4,
-      flightFloor(model.position.x, model.position.z), maxAltitude);
+    altitudeOffset += direction * 1.4;
+  }
+  function look(dx, dy) {
+    yaw = euclideanModulo(yaw - dx * lookSpeed, Math.PI * 2);
+    pitch = clamp(pitch - dy * lookSpeed, -pitchLimit, pitchLimit);
   }
   function update(time, directions, steady, aspect) {
     const dt = clamp(time - (last ?? time), 0, .07);
@@ -101,23 +108,30 @@ export function createMapDrone(stage, flightFloor) {
     if (piloted) {
       const turn = Number(directions.has('right')) - Number(directions.has('left'));
       const throttle = Number(directions.has('up')) - Number(directions.has('down'));
-      yaw = euclideanModulo(yaw + turn * dt * 1.55, Math.PI * 2);
-      speed = damp(speed, throttle * 5.9, 5.6, dt);
-      model.position.x = clamp(model.position.x + Math.sin(yaw) * speed * dt, -27, 27);
-      model.position.z = clamp(model.position.z + Math.cos(yaw) * speed * dt, -20, 23);
-      const floor = flightFloor(model.position.x, model.position.z);
-      model.position.y = Math.max(floor, damp(model.position.y, Math.max(altitude, floor), 3.3, dt));
-      model.rotation.set(0, yaw, 0);
-      const world = model.getWorldPosition(camera.position);
-      const forwardX = Math.sin(yaw), forwardZ = Math.cos(yaw);
-      world.x += forwardX * .41;
-      world.y -= .12;
-      world.z += forwardZ * .41;
-      viewTarget.set(world.x + forwardX * 9, world.y - 2.8, world.z + forwardZ * 9);
+      const strafe = Number(directions.has('strafe-right')) - Number(directions.has('strafe-left'));
+      const lift = Number(directions.has('rise')) - Number(directions.has('descend'));
+      yaw = euclideanModulo(yaw - turn * dt * 1.55, Math.PI * 2);
+      const horizontal = Math.cos(pitch);
+      forward.set(Math.sin(yaw) * horizontal, Math.sin(pitch), Math.cos(yaw) * horizontal);
+      velocity.x = damp(velocity.x, throttle * 7.2, 8, dt);
+      velocity.y = damp(velocity.y, lift * 4.8, 8, dt);
+      velocity.z = damp(velocity.z, strafe * 5.8, 8, dt);
+      model.position.addScaledVector(forward, velocity.x * dt);
+      model.position.x -= Math.cos(yaw) * velocity.z * dt;
+      model.position.z += Math.sin(yaw) * velocity.z * dt;
+      const altitudeStep = damp(altitudeOffset, 0, 6, dt);
+      model.position.y += velocity.y * dt + altitudeOffset - altitudeStep;
+      altitudeOffset = altitudeStep;
+      model.rotation.set(-pitch, yaw, 0, 'YXZ');
+      model.getWorldPosition(cameraPosition).addScaledVector(forward, .41);
+      cameraPosition.y -= .10;
+      viewTarget.copy(cameraPosition).addScaledVector(forward, 9);
       camera.lookAt(viewTarget);
-      if (aspect !== camera.aspect) {
+      const far = Math.max(450, Math.ceil((cameraPosition.length() + 160) / 150) * 150);
+      if (aspect !== camera.aspect || far !== camera.far) {
         camera.aspect = aspect;
         camera.fov = aspect < .75 ? 82 : 67;
+        camera.far = far;
         camera.updateProjectionMatrix();
       }
     } else {
@@ -127,11 +141,10 @@ export function createMapDrone(stage, flightFloor) {
       const blend = smoothstep(resumeTime, 0, 2.6);
       yaw = turnTowards(resumeYaw, patrolYaw, blend);
       model.position.lerpVectors(resumeFrom, route, blend);
-      model.position.y = Math.max(flightFloor(model.position.x, model.position.z), model.position.y);
       model.rotation.set(0, yaw, steady ? 0 : -.11 * blend + .042 * Math.sin(elapsed * 2.2));
       for (const [i, rotor] of rotors.entries())
         rotor.rotation.y = elapsed * (i % 2 ? -39 : 39) + i * .79;
     }
   }
-  return { model, hitArea, camera, begin, release, changeAltitude, update };
+  return { model, hitArea, camera, begin, release, look, changeAltitude, update };
 }
