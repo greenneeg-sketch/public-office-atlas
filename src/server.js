@@ -13,6 +13,7 @@ const staticFiles = new Map([
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/assets/favicon.png', { path: '../assets/favicon.png', type: 'image/png' }],
   ['/assets/icon.svg', { path: '../assets/icon.svg', type: 'image/svg+xml' }],
+  ['/assets/flags/presidential-standard.svg', { path: '../assets/flags/presidential-standard.svg', type: 'image/svg+xml' }],
   ['/assets/materials/police-pavement.jpg', { path: '../assets/materials/police-pavement.jpg', type: 'image/jpeg' }],
   ['/assets/materials/prosecution-granite.jpg', { path: '../assets/materials/prosecution-granite.jpg', type: 'image/jpeg' }],
   ['/assets/materials/constitutional-stone.jpg', { path: '../assets/materials/constitutional-stone.jpg', type: 'image/jpeg' }],

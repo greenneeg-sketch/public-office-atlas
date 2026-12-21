@@ -53,30 +53,20 @@ function institution(ctx, w, h, background, draw) {
   draw(ctx); ctx.restore();
 }
 
-function phoenix(ctx, w, h) {
-  institution(ctx, w, h, '#1277ad', ink => {
-    for (const side of [-1, 1]) {
-      ink.save(); ink.scale(side, 1);
-      ink.fillStyle = '#e4c153';
-      ink.beginPath(); ink.moveTo(16, -41); ink.quadraticCurveTo(36, -59, 44, -36);
-      ink.bezierCurveTo(63, -29, 67, -6, 70, 17);
-      ink.quadraticCurveTo(72, 39, 104, 59);
-      ink.quadraticCurveTo(75, 63, 53, 41);
-      ink.quadraticCurveTo(61, 55, 76, 69);
-      ink.quadraticCurveTo(39, 58, 35, 20);
-      ink.quadraticCurveTo(21, 3, 30, -26);
-      ink.lineTo(13, -29); ink.lineTo(26, -35); ink.closePath(); ink.fill();
-      ink.strokeStyle = '#f8df79'; ink.lineWidth = 4;
-      for (let i = 0; i < 5; i++) {
-        ink.beginPath(); ink.moveTo(41, 6 + i * 4);
-        ink.quadraticCurveTo(55 + i * 6, -13 - i * 6, 74 + i * 8, -36 - i * 6); ink.stroke();
-      }
-      circle(ink, 35, -35, 2.3, '#9c791c');
-      ink.restore();
-    }
-    ink.save(); ink.translate(0, 40); ink.scale(.25, .25);
-    mugunghwa(ink, '', '#f3d267', '#e3aa38', '#c39c33'); ink.restore();
+function presidentialStandard() {
+  const flag = makeFlagDesign('봉황기', (ctx, w, h) => {
+    ctx.fillStyle = '#006d9d';
+    ctx.fillRect(0, 0, w, h);
   });
+  const texture = flag.material.map;
+  const canvas = texture.image;
+  const image = new Image();
+  image.addEventListener('load', () => {
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    texture.needsUpdate = true;
+  }, { once: true });
+  image.src = new URL('../assets/flags/presidential-standard.svg', import.meta.url).href;
+  return flag;
 }
 
 function court(ctx) {
@@ -153,7 +143,7 @@ export function makeFlagDesign(name, painter, ratio = 1.5) {
 export function makeBuildingFlags(drawTaegeukgi) {
   return {
     korea: makeFlagDesign('태극기', drawTaegeukgi),
-    phoenix: makeFlagDesign('봉황기', phoenix),
+    phoenix: presidentialStandard(),
     assembly: makeFlagDesign('국회기', (ctx, w, h) => institution(ctx, w, h, '#76bde4', ink =>
       mugunghwa(ink, '국회', '#e3b743', '#f8e7b3', '#6b5422'))),
     court: makeFlagDesign('법원기', (ctx, w, h) => institution(ctx, w, h, '#29266b', court)),
