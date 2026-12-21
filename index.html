@@ -278,7 +278,7 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createPressRotation } from './src/press-crew.js?v=rotating-press-desks';
+import { createPressRotation } from './src/press-crew.js?v=continuous-press-rotation';
 import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=swimming-shore';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
@@ -1752,16 +1752,6 @@ const blueHouseWalkway = new THREE.CubicBezierCurve(
   seogang.northLanding.clone().add(new THREE.Vector2(0, -1.26)),
   forecourtPoint(blueHouseBuildingForWalkway, 2.80, 3.23), forecourtPoint(blueHouseBuildingForWalkway, .50, 3.19)
 );
-const updatePressCrew = createPressRotation(islandStage, {
-  southPath: assemblyWalkway, northPath: blueHouseWalkway, bridge: seogang,
-  southPlaza: forecourtPoint(assemblyBuilding, 1.16, 3.82),
-  northPlaza: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.92),
-  house: blueHouseBuildingForWalkway,
-  doorway: forecourtPoint(blueHouseBuildingForWalkway, 0, 1.07),
-  speakerPoint: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.18),
-  assemblyPositions: [[.32, 3.29], [1.31, 3.76], [-.48, 3.74]].map(([x, z]) => forecourtPoint(assemblyBuilding, x, z)),
-  courtPositions: [[.55, 2.66], [1.31, 2.75], [-.55, 2.74]].map(([x, z]) => forecourtPoint(supremeCourtBuilding, x, z))
-});
 const supremeWalkway = new THREE.CurvePath();
 const olympicApproach = olympic.southLanding.clone();
 const courtBend = new THREE.Vector2(11.07, 7.51);
@@ -1774,10 +1764,52 @@ supremeWalkway.add(new THREE.CubicBezierCurve(
   courtBend, new THREE.Vector2(10.69, 8.26),
   forecourtPoint(supremeCourtBuilding, 2.40, 2.58), forecourtPoint(supremeCourtBuilding, .26, 2.77)
 ));
+const pressStops = [
+  {
+    positions: [[.32, 3.29], [1.31, 3.76], [-.48, 3.74]].map(([x, z]) => forecourtPoint(assemblyBuilding, x, z))
+  },
+  {
+    positions: [[.55, 2.66], [1.31, 2.75], [-.55, 2.74]].map(([x, z]) => forecourtPoint(supremeCourtBuilding, x, z)),
+    target: forecourtPoint(supremeCourtBuilding, .78, 1.17)
+  },
+  {
+    positions: [[.02, 2.92], [.42, 3.08], [-.46, 3.02]].map(([x, z]) => forecourtPoint(blueHouseBuildingForWalkway, x, z)),
+    target: forecourtPoint(blueHouseBuildingForWalkway, .02, 2.18)
+  }
+];
+const [assemblyPress, courtPress, blueHousePress] = pressStops.map(stop => stop.positions[0]);
+const southBankPressPath = new THREE.SplineCurve([
+  assemblyPress, new THREE.Vector2(-6.05, 9.46), new THREE.Vector2(-2.5, 9.60),
+  new THREE.Vector2(4.4, 9.58), new THREE.Vector2(6.45, 9.3), courtPress
+]);
+const olympicNorthPressPath = new THREE.SplineCurve([
+  olympic.northLanding, new THREE.Vector2(10.43, -3.12), new THREE.Vector2(7.04, -3.04),
+  new THREE.Vector2(3.58, -2.96), new THREE.Vector2(-1.9, -2.94),
+  new THREE.Vector2(-5.84, -2.88), blueHousePress
+]);
+function reverseWalkway(curve) {
+  return new THREE.SplineCurve(curve.getSpacedPoints(40).reverse());
+}
+const updatePressCrew = createPressRotation(islandStage, {
+  stops: pressStops,
+  paths: [
+    { sections: [southBankPressPath] },
+    { sections: [
+      reverseWalkway(supremeWalkway), new THREE.LineCurve(olympic.southLanding, olympic.northLanding), olympicNorthPressPath
+    ], bridge: olympic },
+    { sections: [
+      reverseWalkway(blueHouseWalkway), new THREE.LineCurve(seogang.northLanding, seogang.southLanding), assemblyWalkway
+    ], bridge: seogang }
+  ],
+  doorway: forecourtPoint(blueHouseBuildingForWalkway, 0, 1.07),
+  speakerPoint: pressStops[2].target
+});
 const pedestrianRoutes = [
   { name: 'assembly-seogang', curve: assemblyWalkway, halfWidth: .51 },
   { name: 'bluehouse-seogang', curve: blueHouseWalkway, halfWidth: .47 },
-  { name: 'supreme-olympic', curve: supremeWalkway, halfWidth: .51 }
+  { name: 'supreme-olympic', curve: supremeWalkway, halfWidth: .51 },
+  { name: 'south-press-walk', curve: southBankPressPath, halfWidth: .44 },
+  { name: 'olympic-north-press-walk', curve: olympicNorthPressPath, halfWidth: .44 }
 ];
 const coastalWalkway = new THREE.SplineCurve(shoreline.slice(10, 47).map(point => point.clone().multiplyScalar(.896)));
 const coastJunction = coastalWalkway.getPointAt(.66);

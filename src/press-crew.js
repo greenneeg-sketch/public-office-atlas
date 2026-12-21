@@ -6,8 +6,8 @@ const face = new THREE.IcosahedronGeometry(1, 1);
 const paint = color => new THREE.MeshStandardMaterial({ color, roughness: .83 });
 const dark = paint(0x263743), gear = paint(0x22323b), shoes = paint(0x313737);
 const paper = paint(0xd4d4c4), lens = paint(0x7c9da4);
-const cycle = 35;
-const roundLength = 75;
+const shiftLength = 38;
+const footHeight = .057;
 const cylinder = new THREE.CylinderGeometry(1, 1, 1, 12);
 
 function piece(parent, geometry, material, position, scale) {
@@ -120,202 +120,203 @@ function makePressVan(stage) {
   antenna.add(bowl);
   piece(antenna, box, gear, [0, .43, .095], [.049, .080, .045]);
 
-  return (phase, visible, steady) => {
-    van.visible = visible;
-    if (!visible) return;
-    const arriving = smoothstep(phase, 0, 5.0), leaving = smoothstep(phase, 15.5, 20.2);
-    van.position.set(lerp(lerp(-5.1, 5.12, arriving), 9.0, leaving), .045, 8.60);
-    van.rotation.y = Math.PI / 2;
-    for (const wheel of wheels) wheel.rotation.x = -van.position.x / .125;
-    const raised = smoothstep(phase, 5.4, 8.0) * (1 - smoothstep(phase, 14.3, 16.0));
+  return age => {
+    const phase = age % shiftLength;
+    const leaving = smoothstep(phase, 14.0, 20.7);
+    const returning = smoothstep(phase, 28.0, 35.2);
+    van.position.set(lerp(5.12, -5.1, leaving - returning), .045, 8.60);
+    const turnWest = smoothstep(phase, 12.8, 14.1);
+    const turnEast = smoothstep(phase, 26.6, 28.1);
+    van.rotation.y = Math.PI / 2 + Math.PI * (turnWest - turnEast);
+    const traveled = 10.22 * (Math.floor(age / shiftLength) * 2 + leaving + returning);
+    for (const wheel of wheels) wheel.rotation.x = -traveled / .125;
+    const raised = 1 - smoothstep(phase, 10.8, 13) + smoothstep(phase, 35.2, 37.9);
     antenna.scale.set(1, .16 + .84 * raised, 1);
-    antenna.rotation.y = steady ? 0 : Math.sin(phase * .67) * raised * .36;
+    antenna.rotation.y = Math.sin(phase * Math.PI * 6 / shiftLength) * raised * .24;
   };
 }
 
-function observerTeam(stage, name, points, court) {
+function makeCrew(stage, name, colors) {
   const group = new THREE.Group();
   group.name = name;
   stage.add(group);
-  const team = [
-    { color: court ? 0x746582 : 0xa85b43, skin: 0xdca184, hair: 0x302b29 },
-    { color: 0x4d728b, skin: 0xbf866d, hair: 0x48332b, camera: true },
-    { color: 0x526f5a, skin: 0xc99270, hair: 0x242a30, notebook: true }
+  const members = [
+    { color: colors[0], skin: 0xdca184, hair: 0x302b29 },
+    { color: colors[1], skin: 0xbf866d, hair: 0x48332b, camera: true },
+    { color: colors[2], skin: 0xc99270, hair: 0x242a30, notebook: true }
   ].map(makeReporter);
-  for (const member of team) group.add(member.person);
-  const rig = court ? makeTripod(group) : null;
-  if (rig) rig.position.set(points[1].x + .22, .055, points[1].y - .32);
+  for (const { person } of members) group.add(person);
+  return members;
+}
 
-  return (phase, visible, steady) => {
-    group.visible = visible;
-    if (!visible) return;
-    const ready = court ? 7 : 3.7;
-    const wrap = court ? 15.2 : 13.5;
-    const target = points[0];
-    for (const [i, { person, legs, arms, head, equipment, camera }] of team.entries()) {
-      const preparation = smoothstep(phase - i * .19, -2, .12) * .27;
-      const travel = steady ? 1 : lerp(preparation, 1, smoothstep(phase - i * .25, .35, ready))
-        * (1 - smoothstep(phase + i * .22, wrap, wrap + 3.6));
-      const walk = !steady && travel > .01 && travel < .99;
-      const talking = steady ? 1 : smoothstep(phase, ready, ready + .85) * (1 - smoothstep(phase, wrap - .75, wrap));
-      const swing = walk ? Math.sin(phase * 9.8 + i * .65) * .42 : 0;
-      const local = points[i];
-      person.position.set(local.x + (court ? -1.08 : 1.05) * (1 - travel),
-        .057 + Math.abs(swing) * .045, local.y + (1 - travel) * (court ? .58 : .43));
-      const cameraPoint = points[1];
-      if (walk) {
-        const motion = phase >= wrap ? -1 : 1;
-        aim(person, person.position.x + (court ? 1.08 : -1.05) * motion,
-          person.position.z - (court ? .58 : .43) * motion);
-      } else {
-        aim(person, court ? target.x + .45 : i === 0 ? cameraPoint.x : target.x,
-          court ? target.y - 1.50 : i === 0 ? cameraPoint.y : target.y);
-      }
-      legs[0].rotation.x = swing;
-      legs[1].rotation.x = -swing;
-      arms[0].rotation.x = camera ? -.75 * talking - swing : -swing;
-      arms[1].rotation.x = -.38 * swing - talking * (camera ? .74 : 1.34)
-        + (!steady && i === 0 ? Math.sin(phase * 5.2) * talking * .14 : 0);
-      head.rotation.z = !steady ? Math.sin(phase * 3.4 + i) * .075 * talking : 0;
-      if (camera) equipment.visible = !court || travel < .95;
+function makeRoute({ sections, bridge }, from, to) {
+  const points = [new THREE.Vector3(from.x, footHeight, from.y)];
+  for (const curve of sections) {
+    for (const point of curve.getSpacedPoints(Math.max(12, Math.ceil(curve.getLength() * 5)))) {
+      const y = bridge && Math.abs(point.x - bridge.x) < .36
+        ? Math.max(footHeight, bridge.walkHeightAt(point.y)) : footHeight;
+      const next = new THREE.Vector3(point.x, y, point.y);
+      if (next.distanceToSquared(points.at(-1)) > .000001) points.push(next);
     }
-    if (rig) {
-      rig.visible = phase > 6.4 && phase < 16.0;
-      aim(rig, target.x + .38, target.y - 1.95);
-      rig.scale.y = .42 + .58 * smoothstep(phase, 6.4, 7.75);
+  }
+  const end = new THREE.Vector3(to.x, footHeight, to.y);
+  if (end.distanceToSquared(points.at(-1)) > .000001) points.push(end);
+  let length = 0;
+  const distances = points.map((point, index) => {
+    if (index) length += point.distanceTo(points[index - 1]);
+    return length;
+  });
+  const bridgeSpan = bridge ? distances.filter((_, index) => {
+    const point = points[index];
+    return Math.abs(point.x - bridge.x) < .35
+      && point.z >= bridge.northLanding.y - .55 && point.z <= bridge.southLanding.y + .55;
+  }) : [];
+
+  return {
+    length, bridge, bridgeEntry: bridgeSpan[0], bridgeExit: bridgeSpan.at(-1),
+    at(distance, target) {
+      if (distance <= 0) return target.copy(points[0]);
+      if (distance >= length) return target.copy(points.at(-1));
+      const index = distances.findIndex(value => value >= distance);
+      const fraction = (distance - distances[index - 1]) / (distances[index] - distances[index - 1]);
+      return target.lerpVectors(points[index - 1], points[index], fraction);
     }
   };
 }
 
-function routePoints(southPath, northPath, bridge, southPlaza, northPlaza) {
-  const points = [new THREE.Vector3(southPlaza.x, .057, southPlaza.y)];
-  for (const p of southPath.getSpacedPoints(32).reverse())
-    points.push(new THREE.Vector3(p.x, Math.max(.057, bridge.walkHeightAt(p.y)), p.y));
-  for (let i = 1; i < 38; i++) {
-    const z = lerp(bridge.southLanding.y - .14, bridge.northLanding.y + .14, i / 38);
-    points.push(new THREE.Vector3(bridge.x, bridge.walkHeightAt(z), z));
-  }
-  for (const p of northPath.getSpacedPoints(32))
-    points.push(new THREE.Vector3(p.x, Math.max(.057, bridge.walkHeightAt(p.y)), p.y));
-  points.push(new THREE.Vector3(northPlaza.x, .057, northPlaza.y));
-  let length = 0;
-  return points.map((point, i) => {
-    if (i) length += point.distanceTo(points[i - 1]);
-    return { point, length };
-  });
+function travelDistance(phase, depart, length) {
+  const progress = clamp((phase - depart) / (shiftLength - depart), 0, 1);
+  // A short acceleration and braking interval avoids a jump off the plaza or a hard stop.
+  const ramp = .12;
+  if (progress < ramp) return length * progress ** 2 / (2 * ramp * (1 - ramp));
+  if (progress > 1 - ramp) return length * (1 - (1 - progress) ** 2 / (2 * ramp * (1 - ramp)));
+  return length * (progress - ramp / 2) / (1 - ramp);
 }
 
-function makeBlueHouseCrew(stage, { southPath, northPath, bridge, southPlaza, northPlaza, house, doorway, speakerPoint }) {
-  const group = new THREE.Group();
-  group.name = 'hangang-press-crew';
-  stage.add(group);
-  const crew = [
-    { color: 0xa4483d, skin: 0xc39374, hair: 0x322a24 },
-    { color: 0x4e8291, skin: 0xb58162, hair: 0x3a2a26, camera: true },
-    { color: 0x776087, skin: 0xe0ab87, hair: 0x442d27, notebook: true }
-  ].map(makeReporter);
-  for (const { person } of crew) group.add(person);
-  const speaker = makeReporter({ color: 0x363e54, skin: 0xcf9f82, hair: 0x332b29, notebook: true, speaker: true });
+function makeBriefing(stage, { doorway, speakerPoint }, plaza) {
+  const speaker = makeReporter({ color: 0x363e54, skin: 0xcf9f82, hair: 0x332b29, speaker: true });
+  const subject = speaker.person.position;
   speaker.person.name = 'fictional-briefing-speaker';
   speaker.equipment.visible = false;
-  group.add(speaker.person);
+  stage.add(speaker.person);
   const cameras = [-1, 1].map(side => {
-    const rig = makeTripod(group);
+    const rig = makeTripod(stage);
     rig.name = 'briefing-tripod';
-    rig.position.set(northPlaza.x + side * .84, .055, northPlaza.y + .29);
+    rig.position.set(plaza.x + side * .84, .055, plaza.y + .40);
     return rig;
   });
-
-  const route = routePoints(southPath, northPath, bridge, southPlaza, northPlaza);
-  const length = route.at(-1).length;
-  const sample = new THREE.Vector3(), ahead = new THREE.Vector3(), tangent = new THREE.Vector3();
-  function at(distance, target) {
-    const index = route.findIndex(({ length }) => length >= distance);
-    if (index <= 0) return target.copy(route[index === 0 ? 0 : route.length - 1].point);
-    const a = route[index - 1], b = route[index];
-    return target.lerpVectors(a.point, b.point, (distance - a.length) / (b.length - a.length));
-  }
-
-  return function updateBlueHouse(time, dt, show, briefing) {
-    group.visible = show && bridge.hitAt === null;
-    if (!group.visible) return;
-    const speaking = briefing && time > 13.25 && time < 19.4;
+  return (phase, scheduled) => {
+    const speaking = scheduled && phase > 4 && phase < 11.4;
     speaker.person.visible = speaking;
-    const entry = smoothstep(time, 13.25, 14.8) * (1 - smoothstep(time, 17.9, 19.4));
-    const subject = speaker.person.position;
+    const entry = smoothstep(phase, 4, 5.6) * (1 - smoothstep(phase, 9.85, 11.4));
     subject.set(lerp(doorway.x, speakerPoint.x, entry), lerp(.44, .15, entry),
       lerp(doorway.y, speakerPoint.y, entry));
     if (speaking) {
-      aim(speaker.person, northPlaza.x, northPlaza.y);
-      const step = Math.sin(time * 11) * .34 * (1 - smoothstep(entry, .81, .99));
+      aim(speaker.person, plaza.x, plaza.y);
+      const step = Math.sin(phase * 11) * .34 * (1 - smoothstep(entry, .81, .99));
       speaker.legs[0].rotation.x = step;
       speaker.legs[1].rotation.x = -step;
-      speaker.arms[1].rotation.x = Math.sin(time * 4.9) * .22 * entry - .34 * entry;
+      speaker.arms[1].rotation.x = Math.sin(phase * 4.9) * .22 * entry - .34 * entry;
     }
     for (const rig of cameras) {
-      rig.visible = briefing && time > 12.4 && time < 19.9;
-      rig.scale.y = .40 + .6 * smoothstep(time, 12.4, 13.35);
+      const raised = smoothstep(phase, 3.05, 4) * (1 - smoothstep(phase, 11.3, 12.15));
+      rig.visible = scheduled && raised > 0;
+      rig.scale.y = .36 + .64 * raised;
       aim(rig, subject.x, subject.z);
     }
-
-    for (const [index, member] of crew.entries()) {
-      const { person, head, arms, legs, equipment, camera, notebook } = member;
-      const phase = THREE.MathUtils.euclideanModulo(time - index * .69 + cycle, cycle);
-      const outbound = phase >= 2.4 && phase < 12.5;
-      const homebound = phase >= 18.3 && phase < 29.7;
-      const reporting = phase >= 12.5 && phase < 18.3;
-      const progress = outbound ? (phase - 2.4) / 10.1
-        : homebound ? 1 - (phase - 18.3) / 11.4 : reporting ? 1 : 0;
-      const distance = progress * length;
-      at(distance, sample);
-      at(Math.min(length, distance + .17), ahead);
-      at(Math.max(0, distance - .17), tangent);
-      tangent.subVectors(ahead, tangent).normalize();
-      const onBridge = Math.abs(sample.x - bridge.x) < .30 && sample.z > bridge.northLanding.y
-        && sample.z < bridge.southLanding.y;
-      const side = (index - 1) * (onBridge ? .115 : .265);
-      sample.x += tangent.z * side;
-      sample.z -= tangent.x * side;
-      const spread = smoothstep(progress, .90, 1);
-      sample.x = lerp(sample.x, northPlaza.x + (index - 1) * .47, spread);
-      sample.z = lerp(sample.z, northPlaza.y + (camera ? .16 : 0), spread);
-      const walk = outbound || homebound;
-      const stride = distance * (homebound ? -7.6 : 7.6) + index * .7;
-      const swing = walk ? Math.sin(stride) : 0;
-      person.position.copy(sample);
-      person.position.y += Math.abs(swing) * .023;
-      const faceTo = reporting
-        ? Math.atan2((speaking ? subject.x : house.x) - sample.x, (speaking ? subject.z : house.z) - sample.z)
-        : Math.atan2(tangent.x, tangent.z) + (homebound ? Math.PI : 0);
-      const angle = THREE.MathUtils.euclideanModulo(faceTo - person.rotation.y + Math.PI, 2 * Math.PI) - Math.PI;
-      person.rotation.y += angle * (1 - Math.exp(-12 * dt));
-      head.rotation.x = reporting ? Math.sin(phase * 4.7 + index) * .11 : 0;
-      const record = reporting ? smoothstep(phase, 12.5, 13.15) * (1 - smoothstep(phase, 17.74, 18.3)) : 0;
-      legs[0].rotation.x = swing * .47;
-      legs[1].rotation.x = -swing * .47;
-      arms[0].rotation.x = camera ? -.93 * record - swing * .18 : -swing * .42;
-      arms[1].rotation.x = (notebook ? -1.20 : camera ? -.83 : -1.38) * record + swing * .38;
-      if (camera) equipment.rotation.y = speaking ? 0 : (Math.sin(phase * 2.1) * .14) * record;
-    }
+    return speaking ? subject : null;
   };
 }
 
-export function createPressRotation(stage, options) {
-  const assembly = observerTeam(stage, 'assembly-press-team', options.assemblyPositions, false);
-  const court = observerTeam(stage, 'court-press-team', options.courtPositions, true);
-  const van = makePressVan(stage);
-  const blueHouse = makeBlueHouseCrew(stage, options);
-  let age = 0, last = null;
-  return function updatePressRotation(time, show, steady) {
+export function createPressRotation(stage, { stops, paths, doorway, speakerPoint }) {
+  const routes = paths.map((path, index) =>
+    makeRoute(path, stops[index].positions[0], stops[(index + 1) % stops.length].positions[0]));
+  const departures = routes.map(route => Math.max(12.6, shiftLength - route.length / 1.48));
+  const teamColors = [[0xb7583e, 0x507991, 0x386a58], [0x7d598c, 0x46627a, 0xb39158],
+    [0x377e79, 0x4e8291, 0x776087]];
+  const teams = teamColors.map((colors, index) => ({
+    members: makeCrew(stage, `rotating-press-team-${index + 1}`, colors),
+    startStop: index,
+    age: index * (shiftLength + .65)
+  }));
+  const court = stops[1];
+  const tripod = makeTripod(stage);
+  tripod.position.set(court.positions[1].x + .30, .055, court.positions[1].y - .32);
+  aim(tripod, court.target.x, court.target.y);
+  const updateVan = makePressVan(stage);
+  const updateBriefing = makeBriefing(stage, { doorway, speakerPoint }, stops[2].positions[0]);
+
+  const sample = new THREE.Vector3(), ahead = new THREE.Vector3(), behind = new THREE.Vector3();
+  let last = null, vanAge = 0, initialized = false;
+  return function updatePressRotation(time, running, steady) {
     const dt = Math.min(.05, Math.max(0, time - (last ?? time)));
     last = time;
-    if (show && !steady) age += dt;
-    const phase = steady ? 8 : age % roundLength;
-    const briefing = !steady && Math.floor(age / roundLength) % 3 === 0;
-    // Each desk gets a turn. The incoming team can prepare while the other wraps.
-    assembly(phase < 18 ? phase : phase - roundLength, show && (phase < 18 || phase > 72.2), steady);
-    court(phase - 18, show && phase >= 16.1 && phase < 40, steady);
-    van(phase - 18, show && phase >= 18 && phase < 38.5, steady);
-    blueHouse(phase - 40, dt, show && phase >= 40, briefing);
+    const elapsed = running && !steady ? dt : 0;
+    if (initialized && !elapsed) return;
+
+    for (const team of teams) {
+      const stint = Math.floor(team.age / shiftLength);
+      const index = stint % stops.length;
+      const route = routes[index];
+      const phase = team.age % shiftLength;
+      const nextDistance = travelDistance(phase + elapsed, departures[index], route.length);
+      const blocked = route.bridge && route.bridge.hitAt !== null
+        && nextDistance >= route.bridgeEntry
+        && travelDistance(phase, departures[index], route.length) <= route.bridgeExit;
+      if (!blocked) team.age += elapsed;
+      team.stint = Math.floor(team.age / shiftLength);
+      team.stop = team.stint % stops.length;
+      team.phase = team.age % shiftLength;
+    }
+
+    const blue = teams.find(team => team.stop === 2 && team.phase < departures[2]);
+    const briefingScheduled = blue && (blue.stint - blue.startStop) % 3 === 0;
+    const subject = updateBriefing(blue?.phase ?? 0, !steady && briefingScheduled);
+    const courtDuty = teams.find(team => team.stop === 1 && team.phase < departures[1]);
+    const setup = courtDuty ? 1 - smoothstep(courtDuty.phase, departures[1] - 1.8, departures[1]) : 0;
+    tripod.visible = setup > 0;
+    tripod.scale.y = .36 + .64 * setup;
+    vanAge += elapsed;
+    updateVan(vanAge);
+
+    for (const { members, stop, phase, stint, startStop } of teams) {
+      const route = routes[stop], depart = departures[stop];
+      const local = stops[stop], next = stops[(stop + 1) % stops.length];
+      const distance = travelDistance(phase, depart, route.length);
+      const walking = phase > depart;
+      route.at(distance, sample);
+      route.at(distance + .20, ahead);
+      route.at(distance - .20, behind);
+      ahead.sub(behind).normalize();
+      const gather = smoothstep(distance, 0, 1.2);
+      const spread = smoothstep(distance, route.length - 1.2, route.length);
+      const onBridge = route.bridge && Math.abs(sample.x - route.bridge.x) < .36
+        && sample.z > route.bridge.northLanding.y && sample.z < route.bridge.southLanding.y;
+      const settled = stint === startStop ? 1 : smoothstep(phase, 0, 1.2);
+      const record = settled * (1 - smoothstep(phase, depart - 1.25, depart));
+      for (const [i, { person, head, legs, arms, equipment, camera, notebook }] of members.entries()) {
+        const position = local.positions[i], destination = next.positions[i];
+        const side = (i - 1) * (onBridge ? .21 : .39);
+        const swing = walking ? Math.sin(distance * 8.2 + i * .8) * gather * (1 - spread) : 0;
+        const x = sample.x + lerp((position.x - local.positions[0].x) * (1 - gather) + ahead.z * side * gather,
+          destination.x - next.positions[0].x, spread);
+        const z = sample.z + lerp((position.y - local.positions[0].y) * (1 - gather) - ahead.x * side * gather,
+          destination.y - next.positions[0].y, spread);
+        person.position.set(x, sample.y + Math.abs(swing) * .021, z);
+        const interview = stop === 2 && subject;
+        const target = stop === 0 ? local.positions[i === 0 ? 1 : 0] : local.target;
+        const reportYaw = Math.atan2((interview ? subject.x : target.x) - x, (interview ? subject.z : target.y) - z);
+        const direction = walking ? Math.atan2(ahead.x, ahead.z) : reportYaw;
+        const turn = direction - person.rotation.y;
+        person.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (initialized ? 1 - Math.exp(-9 * dt) : 1);
+        legs[0].rotation.x = swing * .46;
+        legs[1].rotation.x = -swing * .46;
+        arms[0].rotation.x = (camera ? -.76 * record : 0) - swing * .31;
+        arms[1].rotation.x = -(notebook ? 1.15 : camera ? .72 : 1.28) * record + swing * .36;
+        head.rotation.x = steady ? 0 : Math.sin(phase * 3.8 + i) * record * .08;
+        if (camera) equipment.rotation.y = interview || steady ? 0 : Math.sin(phase * 1.9) * record * .10;
+      }
+    }
+    initialized = true;
   };
 }
