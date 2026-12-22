@@ -38233,10 +38233,17 @@
    "relatedSourceIds": [],
    "profileUrl": "https://www.wonju.go.kr/media/downloadBbsFile.do?key=782&atchmnflNo=426982",
    "photo": {
-    "url": "https://www.wonju.go.kr/media/downloadBbsFile.do?key=782&atchmnflNo=426982",
+    "url": "https://img1.newsis.com/2026/07/01/NISI20260701_0002175076_web.jpg",
     "sourceId": "local-gangwon-02-portrait-source",
-    "credit": "원주시",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "credit": "뉴시스 · 이덕화 기자",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     24,
+     33,
+     26,
+     39
+    ],
+    "capturedOn": "2026-07-01"
    },
    "bio": {
     "bornOn": "1968-07-13",
@@ -38328,10 +38335,16 @@
    "relatedSourceIds": [],
    "profileUrl": "https://www.taebaek.go.kr/mayor/selectBbsNttView.do?bbsNo=174&key=1765&nttNo=136798&pageIndex=74&pageUnit=10",
    "photo": {
-    "url": "https://www.taebaek.go.kr/DATA/bbs/174/FED8620C-1637-6788-25F4-9D4AC3128868.jpg",
+    "url": "https://cdnimage.dailian.co.kr/news/202607/news_1784767074_1669065_m_2.jpg",
     "sourceId": "local-gangwon-05-portrait-source",
-    "credit": "태백시",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "credit": "데일리안 · 태백시 제공",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     3,
+     40,
+     24,
+     21
+    ]
    },
    "bio": {
     "bornOn": "1973-01-25",
@@ -38418,10 +38431,16 @@
    "name": "신영재",
    "relatedSourceIds": [],
    "photo": {
-    "url": "https://www.hongcheon.go.kr/site/mayor2022/images/contents/cts1_image02.png",
+    "url": "https://www.kukinews.com/data/kuk/image/2026/06/30/kuk20260630000368.png",
     "sourceId": "local-gangwon-08-portrait-source",
-    "credit": "홍천군",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "credit": "쿠키뉴스",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     4,
+     59,
+     48,
+     14
+    ]
    },
    "profileUrl": "https://www.hongcheon.go.kr/mayor2022/contents.do?key=2508",
    "bio": {
@@ -40637,10 +40656,16 @@
    "name": "박권현",
    "relatedSourceIds": [],
    "photo": {
-    "url": "https://www.smnews.co.kr/data/newsThumb/1795403217ADD_thumb580.jpg",
+    "url": "https://www.imaeil.com/photos/2026/10/07/2026100715252991153_l.jpeg",
     "sourceId": "local-gyeongbuk-15-portrait-source",
-    "credit": "세명일보",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "credit": "매일신문 · 청도군 제공",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     6,
+     39,
+     28,
+     24
+    ]
    },
    "profileUrl": "https://www.smnews.co.kr/default/index_view_page.php?part_idx=12&idx=308624",
    "bio": {
@@ -42408,10 +42433,16 @@
     "council-gangwon-portrait-source"
    ],
    "photo": {
-    "url": "https://council.gangwon.kr/attach/member/PR/12/602c17b9a2e485f9c221f83d60c12c52e0fab4e09dd88008a8ab54edec6f4087.jpg",
-    "sourceId": "council-gangwon-portrait-source",
-    "credit": "강원특별자치도의회",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "url": "https://image.fnnews.com/resource/media/image/2026/07/22/202607221618479412_l.jpg",
+    "sourceId": "council-gangwon-chair-photo-source",
+    "credit": "파이낸셜뉴스 · 강원도의회 제공",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     8,
+     35,
+     39,
+     36
+    ]
    },
    "bio": {
     "bornOn": "1961",
@@ -60869,17 +60900,15 @@
   },
   {
    "id": "local-gangwon-02-portrait-source",
-   "title": "원주시장 구자열 사진 원본",
-   "url": "https://www.wonju.go.kr/media/downloadBbsFile.do?key=782&atchmnflNo=426982",
-   "kind": "official",
-   "datedOn": "2026-12-18"
+   "title": "구자열 원주시장 사진 출처 (뉴시스 · 이덕화 기자)",
+   "url": "https://www.newsis.com/view/NISX20260701_0003690598",
+   "datedOn": "2026-12-22"
   },
   {
    "id": "local-gangwon-05-portrait-source",
-   "title": "태백시장 이상호 사진 원본",
-   "url": "https://www.taebaek.go.kr/mayor/selectBbsNttView.do?bbsNo=174&key=1765&nttNo=136798&pageIndex=74&pageUnit=10",
-   "kind": "official",
-   "datedOn": "2026-12-18"
+   "title": "이상호 태백시장 사진 출처 (데일리안 · 태백시 제공)",
+   "url": "https://www.dailian.co.kr/news/view/1669065/",
+   "datedOn": "2026-12-22"
   },
   {
    "id": "local-gangwon-10-portrait-source",
@@ -61436,10 +61465,9 @@
   },
   {
    "id": "local-gangwon-08-portrait-source",
-   "title": "홍천군수 신영재 사진 원본",
-   "url": "https://www.hongcheon.go.kr/mayor2022/contents.do?key=2508",
-   "kind": "official",
-   "datedOn": "2026-12-18"
+   "title": "신영재 홍천군수 사진 출처 (쿠키뉴스)",
+   "url": "https://www.kukinews.com/article/view/kuk202606300192",
+   "datedOn": "2026-12-22"
   },
   {
    "id": "local-gangwon-09-portrait-source",
@@ -61744,10 +61772,9 @@
   },
   {
    "id": "local-gyeongbuk-15-portrait-source",
-   "title": "청도군수 박권현 사진 원본",
-   "url": "https://www.smnews.co.kr/default/index_view_page.php?part_idx=12&idx=308624",
-   "kind": "official",
-   "datedOn": "2026-12-18"
+   "title": "박권현 청도군수 사진 출처 (매일신문 · 청도군 제공)",
+   "url": "https://www.imaeil.com/page/view/2026100715283033897",
+   "datedOn": "2026-12-22"
   },
   {
    "id": "local-gyeongbuk-16-portrait-source",
@@ -62140,6 +62167,12 @@
    "title": "강원특별자치도의회 의장 박길선 자료",
    "url": "https://council.gangwon.kr/member/09005/profile.do",
    "datedOn": "2026-12-18"
+  },
+  {
+   "id": "council-gangwon-chair-photo-source",
+   "title": "박길선 강원특별자치도의회 의장 사진 출처 (파이낸셜뉴스 · 강원도의회 제공)",
+   "url": "https://www.fnnews.com/news/202607221612581843",
+   "datedOn": "2026-12-22"
   },
   {
    "id": "council-chungbuk-portrait-source",
