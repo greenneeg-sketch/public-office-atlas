@@ -99,7 +99,9 @@
   @media (pointer: coarse) { .character-actions kbd { display: none; } }
   body.character-controlling #hint { visibility: hidden; }
   body.character-controlling #scene canvas:focus { outline: none; }
-  #drone-bearing[hidden], #drone-photo-status:empty { display: none; }
+  #drone-bearing[hidden], #drone-photo-status:empty, #drone-frame[hidden] { display: none; }
+  #drone-frame { position: fixed; z-index: 14; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box;
+    border: 2px solid #fce5a3; box-shadow: 0 0 0 200vmax #0a1a2273; pointer-events: none; }
   #drone-bearing, #drone-photo-status {
     position: fixed; top: calc(var(--toolbar-height, 62px) + 18px); z-index: 16;
     left: 50%; transform: translateX(-50%); border-radius: 999px; padding: 6px 11px;
@@ -283,6 +285,7 @@
   <a href="https://sketchfab.com/3d-models/mt-rushmore-south-dakota-72a2247ea9b04208aad85cec397c4c1d" target="_blank" rel="noopener">러시모어산 모델 jerryfisher</a>
   <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 · 수정함</a>
 </p>
+<div id="drone-frame" hidden></div>
 <div id="drone-bearing" hidden><span id="drone-arrow" aria-hidden="true">▲</span>섬 방향</div>
 <p id="drone-photo-status" role="status"></p>
 <section id="character-controls" hidden aria-label="캐릭터 조종">
@@ -291,6 +294,7 @@
     <button type="button" id="character-rise" hidden>상승<kbd>E</kbd></button>
     <button type="button" id="character-jump"><span>점프</span><kbd hidden>Q</kbd></button>
     <button type="button" id="character-action"><span>브레스</span><kbd>F</kbd></button>
+    <button type="button" id="drone-shape" hidden></button>
     <button type="button" id="character-stop">조종 종료</button>
   </div>
   <div class="stick" id="view-stick" role="img" aria-label="시점 스틱, I J K L 키로도 돌립니다"><span>시점</span><i class="stick-knob"></i></div>
@@ -319,6 +323,7 @@ import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=christmas';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
+import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createMapDrone } from './src/map-drone.js?v=christmas';
 import { createPressRotation } from './src/press-crew.js?v=christmas';
 import { createRiverCruise } from './src/river-cruise.js?v=christmas';
@@ -3422,6 +3427,7 @@ function showAltitudeControls() {
 const characterJumpButton = document.querySelector('#character-jump');
 const characterActionLabel = characterActionButton.querySelector('span');
 const characterJumpLabel = characterJumpButton.querySelector('span');
+const droneShapeButton = document.querySelector('#drone-shape');
 const characterStopButton = document.querySelector('#character-stop');
 const characterRiseButton = document.querySelector('#character-rise');
 const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론' };
@@ -3437,6 +3443,7 @@ function beginCharacterControl(kind) {
   showAltitudeControls();
   characterActionButton.hidden = kind === 'turtle' || kind === 'dragon';
   characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '', ufo: '빔 켜기', turtle: '', drone: '사진 저장' }[kind];
+  droneShapeButton.hidden = kind !== 'drone';
   characterActionButton.removeAttribute('aria-pressed');
   characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀', turtle: '원래 자리로', drone: '지도 시점으로' }[kind] ?? '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
@@ -3521,6 +3528,7 @@ for (const [button, run, lift] of [
   [characterRiseButton, () => characterAction('rise'), 'rise'],
   [characterJumpButton, () => characterAction('jump'), 'descend'],
   [characterActionButton, () => characterAction('primary')],
+  [droneShapeButton, switchPhotoShape],
   [characterStopButton, () => stopCharacter(clock.getElapsedTime())]
 ]) {
   let pressed = null;
@@ -4283,6 +4291,26 @@ function updateDroneBearing(piloted) {
   }
 }
 
+// 사진 방향. 고르기 전에는 화면 방향을 따르고, 고르면 회전 잠금 중에도 그 방향으로 찍는다.
+let dronePhotoShape = null, droneFrameKey = '';
+const photoCamera = new THREE.PerspectiveCamera();
+const droneFrame = document.querySelector('#drone-frame');
+function switchPhotoShape() {
+  const wide = dronePhotoShape ? dronePhotoShape === 'landscape' : sceneW >= sceneH;
+  dronePhotoShape = wide ? 'portrait' : 'landscape';
+}
+function updateDroneFrame(piloted) {
+  const key = piloted ? `${sceneW} ${sceneH} ${dronePhotoShape}` : '';
+  if (key === droneFrameKey) return;
+  droneFrameKey = key;
+  const { width, height } = photoFrame(sceneW, sceneH, dronePhotoShape);
+  droneFrame.hidden = !piloted || (width === sceneW && height === sceneH);
+  droneFrame.style.width = `${width}px`; droneFrame.style.height = `${height}px`;
+  const wide = width >= height;
+  droneShapeButton.textContent = wide ? '가로 사진' : '세로 사진';
+  droneShapeButton.setAttribute('aria-label', `지금은 ${wide ? '가로' : '세로'} 사진. 누르면 ${wide ? '세로' : '가로'}로 바꿉니다`);
+}
+
 function requestDronePhoto() {
   if (dronePhotoBusy) return;
   dronePhotoPending = true;
@@ -4293,6 +4321,17 @@ function requestDronePhoto() {
 
 function saveDronePhoto() {
   dronePhotoPending = false;
+  // 고른 방향과 해상도로 한 번 더 그려 저장하고, 같은 프레임 안에서 화면 크기로 되돌린다.
+  const frame = photoFrame(sceneW, sceneH, dronePhotoShape);
+  const size = photoPixels(frame, pixelRatio);
+  photoCamera.copy(drone.camera);
+  photoCamera.aspect = frame.width / frame.height;
+  photoCamera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(
+    Math.tan(THREE.MathUtils.degToRad(drone.camera.fov / 2)) * frame.height / sceneH));
+  photoCamera.updateProjectionMatrix();
+  renderer.setPixelRatio(1);
+  renderer.setSize(size.width, size.height, false);
+  renderer.render(scene, photoCamera);
   // Read the frame before the browser clears the WebGL drawing buffer.
   renderer.domElement.toBlob(blob => {
     dronePhotoBusy = false;
@@ -4313,6 +4352,9 @@ function saveDronePhoto() {
     clearTimeout(dronePhotoMessageTimer);
     dronePhotoMessageTimer = setTimeout(() => { dronePhotoStatus.textContent = ''; }, 2100);
   }, 'image/png');
+  renderer.setPixelRatio(pixelRatio);
+  renderer.setSize(sceneW, sceneH);
+  renderer.render(scene, drone.camera);
 }
 
 function startDroneControl() {
@@ -4407,6 +4449,8 @@ const clock = new THREE.Clock();
       renderer.setSize(sceneW, sceneH);
     }
   }
+  // 휴대폰을 돌릴 때 resize 신호가 크기가 바뀌기 전에 오거나 빠져도 실제 크기를 따라간다.
+  if (sceneEl.clientWidth !== sceneW || sceneEl.clientHeight !== sceneH) resize();
   updateMapEnvironment(t);
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
@@ -4482,6 +4526,7 @@ const clock = new THREE.Clock();
   renderer.render(scene, renderCamera);
   if (dronePiloted && dronePhotoPending) saveDronePhoto();
   updateDroneBearing(dronePiloted);
+  updateDroneFrame(dronePiloted);
   visibleLabels.length = 0;
   for (const label of labels) {
     const { el, b } = label;
