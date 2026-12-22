@@ -269,6 +269,8 @@
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint"><span id="character-prompt" hidden></span>드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다
   <a href="https://open-meteo.com/" target="_blank" rel="noopener">기상 데이터 Open-Meteo</a>
+  <a href="https://sketchfab.com/3d-models/mt-rushmore-south-dakota-72a2247ea9b04208aad85cec397c4c1d" target="_blank" rel="noopener">러시모어산 모델 jerryfisher</a>
+  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 · 수정함</a>
 </p>
 <div id="drone-bearing" hidden><span id="drone-arrow" aria-hidden="true">▲</span>섬 방향</div>
 <p id="drone-photo-status" role="status"></p>
@@ -327,7 +329,7 @@ const BUILDINGS = [
     buildingSource: 'https://www.ccourt.go.kr/site/history/02/10203000000002020101203.jsp', query: '헌법재판소장', org: '헌법재판소',
     roles: ['헌법재판소장'],
     sections: [{ title: '헌법재판관', query: '헌법재판관', limit: 10 }] },
-  { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, org: '미국 행정부',
+  { id: 'whitehouse', name: '백악관', sub: '미국 행정부', x: 0, z: -6.5, labelHeight: 2.9, org: '미국 행정부',
     roles: [{ id: 'donald-trump', label: '대통령' }, { id: 'jd-vance', label: '부통령' }] },
   { id: 'nkcabinet', name: '북한 인물', sub: '', x: -18.2, z: -5.2, labelHeight: 5.2, focusHeight: 1.1,
     org: '북한 인물', roles: ['내각 총리', '제1부총리'] },
@@ -2430,10 +2432,11 @@ waterfall(-8.9, 3.4, -12.6, 4.4);
 // 백악관 뒤 러시모어산과 화강암 조각 아래 너덜 경사.
 addFoothill({ x: 0, z: -14.9, r: 6.65, h: 1.35, seed: 8.8,
   grass: 0x858e75, forest: 0x71805f, sx: .98, sz: .78 });
-islandStage.add(createRushmore());
+const rushmoreShell = [createRushmore()];
+islandStage.add(rushmoreShell[0]);
 // 앞쪽 너덜(자갈) 경사: 사진처럼 산 아래 절반을 차지한다
-addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 1.1,
-  grass: 0x8d8578, forest: 0x6f6a5e, rock: 0x9a9284, noise: .24, sx: 1.04, sz: .84 });
+rushmoreShell.push(addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 1.1,
+  grass: 0x8d8578, forest: 0x6f6a5e, rock: 0x9a9284, noise: .24, sx: 1.04, sz: .84 }));
 // 너덜 비탈의 자갈·바위 (인스턴스 1회 드로우)
 {
   const scree = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.16, 0),
@@ -2447,7 +2450,24 @@ addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 1.1,
     dummy.scale.setScalar(.5 + rnd() * 1.7);
     dummy.updateMatrix(); scree.setMatrixAt(i, dummy.matrix);
   }
-  scree.receiveShadow = true; islandStage.add(scree);
+  scree.receiveShadow = true; islandStage.add(scree); rushmoreShell.push(scree);
+}
+{
+  // 새 산을 받는 동안은 비워 두고, 3초가 지나거나 실패하면 옛 산을 보여준다.
+  const showShell = visible => { for (const part of rushmoreShell) part.visible = visible; };
+  showShell(false);
+  const fallback = setTimeout(showShell, 3000, true);
+  import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./assets/models/rushmore.glb')
+  ).then(({ scene: model }) => {
+    clearTimeout(fallback); showShell(false);
+    model.position.set(0, .05, -14.2);
+    model.traverse(o => { if (o.isMesh) o.receiveShadow = true; });
+    islandStage.add(model);
+  }).catch(error => {
+    clearTimeout(fallback); showShell(true);
+    console.warn('러시모어산 모델을 불러오지 못해 기본 모델을 보여줍니다.', error);
+  });
 }
 
 // 한라산: 넓고 완만한 방패형 산체와 백록담 (오른쪽 산괴, 북악산과 대칭)
@@ -2731,7 +2751,7 @@ function updateControlledUfo(f, time, dt) {
   let clearance = dragonFlightFloor(position.x, position.z) + .38;
   for (const b of BUILDINGS) {
     if (Math.hypot(position.x - b.x, position.z - b.z) < 3.8)
-      clearance = Math.max(clearance, (b.labelHeight ?? 4.6) + .44);
+      clearance = Math.max(clearance, Math.max(4.6, b.labelHeight ?? 0) + .44);
   }
   position.y = Math.max(clearance, THREE.MathUtils.damp(position.y, Math.max(f.altitude, clearance), 4.8, dt));
   const banner = f.beamOn ? 0 : .14;
@@ -4080,7 +4100,9 @@ const clock = new THREE.Clock();
   visibleLabels.length = 0;
   for (const label of labels) {
     const { el, b } = label;
-    const v = labelVector.set(b.x, b.labelHeight ?? 4.6, b.z).applyMatrix4(islandStage.matrixWorld).project(camera);
+    // 백악관 이름표는 러시모어 얼굴 아래에 두고, 옥상 결투 때만 인물 위로 올린다.
+    const labelY = b === whiteHouseBuilding && rooftopDuel.active ? 4.6 : b.labelHeight ?? 4.6;
+    const v = labelVector.set(b.x, labelY, b.z).applyMatrix4(islandStage.matrixWorld).project(camera);
     const hidden = Boolean(characterView) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
     if (hidden !== el.hidden) el.hidden = hidden;
     if (hidden) continue;
