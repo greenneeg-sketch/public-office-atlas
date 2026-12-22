@@ -318,7 +318,7 @@ import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
 import { createMapDrone } from './src/map-drone.js?v=joystick';
-import { createPressRotation } from './src/press-crew.js?v=blender-crew';
+import { createPressRotation } from './src/press-crew.js?v=van-antenna';
 import { createRiverCruise } from './src/river-cruise.js?v=blender-boat';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=blender-shore';
 import { createIslandTurtle } from './src/island-turtle.js?v=joystick';
@@ -3406,29 +3406,40 @@ function characterAction(action) {
 }
 renderer.domElement.tabIndex = -1;
 renderer.domElement.setAttribute('aria-label', '3D 지도');
-characterActionButton.addEventListener('click', () => characterAction('primary'));
-// 상승·하강은 한 번 누르면 한 단계, 누르고 있으면 계속 움직인다.
-for (const [button, action, lift] of [[characterRiseButton, 'rise', 'rise'], [characterJumpButton, 'jump', 'descend']]) {
-  let pressed = false;
+// 스틱을 쥔 채 다른 손가락으로 누르면 브라우저가 click을 만들지 않으므로 포인터로 직접 받는다.
+// 동작은 누르는 순간, 종료와 사진 저장은 단추 위에서 손을 뗄 때 실행한다. 상승·하강은 누르는 동안 계속된다.
+for (const [button, run, lift] of [
+  [characterRiseButton, () => characterAction('rise'), 'rise'],
+  [characterJumpButton, () => characterAction('jump'), 'descend'],
+  [characterActionButton, () => characterAction('primary')],
+  [characterStopButton, () => stopCharacter(clock.getElapsedTime())]
+]) {
+  let pressed = null;
   button.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !canChangeAltitude()) return;
-    pressed = true;
-    button.setPointerCapture(event.pointerId);
-    characterPointers.set(event.pointerId, lift);
-    characterAction(action);
+    if (event.button !== 0 || pressed !== null) return;
+    pressed = event.pointerId;
+    button.setPointerCapture(pressed);
+    if (lift && canChangeAltitude()) characterPointers.set(pressed, lift);
+    if (!onRelease()) run();
+  });
+  const onRelease = () => button === characterStopButton || (button === characterActionButton && characterView?.kind === 'drone');
+  button.addEventListener('pointerup', event => {
+    if (event.pointerId !== pressed || !onRelease()) return;
+    const box = button.getBoundingClientRect();
+    if (event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom) run();
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    button.addEventListener(type, event => characterPointers.delete(event.pointerId));
-  button.addEventListener('click', () => {
-    if (!pressed) characterAction(action);
-    pressed = false;
-  });
+    button.addEventListener(type, event => {
+      characterPointers.delete(event.pointerId);
+      if (event.pointerId === pressed) pressed = null;
+    });
+  // 키보드의 Enter·Space와 화면 읽기 도구만 click으로 처리한다.
+  button.addEventListener('click', event => { if (event.detail === 0) run(); });
 }
 function clearLift() {
   characterPointers.clear();
   for (const code of ['KeyE', 'KeyQ']) characterKeyboard.delete(code);
 }
-characterStopButton.addEventListener('click', () => stopCharacter(clock.getElapsedTime()));
 addEventListener('keydown', event => {
   if (!characterView || event.isComposing || event.metaKey || event.ctrlKey || event.altKey
       || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
@@ -4305,8 +4316,7 @@ const clock = new THREE.Clock();
     else restoreCharacterView();
   }
   updateCruise(t, lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches, islandStage.position.y);
-  const pressView = !characterView || characterView.kind === 'drone';
-  updatePressCrew(t, !panelOpen && pressView && !document.hidden, reducedMotion.matches);
+  updatePressCrew(t, !panelOpen && !document.hidden, reducedMotion.matches);
   const cameraPullback = islandTurtle.operating ? (camera.aspect < .75 ? .53 : .44)
     : (camera.aspect < .75 ? .45 : .40);
   const turtleZoom = 1 - islandTurtle.framing * cameraPullback;

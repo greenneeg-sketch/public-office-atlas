@@ -379,6 +379,7 @@ function deployTripod(rig, amount, recording) {
   rig.children[3].getObjectByName('camera-tally').visible = recording;
 }
 
+const mastRest = .11, mastLift = .36, dishTilt = 1.02;
 function makePressVan(stage, { approach, departure, turnaround }) {
   const van = new THREE.Group();
   van.name = 'satellite-press-van';
@@ -413,21 +414,29 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   antenna.name = 'van-antenna';
   antenna.position.set(0, .62, -.18);
   van.add(antenna);
-  piece(antenna, box, gear, [0, .12, 0], [.055, .26, .055]);
+  // 받침 위로 기둥이 솟고, 기둥 끝에서 접시가 일어선다.
+  const mast = new THREE.Group(), dish = new THREE.Group();
+  mast.position.y = mastRest;
+  dish.position.y = .055;
+  mast.add(dish);
+  antenna.add(mast);
+  piece(antenna, box, gear, [0, .055, 0], [.10, .11, .10]);
+  piece(mast, box, gear, [0, -.18, 0], [.055, .43, .055]);
   const bowl = new THREE.Mesh(new THREE.LatheGeometry([
-    new THREE.Vector2(0, 0), new THREE.Vector2(.13, .029),
-    new THREE.Vector2(.23, .080), new THREE.Vector2(.29, .148)
+    new THREE.Vector2(0, .012), new THREE.Vector2(.13, .041),
+    new THREE.Vector2(.23, .092), new THREE.Vector2(.29, .160)
   ], 18), new THREE.MeshStandardMaterial({ color: 0xe3ece5, roughness: .6, side: THREE.DoubleSide }));
-  bowl.rotation.x = .58;
-  bowl.position.y = .285;
-  antenna.add(bowl);
-  piece(antenna, box, gear, [0, .43, .095], [.049, .080, .045]);
+  dish.add(bowl);
+  piece(dish, box, gear, [0, .13, 0], [.02, .22, .02]);
 
   vanFigure.then(joints => {
+    if (!joints.has('dish')) throw new Error('안테나가 나뉘지 않은 예전 모델');
     van.remove(...van.children.filter(part => part.isMesh && !part.material.map && !rearLights.includes(part) && !lamps.includes(part)));
     wearFigure(van, joints.get('van'));
-    antenna.clear();
-    wearFigure(antenna, joints.get('antenna'));
+    for (const [group, name] of [[antenna, 'antenna'], [mast, 'mast'], [dish, 'dish']]) {
+      group.remove(...group.children.filter(part => part.isMesh));
+      wearFigure(group, joints.get(name));
+    }
     for (const axle of wheels) {
       axle.clear();
       for (const wheel of wearFigure(axle, joints.get('wheel'))) if (axle.position.x < 0) wheel.rotation.y = Math.PI;
@@ -458,9 +467,12 @@ function makePressVan(stage, { approach, departure, turnaround }) {
     const braking = (lap === 0 && phase > 3.9 && phase < 5.6)
       || (phase > 27.3 && phase < 29.3) || (phase > 36.1 && phase < 37.6);
     for (const light of rearLights) light.material = brake[braking ? 0 : 1];
-    const raised = smoothstep(phase, 5.45, 7.5) * (1 - smoothstep(phase, 15.2, 17.4));
-    antenna.scale.set(1, .16 + .84 * raised, 1);
-    antenna.rotation.y = steady ? 0 : Math.sin(phase * Math.PI * 6 / shiftLength) * raised * .24;
+    // 처음 도착할 때를 빼면 차는 이미 서 있으므로 바로 펴고, 떠나기 직전에 접는다.
+    const open = lap === 0 ? 5.45 : .1;
+    const raised = clamp((phase - open) / 2.6, 0, 1) * clamp((18.5 - phase) / 2.4, 0, 1);
+    mast.position.y = mastRest + mastLift * smoothstep(raised, 0, .62);
+    dish.rotation.x = dishTilt * smoothstep(raised, .40, 1);
+    antenna.rotation.y = steady ? 0 : Math.sin((phase - open) * .62) * smoothstep(raised, .7, 1) * .75;
     return { setup: smoothstep(phase, 7.55, 9.2), rolling: phase >= 9.2 && phase < 15.1 };
   };
 

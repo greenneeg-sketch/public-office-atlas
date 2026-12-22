@@ -14,7 +14,7 @@ arch = lambda c, r, a, b, n=9: [(c - r * math.cos(t), .128 + r * math.sin(t)) fo
 WHITE, BLUE, DARK, GLASS, STEEL = '#eef1ec', '#0b5cad', '#1f2a31', '#2f5564', '#98a4aa'
 
 # ---- 중계차: 정면 +z, 너비 .70, 옆면 x=±.35는 상표 자리라 평평하게 둔다
-begin({'van': (0, 0, 0), 'wheel': (0, 0, 0), 'antenna': (0, .62, -.18)},
+begin({'van': (0, 0, 0), 'wheel': (0, 0, 0), 'antenna': (0, .62, -.18), 'mast': (0, .73, -.18), 'dish': (0, .785, -.18)},
       {'paint': (.35, .1, 0), 'glass': (.12, .3, 0), 'steel': (.5, .4, 0), 'rubber': (.9, 0, 0)})
 V = 'van'
 side = [(-.785, .13), *arch(-.52, .15, .02, math.pi - .02), *arch(.38, .15, .02, math.pi - .02), (.64, .13), (.655, .24), (.63, .335), (.5, .385), (.345, .6), (.29, .632), (-.75, .632), (-.785, .6)]
@@ -64,22 +64,24 @@ for i in range(6):
     a = i / 6 * math.tau
     ball(W, 'rubber', '#20282d', (.045, .056 * math.cos(a), .056 * math.sin(a)), (.004, .013, .013), 5, 8)
 
-N = 'antenna'
-lathe(N, 'steel', DARK, [(.075, .005), (.075, .035), (.04, .05), (.032, .2)], (0, .62, -.18), n=16)
-block(N, 'steel', DARK, (.1, .06, .07), (0, .84, -.185), bevel=.012)
-c, s = math.cos(.58), math.sin(.58)
-turn = lambda x, y, z: (x, .62 + .285 + y * c - z * s, -.18 + y * s + z * c)
-prof = [(.002, 0), (.07, .009), (.13, .029), (.19, .056), (.23, .080), (.29, .148)]
+# 안테나: 지붕의 받침, 그 안에서 솟는 기둥, 기둥 끝에서 일어서는 접시. 접은 자세로 만든다
+lathe('antenna', 'steel', DARK, [(.11, .004), (.11, .026), (.062, .034), (.05, .05), (.044, .11), (.05, .118), (.034, .119)], (0, .62, -.18), n=20)
+lathe('mast', 'steel', STEEL, [(.030, -.40), (.030, .012), (.038, .016), (.038, .034), (.001, .036)], (0, .73, -.18), n=16)
+block('mast', 'steel', DARK, (.086, .05, .05), (0, .755, -.18), bevel=.010)
+N = 'dish'
+at = lambda x, y, z: (x, .785 + y, -.18 + z)
+block(N, 'steel', DARK, (.05, .05, .075), at(0, -.012, 0), bevel=.010)
+prof = [(.002, .012), (.07, .021), (.13, .041), (.19, .068), (.23, .092), (.29, .160)]
 n = 32
-ring = lambda r, h: [turn(r * math.cos(i / n * math.tau), h, r * math.sin(i / n * math.tau)) for i in range(n)]
+ring = lambda r, h: [at(r * math.cos(i / n * math.tau), h, r * math.sin(i / n * math.tau)) for i in range(n)]
 v = sum((ring(r, h) for r, h in prof), []) + sum((ring(r + .004, h - .012) for r, h in prof[::-1]), [])
 hard(N, 'paint', WHITE, v, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(prof) * 2 - 1) for i in range(n)], sharp=40)
 for i in range(12):
     a = i / 12 * math.tau
-    tube(N, 'steel', STEEL, [turn(r * math.cos(a), h - .014, r * math.sin(a)) for r, h in prof[1:]], .005, 4)
-focus = turn(0, .235, 0)
+    tube(N, 'steel', STEEL, [at(r * math.cos(a), h - .014, r * math.sin(a)) for r, h in prof[1:]], .005, 4)
+focus = at(0, .235, 0)
 for a in (.5, 2.6, 4.7):
-    tube(N, 'steel', DARK, [turn(.255 * math.cos(a), .11, .255 * math.sin(a)), focus], .006, 5)
+    tube(N, 'steel', DARK, [at(.255 * math.cos(a), .122, .255 * math.sin(a)), focus], .006, 5)
 ball(N, 'steel', DARK, focus, .03, 7, 12)
 export('press-van.glb', reach=.25)
 
