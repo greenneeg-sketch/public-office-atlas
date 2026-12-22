@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 
 export const hangangBridges = [
-  { name: '성산대교', type: 'truss', description: '붉은 반달형 트러스', x: -11.8, color: 0xbf5b43, width: 1.1 },
-  { name: '당산철교', type: 'rail', description: '지하철 2호선 복선 철교', x: -9.0, color: 0x49806d, width: .78 },
-  { name: '서강대교', type: 'arch', description: '붉은 닐센 아치', x: -4.8, color: 0xc44132, width: 1.0 },
-  { name: '마포대교', type: 'girder', description: '낮고 넓은 거더교', x: -.3, color: 0x59848d, width: 1.52 },
-  { name: '반포대교·잠수교', type: 'double', description: '상층 반포대교와 하층 잠수교', x: 5.6, color: 0x648582, width: 1.3 },
-  { name: '올림픽대교', type: 'cable', description: '중앙 주탑과 부채꼴 케이블', x: 11.4, color: 0xe0ded0, width: 1.06 }
+  { id: 'seongsan', name: '성산대교', type: 'truss', description: '붉은 반달형 트러스', x: -11.8, color: 0xbf5b43, width: 1.1 },
+  { id: 'dangsan', name: '당산철교', type: 'rail', description: '지하철 2호선 복선 철교', x: -9.0, color: 0x49806d, width: .78 },
+  { id: 'seogang', name: '서강대교', type: 'arch', description: '붉은 닐센 아치', x: -4.8, color: 0xc44132, width: 1.0 },
+  { id: 'mapo', name: '마포대교', type: 'girder', description: '낮고 넓은 거더교', x: -.3, color: 0x59848d, width: 1.52 },
+  { id: 'banpo', name: '반포대교·잠수교', type: 'double', description: '상층 반포대교와 하층 잠수교', x: 5.6, color: 0x648582, width: 1.3 },
+  { id: 'olympic', name: '올림픽대교', type: 'cable', description: '중앙 주탑과 부채꼴 케이블', x: 11.4, color: 0xe0ded0, width: 1.06 }
 ];
 
 const steel = new THREE.MeshStandardMaterial({ color: 0x52636a });
@@ -77,7 +77,6 @@ export function createHangangBridge(bridge, nearBank, farBank) {
   group.position.set(x, 0, (nearBank + farBank) / 2);
   const mainSpan = new THREE.Group();
   group.add(mainSpan);
-  const paint = new THREE.MeshStandardMaterial({ color });
   const water = farBank - nearBank;
   const span = water * .73;
   const approach = water / 2 + 1.05;
@@ -85,71 +84,81 @@ export function createHangangBridge(bridge, nearBank, farBank) {
   const rampOffset = .62, rampLength = 1.45;
   const rampSlope = Math.atan2(deck, 2 * rampOffset);
 
-  const railway = type === 'rail';
-  crossingDeck(mainSpan, width, -span / 2, span / 2, deck, railway);
-  crossingDeck(group, width, -approach, -span / 2, deck, railway);
-  crossingDeck(group, width, span / 2, approach, deck, railway);
-  for (const sign of [-1, 1]) {
-    const end = sign * approach;
-    const ramp = part(group, steel, 0, deck / 2, end + sign * rampOffset, width - .11, .08, rampLength);
-    ramp.rotation.x = sign * rampSlope;
-    if (railway) {
-      for (const x of [-.261, -.129, .129, .261]) {
-        const rail = part(group, stripe, x, ramp.position.y + .052, ramp.position.z, .021, .04, rampLength);
-        rail.rotation.x = ramp.rotation.x;
+  // Blender 모델(scripts/blender/bridges.py)을 받지 못했을 때만 세우는 단순한 다리.
+  function buildShell() {
+    const paint = new THREE.MeshStandardMaterial({ color });
+    const railway = type === 'rail';
+    crossingDeck(mainSpan, width, -span / 2, span / 2, deck, railway);
+    crossingDeck(group, width, -approach, -span / 2, deck, railway);
+    crossingDeck(group, width, span / 2, approach, deck, railway);
+    for (const sign of [-1, 1]) {
+      const end = sign * approach;
+      const ramp = part(group, steel, 0, deck / 2, end + sign * rampOffset, width - .11, .08, rampLength);
+      ramp.rotation.x = sign * rampSlope;
+      if (railway) {
+        for (const x of [-.261, -.129, .129, .261]) {
+          const rail = part(group, stripe, x, ramp.position.y + .052, ramp.position.z, .021, .04, rampLength);
+          rail.rotation.x = ramp.rotation.x;
+        }
       }
+      part(group, stone, 0, deck * .43, sign * span / 2, width * .82, deck * .88, .23);
     }
-    part(group, stone, 0, deck * .43, sign * span / 2, width * .82, deck * .88, .23);
-  }
 
-  if (type === 'truss' || type === 'arch') {
-    for (const side of [-1, 1]) {
-      const edge = side * (width / 2 - .08);
-      if (type === 'truss') {
-        for (const z of [-span / 4, span / 4]) {
-          const truss = new THREE.Group();
-          truss.position.z = z;
-          arch(truss, paint, edge, deck + .05, span / 2, .56, true);
-          mainSpan.add(truss);
-        }
-      } else {
-        arch(mainSpan, paint, edge, deck + .06, span, 1.02, false);
-      }
-    }
-  } else if (type === 'rail') {
-    for (const side of [-1, 1]) {
-      const edge = side * (width / 2 - .025);
-      part(mainSpan, paint, edge, deck + .27, 0, .045, .06, span);
-      for (let i = 0; i < 10; i++) {
-        const start = (i / 10 - .5) * span;
-        beam(mainSpan, paint, [edge, deck + .055, start], [edge, deck + .27, start + span / 10], .021);
-      }
-    }
-  } else if (type === 'cable') {
-    const crown = deck + 1.75;
-    part(mainSpan, stone, 0, crown / 2, 0, .19, crown, .21);
-    part(mainSpan, paint, 0, crown + .07, 0, .17, .15, .17);
-    for (const side of [-1, 1]) {
-      for (let i = 1; i <= 4; i++) {
-        const tip = side * span * i / 8;
-        for (const edge of [-width * .42, width * .42]) {
-          beam(mainSpan, steel, [0, crown - (4 - i) * .17, 0], [edge, deck + .09, tip], .014);
+    if (type === 'truss' || type === 'arch') {
+      for (const side of [-1, 1]) {
+        const edge = side * (width / 2 - .08);
+        if (type === 'truss') {
+          for (const z of [-span / 4, span / 4]) {
+            const truss = new THREE.Group();
+            truss.position.z = z;
+            arch(truss, paint, edge, deck + .05, span / 2, .56, true);
+            mainSpan.add(truss);
+          }
+        } else {
+          arch(mainSpan, paint, edge, deck + .06, span, 1.02, false);
         }
       }
+    } else if (type === 'rail') {
+      for (const side of [-1, 1]) {
+        const edge = side * (width / 2 - .025);
+        part(mainSpan, paint, edge, deck + .27, 0, .045, .06, span);
+        for (let i = 0; i < 10; i++) {
+          const start = (i / 10 - .5) * span;
+          beam(mainSpan, paint, [edge, deck + .055, start], [edge, deck + .27, start + span / 10], .021);
+        }
+      }
+    } else if (type === 'cable') {
+      const crown = deck + 1.75;
+      part(mainSpan, stone, 0, crown / 2, 0, .19, crown, .21);
+      part(mainSpan, paint, 0, crown + .07, 0, .17, .15, .17);
+      for (const side of [-1, 1]) {
+        for (let i = 1; i <= 4; i++) {
+          const tip = side * span * i / 8;
+          for (const edge of [-width * .42, width * .42]) {
+            beam(mainSpan, steel, [0, crown - (4 - i) * .17, 0], [edge, deck + .09, tip], .014);
+          }
+        }
+      }
+    } else if (type === 'double') {
+      for (const section of [[mainSpan, -span / 2, span / 2], [group, -approach, -span / 2], [group, span / 2, approach]]) {
+        const [structure, start, end] = section;
+        crossingDeck(structure, width * .77, start, end, .36);
+      }
+      for (const z of [-span / 3, 0, span / 3]) {
+        part(mainSpan, paint, 0, .50, z, width * .75, .12, .08);
+        for (const x of [-width * .30, width * .30]) part(mainSpan, stone, x, .35, z, .12, .7, .12);
+      }
+    } else {
+      for (const side of [-1, 1]) {
+        part(mainSpan, paint, side * width * .27, deck - .12, 0, .14, .17, span);
+      }
     }
-  } else if (type === 'double') {
-    for (const section of [[mainSpan, -span / 2, span / 2], [group, -approach, -span / 2], [group, span / 2, approach]]) {
-      const [structure, start, end] = section;
-      crossingDeck(structure, width * .77, start, end, .36);
-    }
-    for (const z of [-span / 3, 0, span / 3]) {
-      part(mainSpan, paint, 0, .50, z, width * .75, .12, .08);
-      for (const x of [-width * .30, width * .30]) part(mainSpan, stone, x, .35, z, .12, .7, .12);
-    }
-  } else {
-    for (const side of [-1, 1]) {
-      part(mainSpan, paint, side * width * .27, deck - .12, 0, .14, .17, span);
-    }
+
+    const parts = [...mainSpan.children, ...group.children.filter(child => child !== mainSpan && child !== spray)];
+    for (const shape of parts) shape.traverse(mesh => {
+      if (mesh.isMesh) mesh.castShadow = mesh.receiveShadow = true;
+    });
+    return parts;
   }
 
   const spray = new THREE.Group();
@@ -159,11 +168,6 @@ export function createHangangBridge(bridge, nearBank, farBank) {
     part(spray, droplet, 0, 0, 0, size, size * 1.7, size);
   }
   spray.visible = false;
-  group.traverse(mesh => {
-    if (!mesh.isMesh) return;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-  });
   group.add(spray);
   const rampReach = approach + rampOffset + rampLength / 2 * Math.cos(rampSlope);
   const northLanding = new THREE.Vector2(x, group.position.z - rampReach);
@@ -173,7 +177,21 @@ export function createHangangBridge(bridge, nearBank, farBank) {
     const ramp = THREE.MathUtils.clamp(inward / (rampReach - approach), 0, 1);
     return THREE.MathUtils.lerp(.045, deck + .02, ramp);
   }
-  return { ...bridge, group, mainSpan, spray, northLanding, southLanding, walkHeightAt, hitAt: null };
+  return { ...bridge, group, mainSpan, spray, northLanding, southLanding, walkHeightAt, buildShell, hitAt: null };
+}
+
+// 다리마다 무너지는 가운데 구간과 남는 구간을 따로 붙인다. 가로등은 야간 재질을 쓴다.
+export function dressHangangBridges(bridges, pieces, lampMaterial) {
+  for (const bridge of bridges) {
+    for (const [section, parent] of [['main', bridge.mainSpan], ['rest', bridge.group]]) {
+      const { geometry, material } = pieces[`${bridge.id}-${section}`];
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.castShadow = mesh.receiveShadow = true;
+      parent.add(mesh);
+      const lamps = pieces[`${bridge.id}-${section}-lamp`];
+      if (lamps) parent.add(new THREE.Mesh(lamps.geometry, lampMaterial));
+    }
+  }
 }
 
 export function animateHangangBridges(bridges, previousX, x, time) {

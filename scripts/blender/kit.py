@@ -224,3 +224,58 @@ def export(filename, smooth_shade=(), no_shade=()):
                               export_vertex_color='ACTIVE', export_animations=False,
                               export_meshopt_compression_enable=True)
     return {'tris': sum(len(p.vertices) - 2 for o in objects for p in o.data.polygons), 'bytes': os.path.getsize(out)}
+
+
+def export_painted(filename, distance=.4, plain=()):
+    """재질 이름이 '물체|색'인 조각들을 물체마다 한 덩어리로 합치고, 색과 구석 그늘을 꼭짓점 색에 담는다.
+    작은 조각이 많은 모형을 물체마다 한 번에 그릴 수 있다. plain은 그늘을 굽지 않는 색이다."""
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'CPU'
+    scene.cycles.samples = 48
+    scene.world = scene.world or bpy.data.worlds.new('World')
+    scene.world.light_settings.distance = distance
+    mat = bpy.data.materials.new('paint')
+    mat.use_nodes = True
+    next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Roughness'].default_value = .8
+    groups = {}
+    for key in parts:
+        groups.setdefault(key.split('|')[0], []).append(key)
+    objects = []
+    for name, keys in groups.items():
+        V, F, S, C = [], [], [], []
+        for key in keys:
+            v, f, _, s = parts[key]
+            F += [[i + len(V) for i in face] for face in f]
+            V += v
+            S += s
+            C += [(linear(COLORS[key]), key.split('|')[1] in plain)] * len(f)
+        if not F:
+            continue
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(V, [], F)
+        mesh.polygons.foreach_set('use_smooth', S)
+        mesh.materials.append(mat)
+        obj = bpy.data.objects.new(name, mesh)
+        scene.collection.objects.link(obj)
+        objects.append((obj, C))
+    for obj, C in objects:
+        mesh = obj.data
+        for other, _ in objects:           # 겹쳐 놓인 다른 물체의 그늘이 섞이지 않게 한다
+            other.hide_render = other is not obj
+        layer = mesh.color_attributes.new('Color', 'BYTE_COLOR', 'CORNER')
+        mesh.color_attributes.active_color = layer
+        bpy.ops.object.select_all(action='DESELECT')
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
+        for face, (color, flat) in zip(mesh.polygons, C):
+            for i in face.loop_indices:
+                k = 1 if flat else .42 + .58 * layer.data[i].color[0]
+                layer.data[i].color = (color[0] * k, color[1] * k, color[2] * k, 1)
+    out = os.path.join(ROOT, 'assets/models', filename)
+    bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True,
+                              export_vertex_color='ACTIVE', export_animations=False)
+    return {'tris': sum(len(p.vertices) - 2 for o, _ in objects for p in o.data.polygons), 'bytes': os.path.getsize(out)}

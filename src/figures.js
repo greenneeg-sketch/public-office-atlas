@@ -1,12 +1,42 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+async function loadModel(file) {
+  const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
+  const url = new URL(`../assets/models/${file}`, import.meta.url).href;
+  return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url)).scene;
+}
+
+// 산·나무·다리 모델을 읽어 물체 이름마다 { geometry, material }을 돌려준다.
+async function loadPieces(file) {
+  const scene = await loadModel(file);
+  scene.updateMatrixWorld(true);
+  const pieces = {};
+  scene.traverse(mesh => {
+    if (mesh.isMesh) pieces[mesh.name] = { geometry: plainGeometry(mesh), material: mesh.material };
+  });
+  return pieces;
+}
+
+// 모델이 3초 안에 오지 않거나 실패하면 buildShell이 코드로 만든 옛 모양을 세운다(물체 목록을 돌려준다).
+export function loadScenery(file, place, buildShell) {
+  let shell;
+  const showShell = () => { shell ??= buildShell(); };
+  const fallback = setTimeout(showShell, 3000);
+  loadPieces(file).then(pieces => {
+    clearTimeout(fallback);
+    place(pieces);
+    for (const part of shell ?? []) part.removeFromParent();
+  }).catch(error => {
+    clearTimeout(fallback); showShell();
+    console.warn(`${file} 모델을 불러오지 못해 기본 모양을 보여줍니다.`, error);
+  });
+}
+
 // scripts/blender/figure.py가 만든 모델을 읽는다. 관절 이름마다 { look, geometry, material } 목록을 돌려준다.
 // 좌표는 관절 기준이며, 압축된 정수 좌표를 실수로 풀어 두므로 합치거나 뼈대에 묶을 수 있다.
 export async function loadFigure(file) {
-  const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
-  const url = new URL(`../assets/models/${file}`, import.meta.url).href;
-  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
+  const scene = await loadModel(file);
   const joints = new Map();
   for (const joint of scene.children) {
     const parts = [];
@@ -25,15 +55,15 @@ function plainGeometry({ geometry: source, matrixWorld }) {
   const geometry = new THREE.BufferGeometry();
   const point = new THREE.Vector3(), turn = new THREE.Matrix3().getNormalMatrix(matrixWorld);
   const points = new Float32Array(position.count * 3), normals = new Float32Array(points.length);
-  const colors = new Float32Array(points.length);
+  const colors = color && new Float32Array(points.length);
   for (let i = 0; i < position.count; i++) {
     point.fromBufferAttribute(position, i).applyMatrix4(matrixWorld).toArray(points, i * 3);
     point.fromBufferAttribute(normal, i).applyMatrix3(turn).normalize().toArray(normals, i * 3);
-    colors.set([color.getX(i), color.getY(i), color.getZ(i)], i * 3);
+    if (color) colors.set([color.getX(i), color.getY(i), color.getZ(i)], i * 3);
   }
   geometry.setAttribute('position', new THREE.BufferAttribute(points, 3));
   geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  if (color) geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geometry.setIndex(source.index.clone());
   source.dispose();
   return geometry;
