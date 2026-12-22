@@ -308,7 +308,7 @@ import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
 import { createPressRotation } from './src/press-crew.js?v=court-access-road';
-import { createRiverCruise } from './src/river-cruise.js?v=hangang-cruise';
+import { createRiverCruise } from './src/river-cruise.js?v=coastal-berth';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=gentle-breeze';
@@ -1831,7 +1831,6 @@ const riverCenter = x => {
   const [near, far] = riverBanks(x);
   return (near + far) / 2;
 };
-const updateCruise = createRiverCruise(islandVoyage, riverCenter, riverHeight, seaLevel);
 const buildingFacing = building => building === assemblyBuilding ? assemblyRotation : building.id === 'supreme' ? -.3 : .12;
 function forecourtPoint(building, x, z) {
   const angle = buildingFacing(building);
@@ -2062,11 +2061,68 @@ for (const x of [-1.57, 1.57]) {
     overlook.add(box(.091, .51, .091, 0x716047, x, .42, z));
   overlook.add(box(.14, .54, .14, 0x514a3e, x, -.12, 3.59));
 }
-overlook.add(box(3.21, .066, .076, 0x6e604b, 0, .65, 3.67));
-for (const x of [-.54, .54]) overlook.add(box(.076, .49, .078, 0x716047, x, .42, 3.66));
-overlook.add(box(1.38, .06, .29, 0xa17c55, 0, .37, 2.91));
-for (const x of [-.48, .48]) overlook.add(box(.092, .18, .22, 0x514a3e, x, .27, 2.91));
+for (const side of [-1, 1])
+  overlook.add(box(.83, .066, .076, 0x6e604b, side * 1.18, .65, 3.67));
+for (const x of [-.78, .78]) overlook.add(box(.076, .49, .078, 0x716047, x, .42, 3.66));
+overlook.add(box(.69, .06, .29, 0xa17c55, 1.10, .37, 2.91));
+for (const x of [.87, 1.33]) overlook.add(box(.092, .18, .22, 0x514a3e, x, .27, 2.91));
 coastalPark.add(overlook);
+
+const cruisePier = {
+  anchor: deckAnchor, angle: overlook.rotation.y, edgeZ: 7.28,
+  lamps: [new THREE.Vector2(-2.0, 6.87), new THREE.Vector2(2.0, 6.87)]
+};
+const pier = new THREE.Group();
+pier.name = 'cruise-landing-pier';
+overlook.add(pier);
+const pierTimber = new THREE.BoxGeometry(1, .07, .175);
+const pierRows = Array.from({ length: 21 }, (_, i) => {
+  const z = 3.79 + i * .17;
+  if (i >= 19) return [[-1.49, z, 1.70], [1.49, z, 1.70]];
+  return [[0, z, z < 5.84 ? 1.52 : 4.68]];
+}).flat();
+const pierPlanks = new THREE.InstancedMesh(pierTimber, mat(0xffffff), pierRows.length);
+for (const [i, [x, z, width]] of pierRows.entries()) {
+  deckDummy.position.set(x, .151, z);
+  deckDummy.scale.set(width, 1, 1);
+  deckDummy.updateMatrix();
+  pierPlanks.setMatrixAt(i, deckDummy.matrix);
+  pierPlanks.setColorAt(i, woodTones[(i * 3 + 1) % woodTones.length]);
+}
+deckDummy.scale.set(1, 1, 1);
+pierPlanks.receiveShadow = true;
+pier.add(pierPlanks);
+for (const side of [-1, 1]) {
+  const edge = side * .72;
+  pier.add(box(.058, .059, 2.12, 0x6e604b, edge, .48, 4.77));
+  for (const z of [3.81, 4.68, 5.67])
+    pier.add(box(.070, .37, .070, 0x716047, edge, .31, z));
+  for (const z of [4.06, 5.33, 6.11, 7.16]) {
+    const x = z >= 6 ? side * 2.22 : edge;
+    pier.add(box(.15, .98, .15, 0x514a3e, x, -.34, z));
+  }
+  const x = side * 1.61;
+  pier.add(box(.105, .135, .087, 0x425057, x, .242, 7.12),
+    box(.185, .036, .063, 0x535d5a, x, .323, 7.12),
+    box(.16, .25, .11, 0x624839, side * 2.27, -.02, 7.21));
+}
+for (const lamp of cruisePier.lamps) {
+  pier.add(box(.082, .47, .082, 0x4c5758, lamp.x, .404, lamp.y));
+  const lantern = new THREE.Mesh(new THREE.BoxGeometry(.124, .095, .124), lampMaterial);
+  lantern.position.set(lamp.x, .65, lamp.y);
+  pier.add(lantern, box(.147, .033, .148, 0x4c5758, lamp.x, .707, lamp.y));
+}
+// A lower landing brings the boarding edge down to the boat's deck.
+for (const [z, y, width] of [[6.97, .064, 1.18], [7.16, -.057, 1.18], [7.40, -.148, 2.68]])
+  pier.add(box(width, .07, z === 7.40 ? .29 : .19, 0x96775a, 0, y, z));
+for (const side of [-1, 1])
+  pier.add(box(.102, .49, .105, 0x584639, side * 1.23, -.38, 7.43));
+const pierSign = signBoard('유람선 선착장', .95, '#253b43', '#f6edcf', .78);
+pierSign.position.set(-1.41, .39, 5.90);
+pierSign.material[5] = pierSign.material[4];
+pierSign.rotation.y = Math.PI;
+pier.add(pierSign);
+const updateCruise = createRiverCruise(islandVoyage, riverCenter, riverHeight, seaLevel, cruisePier);
 
 const shoreRocks = [
   [.11, 2.54, -.45, .42], [.11, 2.91, .34, .55], [.11, 2.81, .92, .28],

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-const { lerp, smoothstep } = THREE.MathUtils;
+const { euclideanModulo, lerp, smoothstep } = THREE.MathUtils;
 
-export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel) {
+export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pier) {
   const boat = new THREE.Group();
   boat.name = 'hangang-cruise-boat';
   const hullPaint = new THREE.MeshStandardMaterial({ color: 0x246a79, roughness: .55 });
@@ -36,17 +36,54 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel) {
   part(.137, .046, .20, trimPaint, 0, .110, -.67);
   voyage.add(boat);
 
-  const routePoints = [new THREE.Vector3(-37, seaLevel, -1.5)];
+  const faceX = Math.cos(pier.angle), faceZ = Math.sin(pier.angle);
+  const pierPoint = (x, z) => new THREE.Vector3(
+    pier.anchor.x + x * faceX + z * faceZ, 0, pier.anchor.y - x * faceZ + z * faceX
+  );
+  const routePoints = [new THREE.Vector3(-37, 0, -1.5)];
   for (let x = -28; x <= 28; x += 2) {
     // Keep clear of the edge piers to the west and the Olympic Bridge's central tower.
     const lane = .33 + .17 * smoothstep(x, 1.2, 4.6) + .10 * smoothstep(x, 8, 10.3);
     routePoints.push(new THREE.Vector3(x, 0, riverCenter(x) + lane));
   }
-  for (const [x, z] of [[37, 3.8], [36, 19], [26, 30.5], [10, 37], [-12, 37], [-26, 28], [-38, 14]])
-    routePoints.push(new THREE.Vector3(x, seaLevel, z));
+  for (const [x, z] of [[37, 3.8], [36, 19], [26, 30.5]])
+    routePoints.push(new THREE.Vector3(x, 0, z));
+  const berthZ = pier.edgeZ + .72;
+  routePoints.push(pierPoint(11.4, berthZ + 3.65), pierPoint(5.8, berthZ + 1.30), pierPoint(2.8, berthZ + .15));
+  const berthIndex = routePoints.length;
+  routePoints.push(pierPoint(0, berthZ), pierPoint(-2.85, berthZ + .16),
+    pierPoint(-7.6, berthZ + 1.75), pierPoint(-13.8, berthZ + 3.50));
+  for (const [x, z] of [[-26, 28], [-38, 14]])
+    routePoints.push(new THREE.Vector3(x, 0, z));
   const route = new THREE.CatmullRomCurve3(routePoints, true);
-  route.arcLengthDivisions = 300;
-  const length = route.getLength();
+  const samplesPerLeg = 24;
+  route.arcLengthDivisions = routePoints.length * samplesPerLeg;
+  const distances = route.getLengths();
+  const length = distances.at(-1);
+  const berthDistance = distances[berthIndex * samplesPerLeg];
+  const cruiseSpeed = 2.18, approachLength = 6.7, departureLength = 5.8, dwell = 6.8;
+  const approachTime = 2 * approachLength / cruiseSpeed;
+  const departureTime = 2 * departureLength / cruiseSpeed;
+  const launchAt = approachTime + dwell;
+  const cruisingAt = launchAt + departureTime;
+  const lapTime = cruisingAt + (length - approachLength - departureLength) / cruiseSpeed;
+  const approachStart = berthDistance - approachLength;
+  function flightSample(time) {
+    const phase = euclideanModulo(time - 1.9, lapTime);
+    if (phase < approachTime) {
+      const fraction = phase / approachTime;
+      return { distance: approachStart + approachLength * (2 * fraction - fraction ** 2),
+        speed: cruiseSpeed * (1 - fraction), docked: false };
+    }
+    if (phase < launchAt) return { distance: berthDistance, speed: 0, docked: true };
+    if (phase < cruisingAt) {
+      const fraction = (phase - launchAt) / departureTime;
+      return { distance: berthDistance + departureLength * fraction ** 2,
+        speed: cruiseSpeed * fraction, docked: false };
+    }
+    return { distance: berthDistance + departureLength + cruiseSpeed * (phase - cruisingAt),
+      speed: cruiseSpeed, docked: false };
+  }
 
   const pixels = new Uint8Array(32 * 32 * 4);
   for (let i = 0; i < pixels.length / 4; i++) {
@@ -57,18 +94,31 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel) {
   glow.colorSpace = THREE.SRGBColorSpace;
   glow.minFilter = glow.magFilter = THREE.LinearFilter;
   glow.needsUpdate = true;
-  const reflection = new THREE.Mesh(new THREE.PlaneGeometry(2.08, 2.85), new THREE.MeshBasicMaterial({
-    map: glow, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending
-  }));
-  reflection.name = 'cruise-cabin-reflection';
-  reflection.rotation.x = -Math.PI / 2;
-  reflection.renderOrder = 2;
-  voyage.add(reflection);
+  function waterReflection(name, width, depth) {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), new THREE.MeshBasicMaterial({
+      map: glow, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending
+    }));
+    mesh.name = name;
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.renderOrder = 2;
+    voyage.add(mesh);
+    return mesh;
+  }
+  const reflection = waterReflection('cruise-cabin-reflection', 1.36, 2.94);
+  const lampReflections = pier.lamps.map(({ x, y }, i) => {
+    const glow = waterReflection('cruise-pier-reflection', .92, 2.85);
+    const water = pierPoint(x, y + 1.67);
+    glow.position.set(water.x, seaLevel + .018, water.z);
+    glow.rotation.z = pier.angle;
+    return { glow, phase: i * 1.8 };
+  });
 
   const wakeMaterial = new THREE.LineBasicMaterial({
-    color: 0xb7e4e7, vertexColors: true, transparent: true, opacity: .74, depthWrite: false
+    color: 0xb7e4e7, vertexColors: true, transparent: true, opacity: .76, depthWrite: false
   });
-  const wakePositions = new Float32Array(36), wakeColors = new Float32Array(48);
+  const wakeSegments = 8;
+  const wakePositions = new Float32Array(wakeSegments * 4 * 3);
+  const wakeColors = new Float32Array(wakeSegments * 4 * 4);
   const wakeGeometry = new THREE.BufferGeometry();
   wakeGeometry.setAttribute('position', new THREE.BufferAttribute(wakePositions, 3).setUsage(THREE.DynamicDrawUsage));
   wakeGeometry.setAttribute('color', new THREE.BufferAttribute(wakeColors, 4).setUsage(THREE.DynamicDrawUsage));
@@ -80,7 +130,7 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel) {
 
   const position = new THREE.Vector3(), forward = new THREE.Vector3(), wakePoint = new THREE.Vector3();
   const wakeTangent = new THREE.Vector3();
-  const at = distance => THREE.MathUtils.euclideanModulo(distance, length) / length;
+  const at = distance => euclideanModulo(distance, length) / length;
 
   function waterHeight(x, z, lift) {
     if (Math.abs(x) >= 29) return seaLevel;
@@ -91,37 +141,55 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel) {
   }
 
   return function updateCruise(time, nightPower, steady, islandLift) {
-    const distance = 34.5 + (steady ? 0 : time * 2.18);
+    const { distance, speed, docked } = steady
+      ? { distance: berthDistance, speed: 0, docked: true } : flightSample(time);
     const t = at(distance);
     route.getPointAt(t, position);
     route.getTangentAt(t, forward);
     const water = waterHeight(position.x, position.z, islandLift);
-    boat.position.set(position.x, water + (steady ? 0 : Math.sin(time * 2.4) * .008), position.z);
+    const moving = speed / cruiseSpeed;
+    const bob = docked ? .005 : .008;
+    boat.position.set(position.x, water + (steady ? 0 : Math.sin(time * 2.4) * bob), position.z);
     boat.rotation.y = Math.atan2(forward.x, forward.z);
-    boat.rotation.z = steady ? 0 : Math.sin(time * 2.0) * .022;
+    boat.rotation.z = steady ? 0 : Math.sin(time * 2) * (.008 + .014 * moving);
 
     cabinPaint.emissiveIntensity = nightPower * 1.12;
     reflection.visible = nightPower > .01;
     if (reflection.visible) {
-      reflection.position.set(position.x, water + .019, position.z);
-      reflection.rotation.z = boat.rotation.y;
-      reflection.material.opacity = nightPower * (steady ? .37 : .36 + Math.sin(time * 6) * .035);
+      const waterOffset = docked ? .32 : 0;
+      reflection.position.set(position.x + faceZ * waterOffset, water + .019, position.z + faceX * waterOffset);
+      reflection.rotation.z = -boat.rotation.y;
+      reflection.material.opacity = nightPower * (steady ? .43 : .40 + Math.sin(time * 6) * .046);
+    }
+    for (const { glow, phase } of lampReflections) {
+      glow.visible = nightPower > .01;
+      glow.material.opacity = nightPower * (steady ? .37 : .37 + Math.sin(time * 4.1 + phase) * .062);
+      glow.scale.x = steady ? 1 : 1 + Math.sin(time * 3.2 + phase) * .12;
     }
 
+    wake.visible = !steady;
+    if (steady) return;
     let vertex = 0;
     for (const side of [-1, 1]) {
-      for (let lane = 0; lane < 3; lane++) {
+      for (let line = 0; line < wakeSegments; line++) {
         for (let edge = 0; edge < 2; edge++) {
-          const trail = .80 + lane * .68 + edge * .56;
-          const s = at(distance - trail);
+          const age = .31 + (line + edge) * .21;
+          const previous = flightSample(time - age);
+          const priorMotion = previous.speed / cruiseSpeed;
+          const s = at(previous.distance - .34);
           route.getPointAt(s, wakePoint);
           route.getTangentAt(s, wakeTangent);
-          wakePoint.x += wakeTangent.z * side * trail * .29;
-          wakePoint.z -= wakeTangent.x * side * trail * .29;
+          const flare = .16 + age * .45 * priorMotion;
+          wakePoint.x += wakeTangent.z * side * flare;
+          wakePoint.z -= wakeTangent.x * side * flare;
           wakePoint.y = waterHeight(wakePoint.x, wakePoint.z, islandLift) + .021;
-          wakePositions.set([wakePoint.x, wakePoint.y, wakePoint.z], 3 * vertex);
-          const shimmer = steady ? 1 : .83 + Math.sin(time * 4.4 + side * .6 + lane * .85) * .16;
-          wakeColors.set([1, 1, 1, (.61 - trail * .17) * shimmer], 4 * vertex);
+          wakePositions[3 * vertex] = wakePoint.x;
+          wakePositions[3 * vertex + 1] = wakePoint.y;
+          wakePositions[3 * vertex + 2] = wakePoint.z;
+          const shimmer = .83 + Math.sin(time * 4.4 + side * .6 + age * 4) * .16;
+          const fade = (1 - smoothstep(age, .35, 1.99)) * priorMotion * (.37 + .63 * moving) * shimmer;
+          wakeColors[4 * vertex] = wakeColors[4 * vertex + 1] = wakeColors[4 * vertex + 2] = 1;
+          wakeColors[4 * vertex + 3] = fade;
           vertex++;
         }
       }
