@@ -38981,9 +38981,15 @@
    "name": "이동석",
    "relatedSourceIds": [],
    "photo": {
-    "url": "https://www.chungju.go.kr/site/mayor_2026/img/profileTop_bg.png",
+    "url": "https://image.inews24.com/v1/84e392b35d2b59.jpg",
     "sourceId": "local-chungbuk-02-portrait-source",
-    "credit": "충주시청",
+    "credit": "아이뉴스24 · 충주시 제공",
+    "crop": [
+     4,
+     26,
+     28,
+     37
+    ],
     "rights": "출처 표시 · 언론/기관 제공 사진"
    },
    "profileUrl": "https://www.chungju.go.kr/mayor/contents.do?key=4052",
@@ -61735,9 +61741,9 @@
   {
    "id": "local-chungbuk-02-portrait-source",
    "title": "충주시장 이동석 사진 원본",
-   "url": "https://www.chungju.go.kr/mayor/contents.do?key=4052",
-   "kind": "official",
-   "datedOn": "2026-12-18"
+   "url": "https://www.inews24.com/view/2013141",
+   "kind": "article",
+   "datedOn": "2026-10-08"
   },
   {
    "id": "local-chungbuk-03-portrait-source",

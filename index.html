@@ -145,6 +145,7 @@
   .person:hover, .person:focus-visible { border-color: #075f52; outline: none; }
   .person .ph { position:relative; display:block; width:64px; height:80px; overflow:hidden; border-radius:8px; flex:none; }
   .detail a.ph { cursor: zoom-in; }
+  .detail .ph[hidden] { display:none; }
   .detail .ph { position:relative; display:block; width:140px; height:175px; overflow:hidden; border-radius:12px; flex:none; }
   .person img { width: 64px; height: 80px; object-fit: cover; object-position: center 20%; border-radius: 8px; background: #e3f2ec; }
   .person b { font-size: 14px; }
@@ -159,7 +160,8 @@
   .map-zoom-bar { display: flex; gap: 6px; justify-content: flex-end; margin: 4px 0; }
   .map-zoom-bar button { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid #9fc6ba;
     background: #fff; font-size: 18px; font-weight: 800; color: #075f52; cursor: pointer; }
-  .legend { display: flex; gap: 14px; justify-content: center; font-size: 12.5px; color: #4d6266; margin: 8px 0 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 12.5px; color: #4d6266; margin: 8px 0 2px; }
+  .legend span { white-space: nowrap; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .tile { border: 1.5px solid rgba(159,198,186,.9); background: rgba(227,242,236,.85); border-radius: 14px; padding: 12px 4px;
     text-align: center; cursor: pointer; font: inherit; color: #132e36; }
@@ -819,6 +821,9 @@ const texGlass = canvasTexture((x, w, h) => {
 }, 96, 128, 1, 1);
 const windowGlass = [.32, .96, 1.24].map(power =>
   enableNightLight(new THREE.MeshStandardMaterial({ map: texGlass, roughness: .18, metalness: .3 }), power));
+// 창틀 없이 돌기둥 사이로 물러난 유리. 밤에는 칸마다 밝기가 다르다.
+const deepGlass = [0, .42, .8].map(power =>
+  enableNightLight(new THREE.MeshStandardMaterial({ color: 0x34444e, roughness: .22, metalness: .35 }), power));
 function glassWindow(group, cols, rows, width, y0, dy, z, w = .26, h = .42, rotation = 0, x0 = 0) {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const win = new THREE.Mesh(new THREE.BoxGeometry(w, h, .05),
@@ -1192,8 +1197,9 @@ function supremeCourt() {
   // 직사각형 현관과 앞마당의 원형 조경 및 조형물.
   group.add(box(1.52, .36, .33, trim, 0, 1.12, .69));
   for (const x of [-.69, .69]) group.add(box(.16, .82, .33, trim, x, .57, .69));
-  addGlassEntrance(group, { z: .671, bottom: .265, width: 1.16, height: .69 });
   group.add(box(1.44, .105, .24, trim, 0, .2125, .79));
+  group.userData.shell = group.children.slice(1);   // 바닥판은 남긴다
+  addGlassEntrance(group, { z: .671, bottom: .265, width: 1.16, height: .69 });
   finishEntranceSteps(group, { z: .96, width: 1.42, steps: 2, rise: .0525, base: .16, spacing: .18, stone: trim });
   const planting = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .13, 32), mat(0x58795a));
   planting.scale.z = .72;
@@ -1255,15 +1261,16 @@ function constitutionalCourt() {
   }
 
   // 세 칸으로 나뉜 현관 아래의 얇은 차양과 낮은 별관.
-  addGlassEntrance(group, { x: .19, z: .839, bottom: .254, width: 1.61, height: .50, panels: 3 });
   group.add(box(1.9, .094, .38, trim, .19, .207, 1.01));
-  finishEntranceSteps(group, { x: .19, z: 1.26, width: 1.85, steps: 2, rise: .047, base: .16, spacing: .20, stone });
   for (const x of [-.59, -.07, .45, .97]) group.add(box(.15, .56, .23, stone, x, .44, .70));
   group.add(box(1.9, .11, .78, stone, .19, .76, .95));
   group.add(box(1.10, 1.13, 1.86, 0xc1a897, -2.47, .725, 1.30));
   facade(1.68, .82, 7, 2, -1.913, .73, 1.30, Math.PI / 2);
   facade(.94, .82, 4, 2, -2.47, .73, 2.237);
   group.add(box(1.14, .11, 1.91, trim, -2.47, 1.29, 1.30));
+  group.userData.shell = group.children.slice(1);   // 바닥판은 남긴다
+  addGlassEntrance(group, { x: .19, z: .839, bottom: .254, width: 1.61, height: .50, panels: 3 });
+  finishEntranceSteps(group, { x: .19, z: 1.26, width: 1.85, steps: 2, rise: .047, base: .16, spacing: .20, stone });
   group.add(box(1.65, .020, .27, 0x83aea9, .19, .265, 1.005));
   addFlagpole(group, { x: -1.17, y: .16, z: 2.23, height: 1.96, width: .76, flags: [buildingFlags.korea] });
   addFlagpole(group, { x: 1.36, y: .16, z: 2.23, height: 1.87, width: .72, flags: [buildingFlags.constitution] });
@@ -1457,8 +1464,6 @@ function policeHQ() {
   g.add(box(5.62, .52, 2.16, dark, 0, 4.48, -.35));
   facadePlane(g, 5.62, .52, topBand, 0, 4.48, .738);
   facadePlane(g, 5.62, .52, topBand, 0, 4.48, -1.438, Math.PI);
-  const policeEmblem = new Image();
-  addPoliceSigns(g, policeEmblem);
   g.add(box(5.8, .1, 2.3, 0x8b9296, 0, 4.78, -.35));              // 평지붕 파라펫
   // 옥상 통신 안테나 2기
   for (const ax of [-1.9, 1.9]) {
@@ -1470,11 +1475,14 @@ function policeHQ() {
     dish.position.set(ax + .14, 5.45, -.5); dish.rotation.y = .7; g.add(dish);
   }
   // 정면 녹색 유리 현관 캐노피와 입구
-  addGlassEntrance(g, { z: .77, bottom: .18, width: 2.38, height: .59, panels: 4 });
   g.add(box(2.5, .18, .54, 0xb9bbb3, 0, .09, 1.01));
   const canopy = box(2.9, .07, .85, 0x2e7d74, 0, .86, 1.02);
   canopy.rotation.x = .1; g.add(canopy);
   for (const sx of [-1.3, 1.3]) g.add(box(.06, .82, .06, silver, sx, .45, 1.36));
+  g.userData.shell = g.children.slice(1);   // 바닥판은 남긴다
+  const policeEmblem = new Image();
+  addPoliceSigns(g, policeEmblem);
+  addGlassEntrance(g, { z: .77, bottom: .18, width: 2.38, height: .59, panels: 4 });
   finishEntranceSteps(g, { z: 1.32, width: 2.50, steps: 2, rise: .09, spacing: .17 });
   hedge(g, 3.2, -2.5, 1.85); hedge(g, 3.2, 2.5, 1.85);
   // The Taegeukgi is centered between the two police flags at the entrance.
@@ -1569,16 +1577,17 @@ function prosecutionHQ() {
   g.add(box(5.86, .14, 2.36, trim, 0, 4.58, -.45));               // 평지붕 파라펫
   g.add(box(2.4, .32, 1.3, granite, -.6, 4.8, -.7));              // 옥상 설비동(뒤로 물러남)
   // 1층 기둥 현관(뒤로 물러난 유리 입구 + 차양 슬래브)
-  addGlassEntrance(g, { z: .715, bottom: .18, width: 3.20, height: .76, panels: 6 });
   g.add(box(3.16, .18, .45, trim, 0, .09, .93));
   for (let i = 0; i < 6; i++)
     g.add(box(.17, .95, .17, trim, -1.65 + i * .66, .64, .92));
   g.add(box(3.9, .13, .75, trim, 0, 1.18, .82));
-  finishEntranceSteps(g, { z: 1.22, width: 3.05, steps: 2, rise: .09, spacing: .17, stone: trim });
   // 낮은 별관(지상 4층, 뒤쪽 오른쪽)
   g.add(box(2.2, 1.25, 1.7, granite, 2.15, .79, -1.85));
   facadePlane(g, 2.2, 1.25, sideGrid, 2.15, .79, -.99, 0, sideLights);
   g.add(box(2.32, .1, 1.82, trim, 2.15, 1.46, -1.85));
+  g.userData.shell = g.children.slice(1);   // 바닥판은 남긴다
+  addGlassEntrance(g, { z: .715, bottom: .18, width: 3.20, height: .76, panels: 6 });
+  finishEntranceSteps(g, { z: 1.22, width: 3.05, steps: 2, rise: .09, spacing: .17, stone: trim });
   // 앞마당 잔디·조형물·표지석
   const lawn = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.4, .1, 36), mat(0x5d8a52));
   lawn.scale.z = .61; lawn.position.set(.72, .2, 2.03); g.add(lawn);
@@ -1645,6 +1654,7 @@ function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 
     group.add(box(.12, .14, .08, trim, -3.45 + i * .3, 3.0, 1.47));
   group.add(box(1.1, .8, .2, 0x3c4247, 0, .95, 1.36));       // 중앙 현관
   stairs(group, 2.2, 3, 2.35, trim);
+  group.userData.shell = [...group.children];
   const sign = canvasTexture((x, w, h) => {                  // 옥상 구호판 + 국기
     x.fillStyle = '#e8e6df'; x.fillRect(0, 0, w, h);
     x.fillStyle = '#c8102e'; x.font = `900 ${h * .4}px sans-serif`;
@@ -2561,8 +2571,8 @@ function loadBuildingModel(group, building, file, fixtureY) {
   ).then(({ scene: model }) => {
     // 창과 단청 띠는 기존 재질을 써서 야간 조명이 그대로 켜진다.
     const shared = { glass0: windowGlass[0], glass1: windowGlass[1], glass2: windowGlass[2],
-      frieze: eaveFrieze, lamp: lampMaterial };
-    const shadowCasters = new Set(['tile', 'ridge', 'cap', 'stone', 'trim', 'dome']);
+      pane0: deepGlass[0], pane1: deepGlass[1], pane2: deepGlass[2], frieze: eaveFrieze, lamp: lampMaterial };
+    const shadowCasters = new Set(['tile', 'ridge', 'cap', 'stone', 'trim', 'dome', 'body', 'pier', 'end', 'eave', 'annex']);
     model.traverse(o => {
       if (!o.isMesh) return;
       o.castShadow = shadowCasters.has(o.material.name); o.receiveShadow = true;
@@ -2591,9 +2601,8 @@ for (const b of BUILDINGS) {
   plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; islandStage.add(plaza, g);
   b.group = g;
   if (entranceFixtures[b.id]) addEntranceLight(g, entranceFixtures[b.id]);
-  if (b.id === 'assembly') loadBuildingModel(g, b, 'assembly.glb');
-  if (b.id === 'bluehouse') loadBuildingModel(g, b, 'bluehouse.glb');
-  if (b.id === 'whitehouse') loadBuildingModel(g, b, 'whitehouse.glb', 1.855);
+  // 북한 건물은 크기를 줄인 안쪽 그룹에 외피가 있다.
+  loadBuildingModel(g.userData.shell ? g : g.children[0], b, `${b.id}.glb`, b.id === 'whitehouse' ? 1.855 : undefined);
   const hitArea = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 5.5, 12),
     new THREE.MeshBasicMaterial({ visible: false }));
   hitArea.position.set(b.x, 2.4, b.z); hitArea.userData.building = b;
@@ -4258,10 +4267,16 @@ function portraitStyle(photo) {
 function personCard(p, sub, role = null) {
   const roleIndex = role ? p.roles.indexOf(role) : -1;
   return `<button class="person" data-person="${esc(p.id)}" data-role-index="${roleIndex}">
-    ${p.photo?.imageUrl ? `<span class="ph"><img src="${esc(p.photo.imageUrl)}" alt=""${portraitStyle(p.photo)}></span>` : '<img alt="">'}
+    ${p.photo?.imageUrl ? `<span class="ph"><img src="${esc(p.photo.imageUrl)}" alt="" loading="lazy"${portraitStyle(p.photo)}></span>` : '<img alt="">'}
     <b>${esc(p.name)}</b><span>${esc(sub)}</span></button>`;
 }
 panel.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePanel(); });
+// 못 불러온 사진은 깨진 그림 대신 빈 칸으로 두고, 상세 화면에서는 틀까지 숨긴다.
+panel.addEventListener('error', e => {
+  if (e.target.tagName !== 'IMG') return;
+  const link = e.target.closest('a.ph');
+  if (link) link.hidden = true; else e.target.removeAttribute('src');
+}, true);
 function bindPeople(scope) {
   scope.querySelectorAll('[data-person]').forEach(el =>
     el.addEventListener('click', () => showPerson(el.dataset.person, Number(el.dataset.roleIndex))));

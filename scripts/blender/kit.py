@@ -121,6 +121,51 @@ class Wall:
         add('glass%d' % (Wall.count * 7 % 3), p, [(0, 1, 2, 3)], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
 
 
+    def pane(self, w, h, u, v, n):
+        """창틀 그림이 없는 어두운 유리. 밤에는 칸마다 밝기가 다르다."""
+        Wall.count += 1
+        p = [self.at(u + a * w / 2, v + b * h / 2, n) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        add('pane%d' % ((Wall.count * 2654435761 >> 13) % 5 % 3), p, [(0, 1, 2, 3)])
+
+    def grid(self, w, y0, y1, cols, rows, pier, band, depth=.045, u=0, name='pier', spandrel=None, sink=0):
+        """돌 살 사이로 유리가 물러난 창 격자. pier·band는 세로·가로 살의 폭."""
+        dx, dy = (w - pier) / cols, (y1 - y0 - band) / rows
+        for c in range(cols):
+            for r in range(rows):
+                self.pane(dx - pier, dy - band, u - w / 2 + pier / 2 + dx * (c + .5), y0 + band / 2 + dy * (r + .5), .004)
+        for c in range(cols + 1):
+            self.block(name, pier, y1 - y0, depth, u - w / 2 + pier / 2 + dx * c, (y0 + y1) / 2, depth / 2)
+        for r in range(rows + 1):
+            d = depth - sink
+            self.block(spandrel or name, w, band, d, u, y0 + band / 2 + dy * r, d / 2)
+
+
+class Block:
+    """네 벽을 가진 상자. angle만큼 돌려 놓을 수 있다."""
+
+    def __init__(self, name, w, y0, y1, d, x, z, angle=0):
+        self.w, self.d = w, d
+        self.mid = Wall(x, 0, z, angle)
+        if name:
+            self.mid.block(name, w, y1 - y0, d, 0, (y0 + y1) / 2, 0)
+        side = lambda u, n, turn: Wall(*self.mid.at(u, 0, n), angle + turn)
+        self.front, self.back = side(0, d / 2, 0), side(0, -d / 2, math.pi)
+        self.right, self.left = side(w / 2, 0, math.pi / 2), side(-w / 2, 0, -math.pi / 2)
+        self.walls = ((self.front, w), (self.right, d), (self.back, w), (self.left, d))
+
+
+def lathe(name, rings, x, z, seg=24, smooth=True):
+    """(반지름, 높이) 목록을 돌려 만든 면."""
+    p = [(x + r * math.sin(i / seg * math.tau), y, z + r * math.cos(i / seg * math.tau)) for r, y in rings for i in range(seg)]
+    f = [(seg * j + i, seg * j + (i + 1) % seg, seg * j + seg + (i + 1) % seg, seg * j + seg + i)
+         for j in range(len(rings) - 1) for i in range(seg)]
+    add(name, p, f, smooth=smooth, core=(x, (rings[0][1] + rings[-1][1]) / 2 - .001, z))
+
+
+def shrub(name, r, x, y, z):
+    lathe(name, [(r * math.cos(t), y + r * .8 * math.sin(t)) for t in (-.9, -.3, .3, .9, 1.5)], x, z, 8)
+
+
 def linear(hexa):
     c = [int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     return [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c] + [1]
@@ -161,7 +206,7 @@ def export(filename, smooth_shade=(), no_shade=()):
     if scene.world is None:
         scene.world = bpy.data.worlds.new('World')
     scene.world.light_settings.distance = .55
-    baked = [o for o in objects if not o.name.startswith(('glass', 'frieze', 'dark', 'lamp')) and o.name not in no_shade]
+    baked = [o for o in objects if not o.name.startswith(('glass', 'frieze', 'dark', 'lamp', 'pane')) and o.name not in no_shade]
     for o in baked:
         layer = o.data.color_attributes.new('ao', 'BYTE_COLOR', 'POINT' if o.name in smooth_shade else 'CORNER')
         o.data.color_attributes.active_color = layer
