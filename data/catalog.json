@@ -6608,7 +6608,7 @@
    "organizationId": "interior",
    "title": "장관 비서실장",
    "parentId": "interior-minister",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-22",
    "structureFrom": "2026-12-13",
    "structureSourceIds": [
     "interior-minister-secretariat-roster"
@@ -22758,6 +22758,15 @@
    ]
   },
   {
+   "id": "kim-dong-hyun-interior-chief",
+   "name": "김동현",
+   "profileUrl": "https://www.mois.go.kr/frt/a07/searchStaff.do?mgrDetailFlag=N&orgnzt_id=1741001&selectedTeamId=1741001",
+   "relatedSourceIds": [
+    "interior-minister-chief-of-staff-notice-2026-12-15",
+    "interior-minister-secretariat-roster-2026-12-22"
+   ]
+  },
+  {
    "id": "lee-jong-seok-nis",
    "name": "이종석",
    "profileUrl": "https://nis.go.kr/ID/1_1.do",
@@ -23492,6 +23501,19 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://img1.newsis.com/2018/09/28/NISI20180928_0014504050_web.jpg",
+    "sourceId": "kr-person-15-photo-source",
+    "credit": "뉴시스 · 전신 기자",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     4,
+     51,
+     12,
+     13
+    ],
+    "capturedOn": "2018-09-28"
    }
   },
   {
@@ -24093,6 +24115,19 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://image.ajunews.com/content/image/2023/03/21/20230321152419384506.jpg",
+    "sourceId": "kr-person-33-photo-source",
+    "credit": "아주경제 · 유대길 기자",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     8,
+     27,
+     45,
+     50
+    ],
+    "capturedOn": "2023-03-21"
    }
   },
   {
@@ -24284,6 +24319,19 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://cdn.100ssd.co.kr/news/photo/202301/94875_74918_190.jpg",
+    "sourceId": "kr-person-38-photo-source",
+    "credit": "백세시대 · 조종도 기자",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     3,
+     31,
+     35,
+     34
+    ],
+    "capturedOn": "2023-01-10"
    }
   },
   {
@@ -24310,7 +24358,19 @@
    "name": "김용련",
    "relatedSourceIds": [
     "president-secretariat-roster"
-   ]
+   ],
+   "photo": {
+    "url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2025/0925/IE003527632_STD.jpg",
+    "sourceId": "kr-person-40-photo-source",
+    "credit": "오마이뉴스 · 연합뉴스",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     2,
+     42,
+     18,
+     14
+    ]
+   }
   },
   {
    "id": "kr-person-41",
@@ -24340,6 +24400,18 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://cdn.womennews.co.kr/news/photo/202612/285302_459078_25.jpg",
+    "sourceId": "kr-person-41-photo-source",
+    "credit": "여성신문 · 손상민 기자",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     2,
+     30,
+     30,
+     32
+    ]
    }
   },
   {
@@ -26755,6 +26827,18 @@
      }
     ],
     "source": "wikipedia-ko"
+   },
+   "photo": {
+    "url": "https://cdn.spnews.co.kr/news/photo/202508/98641_99053_5829.png",
+    "sourceId": "jeong-dae-jin-photo-source",
+    "credit": "SPN 서울평양뉴스 · 뉴스1",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     1,
+     39,
+     22,
+     17
+    ]
    }
   },
   {
@@ -42695,7 +42779,20 @@
    "name": "김규하",
    "relatedSourceIds": [
     "auto-jcs-chair-2026-12-21"
-   ]
+   ],
+   "photo": {
+    "url": "https://menu.sidae.com/cdn-cgi/image/fit=cover,f=auto,g=face,width=1200,height=821,dpr=1,quality=90/moneyweek/thumb/2026/12/17/05/2026121715513546040_1.jpg",
+    "sourceId": "auto-jcs-chair-holder-photo-source",
+    "credit": "시대 · 뉴시스",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     3,
+     26,
+     45,
+     42
+    ],
+    "capturedOn": "2026-12-17"
+   }
   }
  ],
  "terms": [
@@ -44879,12 +44976,28 @@
    "officeId": "interior-minister-chief-of-staff",
    "personId": "seong-hyeon-mo",
    "firstVerifiedOn": "2026-12-13",
-   "endsOn": null,
+   "endsOn": "2026-12-14",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "interior-minister-secretariat-roster"
    ],
-   "verificationSourceIds": []
+   "verificationSourceIds": [
+    "interior-minister-chief-of-staff-notice-2026-12-15"
+   ],
+   "endsOnEstimated": true
+  },
+  {
+   "officeId": "interior-minister-chief-of-staff",
+   "personId": "kim-dong-hyun-interior-chief",
+   "firstVerifiedOn": "2026-12-15",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-22",
+   "sourceIds": [
+    "interior-minister-chief-of-staff-notice-2026-12-15"
+   ],
+   "verificationSourceIds": [
+    "interior-minister-secretariat-roster-2026-12-22"
+   ]
   },
   {
    "officeId": "nis-director",
@@ -62416,6 +62529,62 @@
    "title": "김규하 임명 확정 보도 (자동 반영)",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE16aGQ5bnNxNi1GNUlfUjJIZkMtZzd2ckZUUHJQRE1pUVk1anBZLVZFRVhzLUdMZUJOQU9CNERlemxwYy1BSnVxMUEzSFE0SUhORDBDY3NldEU2WlBOVlRWZkQ5aUNJM2c?oc=5",
    "datedOn": "2026-12-21"
+  },
+  {
+   "id": "auto-jcs-chair-holder-photo-source",
+   "title": "김규하 합동참모의장 사진 출처 (시대 · 뉴시스)",
+   "url": "https://www.sidae.com/article/2026121715513546040",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "kr-person-15-photo-source",
+   "title": "이정도 관리비서관 사진 출처 (뉴시스 · 전신 기자)",
+   "url": "https://www.newsis.com/view/NISX20180928_0000429228",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "kr-person-40-photo-source",
+   "title": "김용련 교육비서관 사진 출처 (오마이뉴스 · 연합뉴스)",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003168703",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "jeong-dae-jin-photo-source",
+   "title": "정대진 통일정책비서관 사진 출처 (SPN 서울평양뉴스 · 뉴스1)",
+   "url": "https://www.spnews.co.kr/news/articleView.html?idxno=98641",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "kr-person-33-photo-source",
+   "title": "이동진 성장경제비서관 사진 출처 (아주경제 · 유대길 기자)",
+   "url": "https://www.ajunews.com/view/20230321115845383",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "kr-person-41-photo-source",
+   "title": "이경숙 성평등가족비서관 사진 출처 (여성신문 · 손상민 기자)",
+   "url": "https://www.womennews.co.kr/news/articleView.html?idxno=285302",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "kr-person-38-photo-source",
+   "title": "최영준 보건복지비서관 사진 출처 (백세시대 · 조종도 기자)",
+   "url": "https://www.100ssd.co.kr/news/articleView.html?idxno=94875",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "interior-minister-chief-of-staff-notice-2026-12-15",
+   "kind": "article",
+   "title": "전자신문 · [인사] 행정안전부",
+   "url": "https://www.etnews.com/20261215000197",
+   "datedOn": "2026-12-15"
+  },
+  {
+   "id": "interior-minister-secretariat-roster-2026-12-22",
+   "kind": "official",
+   "title": "행정안전부 · 장관 비서실 업무검색 (김동현 확인)",
+   "url": "https://www.mois.go.kr/frt/a07/searchStaff.do?mgrDetailFlag=N&orgnzt_id=1741001&selectedTeamId=1741001",
+   "datedOn": "2026-12-22"
   }
  ]
 }
