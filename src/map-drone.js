@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadFigure, wearFigure } from './figures.js?v=blender-props';
 
 const { clamp, damp, euclideanModulo, smoothstep } = THREE.MathUtils;
 const patrolX = 21, patrolZ = 12.5, patrolCenterZ = 1.4;
@@ -48,6 +49,16 @@ function makeDroneModel() {
       rotors.push(rotor);
     }
   }
+  loadFigure('aircraft.glb').then(joints => {
+    model.remove(...model.children.filter(child => child.isMesh && child.material.visible));
+    wearFigure(model, joints.get('drone'), { 'front-light': lights[0], 'rear-light': lights[1] });
+    const spin = new THREE.MeshBasicMaterial({ color: 0x5d7480, transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide });
+    const blade = new THREE.MeshStandardMaterial({ color: 0x20313b, roughness: .5 });
+    for (const rotor of rotors) {
+      rotor.clear();
+      wearFigure(rotor, joints.get('rotor'), { blade, blur: spin });
+    }
+  }).catch(error => console.warn('드론 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
   return { model, rotors };
 }
 

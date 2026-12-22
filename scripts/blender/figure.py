@@ -70,7 +70,11 @@ def sculpt(joint, look, field, lo, hi, voxel, color, tris=None, relief=None):
     grid = openvdb.FloatGrid(voxel * 3)
     grid.copyFromArray(np.clip(values, -voxel * 3, voxel * 3))
     v, quads = grid.convertToQuads()
-    obj = _object(joint, look, v * voxel + lo, quads)
+    return soften(_object(joint, look, v * voxel + lo, quads), color, tris, relief)
+
+
+def soften(obj, color, tris=None, relief=None):
+    """겉면을 새기고(relief), 면을 줄이고(tris), 꼭짓점 색을 칠한다."""
     mesh = obj.data
     if relief:
         p, n = read(mesh, 'co'), read(mesh, 'normal')
@@ -227,8 +231,9 @@ def ball(joint, look, color, at, r, rings=10, n=16, **kw):
     return hard(joint, look, color, v, f, sharp=60, **kw)
 
 
-def export(filename, reach=.5, dark=.45, samples=32):
-    """구석 그늘을 색에 굽고, 관절·재질별로 합쳐 내보낸다."""
+def export(filename, reach=.5, dark=.45, samples=32, apart=False):
+    """구석 그늘을 색에 굽고, 관절·재질별로 합쳐 내보낸다.
+    apart는 서로 다른 관절이 한자리에 겹쳐 있을 때 남의 그늘을 받지 않게 한다."""
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
@@ -252,6 +257,8 @@ def export(filename, reach=.5, dark=.45, samples=32):
         base = mesh.color_attributes['Color']
         count = len(base.data) * 4
         c = np.empty(count, 'f'); base.data.foreach_get('color', c); c = c.reshape(-1, 4)
+        for other, *_, o in joined if apart else ():
+            o.hide_render = other != joint
         if not LOOKS[look][2]:
             layer = mesh.color_attributes.new('ao', 'FLOAT_COLOR', 'POINT' if point else 'CORNER')
             mesh.color_attributes.active_color = layer

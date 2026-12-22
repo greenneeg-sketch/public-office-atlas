@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadFigure, wearFigure } from './figures.js?v=blender-props';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const ROOF_Y = 2.38;
@@ -305,11 +306,47 @@ function fighter(stage, visitor) {
   return { root, legs, arms, sword: makeBlade(root, visitor ? 0x9af83f : 0x34aafa) };
 }
 
+// 코드로 만든 인물의 관절은 그대로 두고 겉모습만 블렌더 모델로 바꾼다.
+function dressFighter({ root, legs, arms, sword }, joints, visitor) {
+  const parts = name => joints.get(`${visitor ? 'grey' : 'suit'}-${name}`);
+  const joined = new Set([...legs, sword.group, ...arms.flatMap(arm => [arm.joint, arm.upper, arm.lower, arm.hand])]);
+  root.remove(...root.children.filter(child => !joined.has(child)));
+  wearFigure(root, parts('body'));
+  const head = new THREE.Group();
+  head.position.y = visitor ? 1.39 : 1.322;
+  head.rotation.y = visitor ? -.34 : .34;
+  head.scale.setScalar(visitor ? 1 : 1.85);
+  root.add(head);
+  wearFigure(head, parts('head'));
+  for (const leg of legs) {
+    leg.clear();
+    wearFigure(leg, parts('leg'));
+  }
+  for (const arm of arms) {
+    for (const [limb, name] of [[arm.joint, 'elbow'], [arm.upper, 'upper'], [arm.lower, 'lower']]) {
+      const cover = new THREE.Group();
+      cover.position.copy(limb.position);
+      cover.quaternion.copy(limb.quaternion);
+      if (name !== 'elbow') cover.scale.copy(limb.scale);
+      wearFigure(cover, parts(name));
+      root.remove(limb);
+      root.add(cover);
+      arm[{ elbow: 'joint' }[name] ?? name] = cover;
+    }
+    arm.cuff = null;
+    arm.hand.clear();
+    wearFigure(arm.hand, parts(arm.side === 1 ? 'fist' : 'palm'));
+  }
+}
+
 export function createRooftopDuel(building) {
   const stage = new THREE.Group();
   stage.visible = false;
   building.add(stage);
   const actors = [fighter(stage, false), fighter(stage, true)];
+  loadFigure('duel.glb')
+    .then(joints => actors.forEach((actor, index) => dressFighter(actor, joints, index === 1)))
+    .catch(error => console.warn('옥상 대결 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
   const burst = new THREE.Group();
   stage.add(burst);
   const sparkArray = new Float32Array(18 * 6);
@@ -376,9 +413,9 @@ export function createRooftopDuel(building) {
         if (armed) {
           hand.y += guard * .095;
           direction.subVectors(localTarget, hand).normalize();
-          direction.lerp(UP, (1 - pulse * combat) * .63).normalize();
-          // Both blades meet at the same stage point on each beat.
-          const contact = localTarget.clone().addScaledVector(direction, -BLADE_LENGTH);
+          direction.lerp(UP, .30 + (1 - pulse * combat) * .33).normalize();
+          // Both blades cross at the same stage point on each beat, with the grip in front of the chest.
+          const contact = localTarget.clone().addScaledVector(direction, -BLADE_LENGTH * .60);
           hand.lerp(contact, pulse * combat);
           actor.sword.group.position.copy(hand);
           actor.sword.group.quaternion.setFromUnitVectors(UP, direction);

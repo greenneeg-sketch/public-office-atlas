@@ -14,8 +14,8 @@ const estuaryCut = `float estuaryGap(vec2 p) {
   return smoothstep(22.0, 25.0, abs(p.x)) * (1.0 - smoothstep(2.36, 3.0, abs(p.y - center)));
 }`;
 
-function shoreMaterial(color) {
-  const material = new THREE.MeshStandardMaterial({ color, roughness: .95 });
+function shoreMaterial(options) {
+  const material = new THREE.MeshStandardMaterial({ roughness: .95, ...options });
   material.onBeforeCompile = shader => {
     shader.vertexShader = 'varying vec2 shorePoint;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\nshorePoint = position.xz;');
@@ -52,10 +52,20 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.receiveShadow = true;
     parent.add(mesh);
+    return mesh;
   }
 
-  band(1, 1.036, -.02, -.16, shoreMaterial(0xcbb994));
-  band(1.036, 1.055, -.16, seaLevel - .04, shoreMaterial(0x8c816a));
+  // 해안 모델이 오지 않을 때만 쓰는 옛 모래띠
+  const buildShoreShell = () => [
+    band(1, 1.036, -.02, -.16, shoreMaterial({ color: 0xcbb994 })),
+    band(1.036, 1.055, -.16, seaLevel - .04, shoreMaterial({ color: 0x8c816a }))
+  ];
+  function dressShore({ geometry }) {
+    const mesh = new THREE.Mesh(geometry, shoreMaterial({ vertexColors: true }));
+    mesh.name = 'island-shore';
+    mesh.receiveShadow = true;
+    scene.add(mesh);
+  }
 
   const clock = { value: 0 };
   const foam = new THREE.ShaderMaterial({
@@ -81,7 +91,7 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
       }`
   });
   band(1.047, 1.126, seaLevel + .014, seaLevel + .014, foam, waterline);
-  return { clock, foamTint: foam.uniforms.tint.value };
+  return { clock, foamTint: foam.uniforms.tint.value, buildShoreShell, dressShore };
 }
 
 export function createOcean(scene, horizon, clock) {

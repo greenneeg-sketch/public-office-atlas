@@ -9,14 +9,13 @@ import os
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from figure import ball, begin, block, curve, ellipsoid, export, lathe, limb, mix, rgb, sculpt, slab, smin, smooth, tube
+from figure import ball, begin, block, curve, ellipsoid, export, lathe, limb, sculpt, slab, smin, tube
+from people import face, face_color, line, shade, side, skull, smax, strand
 
 NAMES = ['body', 'tie', 'badge', 'bag', 'head', 'hair-part-left', 'hair-part-right', 'hair-cropped', 'hair-bob', 'ears',
          'armR', 'armL', 'legR', 'legL', 'camera']
 begin({n: (0, 0, 0) for n in NAMES}, {k: (.8, 0, 0) for k in ('jacket', 'lapel', 'skin', 'hair', 'fixed')})
 ONE = '#ffffff'
-side = lambda p: np.stack([np.abs(p[..., 0]), p[..., 1], p[..., 2]], -1)
-smax = lambda a, b, k: -smin(-a, -b, k)
 
 
 # ---- 몸
@@ -71,34 +70,7 @@ for j, s in (('legR', 1), ('legL', -1)):
     slab(j, 'fixed', '#15191b', [(s * .004 + math.cos(a) * (.031 if math.sin(a) < 0 else .034), .02 + math.sin(a) * .088) for a in np.arange(14) / 14 * math.tau], -.3675, -.357, 'y', bevel=0)
 
 
-# ---- 머리: 가운데가 (0, .01, 0), 턱 -.113, 정수리 .13
-def skull(p):
-    q = side(p)
-    d = ellipsoid(p, (0, .042, -.012), (.083, .088, .093))
-    d = smin(d, ellipsoid(p, (0, -.03, .012), (.067, .068, .062)), .05)
-    d = smin(d, ellipsoid(p, (0, -.088, .038), (.026, .02, .024)), .035)
-    return smin(d, ellipsoid(q, (.05, -.015, .038), (.025, .024, .026)), .03)
-
-
-def face(p):
-    q = side(p)
-    d = skull(p)
-    d = smin(d, ellipsoid(q, (.033, .04, .062), (.024, .006, .012)), .014)
-    d = smax(d, -ellipsoid(q, (.034, .018, .084), (.019, .0095, .013)), .012)
-    d = smin(d, limb(p, (0, .022, .072), (0, -.022, .09), .0055, .009), .014)
-    d = smin(d, ellipsoid(q, (.011, -.027, .08), (.008, .0065, .009)), .008)
-    d = smin(d, ellipsoid(p, (0, -.0535, .0685), (.021, .0042, .01)), .006)
-    return smin(d, ellipsoid(p, (0, -.065, .068), (.018, .0055, .01)), .006)
-
-
-def face_color(p, n):
-    c = np.ones((len(p), 3))
-    lips = np.exp(-(p[:, 0] / .021) ** 4 - ((p[:, 1] + .0605 - p[:, 0] ** 2 * 16) / .0085) ** 4) * (p[:, 2] > .05)
-    c = mix(c, np.array([.66, .3, .3]), lips * .8)
-    blush = np.exp(-((np.abs(p[:, 0]) - .047) / .02) ** 2 - ((p[:, 1] + .018) / .018) ** 2) * (p[:, 2] > .02)
-    return mix(c, np.array([1, .74, .7]), blush * .5)
-
-
+# ---- 머리: people.py의 얼굴을 쓴다
 sculpt('head', 'skin', face, (-.11, -.13, -.13), (.11, .15, .12), .0036, face_color, 1900)
 for s in (-1, 1):
     ball('head', 'fixed', '#f4efe8', (s * .034, .0175, .0695), (.0175, .0108, .0078), 7, 12, rot=(0, s * .34, 0))
@@ -109,9 +81,6 @@ for s in (-1, 1):
     sculpt('ears', 'skin', lambda p: smax(ellipsoid(p, (s * .083, .002, -.008), (.011, .026, .016)), -ellipsoid(p, (s * .094, .004, -.002), (.008, .015, .009)), .005),
            (min(s * .06, s * .105), -.035, -.035), (max(s * .06, s * .105), .04, .02), .0035, ONE, 160)
 
-strand = lambda p: .0009 * np.sin(np.arctan2(p[:, 0], p[:, 1] - .02) * 26 + p[:, 2] * 40)
-shade = lambda p, n: np.repeat((.92 + .08 * np.sin(np.arctan2(p[:, 0], p[:, 1] - .02) * 26 + p[:, 2] * 40))[:, None], 3, 1)
-line = lambda p, front, nape: ((p[..., 2] - .055) * (front - nape) - (p[..., 1] - front) * .115) / math.hypot(front - nape, .115)
 # 귀 앞뒤로 내려오는 이마선 위쪽만 남긴다
 sculpt('hair-cropped', 'hair', lambda p: smax(skull(p) - .007, line(p, .086, -.055), .006), (-.13, -.12, -.14), (.13, .16, .12), .0042, shade, 700, lambda p, n: strand(p) * .6)
 for name, s in (('hair-part-left', -1), ('hair-part-right', 1)):

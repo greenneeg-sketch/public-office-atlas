@@ -308,16 +308,16 @@ import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=estimated-end';
 import { createBlueDragon } from './src/blue-dragon.js?v=blender-scales';
-import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=scenery';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
+import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=blender-props';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=blender-duel';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
+import { createMapDrone } from './src/map-drone.js?v=blender-drone';
 import { createPressRotation } from './src/press-crew.js?v=blender-crew';
 import { createRiverCruise } from './src/river-cruise.js?v=blender-boat';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
-import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=blender-shore';
+import { createIslandTurtle } from './src/island-turtle.js?v=blender-turtle';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=gentle-breeze';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
@@ -859,7 +859,14 @@ function hedge(group, w, x, z) {
   m.name = 'clipped-hedge'; m.visible = false;
   m.scale.set(w / 3, 1, 1); m.position.set(x, 0, z); group.add(m);
 }
+// 석등은 자리만 잡아 두고 모양은 props.glb를 받은 뒤 입힌다.
+const stoneLanterns = [];
 function stoneLantern(group, x, z) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z); group.add(g);
+  stoneLanterns.push(g);
+}
+function stoneLanternShell() {
   const g = new THREE.Group();
   g.add(box(.34, .12, .34, 0xb9b2a0, 0, .06));
   const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, .55, 10), mat(0xcac2ae));
@@ -867,7 +874,7 @@ function stoneLantern(group, x, z) {
   g.add(box(.3, .3, .3, 0xd8d2c2, 0, .82));
   const light = box(.18, .18, .32, 0xfff2c4, 0, .82); g.add(light);
   const cap = roof(.55, .55, .3, 0x8f968c); cap.position.y = 1.12; g.add(cap);
-  g.position.set(x, 0, z); group.add(g);
+  return g;
 }
 function door(group, w, h, y, z, color = 0x5a3a28) {
   group.add(box(w + .14, h + .1, .07, 0xd8d2c2, 0, y, z - .01));
@@ -1609,6 +1616,16 @@ function prosecutionMonument() {
   // '정의·질서·평화': dark facets widening at the top and meeting at three narrow feet.
   const monument = new THREE.Group();
   monument.name = 'justice-order-peace';
+  const plaque = signBoard('정의  ·  질서  ·  평화', 1.52, '#182228', '#fff3d1', 1.04);
+  plaque.name = 'justice-order-peace-inscription';
+  plaque.scale.y = .68;
+  plaque.position.set(0, .192, .51);
+  plaque.rotation.x = -.17;
+  monument.add(plaque);
+  return monument;
+}
+function monumentShell() {
+  const monument = new THREE.Group();
   monument.add(box(1.48, .07, .73, 0x604942, 0, .035, 0));
   const points = [
     [-.78, 1.02, -.14], [-.18, .89, .13], [.25, .85, .20], [.78, 1.07, -.13],
@@ -1626,14 +1643,8 @@ function prosecutionMonument() {
   geometry.computeVertexNormals();
   const metal = new THREE.MeshStandardMaterial({ color: 0x41474a, metalness: .27, roughness: .52, side: THREE.DoubleSide });
   monument.add(new THREE.Mesh(geometry, metal));
-  const plaque = signBoard('정의  ·  질서  ·  평화', 1.52, '#182228', '#fff3d1', 1.04);
-  plaque.name = 'justice-order-peace-inscription';
-  plaque.scale.y = .68;
-  plaque.position.set(0, .192, .51);
-  plaque.rotation.x = -.17;
   for (const x of [-.57, .57])
     monument.add(box(.085, .16, .085, 0x61554a, x, .08, .49));
-  monument.add(plaque);
   return monument;
 }
 function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 기와 처마, 옥상 국기·구호판
@@ -1761,17 +1772,22 @@ const entranceGlass = enableNightLight(new THREE.MeshStandardMaterial({
   map: entranceGlassMap, emissiveMap: entranceGlassMap, roughness: .29, metalness: .15
 }), .35, 0xffe1b6);
 
-for (const x of [-10, -5, 0, 5, 10]) {
+const riverLamps = [-10, -5, 0, 5, 10].map(x => {
   const lamp = new THREE.Group();
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, 1.15, 8), mat(0x35565e));
-  post.position.y = .58; lamp.add(post);
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), lampMaterial);
-  bulb.position.y = 1.24; lamp.add(bulb);
   const pool = new THREE.Mesh(lampGlowGeometry, lampGlow);
   pool.rotation.x = -Math.PI / 2;
   pool.position.y = .065;
   lamp.add(pool);
   lamp.position.set(x * 1.7, 0, 3.3); islandStage.add(lamp);
+  return lamp;
+});
+function riverLampShell() {
+  const lamp = new THREE.Group();
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, 1.15, 8), mat(0x35565e));
+  post.position.y = .58; lamp.add(post);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), lampMaterial);
+  bulb.position.y = 1.24; lamp.add(bulb);
+  return lamp;
 }
 const island = createIsland(islandStage,
   new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), islandVoyage);
@@ -2069,87 +2085,17 @@ const overlook = new THREE.Group();
 overlook.name = 'coastal-overlook';
 overlook.position.set(deckAnchor.x, 0, deckAnchor.y);
 overlook.rotation.y = Math.atan2(deckTangent.y, -deckTangent.x);
-const deckSlat = new THREE.BoxGeometry(3.32, .060, .176);
-const planks = new THREE.InstancedMesh(deckSlat, mat(0xffffff), 17);
-const deckDummy = new THREE.Object3D();
-const woodTones = [0x9b7b58, 0x977452, 0xa6815e, 0x9f8062].map(color => new THREE.Color(color));
-for (let i = 0; i < planks.count; i++) {
-  deckDummy.position.set(0, .146, .72 + i * .179);
-  deckDummy.updateMatrix();
-  planks.setMatrixAt(i, deckDummy.matrix);
-  planks.setColorAt(i, woodTones[(i * 7 + Math.floor(i / 3)) % woodTones.length]);
-}
-planks.receiveShadow = true;
-overlook.add(planks,
-  box(3.32, .06, .36, 0x826849, 0, .068, .47),
-  box(3.42, .12, .13, 0x554b39, 0, .067, 3.72));
-for (const x of [-1.57, 1.57]) {
-  overlook.add(box(.076, .066, 2.69, 0x6e604b, x, .65, 2.34));
-  for (const z of [1.00, 1.88, 2.77, 3.65])
-    overlook.add(box(.091, .51, .091, 0x716047, x, .42, z));
-  overlook.add(box(.14, .54, .14, 0x514a3e, x, -.12, 3.59));
-}
-for (const side of [-1, 1])
-  overlook.add(box(.83, .066, .076, 0x6e604b, side * 1.18, .65, 3.67));
-for (const x of [-.78, .78]) overlook.add(box(.076, .49, .078, 0x716047, x, .42, 3.66));
-overlook.add(box(.69, .06, .29, 0xa17c55, 1.10, .37, 2.91));
-for (const x of [.87, 1.33]) overlook.add(box(.092, .18, .22, 0x514a3e, x, .27, 2.91));
 coastalPark.add(overlook);
 
 const cruisePier = {
   anchor: deckAnchor, angle: overlook.rotation.y, edgeZ: 7.28,
   lamps: [new THREE.Vector2(-2.0, 6.87), new THREE.Vector2(2.0, 6.87)]
 };
-const pier = new THREE.Group();
-pier.name = 'cruise-landing-pier';
-overlook.add(pier);
-const pierTimber = new THREE.BoxGeometry(1, .07, .175);
-const pierRows = Array.from({ length: 21 }, (_, i) => {
-  const z = 3.79 + i * .17;
-  if (i >= 19) return [[-1.49, z, 1.70], [1.49, z, 1.70]];
-  return [[0, z, z < 5.84 ? 1.52 : 4.68]];
-}).flat();
-const pierPlanks = new THREE.InstancedMesh(pierTimber, mat(0xffffff), pierRows.length);
-for (const [i, [x, z, width]] of pierRows.entries()) {
-  deckDummy.position.set(x, .151, z);
-  deckDummy.scale.set(width, 1, 1);
-  deckDummy.updateMatrix();
-  pierPlanks.setMatrixAt(i, deckDummy.matrix);
-  pierPlanks.setColorAt(i, woodTones[(i * 3 + 1) % woodTones.length]);
-}
-deckDummy.scale.set(1, 1, 1);
-pierPlanks.receiveShadow = true;
-pier.add(pierPlanks);
-for (const side of [-1, 1]) {
-  const edge = side * .72;
-  pier.add(box(.058, .059, 2.12, 0x6e604b, edge, .48, 4.77));
-  for (const z of [3.81, 4.68, 5.67])
-    pier.add(box(.070, .37, .070, 0x716047, edge, .31, z));
-  for (const z of [4.06, 5.33, 6.11, 7.16]) {
-    const x = z >= 6 ? side * 2.22 : edge;
-    pier.add(box(.15, .98, .15, 0x514a3e, x, -.34, z));
-  }
-  const x = side * 1.61;
-  pier.add(box(.105, .135, .087, 0x425057, x, .242, 7.12),
-    box(.185, .036, .063, 0x535d5a, x, .323, 7.12),
-    box(.16, .25, .11, 0x624839, side * 2.27, -.02, 7.21));
-}
-for (const lamp of cruisePier.lamps) {
-  pier.add(box(.082, .47, .082, 0x4c5758, lamp.x, .404, lamp.y));
-  const lantern = new THREE.Mesh(new THREE.BoxGeometry(.124, .095, .124), lampMaterial);
-  lantern.position.set(lamp.x, .65, lamp.y);
-  pier.add(lantern, box(.147, .033, .148, 0x4c5758, lamp.x, .707, lamp.y));
-}
-// A lower landing brings the boarding edge down to the boat's deck.
-for (const [z, y, width] of [[6.97, .064, 1.18], [7.16, -.057, 1.18], [7.40, -.148, 2.68]])
-  pier.add(box(width, .07, z === 7.40 ? .29 : .19, 0x96775a, 0, y, z));
-for (const side of [-1, 1])
-  pier.add(box(.102, .49, .105, 0x584639, side * 1.23, -.38, 7.43));
 const pierSign = signBoard('유람선 선착장', .95, '#253b43', '#f6edcf', .78);
 pierSign.position.set(-1.41, .39, 5.90);
 pierSign.material[5] = pierSign.material[4];
 pierSign.rotation.y = Math.PI;
-pier.add(pierSign);
+overlook.add(pierSign);
 const updateCruise = createRiverCruise(islandVoyage, riverCenter, riverHeight, seaLevel, cruisePier);
 
 const shoreRocks = [
@@ -2157,38 +2103,124 @@ const shoreRocks = [
   [.56, 2.52, -.68, .40], [.56, 2.86, -.10, .58], [.56, 2.74, .52, .33],
   [.88, 2.62, -.35, .50], [.88, 2.88, .40, .35]
 ];
-const rocks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), mat(0xffffff), shoreRocks.length);
-for (const [index, [t, offset, side, scale]] of shoreRocks.entries()) {
-  const point = coastalWalkway.getPointAt(t);
-  const tangent = coastalWalkway.getTangentAt(t);
-  point.addScaledVector(new THREE.Vector2(tangent.y, -tangent.x), offset).addScaledVector(tangent, side);
-  deckDummy.position.set(point.x, -.03, point.y);
-  deckDummy.rotation.set(index * .77, index * 1.4, .24 * Math.sin(index));
-  deckDummy.scale.set(scale * 1.14, scale * .71, scale);
-  deckDummy.updateMatrix();
-  rocks.setMatrixAt(index, deckDummy.matrix);
-  rocks.setColorAt(index, new THREE.Color(index % 2 ? 0x797b71 : 0x99988a));
-}
-rocks.receiveShadow = true;
-coastalPark.add(rocks);
 islandStage.add(coastalPark);
 
-const bollardPost = new THREE.CylinderGeometry(.031, .05, .31, 8);
-const bollardLens = new THREE.CylinderGeometry(.050, .050, .072, 8);
-const bollardCap = new THREE.CylinderGeometry(.059, .054, .024, 8);
-const bollardMetal = mat(0x45595a);
+// 해안·데크·선착장·산책로 바위의 옛 모양. shore.glb가 오지 않을 때만 세운다.
+function buildShoreShell() {
+  const old = new THREE.Group();
+  const deckSlat = new THREE.BoxGeometry(3.32, .060, .176);
+  const planks = new THREE.InstancedMesh(deckSlat, mat(0xffffff), 17);
+  const deckDummy = new THREE.Object3D();
+  const woodTones = [0x9b7b58, 0x977452, 0xa6815e, 0x9f8062].map(color => new THREE.Color(color));
+  for (let i = 0; i < planks.count; i++) {
+    deckDummy.position.set(0, .146, .72 + i * .179);
+    deckDummy.updateMatrix();
+    planks.setMatrixAt(i, deckDummy.matrix);
+    planks.setColorAt(i, woodTones[(i * 7 + Math.floor(i / 3)) % woodTones.length]);
+  }
+  planks.receiveShadow = true;
+  old.add(planks,
+    box(3.32, .06, .36, 0x826849, 0, .068, .47),
+    box(3.42, .12, .13, 0x554b39, 0, .067, 3.72));
+  for (const x of [-1.57, 1.57]) {
+    old.add(box(.076, .066, 2.69, 0x6e604b, x, .65, 2.34));
+    for (const z of [1.00, 1.88, 2.77, 3.65])
+      old.add(box(.091, .51, .091, 0x716047, x, .42, z));
+    old.add(box(.14, .54, .14, 0x514a3e, x, -.12, 3.59));
+  }
+  for (const side of [-1, 1])
+    old.add(box(.83, .066, .076, 0x6e604b, side * 1.18, .65, 3.67));
+  for (const x of [-.78, .78]) old.add(box(.076, .49, .078, 0x716047, x, .42, 3.66));
+  old.add(box(.69, .06, .29, 0xa17c55, 1.10, .37, 2.91));
+  for (const x of [.87, 1.33]) old.add(box(.092, .18, .22, 0x514a3e, x, .27, 2.91));
+  const pier = new THREE.Group();
+  const pierTimber = new THREE.BoxGeometry(1, .07, .175);
+  const pierRows = Array.from({ length: 21 }, (_, i) => {
+    const z = 3.79 + i * .17;
+    if (i >= 19) return [[-1.49, z, 1.70], [1.49, z, 1.70]];
+    return [[0, z, z < 5.84 ? 1.52 : 4.68]];
+  }).flat();
+  const pierPlanks = new THREE.InstancedMesh(pierTimber, mat(0xffffff), pierRows.length);
+  for (const [i, [x, z, width]] of pierRows.entries()) {
+    deckDummy.position.set(x, .151, z);
+    deckDummy.scale.set(width, 1, 1);
+    deckDummy.updateMatrix();
+    pierPlanks.setMatrixAt(i, deckDummy.matrix);
+    pierPlanks.setColorAt(i, woodTones[(i * 3 + 1) % woodTones.length]);
+  }
+  deckDummy.scale.set(1, 1, 1);
+  pierPlanks.receiveShadow = true;
+  pier.add(pierPlanks);
+  for (const side of [-1, 1]) {
+    const edge = side * .72;
+    pier.add(box(.058, .059, 2.12, 0x6e604b, edge, .48, 4.77));
+    for (const z of [3.81, 4.68, 5.67])
+      pier.add(box(.070, .37, .070, 0x716047, edge, .31, z));
+    for (const z of [4.06, 5.33, 6.11, 7.16]) {
+      const x = z >= 6 ? side * 2.22 : edge;
+      pier.add(box(.15, .98, .15, 0x514a3e, x, -.34, z));
+    }
+    const x = side * 1.61;
+    pier.add(box(.105, .135, .087, 0x425057, x, .242, 7.12),
+      box(.185, .036, .063, 0x535d5a, x, .323, 7.12),
+      box(.16, .25, .11, 0x624839, side * 2.27, -.02, 7.21));
+  }
+  for (const lamp of cruisePier.lamps) {
+    pier.add(box(.082, .47, .082, 0x4c5758, lamp.x, .404, lamp.y));
+    const lantern = new THREE.Mesh(new THREE.BoxGeometry(.124, .095, .124), lampMaterial);
+    lantern.position.set(lamp.x, .65, lamp.y);
+    pier.add(lantern, box(.147, .033, .148, 0x4c5758, lamp.x, .707, lamp.y));
+  }
+  // A lower landing brings the boarding edge down to the boat's deck.
+  for (const [z, y, width] of [[6.97, .064, 1.18], [7.16, -.057, 1.18], [7.40, -.148, 2.68]])
+    pier.add(box(width, .07, z === 7.40 ? .29 : .19, 0x96775a, 0, y, z));
+  for (const side of [-1, 1])
+    pier.add(box(.102, .49, .105, 0x584639, side * 1.23, -.38, 7.43));
+  old.add(pier);
+  overlook.add(old);
+  const rocks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), mat(0xffffff), shoreRocks.length);
+  layBoulders([rocks], true);
+  return [old, rocks, ...island.buildShoreShell()];
+}
+function layBoulders(meshes, tint) {
+  const dummy = new THREE.Object3D();
+  for (const [index, [t, offset, side, scale]] of shoreRocks.entries()) {
+    const point = coastalWalkway.getPointAt(t);
+    const tangent = coastalWalkway.getTangentAt(t);
+    point.addScaledVector(new THREE.Vector2(tangent.y, -tangent.x), offset).addScaledVector(tangent, side);
+    dummy.position.set(point.x, -.03, point.y);
+    dummy.rotation.set(...tint ? [index * .77, index * 1.4, .24 * Math.sin(index)] : [0, index * 1.4, 0]);
+    dummy.scale.set(...tint ? [scale * 1.14, scale * .71, scale] : [scale, scale, scale]);
+    dummy.updateMatrix();
+    const mesh = meshes[index % meshes.length], slot = Math.floor(index / meshes.length);
+    mesh.setMatrixAt(slot, dummy.matrix);
+    if (tint) mesh.setColorAt(slot, new THREE.Color(index % 2 ? 0x797b71 : 0x99988a));
+  }
+  for (const mesh of meshes) {
+    mesh.receiveShadow = true;
+    coastalPark.add(mesh);
+  }
+}
+loadScenery('shore.glb', pieces => {
+  for (const name of ['shore-rock', 'shore-rock-soft']) island.dressShore(pieces[name]);
+  for (const name of ['pier-wood', 'pier-glow']) {
+    const { geometry, material } = pieces[name];
+    const mesh = new THREE.Mesh(geometry, name === 'pier-glow' ? lampMaterial : material);
+    mesh.castShadow = mesh.receiveShadow = true;
+    overlook.add(mesh);
+  }
+  layBoulders(['boulder1', 'boulder2'].map(name =>
+    new THREE.InstancedMesh(pieces[`${name}-rock`].geometry, pieces[`${name}-rock`].material, shoreRocks.length / 2)));
+}, buildShoreShell);
+
+const bollards = [];
 function placeBollard(point) {
-  const post = new THREE.Mesh(bollardPost, bollardMetal);
-  const lens = new THREE.Mesh(bollardLens, lampMaterial);
-  const cap = new THREE.Mesh(bollardCap, bollardMetal);
-  post.position.set(point.x, .16, point.y);
-  lens.position.set(point.x, .347, point.y);
-  cap.position.set(point.x, .395, point.y);
+  bollards.push(point.clone());
   const glow = new THREE.Mesh(lampGlowGeometry, lampGlow);
   glow.rotation.x = -Math.PI / 2;
   glow.scale.setScalar(.45);
   glow.position.set(point.x, .070, point.y);
-  promenade.add(post, lens, cap, glow);
+  promenade.add(glow);
 }
 for (const { curve, halfWidth } of pedestrianRoutes) {
   for (const t of [.22, .52, .79]) {
@@ -2610,6 +2642,46 @@ function dressHedges(geometry, material, y = 0) {
   dress(islandStage);
   for (const { group, plane } of assemblyBuilding.halves) dress(group, plane);
 }
+// 석등·조형물·가로등·볼라드. 등불은 밤에 켜지는 재질을 쓴다.
+const monumentSpot = scene.getObjectByName('justice-order-peace');
+loadScenery('props.glb', pieces => {
+  function stand(parent, names) {
+    for (const name of names) {
+      const { geometry, material } = pieces[name];
+      const mesh = new THREE.Mesh(geometry, name.endsWith('-glow') ? lampMaterial : material);
+      mesh.castShadow = mesh.receiveShadow = true;
+      parent.add(mesh);
+      const owner = BUILDINGS.find(building => building.group.getObjectById(mesh.id));
+      if (!owner) continue;
+      mesh.userData.building = owner;
+      pickables.push(mesh);
+    }
+  }
+  for (const spot of stoneLanterns) stand(spot, ['lantern-stone', 'lantern-glow']);
+  stand(monumentSpot, ['monument-stone', 'monument-metal']);
+  for (const lamp of riverLamps) stand(lamp, ['lamppost-metal', 'lamppost-glow']);
+  const place = new THREE.Matrix4();
+  for (const name of ['bollard-metal', 'bollard-glow']) {
+    const mesh = new THREE.InstancedMesh(pieces[name].geometry, name === 'bollard-glow' ? lampMaterial : pieces[name].material, bollards.length);
+    for (const [index, point] of bollards.entries()) mesh.setMatrixAt(index, place.makeTranslation(point.x, .01, point.y));
+    promenade.add(mesh);
+  }
+}, () => {
+  const added = [];
+  const put = (parent, shape) => { parent.add(shape); added.push(shape); };
+  for (const spot of stoneLanterns) put(spot, stoneLanternShell());
+  put(monumentSpot, monumentShell());
+  for (const lamp of riverLamps) put(lamp, riverLampShell());
+  const posts = [[new THREE.CylinderGeometry(.031, .05, .31, 8), mat(0x45595a), .16],
+    [new THREE.CylinderGeometry(.050, .050, .072, 8), lampMaterial, .347],
+    [new THREE.CylinderGeometry(.059, .054, .024, 8), mat(0x45595a), .395]];
+  for (const point of bollards) for (const [geometry, material, height] of posts) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(point.x, height, point.y);
+    put(promenade, mesh);
+  }
+  return added;
+});
 loadScenery('trees.glb', pieces => {
   dressHedges(pieces.hedge.geometry, pieces.hedge.material);
   const species = ['zelkova', 'pine', 'fir', 'zelkova', 'pine'];
@@ -2722,6 +2794,7 @@ const ufoTouchArea = new THREE.Mesh(new THREE.SphereGeometry(1.37, 14, 9),
 ufoTouchArea.scale.y = .48;
 ufo.add(ufoTouchArea);
 const ufoPickables = ufo.children.filter(mesh => mesh !== ufoBeam && mesh !== ufoBeamCore);
+const ufoDome = ufo.children.find(mesh => mesh.material.transparent && mesh.material.visible && mesh !== ufoBeam && mesh !== ufoBeamCore);
 const ufoBeamAxis = new THREE.Vector3();
 ufo.visible = false; ufo.scale.setScalar(1.19); scene.add(ufo);
 let ufoFlight = null, nextUfoAt = 5 + Math.random() * 8;
@@ -3664,6 +3737,19 @@ function noiseTexture(base, fleck, n = 2600, size = 256) {
   const pilot = new THREE.Mesh(new THREE.SphereGeometry(.2, 14, 12),
     new THREE.MeshStandardMaterial({ color: 0x4a7d5a, roughness: .7 }));
   pilot.scale.set(.85, 1.25, .9); pilot.position.y = .34; ufo.add(pilot);
+  // 모델이 오면 몸체만 바꾸고 돔 유리·깜박이는 등·빔은 그대로 쓴다.
+  loadFigure('aircraft.glb').then(joints => {
+    for (const part of [...ufo.children])
+      if (part.isMesh && part.name !== 'rimlight' && ![ufoBeam, ufoBeamCore, ufoTouchArea, ufoDome].includes(part)) ufo.remove(part);
+    for (const light of ufo.children.filter(part => part.name === 'rimlight'))
+      light.position.set(light.position.x * 1.19 / 1.13, -.155, light.position.z * 1.19 / 1.13);
+    ufoDome.material.opacity = .3;
+    ufoDome.material.depthWrite = false;
+    ufoPickables.push(...wearFigure(ufo, joints.get('ufo'), {
+      window: new THREE.MeshStandardMaterial({ vertexColors: true, emissive: 0xffdf9a, emissiveIntensity: .55 }),
+      emitter: new THREE.MeshStandardMaterial({ vertexColors: true, emissive: 0x9ff2dc, emissiveIntensity: .7 })
+    }));
+  }).catch(error => console.warn('UFO 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
   // 괴수: 비늘 질감 + 등 가시 열
   const scaleTex = noiseTexture('#3d4a42', ['#2c3831', '#52655a', '#687d6e'], 4200);
   kaiju.traverse(o => {

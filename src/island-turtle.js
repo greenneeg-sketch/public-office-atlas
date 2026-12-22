@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadFigure, wearFigure } from './figures.js?v=blender-props';
 
 const smooth = THREE.MathUtils.smoothstep;
 const turn = Math.PI * 2;
@@ -225,6 +226,28 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
 
   const headPickables = [];
   head.traverse(mesh => { if (mesh.isMesh) headPickables.push(mesh); });
+  // 코드로 만든 거북이를 먼저 세우고, 블렌더 모델이 오면 같은 관절에서 바꿔 입힌다.
+  loadFigure('island_turtle.glb').then(joints => {
+    const undress = group => group.remove(...group.children.filter(child => child !== headTouchArea));
+    undress(shell);
+    wearFigure(shell, joints.get('shell'));
+    undress(head);
+    wearFigure(head, joints.get('head'));
+    for (const [index, eye] of eyes.entries()) {
+      const side = index ? 1 : -1;
+      eye.clear();
+      eye.position.set(side * 1.61, .772, .905);
+      eye.rotation.y = side * 1.09;
+      head.add(eye);
+      wearFigure(eye, joints.get('eye'));
+    }
+    for (const { pivot, front } of flippers) {
+      undress(pivot);
+      wearFigure(pivot, joints.get(front ? 'fore' : 'hind'));
+    }
+    headPickables.length = 0;
+    head.traverse(mesh => { if (mesh.isMesh) headPickables.push(mesh); });
+  }).catch(error => console.warn('거북이 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
   const headTouchArea = new THREE.Mesh(new THREE.SphereGeometry(1.65, 16, 10),
     new THREE.MeshBasicMaterial({ visible: false }));
   headTouchArea.position.set(0, .14, .67);

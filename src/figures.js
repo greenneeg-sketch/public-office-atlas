@@ -34,8 +34,14 @@ export function loadScenery(file, place, buildShell) {
 }
 
 // scripts/blender/figure.py가 만든 모델을 읽는다. 관절 이름마다 { look, geometry, material } 목록을 돌려준다.
-// 좌표는 관절 기준이며, 압축된 정수 좌표를 실수로 풀어 두므로 합치거나 뼈대에 묶을 수 있다.
-export async function loadFigure(file) {
+// 같은 파일은 한 번만 받는다. 좌표는 관절 기준이며, 압축된 정수 좌표를 실수로 풀어 두므로 합치거나 뼈대에 묶을 수 있다.
+const figures = new Map();
+export function loadFigure(file) {
+  if (!figures.has(file)) figures.set(file, readFigure(file));
+  return figures.get(file);
+}
+
+async function readFigure(file) {
   const scene = await loadModel(file);
   const joints = new Map();
   for (const joint of scene.children) {
