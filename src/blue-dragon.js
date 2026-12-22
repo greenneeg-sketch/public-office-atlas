@@ -330,9 +330,8 @@ export function createBlueDragon(island, building, summit, flightFloor) {
   function guide(time, dx, dz, steady) {
     const dt = THREE.MathUtils.clamp(time - controlled.time, 0, .05);
     controlled.time = time;
-    const factor = Math.hypot(dx, dz) || 1;
-    controlled.vx = THREE.MathUtils.damp(controlled.vx, dx / factor * 8.3, 5.4, dt);
-    controlled.vz = THREE.MathUtils.damp(controlled.vz, dz / factor * 8.3, 5.4, dt);
+    controlled.vx = THREE.MathUtils.damp(controlled.vx, dx * 8.3, 5.4, dt);
+    controlled.vz = THREE.MathUtils.damp(controlled.vz, dz * 8.3, 5.4, dt);
     const point = controlled.point;
     const x = point.x + root.position.x + controlled.vx * dt;
     const z = point.z + root.position.z + controlled.vz * dt;

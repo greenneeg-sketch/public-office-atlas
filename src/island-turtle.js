@@ -282,9 +282,8 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
 
   function updateSwimming(dt) {
     const { dx, dz } = swimming;
-    const norm = Math.hypot(dx, dz) || 1;
-    swimming.vx = THREE.MathUtils.damp(swimming.vx, dx * 4.9 / norm, 2.0, dt);
-    swimming.vz = THREE.MathUtils.damp(swimming.vz, dz * 4.9 / norm, 2.0, dt);
+    swimming.vx = THREE.MathUtils.damp(swimming.vx, dx * 4.9, 2.0, dt);
+    swimming.vz = THREE.MathUtils.damp(swimming.vz, dz * 4.9, 2.0, dt);
     const position = voyage.position;
     position.x += swimming.vx * dt;
     position.z += swimming.vz * dt;

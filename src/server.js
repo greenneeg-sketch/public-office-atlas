@@ -48,6 +48,7 @@ const staticFiles = new Map([
   ['/src/figures.js', { path: './figures.js', type: 'text/javascript; charset=utf-8' }],
   ['/manifest.json', { path: '../manifest.json', type: 'application/manifest+json; charset=utf-8' }],
   ['/src/kaiju-fire.js', { path: './kaiju-fire.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/joystick.js', { path: './joystick.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-drone.js', { path: './map-drone.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/press-crew.js', { path: './press-crew.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/river-cruise.js', { path: './river-cruise.js', type: 'text/javascript; charset=utf-8' }],

@@ -112,15 +112,13 @@ export function createMapDrone(stage, flightFloor) {
     yaw = euclideanModulo(yaw - dx * lookSpeed, Math.PI * 2);
     pitch = clamp(pitch - dy * lookSpeed, -pitchLimit, pitchLimit);
   }
-  function update(time, directions, steady, aspect) {
+  function update(time, steering, steady, aspect) {
     const dt = clamp(time - (last ?? time), 0, .07);
     last = time;
     if (!steady) elapsed += dt;
     if (piloted) {
-      const turn = Number(directions.has('right')) - Number(directions.has('left'));
-      const throttle = Number(directions.has('up')) - Number(directions.has('down'));
-      const strafe = Number(directions.has('strafe-right')) - Number(directions.has('strafe-left'));
-      const lift = Number(directions.has('rise')) - Number(directions.has('descend'));
+      const { turn, tilt, throttle, strafe, lift } = steering;
+      pitch = clamp(pitch - tilt * dt * 1.15, -pitchLimit, pitchLimit);
       yaw = euclideanModulo(yaw - turn * dt * 1.55, Math.PI * 2);
       const horizontal = Math.cos(pitch);
       forward.set(Math.sin(yaw) * horizontal, Math.sin(pitch), Math.cos(yaw) * horizontal);

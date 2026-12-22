@@ -74,19 +74,26 @@
   #character-prompt { color: #fff1bc; font-weight: 750; }
   #character-controls[hidden] { display: none; }
   #character-controls { position: fixed; z-index: 17; inset: auto 0 max(14px, env(safe-area-inset-bottom));
-    margin: 0 auto; width: min(calc(100% - 24px), 424px); padding: 9px 10px;
-    display: flex; align-items: end; justify-content: space-between; gap: 12px;
-    background: #102a34f0; border: 1px solid #819fa8; border-radius: 16px; color: #f6fafb; }
+    margin: 0 auto; width: min(calc(100% - 28px), 600px); display: grid; gap: 10px;
+    grid-template: "actions actions" "move view" / 1fr 1fr; align-items: end;
+    color: #f6fafb; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   #character-controls button { min-width: 46px; min-height: 44px; background: #214854; color: #fff;
     border: 1px solid #a5bdc4; border-radius: 9px; font: inherit; font-weight: 750; cursor: pointer;
     touch-action: none; user-select: none; }
   #character-controls button:active { background: #357085; }
   #character-controls button[aria-disabled="true"] { opacity: .60; }
   #character-controls button:focus-visible { outline: 3px solid #fce5a3; outline-offset: 2px; }
-  .character-dpad { display: grid; grid-template-columns: repeat(3, minmax(43px, 1fr)); gap: 4px; }
-  .character-dpad button:first-child { grid-column: 2; }
-  .character-dpad button:nth-child(2) { grid-column: 1; }
-  .character-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+  .stick { position: relative; width: 124px; height: 124px; border-radius: 50%; pointer-events: auto;
+    background: #102a34a8; border: 2px solid #a5bdc4b8; touch-action: none; cursor: grab; }
+  .stick.held { background: #102a34d9; border-color: #fce5a3; cursor: grabbing; }
+  .stick span { position: absolute; inset: auto 0 7px; text-align: center; font-size: 12px; font-weight: 700; pointer-events: none; }
+  .stick-knob { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%;
+    background: #e9f3f2; border: 3px solid #357085; box-shadow: 0 3px 8px #0920256b; pointer-events: none; }
+  #move-stick { grid-area: move; }
+  #view-stick { grid-area: view; justify-self: end; }
+  .character-actions { grid-area: actions; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .character-actions button { pointer-events: auto; }
+  @media (min-width: 600px) { #character-controls { grid-template: "move actions view" / auto 1fr auto; } }
   .character-actions button { padding: 4px 10px; }
   .character-actions kbd { margin-left: .25em; color: #fff1bc; font-size: .8em; }
   @media (pointer: coarse) { .character-actions kbd { display: none; } }
@@ -103,8 +110,8 @@
   #drone-arrow { display: inline-block; color: #ffdc8a; font-size: 16px;
     transform: rotate(var(--bearing, 0deg)); }
   #drone-photo-status { top: calc(var(--toolbar-height, 62px) + 55px); }
-  body.drone-controlling #scene canvas { cursor: grab; }
-  body.drone-controlling #scene canvas:active { cursor: grabbing; }
+  body.character-controlling #scene canvas { cursor: grab; }
+  body.character-controlling #scene canvas:active { cursor: grabbing; }
   #panel { --panel-top: calc(var(--header-height, 66px) + 10px); --panel-bottom: 14px;
     position: fixed; z-index: 18; top: var(--panel-top); right: 14px; width: min(702px, calc(100vw - 28px));
     max-height: max(0px, calc(100dvh - var(--panel-top) - var(--panel-bottom)));
@@ -279,18 +286,14 @@
 <div id="drone-bearing" hidden><span id="drone-arrow" aria-hidden="true">▲</span>섬 방향</div>
 <p id="drone-photo-status" role="status"></p>
 <section id="character-controls" hidden aria-label="캐릭터 조종">
-  <div class="character-dpad" role="group" aria-label="이동">
-    <button type="button" data-direction="up" aria-label="앞으로">↑</button>
-    <button type="button" data-direction="left" aria-label="왼쪽">←</button>
-    <button type="button" data-direction="down" aria-label="뒤로">↓</button>
-    <button type="button" data-direction="right" aria-label="오른쪽">→</button>
-  </div>
+  <div class="stick" id="move-stick" role="img" aria-label="이동 스틱, 방향키로도 움직입니다"><span>이동</span><i class="stick-knob"></i></div>
   <div class="character-actions">
     <button type="button" id="character-rise" hidden>상승<kbd>E</kbd></button>
     <button type="button" id="character-jump"><span>점프</span><kbd hidden>Q</kbd></button>
     <button type="button" id="character-action"><span>브레스</span><kbd>F</kbd></button>
     <button type="button" id="character-stop">조종 종료</button>
   </div>
+  <div class="stick" id="view-stick" role="img" aria-label="시점 스틱, I J K L 키로도 돌립니다"><span>시점</span><i class="stick-knob"></i></div>
 </section>
 <main id="panel"></main>
 <article id="print-roster" aria-labelledby="print-roster-title"></article>
@@ -307,17 +310,18 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=estimated-end';
-import { createBlueDragon } from './src/blue-dragon.js?v=blender-scales';
+import { createBlueDragon } from './src/blue-dragon.js?v=joystick';
 import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=blender-props';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=blender-duel';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
-import { createMapDrone } from './src/map-drone.js?v=blender-drone';
+import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
+import { createMapDrone } from './src/map-drone.js?v=joystick';
 import { createPressRotation } from './src/press-crew.js?v=blender-crew';
 import { createRiverCruise } from './src/river-cruise.js?v=blender-boat';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=blender-shore';
-import { createIslandTurtle } from './src/island-turtle.js?v=blender-turtle';
+import { createIslandTurtle } from './src/island-turtle.js?v=joystick';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=gentle-breeze';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
@@ -2853,18 +2857,14 @@ function ufoAction(action) {
     characterActionLabel.textContent = ufoFlight.beamOn ? '빔 끄기' : '빔 켜기';
     return;
   }
-  const up = action === 'rise';
-  const altitude = up ? Math.max(ufoFlight.altitude, ufo.position.y) : ufoFlight.altitude;
-  ufoFlight.altitude = THREE.MathUtils.clamp(altitude + (up ? 2.7 : -2.7), 5.75, 18.5);
+  changeCharacterAltitude(action === 'rise' ? 2.7 : -2.7);
 }
+const ufoCameraOffset = new THREE.Vector3();
 function updateControlledUfo(f, time, dt) {
-  const dirs = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
-  const dx = Number(dirs.has('right')) - Number(dirs.has('left'));
-  const dz = Number(dirs.has('down')) - Number(dirs.has('up'));
-  const norm = Math.hypot(dx, dz) || 1;
+  const { x: dx, z: dz } = steering;
   const speed = f.beamOn ? 5.7 : 10.2;
-  f.vx = THREE.MathUtils.damp(f.vx, dx / norm * speed, 5.5, dt);
-  f.vz = THREE.MathUtils.damp(f.vz, dz / norm * speed, 5.5, dt);
+  f.vx = THREE.MathUtils.damp(f.vx, dx * speed, 5.5, dt);
+  f.vz = THREE.MathUtils.damp(f.vz, dz * speed, 5.5, dt);
   const position = ufo.position;
   position.x += f.vx * dt;
   position.z += f.vz * dt;
@@ -2908,7 +2908,7 @@ function updateControlledUfo(f, time, dt) {
     resetCabinetBeam();
   }
   controls.target.set(position.x, position.y * .58, position.z);
-  camera.position.set(position.x, controls.target.y + 6.4 + position.y * .27, position.z + 12.5 + position.y * .23);
+  followCharacter(ufoCameraOffset.set(0, 6.4 + position.y * .27, 12.5 + position.y * .23));
 }
 function startUfo(t) {
   if (ufoFlight || !cabinetBuilding.group.visible) return;
@@ -3207,7 +3207,14 @@ const characterDirection = {
   ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down'
 };
-const droneKeyDirections = { KeyA: 'strafe-left', KeyD: 'strafe-right', KeyE: 'rise', KeyQ: 'descend' };
+const droneKeyDirections = { KeyA: 'strafe-left', KeyD: 'strafe-right' };
+const viewKeyDirections = { KeyJ: 'view-left', KeyL: 'view-right', KeyI: 'view-up', KeyK: 'view-down' };
+const moveStick = createJoystick(document.querySelector('#move-stick'));
+const viewStick = createJoystick(document.querySelector('#view-stick'));
+// 조종 중 한 프레임의 입력. x·z는 시점을 반영한 지도 방향이고 길이는 최대 1이다.
+const steering = { x: 0, z: 0, lift: 0, turn: 0, tilt: 0, throttle: 0, strafe: 0 };
+const characterOrbit = { yaw: 0, pitch: 0, at: null, dt: 0, height: null };
+const characterOffset = new THREE.Spherical(), characterCamera = new THREE.Vector3();
 const kaijuCameraOffset = new THREE.Vector3(0, 5.8, 10.0);
 let characterView = null;
 
@@ -3217,6 +3224,91 @@ function canControlKaiju() {
 function clearCharacterInput() {
   characterKeyboard.clear();
   characterPointers.clear();
+  moveStick.reset();
+  viewStick.reset();
+}
+function readSteering(time) {
+  const held = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
+  const axis = (more, less) => Number(held.has(more)) - Number(held.has(less));
+  const limit = value => THREE.MathUtils.clamp(value, -1, 1);
+  const drone = characterView.kind === 'drone';
+  const dt = THREE.MathUtils.clamp(time - (characterOrbit.at ?? time), 0, .05);
+  characterOrbit.at = time;
+  characterOrbit.dt = dt;
+  steering.lift = axis('rise', 'descend');
+  steering.turn = limit(viewStick.x + axis('view-right', 'view-left') + (drone ? axis('right', 'left') : 0));
+  steering.tilt = limit(viewStick.y + axis('view-down', 'view-up'));
+  if (drone) {
+    const { x, z } = mapDirection(moveStick.x + axis('strafe-right', 'strafe-left'), moveStick.y + axis('down', 'up'), 0);
+    steering.strafe = x;
+    steering.throttle = -z;
+    return;
+  }
+  turnCharacterView(steering.turn * dt * 1.8, steering.tilt * dt * 1.3);
+  Object.assign(steering, mapDirection(moveStick.x + axis('right', 'left'), moveStick.y + axis('down', 'up'), characterOrbit.yaw));
+  if (steering.lift && characterView.kind !== 'kaiju') changeCharacterAltitude(steering.lift * dt * 6.5);
+}
+function turnCharacterView(right, down) {
+  characterOrbit.yaw = THREE.MathUtils.euclideanModulo(characterOrbit.yaw - right, Math.PI * 2);
+  characterOrbit.pitch -= down;
+}
+// 낮은 시점에서도 카메라가 산과 건물 속으로 들어가지 않게 한다.
+function characterCameraFloor(x, z) {
+  let floor = .9;
+  for (const [px, pz, height, radius] of dragonPeaks)
+    floor = Math.max(floor, THREE.MathUtils.lerp(height + .9, .9, THREE.MathUtils.smoothstep(Math.hypot(x - px, z - pz), 1.16, radius)));
+  for (const b of BUILDINGS)
+    floor = Math.max(floor, THREE.MathUtils.lerp((b.labelHeight ?? 4.6) + .9, .9, THREE.MathUtils.smoothstep(Math.hypot(x - b.x, z - b.z), 3.7, 6.4)));
+  return floor;
+}
+function sightBlockHeight(x, z) {
+  let height = 0;
+  for (const [px, pz, top, radius] of dragonPeaks)
+    height = Math.max(height, THREE.MathUtils.lerp(top, 0, THREE.MathUtils.smoothstep(Math.hypot(x - px, z - pz), .4, radius * .85)));
+  for (const b of BUILDINGS)
+    if (b.group.visible && Math.abs(x - b.x) < 4 && Math.abs(z - b.z) < 3.2) height = Math.max(height, b.labelHeight ?? 4.6);
+  return height;
+}
+// 건물이나 산이 대상을 가리면, 그 위로 내려다보이는 카메라 높이를 구한다.
+function clearSightHeight() {
+  const { x, y, z } = controls.target, away = Math.hypot(camera.position.x - x, camera.position.z - z);
+  let height = 0;
+  for (let part = .2; part <= 1; part += .1) {
+    const top = sightBlockHeight(THREE.MathUtils.lerp(x, camera.position.x, part), THREE.MathUtils.lerp(z, camera.position.z, part));
+    if (top > y) height = Math.max(height, y + (top - y) / part);
+  }
+  return Math.min(height, y + away * 2.1);
+}
+// 대상 뒤의 기본 카메라 위치를 시점 스틱으로 돌린 만큼 옮긴다.
+function followCharacter(offset, avoidLand = true) {
+  characterOffset.setFromVector3(offset);
+  const polar = THREE.MathUtils.clamp(characterOffset.phi + characterOrbit.pitch, controls.minPolarAngle + .02, 1.37);
+  characterOrbit.pitch = polar - characterOffset.phi;
+  characterOffset.phi = polar;
+  characterOffset.theta += characterOrbit.yaw;
+  camera.position.copy(controls.target).add(characterCamera.setFromSpherical(characterOffset));
+  if (!avoidLand) return;
+  const wanted = Math.max(clearSightHeight(), characterCameraFloor(camera.position.x, camera.position.z), camera.position.y);
+  characterOrbit.height = THREE.MathUtils.damp(characterOrbit.height ?? wanted, wanted, 6, characterOrbit.dt);
+  camera.position.y = Math.max(camera.position.y, characterOrbit.height);
+}
+function canChangeAltitude() {
+  return ['ufo', 'drone', 'dragon'].includes(characterView?.kind) || Boolean(characterView?.kind === 'robot' && robotEvent.boosting);
+}
+function changeCharacterAltitude(amount) {
+  if (characterView.kind === 'dragon') blueDragon.changeAltitude(amount);
+  else if (characterView.kind === 'ufo') {
+    const from = amount > 0 ? Math.max(ufoFlight.altitude, ufo.position.y) : ufoFlight.altitude;
+    ufoFlight.altitude = THREE.MathUtils.clamp(from + amount, 5.75, 18.5);
+  } else if (characterView.kind === 'robot' && robotEvent.boosting)
+    robotEvent.altitude = THREE.MathUtils.clamp(robotEvent.altitude + amount, 2.5, 16);
+}
+function showAltitudeControls() {
+  const shown = canChangeAltitude();
+  characterRiseButton.hidden = !shown;
+  characterJumpButton.hidden = !shown && characterView.kind !== 'kaiju';
+  characterJumpButton.querySelector('kbd').hidden = !shown;
+  characterJumpLabel.textContent = shown ? '하강' : '점프';
 }
 const characterJumpButton = document.querySelector('#character-jump');
 const characterActionLabel = characterActionButton.querySelector('span');
@@ -3226,29 +3318,26 @@ const characterRiseButton = document.querySelector('#character-rise');
 const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론' };
 function beginCharacterControl(kind) {
   if (characterView || panel.classList.contains('open') || updateDialog?.open) return false;
+  Object.assign(characterOrbit, { yaw: 0, pitch: 0, at: null, dt: 0, height: null });
+  Object.assign(steering, { x: 0, z: 0, lift: 0, turn: 0, tilt: 0, throttle: 0, strafe: 0 });
   characterView = { kind, target: (fly?.toT ?? controls.target).clone(), position: (fly?.toP ?? camera.position).clone() };
   fly = null;
   controls.enabled = false;
   characterControls.hidden = false;
   characterControls.setAttribute('aria-label', characterNames[kind] + ' 조종');
-  const altitudeControls = kind === 'ufo' || kind === 'drone';
-  characterJumpButton.hidden = kind === 'robot' || kind === 'turtle';
-  characterActionButton.hidden = kind === 'turtle';
-  characterRiseButton.hidden = !altitudeControls;
-  characterJumpButton.querySelector('kbd').hidden = !altitudeControls;
-  characterJumpLabel.textContent = kind === 'dragon' || altitudeControls ? '하강' : '점프';
-  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '상승', ufo: '빔 켜기', turtle: '', drone: '사진 저장' }[kind];
+  showAltitudeControls();
+  characterActionButton.hidden = kind === 'turtle' || kind === 'dragon';
+  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '', ufo: '빔 켜기', turtle: '', drone: '사진 저장' }[kind];
   characterActionButton.removeAttribute('aria-pressed');
   characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀', turtle: '원래 자리로', drone: '지도 시점으로' }[kind] ?? '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
   characterActionButton.disabled = kind === 'drone' && dronePhotoBusy;
-  characterControls.querySelector('[data-direction="left"]').setAttribute('aria-label', kind === 'drone' ? '왼쪽 회전' : '왼쪽');
-  characterControls.querySelector('[data-direction="right"]').setAttribute('aria-label', kind === 'drone' ? '오른쪽 회전' : '오른쪽');
   document.body.classList.add('character-controlling');
   renderer.domElement.focus({ preventScroll: true });
   return true;
 }
 function restoreCharacterView() {
+  endViewDrag();
   const focusInControls = characterControls.contains(document.activeElement);
   clearCharacterInput();
   characterControls.hidden = true;
@@ -3270,8 +3359,6 @@ function stopCharacter(time, followReturn = true) {
     sendUfoAway(time);
     restoreCharacterView();
   } else if (characterView?.kind === 'drone') {
-    endDroneLook();
-    document.body.classList.remove('drone-controlling');
     dronePhotoPending = false;
     dronePhotoBusy = false;
     characterActionButton.disabled = false;
@@ -3298,10 +3385,14 @@ function characterAction(action) {
   if (!characterView || characterView.kind === 'turtle') return;
   const time = clock.getElapsedTime();
   if (characterView.kind === 'robot') {
+    if (action !== 'primary') return changeCharacterAltitude(action === 'rise' ? 1.6 : -1.6);
     robotEvent.boosting = !robotEvent.boosting;
+    robotEvent.altitude = 7.8;
     characterActionLabel.textContent = robotEvent.boosting ? '착륙' : '부스터';
+    clearLift();
+    showAltitudeControls();
   } else if (characterView.kind === 'dragon') {
-    blueDragon.changeAltitude(action === 'jump' ? -2.6 : 2.6);
+    changeCharacterAltitude(action === 'jump' ? -2.6 : 2.6);
   } else if (characterView.kind === 'ufo') {
     ufoAction(action);
   } else if (characterView.kind === 'drone') {
@@ -3316,8 +3407,27 @@ function characterAction(action) {
 renderer.domElement.tabIndex = -1;
 renderer.domElement.setAttribute('aria-label', '3D 지도');
 characterActionButton.addEventListener('click', () => characterAction('primary'));
-characterJumpButton.addEventListener('click', () => characterAction('jump'));
-characterRiseButton.addEventListener('click', () => characterAction('rise'));
+// 상승·하강은 한 번 누르면 한 단계, 누르고 있으면 계속 움직인다.
+for (const [button, action, lift] of [[characterRiseButton, 'rise', 'rise'], [characterJumpButton, 'jump', 'descend']]) {
+  let pressed = false;
+  button.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !canChangeAltitude()) return;
+    pressed = true;
+    button.setPointerCapture(event.pointerId);
+    characterPointers.set(event.pointerId, lift);
+    characterAction(action);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    button.addEventListener(type, event => characterPointers.delete(event.pointerId));
+  button.addEventListener('click', () => {
+    if (!pressed) characterAction(action);
+    pressed = false;
+  });
+}
+function clearLift() {
+  characterPointers.clear();
+  for (const code of ['KeyE', 'KeyQ']) characterKeyboard.delete(code);
+}
 characterStopButton.addEventListener('click', () => stopCharacter(clock.getElapsedTime()));
 addEventListener('keydown', event => {
   if (!characterView || event.isComposing || event.metaKey || event.ctrlKey || event.altKey
@@ -3327,19 +3437,18 @@ addEventListener('keydown', event => {
     stopCharacter(clock.getElapsedTime());
     return;
   }
-  if (characterView.kind === 'ufo' && (event.code === 'KeyE' || event.code === 'KeyQ')) {
+  if ((event.code === 'KeyE' || event.code === 'KeyQ') && canChangeAltitude()) {
     event.preventDefault();
-    if (!event.repeat) characterAction(event.code === 'KeyE' ? 'rise' : 'jump');
+    characterKeyboard.set(event.code, event.code === 'KeyE' ? 'rise' : 'descend');
     return;
   }
   if (event.code === 'KeyF' || (event.code === 'Space' && !event.target.closest?.('button'))) {
     event.preventDefault();
-    if (!event.repeat) characterAction(event.code === 'KeyF' ? 'primary' : 'jump');
+    if (!event.repeat) characterAction(event.code === 'KeyF' || characterView.kind === 'robot' ? 'primary' : 'jump');
     return;
   }
   const flightDirection = characterView.kind === 'drone' ? droneKeyDirections[event.code] : undefined;
-  const direction = flightDirection ?? characterDirection[event.code]
-    ?? ((event.code === 'Space' || event.code === 'Enter') ? event.target.dataset?.direction : null);
+  const direction = flightDirection ?? characterDirection[event.code] ?? viewKeyDirections[event.code];
   if (!direction) return;
   event.preventDefault();
   characterKeyboard.set(event.code, direction);
@@ -3347,15 +3456,6 @@ addEventListener('keydown', event => {
 addEventListener('keyup', event => characterKeyboard.delete(event.code));
 addEventListener('blur', clearCharacterInput);
 document.addEventListener('visibilitychange', () => { if (document.hidden) clearCharacterInput(); });
-for (const button of characterControls.querySelectorAll('[data-direction]')) {
-  button.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    button.setPointerCapture(event.pointerId);
-    characterPointers.set(event.pointerId, button.dataset.direction);
-  });
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    button.addEventListener(event, event => characterPointers.delete(event.pointerId));
-}
 // 연기·먼지 퍼프 (UFO 파괴, 로봇 이륙 공용)
 const smokePuffs = [];
 function spawnSmoke(x, y, z, t, count = 10, color = 0xcfd8d2, spread = 1.4) {
@@ -3440,14 +3540,12 @@ function poseKaiju(t, step, amp, baseY = -.9) {
   head.rotation.y = Math.sin(t * .4) * .18;
 }
 function updateControlledKaiju(f, t) {
-  const directions = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
-  const x = Number(directions.has('right')) - Number(directions.has('left'));
-  const z = Number(directions.has('down')) - Number(directions.has('up'));
+  const { x, z } = steering;
   const dt = THREE.MathUtils.clamp(t - f.lastT, 0, .05);
   f.lastT = t;
-  const speed = 5.4, norm = Math.hypot(x, z) || 1;
-  f.vx = THREE.MathUtils.damp(f.vx, x / norm * speed, 8, dt);
-  f.vz = THREE.MathUtils.damp(f.vz, z / norm * speed, 8, dt);
+  const speed = 5.4;
+  f.vx = THREE.MathUtils.damp(f.vx, x * speed, 8, dt);
+  f.vz = THREE.MathUtils.damp(f.vz, z * speed, 8, dt);
   kaiju.position.x += f.vx * dt;
   kaiju.position.z += f.vz * dt;
   const edge = Math.max(1, Math.hypot(kaiju.position.x, kaiju.position.z) / 23);
@@ -3479,7 +3577,7 @@ function updateControlledKaiju(f, t) {
   }
   animateHangangBridges(bridges, 0, 0, t);
   controls.target.set(kaiju.position.x, 1.16 + (kaiju.position.y + .9) * .32, kaiju.position.z);
-  camera.position.copy(controls.target).add(kaijuCameraOffset);
+  followCharacter(kaijuCameraOffset);
   return inWater;
 }
 function updateKaiju(t) {
@@ -3869,7 +3967,7 @@ function startRobotControl(time) {
   if (!canControlRobot(time) || !beginCharacterControl('robot')) return;
   islandStage.attach(robot);
   robotEvent = { controlled: true, lastT: time, vx: 0, vz: 0, stride: 0, verticalSpeed: 0,
-    boosting: false, hangarOpen: assemblyDock.visible };
+    boosting: false, altitude: 7.8, hangarOpen: assemblyDock.visible };
 }
 function robotSurface(x, z, hangarOpen) {
   const [near, far] = riverBanks(x);
@@ -3896,29 +3994,30 @@ function robotSurface(x, z, hangarOpen) {
 function updateControlledRobot(state, time) {
   const dt = THREE.MathUtils.clamp(time - state.lastT, 0, .05);
   state.lastT = time;
-  const dirs = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
-  const dx = Number(dirs.has('right')) - Number(dirs.has('left'));
-  const dz = Number(dirs.has('down')) - Number(dirs.has('up'));
-  const norm = Math.hypot(dx, dz) || 1;
+  const { x: dx, z: dz } = steering;
   const pos = robot.position, feet = pos.y - robotFootOffset;
   const ground = robotSurface(pos.x, pos.z, state.hangarOpen);
   const flying = state.boosting || feet > ground + .25;
   const speed = flying ? 8.2 : 4.2;
-  state.vx = THREE.MathUtils.damp(state.vx, dx / norm * speed, 8, dt);
-  state.vz = THREE.MathUtils.damp(state.vz, dz / norm * speed, 8, dt);
+  state.vx = THREE.MathUtils.damp(state.vx, dx * speed, 8, dt);
+  state.vz = THREE.MathUtils.damp(state.vz, dz * speed, 8, dt);
   let x = pos.x + state.vx * dt, z = pos.z + state.vz * dt;
   const edge = Math.max(1, Math.hypot(x, z) / 23.35);
   x /= edge;
   z /= edge;
-  const surface = robotSurface(x, z, state.hangarOpen);
-  let floor = ground;
+  let surface = robotSurface(x, z, state.hangarOpen), floor = ground;
+  // 벽에 비스듬히 닿으면 멈추지 않고 벽을 따라 미끄러진다.
+  if (surface > feet + .37) for (const [slideX, slideZ] of [[x, pos.z], [pos.x, z]]) {
+    surface = robotSurface(slideX, slideZ, state.hangarOpen);
+    if (surface <= feet + .37) { x = slideX; z = slideZ; break; }
+  }
   if (surface <= feet + .37) {
     floor = surface;
     state.stride += Math.hypot(x - pos.x, z - pos.z) * 4;
     pos.x = x;
     pos.z = z;
   }
-  const targetFeet = state.boosting ? 7.8 : floor;
+  const targetFeet = state.boosting ? Math.max(floor, state.altitude) : floor;
   const rise = THREE.MathUtils.clamp((targetFeet - feet) * 2.7, -8.5, 6.8);
   state.verticalSpeed = THREE.MathUtils.damp(state.verticalSpeed, rise, 7, dt);
   pos.y = robotFootOffset + Math.max(floor, feet + state.verticalSpeed * dt);
@@ -3942,7 +4041,7 @@ function updateControlledRobot(state, time) {
   for (const [i, leg] of robotLegs.entries()) leg.rotation.x = flying ? -.1 : (i === 0 ? swing : -swing);
   updateRobotExhaust(time, state.boosting ? .86 : flying ? .26 : 0);
   controls.target.set(pos.x, pos.y + .62, pos.z);
-  camera.position.copy(controls.target).add(robotCameraOffset);
+  followCharacter(robotCameraOffset);
 }
 function startRobot(t) {
   if (!robotEvent) robotEvent = { start: t };
@@ -4038,7 +4137,6 @@ droneTag.hidden = true;
 droneTag.addEventListener('click', startDroneControl);
 sceneEl.append(droneTag);
 const droneLabel = { el: droneTag, width: 50, height: 32 };
-const droneEmptyInput = new Set();
 const droneBearing = document.querySelector('#drone-bearing');
 const droneArrow = document.querySelector('#drone-arrow');
 const dronePhotoStatus = document.querySelector('#drone-photo-status');
@@ -4100,46 +4198,46 @@ function saveDronePhoto() {
 function startDroneControl() {
   if (!beginCharacterControl('drone')) return;
   drone.begin();
-  document.body.classList.add('drone-controlling');
 }
 
-const droneCanvas = renderer.domElement;
-let droneLook = null;
-function endDroneLook(event) {
-  if (!droneLook || (event && droneLook.id !== event.pointerId)) return;
-  const id = droneLook.id;
-  droneLook = null;
-  if (droneCanvas.hasPointerCapture(id)) droneCanvas.releasePointerCapture(id);
+// 스틱 밖의 지도를 끌어도 시점이 돈다. 이동 스틱을 쥔 채 다른 손가락으로도 된다.
+const viewCanvas = renderer.domElement;
+let viewDrag = null;
+function endViewDrag(event) {
+  if (!viewDrag || (event && viewDrag.id !== event.pointerId)) return;
+  const id = viewDrag.id;
+  viewDrag = null;
+  if (viewCanvas.hasPointerCapture(id)) viewCanvas.releasePointerCapture(id);
 }
-droneCanvas.addEventListener('pointerdown', event => {
-  if (characterView?.kind !== 'drone' || !event.isPrimary || event.button !== 0) return;
+viewCanvas.addEventListener('pointerdown', event => {
+  if (!characterView || viewDrag || event.button !== 0) return;
   downAt = null;
-  droneLook = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  droneCanvas.setPointerCapture(event.pointerId);
+  viewDrag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  viewCanvas.setPointerCapture(event.pointerId);
 });
-droneCanvas.addEventListener('pointermove', event => {
-  if (!droneLook || droneLook.id !== event.pointerId) return;
-  drone.look(event.clientX - droneLook.x, event.clientY - droneLook.y);
-  droneLook.x = event.clientX;
-  droneLook.y = event.clientY;
+viewCanvas.addEventListener('pointermove', event => {
+  if (viewDrag?.id !== event.pointerId) return;
+  const dx = event.clientX - viewDrag.x, dy = event.clientY - viewDrag.y;
+  if (characterView?.kind === 'drone') drone.look(dx, dy);
+  else turnCharacterView(dx * .006, dy * .005);
+  viewDrag.x = event.clientX;
+  viewDrag.y = event.clientY;
 });
 for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
-  droneCanvas.addEventListener(event, endDroneLook);
-addEventListener('blur', () => endDroneLook());
-document.addEventListener('visibilitychange', () => { if (document.hidden) endDroneLook(); });
+  viewCanvas.addEventListener(event, endViewDrag);
+addEventListener('blur', () => endViewDrag());
+document.addEventListener('visibilitychange', () => { if (document.hidden) endViewDrag(); });
 const dragonCameraOffset = new THREE.Vector3(0, 5.4, 11.5);
 const dragonCameraTarget = new THREE.Vector3();
 function startDragonControl(time) {
   if (blueDragon.canControl() && beginCharacterControl('dragon')) blueDragon.beginControl(time);
 }
 function updateDragonControl(time) {
-  const directions = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
-  const x = Number(directions.has('right')) - Number(directions.has('left'));
-  const z = Number(directions.has('down')) - Number(directions.has('up'));
+  const { x, z } = steering;
   blueDragon.guide(time, x, z, reducedMotion.matches);
   blueDragon.head.getWorldPosition(dragonCameraTarget);
   controls.target.copy(dragonCameraTarget);
-  camera.position.copy(controls.target).add(dragonCameraOffset);
+  followCharacter(dragonCameraOffset);
 }
 const rooftopDuel = createRooftopDuel(whiteHouseBuilding.group);
 const islandTurtle = createIslandTurtle(islandStage, islandVoyage, shoreline, seaLevel);
@@ -4154,13 +4252,11 @@ function startTurtleControl() {
   islandTurtle.beginControl();
 }
 function steerTurtle() {
-  const directions = new Set([...characterKeyboard.values(), ...characterPointers.values()]);
-  islandTurtle.steer(Number(directions.has('right')) - Number(directions.has('left')),
-    Number(directions.has('down')) - Number(directions.has('up')));
+  islandTurtle.steer(steering.x, steering.z);
 }
 function followTurtle() {
   controls.target.copy(homeTarget).add(islandVoyage.position);
-  camera.position.copy(controls.target).add(turtleCameraOffset);
+  followCharacter(turtleCameraOffset, false);
 }
 const updateMapEnvironment = createMapEnvironment({
   scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer
@@ -4200,6 +4296,7 @@ const clock = new THREE.Clock();
   if (panelOpen) stopCharacter(t, false);
   turtleReserved = islandTurtle.firstPending && !panelOpen && !document.hidden
     && !reducedMotion.matches && t >= islandTurtle.dueAt - 15;
+  if (characterView) readSteering(t);
   if (characterView?.kind === 'turtle') steerTurtle();
   islandTurtle.update(t, quiet && !panelOpen && !document.hidden && !reducedMotion.matches,
     panelOpen, reducedMotion.matches);
@@ -4246,9 +4343,7 @@ const clock = new THREE.Clock();
   else blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active, reducedMotion.matches);
   rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
   const dronePiloted = characterView?.kind === 'drone';
-  const droneInput = dronePiloted
-    ? new Set([...characterKeyboard.values(), ...characterPointers.values()]) : droneEmptyInput;
-  drone.update(t, droneInput, reducedMotion.matches, camera.aspect);
+  drone.update(t, steering, reducedMotion.matches, camera.aspect);
   const prompt = canControlKaiju() ? '괴수를 누르면 조종할 수 있어요 · '
     : canControlRobot(t) ? '로봇을 누르면 조종할 수 있어요 · '
     : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · '
