@@ -6783,6 +6783,21 @@
    ]
   },
   {
+   "id": "presidential-strategic-investment-advisor",
+   "organizationId": "executive",
+   "title": "국가전략투자보좌관",
+   "parentId": "president",
+   "asOf": "2026-12-22",
+   "structureFrom": "2026-08-30",
+   "structureSourceIds": [
+    "strategic-investment-advisor-title",
+    "president-secretariat-roster-2026-12-22"
+   ],
+   "aliases": [
+    "메가프로젝트보좌관"
+   ]
+  },
+  {
    "id": "presidential-finance-advisor",
    "organizationId": "executive",
    "title": "재정기획보좌관",
@@ -7037,6 +7052,18 @@
    "structureFrom": "2026-06-04",
    "structureSourceIds": [
     "president-secretariat-roster"
+   ]
+  },
+  {
+   "id": "secretary-public-safety",
+   "organizationId": "executive",
+   "title": "국민안전비서관",
+   "parentId": "presidential-civil-affairs-senior",
+   "asOf": "2026-12-22",
+   "structureFrom": "2026-02-24",
+   "structureSourceIds": [
+    "public-safety-secretary-created",
+    "president-secretariat-roster-2026-12-22"
    ]
   },
   {
@@ -8273,10 +8300,23 @@
    "organizationId": "executive",
    "title": "대통령경호처차장",
    "parentId": "presidential-security-director",
-   "asOf": "2026-12-14",
-   "structureFrom": "2026-12-14",
+   "asOf": "2026-12-04",
+   "structureFrom": "2026-12-04",
    "structureSourceIds": [
-    "national-security-office-roster"
+    "security-policy-officer-resignation-nocut"
+   ],
+   "vacant": true
+  },
+  {
+   "id": "presidential-security-policy-officer",
+   "organizationId": "executive",
+   "title": "대통령경호처 정책관",
+   "parentId": "presidential-security-director",
+   "asOf": "2026-12-04",
+   "structureFrom": "2026-12-04",
+   "structureSourceIds": [
+    "security-policy-officer-resignation-nocut",
+    "security-policy-officer-resignation-khan"
    ]
   },
   {
@@ -26975,7 +27015,8 @@
    "id": "park-gwan-cheon",
    "name": "박관천",
    "relatedSourceIds": [
-    "national-security-office-roster"
+    "security-policy-officer-resignation-nocut",
+    "security-policy-officer-resignation-khan"
    ],
    "bio": {
     "bornOn": "1966",
@@ -42793,6 +42834,21 @@
     ],
     "capturedOn": "2026-12-17"
    }
+  },
+  {
+   "id": "lee-won-ju-strategic-investment",
+   "name": "이원주",
+   "relatedSourceIds": [
+    "strategic-investment-advisor-appointment",
+    "president-secretariat-roster-2026-12-22"
+   ]
+  },
+  {
+   "id": "kim-seong-jae-public-safety",
+   "name": "김성재",
+   "relatedSourceIds": [
+    "president-secretariat-roster-2026-12-22"
+   ]
   }
  ],
  "terms": [
@@ -47341,15 +47397,17 @@
    "startsOn": "2025-06-04"
   },
   {
-   "officeId": "presidential-security-deputy",
+   "officeId": "presidential-security-policy-officer",
    "personId": "park-gwan-cheon",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-04",
    "sourceIds": [
-    "national-security-office-roster"
+    "security-policy-officer-resignation-nocut",
+    "security-policy-officer-resignation-khan"
    ],
    "verificationSourceIds": [],
-   "firstVerifiedOn": "2026-12-14"
+   "firstVerifiedOn": "2026-12-04",
+   "label": "2026-12-04 사의 표명 · 수리 여부 미확인"
   },
   {
    "officeId": "audit-chair",
@@ -55439,6 +55497,31 @@
     "auto-jcs-chair-2026-12-21"
    ],
    "verificationSourceIds": []
+  },
+  {
+   "officeId": "presidential-strategic-investment-advisor",
+   "personId": "lee-won-ju-strategic-investment",
+   "startsOn": "2026-08-30",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-22",
+   "sourceIds": [
+    "strategic-investment-advisor-appointment"
+   ],
+   "verificationSourceIds": [
+    "strategic-investment-advisor-title",
+    "president-secretariat-roster-2026-12-22"
+   ]
+  },
+  {
+   "officeId": "secretary-public-safety",
+   "personId": "kim-seong-jae-public-safety",
+   "firstVerifiedOn": "2026-12-22",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-22",
+   "sourceIds": [
+    "president-secretariat-roster-2026-12-22"
+   ],
+   "verificationSourceIds": []
   }
  ],
  "sources": [
@@ -62585,6 +62668,48 @@
    "title": "행정안전부 · 장관 비서실 업무검색 (김동현 확인)",
    "url": "https://www.mois.go.kr/frt/a07/searchStaff.do?mgrDetailFlag=N&orgnzt_id=1741001&selectedTeamId=1741001",
    "datedOn": "2026-12-22"
+  },
+  {
+   "id": "president-secretariat-roster-2026-12-22",
+   "kind": "official",
+   "title": "청와대 · 대통령비서실 비서관급 공개 인사 (2026-12-22 확인)",
+   "url": "https://www.president.go.kr/information-disclosure/proactive",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "strategic-investment-advisor-appointment",
+   "kind": "article",
+   "title": "SBS Biz · 메가프로젝트 보좌관에 이원주",
+   "url": "https://biz.sbs.co.kr/amp/article/20000331565",
+   "datedOn": "2026-08-30"
+  },
+  {
+   "id": "strategic-investment-advisor-title",
+   "kind": "article",
+   "title": "머니투데이(서플 전재) · 국가전략투자보좌관 명칭 확정",
+   "url": "https://supple.kr/news/cmtjykdhm0025ei6w703l3c0j",
+   "datedOn": "2026-09-02"
+  },
+  {
+   "id": "public-safety-secretary-created",
+   "kind": "article",
+   "title": "헤럴드경제 · 민정수석실 산하 국민안전비서관 신설",
+   "url": "https://www.heraldk.com/article/2026022418104224458",
+   "datedOn": "2026-02-24"
+  },
+  {
+   "id": "security-policy-officer-resignation-nocut",
+   "kind": "article",
+   "title": "노컷뉴스 · 박관천 경호처 정책관 사의, 차장 공석",
+   "url": "https://www.nocutnews.co.kr/news/6617483",
+   "datedOn": "2026-12-04"
+  },
+  {
+   "id": "security-policy-officer-resignation-khan",
+   "kind": "article",
+   "title": "경향신문 · 박관천 경호처 정책관 사의 표명",
+   "url": "https://www.khan.co.kr/article/202612042240001",
+   "datedOn": "2026-12-04"
   }
  ]
 }
