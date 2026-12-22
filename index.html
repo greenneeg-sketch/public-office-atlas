@@ -992,6 +992,8 @@ function blueHouse() {
   const hr = blueTileRoof(2.30, 1.55, .46);
   hr.position.set(0, 2.0, 1.05); g.add(hr);
   blueHouseEaves(g, 2.0, 0, 1.615, 1.729);
+  // 여기까지의 외피는 Blender 모델이 대신하고, 불러오기에 실패할 때만 보인다.
+  g.userData.shell = g.children.filter(child => child.name !== 'briefing-door-leaf');
   finishEntranceSteps(g, { z: 1.71, width: 1.60, steps: 3, rise: .11, spacing: .19 });
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.24);
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
@@ -2489,6 +2491,32 @@ const measureLabels = new ResizeObserver(entries => {
   }
 });
 renderer.localClippingEnabled = true;
+// 청와대 외피는 Blender 모델(scripts/blender/bluehouse.py)이다. 문·계단·깃발은 blueHouse()의 것을 쓰고,
+// 모델이 3초 안에 오지 않거나 실패하면 blueHouse()의 외피를 보여준다.
+function loadBlueHouseModel(group, building) {
+  const { shell } = group.userData;
+  const showShell = visible => { for (const part of shell) part.visible = visible; };
+  showShell(false);
+  const fallback = setTimeout(showShell, 3000, true);
+  import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./assets/models/bluehouse.glb')
+  ).then(({ scene: model }) => {
+    // 창과 단청 띠는 기존 재질을 써서 야간 조명이 그대로 켜진다.
+    const shared = { glass0: windowGlass[0], glass1: windowGlass[1], glass2: windowGlass[2], frieze: eaveFrieze };
+    const shadowCasters = new Set(['tile', 'ridge', 'cap', 'stone', 'trim']);
+    model.traverse(o => {
+      o.userData.building = building;
+      if (!o.isMesh) return;
+      o.castShadow = shadowCasters.has(o.material.name); o.receiveShadow = true;
+      o.material = shared[o.material.name] ?? o.material;
+    });
+    clearTimeout(fallback); showShell(false);
+    group.add(model);
+  }).catch(error => {
+    clearTimeout(fallback); showShell(true);
+    console.warn('청와대 모델을 불러오지 못해 기본 모델을 보여줍니다.', error);
+  });
+}
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
   g.position.set(b.x, 0, b.z); g.rotation.y = buildingFacing(b);
@@ -2508,11 +2536,12 @@ for (const b of BUILDINGS) {
       const holder = new THREE.Group();
       holder.position.set(b.x, 0, b.z); holder.rotation.y = assemblyRotation;
       holder.add(model);
-      for (const pole of g.children.filter(child => child.name === 'flagpole')) holder.add(pole.clone(true));
+      for (const pole of g.children.filter(child => child.name === 'flagpole')) holder.add(pole);
       islandStage.add(holder);
       b.group = holder;
     });
   }
+  if (b.id === 'bluehouse') loadBlueHouseModel(g, b);
   const hitArea = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 5.5, 12),
     new THREE.MeshBasicMaterial({ visible: false }));
   hitArea.position.set(b.x, 2.4, b.z); hitArea.userData.building = b;

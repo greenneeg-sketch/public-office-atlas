@@ -14,3 +14,22 @@
 GPU 환경이 생기면 TRELLIS.2로 건물·캐릭터 모델을 만들어 비교 경로
 (`?model=blender` 방식)에 먼저 올려 판단하는 순서를 권한다. 기본 화면은
 절차적 모델 유지가 기존 결정이다.
+
+## 2026-12-22 재검토 (M3 Pro, RAM 18GB Mac)
+
+위 표는 GPU가 없는 환경 기준이다. 이 Mac에서 달라진 점과 바로잡을 점만 적는다.
+
+- **Blender MCP: 적용.** Blender 5.3.1과 Blender Lab 공식 MCP 서버 1.0.2
+  (GPL-3.0)를 설치하고, 서버를 거쳐 청와대 모델을 만들었다(기본 화면에 사용). 서버는 이 Mac의
+  localhost:9876에서만 열리고, 자동 시작은 꺼 두어 필요할 때만 켠다. 결과물은 삼각형
+  약 5만 2천 개, 압축 후 535KB다.
+- **TRELLIS.2: 라이선스 설명 정정.** 코드·가중치는 MIT지만 기본 파이프라인이 배경 제거에
+  RMBG-2.0(CC BY-NC 4.0)을, 이미지 인식에 이용 승인이 필요한 DINOv3를 쓴다. 상업 이용
+  전에는 이 둘을 바꾸거나 허락을 받아야 한다.
+
+청와대 모델을 다시 만드는 명령(저장소 폴더에서 실행):
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender --background --python scripts/blender/bluehouse.py -- "$PWD"
+npx @gltf-transform/cli@4.2.1 meshopt --level high assets/models/bluehouse.glb assets/models/bluehouse.glb
+```
