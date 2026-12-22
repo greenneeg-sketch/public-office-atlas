@@ -231,7 +231,47 @@ def ball(joint, look, color, at, r, rings=10, n=16, **kw):
     return hard(joint, look, color, v, f, sharp=60, **kw)
 
 
-def export(filename, reach=.5, dark=.45, samples=32, apart=False):
+class Batch:
+    """작은 조각 수천 개를 한 물체로 모은다. 면의 방향은 조각 가운데에서 바깥쪽으로 맞춘다."""
+
+    def __init__(self):
+        self.v, self.f, self.c = [], [], []
+
+    def add(self, verts, faces, color, up=False, core=None):
+        base = len(self.v)
+        p = np.asarray(verts, float)
+        mid = p.mean(0) if core is None else np.array(core, float)
+        tone = rgb(color) if isinstance(color, str) else color
+        for face in faces:
+            q = p[list(face)]
+            n = sum(np.cross(q[i] - q[0], q[i + 1] - q[0]) for i in range(1, len(q) - 1))
+            if n @ ((0, 1, 0) if up else q.mean(0) - mid) < 0:
+                face = face[::-1]
+            self.f.append([base + i for i in face])
+            self.c.append(tone)
+        self.v += p.tolist()
+
+    def box(self, color, size, at, turn=0, skip=()):
+        """skip은 만들지 않을 면: 0 왼쪽, 1 오른쪽, 2 아래, 3 위, 4 뒤, 5 앞."""
+        k, s = math.cos(turn), math.sin(turn)
+        v = [(at[0] + x * k + z * s, at[1] + b * size[1] / 2, at[2] - x * s + z * k)
+             for a in (-1, 1) for b in (-1, 1) for c in (-1, 1) for x, z in ((a * size[0] / 2, c * size[2] / 2),)]
+        self.add(v, [f for i, f in enumerate(CUBE) if i not in skip], color, core=at)
+
+    def emit(self, joint, look):
+        mesh = bpy.data.meshes.new(joint)
+        mesh.from_pydata(to_blender(np.asarray(self.v, 'f')).tolist(), [], self.f)
+        mesh.polygons.foreach_set('use_smooth', [False] * len(self.f))
+        layer = mesh.color_attributes.new('Color', 'FLOAT_COLOR', 'CORNER')
+        layer.data.foreach_set('color', np.array([[*c, 1] for c, f in zip(self.c, self.f) for _ in f], 'f').ravel())
+        obj = bpy.data.objects.new(joint, mesh)
+        obj['joint'], obj['look'] = joint, look
+        bpy.context.scene.collection.objects.link(obj)
+        objects.append(obj)
+        return obj
+
+
+def export(filename, reach=.5, dark=.45, samples=32, apart=False, compress=False):
     """구석 그늘을 색에 굽고, 관절·재질별로 합쳐 내보낸다.
     apart는 서로 다른 관절이 한자리에 겹쳐 있을 때 남의 그늘을 받지 않게 한다."""
     scene = bpy.context.scene
@@ -295,6 +335,6 @@ def export(filename, reach=.5, dark=.45, samples=32, apart=False):
         e.name = joint
     out = os.path.join(ROOT, 'assets/models', filename)
     bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE',
-                              export_animations=False)
+                              export_animations=False, export_meshopt_compression_enable=compress)
     print(filename, {'tris': sum(len(f.vertices) - 2 for *_, o in joined for f in o.data.polygons),
                      'meshes': len(joined), 'bytes': os.path.getsize(out)})

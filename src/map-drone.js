@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=blender-props';
+import { loadFigure, wearFigure } from './figures.js?v=riverside';
 
 const { clamp, damp, euclideanModulo, smoothstep } = THREE.MathUtils;
 const patrolX = 21, patrolZ = 12.5, patrolCenterZ = 1.4;

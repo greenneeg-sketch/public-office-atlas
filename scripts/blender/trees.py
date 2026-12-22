@@ -167,9 +167,67 @@ for j, (y, r, h) in enumerate(levels):
     leaves.append(obj('tier', v, f, False))
 finish('fir', wood, leaves, '#7b5c45', '#30543f', '#668c69', .3)
 
-# 다듬은 산울타리
-finish('hedge', [], [foliage([], .05, 640, .035, 6, 11, boxes=[(0, .25, 0, 2.86, .58, .46)])], '#7b5c45', '#40664a', '#7f9f6c', .3)
+# 다듬은 산울타리: 어두운 속 위에 잎을 촘촘히 붙이고, 앞에는 낮은 철쭉을 심는다
+def leafy_hedge():
+    rng = random.Random(12)
+    v, f, c = [], [], []
+
+    def leaf(p, n, size, colors):
+        n = (Vector(n) + Vector([rng.uniform(-.75, .75) for _ in range(3)])).normalized()
+        u = n.cross(Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))).normalized()
+        w = n.cross(u)
+        p, k, s = Vector(p) + n * .012, len(v), size * rng.uniform(.75, 1.25)
+        v.extend([tuple(p - u * s), tuple(p - w * s * .55 + n * s * .2), tuple(p + u * s), tuple(p + w * s * .55 + n * s * .2)])
+        f.append((k, k + 1, k + 2, k + 3))
+        tone = np.array(linear(rng.choice(colors))[:3]) * rng.uniform(.8, 1.2)
+        c.append(tone)
+
+    def solid(x, y, z, w, h, d, color):
+        k = len(v)
+        v.extend([(x + a * w / 2, y + b_ * h / 2, z + e * d / 2) for a in (-1, 1) for b_ in (-1, 1) for e in (-1, 1)])
+        f.extend([tuple(k + i for i in q) for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (1, 5, 7, 3), (0, 2, 6, 4))])
+        c.extend([np.array(linear(color)[:3])] * 6)
+
+    W, H, D = 2.90, .52, .42
+    solid(0, H / 2 - .02, 0, W - .05, H - .02, D - .05, '#2f4c30')
+    green = ('#4c7747', '#5a874f', '#416a40', '#6b9959')
+    wave = lambda x: .012 * math.sin(x * 9) + .010 * math.sin(x * 23 + 1)
+    for _ in range(620):
+        x = rng.uniform(-W / 2, W / 2)
+        leaf((x, H + wave(x), rng.uniform(-D / 2, D / 2)), (0, 1.5, 0), .048, green)
+    for sign, count in ((1, 640), (-1, 260)):
+        for _ in range(count):
+            leaf((rng.uniform(-W / 2, W / 2), rng.uniform(.02, H), sign * D / 2), (0, .5, sign), .048, green)
+    for sign in (-1, 1):
+        for _ in range(90):
+            leaf((sign * W / 2, rng.uniform(.02, H), rng.uniform(-D / 2, D / 2)), (sign, .5, 0), .048, green)
+    bloom = (('#d9437e', '#e25f95', '#c93470'), ('#f3e3e6', '#f7f0ea'), ('#e98bb0', '#e0709f'))
+    for i in range(11):                                       # 철쭉 덤불
+        x, r = -1.32 + i * .264, rng.uniform(.125, .155)
+        colors = bloom[(i * 2) % 3 if i % 4 else 0]
+        for j in range(96):
+            a, b_ = rng.uniform(0, math.tau), math.asin(rng.uniform(.05, 1))
+            n = (math.cos(a) * math.cos(b_), math.sin(b_), math.sin(a) * math.cos(b_))
+            leaf((x + r * n[0] * 1.15, r * 1.25 * n[1], D / 2 + .07 + r * .85 * n[2]), n, .042 if j % 3 else .050, colors if j % 3 else green)
+        solid(x, r * .38, D / 2 + .03, r * 1.0, r * .76, r * .8, '#47683b')
+    o = obj('hedge', v, f, False)
+    mesh = o.data
+    mesh.materials.append(mat)
+    p = np.array(v)
+    layer = mesh.color_attributes.new('Color', 'BYTE_COLOR', 'CORNER')
+    out = []
+    for face, tone in zip(f, c):
+        shade = .55 + .45 * min(1, max(0, p[list(face)][:, 1].mean() / .34))     # 밑동으로 갈수록 그늘
+        out += [[*np.clip(tone * shade, 0, 1), 1]] * len(face)
+    layer.data.foreach_set('color', np.array(out, 'f').ravel())
+    mesh.color_attributes.active_color = layer
+    mesh.color_attributes.render_color_index = 0
+    print('hedge tris', sum(len(q.vertices) - 2 for q in mesh.polygons))
+
+
+leafy_hedge()
 
 out = os.path.join(ROOT, 'assets/models/trees.glb')
-bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE', export_animations=False)
+bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE', export_animations=False,
+                          export_meshopt_compression_enable=True)
 print(os.path.getsize(out))

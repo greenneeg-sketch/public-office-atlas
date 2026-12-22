@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js';
+import { loadFigure, wearFigure } from './figures.js?v=riverside';
 
 const { euclideanModulo, lerp, smoothstep } = THREE.MathUtils;
 
@@ -49,7 +49,8 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
   const routePoints = [new THREE.Vector3(-37, 0, -1.5)];
   for (let x = -28; x <= 28; x += 2) {
     // Keep clear of the edge piers to the west and the Olympic Bridge's central tower.
-    const lane = .33 + .17 * smoothstep(x, 1.2, 4.6) + .10 * smoothstep(x, 8, 10.3);
+    const lane = .33 + .17 * smoothstep(x, 1.2, 4.6) + .10 * smoothstep(x, 8, 10.3)
+      - .32 * Math.exp(-(((x + 6.7) / 2.2) ** 2));                 // 국회 앞은 호안이 강 쪽으로 나와 있다
     routePoints.push(new THREE.Vector3(x, 0, riverCenter(x) + lane));
   }
   for (const [x, z] of [[37, 3.8], [36, 19], [26, 30.5]])

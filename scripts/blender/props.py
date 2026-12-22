@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figure import V3, ball, begin, block, export, hard, lathe, mix, rgb, slab, smooth, tube
 from texture import noise
 
-begin({n: (0, 0, 0) for n in ('lantern', 'monument', 'lamppost', 'bollard')},
+begin({n: (0, 0, 0) for n in ('lantern', 'monument', 'lamppost', 'bollard', 'justice')},
       {'stone': (.9, 0, 0), 'metal': (.45, .15, 0), 'glow': (.5, 0, 1)})
 L, PALE, STONE, WORN = 'lantern', '#d5cfbf', '#c5beac', '#a9a392'
 
@@ -125,4 +125,35 @@ lathe(B, 'glow', '#f4efdc', [(.043, .308), (.043, .386)], (0, 0, 0), n=12)
 for i in range(3):
     lathe(B, 'metal', IRON, [(.043, .320 + i * .022), (.056, .315 + i * .022), (.056, .320 + i * .022), (.043, .327 + i * .022)], (0, 0, 0), n=12)
 lathe(B, 'metal', IRON, [(.058, .382), (.060, .394), (.040, .410), (.001, .414)], (0, 0, 0), n=12)
-export('props.glb', reach=.14, dark=.45, apart=True)
+# ---- 대법원 잔디광장 '법과 정의의 상': 세로 고리는 해태의 뿔과 꼬리, 가로 고리는 저울
+J = 'justice'
+
+
+def band(color, center, radii, a0, a1, width, depth, turn, m=44):
+    """각도 a0에서 a1까지 두께가 변하는 납작한 고리. width·depth는 0~1을 받는 함수, turn은 세로축 회전."""
+    v, k, s = [], math.cos(turn), math.sin(turn)
+    for i in range(m + 1):
+        t = i / m
+        a = a0 + (a1 - a0) * t
+        for r, d in ((0, -1), (0, 1), (-1, 1), (-1, -1)):
+            x, y, z = (radii[0] + r * width(t)) * math.cos(a), (radii[1] + r * width(t)) * math.sin(a), d * depth(t) / 2
+            v.append((center[0] + x * k + z * s, center[1] + y, center[2] - x * s + z * k))
+    f = [(4 * i + j, 4 * i + (j + 1) % 4, 4 * i + 4 + (j + 1) % 4, 4 * i + 4 + j) for i in range(m) for j in range(4)]
+    f += [(0, 1, 2, 3), tuple(4 * m + j for j in range(4))]
+    hard(J, 'metal', color, v, f, .004, sharp=30)
+
+
+BRONZE = '#4b5250'
+bump = lambda t: math.sin(math.pi * t)
+lathe(J, 'stone', '#a9a392', [(.235, 0), (.235, .035), (.215, .050), (.001, .050)], (0, 0, 0), n=28)
+# 세로 고리: 위 끝에서 내려와 바닥을 지나 안쪽으로 뾰족하게 올라간다
+band(BRONZE, (0, .475, 0), (.255, .430), math.radians(112), math.radians(-196), lambda t: .030 + .085 * bump(min(1, t * 1.05)) ** .8, lambda t: .035 + .105 * bump(t) ** .7, 1.05)
+# 가로 고리: 위가 평평하게 잘린 저울 접시
+band('#525956', (0, .555, 0), (.385, .400), math.radians(182), math.radians(358), lambda t: .135 - .030 * bump(t), lambda t: .125, -.10)
+for tip, foot, wide in (((.012, .86, .02), (.004, .300, .0), .040), ((-.235, .420, .03), (.010, .575, .0), .062)):   # 가운데를 가르는 두 날
+    tip, foot = np.array(tip), np.array(foot)
+    axis = (tip - foot) / np.linalg.norm(tip - foot)
+    out = np.cross(axis, (0, 0, 1))
+    v = [tip, foot + out * wide, foot - out * wide, foot + np.array((0, 0, wide * .8)), foot - np.array((0, 0, wide * .8))]
+    hard(J, 'metal', '#5b625e', v, [(0, 1, 3), (0, 3, 2), (0, 2, 4), (0, 4, 1), (1, 4, 2, 3)], sharp=10)
+export('props.glb', reach=.14, dark=.45, apart=True, compress=True)

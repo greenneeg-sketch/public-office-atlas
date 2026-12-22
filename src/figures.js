@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+// 모형을 새로 만들면 바꾼다. 브라우저에 남은 옛 모형과 새 코드가 섞이지 않는다.
+const modelVersion = 'riverside';
+
 async function loadModel(file) {
   const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
-  const url = new URL(`../assets/models/${file}`, import.meta.url).href;
+  const url = new URL(`../assets/models/${file}?v=${modelVersion}`, import.meta.url).href;
   return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url)).scene;
 }
 

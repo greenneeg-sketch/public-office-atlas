@@ -310,18 +310,18 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=estimated-end';
-import { createBlueDragon } from './src/blue-dragon.js?v=joystick';
-import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=blender-props';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=blender-duel';
+import { createBlueDragon } from './src/blue-dragon.js?v=riverside';
+import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=riverside';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=riverside';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
-import { createMapDrone } from './src/map-drone.js?v=joystick';
-import { createPressRotation } from './src/press-crew.js?v=van-antenna';
-import { createRiverCruise } from './src/river-cruise.js?v=blender-boat';
+import { createMapDrone } from './src/map-drone.js?v=riverside';
+import { createPressRotation } from './src/press-crew.js?v=riverside';
+import { createRiverCruise } from './src/river-cruise.js?v=riverside';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=blender-shore';
-import { createIslandTurtle } from './src/island-turtle.js?v=joystick';
+import { createIslandTurtle } from './src/island-turtle.js?v=riverside';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=prosecution-flag';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
@@ -1218,10 +1218,11 @@ function supremeCourt() {
   planting.scale.z = .72;
   planting.position.set(0, .23, 1.91);
   group.add(planting);
-  const sculpture = new THREE.Mesh(new THREE.TorusGeometry(.25, .038, 8, 24, Math.PI), mat(0x38484d));
-  sculpture.rotation.z = Math.PI;
-  sculpture.position.set(0, .60, 1.91);
-  group.add(sculpture, box(.055, .57, .085, 0x38484d, 0, .59, 1.91));
+  // '법과 정의의 상' 자리. 모양은 props.glb를 받은 뒤 입힌다.
+  const sculpture = new THREE.Group();
+  sculpture.name = 'law-and-justice';
+  sculpture.position.set(0, .295, 1.91);
+  group.add(sculpture);
   addFlagpole(group, { x: -.91, z: 2.53, height: 3.20, width: .86, flags: [buildingFlags.korea] });
   addFlagpole(group, { x: .89, z: 2.53, height: 3.10, width: .82, flags: [buildingFlags.court] });
   return group;
@@ -1727,23 +1728,46 @@ function simpleTree() {
   return g;
 }
 const riversideTrees = [[-11,-2,1.2],[-5.2,-2.6,1],[-.2,-3,1.3],[4.8,-2.6,1],[10.8,-2,1.2],
-  [-10.6,2.4,.9],[-4.9,2.8,1.1],[.1,3,.9],[5.1,2.8,1.1],[10.6,2.4,.9],[-7.5,-3.4,.8],[7.5,-3.4,.8]];
+  [-14.6,-3.1,.9],[-4.9,2.8,1.1],[.1,3,.9],[5.1,2.8,1.1],[10.6,2.4,.9],[-7.5,-3.4,.8],[7.5,-3.4,.8]];
 const ring = new THREE.Mesh(new THREE.RingGeometry(2.95, 3.25, 48),
   new THREE.MeshBasicMaterial({ color: 0x075f52, side: THREE.DoubleSide }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; islandStage.add(ring);
 // 옛 원뿔 산은 제거했다. 건물 뒷편 산은 아래 세 산(북악·러시모어·한라)만 둔다.
 const cloudMaterial = new THREE.MeshStandardMaterial({
-  color: 0xffffff, roughness: 1, transparent: true, opacity: .48, depthWrite: false
+  color: 0xffffff, roughness: 1, vertexColors: true, transparent: true, opacity: .48
 });
-for (const [x, y, z, s] of [[-13,12.4,-10,1.15],[-2,13.6,-12,1.5],[7,12.7,-11,1.25],[15,13.2,-9,1]]) {
+// 가장자리를 옅게 풀어 솜처럼 보이게 한다. 투명도는 날씨의 구름양(map-environment.js)을 따른다.
+cloudMaterial.onBeforeCompile = shader => {
+  shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+    float rim = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+    outgoingLight = mix(outgoingLight, diffuseColor.rgb * .93, .42);
+    diffuseColor.a = clamp(diffuseColor.a * .55 + .52, 0.0, .97) * smoothstep(.04, .62, rim);
+    #include <opaque_fragment>`);
+};
+const cloudDepth = new THREE.MeshBasicMaterial({ colorWrite: false });   // 겹친 안쪽 면이 비치지 않게 한다
+const cloudSpots = [[-13,12.4,-10,1.15],[-2,13.6,-12,1.5],[7,12.7,-11,1.25],[15,13.2,-9,1]];
+loadScenery('clouds.glb', pieces => {
+  for (const [i, [x, y, z, s]] of cloudSpots.entries()) {
+    const { geometry } = pieces[`cloud${i % 3 + 1}-mist-soft`];
+    const cloud = new THREE.Group();
+    for (const [order, material] of [cloudDepth, cloudMaterial].entries()) {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.renderOrder = order + 1;
+      cloud.add(mesh);
+    }
+    cloud.position.set(x, y, z); cloud.scale.setScalar(s); cloud.rotation.y = i === 3 ? Math.PI : 0;
+    scene.add(cloud);
+  }
+}, () => cloudSpots.map(([x, y, z, s]) => {
   const cloud = new THREE.Group();
+  const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .4, depthWrite: false });
   for (const [dx, dy, r] of [[0,0,.7],[.7,-.08,.52],[-.7,-.1,.5],[.25,.28,.48]]) {
-    const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10),
-      cloudMaterial);
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), white);
     puff.position.set(dx, dy, 0); puff.scale.y = .62; cloud.add(puff);
   }
   cloud.position.set(x, y, z); cloud.scale.setScalar(s); scene.add(cloud);
-}
+  return cloud;
+}));
 
 const lampMaterial = new THREE.MeshStandardMaterial({ color: 0xa7b4ad, emissive: 0xffdf8a, emissiveIntensity: 0 });
 const lampGlow = new THREE.MeshBasicMaterial({
@@ -1776,13 +1800,14 @@ const entranceGlass = enableNightLight(new THREE.MeshStandardMaterial({
   map: entranceGlassMap, emissiveMap: entranceGlassMap, roughness: .29, metalness: .15
 }), .35, 0xffe1b6);
 
-const riverLamps = [-10, -5, 0, 5, 10].map(x => {
+// 강변 산책로 위에 선다: [x, z]
+const riverLamps = [[-14.4, -1.60], [-3.75, -1.38], [3.95, -2.24], [9.45, -2.19], [.95, 2.64]].map(([x, z]) => {
   const lamp = new THREE.Group();
   const pool = new THREE.Mesh(lampGlowGeometry, lampGlow);
   pool.rotation.x = -Math.PI / 2;
   pool.position.y = .065;
   lamp.add(pool);
-  lamp.position.set(x * 1.7, 0, 3.3); islandStage.add(lamp);
+  lamp.position.set(x, .14, z); islandStage.add(lamp);
   return lamp;
 });
 function riverLampShell() {
@@ -2256,22 +2281,60 @@ for (const [x, z, scale] of riversideTrees) {
 }
 // Vehicle approaches stay on the banks and leave the water gap to the bridges.
 const roadMaterial = new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: .94 });
-function roadStrip(width, depth, x, z) {
-  if (depth < .55) return;
+// 마포대교 남단에서 대법원 앞길까지 잇는 마포대로. 연석·차선·보도는 street.glb에 있다.
+const boulevard = { x: -.3, west: -.95, east: .35, bay: .85, north: 4.20, south: 8.75, parking: [4.95, 8.05] };
+const boulevardTrees = [[-2.05, 4.75], [2.0, 7.15], [-2.05, 8.0], [-2.1, 3.45]];
+function roadBed(width, depth, x, z) {
   const road = box(width, .035, depth, 0xcfd4cd, x, .02, z);
   road.material = roadMaterial;
   road.receiveShadow = true;
   islandStage.add(road);
 }
-for (const [width, depth, x, z] of [[30, .9, 0, -4.6], [30, .9, 0, 2.6]]) {
-  roadStrip(width, depth, x, z);
-}
-for (const [x, start, end] of [[-4, -11.5, 3.5], [6, -3, 10], [-13, -5, 7]]) {
-  const [near, far] = riverBanks(x);
-  const northEnd = Math.min(end, near - .10), southStart = Math.max(start, far + .10);
-  roadStrip(.9, northEnd - start, x, (start + northEnd) / 2);
-  roadStrip(.9, end - southStart, x, (southStart + end) / 2);
-}
+roadBed(boulevard.east - boulevard.west, boulevard.south - boulevard.north, boulevard.x, (boulevard.north + boulevard.south) / 2);
+roadBed(boulevard.bay - boulevard.east, boulevard.parking[1] - boulevard.parking[0],
+  (boulevard.bay + boulevard.east) / 2, (boulevard.parking[0] + boulevard.parking[1]) / 2);
+loadScenery('riverside.glb', pieces => {
+  for (const [name, { geometry, material }] of Object.entries(pieces)) {
+    if (name === 'slope-grass') {                              // 섬 잔디와 무늬가 이어지게 같은 좌표로 입힌다
+      const { position } = geometry.attributes;
+      const uv = new Float32Array(position.count * 2);
+      for (let i = 0; i < position.count; i++) uv.set([position.getX(i), -position.getZ(i)], i * 2);
+      geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      Object.assign(material, { map: texGrass });
+    }
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.castShadow = name === 'quay-rail';
+    mesh.receiveShadow = true;
+    islandStage.add(mesh);
+  }
+}, () => []);
+// 거리 시설 자리: [x, z, 방향]. 높이는 놓이는 바닥(산책로 .14, 보도 .06, 잔디 0)에 맞춘다.
+const streetSpots = {
+  boulevard: [[0, 0, 0, 0]],
+  bench: [[-8.0, .14, -1.29, 0], [-5.75, .14, -1.29, 0], [-1.55, .14, -1.57, 0], [4.55, .14, -2.26, 0], [6.95, .14, -2.27, 0], [-2.6, .14, 2.38, Math.PI], [3.35, .14, 3.03, Math.PI],
+    [-1.21, .06, 5.4, Math.PI / 2], [-1.21, .06, 7.1, Math.PI / 2], [3.1, 0, 5.15, Math.PI], [-3.15, 0, 7.45, Math.PI]],
+  planter: [[-1.21, .06, 6.25, Math.PI / 2], [-1.21, .06, 7.80, Math.PI / 2], [1.11, .06, 5.3, Math.PI / 2], [1.11, .06, 6.5, Math.PI / 2], [1.11, .06, 7.7, Math.PI / 2], [-1.21, .06, 4.6, Math.PI / 2]],
+  flowerbed: [[2.9, 0, 6.3, 0], [-3.15, 0, 6.3, 0], [3.6, 0, -4.6, 0], [-3.3, 0, -4.75, 0]],
+  shelter: [[2.35, 0, 8.33, 0]],
+  signal: [[-1.21, .06, 8.45, Math.PI], [8.28, 0, 10.62, -Math.PI / 2]],
+  car: [[.61, .037, 5.46, Math.PI, 0xb9c3c9], [.61, .037, 6.50, Math.PI, 0x2f5d8c], [.61, .037, 7.53, Math.PI, 0x9c3b33]]
+};
+loadScenery('street.glb', pieces => {
+  const spot = new THREE.Object3D(), tint = new THREE.Color();
+  for (const [name, { geometry, material }] of Object.entries(pieces)) {
+    const [kind, look] = name.split('-');
+    const spots = streetSpots[kind];
+    const mesh = new THREE.InstancedMesh(geometry, material, spots.length);
+    for (const [i, [x, y, z, turn, color]] of spots.entries()) {
+      spot.position.set(x, y, z); spot.rotation.y = turn; spot.updateMatrix();
+      mesh.setMatrixAt(i, spot.matrix);
+      if (look === 'paint') mesh.setColorAt(i, tint.setHex(color));
+    }
+    if (look === 'glow') material.emissive.set(0xffffff).multiplyScalar(.12);
+    mesh.castShadow = kind !== 'boulevard'; mesh.receiveShadow = true;
+    islandStage.add(mesh);
+  }
+}, () => []);
 const courtRoad = new THREE.Group();
 courtRoad.name = 'court-access-road';
 function courtPavement(width, depth, x, z) {
@@ -2315,8 +2378,13 @@ for (let i = 0; i < 90; i++) {
   if (!clearOfFootpaths(x, z, .36)) continue;
   // Leave the view of the prosecution monument's inscription clear from the path.
   const nearInscription = z > 10.4 && z < 12 && Math.abs(x - 17) < 1.25;
-  const treeX = nearInscription ? x + Math.sign(x - 17) * 1.35 : x;
-  islandStage.add(tree(treeX, z, .7 + rand() * .8));
+  let treeX = nearInscription ? x + Math.sign(x - 17) * 1.35 : x, treeZ = z;
+  if (Math.abs(x - boulevard.x) < 1.7 && z > 3 && z < 8.9) [treeX, treeZ] = boulevardTrees.shift() ?? [x + 3.4, z];
+  if (Math.abs(x) < 21.6) {                                    // 호안과 산책로 위 제외
+    const [near, far] = riverBanks(x);
+    if (z > 0) treeZ = Math.max(treeZ, far + 1.5); else treeZ = Math.min(treeZ, near - 1.5);
+  }
+  islandStage.add(tree(treeX, treeZ, .7 + rand() * .8));
 }
 // 건물 뒷편 세 산: 북악산·러시모어산·한라산 (2026-12-21 사용자 요청)
 // 설악산·백두산은 제거하고 세 산을 균형 있게 배치한다: 청와대 뒤 북악산
@@ -2648,6 +2716,13 @@ function dressHedges(geometry, material, y = 0) {
 }
 // 석등·조형물·가로등·볼라드. 등불은 밤에 켜지는 재질을 쓴다.
 const monumentSpot = scene.getObjectByName('justice-order-peace');
+const courtSculpture = scene.getObjectByName('law-and-justice');
+function courtSculptureShell() {
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.25, .038, 8, 24, Math.PI), mat(0x38484d));
+  ring.rotation.z = Math.PI; ring.position.y = .305;
+  const shell = new THREE.Group();
+  return shell.add(ring, box(.055, .57, .085, 0x38484d, 0, .295));
+}
 loadScenery('props.glb', pieces => {
   function stand(parent, names) {
     for (const name of names) {
@@ -2663,6 +2738,7 @@ loadScenery('props.glb', pieces => {
   }
   for (const spot of stoneLanterns) stand(spot, ['lantern-stone', 'lantern-glow']);
   stand(monumentSpot, ['monument-stone', 'monument-metal']);
+  stand(courtSculpture, ['justice-stone', 'justice-metal']);
   for (const lamp of riverLamps) stand(lamp, ['lamppost-metal', 'lamppost-glow']);
   const place = new THREE.Matrix4();
   for (const name of ['bollard-metal', 'bollard-glow']) {
@@ -2675,6 +2751,7 @@ loadScenery('props.glb', pieces => {
   const put = (parent, shape) => { parent.add(shape); added.push(shape); };
   for (const spot of stoneLanterns) put(spot, stoneLanternShell());
   put(monumentSpot, monumentShell());
+  put(courtSculpture, courtSculptureShell());
   for (const lamp of riverLamps) put(lamp, riverLampShell());
   const posts = [[new THREE.CylinderGeometry(.031, .05, .31, 8), mat(0x45595a), .16],
     [new THREE.CylinderGeometry(.050, .050, .072, 8), lampMaterial, .347],
