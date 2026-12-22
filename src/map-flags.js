@@ -119,6 +119,15 @@ export function updateBuildingFlags(time, steady) {
 const poleMaterial = new THREE.MeshStandardMaterial({ color: 0xa5afb0, roughness: .58, metalness: .26 });
 const finialMaterial = new THREE.MeshStandardMaterial({ color: 0xc9a34d, roughness: .57, metalness: .2 });
 
+const finialGeometry = new THREE.SphereGeometry(.033, 10, 7).scale(1, 1.25, 1);
+const footGeometry = new THREE.BufferGeometry();
+const footMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: .8 });
+// 게양대 받침과 깃봉을 Blender 모형으로 바꾼다. 모든 게양대가 이 지오메트리를 나눠 쓴다.
+export function dressFlagpoles(foot, top) {
+  footGeometry.copy(foot.geometry);
+  finialGeometry.copy(top.geometry);
+}
+
 export function addFlagpole(group, { x, y = 0, z, height, width, flags, gold = true, angle = .12 }) {
   const mast = new THREE.Group();
   mast.name = 'flagpole';
@@ -126,10 +135,9 @@ export function addFlagpole(group, { x, y = 0, z, height, width, flags, gold = t
   mast.rotation.y = angle;
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(.018, .024, height, 12), poleMaterial);
   pole.position.y = height / 2;
-  const finial = new THREE.Mesh(new THREE.SphereGeometry(.033, 10, 7), gold ? finialMaterial : poleMaterial);
-  finial.scale.y = 1.25;
+  const finial = new THREE.Mesh(finialGeometry, gold ? finialMaterial : poleMaterial);
   finial.position.y = height + .017;
-  mast.add(pole, finial);
+  mast.add(pole, finial, new THREE.Mesh(footGeometry, footMaterial));
   let top = height - .06;
   for (const [index, flag] of flags.entries()) {
     const span = index === 0 ? width : width * .74;

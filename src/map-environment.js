@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { christmas } from './christmas.js';
 import { connectSeoulWeather } from './seoul-weather.js?v=sun-arc-1221';
 
 const blend = THREE.MathUtils.lerp;
@@ -29,7 +30,7 @@ function precipitation(scene, count, fallingAsSnow) {
   geometry.setAttribute('position', attribute);
   const options = { transparent: true, depthWrite: false, opacity: 0, toneMapped: false };
   const material = fallingAsSnow
-    ? new THREE.PointsMaterial({ ...options, color: 0xf6fbff, map: snowTexture(), size: .13 })
+    ? new THREE.PointsMaterial({ ...options, color: 0xf6fbff, map: snowTexture(), size: .24 })
     : new THREE.LineBasicMaterial({ ...options, color: 0xb8d8ea });
   const mesh = fallingAsSnow ? new THREE.Points(geometry, material) : new THREE.LineSegments(geometry, material);
   mesh.frustumCulled = false;
@@ -178,7 +179,7 @@ function starLayer(scene, count, seed, size) {
 export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer }) {
   const seoulWeather = connectSeoulWeather();
   const rain = precipitation(scene, 720, false);
-  const snow = precipitation(scene, 420, true);
+  const snow = precipitation(scene, 900, true);
   // Night sky: an always-full moon with halo, two twinkling star layers,
   // and a visible sun disc that carries the sunrise/sunset glow.
   const moonHalo = skySprite(radialTexture(256, [
@@ -249,7 +250,8 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     cover = blend(cover, target.cover, rate);
     haze = blend(haze, target.haze, rate);
     rainOpacity = blend(rainOpacity, target.rain, rate);
-    snowOpacity = blend(snowOpacity, target.snow, rate);
+    // 12월에는 비가 오지 않는 한 눈발이 날린다. 실제 눈 소식이 있으면 그 세기를 따른다.
+    snowOpacity = blend(snowOpacity, Math.max(target.snow, christmas && target.rain < .05 ? .85 : 0), rate);
 
     blendSky(sky.material.uniforms.top.value, palette.top, night, haze);
     blendSky(sky.material.uniforms.bottom.value, palette.bottom, night, haze);

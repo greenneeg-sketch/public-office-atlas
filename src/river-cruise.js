@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=riverside';
+import { loadFigure, wearFigure } from './figures.js?v=christmas';
 
 const { euclideanModulo, lerp, smoothstep } = THREE.MathUtils;
 

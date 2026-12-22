@@ -4,6 +4,7 @@
 """
 import math
 import os
+import random
 import sys
 import bpy
 
@@ -162,8 +163,22 @@ def lathe(name, rings, x, z, seg=24, smooth=True):
     add(name, p, f, smooth=smooth, core=(x, (rings[0][1] + rings[-1][1]) / 2 - .001, z))
 
 
-def shrub(name, r, x, y, z):
-    lathe(name, [(r * math.cos(t), y + r * .8 * math.sin(t)) for t in (-.9, -.3, .3, .9, 1.5)], x, z, 8)
+def shrub(name, r, x, y, z, leaves=54, tall=.8, size=.040):
+    """어두운 속에 잎을 한 장씩 붙인 둥근 관목. name-light 재질이 있으면 잎을 섞어 쓴다."""
+    lathe(name, [(r * .86 * math.cos(t), y + r * tall * .86 * math.sin(t)) for t in (-.9, -.3, .3, .9, 1.5)], x, z, 8)
+    rng = random.Random(round(x * 977 + z * 131 + r * 53))
+    light = name + '-light' if name + '-light' in parts else name
+    for i in range(leaves):
+        a, t = rng.uniform(0, math.tau), math.asin(rng.uniform(-.55, 1))
+        n = (math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t))
+        p = [x + r * n[0], y + r * tall * n[1], z + r * n[2]]
+        spin, s = rng.uniform(0, math.tau), size * rng.uniform(.7, 1.3)
+        e = (-math.sin(a), 0, math.cos(a))
+        g = (-math.cos(a) * math.sin(t), math.cos(t), -math.sin(a) * math.sin(t))
+        u = [(e[k] * math.cos(spin) + g[k] * math.sin(spin) + n[k] * rng.uniform(-.4, .5)) * s for k in range(3)]
+        w = [(g[k] * math.cos(spin) - e[k] * math.sin(spin)) * s * .6 for k in range(3)]
+        add(light if i % 2 else name, [tuple(p[k] + q * u[k] + m * w[k] + n[k] * .006 for k in range(3)) for q, m in ((-1, 0), (0, -1), (1, 0), (0, 1))],
+            [(0, 1, 2, 3)], aim=n)
 
 
 def linear(hexa):

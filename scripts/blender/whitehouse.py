@@ -10,11 +10,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import Wall, add, begin, box, column, export, sweep
+from kit import Wall, add, begin, box, column, export, shrub, sweep
 
 begin({
     'stone': ('#f1eee4', .9), 'trim': ('#fbf9f2', .85), 'roof': ('#b4b5b1', .9), 'dark': ('#2d3033', .7),
-    'door': ('#f4f1e8', .7), 'hedge': ('#2f6a42', .95), 'flower': ('#c2352c', .9), 'lamp': ('#d9b566', .5),
+    'door': ('#f4f1e8', .7), 'hedge': ('#3a6b40', .95), 'hedge-light': ('#5a8a50', .95), 'flower': ('#c2352c', .9), 'lamp': ('#d9b566', .5),
     'glass0': ('#33566b', .2), 'glass1': ('#33566b', .2), 'glass2': ('#33566b', .2),
 })
 W, D = 4.70, 2.55
@@ -249,11 +249,7 @@ for s in (-1, 1):
 # 정면 화단: 낮은 산울타리와 붉은 꽃
 for s in (-1, 1):
     for i in range(8):
-        x, z, top = s * (1.12 + .165 * i), 1.45, .215 + .025 * (i * 5 % 3)
-        rings = [(.115, .05), (.135, .12), (.105, top - .03), (.04, top)]
-        p = [(x + r * math.cos(k / 9 * math.tau), y, z + r * math.sin(k / 9 * math.tau)) for r, y in rings for k in range(9)]
-        add('hedge', p, [(9 * j + k, 9 * j + (k + 1) % 9, 9 * j + 9 + (k + 1) % 9, 9 * j + 9 + k)
-                         for j in range(3) for k in range(9)] + [tuple(range(27, 36))], smooth=True, core=(x, .1, z))
+        shrub('hedge', .105 + .012 * (i * 5 % 3), s * (1.12 + .165 * i), .13, 1.45, 64, 1.05, .036)
     box('flower', 1.36, .045, .07, s * 1.70, .075, 1.615)
 
-print(export('whitehouse.glb', no_shade=('stone', 'roof')))
+print(export('whitehouse.glb', no_shade=('stone', 'roof', 'hedge-light')))

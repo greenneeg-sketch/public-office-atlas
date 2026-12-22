@@ -310,19 +310,21 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=estimated-end';
-import { createBlueDragon } from './src/blue-dragon.js?v=riverside';
-import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=riverside';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=riverside';
+import { createBlueDragon } from './src/blue-dragon.js?v=christmas';
+import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=christmas';
+import { createChristmas, dressModel, dressSurface, keepDressing, snowOrigin } from './src/christmas.js';
+import { createPark } from './src/map-park.js?v=christmas';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=christmas';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
+import { createMapEnvironment } from './src/map-environment.js?v=christmas';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
-import { createMapDrone } from './src/map-drone.js?v=riverside';
-import { createPressRotation } from './src/press-crew.js?v=riverside';
-import { createRiverCruise } from './src/river-cruise.js?v=riverside';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=blender-shore';
-import { createIslandTurtle } from './src/island-turtle.js?v=riverside';
-import { addFlagpole, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=prosecution-flag';
+import { createMapDrone } from './src/map-drone.js?v=christmas';
+import { createPressRotation } from './src/press-crew.js?v=christmas';
+import { createRiverCruise } from './src/river-cruise.js?v=christmas';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=christmas';
+import { createIslandTurtle } from './src/island-turtle.js?v=christmas';
+import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=christmas';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
 
@@ -406,6 +408,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 sceneEl.append(renderer.domElement);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = new THREE.Scene();
 const islandVoyage = new THREE.Group();
 islandVoyage.name = 'island-voyage';
@@ -892,6 +895,18 @@ function door(group, w, h, y, z, color = 0x5a3a28) {
 
 
 
+// 현관 모양은 entrances.glb(scripts/blender/entrances.py)를 받은 뒤 입힌다. 아래 상자들은 모델이 오지 않을 때만 보인다.
+const entranceModels = {}, entranceShells = [];
+const entranceStone = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: .62 });
+function addEntranceModel(group, id) {
+  const mesh = new THREE.Mesh(entranceModels[id] = new THREE.BufferGeometry(), entranceStone);
+  mesh.name = 'entrance-model';
+  group.add(mesh);
+}
+function entranceShell(...parts) {
+  for (const part of parts) { part.visible = false; part.name ||= 'entrance-shell'; entranceShells.push(part); }
+  return parts;
+}
 function addGlassEntrance(group, { x = 0, z, bottom, width, height, panels = 2 }) {
   const entry = new THREE.Group();
   entry.name = 'glazed-entrance';
@@ -903,13 +918,13 @@ function addGlassEntrance(group, { x = 0, z, bottom, width, height, panels = 2 }
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(panelWidth - .022, height - .045), entranceGlass);
     panel.position.set(center, height / 2, .015);
     const handleX = center + (i % 2 ? -1 : 1) * panelWidth * .28;
-    entry.add(panel, box(.024, height * .29, .037, 0xd4d9d5, handleX, height * .49, .039));
-    entry.add(box(.024, height, .043, 0x44545a, center - panelWidth / 2, height / 2, .024));
+    entry.add(panel, ...entranceShell(box(.024, height * .29, .037, 0xd4d9d5, handleX, height * .49, .039),
+      box(.024, height, .043, 0x44545a, center - panelWidth / 2, height / 2, .024)));
   }
-  entry.add(box(.023, height, .043, 0x44545a, width / 2, height / 2, .024));
+  entry.add(...entranceShell(box(.023, height, .043, 0x44545a, width / 2, height / 2, .024)));
   for (const y of [.018, height - .017])
-    entry.add(box(width + .026, .035, .046, 0x657174, 0, y, .028));
-  entry.add(box(width + .08, .022, .10, 0xadb3ae, 0, .016, .057));
+    entry.add(...entranceShell(box(width + .026, .035, .046, 0x657174, 0, y, .028)));
+  entry.add(...entranceShell(box(width + .08, .022, .10, 0xadb3ae, 0, .016, .057)));
 }
 
 function finishEntranceSteps(group, { x = 0, z, width, steps, rise, base = 0, spacing = .18, stone = 0xd8d2c2 }) {
@@ -921,10 +936,10 @@ function finishEntranceSteps(group, { x = 0, z, width, steps, rise, base = 0, sp
     const height = (steps - i) * rise;
     const stepWidth = width + i * .08;
     const stepZ = spacing * i;
-    approach.add(box(stepWidth, height, spacing + .045, stone, 0, base + height / 2, stepZ));
+    approach.add(...entranceShell(box(stepWidth, height, spacing + .045, stone, 0, base + height / 2, stepZ)));
     const lip = box(stepWidth + .018, .018, .038, 0xb1b8ad, 0, base + height - .008, stepZ + spacing / 2);
     lip.name = 'entrance-step-edge';
-    approach.add(lip);
+    approach.add(...entranceShell(lip));
     const light = new THREE.Mesh(lampGlowGeometry, lampGlow);
     light.rotation.x = -Math.PI / 2;
     light.scale.set(stepWidth * .44, spacing * .45, 1);
@@ -940,11 +955,11 @@ function finishEntranceSteps(group, { x = 0, z, width, steps, rise, base = 0, sp
     bar.name = 'entrance-handrail';
     bar.position.copy(high).lerp(low, .5);
     bar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), low.clone().sub(high).normalize());
-    approach.add(bar);
+    approach.add(...entranceShell(bar));
     for (const i of [0, steps - 1]) {
       const handrailY = base + (steps - i) * rise;
       const postZ = spacing * i;
-      approach.add(box(.035, railHeight, .038, 0x536466, railX, handrailY + railHeight / 2, postZ));
+      approach.add(...entranceShell(box(.035, railHeight, .038, 0x536466, railX, handrailY + railHeight / 2, postZ)));
       const fixture = new THREE.Mesh(new THREE.BoxGeometry(.080, .028, .037), lampMaterial);
       fixture.position.set(railX, handrailY + .025, postZ + .062);
       approach.add(fixture);
@@ -1819,7 +1834,7 @@ function riverLampShell() {
   return lamp;
 }
 const island = createIsland(islandStage,
-  new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), islandVoyage);
+  dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), .53), islandVoyage);
 const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock);
 // 한강
 const riverShape = new THREE.Shape();
@@ -2312,9 +2327,10 @@ loadScenery('riverside.glb', pieces => {
 const streetSpots = {
   boulevard: [[0, 0, 0, 0]],
   bench: [[-8.0, .14, -1.29, 0], [-5.75, .14, -1.29, 0], [-1.55, .14, -1.57, 0], [4.55, .14, -2.26, 0], [6.95, .14, -2.27, 0], [-2.6, .14, 2.38, Math.PI], [3.35, .14, 3.03, Math.PI],
-    [-1.21, .06, 5.4, Math.PI / 2], [-1.21, .06, 7.1, Math.PI / 2], [3.1, 0, 5.15, Math.PI], [-3.15, 0, 7.45, Math.PI]],
+    [-1.21, .06, 5.4, Math.PI / 2], [-1.21, .06, 7.1, Math.PI / 2], [3.1, 0, 5.15, Math.PI], [-3.15, 0, 7.45, Math.PI],
+    [-.02, .048, 17.72, 2.356], [3.02, .048, 17.72, -2.356], [-.02, .048, 14.68, .785], [3.02, .048, 14.68, -.785], [7.1, 0, 18.75, Math.PI], [10.2, 0, 18.75, Math.PI]],
   planter: [[-1.21, .06, 6.25, Math.PI / 2], [-1.21, .06, 7.80, Math.PI / 2], [1.11, .06, 5.3, Math.PI / 2], [1.11, .06, 6.5, Math.PI / 2], [1.11, .06, 7.7, Math.PI / 2], [-1.21, .06, 4.6, Math.PI / 2]],
-  flowerbed: [[2.9, 0, 6.3, 0], [-3.15, 0, 6.3, 0], [3.6, 0, -4.6, 0], [-3.3, 0, -4.75, 0]],
+  flowerbed: [[2.9, 0, 6.3, 0], [-3.15, 0, 6.3, 0], [3.6, 0, -4.6, 0], [-3.3, 0, -4.75, 0], [-2.3, 0, 14.2, 0], [-2.3, 0, 18.2, 0], [5.0, 0, 18.2, 0]],
   shelter: [[2.35, 0, 8.33, 0]],
   signal: [[-1.21, .06, 8.45, Math.PI], [8.28, 0, 10.62, -Math.PI / 2]],
   car: [[.61, .037, 5.46, Math.PI, 0xb9c3c9], [.61, .037, 6.50, Math.PI, 0x2f5d8c], [.61, .037, 7.53, Math.PI, 0x9c3b33]]
@@ -2601,6 +2617,7 @@ rushmoreShell.push(addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 
       if (!o.isMesh) return;
       o.receiveShadow = true;
       floodlightRushmore(o, model);
+      dressModel('rushmore.glb', o.name, o.material);
     });
     islandStage.add(model);
   }).catch(error => {
@@ -2655,7 +2672,7 @@ function loadBuildingModel(group, building, file, fixtureY) {
   showShell(false);
   const fallback = setTimeout(showShell, 3000, true);
   import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`./assets/models/${file}`)
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`./assets/models/${file}?v=christmas`)
   ).then(({ scene: model }) => {
     // 창과 단청 띠는 기존 재질을 써서 야간 조명이 그대로 켜진다.
     const shared = { glass0: windowGlass[0], glass1: windowGlass[1], glass2: windowGlass[2],
@@ -2664,7 +2681,7 @@ function loadBuildingModel(group, building, file, fixtureY) {
     model.traverse(o => {
       if (!o.isMesh) return;
       o.castShadow = shadowCasters.has(o.material.name); o.receiveShadow = true;
-      o.material = shared[o.material.name] ?? o.material;
+      o.material = shared[o.material.name] ?? dressModel('building', o.material.name, o.material);
     });
     for (const half of halves) {
       const copy = model.clone(true);
@@ -2680,8 +2697,10 @@ function loadBuildingModel(group, building, file, fixtureY) {
     console.warn(`${building.name} 모델을 불러오지 못해 기본 모델을 보여줍니다.`, error);
   });
 }
+const entranceIds = new Set(['bluehouse', 'assembly', 'supreme', 'constitutional', 'police', 'prosecution']);
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
+  if (entranceIds.has(b.id)) addEntranceModel(g, b.id);
   g.position.set(b.x, 0, b.z); g.rotation.y = buildingFacing(b);
   if (b === assemblyBuilding) b.halves = createAssemblyHalves(g);
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
@@ -2709,11 +2728,20 @@ function dressHedges(geometry, material, y = 0) {
   const dress = (root, plane) => root.traverse(mesh => {
     if (mesh.name !== 'clipped-hedge') return;
     mesh.geometry = geometry; mesh.position.y = y; mesh.visible = true;
-    mesh.material = plane ? Object.assign(material.clone(), { clippingPlanes: [plane], clipShadows: true }) : material;
+    mesh.material = plane ? Object.assign(keepDressing(material.clone(), material), { clippingPlanes: [plane], clipShadows: true }) : material;
   });
   dress(islandStage);
   for (const { group, plane } of assemblyBuilding.halves) dress(group, plane);
 }
+// 자리마다 같은 지오메트리를 나눠 쓰므로 갈라지는 의사당 반쪽에도 함께 입혀진다.
+loadScenery('entrances.glb', pieces => {
+  for (const [id, geometry] of Object.entries(entranceModels)) geometry.copy(pieces[`${id}-solid`].geometry);
+  dressFlagpoles(pieces['pole-foot'], pieces['pole-top']);
+  for (const part of entranceShells) part.visible = false;
+}, () => {
+  islandStage.traverse(part => { if (/^entrance-(shell|step-edge|handrail)$/.test(part.name)) part.visible = true; });
+  return [];
+});
 // 석등·조형물·가로등·볼라드. 등불은 밤에 켜지는 재질을 쓴다.
 const monumentSpot = scene.getObjectByName('justice-order-peace');
 const courtSculpture = scene.getObjectByName('law-and-justice');
@@ -2763,9 +2791,9 @@ loadScenery('props.glb', pieces => {
   }
   return added;
 });
+const species = ['zelkova', 'pine', 'fir', 'zelkova', 'pine'];
 loadScenery('trees.glb', pieces => {
   dressHedges(pieces.hedge.geometry, pieces.hedge.material);
-  const species = ['zelkova', 'pine', 'fir', 'zelkova', 'pine'];
   const spin = new THREE.Object3D(), tint = new THREE.Color();
   for (const kind of new Set(species)) {
     const grove = kaijuTrees.filter((_, i) => species[i % species.length] === kind);
@@ -2781,6 +2809,11 @@ loadScenery('trees.glb', pieces => {
 }, () => {
   dressHedges(new THREE.SphereGeometry(.5, 14, 10).scale(3, .95, .85), mat(0x3e7d5b), .4);
   return kaijuTrees.map(({ group }) => { const shape = simpleTree(); group.add(shape); return shape; });
+});
+const updatePark = createPark(islandStage, loadScenery, reducedMotion);
+const updateChristmas = createChristmas({
+  parent: islandStage, loadScenery, reducedMotion, lamps: riverLamps, glow: lampGlow,
+  trees: kaijuTrees.map(({ x, z, group }, i) => ({ x, z, scale: group.scale.x, kind: species[i % species.length] }))
 });
 let sceneW = innerWidth, sceneH = innerHeight;
 let labelTop = 78, labelBottom = innerHeight - 60;
@@ -3274,7 +3307,6 @@ const kaijuRipples = Array.from({ length: 3 }, (_, i) => {
   return { ring, offset: i / 3 };
 });
 let robotEvent = null, nextRobotAt = 9;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let kaijuEvent = null, nextKaijuAt = 15 + Math.random() * 10;
 const characterControls = document.querySelector('#character-controls');
 const characterPrompt = document.querySelector('#character-prompt');
@@ -3819,7 +3851,7 @@ function clipAssemblyHalf(group, plane) {
   group.traverse(mesh => {
     if (!mesh.isMesh) return;
     if (!clippedMaterials.has(mesh.material)) {
-      const material = mesh.material.clone();
+      const material = keepDressing(mesh.material.clone(), mesh.material);
       material.clippingPlanes = [plane];
       material.clipShadows = true;
       if (material.userData.nightGlow) nightMaterials.add(material);
@@ -4376,6 +4408,9 @@ const clock = new THREE.Clock();
     }
   }
   updateMapEnvironment(t);
+  updatePark(t);
+  updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
+  snowOrigin.value.copy(islandVoyage.position).add(islandStage.position);
   if (frameCount % 2 === 0) updateBuildingFlags(t, reducedMotion.matches);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
   const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;

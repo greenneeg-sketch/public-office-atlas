@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=riverside';
+import { loadFigure, wearFigure } from './figures.js?v=christmas';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const ROOF_Y = 2.38;

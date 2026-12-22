@@ -22,6 +22,7 @@ scene.cycles.samples = 48
 scene.world = bpy.data.worlds.new('World')
 mat = bpy.data.materials.new('leaf')
 mat.use_nodes = True
+mat.use_backface_culling = False
 mat.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .92
 B = lambda p: (p[0], -p[2], p[1])
 
@@ -48,79 +49,69 @@ def limb(points, radii, n=7):
     return obj('limb', v, f)
 
 
-def foliage(blobs, voxel, tris, rough, scale, seed, boxes=()):
-    """덩어리들을 하나로 녹여 붙이고 잎 뭉치처럼 울퉁불퉁하게 만든 뒤 가볍게 줄인다."""
-    made = []
-    for x, y, z, rx, ry, rz in blobs:
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, location=B((x, y, z)))
-        bpy.context.object.scale = (rx, rz, ry)
-        made.append(bpy.context.object)
-    for x, y, z, w, h, d in boxes:
-        bpy.ops.mesh.primitive_cube_add(size=1, location=B((x, y, z)))
-        bpy.context.object.scale = (w, d, h)
-        made.append(bpy.context.object)
-    bpy.ops.object.select_all(action='DESELECT')
-    for o in made:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = made[0]
-    bpy.ops.object.join()
-    o = bpy.context.object
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    mod = o.modifiers.new('melt', 'REMESH')
-    mod.mode, mod.voxel_size = 'VOXEL', voxel
-    bpy.ops.object.modifier_apply(modifier='melt')
-    normals = [v.normal.copy() for v in o.data.vertices]
-    for v, n in zip(o.data.vertices, normals):
-        p = v.co * scale + Vector((seed, seed * 1.7, 0))
-        bump = 1 - 2 * min(1, noise.voronoi(p)[0][0] * 1.25)
-        v.co += n * rough * (bump + .5 * noise.noise(p * .5))
-    mod = o.modifiers.new('light', 'DECIMATE')
-    mod.ratio = tris / sum(len(p.vertices) - 2 for p in o.data.polygons)
-    bpy.ops.object.modifier_apply(modifier='light')
-    o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
-    return o
-
-
-def finish(name, wood, leaves, bark, dark, light, distance):
-    """나무 하나를 한 덩어리로 합치고 색과 그늘을 꼭짓점에 담는다."""
-    count = 0
+def leafy(name, wood, clumps, count, size, bark, greens, seed, needle=False, core='#2f4a32'):
+    """줄기와 가지 위에 잎(needle이면 솔잎 다발)을 한 장씩 붙인다. clumps는 잎 뭉치 타원체 (x, y, z, rx, ry, rz)."""
+    rng = random.Random(seed)
+    v, f, c = [], [], []
     for o in wood:
-        count += len(o.data.vertices)
-    bpy.ops.object.select_all(action='DESELECT')
-    for o in wood + leaves:
-        o.select_set(True)
-        o.data.materials.clear()
-    first = (wood + leaves)[0]
-    bpy.context.view_layer.objects.active = first
-    bpy.ops.object.join()
-    first.name = first.data.name = name
-    mesh = first.data
+        base = len(v)
+        v += [(p.co.x, p.co.z, -p.co.y) for p in o.data.vertices]
+        f += [tuple(base + i for i in q.vertices) for q in o.data.polygons]
+        c += [np.array(linear(bark)[:3]) * rng.uniform(.75, 1.15) for _ in o.data.polygons]
+        bpy.data.objects.remove(o, do_unlink=True)
+    wooden = len(f)
+    low = min(y - ry for _, y, _, _, ry, _ in clumps)
+    high = max(y + ry for _, y, _, _, ry, _ in clumps)
+    for x, y, z, rx, ry, rz in clumps:                       # 비쳐 보이지 않게 어두운 속을 채운다
+        k = len(v)
+        rings = [(0, -1), (.75, -.62), (1, 0), (.75, .62), (0, 1)]
+        for r, h in rings:
+            v += [(x + .74 * rx * r * math.cos(a), y + .70 * ry * h, z + .74 * rz * r * math.sin(a)) for a in np.arange(7) / 7 * math.tau]
+        f += [(k + 7 * j + i, k + 7 * j + 7 + i, k + 7 * j + 7 + (i + 1) % 7, k + 7 * j + (i + 1) % 7) for j in range(4) for i in range(7)]
+        c += [np.array(linear(core)[:3])] * 28
+    weight = [rx * rz + rx * ry + ry * rz for _, _, _, rx, ry, rz in clumps]
+    for _ in range(count):
+        x, y, z, rx, ry, rz = rng.choices(clumps, weight)[0]
+        while True:
+            n = Vector([rng.gauss(0, 1) for _ in range(3)]).normalized()
+            p = Vector((x + rx * n.x, y + ry * n.y, z + rz * n.z))
+            if all(sum(((p[i] - q[i]) / q[3 + i]) ** 2 for i in range(3)) > .72 for q in clumps if q != (x, y, z, rx, ry, rz)):
+                break
+        out = Vector((n.x / rx, n.y / ry, n.z / rz)).normalized()
+        face = (out + Vector([rng.uniform(-.6, .6) for _ in range(3)]) + Vector((0, .35, 0))).normalized()
+        u = face.cross(Vector([rng.uniform(-1, 1) for _ in range(3)])).normalized()
+        w = face.cross(u)
+        s, k = size * rng.uniform(.7, 1.3), len(v)
+        wide = .30 if needle else .58
+        if needle:                                            # 솔잎은 바깥으로 뻗는다
+            u = (out + u * .8 + Vector((0, .3, 0))).normalized(); w = u.cross(face).normalized()
+        v += [tuple(p - u * s), tuple(p - w * s * wide + out * s * .22), tuple(p + u * s), tuple(p + w * s * wide + out * s * .22)]
+        f.append((k, k + 1, k + 2, k + 3))
+        lift = .62 + .38 * (p.y - low) / (high - low) + .16 * out.y
+        c.append(np.array(linear(rng.choice(greens))[:3]) * lift * rng.uniform(.82, 1.2))
+    solid(name, v, f, c, wooden, clumps)
+
+
+def solid(name, v, f, c, wooden, clumps):
+    """면마다 한 색인 물체로 만들고, 잎과 속의 면이 뭉치 바깥을 보게 돌린다."""
+    centers = np.array([q[:3] for q in clumps])
+    turned = []
+    for i, face in enumerate(f):
+        if i >= wooden:
+            p = np.array([v[k] for k in face]); mid = p.mean(0)
+            near = centers[np.argmin(((centers - mid) ** 2).sum(1))]
+            if np.cross(p[2] - p[0], p[3] - p[1]) @ (mid - near + (0, .02, 0)) < 0:
+                face = tuple(reversed(face))
+        turned.append(face)
+    o = obj(name, v, turned, False)
+    mesh = o.data
     mesh.materials.append(mat)
-    mesh.polygons.foreach_set('material_index', [0] * len(mesh.polygons))
-    while mesh.uv_layers:
-        mesh.uv_layers.remove(mesh.uv_layers[0])
-    v = np.empty(len(mesh.vertices) * 3, 'f'); mesh.vertices.foreach_get('co', v); v = v.reshape(-1, 3)
-    n = np.empty(len(v) * 3, 'f'); mesh.vertices.foreach_get('normal', n); n = n.reshape(-1, 3)
-    layer = mesh.color_attributes.new('ao', 'FLOAT_COLOR', 'POINT')
-    mesh.color_attributes.active_color = layer
-    for o in scene.objects:
-        o.hide_render = o is not first
-    scene.world.light_settings.distance = distance
-    bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
-    ao = np.empty(len(v) * 4, 'f'); layer.data.foreach_get('color', ao); ao = ao.reshape(-1, 4)[:, 0]
-    C = lambda h: np.array(linear(h)[:3])
-    mottled = np.array([noise.noise(Vector(p) * 7) for p in v.tolist()])
-    lift = np.clip(.42 + .42 * n[:, 2] + .5 * mottled, 0, 1)[:, None]
-    green = C(dark) + (C(light) - C(dark)) * lift
-    trunk = np.array([C(bark) * (1 + .5 * noise.noise(Vector((p[0] * 30, p[1] * 30, p[2] * 5)))) for p in v.tolist()])
-    is_wood = (np.arange(len(v)) < count)[:, None]
-    color = np.where(is_wood, trunk, green) * (.34 + .66 * ao)[:, None]
-    mesh.color_attributes.remove(layer)
-    layer = mesh.color_attributes.new('Color', 'BYTE_COLOR', 'POINT')
-    layer.data.foreach_set('color', np.concatenate([np.clip(color, 0, 1), np.ones((len(v), 1))], 1).astype('f').ravel())
+    layer = mesh.color_attributes.new('Color', 'BYTE_COLOR', 'CORNER')
+    layer.data.foreach_set('color', np.array([[*np.clip(tone, 0, 1), 1] for face, tone in zip(turned, c) for _ in face], 'f').ravel())
     mesh.color_attributes.active_color = layer
     mesh.color_attributes.render_color_index = 0
-    print(name, 'tris', sum(len(p.vertices) - 2 for p in mesh.polygons), 'size', v.min(0).round(2), v.max(0).round(2))
+    p = np.array(v)
+    print(name, 'tris', sum(len(q.vertices) - 2 for q in mesh.polygons), 'size', p.min(0).round(2), p.max(0).round(2))
 
 
 # 소나무: 굽은 붉은 줄기 위에 납작한 솔잎 구름이 층층이 얹힌다
@@ -128,44 +119,62 @@ wood = [limb([(0, -.05, 0), (.03, .2, .01), (-.03, .45, .02), (.05, .75, 0), (.0
         limb([(-.02, .52, .02), (-.13, .66, .06), (-.24, .74, .09)], [.028, .02, .01], 5),
         limb([(.05, .72, 0), (.16, .84, -.05), (.25, .92, -.08)], [.026, .018, .01], 5),
         limb([(.03, .62, .01), (.08, .74, .12), (.1, .8, .22)], [.022, .016, .01], 5)]
-leaves = [foliage([(-.23, .80, .08, .185, .075, .17)], .022, 78, .035, 9, 1),
-          foliage([(.23, .98, -.08, .19, .08, .18), (.10, .88, .21, .16, .07, .14)], .022, 120, .035, 9, 2),
-          foliage([(-.09, 1.13, -.06, .21, .085, .2), (.05, 1.17, .08, .19, .08, .17)], .022, 110, .035, 9, 3),
-          foliage([(.05, 1.40, 0, .17, .10, .16)], .022, 78, .035, 9, 4)]
-finish('pine', wood, leaves, '#a0644a', '#36594a', '#6b8f66', .3)
+clumps = [(-.23, .80, .08, .17, .065, .155), (.22, .98, -.08, .175, .07, .165), (.10, .87, .21, .145, .06, .13),
+          (-.09, 1.13, -.06, .19, .075, .18), (.06, 1.17, .08, .17, .07, .155), (.05, 1.38, 0, .16, .09, .15)]
+leafy('pine', wood, clumps, 1500, .050, '#a0644a', ('#3f6b4b', '#4d7a52', '#5d8a5a', '#36594a'), 1, needle=True, core='#2b4634')
 
 # 느티나무: 갈라진 가지 위의 둥글고 넓은 수관
 wood = [limb([(0, -.05, 0), (.01, .22, 0), (0, .5, 0), (.02, .8, 0)], [.075, .052, .046, .03]),
         limb([(0, .4, 0), (-.13, .62, .05), (-.2, .8, .06)], [.034, .024, .014], 5),
         limb([(0, .42, 0), (.14, .64, -.04), (.2, .82, -.05)], [.034, .024, .014], 5)]
 random.seed(5)
-blobs = [(0, 1.05, 0, .31, .36, .31)]
+blobs = [(0, 1.05, 0, .28, .34, .28)]
 for i in range(8):
     a = i / 8 * math.tau
-    blobs.append((.235 * math.cos(a), .88 + .06 * (i % 2) + .03 * random.random(), .235 * math.sin(a), .165, .17, .165))
+    blobs.append((.235 * math.cos(a), .88 + .06 * (i % 2) + .03 * random.random(), .235 * math.sin(a), .15, .155, .15))
 for i in range(5):
     a = i / 5 * math.tau + .4
-    blobs.append((.17 * math.cos(a), 1.20, .17 * math.sin(a), .15, .155, .15))
-finish('zelkova', wood, [foliage(blobs, .03, 400, .045, 7, 8)], '#7d6650', '#446a48', '#8aa86e', .3)
+    blobs.append((.17 * math.cos(a), 1.20, .17 * math.sin(a), .14, .145, .14))
+leafy('zelkova', wood, blobs, 1700, .047, '#7d6650', ('#54804d', '#648f55', '#76a05f', '#486f45'), 8)
 
-# 전나무: 처진 가지 끝이 들쭉날쭉한 층층 원뿔
-wood = [limb([(0, -.05, 0), (0, .3, 0), (0, .55, 0)], [.065, .05, .045])]
-leaves = []
-random.seed(3)
-levels = [(.26, .40, .50), (.47, .35, .46), (.68, .29, .43), (.88, .225, .40), (1.07, .16, .36), (1.24, .095, .34)]
-for j, (y, r, h) in enumerate(levels):
-    n = 9 if j < 3 else 7
-    turn = random.random()
-    v = [(0, y + h, 0)]
-    for k in range(2 * n):
-        a = (k / 2 + turn) / n * math.tau
-        out = r * ((1 + .1 * random.random()) if k % 2 == 0 else .70)
-        v.append((out * math.cos(a), y + (-.035 + .03 * random.random() if k % 2 == 0 else .045), out * math.sin(a)))
-    v.append((0, y + .09, 0))
-    m = 2 * n
-    f = [(0, 1 + (k + 1) % m, 1 + k) for k in range(m)] + [(m + 1, 1 + k, 1 + (k + 1) % m) for k in range(m)]
-    leaves.append(obj('tier', v, f, False))
-finish('fir', wood, leaves, '#7b5c45', '#30543f', '#668c69', .3)
+# 전나무: 처진 가지마다 솔잎이 촘촘한 층층 원뿔
+rng = random.Random(3)
+trunk = limb([(0, -.05, 0), (0, .3, 0), (0, .9, 0), (0, 1.5, 0)], [.06, .05, .03, .008])
+v = [(p.co.x, p.co.z, -p.co.y) for p in trunk.data.vertices]
+f = [tuple(q.vertices) for q in trunk.data.polygons]
+c = [np.array(linear('#7b5c45')[:3])] * len(f)
+bpy.data.objects.remove(trunk, do_unlink=True)
+wooden = len(f)
+k = len(v)                                                   # 어두운 속 원뿔
+v += [(0, 1.45, 0)] + [(.27 * math.cos(a), .27, .27 * math.sin(a)) for a in np.arange(9) / 9 * math.tau]
+f += [(k, k + 1 + (i + 1) % 9, k + 1 + i) for i in range(9)] + [tuple(k + 1 + i for i in range(9))]
+c += [np.array(linear('#243f30')[:3])] * 10
+y, layer_no = .24, 0
+while y < 1.5:
+    reach = .43 * (1 - (y - .24) / 1.36) ** .9
+    n = max(4, round(reach * 34))
+    for i in range(n):
+        a = (i + .5 * (layer_no % 2) + rng.uniform(-.2, .2)) / n * math.tau
+        d = Vector((math.cos(a), 0, math.sin(a))); side = Vector((-d.z, 0, d.x))
+        r = reach * rng.uniform(.85, 1.08)
+        tone = np.array(linear(rng.choice(('#35604a', '#417052', '#4d7e58', '#2f5642')))[:3]) * rng.uniform(.85, 1.15)
+        for t0, t1, w0, w1 in ((.30, .72, .052, .062), (.62, 1.0, .058, .004)):
+            q = len(v)
+            for t, w in ((t0, w0), (t1, w1)):
+                drop = -.10 * reach / .43 * t * t * 1.3 + .05 * t
+                centre = d * r * t + Vector((0, y + drop, 0))
+                v += [tuple(centre - side * w - Vector((0, .018, 0))), tuple(centre), tuple(centre + side * w - Vector((0, .018, 0)))]
+            f += [(q, q + 1, q + 4, q + 3), (q + 1, q + 2, q + 5, q + 4)]
+            c += [tone * (.62 if t0 < .5 else 1.12)] * 2
+    y += .058 + .018 * (1.5 - y)
+    layer_no += 1
+fixed = []
+for i, face in enumerate(f):                                 # 가지는 모두 위를 본다
+    p = np.array([v[k] for k in face])
+    if i >= wooden + 10 and np.cross(p[2] - p[0], p[3] - p[1])[1] < 0:
+        face = tuple(reversed(face))
+    fixed.append(face)
+solid('fir', v, fixed, c, len(fixed), [(0, .8, 0, 1, 1, 1)])
 
 # 다듬은 산울타리: 어두운 속 위에 잎을 촘촘히 붙이고, 앞에는 낮은 철쭉을 심는다
 def leafy_hedge():

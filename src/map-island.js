@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { dressSurface } from './christmas.js';
 
 export const seaLevel = -.38;
 
@@ -61,7 +62,7 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
     band(1.036, 1.055, -.16, seaLevel - .04, shoreMaterial({ color: 0x8c816a }))
   ];
   function dressShore({ geometry }) {
-    const mesh = new THREE.Mesh(geometry, shoreMaterial({ vertexColors: true }));
+    const mesh = new THREE.Mesh(geometry, dressSurface(shoreMaterial({ vertexColors: true }), .55));
     mesh.name = 'island-shore';
     mesh.receiveShadow = true;
     scene.add(mesh);

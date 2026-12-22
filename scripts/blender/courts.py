@@ -75,7 +75,7 @@ def supreme():
 
 def constitutional():
     begin({'body': ('#d3d5d2', .92), 'pier': ('#e0e2df', .9), 'stone': ('#c3c6c2', .95), 'trim': ('#e6e8e4', .88),
-           'dome': ('#9db8ab', .6), 'leaf': ('#5f7d56', .95), 'bronze': ('#b9b2a2', .7), 'annex': ('#cdb6a2', .9),
+           'dome': ('#9db8ab', .6), 'leaf': ('#48703f', .95), 'leaf-light': ('#6b9355', .95), 'bronze': ('#b9b2a2', .7), 'annex': ('#cdb6a2', .9),
            'dark': ('#30383c', .6), **PANES})
     G, X = .16, .19
     main = Block('body', 5.70, G, 2.36, 2.10, X, -.49)
@@ -164,7 +164,7 @@ def constitutional():
     for wall, w in wing.walls:
         wall.grid(w, .30, 1.14, 4 if w < 1.2 else 7, 2, .085, .06, .06, name='annex')
     box('trim', 1.20, .09, 1.96, -2.47, 1.275, 1.30)
-    print(export('constitutional.glb', smooth_shade=('leaf',), no_shade=('body', 'pier', 'annex', 'dome')))
+    print(export('constitutional.glb', smooth_shade=('leaf', 'leaf-light'), no_shade=('body', 'pier', 'annex', 'dome')))
 
 
 supreme()
