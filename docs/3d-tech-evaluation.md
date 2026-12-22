@@ -30,6 +30,6 @@ GPU 환경이 생기면 TRELLIS.2로 건물·캐릭터 모델을 만들어 비�
 청와대 모델을 다시 만드는 명령(저장소 폴더에서 실행):
 
 ```bash
-/Applications/Blender.app/Contents/MacOS/Blender --background --python scripts/blender/bluehouse.py -- "$PWD"
+/Applications/Blender.app/Contents/MacOS/Blender --background --python scripts/blender/bluehouse.py
 npx @gltf-transform/cli@4.2.1 meshopt --level high assets/models/bluehouse.glb assets/models/bluehouse.glb
 ```

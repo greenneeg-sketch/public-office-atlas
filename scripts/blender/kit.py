@@ -1,0 +1,152 @@
+"""건물 모델 공용 도구. 각 건물 스크립트가 불러 쓴다.
+
+좌표는 index.html의 건물 함수와 같다(x 오른쪽, y 위, z 정면).
+"""
+import math
+import os
+import sys
+import bpy
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+COLORS = {}
+parts = {}   # 재질별 꼭짓점, 면, 면별 UV, 매끈함
+
+
+def begin(colors):
+    COLORS.clear()
+    COLORS.update(colors)
+    parts.clear()
+    parts.update({name: ([], [], [], []) for name in colors})
+
+
+def normal(pts):
+    n = [0, 0, 0]
+    for (ax, ay, az), (bx, by, bz) in zip(pts, pts[1:] + pts[:1]):
+        n[0] += (ay - by) * (az + bz)
+        n[1] += (az - bz) * (ax + bx)
+        n[2] += (ax - bx) * (ay + by)
+    return n
+
+
+def add(name, verts, faces, uvs=None, smooth=False, aim=None, core=None):
+    """aim은 면이 향할 방향, core는 면이 등질 안쪽 점(면마다 하나 또는 공통)."""
+    V, F, U, S = parts[name]
+    if aim or core:
+        turned = []
+        for i, face in enumerate(faces):
+            pts = [verts[k] for k in face]
+            want = aim
+            if core:
+                c = core[i] if isinstance(core, list) else core
+                want = [sum(q[k] for q in pts) / len(pts) - c[k] for k in range(3)]
+            inward = sum(a * b for a, b in zip(normal(pts), want)) < 0
+            turned.append(tuple(reversed(face)) if inward else face)
+        faces = turned
+    base = len(V)
+    V.extend((x, -z, y) for x, y, z in verts)
+    for i, face in enumerate(faces):
+        F.append([base + k for k in face])
+        U.append(uvs[i] if uvs else [(0, 0)] * len(face))
+        S.append(smooth)
+
+
+def box(name, w, h, d, x, y, z):
+    v = [(x + a * w / 2, y + b * h / 2, z + c * d / 2) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+    add(name, v, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)], core=(x, y, z))
+
+
+def panel(name, w, h, x, y, z, face='front'):
+    """UV가 있는 한 장짜리 창·단청 띠."""
+    a, b = w / 2, h / 2
+    if face == 'front':
+        v = [(x - a, y - b, z), (x + a, y - b, z), (x + a, y + b, z), (x - a, y + b, z)]
+    elif face == 'back':
+        v = [(x + a, y - b, z), (x - a, y - b, z), (x - a, y + b, z), (x + a, y + b, z)]
+    else:
+        s = 1 if face == 'right' else -1
+        v = [(x, y - b, z + s * a), (x, y - b, z - s * a), (x, y + b, z - s * a), (x, y + b, z + s * a)]
+    add(name, v, [(0, 1, 2, 3)], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+
+
+def column(name, r0, r1, h, x, y, z, n=14):
+    v = [(x + r * math.cos(i / n * math.tau), yy, z + r * math.sin(i / n * math.tau))
+         for r, yy in ((r0, y), (r1, y + h)) for i in range(n)]
+    add(name, v, [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], smooth=True, core=(x, y + h / 2, z))
+
+
+def sweep(name, pts, width, height, drop=0):
+    """직사각형 단면을 선을 따라 밀어 마루와 처마 테두리를 만든다."""
+    v = []
+    for i, p in enumerate(pts):
+        a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+        tx, tz = b[0] - a[0], b[2] - a[2]
+        n = math.hypot(tx, tz) or 1
+        sx, sz = -tz / n * width / 2, tx / n * width / 2
+        for s, yy in ((-1, -drop), (1, -drop), (1, height), (-1, height)):
+            v.append((p[0] + s * sx, p[1] + yy, p[2] + s * sz))
+    f = [(4 * i + k, 4 * i + (k + 1) % 4, 4 * i + 4 + (k + 1) % 4, 4 * i + 4 + k)
+         for i in range(len(pts) - 1) for k in range(4)]
+    mid = lambda i: [sum(q[k] for q in v[4 * i:4 * i + 8]) / 8 for k in range(3)]
+    inside = [mid(i) for i in range(len(pts) - 1) for _ in range(4)] + [mid(0), mid(len(pts) - 2)]
+    f += [(3, 2, 1, 0), tuple(4 * (len(pts) - 1) + k for k in range(4))]
+    add(name, v, f, core=inside)
+
+
+def linear(hexa):
+    c = [int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c] + [1]
+
+
+def export(filename, smooth_shade=(), no_shade=()):
+    """구석 그늘을 굽고 assets/models에 GLB로 내보낸다. smooth_shade 재질은 그늘을 꼭짓점마다 하나만 둔다.
+    no_shade는 모서리 값만으로 벽 전체가 어두워지는 큰 상자용 재질이다."""
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    for old in [*bpy.data.meshes, *bpy.data.materials]:   # 다시 실행해도 재질 이름에 .001이 붙지 않게 비운다
+        bpy.data.batch_remove([old])
+    objects = []
+    for name, (V, F, U, S) in parts.items():
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(V, [], F)
+        if name.startswith(('glass', 'frieze')):
+            uv = mesh.uv_layers.new(name='UVMap')
+            for i, c in enumerate(c for face in U for c in face):
+                uv.data[i].uv = c
+        mesh.polygons.foreach_set('use_smooth', S)
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        shader = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        shader.inputs['Base Color'].default_value = linear(COLORS[name][0])
+        shader.inputs['Roughness'].default_value = COLORS[name][1]
+        mesh.materials.append(mat)
+        mesh.update()
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        objects.append(obj)
+
+    # 구석 그늘(AO)을 꼭짓점 색으로 굽는다: 처마 밑과 기둥 뒤가 자연스럽게 어두워진다
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'CPU'
+    scene.cycles.samples = 48
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new('World')
+    scene.world.light_settings.distance = .55
+    baked = [o for o in objects if not o.name.startswith(('glass', 'frieze', 'dark', 'lamp')) and o.name not in no_shade]
+    for o in baked:
+        layer = o.data.color_attributes.new('ao', 'BYTE_COLOR', 'POINT' if o.name in smooth_shade else 'CORNER')
+        o.data.color_attributes.active_color = layer
+        bpy.ops.object.select_all(action='DESELECT')
+        o.select_set(True)
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
+        for c in layer.data:            # 완전한 검정은 피한다
+            k = .5 + .5 * c.color[0]
+            c.color = (k, k, k, 1)
+
+    out = os.path.join(ROOT, 'assets/models', filename)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True,
+                              export_vertex_color='ACTIVE', export_animations=False,
+                              export_meshopt_compression_enable=True)
+    return {'tris': sum(len(p.vertices) - 2 for o in objects for p in o.data.polygons), 'bytes': os.path.getsize(out)}
