@@ -124,8 +124,10 @@
     header { padding-inline: 10px; gap: 6px; }
     header .bldg-btn, header .directory-link { font-size: 12px; padding-inline: 9px; }
     #search-q { width: 7rem; font-size: 13px; }
-    .label { padding: 4px 8px; font-size: 12px; }
-    .label small { font-size: 10px; }
+    .label { padding: 2px 7px; font-size: 11px; }
+    .label small { display: none; }
+    .label::after { content: ''; position: absolute; inset: -9px -3px; }   /* 작아도 누르기 쉽게 */
+    .drone-tag { width: 38px; height: 24px; font-size: 11px; }
     .card { background: rgba(255,255,255,.97); }
     #hint { white-space: normal; text-align: center; width: max-content; }
     body.panel-open #hint { display: none; }
