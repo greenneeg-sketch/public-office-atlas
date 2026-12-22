@@ -5,7 +5,7 @@ import { OFFICE_KEYWORDS } from '../src/appointment-autoapply.js';
 const liveRosters = new Set([
   'us-cabinet-roster', 'supreme-current', 'constitutional-current',
   'north-korea-org-chart-2026', 'north-korea-government-chart-2026',
-  'president-secretariat-roster'
+  'president-secretariat-roster', 'president-secretariat-roster-2026-12-22'
 ]);
 const changeWords = /임명|재가|취임|선출|당선|사임|사퇴|해임|파면|별세|직무정지|권한대행|인사이동|\b(?:appointed|appointment|resigns?|resigned|elected|dismissed|sworn in|acting)\b/i;
 const squash = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
