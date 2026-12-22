@@ -45331,7 +45331,8 @@
    "verificationSourceIds": [
     "president-secretariat-roster"
    ],
-   "firstVerifiedOn": "2026-12-13"
+   "firstVerifiedOn": "2026-12-13",
+   "label": "공식 명단에 직책 없음 · 재직 여부 미확인"
   },
   {
    "officeId": "secretary-youth",
@@ -45651,12 +45652,14 @@
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "education-secretary-resignation-edpl"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
    ],
-   "firstVerifiedOn": "2026-12-13"
+   "firstVerifiedOn": "2026-12-13",
+   "label": "2026-12-11 사의 표명 보도 · 수리 여부 미확인"
   },
   {
    "officeId": "secretary-gender",
@@ -62714,6 +62717,13 @@
    "title": "헤럴드경제 · 민정수석실 산하 국민안전비서관 신설",
    "url": "https://www.heraldk.com/article/2026022418104224458",
    "datedOn": "2026-02-24"
+  },
+  {
+   "id": "education-secretary-resignation-edpl",
+   "kind": "article",
+   "title": "교육플러스 · 김용련 교육비서관 사의 표명 보도",
+   "url": "https://www.edpl.co.kr/news/articleView.html?idxno=22307",
+   "datedOn": "2026-12-11"
   },
   {
    "id": "security-policy-officer-resignation-nocut",

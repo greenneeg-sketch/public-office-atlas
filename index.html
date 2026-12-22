@@ -4270,6 +4270,7 @@ function showPerson(id, roleIndex) {
         ${p.bio?.birthPlace ? `<dt>출생지</dt><dd>${esc(p.bio.birthPlace)}</dd>` : ''}
         ${p.bio?.education?.length ? `<dt>학력</dt><dd>${esc(p.bio.education.join(', '))}</dd>` : ''}
         ${p.bio?.career?.length ? `<dt>경력</dt><dd>${p.bio.career.map(c => esc(c.title) + (c.from ? ` <span style="color:#4d6266">(${esc(c.from)}${c.to ? '–' + esc(c.to) : '–'})</span>` : '')).join('<br>')}</dd>` : ''}
+        ${/미확인/.test(term?.label ?? '') ? `<dt>재직 상태</dt><dd>${esc(term.label)}</dd>` : ''}
         ${term?.startsOn ? `<dt>임기 시작</dt><dd>${esc(term.startsOn)}</dd>` : ''}
         ${p.photo?.credit ? `<dt>사진</dt><dd>${esc(p.photo.credit)} · ${esc(p.photo.license?.label ?? '')}</dd>` : ''}
         ${p.photo ? `<dt>촬영일</dt><dd>${esc(p.photo.capturedOn ?? '미확인')} · 인물 참고 사진</dd>` : ''}
