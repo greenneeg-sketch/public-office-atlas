@@ -17,6 +17,7 @@ const staticFiles = new Map([
   ['/assets/flags/korean-courts.svg', { path: '../assets/flags/korean-courts.svg', type: 'image/svg+xml' }],
   ['/assets/flags/constitutional-court.svg', { path: '../assets/flags/constitutional-court.svg', type: 'image/svg+xml' }],
   ['/assets/sbs-signature.svg', { path: '../assets/sbs-signature.svg', type: 'image/svg+xml' }],
+  ['/assets/flags/prosecution-service.svg', { path: '../assets/flags/prosecution-service.svg', type: 'image/svg+xml' }],
   ['/assets/flags/police-eagle.svg', { path: '../assets/flags/police-eagle.svg', type: 'image/svg+xml' }],
   ['/assets/flags/presidential-standard.svg', { path: '../assets/flags/presidential-standard.svg', type: 'image/svg+xml' }],
   ['/assets/materials/police-pavement.jpg', { path: '../assets/materials/police-pavement.jpg', type: 'image/jpeg' }],

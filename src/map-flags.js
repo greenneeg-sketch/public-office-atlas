@@ -44,24 +44,6 @@ function vectorFlag(name, file, fieldColor) {
   return flag;
 }
 
-function prosecution(ctx, w, h) {
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
-  ctx.save(); ctx.translate(w / 2, h * .36); ctx.scale(h / 360, h / 360);
-  ctx.rotate(-.42);
-  ctx.fillStyle = '#182d51';
-  ctx.beginPath(); ctx.arc(0, 0, 66, -.23, 5.7);
-  ctx.bezierCurveTo(-13, -45, -50, -6, -19, 19);
-  ctx.bezierCurveTo(2, 35, 14, -7, 40, 4); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#cc293b';
-  ctx.beginPath(); ctx.moveTo(-53, -51);
-  ctx.bezierCurveTo(-1, -101, 81, -76, 72, 11);
-  ctx.bezierCurveTo(65, -33, 41, -75, -13, -66);
-  ctx.quadraticCurveTo(-36, -62, -53, -51); ctx.fill();
-  ctx.restore();
-  label(ctx, '공 소 청', w / 2, h * .68, h * .109, '#272d39');
-  label(ctx, 'PUBLIC PROSECUTION SERVICE', w / 2, h * .80, h * .047, '#272d39');
-}
-
 function american(ctx, w, h) {
   const stripe = h / 13, cantonWidth = w * .4, cantonHeight = stripe * 7;
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
@@ -108,7 +90,7 @@ export function makeBuildingFlags(drawTaegeukgi) {
     assembly: vectorFlag('국회기', 'national-assembly.svg', '#0c2b80'),
     court: vectorFlag('법원기', 'korean-courts.svg', '#003478'),
     constitution: vectorFlag('헌법재판소기', 'constitutional-court.svg', '#003478'),
-    prosecution: makeFlagDesign('공소청기', prosecution),
+    prosecution: vectorFlag('공소청기', 'prosecution-service.svg', '#ffffff'),
     american: makeFlagDesign('성조기', american, 1.9),
     powMia: makeFlagDesign('POW/MIA기', powMia)
   };

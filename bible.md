@@ -220,6 +220,10 @@
   참수리·저울·태극 무궁화는 [경찰청 상징 안내](https://www.police.go.kr/www/agency/intro/intro02.jsp)를
   기준으로 한다. [Lee6597이 벡터화한 경찰청 휘장](https://commons.wikimedia.org/wiki/File:Korean_National_Police_Agency_Emblem.svg)
   중앙 문양을 분리해 옥상 표지와 정문 깃발에 적용한다.
+- 공소청은 자체 로고가 정해지지 않아 정부상징 태극 문양 아래 ‘공소청 / PROSECUTION SERVICE’를 넣은
+  임시 기관기를 쓴다. 배치는 [2026-10-02 게양 사진](https://www.news1.kr/photos/8138991), 문양은
+  대한민국정부의 「정부상징체계 디자인 가이드」([위키미디어 공용](https://commons.wikimedia.org/wiki/File:Emblem_of_the_Government_of_the_Republic_of_Korea.svg),
+  출처 표시 조건)를 따른다. 새 로고가 확정되면 `assets/flags/prosecution-service.svg`를 바꾼다(2026-12-23).
 - 청사 앞 깃발은 사진과 기관기 규정을 기준으로 배치한다. 백악관은 본관 지붕과
   앞 잔디밭의 깃대를 구분한다. 러시모어산 쪽 뒤 잔디밭의 성조기는 제거한다.
   [국회기](https://commons.wikimedia.org/wiki/File:Flag_of_the_National_Assembly_of_Korea.svg),
