@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import { loadFigure, wearFigure } from './figures.js';
 
 const SECTION_COUNT = 34;
 const SIDES = 9;
+const MODEL_LENGTH = 5.6; // scripts/blender/dragon.py의 LENGTH
 const DURATION = 13.6;
 const BODY_LAG = .092;
 const UP = new THREE.Vector3(0, 1, 0);
@@ -92,6 +94,28 @@ function dragonBody() {
   return body;
 }
 
+// 곧게 만든 몸통을 마디마다 하나씩 둔 뼈에 묶는다. 앞뒤 두 뼈가 거리만큼 나눠 끈다.
+function skinBody({ geometry, material }) {
+  const { position } = geometry.attributes;
+  const step = MODEL_LENGTH / (SECTION_COUNT - 1);
+  const indices = new Uint16Array(position.count * 4), weights = new Float32Array(position.count * 4);
+  for (let i = 0; i < position.count; i++) {
+    const along = THREE.MathUtils.clamp(-position.getZ(i) / step, 0, SECTION_COUNT - 1);
+    const section = Math.min(SECTION_COUNT - 2, Math.floor(along));
+    indices.set([section, section + 1], i * 4);
+    weights.set([1 - along + section, along - section], i * 4);
+  }
+  geometry.setAttribute('skinIndex', new THREE.BufferAttribute(indices, 4));
+  geometry.setAttribute('skinWeight', new THREE.BufferAttribute(weights, 4));
+  const bones = Array.from({ length: SECTION_COUNT }, () => new THREE.Bone());
+  const inverses = bones.map((_, i) => new THREE.Matrix4().makeTranslation(0, 0, i * step));
+  const mesh = new THREE.SkinnedMesh(geometry, material);
+  mesh.add(...bones);
+  mesh.bind(new THREE.Skeleton(bones, inverses), new THREE.Matrix4());
+  mesh.frustumCulled = false;
+  return { mesh, bones, step };
+}
+
 export function createBlueDragon(island, building, summit, flightFloor) {
   const root = new THREE.Group();
   root.name = 'blue-dragon';
@@ -120,6 +144,24 @@ export function createBlueDragon(island, building, summit, flightFloor) {
     root.add(mesh);
     return { mesh, section };
   }));
+  let scaled = null;
+  loadFigure('dragon.glb').then(joints => {
+    scaled = joints.get('body').map(skinBody);
+    root.remove(body, ...spines);
+    root.add(...scaled.map(({ mesh }) => mesh));
+    for (const [i, name] of ['head', 'pawL', 'pawR', 'pawL', 'pawR'].entries()) {
+      const group = i ? feet[i - 1].mesh : head;
+      group.clear();
+      wearFigure(group, joints.get(name));
+    }
+    // 밤하늘에서도 윤곽이 보이도록 스스로 은은하게 빛난다.
+    const glow = { eye: [0xffab36, .55], skin: [0x1f7f96, .2], horn: [0x9c6f28, .22] };
+    for (const { material } of [...joints.values()].flat()) {
+      const light = glow[material.name];
+      if (light) { material.emissive.set(light[0]); material.emissiveIntensity = light[1]; }
+    }
+    shapeDragon(0, true);
+  }).catch(error => console.warn('청룡 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
   const peak = summit.y;
   const houseX = building.x - summit.x, houseZ = building.z - summit.z;
   // Both ends of the flight pass inside the peak on its far slope. The
@@ -190,6 +232,7 @@ export function createBlueDragon(island, building, summit, flightFloor) {
   const right = new THREE.Vector3();
   const upper = new THREE.Vector3();
   const radial = new THREE.Vector3();
+  const across = new THREE.Vector3(), ahead = new THREE.Vector3(), frame = new THREE.Matrix4();
   const history = [];
   let startedAt = null, controlled = null, returning = null;
   let nextAt = 24, flightElapsed = 0;
@@ -215,13 +258,20 @@ export function createBlueDragon(island, building, summit, flightFloor) {
     for (const [i, point] of points.entries()) {
       backwards.subVectors(points[Math.min(i + 1, SECTION_COUNT - 1)], points[Math.max(i - 1, 0)]);
       if (backwards.lengthSq() < .00001) backwards.set(-1, 0, 0);
+      const reach = backwards.length() / (i > 0 && i < SECTION_COUNT - 1 ? 2 : 1);
       backwards.normalize();
       right.crossVectors(UP, backwards).normalize();
       if (right.lengthSq() < .001) right.set(1, 0, 0);
       upper.crossVectors(backwards, right).normalize();
       const s = i / (SECTION_COUNT - 1);
       const radius = .029 + .17 * Math.pow(1 - s, .55) + .023 * Math.sin(s * Math.PI);
-      for (let j = 0; j < SIDES; j++) {
+      for (const { bones, step } of scaled ?? []) {
+        const bone = bones[i];
+        bone.position.copy(point);
+        bone.quaternion.setFromRotationMatrix(frame.makeBasis(across.copy(right).negate(), upper, ahead.copy(backwards).negate()));
+        bone.scale.z = THREE.MathUtils.clamp(reach / step, .4, 1.8);
+      }
+      for (let j = 0; !scaled && j < SIDES; j++) {
         const angle = j * Math.PI * 2 / SIDES;
         radial.copy(right).multiplyScalar(Math.cos(angle)).addScaledVector(upper, Math.sin(angle));
         const vertex = i * SIDES + j;

@@ -305,14 +305,15 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=estimated-end';
-import { createBlueDragon } from './src/blue-dragon.js?v=piloted-bugaksan';
+import { createBlueDragon } from './src/blue-dragon.js?v=blender-scales';
+import { loadFigure, wearFigure } from './src/figures.js';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=event-polish-1221';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=moon-stars-1221';
 import { createMapDrone } from './src/map-drone.js?v=unrestricted-look-flight';
-import { createPressRotation } from './src/press-crew.js?v=court-access-road';
-import { createRiverCruise } from './src/river-cruise.js?v=coastal-berth';
+import { createPressRotation } from './src/press-crew.js?v=blender-crew';
+import { createRiverCruise } from './src/river-cruise.js?v=blender-boat';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=follow-drone-ocean';
 import { createIslandTurtle } from './src/island-turtle.js?v=piloted-island';
 import { addFlagpole, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=gentle-breeze';
@@ -3679,6 +3680,18 @@ const robotArms = ['rarmL', 'rarmR'].map(name => robot.getObjectByName(name));
 const robotLegs = ['rlegL', 'rlegR'].map(name => robot.getObjectByName(name));
 const robotPickables = [];
 robot.traverse(mesh => { if (mesh.isMesh) robotPickables.push(mesh); });
+// 블렌더로 만든 장갑을 같은 관절에 입힌다. 불러오지 못하면 위의 기본 모양이 남는다.
+loadFigure('robot.glb').then(joints => {
+  for (const mesh of robotPickables) if (mesh !== robotTouchArea) mesh.visible = false;
+  const glow = { eye: [0xff2a2a, 1.5], gold: [0xff9d00, .22] };
+  for (const [name, parts] of joints) {
+    for (const mesh of wearFigure(name === 'body' ? robot : robot.getObjectByName(name), parts)) {
+      mesh.castShadow = mesh.receiveShadow = true;
+      const light = glow[mesh.material.name];
+      if (light) { mesh.material.emissive.set(light[0]); mesh.material.emissiveIntensity = light[1]; }
+    }
+  }
+}).catch(error => console.warn('로봇 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
 const robotTouchArea = new THREE.Mesh(new THREE.CapsuleGeometry(1.55, 2.75, 5, 10),
   new THREE.MeshBasicMaterial({ visible: false }));
 robotTouchArea.position.copy(robotCenter);

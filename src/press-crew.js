@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { loadFigure, wearFigure } from './figures.js';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -87,6 +88,26 @@ function bakeParts(parent) {
   for (const shape of shapes) shape.dispose();
   parent.remove(...parts);
   parent.add(new THREE.Mesh(geometry, cloth));
+}
+
+// 코드로 만든 모양을 먼저 세우고, 블렌더 모델을 불러오면 같은 관절에서 바꿔 입힌다.
+const crewFigure = loadFigure('press-crew.glb');
+const vanFigure = loadFigure('press-van.glb');
+const keepBasic = error => console.warn('기자단 모델을 불러오지 못해 기본 모델을 보여줍니다.', error);
+
+function dress(parent, names, tones = {}) {
+  crewFigure.then(joints => {
+    const shapes = names.flatMap(name => joints.get(name)).map(({ look, geometry: source }) => {
+      const geometry = source.clone();
+      const { color } = geometry.attributes, tone = tones[look];
+      for (let i = 0; tone && i < color.count; i++)
+        color.setXYZ(i, color.getX(i) * tone.r, color.getY(i) * tone.g, color.getZ(i) * tone.b);
+      return geometry;
+    });
+    parent.remove(...parent.children.filter(child => child.isMesh && !child.material.map));
+    parent.add(new THREE.Mesh(mergeGeometries(shapes), cloth));
+    for (const shape of shapes) shape.dispose();
+  }).catch(keepBasic);
 }
 
 // Height, half-width, front depth and rear depth of the head at each landmark.
@@ -315,6 +336,14 @@ function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1,
   }
   // Combine static details within each moving part to keep draw calls low.
   for (const part of [body, head, ...arms, ...legs, equipment]) bakeParts(part);
+  const tones = { jacket: jacket.color, lapel: lapel.color, skin: skinTone.color.clone().multiplyScalar(1.14), hair: hairColor.color };
+  dress(body, ['body', ...speaker ? ['tie'] : ['badge', 'bag']], tones);
+  dress(head, woman ? ['head', 'hair-bob'] : ['head', 'ears', `hair-${hairstyle}`], tones);
+  for (const [i, side] of ['L', 'R'].entries()) {
+    dress(arms[i], [`arm${side}`], tones);
+    dress(legs[i], [`leg${side}`], tones);
+  }
+  if (camera) dress(equipment, ['camera']);
   return { person, head, arms, legs, equipment, camera, notebook, microphone,
     tally: camera ? equipment.getObjectByName('camera-tally') : null };
 }
@@ -339,6 +368,7 @@ function makeTripod(parent) {
   rig.add(camera);
   makeCamera(camera, true);
   bakeParts(camera);
+  dress(camera, ['camera']);
   return rig;
 }
 
@@ -356,7 +386,7 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   const white = paint(0xe7ece5), stripe = paint(0x005192), glass = paint(0x3b6776);
   const warm = new THREE.MeshBasicMaterial({ color: 0xffdfa1 });
   const brake = [new THREE.MeshBasicMaterial({ color: 0xff3b29, toneMapped: false }), paint(0x7c2823)];
-  const rearLights = [];
+  const rearLights = [], lamps = [];
   piece(van, box, white, [0, .365, -.24], [.70, .51, 1.10]);
   piece(van, box, white, [0, .255, .41], [.70, .32, .48]);
   const windshield = piece(van, box, glass, [0, .459, .405], [.62, .225, .052]);
@@ -376,7 +406,7 @@ function makePressVan(stage, { approach, departure, turnaround }) {
       van.add(axle);
       wheels.push(axle);
     }
-    piece(van, box, warm, [x * .82, .27, .661], [.095, .042, .016]);
+    lamps.push(piece(van, box, warm, [x * .82, .27, .661], [.095, .042, .016]));
     rearLights.push(piece(van, box, brake[1], [x * .84, .30, -.797], [.078, .059, .016]));
   }
   const antenna = new THREE.Group();
@@ -392,6 +422,17 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   bowl.position.y = .285;
   antenna.add(bowl);
   piece(antenna, box, gear, [0, .43, .095], [.049, .080, .045]);
+
+  vanFigure.then(joints => {
+    van.remove(...van.children.filter(part => part.isMesh && !part.material.map && !rearLights.includes(part) && !lamps.includes(part)));
+    wearFigure(van, joints.get('van'));
+    antenna.clear();
+    wearFigure(antenna, joints.get('antenna'));
+    for (const axle of wheels) {
+      axle.clear();
+      for (const wheel of wearFigure(axle, joints.get('wheel'))) if (axle.position.x < 0) wheel.rotation.y = Math.PI;
+    }
+  }).catch(keepBasic);
 
   const point = new THREE.Vector2();
   const approachLength = approach.getLength();

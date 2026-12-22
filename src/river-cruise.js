@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadFigure, wearFigure } from './figures.js';
 
 const { euclideanModulo, lerp, smoothstep } = THREE.MathUtils;
 
@@ -35,6 +36,11 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
   }
   part(.137, .046, .20, trimPaint, 0, .110, -.67);
   voyage.add(boat);
+  loadFigure('cruise.glb').then(joints => {
+    boat.clear();
+    // 밤에 켜지는 선실 불빛은 창문 재질이 이어받는다.
+    for (const mesh of wearFigure(boat, joints.get('boat'), { glass: cabinPaint })) mesh.receiveShadow = true;
+  }).catch(error => console.warn('유람선 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
 
   const faceX = Math.cos(pier.angle), faceZ = Math.sin(pier.angle);
   const pierPoint = (x, z) => new THREE.Vector3(
