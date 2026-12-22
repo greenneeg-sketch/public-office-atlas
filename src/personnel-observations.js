@@ -88,3 +88,12 @@ export async function checkDirectPersonnelNews(now = Date.now(), fetcher = fetch
     .filter(item => publicOffices.test(item.title)).map(item => item.title));
   return { status: 'partial', articles: titles.size, directFeeds: true };
 }
+
+// 자동 반영이 새로 등록한 인물 중, 이름이 같은 기존 인물이 있어 사람이 확인할 대상
+export function identityReviewLines(catalog) {
+  const roles = id => catalog.terms.filter(t => t.personId === id)
+    .map(t => catalog.offices.find(o => o.id === t.officeId)?.title).join(', ') || '직책 기록 없음';
+  return catalog.people.filter(p => p.identityReviewIds?.length).map(p =>
+    `- ${p.name}: ${roles(p.id)} (\`${p.id}\`) ↔ `
+    + p.identityReviewIds.map(id => `${roles(id)} (\`${id}\`)`).join(' / '));
+}

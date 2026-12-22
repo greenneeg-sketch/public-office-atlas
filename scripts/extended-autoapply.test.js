@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { officeTargets, detectVacancies, detectSuccessors, detectActing,
-  detectPartyLeadership, applyVacancy, applySuccessor, applyPartyLeadership }
+  detectPartyLeadership, applyVacancy, applySuccessor, applyActing, applyPartyLeadership }
   from '../src/extended-autoapply.js';
 
 const art = (title, day = 18) => ({ title, link: 'https://example.com', date: new Date(Date.UTC(2026, 11, day, 3)) });
@@ -44,6 +44,7 @@ test('사임 확정 보도 2곳이면 공석으로 판정하고 재임을 끝낸
   applyVacancy(c, found[0]);
   const term = c.terms.find(t => t.officeId === 'local-suwon-head');
   assert.equal(term.endsOn, '2026-12-17');
+  assert.equal(term.endsOnEstimated, true);
   assert.equal(c.offices.find(o => o.id === 'local-suwon-head').vacant, true);
 });
 
@@ -164,4 +165,32 @@ test('시도의회 의장 선출을 자동 반영 대상으로 잡는다', () =>
   ], targets);
   assert.equal(found.length, 1);
   assert.equal(found[0].name, '홍길동');
+});
+
+const change = (officeId, title, name) => ({ officeId, title, name, startsOn: '2026-12-18', articles: [art('취임')] });
+
+test('이름이 하나뿐이어도 다른 직책의 인물과 합치지 않는다', () => {
+  const c = catalog();
+  const person = applySuccessor(c, change('local-suwon-head', '수원시장', '오민석'));
+  assert.notEqual(person.id, 'p2');
+  assert.deepEqual(person.identityReviewIds, ['p2']);
+});
+
+test('보도일은 취임일로 단정하지 않고 첫 확인일로 기록한다', () => {
+  const c = catalog();
+  const person = applySuccessor(c, change('local-suwon-head', '수원시장', '홍길동'));
+  const term = c.terms.find(t => t.personId === person.id);
+  assert.equal(term.startsOn, undefined);
+  assert.equal(term.firstVerifiedOn, '2026-12-18');
+  assert.equal(c.terms.find(t => t.personId === 'p1').endsOnEstimated, true);
+});
+
+test('이미 등록된 권한대행 직책을 쓰고 후임 취임 때 함께 끝낸다', () => {
+  const c = catalog();
+  c.offices.push({ id: 'acting-suwon', organizationId: 'local-suwon', title: '수원시장 권한대행' });
+  applyActing(c, change('local-suwon-head', '수원시장', '최영희'));
+  assert.equal(c.offices.filter(o => o.title === '수원시장 권한대행').length, 1);
+  assert.equal(c.terms.at(-1).officeId, 'acting-suwon');
+  applySuccessor(c, { ...change('local-suwon-head', '수원시장', '홍길동'), startsOn: '2026-12-20' });
+  assert.equal(c.terms.find(t => t.officeId === 'acting-suwon').endsOn, '2026-12-19');
 });

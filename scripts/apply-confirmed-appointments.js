@@ -1,7 +1,7 @@
 // watchlist 후보자의 임명 확정을 뉴스에서 확인하면 catalog에 자동 반영한다.
 // 확정 기준은 src/appointment-autoapply.js 참고 (매체 2곳 이상, 재가/임명 확정 표현).
 import { readFile, writeFile } from 'node:fs/promises';
-import { confirmFromArticles, applyAppointment, discoverFromArticles } from '../src/appointment-autoapply.js';
+import { confirmFromArticles, applyAppointment, discoverFromArticles, photoIdentifies } from '../src/appointment-autoapply.js';
 import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectPartyLeadership,
   applyVacancy, applySuccessor, applyActing, applyPartyLeadership } from '../src/extended-autoapply.js';
 
@@ -29,14 +29,14 @@ async function articlesFor(entry) {
   return items;
 }
 
-async function commonsPhoto(name) {
+async function commonsPhoto(entry) {
   try {
-    const q = encodeURIComponent(name);
+    const q = encodeURIComponent(entry.name);
     const res = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url|extmetadata&format=json`,
       { headers: { 'user-agent': 'public-office-atlas' }, signal: AbortSignal.timeout(8000) });
     const data = await res.json();
     for (const page of Object.values(data.query?.pages ?? {})) {
-      if (!page.title.includes(name)) continue;
+      if (!photoIdentifies(page, entry)) continue;
       const ii = page.imageinfo?.[0];
       const license = ii?.extmetadata?.LicenseShortName?.value ?? '';
       if (!/CC|Public domain/i.test(license)) continue;
@@ -73,7 +73,7 @@ for (const entry of [...watchlist]) {
   try {
     const confirmed = confirmFromArticles(await articlesFor(entry), entry);
     if (!confirmed) { console.log(`${entry.name}: 미확정`); continue; }
-    const photo = await commonsPhoto(entry.name);
+    const photo = await commonsPhoto(entry);
     if (photo) {
       photo.sourceId = `auto-${entry.officeId}-photo`;
       if (!catalog.sources.some(s => s.id === photo.sourceId)) {

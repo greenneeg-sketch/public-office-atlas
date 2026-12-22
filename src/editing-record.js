@@ -42,7 +42,7 @@ export function editingMemo(record) {
   if (term?.firstVerifiedOn) lines.push('등록 근거의 첫 확인일 ' + term.firstVerifiedOn);
   if (term?.startsOn && reference.verification !== 'election_only') {
     const end = term.endsBefore ? term.endsBefore + ' 전까지'
-      : term.endsOn ?? (term.lastVerifiedOn ? term.lastVerifiedOn + '까지 확인' : null);
+      : term.endsOn ? term.endsOn + (term.endsOnEstimated ? ' (추정)' : '') : (term.lastVerifiedOn ? term.lastVerifiedOn + '까지 확인' : null);
     lines.push('확인 기간 ' + [term.startsOn, end].filter(Boolean).join(' ~ '));
   }
   if (reference.status) {

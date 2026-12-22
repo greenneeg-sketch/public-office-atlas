@@ -38,6 +38,40 @@ export function confirmFromArticles(articles, entry) {
   return { approvalOn, startsOn, articles: hits.slice(0, 3) };
 }
 
+// 이름이 같아도 같은 직책(또는 그 권한대행)을 맡았던 기록이 없으면 새 인물로 만든다.
+// 이름이 같은 기존 인물은 identityReviewIds에 남겨 사람이 같은 인물인지 확인한다.
+export function resolvePerson(catalog, officeIds, name, observedOn) {
+  const sameName = catalog.people.filter(p => p.name === name);
+  const pastHolder = sameName.find(p =>
+    catalog.terms.some(t => officeIds.includes(t.officeId) && t.personId === p.id));
+  if (pastHolder) return pastHolder;
+  const base = `auto-${officeIds[0]}-${observedOn.replaceAll('-', '')}-holder`;
+  let id = base;
+  for (let n = 2; catalog.people.some(p => p.id === id); n++) id = `${base}-${n}`;
+  const person = {
+    id, name, relatedSourceIds: [],
+    ...(sameName.length ? { identityReviewIds: sameName.map(p => p.id) } : {})
+  };
+  catalog.people.push(person);
+  return person;
+}
+
+// 보도일로 어림한 종료일은 추정으로 표시하고, 실제로 확인한 마지막 날은 바꾸지 않는다.
+export function closeTerm(term, endsOn, sourceId, verifiedOn = null) {
+  term.endsOn = endsOn;
+  if (verifiedOn) term.lastVerifiedOn = verifiedOn;
+  else term.endsOnEstimated = true;
+  term.verificationSourceIds = [...new Set([...(term.verificationSourceIds ?? []), sourceId])];
+}
+
+// 이름만 같은 다른 사람의 사진을 막기 위해, 파일 설명에 직책도 적혀 있어야 쓴다.
+export function photoIdentifies(page, entry) {
+  const meta = page.imageinfo?.[0]?.extmetadata ?? {};
+  const text = [page.title, meta.ImageDescription?.value, meta.Categories?.value]
+    .filter(Boolean).join(' ').replace(/<[^>]*>/g, '');
+  return text.includes(entry.name) && entry.keywords.some(k => text.includes(k));
+}
+
 export function applyAppointment(catalog, entry, confirmed, photo = null) {
   const observedOn = confirmed.startsOn ?? confirmed.approvalOn;
   const dayBefore = new Date(observedOn + 'T00:00:00Z');
@@ -52,20 +86,12 @@ export function applyAppointment(catalog, entry, confirmed, photo = null) {
       datedOn: confirmed.approvalOn
     });
   }
-  let person = catalog.people.find(p => p.name === entry.name &&
-    catalog.terms.some(t => t.personId === p.id));
-  if (!person) person = catalog.people.find(p => p.name === entry.name);
-  if (!person) {
-    person = { id: `auto-${entry.officeId}-holder`, name: entry.name, relatedSourceIds: [] };
-    catalog.people.push(person);
-  }
+  const person = resolvePerson(catalog, [entry.officeId], entry.name, observedOn);
   person.relatedSourceIds = [...new Set([...(person.relatedSourceIds ?? []), sourceId])];
   if (photo && !person.photo) person.photo = photo;
   for (const t of catalog.terms) {
     if (t.officeId === entry.officeId && !t.endsOn && t.personId !== person.id) {
-      t.endsOn = endsOn;
-      t.lastVerifiedOn = confirmed.approvalOn;
-      t.verificationSourceIds = [...new Set([...(t.verificationSourceIds ?? []), sourceId])];
+      closeTerm(t, endsOn, sourceId, confirmed.startsOn ? confirmed.approvalOn : null);
     }
   }
   if (!catalog.terms.some(t => t.officeId === entry.officeId && t.personId === person.id && !t.endsOn)) {

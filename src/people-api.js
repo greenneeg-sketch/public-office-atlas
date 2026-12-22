@@ -1,4 +1,4 @@
-import { isDate, latestOfficeDate, officeholdersOn } from './catalog.js?v=appointments';
+import { isDate, latestOfficeDate, officeholdersOn } from './catalog.js?v=estimated-end';
 import { assemblyOn, assemblyPeople, datedMembership, districtSearchText, historySources } from './assembly-members.js';
 
 const root = new URL('../', import.meta.url);
@@ -23,6 +23,7 @@ function termDates(record) {
     ...(record.label ? { label: record.label } : {}),
     ...(record.firstVerifiedOn ? { firstVerifiedOn: record.firstVerifiedOn } : {}),
     endsOn: record.endsOn ?? null,
+    ...(record.endsOnEstimated ? { endsOnEstimated: true } : {}),
     endsBefore: record.endsBefore ?? null,
     lastVerifiedOn: record.lastVerifiedOn ?? null
   };

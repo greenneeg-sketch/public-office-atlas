@@ -4,7 +4,7 @@
 // 기존 장관급 자동 반영과 같은 엄격함: 확정 표현 + 서로 다른 매체 2곳 이상,
 // 직책(지역 포함)이 정확히 일치할 때만 반영하고, 애매하면 반영하지 않는다
 // (애매한 건은 인사 검토 이슈가 잡는다).
-import { outletOf, OFFICE_KEYWORDS } from './appointment-autoapply.js';
+import { closeTerm, outletOf, resolvePerson, OFFICE_KEYWORDS } from './appointment-autoapply.js';
 
 const NOT_YET = ['사의', '검토', '전망', '예정', '촉구', '요구', '후보', '출마', '경선', '가능성', '논란', '반대', '철회'];
 const NAME_STOP = new Set(['대통령', '시장', '군수', '구청장', '교육감', '법원장', '의장', '시의회', '도의회', '당대표', '원내대표', '후보', '신임', '후임', '전임', '현직', '차기', '권한대행', '직무대행', '부시장', '부군수', '부구청장', '선거', '보궐선거', '당선', '취임', '선출', '보임', '임명', '사임', '사퇴', '정기인사', '인사', '발표', '확정', '최종', '유력', '거론', '물망', '압축', '검토', '추진', '논란', '반대', '찬성', '여당', '야당', '국회', '정부', '대법원', '법원', '정당', '지도부', '최고위원', '사무총장', '정책위의장', '비상대책위원장', '위원장', '대표', '의원', '총리', '장관', '청장', '원장', '본부장', '실장', '국장', '과장', '팀장', '소장', '처장', '차장', '부장', '단장', '센터장', '지사', '도지사', '특별시장', '광역시장', '자치시장', '통합특별시장', '맡아', '맡는', '맡게', '지정', '수행', '대행', '체제', '전환', '돌입']);
@@ -225,20 +225,11 @@ function addSource(catalog, change, label) {
   return sourceId;
 }
 
-// 동명이인 방지: 같은 이름이 여럿이면 해당 직책을 맡았던 사람만 재사용하고,
-// 아니면 새 인물로 만든다. 이름이 유일하면 그 사람을 재사용한다.
-function resolvePerson(catalog, officeId, name, startsOn) {
-  const sameName = catalog.people.filter(p => p.name === name);
-  const pastHolder = sameName.find(p =>
-    catalog.terms.some(t => t.officeId === officeId && t.personId === p.id));
-  if (pastHolder) return pastHolder;
-  if (sameName.length === 1) return sameName[0];
-  const person = {
-    id: `auto-${officeId}-${startsOn.replaceAll('-', '')}-holder`,
-    name, relatedSourceIds: []
-  };
-  if (!catalog.people.some(p => p.id === person.id)) catalog.people.push(person);
-  return catalog.people.find(p => p.id === person.id);
+// 이미 등록된 권한대행 직책(예: acting-chief-justice)이 있으면 그 ID를 쓴다.
+function actingOfficeId(catalog, officeId) {
+  const base = catalog.offices.find(o => o.id === officeId);
+  return catalog.offices.find(o => base && o.organizationId === base.organizationId
+    && o.title === `${base.title} 권한대행`)?.id ?? `${officeId}-acting`;
 }
 
 export function applyVacancy(catalog, change) {
@@ -251,10 +242,8 @@ export function applyVacancy(catalog, change) {
     term.lastVerifiedOn = change.effectiveOn;
     return true;
   }
-  // 재임 종료일(포함)은 이탈 효력일 전날
-  term.endsOn = shiftDay(change.effectiveOn, -1);
-  term.lastVerifiedOn = change.effectiveOn;
-  term.verificationSourceIds = [...new Set([...(term.verificationSourceIds ?? []), sourceId])];
+  // 보도일 전날을 재임 종료일(포함)로 추정한다
+  closeTerm(term, shiftDay(change.effectiveOn, -1), sourceId);
   const office = catalog.offices.find(o => o.id === change.officeId);
   if (office) { office.vacant = true; office.asOf = change.effectiveOn; }
   return true;
@@ -262,22 +251,20 @@ export function applyVacancy(catalog, change) {
 
 export function applySuccessor(catalog, change) {
   const sourceId = addSource(catalog, change, '취임 확정');
-  const person = resolvePerson(catalog, change.officeId, change.name, change.startsOn);
+  const actingId = actingOfficeId(catalog, change.officeId);
+  const person = resolvePerson(catalog, [change.officeId, actingId], change.name, change.startsOn);
   person.relatedSourceIds = [...new Set([...(person.relatedSourceIds ?? []), sourceId])];
   const endsOn = shiftDay(change.startsOn, -1);
   for (const t of catalog.terms) {
-    const isActing = t.officeId === `${change.officeId}-acting`;
-    if ((t.officeId === change.officeId || isActing) && !t.endsOn && t.personId !== person.id) {
-      t.endsOn = endsOn;
-      t.lastVerifiedOn = change.startsOn;
-      t.verificationSourceIds = [...new Set([...(t.verificationSourceIds ?? []), sourceId])];
+    if (!t.endsOn && (t.officeId === actingId || (t.officeId === change.officeId && t.personId !== person.id))) {
+      closeTerm(t, endsOn, sourceId);
     }
   }
   if (!catalog.terms.some(t => t.officeId === change.officeId && t.personId === person.id && !t.endsOn)) {
     catalog.terms.push({
       officeId: change.officeId, personId: person.id,
       appointmentAnnouncedOn: change.startsOn,
-      startsOn: change.startsOn, endsOn: null,
+      firstVerifiedOn: change.startsOn, endsOn: null,
       lastVerifiedOn: change.startsOn,
       ...(change.party ? { label: change.party } : {}),
       sourceIds: [sourceId], verificationSourceIds: []
@@ -290,7 +277,7 @@ export function applySuccessor(catalog, change) {
 
 export function applyActing(catalog, change) {
   const sourceId = addSource(catalog, change, '권한대행');
-  const actingId = `${change.officeId}-acting`;
+  const actingId = actingOfficeId(catalog, change.officeId);
   const base = catalog.offices.find(o => o.id === change.officeId);
   if (!catalog.offices.some(o => o.id === actingId)) {
     catalog.offices.push({
@@ -298,12 +285,12 @@ export function applyActing(catalog, change) {
       country: 'KR', parentId: null, asOf: change.startsOn
     });
   }
-  const person = resolvePerson(catalog, actingId, change.name, change.startsOn);
+  const person = resolvePerson(catalog, [actingId], change.name, change.startsOn);
   person.relatedSourceIds = [...new Set([...(person.relatedSourceIds ?? []), sourceId])];
   if (!catalog.terms.some(t => t.officeId === actingId && t.personId === person.id && !t.endsOn)) {
     catalog.terms.push({
       officeId: actingId, personId: person.id,
-      startsOn: change.startsOn, endsOn: null, lastVerifiedOn: change.startsOn,
+      firstVerifiedOn: change.startsOn, endsOn: null, lastVerifiedOn: change.startsOn,
       sourceIds: [sourceId], verificationSourceIds: []
     });
   }

@@ -69,6 +69,7 @@ export function officeholdersOn(catalog, date, latest = false, now = Date.now())
             label: term.label ?? null,
             ...(term.firstVerifiedOn ? { firstVerifiedOn: term.firstVerifiedOn } : {}),
             endsOn: term.endsOn,
+            ...(term.endsOnEstimated ? { endsOnEstimated: true } : {}),
             lastVerifiedOn: term.lastVerifiedOn,
             electionOnly: term.electionOnly ?? false,
             sources: resolveSources(term.sourceIds),

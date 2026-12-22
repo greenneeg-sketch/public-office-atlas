@@ -41,7 +41,7 @@ function termLine({ term, verification }) {
   if (!term) return '';
   const start = term.startsOn ?? term.firstVerifiedOn;
   const end = term.endsBefore ? term.endsBefore + ' 전까지'
-    : term.endsOn ?? (term.lastVerifiedOn ? term.lastVerifiedOn + '까지 확인' : '');
+    : term.endsOn ? term.endsOn + (term.endsOnEstimated ? ' (추정)' : '') : (term.lastVerifiedOn ? term.lastVerifiedOn + '까지 확인' : '');
   return start === term.lastVerifiedOn ? start : [start, end].filter(Boolean).join(' ~ ');
 }
 

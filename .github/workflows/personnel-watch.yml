@@ -1,7 +1,8 @@
 name: 인사 변동 확인
 on:
   schedule:
-    - cron: '23 */3 * * *'
+    # '국회의원 명부 대조'(매 3시간 23분)와 겹치지 않게 90분 어긋나게 실행한다
+    - cron: '53 1-22/3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -11,23 +12,17 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Apply confirmed appointments
-        run: |
-          node scripts/apply-confirmed-appointments.js
-          node scripts/apply-assembly-roster.js || true
-          if git diff --quiet; then echo "변경 없음"; exit 0; fi
-          node --test scripts/*.test.js
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json data/appointment-watchlist.json data/assembly-members.json
-          git commit -m "Auto-apply confirmed appointment"
-          git push
+        run: scripts/publish-appointments.sh
       - name: Check personnel news
         run: |
           node scripts/check-personnel-news.js --report "$RUNNER_TEMP/personnel-report"

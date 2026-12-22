@@ -6562,9 +6562,10 @@
    "title": "대통령비서실장",
    "parentId": "president",
    "asOf": "2026-12-13",
-   "structureFrom": "2026-12-13",
+   "structureFrom": "2026-06-04",
    "structureSourceIds": [
-    "president-office-chart"
+    "president-office-chart",
+    "president-secretariat-roster"
    ],
    "aliases": [
     "청와대 비서실장"
@@ -6821,18 +6822,6 @@
    "id": "presidential-ai-senior",
    "organizationId": "executive",
    "title": "AI미래기획수석비서관",
-   "parentId": "president",
-   "asOf": "2026-12-13",
-   "structureFrom": "2026-06-04",
-   "structureSourceIds": [
-    "president-office-chart",
-    "president-secretariat-roster"
-   ]
-  },
-  {
-   "id": "presidential-secretary-general",
-   "organizationId": "executive",
-   "title": "대통령비서실장",
    "parentId": "president",
    "asOf": "2026-12-13",
    "structureFrom": "2026-06-04",
@@ -44010,7 +43999,7 @@
    "officeId": "unification-minister",
    "personId": "chung-dong-young",
    "endsOn": "2026-12-18",
-   "lastVerifiedOn": "2026-12-18",
+   "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
     "unification-start"
    ],
@@ -44019,7 +44008,8 @@
     "ministry-cabinet-crosscheck",
     "auto-unification-minister-2026-12-19"
    ],
-   "firstVerifiedOn": "2025-07-25"
+   "firstVerifiedOn": "2025-07-25",
+   "endsOnEstimated": true
   },
   {
    "officeId": "justice-minister",
@@ -44857,14 +44847,15 @@
    "personId": "lee-jong-seok-nis",
    "firstVerifiedOn": "2026-10-29",
    "endsOn": "2026-12-18",
-   "lastVerifiedOn": "2026-12-18",
+   "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "nis-director-profile"
    ],
    "verificationSourceIds": [
     "nis-audit-20261029",
     "auto-nis-director-2026-12-19"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nis-1",
@@ -45036,19 +45027,6 @@
   {
    "officeId": "presidential-ai-senior",
    "personId": "kr-person-10",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
-   "sourceIds": [
-    "president-secretariat-roster"
-   ],
-   "verificationSourceIds": [
-    "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
-  },
-  {
-   "officeId": "presidential-secretary-general",
-   "personId": "im-kwang-hyun",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
@@ -47544,14 +47522,15 @@
    "officeId": "jcs-chair",
    "personId": "jcs-chair-holder",
    "endsOn": "2026-12-20",
-   "lastVerifiedOn": "2026-12-21",
+   "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "jcs-chair-source"
    ],
    "verificationSourceIds": [
     "auto-jcs-chair-2026-12-21"
    ],
-   "startsOn": "2025-09-30"
+   "startsOn": "2025-09-30",
+   "endsOnEstimated": true
   },
   {
    "officeId": "army-chief",

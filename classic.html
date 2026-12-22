@@ -137,10 +137,10 @@
   <article id="print-roster" aria-labelledby="print-roster-title"></article>
   <script type="module">
     import { agencyGuides, matchAgencySections } from "./src/agency-guides.js";
-    import { isDate, latestOfficeDate, officeholdersOn, portraitViewBox } from "./src/catalog.js?v=regional-agencies";
-    import { assemblyPhoto, createPeopleApi, loadAtlasData } from "./src/people-api.js?v=live-data";
-    import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js";
-    import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=assembly-map-print";
+    import { isDate, latestOfficeDate, officeholdersOn, portraitViewBox } from "./src/catalog.js?v=estimated-end";
+    import { assemblyPhoto, createPeopleApi, loadAtlasData } from "./src/people-api.js?v=estimated-end";
+    import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js?v=estimated-end";
+    import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=estimated-end";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
       historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=party-leadership-fix";
 
@@ -405,7 +405,8 @@
         element('dd', start === end ? start : start + ' ~ ' + end, facts);
       } else {
         element('dt', '재임 기간', facts);
-        const end = person.term.endsOn ?? person.term.lastVerifiedOn + '까지 재직 확인';
+        const end = person.term.endsOn ? person.term.endsOn + (person.term.endsOnEstimated ? ' (추정)' : '')
+          : person.term.lastVerifiedOn + '까지 재직 확인';
         element('dd', person.term.startsOn + ' ~ ' + end, facts);
       }
       if (person.term.status) {
@@ -418,11 +419,11 @@
         element('h3', '위원장 재임 이력', block);
         const list = element('ul', '', block);
         for (const term of committeeCatalog.terms.filter(term => term.officeId === office.id)
-          .sort((a, b) => b.startsOn.localeCompare(a.startsOn))) {
+          .map(term => ({ ...term, from: term.startsOn ?? term.firstVerifiedOn })).sort((a, b) => b.from.localeCompare(a.from))) {
           const person = committeeCatalog.people.find(person => person.id === term.personId);
           const row = element('li', '', list);
-          element('a', `${term.startsOn} · ${person.name}`, row).href = assemblyLookupUrl(office.title, term.startsOn);
-          element('p', term.endsOn ? term.endsOn + '까지' : term.lastVerifiedOn + '까지 확인', row, 'muted');
+          element('a', `${term.from} · ${person.name}`, row).href = assemblyLookupUrl(office.title, term.from);
+          element('p', term.endsOn ? term.endsOn + (term.endsOnEstimated ? '까지 (추정)' : '까지') : term.lastVerifiedOn + '까지 확인', row, 'muted');
         }
       }
       const photoSources = person.photo ? [person.photo.source].filter(Boolean) : member ? memberPhotoSources(member, assemblyRoster) : [];

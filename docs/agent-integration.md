@@ -108,6 +108,7 @@ JavaScript 모듈에서는 같은 조건에서 `RangeError`가 발생합니다.
 - **기준일**: `membership.date`와 `roles[].date`가 각 기록에 적용된 조회 날짜입니다. `date`를 생략하면 직책 자료와 의원 자료의 기준일이 서로 다를 수 있으니 `meta.officesDate`와 `meta.assemblyDate`를 확인하세요.
 - **명부 범위**: `meta.assemblyCoverage`가 `current`(최신 전체 명부)나 `archived`(과거 전체 명부)일 때만 "그 날짜의 전체 의원"으로 취급하세요. `partial`은 확인된 일부 이력만 있는 구간(제22대 개원일 2024-05-30 이전 등)이라, 결과가 없다고 해서 그 날짜에 의원이 아니었다고 단정하면 안 됩니다. 2024-05-30부터 최신 기준일까지는 전체 명부(`archived` 또는 `current`)를 제공합니다.
 - **임기 경계**: `term.endsOn`은 재임 마지막 날(포함), `term.endsBefore`는 그 날짜부터 제외되는 경계입니다. `endsOn`이 `null`이고 `lastVerifiedOn`만 있으면 종료일이 미확정이라 그 날짜까지만 재임이 확인된 것입니다. `firstVerifiedOn`은 시작일이 미확정인 경우 처음 확인된 날짜입니다.
+- **추정 종료일**: `term.endsOnEstimated`가 `true`면 `endsOn`은 후임 임명 보도일을 기준으로 어림한 값입니다. 실제 이임일로 단정하지 마세요.
 - **검증 수준**: `roles[].verification`이 `election_only`면 선출까지만 확인된 기록입니다. 재임 중이라고 단정하지 마세요. `status`가 있으면 직무정지·권한대행 같은 상태 표시입니다.
 - **공석**: 선거구 공석은 사람이 아니므로 `data`가 아니라 `meta.assemblyVacancies`에 기간·사유·출처와 함께 나옵니다. 후임이 정해지지 않은 공석은 `endsBefore`가 `null`이고 `lastVerifiedOn`까지 공석이 확인된 것입니다.
 - **사진**: `photo.imageUrl`은 표시용, `photo.originalUrl`은 원본입니다. 사용 전에 `photo.license`의 이용 조건과 `photo.credit` 표기를 확인하세요. 의원 사진의 `photo.sprite.crop`에는 보존된 이미지에서 해당 얼굴만 자르는 픽셀 좌표가 있습니다. `photo.capturedOn`이 영상 촬영 시점과 다르면 "인물 참고 사진"으로 구분해 표기하세요. 사진이 없으면 `photo`는 `null`입니다.

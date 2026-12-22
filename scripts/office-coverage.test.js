@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { officeholdersOn } from '../src/catalog.js';
 import { coverageTargets, readFeed, reportRow, searchQuery } from './office-coverage.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8'));
@@ -35,4 +36,15 @@ test('직위가 다른 뉴스, 공식 자료 미확인, 조회 실패를 구분�
   assert.equal(reportRow(target, neighboringNews, exactNames).status, 'official_names');
   assert.equal(reportRow(target, { error: 'HTTP 429' }, exactNames).status, 'search_error');
   assert.equal(reportRow(target, matchingNews, exactNames).status, 'review');
+});
+
+test('결과표의 등록 인물은 공개 화면의 최신 현직자와 같다', () => {
+  const shown = new Map(officeholdersOn(catalog, catalog.asOf, true, now).map(office => [office.id, office.holders.map(p => p.name)]));
+  for (const target of coverageTargets(catalog, now)) assert.deepEqual(target.holders.map(p => p.name), shown.get(target.id), target.id);
+  assert.ok(coverageTargets(catalog, now).find(target => target.id === 'president').holders.length);
+});
+
+test('한 기관에 같은 이름의 직위를 두 번 등록하지 않는다', () => {
+  const names = catalog.offices.map(office => `${office.organizationId} ${office.title}`);
+  assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), []);
 });

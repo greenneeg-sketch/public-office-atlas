@@ -1,4 +1,4 @@
-import { latestOfficeDate, officeholdersOn } from '../src/catalog.js';
+import { officeholdersOn } from '../src/catalog.js';
 import { OFFICE_KEYWORDS } from '../src/appointment-autoapply.js';
 
 // Only maintained rosters, rather than dated appointment announcements or biographies.
@@ -13,7 +13,7 @@ const quote = value => `"${value.replaceAll('"', ' ')}"`;
 
 export function coverageTargets(catalog, now) {
   const orgs = new Map(catalog.organizations.map(org => [org.id, org]));
-  const visible = new Map(officeholdersOn(catalog, latestOfficeDate(catalog, now), true, now)
+  const visible = new Map(officeholdersOn(catalog, catalog.asOf, true, now)
     .map(office => [office.id, office]));
   const candidates = catalog.offices.map(office => {
     const org = orgs.get(office.organizationId);
