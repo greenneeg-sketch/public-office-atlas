@@ -26,6 +26,7 @@ const staticFiles = new Map([
   ['/assets/models/whitehouse.glb', { path: '../assets/models/whitehouse.glb', type: 'model/gltf-binary' }],
   ['/assets/models/assembly.glb', { path: '../assets/models/assembly.glb', type: 'model/gltf-binary' }],
   ['/assets/models/rushmore.glb', { path: '../assets/models/rushmore.glb', type: 'model/gltf-binary' }],
+  ['/assets/models/kaiju.glb', { path: '../assets/models/kaiju.glb', type: 'model/gltf-binary' }],
   ['/manifest.json', { path: '../manifest.json', type: 'application/manifest+json; charset=utf-8' }],
   ['/src/kaiju-fire.js', { path: './kaiju-fire.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-drone.js', { path: './map-drone.js', type: 'text/javascript; charset=utf-8' }],

@@ -3070,6 +3070,23 @@ kaijuTouchArea.position.set(0, 2.85, .24);
 kaiju.add(kaijuTouchArea);
 kaijuPickables.push(kaijuTouchArea);
 kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
+// 블렌더로 빚은 피부를 위의 관절 그룹에 묶는다. 움직임·불·깃발·누르는 영역은 그대로 쓴다.
+// 불러오지 못하면 위에서 만든 기본 모양이 남는다.
+import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
+  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./assets/models/kaiju.glb')
+).then(({ scene: model }) => {
+  const skins = [];
+  model.traverse(o => { if (o.isSkinnedMesh) skins.push(o); });
+  for (const skin of skins) {
+    const bones = skin.skeleton.bones.map(bone => bone.name === 'body' ? kaiju : kaiju.getObjectByName(bone.name));
+    skin.bind(new THREE.Skeleton(bones, skin.skeleton.boneInverses), skin.bindMatrix);
+    skin.castShadow = skin.receiveShadow = true;
+    skin.frustumCulled = false;   // 관절을 따라 움직여 처음 잰 범위를 벗어난다
+    if (skin.material.name === 'fin') skin.material.emissive.set(0x1f8fb0);
+  }
+  for (const mesh of kaijuPickables) if (mesh !== kaijuTouchArea) mesh.visible = false;
+  kaiju.add(...skins);
+}).catch(error => console.warn('괴수 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
 const kaijuHead = kaiju.getObjectByName('head');
 const kaijuFire = createKaijuFire(scene, islandStage, kaijuHead, () => [...kaijuTrees, ...BUILDINGS]);
 // 괴수가 물을 가를 때 발밑에서 퍼지는 물결 고리
