@@ -10,7 +10,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import add, begin, box, column, export, sweep
+from kit import Wall, add, begin, box, column, export, sweep
 
 begin({
     'stone': ('#f1eee4', .9), 'trim': ('#fbf9f2', .85), 'roof': ('#b4b5b1', .9), 'dark': ('#2d3033', .7),
@@ -19,36 +19,6 @@ begin({
 })
 W, D = 4.70, 2.55
 FLOOR, EAVE, DECK = .20, 1.88, 2.37
-count = 0
-
-
-class Wall:
-    """벽 위의 기준점. u는 벽을 따라 오른쪽, v는 위, n은 벽 바깥."""
-
-    def __init__(self, x, y, z, angle=0):
-        self.o, self.c, self.s = (x, y, z), math.cos(angle), math.sin(angle)
-
-    def at(self, u, v, n):
-        x, y, z = self.o
-        return x + u * self.c + n * self.s, y + v, z - u * self.s + n * self.c
-
-    def block(self, name, w, h, d, u, v, n):
-        p = [self.at(u + a * w / 2, v + b * h / 2, n + c * d / 2) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
-        add(name, p, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)],
-            core=self.at(u, v, n))
-
-    def prism(self, name, outline, n0, n1):
-        m = len(outline)
-        p = [self.at(u, v, n) for n in (n0, n1) for u, v in outline]
-        mid = tuple(sum(q[k] for q in p) / len(p) for k in range(3))
-        add(name, p, [tuple(range(m)), tuple(range(m, 2 * m))]
-            + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)], core=mid)
-
-    def glass(self, w, h, u, v, n):
-        global count
-        count += 1
-        p = [self.at(u + a * w / 2, v + b * h / 2, n) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        add('glass%d' % (count * 7 % 3), p, [(0, 1, 2, 3)], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
 
 
 def arc(half, rise, v, n=8):
