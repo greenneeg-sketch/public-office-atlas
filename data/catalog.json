@@ -42841,14 +42841,32 @@
    "relatedSourceIds": [
     "strategic-investment-advisor-appointment",
     "president-secretariat-roster-2026-12-22"
-   ]
+   ],
+   "photo": {
+    "url": "https://image.news1.kr/system/photos/2026/8/30/8078612/high.jpg",
+    "sourceId": "lee-won-ju-strategic-investment-photo-source",
+    "credit": "뉴스1 · 청와대 제공",
+    "rights": "출처 표시 · 언론/기관 제공 사진"
+   }
   },
   {
    "id": "kim-seong-jae-public-safety",
    "name": "김성재",
    "relatedSourceIds": [
     "president-secretariat-roster-2026-12-22"
-   ]
+   ],
+   "photo": {
+    "url": "https://www.domin.co.kr/news/photo/201804/1191265_316926_3657.jpg",
+    "sourceId": "kim-seong-jae-public-safety-photo-source",
+    "credit": "전북도민일보",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     3,
+     18,
+     25,
+     42
+    ]
+   }
   }
  ],
  "terms": [
@@ -62710,6 +62728,20 @@
    "title": "경향신문 · 박관천 경호처 정책관 사의 표명",
    "url": "https://www.khan.co.kr/article/202612042240001",
    "datedOn": "2026-12-04"
+  },
+  {
+   "id": "lee-won-ju-strategic-investment-photo-source",
+   "kind": "article",
+   "title": "뉴스1 · 메가프로젝트 보좌관에 이원주 실장 임명",
+   "url": "https://www.news1.kr/photos/8078612",
+   "datedOn": "2026-08-30"
+  },
+  {
+   "id": "kim-seong-jae-public-safety-photo-source",
+   "kind": "article",
+   "title": "전북도민일보 · 김성재 고창경찰서장 취임 100일",
+   "url": "https://www.domin.co.kr/news/articleView.html?idxno=1191265",
+   "datedOn": "2018-04-03"
   }
  ]
 }
