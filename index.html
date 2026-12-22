@@ -314,22 +314,23 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=estimated-end';
-import { createBlueDragon } from './src/blue-dragon.js?v=christmas';
-import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=christmas';
-import { createChristmas, dressModel, dressSurface, keepDressing, snowOrigin } from './src/christmas.js';
-import { createPark } from './src/map-park.js?v=christmas';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=christmas';
+import { createBlueDragon } from './src/blue-dragon.js?v=ground';
+import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=ground';
+import { createChristmas, dressModel, dressSurface, keepDressing, snowOrigin } from './src/christmas.js?v=ground';
+import { createGround } from './src/map-ground.js?v=ground';
+import { createPark } from './src/map-park.js?v=ground';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=ground';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=christmas';
+import { createMapEnvironment } from './src/map-environment.js?v=ground';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
-import { createMapDrone } from './src/map-drone.js?v=christmas';
-import { createPressRotation } from './src/press-crew.js?v=christmas';
-import { createRiverCruise } from './src/river-cruise.js?v=christmas';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=christmas';
-import { createIslandTurtle } from './src/island-turtle.js?v=christmas';
-import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=christmas';
+import { createMapDrone } from './src/map-drone.js?v=ground';
+import { createPressRotation } from './src/press-crew.js?v=ground';
+import { createRiverCruise } from './src/river-cruise.js?v=ground';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=ground';
+import { createIslandTurtle } from './src/island-turtle.js?v=ground';
+import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=ground';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
 
@@ -1235,7 +1236,7 @@ function supremeCourt() {
   addGlassEntrance(group, { z: .671, bottom: .265, width: 1.16, height: .69 });
   finishEntranceSteps(group, { z: .96, width: 1.42, steps: 2, rise: .0525, base: .16, spacing: .18, stone: trim });
   const planting = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .13, 32), mat(0x58795a));
-  planting.scale.z = .72;
+  planting.name = 'old-mound'; planting.scale.z = .72;
   planting.position.set(0, .23, 1.91);
   group.add(planting);
   // '법과 정의의 상' 자리. 모양은 props.glb를 받은 뒤 입힌다.
@@ -1624,7 +1625,7 @@ function prosecutionHQ() {
   finishEntranceSteps(g, { z: 1.22, width: 3.05, steps: 2, rise: .09, spacing: .17, stone: trim });
   // 앞마당 잔디·조형물·표지석
   const lawn = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.4, .1, 36), mat(0x5d8a52));
-  lawn.scale.z = .61; lawn.position.set(.72, .2, 2.03); g.add(lawn);
+  lawn.name = 'old-mound'; lawn.scale.z = .61; lawn.position.set(.72, .2, 2.03); g.add(lawn);
   const sculpture = prosecutionMonument();
   sculpture.position.set(.78, .25, 2.19);
   sculpture.rotation.y = -.15;
@@ -1972,7 +1973,7 @@ const pressStops = [
   }
 ];
 const [assemblyPress, courtPress, blueHousePress] = pressStops.map(stop => stop.positions[0]);
-const courtAccess = { z: 9.6, width: 1.72, west: -5.42, east: 8.92, crossing: 7.45, bayZ: 10.51 };
+const courtAccess = { z: 9.6, width: 1.72, west: -5.42, east: 8.92, crossing: 7.45, bayZ: 10.41 };
 const southLane = courtAccess.z + .43, northLane = courtAccess.z - .43;
 const crossingSouth = new THREE.Vector2(courtAccess.crossing, courtAccess.z + courtAccess.width / 2);
 const crossingNorth = new THREE.Vector2(courtAccess.crossing, courtAccess.z - courtAccess.width / 2);
@@ -2677,7 +2678,7 @@ function loadBuildingModel(group, building, file, fixtureY) {
   showShell(false);
   const fallback = setTimeout(showShell, 3000, true);
   import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`./assets/models/${file}?v=christmas`)
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`./assets/models/${file}?v=ground`)
   ).then(({ scene: model }) => {
     // 창과 단청 띠는 기존 재질을 써서 야간 조명이 그대로 켜진다.
     const shared = { glass0: windowGlass[0], glass1: windowGlass[1], glass2: windowGlass[2],
@@ -2702,6 +2703,8 @@ function loadBuildingModel(group, building, file, fixtureY) {
     console.warn(`${building.name} 모델을 불러오지 못해 기본 모델을 보여줍니다.`, error);
   });
 }
+// 바닥 모형(ground.glb)이 오지 않을 때만 보이는 옛 길·광장·둔덕
+const oldGround = [...promenade.children.filter(part => part.isGroup || part.receiveShadow), ...coastalPark.children.filter(part => part !== overlook && !part.isInstancedMesh), ...courtRoad.children];
 const entranceIds = new Set(['bluehouse', 'assembly', 'supreme', 'constitutional', 'police', 'prosecution']);
 for (const b of BUILDINGS) {
   const g = builders[b.id]();
@@ -2711,6 +2714,7 @@ for (const b of BUILDINGS) {
   g.traverse(o => { o.userData.building = b; if (o.isMesh) { pickables.push(o); o.castShadow = true; o.receiveShadow = true; } });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(2.9, 36), mat(0xe8e2d2));
   plaza.rotation.x = -Math.PI / 2; plaza.position.set(b.x, 0, b.z); plaza.receiveShadow = true; islandStage.add(plaza, g);
+  oldGround.push(plaza);
   b.group = g;
   if (entranceFixtures[b.id]) addEntranceLight(g, entranceFixtures[b.id]);
   // 북한 건물은 크기를 줄인 안쪽 그룹에 외피가 있다.
@@ -2814,6 +2818,13 @@ loadScenery('trees.glb', pieces => {
 }, () => {
   dressHedges(new THREE.SphereGeometry(.5, 14, 10).scale(3, .95, .85), mat(0x3e7d5b), .4);
   return kaijuTrees.map(({ group }) => { const shape = simpleTree(); group.add(shape); return shape; });
+});
+islandStage.traverse(part => { if (part.name === 'old-mound') oldGround.push(part); });
+const buildingOf = id => BUILDINGS.find(building => building.id === id);
+createGround({
+  parent: islandStage, loadScenery, roadMaterial, oldParts: oldGround,
+  mounds: { prosecution: buildingOf('prosecution').group, supreme: buildingOf('supreme').group },
+  onMound(mesh, id) { mesh.userData.building = buildingOf(id); pickables.push(mesh); }
 });
 const updatePark = createPark(islandStage, loadScenery, reducedMotion);
 const updateChristmas = createChristmas({

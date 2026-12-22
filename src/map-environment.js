@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { christmas } from './christmas.js';
+import { christmas } from './christmas.js?v=ground';
 import { connectSeoulWeather } from './seoul-weather.js?v=sun-arc-1221';
 
 const blend = THREE.MathUtils.lerp;

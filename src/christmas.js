@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 
 // 12월 한 달(서울 시간)만 눈이 쌓이고 장식이 걸린다. 새해가 되면 저절로 걷힌다.
-export const isChristmasSeason = now => new Date(now + 9 * 3600_000).getUTCMonth() === 11;
+export const seoulMonth = now => new Date(now + 9 * 3600_000).getUTCMonth() + 1;
+export const isChristmasSeason = now => seoulMonth(now) === 12;
 export const christmas = isChristmasSeason(Date.now());
 
 // 눈이 쌓이는 정도(0~1). 표에 없는 모형에는 쌓이지 않는다.
 const snowCover = {
   'mountains.glb': .95, 'trees.glb': .62, 'riverside.glb': .8, 'street.glb': .72, 'shore.glb': .55, 'bridges.glb': .3,
-  'props.glb': .8, 'park.glb': .45, 'entrances.glb': .6, 'christmas.glb': .34, 'rushmore.glb': .85, building: .7
+  'props.glb': .8, 'park.glb': .45, 'ground.glb': .45, 'entrances.glb': .6, 'christmas.glb': .34, 'rushmore.glb': .85, building: .7
 };
 const noSnow = /water|jet|glow|pane|^lake|^fall|snowman|^star/;
 export const snowOrigin = { value: new THREE.Vector3() };

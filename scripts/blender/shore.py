@@ -82,7 +82,10 @@ def shore_color(p, n):
     a = np.arctan2(p[:, 2] / 25.5, p[:, 0] / 25.7) % math.tau
     s = np.tile(rgb('#d8c69c'), (len(p), 1)) * (1 + .07 * noise(p, .3, 3, 2))[:, None]
     s = mix(s, rgb('#b9a67d'), smooth(noise(p, 1.4, 19, 2), .1, .6) * .5)
-    s = mix(s, rgb('#8d7c5b'), smooth(-.20 - p[:, 1], 0, .12) * .85)                             # 젖은 모래
+    reach = -.135 + .045 * noise(p, 1.3, 61, 2)                                                    # 파도가 닿은 자리까지 젖은 모래
+    s = mix(s, rgb('#b39d70'), smooth(reach - p[:, 1], 0, .012) * .75)
+    s = mix(s, rgb('#8d7c5b'), smooth(-.20 - p[:, 1], 0, .12) * .85)
+    s = mix(s, rgb('#efe6cd'), np.exp(-((p[:, 1] - reach) / .006) ** 2) * .45)
     s = mix(s, rgb('#6c5f45'), np.exp(-((p[:, 1] + .185 + .02 * noise(p, .7, 23)) / .014) ** 2) * smooth(noise(p, .16, 29), -.1, .4) * .6)   # 해초 띠
     grass = smooth(noise(p, .45, 37, 2) + 2.2 * (1.0 - np.hypot(p[:, 0], p[:, 2]) / np.hypot(*outline(a))) * 25, .0, .5)
     c = mix(s, np.zeros((len(p), 3)), 0 * a)

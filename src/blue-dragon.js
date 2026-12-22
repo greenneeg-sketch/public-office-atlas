@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=christmas';
+import { loadFigure, wearFigure } from './figures.js?v=ground';
 
 const SECTION_COUNT = 34;
 const SIDES = 9;

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { dressSurface } from './christmas.js';
+import { dressSurface } from './christmas.js?v=ground';
 
 export const seaLevel = -.38;
 
@@ -15,6 +15,17 @@ const estuaryCut = `float estuaryGap(vec2 p) {
   return smoothstep(22.0, 25.0, abs(p.x)) * (1.0 - smoothstep(2.36, 3.0, abs(p.y - center)));
 }`;
 
+// 가까이서 보이는 모래 물결과 알갱이. 바위와 풀에는 넣지 않는다.
+const sandRipples = `#include <color_fragment>
+{
+  float sandy = smoothstep(.10, .22, diffuseColor.r - diffuseColor.b) * smoothstep(.0, .06, diffuseColor.r - diffuseColor.g);
+  float away = length(shorePoint), around = atan(shorePoint.y, shorePoint.x) * 25.0;
+  float ripple = sin(away * 34.0 + 1.7 * sin(around * 1.3) + 1.1 * sin(around * 3.1 + away * 2.0));
+  float grain = fract(sin(dot(floor(shorePoint * 70.0), vec2(12.9898, 78.233))) * 43758.5453) - .5;
+  float near = 1.0 - smoothstep(9.0, 30.0, length(vViewPosition));
+  diffuseColor.rgb *= 1.0 + sandy * near * (.055 * ripple + .09 * grain);
+}`;
+
 function shoreMaterial(options) {
   const material = new THREE.MeshStandardMaterial({ roughness: .95, ...options });
   material.onBeforeCompile = shader => {
@@ -22,7 +33,7 @@ function shoreMaterial(options) {
       '#include <begin_vertex>', '#include <begin_vertex>\nshorePoint = position.xz;');
     shader.fragmentShader = 'varying vec2 shorePoint;\n' + estuaryCut + '\n' + shader.fragmentShader.replace(
       '#include <clipping_planes_fragment>',
-      '#include <clipping_planes_fragment>\nif (estuaryGap(shorePoint) > .5) discard;');
+      '#include <clipping_planes_fragment>\nif (estuaryGap(shorePoint) > .5) discard;').replace('#include <color_fragment>', sandRipples);
   };
   return material;
 }

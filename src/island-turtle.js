@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=christmas';
+import { loadFigure, wearFigure } from './figures.js?v=ground';
 
 const smooth = THREE.MathUtils.smoothstep;
 const turn = Math.PI * 2;

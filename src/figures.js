@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { dressModel } from './christmas.js';
+import { dressModel } from './christmas.js?v=ground';
 
 // 모형을 새로 만들면 바꾼다. 브라우저에 남은 옛 모형과 새 코드가 섞이지 않는다.
-const modelVersion = 'christmas';
+const modelVersion = 'ground';
 
 async function loadModel(file) {
   const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
