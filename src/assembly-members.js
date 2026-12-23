@@ -29,9 +29,9 @@ export function element(tag, text, parent, className) {
 }
 
 export function memberPortrait(member, layout, className) {
-  if (member.photo) {
+  if (member.photo || !member.portrait) {
     const image = element('img', '', null, className);
-    image.src = member.photo.asset ?? member.photo.url;
+    image.src = member.photo?.asset ?? member.photo?.url ?? member.photoUrl ?? '';
     image.alt = member.name + ' 의원 사진';
     image.addEventListener('error', () => { image.hidden = true; }, { once: true });
     return image;

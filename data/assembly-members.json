@@ -6155,7 +6155,7 @@
    "district": "비례대표",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGKYUNGSOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p001",
+   "photoUrl": "./assets/assembly/official/p001.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/68f83caf0c9e4546b1694ead863f45ce.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6171,7 +6171,7 @@
    "district": "대구 동구군위군을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGDAESIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m001",
+   "photoUrl": "./assets/assembly/official/m001.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d1fe9f0902d84f0ba74f721d3298be7f.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6187,7 +6187,7 @@
    "district": "경기 안양시만안구",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGDEUKGU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m002",
+   "photoUrl": "./assets/assembly/official/m002.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0410a0c8e24b474cac2fd79c7700ca2f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6203,7 +6203,7 @@
    "district": "경북 구미시을",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGMYOUNGGU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m003",
+   "photoUrl": "./assets/assembly/official/m003.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9f095290d68b47638983c7db100c2eb0.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6219,7 +6219,7 @@
    "district": "경남 진주시을",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGMINKUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m004",
+   "photoUrl": "./assets/assembly/official/m004.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/70f21f66d1ea471192858adb6f379299.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6235,7 +6235,7 @@
    "district": "비례대표",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGSUNYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p002",
+   "photoUrl": "./assets/assembly/official/p002.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/89a10eac7851470598886907100ae5ad.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6251,7 +6251,7 @@
    "district": "서울 강서구갑",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGSUNWOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m005",
+   "photoUrl": "./assets/assembly/official/m005.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/129a16b2bcda41578deb4f1f1009f297.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6267,7 +6267,7 @@
    "district": "충남 홍성군예산군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KangSeungKyoo/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m006",
+   "photoUrl": "./assets/assembly/official/m006.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ec481315df7b49b4b1a0e8761f41ca49.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6283,7 +6283,7 @@
    "district": "세종특별자치시을",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KANGJUNHYEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m007",
+   "photoUrl": "./assets/assembly/official/m007.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/cf61b325757141748e07e055e1541468.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6299,7 +6299,7 @@
    "district": "서울 강남구병",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KOHDONGJIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m008",
+   "photoUrl": "./assets/assembly/official/m008.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2a2d5f92773341ee93ee4fcca8a5f4c5.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6315,7 +6315,7 @@
    "district": "서울 광진구을",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KOMINJUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m009",
+   "photoUrl": "./assets/assembly/official/m009.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d0dbd25d7bc04abdbf2775200feacebb.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6331,7 +6331,7 @@
    "district": "부산 서구동구",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KWAKKYUTAEK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m010",
+   "photoUrl": "./assets/assembly/official/m010.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fd163330861a4c5691ba7cfd0ad39ea6.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6347,7 +6347,7 @@
    "district": "서울 종로구",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KWAKSANGEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m011",
+   "photoUrl": "./assets/assembly/official/m011.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6719771fc8dd4a80a824ac6716aa854b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6363,7 +6363,7 @@
    "district": "경북 구미시갑",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KUJAKEUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m012",
+   "photoUrl": "./assets/assembly/official/m012.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/009fb2abbde940579802b3494f132e85.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6379,7 +6379,7 @@
    "district": "서울 용산구",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KWONYOUNGSE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m014",
+   "photoUrl": "./assets/assembly/official/m014.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f58fcbb4b2f64d05a335da7099f679e7.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6395,7 +6395,7 @@
    "district": "대구 달서구병",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KwonYoungJin/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m015",
+   "photoUrl": "./assets/assembly/official/m015.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3d91cfa36267481a8f860816e419f426.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6411,7 +6411,7 @@
    "district": "경기 화성시병",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KWONCHILSEUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m016",
+   "photoUrl": "./assets/assembly/official/m016.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/732a1459c8554b999d8c248d703d8fa2.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6427,7 +6427,7 @@
    "district": "전남 순천시광양시곡성군구례군을",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KWONHYANGYUP/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m017",
+   "photoUrl": "./assets/assembly/official/m017.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e25ff63bda9c446c81919549ba09c6c6.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6443,7 +6443,7 @@
    "district": "비례대표",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMGUNN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p003",
+   "photoUrl": "./assets/assembly/official/p003.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6feef8ae3b40491c838984336e5efd6e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6459,7 +6459,7 @@
    "district": "인천 서구갑",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMKYOHEUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m018",
+   "photoUrl": "./assets/assembly/official/m018.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c2640d735bdc4520ad3838183f97ad54.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6475,7 +6475,7 @@
    "district": "대구 중구남구",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMKIWOONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m019",
+   "photoUrl": "./assets/assembly/official/m019.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4e032a885456487ebe70f143ef373f92.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6491,7 +6491,7 @@
    "district": "경기 부천시을",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMGIPYO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m020",
+   "photoUrl": "./assets/assembly/official/m020.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f7a2f2d87cc04bd4a7e7715119a9dc6e.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6507,7 +6507,7 @@
    "district": "울산 남구을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMGIHYEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m021",
+   "photoUrl": "./assets/assembly/official/m021.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/57179e16dfac4bfb8ac08d903b93dd39.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6523,7 +6523,7 @@
    "district": "경기 안산시갑",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMNAMKUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m022",
+   "photoUrl": "./assets/assembly/official/m022.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c060c03bc87a49659085436a77ef75af.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6539,7 +6539,7 @@
    "district": "서울 성북구을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMNAMGEUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m023",
+   "photoUrl": "./assets/assembly/official/m023.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/66bc8c4d4026465da6cfed67b0fbfe5e.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6555,7 +6555,7 @@
    "district": "인천 계양구을",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMNAMJOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m024",
+   "photoUrl": "./assets/assembly/official/m024.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7793f49cd9404251aa7b4af624583af1.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6571,7 +6571,7 @@
    "district": "경기 광명시을",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMNAMHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m025",
+   "photoUrl": "./assets/assembly/official/m025.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/42bdeca2bfe9430781fe748ae694988d.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6587,7 +6587,7 @@
    "district": "부산 사상구",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMDAISIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m026",
+   "photoUrl": "./assets/assembly/official/m026.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a3a98ad4d2b24e3ba8de8de37631a192.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6603,7 +6603,7 @@
    "district": "부산 강서구",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMDOEUP/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m027",
+   "photoUrl": "./assets/assembly/official/m027.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/804c0b2dfa864c248c6e627f1278c872.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6619,7 +6619,7 @@
    "district": "서울 서대문구갑",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMDONGAH/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m028",
+   "photoUrl": "./assets/assembly/official/m028.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2aa44f38f64049829c3acf45b19aba20.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-01.jpg",
@@ -6635,7 +6635,7 @@
    "district": "전남 순천시광양시곡성군구례군갑",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMMOONSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m029",
+   "photoUrl": "./assets/assembly/official/m029.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/cd8a055bbb2f4b59b7ed3c365c8e9088.JPG",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6651,7 +6651,7 @@
    "district": "부산 해운대구을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMMIAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m030",
+   "photoUrl": "./assets/assembly/official/m030.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c1a5f2ce1f3c439cbe027e15722925f9.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6667,7 +6667,7 @@
    "district": "서울 영등포구을",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMMINSEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m031",
+   "photoUrl": "./assets/assembly/official/m031.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fee10a80d81d435885696adb29a6eb41.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6683,7 +6683,7 @@
    "district": "비례대표",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMMEENGEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p004",
+   "photoUrl": "./assets/assembly/official/p004.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d856bf1d1b14476f84af3c07c1ea864e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6699,7 +6699,7 @@
    "district": "서울 동작구갑",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMBYUNGKEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m032",
+   "photoUrl": "./assets/assembly/official/m032.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/cbfebf9f86b047648b600a3879b7cfd2.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6715,7 +6715,7 @@
    "district": "경기 남양주시을",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMBYUNGJOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m033",
+   "photoUrl": "./assets/assembly/official/m033.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2863494ebe84423d91ae48f2fb84b94e.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6731,7 +6731,7 @@
    "district": "대구 서구",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSANGHOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m034",
+   "photoUrl": "./assets/assembly/official/m034.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3c232b2892bb448f8d66df3661218621.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6747,7 +6747,7 @@
    "district": "경북 경주시",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSEOKKI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m035",
+   "photoUrl": "./assets/assembly/official/m035.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e5a17e900d0e433bb13e351466729064.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6763,7 +6763,7 @@
    "district": "경기 여주시양평군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSUNGYO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m036",
+   "photoUrl": "./assets/assembly/official/m036.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c46ff6eaebc3441393b42d4e36d7a8c6.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6779,7 +6779,7 @@
    "district": "비례대표",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSUNMIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p005",
+   "photoUrl": "./assets/assembly/official/p005.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f8e6febfc742428098fe19ec2cea1073.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6795,7 +6795,7 @@
    "district": "제주 서귀포시",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSUNGBUM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m037",
+   "photoUrl": "./assets/assembly/official/m037.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e4289a6cbff3425082dc46f23b686004.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6811,7 +6811,7 @@
    "district": "경기 동두천시양주시연천군을",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSUNGWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m038",
+   "photoUrl": "./assets/assembly/official/m038.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0883fdfd169248c19f2311f26e1c2577.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6827,7 +6827,7 @@
    "district": "서울 노원구을",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSUNGWHAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m039",
+   "photoUrl": "./assets/assembly/official/m039.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0513170b1fad49f89f162bdde50c6e4b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6843,7 +6843,7 @@
    "district": "경기 고양시갑",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSUNGHOI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m040",
+   "photoUrl": "./assets/assembly/official/m040.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b263e390ed2a4a4ea6e789d7447c6093.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6859,7 +6859,7 @@
    "district": "비례대표",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSOHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p006",
+   "photoUrl": "./assets/assembly/official/p006.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d742a583478b4cf3b42227cccb6b7e50.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6875,7 +6875,7 @@
    "district": "대구 북구을",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSEUNGSU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m041",
+   "photoUrl": "./assets/assembly/official/m041.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ed6fa85a063842c59f5cfc4cca90eafb.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6891,7 +6891,7 @@
    "district": "경기 수원시갑",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMSEUNGWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m042",
+   "photoUrl": "./assets/assembly/official/m042.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06249610045b4c5487f9586046460423.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6907,7 +6907,7 @@
    "district": "서울 성북구갑",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYOUNGBAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m043",
+   "photoUrl": "./assets/assembly/official/m043.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c0f3221352c04fc1bb9b67d8342c75ff.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6923,7 +6923,7 @@
    "district": "경기 수원시병",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYOUNGJIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m044",
+   "photoUrl": "./assets/assembly/official/m044.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4a532fc2b0bf46fd81d7d51ea73c61be.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6939,7 +6939,7 @@
    "district": "서울 서대문구을",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYOUNGHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m045",
+   "photoUrl": "./assets/assembly/official/m045.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3567968cbf624c2a93cc299e39bee78f.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6955,7 +6955,7 @@
    "district": "경기 고양시정",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYOUNGWHAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m046",
+   "photoUrl": "./assets/assembly/official/m046.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8d40913b87064f63bc8f988579103d76.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6971,7 +6971,7 @@
    "district": "비례대표",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYEAJI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p007",
+   "photoUrl": "./assets/assembly/official/p007.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/60f31aa879394f96a70c17d436618e3c.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -6987,7 +6987,7 @@
    "district": "경기 하남시을",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYONGMAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m047",
+   "photoUrl": "./assets/assembly/official/m047.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7003,7 +7003,7 @@
    "district": "경기 남양주시병",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYONGMIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m048",
+   "photoUrl": "./assets/assembly/official/m048.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e8f8918e741b4ae9b72377d8ec299645.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7019,7 +7019,7 @@
    "district": "경기 포천시가평군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YONGTAEKIM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m049",
+   "photoUrl": "./assets/assembly/official/m049.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ef99cb0a6cee471bb9769a46bc62c459.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7035,7 +7035,7 @@
    "district": "서울 은평구을",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMWOOYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m050",
+   "photoUrl": "./assets/assembly/official/m050.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/40b8f61bbb444b429d9fc87fe4dff506.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7051,7 +7051,7 @@
    "district": "전남 목포시",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMWONI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m051",
+   "photoUrl": "./assets/assembly/official/m051.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/dfa2409a04254cf0bdb4ad2f86092099.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7067,7 +7067,7 @@
    "district": "비례대표",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMWISANG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p008",
+   "photoUrl": "./assets/assembly/official/p008.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ded9e54e09d34477b570befa95ed145c.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7083,7 +7083,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p009",
+   "photoUrl": "./assets/assembly/official/p009.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4fc8139485a9495c8bdaff681ac7c347.JPG",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7099,7 +7099,7 @@
    "district": "전북 전주시갑",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMYUNDUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m052",
+   "photoUrl": "./assets/assembly/official/m052.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/dea1db9948874498ad1aa3a24c7409a3.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-02.jpg",
@@ -7115,7 +7115,7 @@
    "district": "경기 성남시분당구을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMEUNHYE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m053",
+   "photoUrl": "./assets/assembly/official/m053.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2d0fedee640c4683b571177b2f21e1c2.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7131,7 +7131,7 @@
    "district": "전북 군산시김제시부안군갑",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMEUIKYEOM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m054",
+   "photoUrl": "./assets/assembly/official/m054.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/bf831541e3aa400883b28b132abb8f0b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7147,7 +7147,7 @@
    "district": "비례대표",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJANGKYOM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p010",
+   "photoUrl": "./assets/assembly/official/p010.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/51872f0dbc5948d0b7e94700969cf6ec.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7163,7 +7163,7 @@
    "district": "서울 도봉구갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJAESUB/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m055",
+   "photoUrl": "./assets/assembly/official/m055.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4dda6952ecb54d03a2bfc80764322300.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7179,7 +7179,7 @@
    "district": "비례대표",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JAEWONK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p011",
+   "photoUrl": "./assets/assembly/official/p011.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f892da7b219f47db8555860bf05260e3.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7195,7 +7195,7 @@
    "district": "경북 포항시북구",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJUNGJAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m056",
+   "photoUrl": "./assets/assembly/official/m056.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/82a52130b3cd42949f08c91c95b1bd54.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7211,7 +7211,7 @@
    "district": "경남 김해시을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJUNGHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m057",
+   "photoUrl": "./assets/assembly/official/m057.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7d6d00c690814834bdd1fb1c5905a5ef.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7227,7 +7227,7 @@
    "district": "세종특별자치시갑",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJONGMIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m058",
+   "photoUrl": "./assets/assembly/official/m058.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/33a7a75a274846b7981941b4c5ea6971.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7243,7 +7243,7 @@
    "district": "경남 창원시의창구",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJONGYANG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m059",
+   "photoUrl": "./assets/assembly/official/m059.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d552d62c9a174c3e95f785adaeb18ccf.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7259,7 +7259,7 @@
    "district": "경기 김포시갑",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJUYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m060",
+   "photoUrl": "./assets/assembly/official/m060.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a3a36296e15c4c2990676f4047e80a4b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7275,7 +7275,7 @@
    "district": "경기 수원시정",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJUNHYUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m061",
+   "photoUrl": "./assets/assembly/official/m061.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7319b4af128146fb93e3d9baa9982383.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7291,7 +7291,7 @@
    "district": "비례대표",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMJOONHYUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p012",
+   "photoUrl": "./assets/assembly/official/p012.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7e2d7f243fdf4eaba8fb034549668444.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7307,7 +7307,7 @@
    "district": "비례대표",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KimJoonHwan/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p013",
+   "photoUrl": "./assets/assembly/official/p013.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/eba2303ab946473880085b334cc7e558.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7323,7 +7323,7 @@
    "district": "울산 남구갑",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMTAEKYU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m062",
+   "photoUrl": "./assets/assembly/official/m062.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/47c0bca8eda14695a106ca505e0f2c9d.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7339,7 +7339,7 @@
    "district": "경기 성남시수정구",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMTAENYEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m063",
+   "photoUrl": "./assets/assembly/official/m063.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d09bc3e8177e4e65aab97479c1995128.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7355,7 +7355,7 @@
    "district": "울산 동구",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMTAESEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m064",
+   "photoUrl": "./assets/assembly/official/m064.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/dad545c45b274b35bf2e336bee9b68ed.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7371,7 +7371,7 @@
    "district": "경남 양산시을",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMTAEHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m065",
+   "photoUrl": "./assets/assembly/official/m065.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f400573a310e49048ac59ffe27438e82.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7387,7 +7387,7 @@
    "district": "제주 제주시을",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMHANKYU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m066",
+   "photoUrl": "./assets/assembly/official/m066.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a88775f9492644cabaca88dd09fa9d36.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7403,7 +7403,7 @@
    "district": "경기 안산시을",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMHyun/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m067",
+   "photoUrl": "./assets/assembly/official/m067.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1f184c9b9ef14a2b999ccf0c4fdd7870.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7419,7 +7419,7 @@
    "district": "경기 평택시병",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMHYUNJUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m068",
+   "photoUrl": "./assets/assembly/official/m068.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4301a55abe234eafb080864d7b26a27c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7435,7 +7435,7 @@
    "district": "경북 안동시예천군",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMHYUNGDONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m069",
+   "photoUrl": "./assets/assembly/official/m069.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a8666f5ad131416fb853f840dc4d66e6.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7451,7 +7451,7 @@
    "district": "비례대표",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KimHyungYun/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p047",
+   "photoUrl": "./assets/assembly/official/p047.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fe51d890629841aa8c462b4c3332c2ff.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7467,7 +7467,7 @@
    "district": "부산 연제구",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/KIMHeeJung/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m070",
+   "photoUrl": "./assets/assembly/official/m070.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b30ba14b467a4303b40bdbceedfdc68c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7483,7 +7483,7 @@
    "district": "서울 동작구을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/NAKYUNGWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m071",
+   "photoUrl": "./assets/assembly/official/m071.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/563d61a4466c42c8be2c4979c00e5060.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7499,7 +7499,7 @@
    "district": "서울 송파구병",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/NAMINSOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m072",
+   "photoUrl": "./assets/assembly/official/m072.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b265059dddd24f329d9361e3d0f62e4e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7515,7 +7515,7 @@
    "district": "인천 부평구갑",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/NOHJONGMYUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m073",
+   "photoUrl": "./assets/assembly/official/m073.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4abfcdd3a1e84d28901c894e8c1189fe.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7531,7 +7531,7 @@
    "district": "인천 남동구갑",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MAENGSUNGKYU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m074",
+   "photoUrl": "./assets/assembly/official/m074.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/250f36e411ab4b34bf0eb7fcadfbadf7.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7547,7 +7547,7 @@
    "district": "인천 서구병",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MOGYEONGJONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m075",
+   "photoUrl": "./assets/assembly/official/m075.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/776af614628b4030a71734c4634c639e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7563,7 +7563,7 @@
    "district": "전남 고흥군보성군장흥군강진군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MUNGEUMJU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m076",
+   "photoUrl": "./assets/assembly/official/m076.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e1710b2722c74ea79c98bdc53e0425ad.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7579,7 +7579,7 @@
    "district": "제주 제주시갑",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MOONDAELIM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m077",
+   "photoUrl": "./assets/assembly/official/m077.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/555e087331144fc9bea392d4a735780d.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-03.jpg",
@@ -7595,7 +7595,7 @@
    "district": "경기 시흥시갑",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MOONJEONGBOG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m078",
+   "photoUrl": "./assets/assembly/official/m078.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/20e051935a914f069c35c6e00dc22d70.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7611,7 +7611,7 @@
    "district": "충남 천안시갑",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MOONJINSEOG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m079",
+   "photoUrl": "./assets/assembly/official/m079.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/81cfd832d09349ba95e28a111b700bfc.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7627,7 +7627,7 @@
    "district": "경기 안양시동안구갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MINBYOUNGDUG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m080",
+   "photoUrl": "./assets/assembly/official/m080.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/79413446d5564edd90faa2a1b279f9e8.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7643,7 +7643,7 @@
    "district": "경남 김해시갑",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/MINHONGCHUL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m081",
+   "photoUrl": "./assets/assembly/official/m081.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1abb44415caa4a009f68b6ad0858ca63.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7659,7 +7659,7 @@
    "district": "광주 광산구갑",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKKYOONTAEK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m082",
+   "photoUrl": "./assets/assembly/official/m082.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1fc1ffba74a04538b306849f153a42dd.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7675,7 +7675,7 @@
    "district": "경남 진주시갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKDAECHUL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m083",
+   "photoUrl": "./assets/assembly/official/m083.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7691,7 +7691,7 @@
    "district": "충북 보은군옥천군영동군괴산군",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKDUKHYUM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m084",
+   "photoUrl": "./assets/assembly/official/m084.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ad05c3a202f641aca68b663b1fe9c36b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7707,7 +7707,7 @@
    "district": "서울 관악구갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKMINKYU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m085",
+   "photoUrl": "./assets/assembly/official/m085.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2c226f9600c64c52b8bfeee6b8f2eedd.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7723,7 +7723,7 @@
    "district": "대전 서구을",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKBEOMKYE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m086",
+   "photoUrl": "./assets/assembly/official/m086.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/db62a42ccf124ce99f83833adf17aad0.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7739,7 +7739,7 @@
    "district": "경남 밀양시의령군함안군창녕군",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSANGWOONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m087",
+   "photoUrl": "./assets/assembly/official/m087.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8547330068044169b78f59594e3e4076.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7755,7 +7755,7 @@
    "district": "경기 김포시을",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSANGHYUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m088",
+   "photoUrl": "./assets/assembly/official/m088.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7771,7 +7771,7 @@
    "district": "인천 부평구을",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSUNWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m089",
+   "photoUrl": "./assets/assembly/official/m089.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/107f88df05484eaeaf4fdcbb158b1221.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7787,7 +7787,7 @@
    "district": "울산 중구",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSEONGMIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m090",
+   "photoUrl": "./assets/assembly/official/m090.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/be7cbbb1752146ae809622d1e3da80d4.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7803,7 +7803,7 @@
    "district": "서울 중구성동구을",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSUNGJOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m091",
+   "photoUrl": "./assets/assembly/official/m091.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/519d508d60414f3bb2a4d8a578db1534.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7819,7 +7819,7 @@
    "district": "부산 북구을",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSUNGHOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m092",
+   "photoUrl": "./assets/assembly/official/m092.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b196b02e4744aeebe20983e2f9ad5b8.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7835,7 +7835,7 @@
    "district": "서울 강남구을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSOOMIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m093",
+   "photoUrl": "./assets/assembly/official/m093.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9ad8cb999cab47f6b28aa03733c969d0.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7851,7 +7851,7 @@
    "district": "부산 남구",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKSOOYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m094",
+   "photoUrl": "./assets/assembly/official/m094.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ada2071b2a3345ef86191fe5618bdf83.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7867,7 +7867,7 @@
    "district": "대전 중구",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKYONGKAB/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m095",
+   "photoUrl": "./assets/assembly/official/m095.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/61ae3968052447c2b150bca49ff6aa7f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7883,7 +7883,7 @@
    "district": "비례대표",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKEUNJUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p014",
+   "photoUrl": "./assets/assembly/official/p014.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c91b35b0eade44af889beb6014d4943f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7899,7 +7899,7 @@
    "district": "경기 파주시을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJEUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m096",
+   "photoUrl": "./assets/assembly/official/m096.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/152aafe19d524e949398c1807d54fc7a.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7915,7 +7915,7 @@
    "district": "강원 원주시갑",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJEONGHA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m097",
+   "photoUrl": "./assets/assembly/official/m097.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7f00916d90f54cac993195490511242b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7931,7 +7931,7 @@
    "district": "대전 대덕구",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJEONGHYEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m098",
+   "photoUrl": "./assets/assembly/official/m098.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b04cd2781caa4dfab09e5cd6442c7774.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7947,7 +7947,7 @@
    "district": "서울 송파구갑",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJEONGHUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m099",
+   "photoUrl": "./assets/assembly/official/m099.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2933458ec5044bdeb30564f216848655.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7963,7 +7963,7 @@
    "district": "서울 은평구갑",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJUMIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m100",
+   "photoUrl": "./assets/assembly/official/m100.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1e5ab1f05237456081cb243142351dcf.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7979,7 +7979,7 @@
    "district": "비례대표",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJUNTAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p015",
+   "photoUrl": "./assets/assembly/official/p015.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/689958442da64be4b0a1aaeb2003038a.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -7995,7 +7995,7 @@
    "district": "전남 해남군완도군진도군",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJIEWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m101",
+   "photoUrl": "./assets/assembly/official/m101.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d56ba73af8fc481bbad0165c9ed6fbe2.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -8011,7 +8011,7 @@
    "district": "전북 군산시김제시부안군을",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJIWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m102",
+   "photoUrl": "./assets/assembly/official/m102.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/067a6ea7973e4986a0929c5d1c4be0ff.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -8027,7 +8027,7 @@
    "district": "경기 의정부시갑",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKJEEHYE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m103",
+   "photoUrl": "./assets/assembly/official/m103.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/232e4610e5ac40a19ad9402138d3c861.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -8043,7 +8043,7 @@
    "district": "비례대표",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKCHOONGKWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p016",
+   "photoUrl": "./assets/assembly/official/p016.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/aea24947172d4d6893491f3c9322f42c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -8059,7 +8059,7 @@
    "district": "경기 안산시병",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKHAECHEOL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m104",
+   "photoUrl": "./assets/assembly/official/m104.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e05f6f3cbcab4c9aab8d0080cbbafb0f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-04.jpg",
@@ -8075,7 +8075,7 @@
    "district": "경북 의성군청송군영덕군울진군",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKHYEUNGSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m105",
+   "photoUrl": "./assets/assembly/official/m105.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/45a932e98e3545108741802f7193bf09.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8091,7 +8091,7 @@
    "district": "서울 중랑구을",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKHONGKEUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m106",
+   "photoUrl": "./assets/assembly/official/m106.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a89c83870d3e4e9daba17c809e11ffd7.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8107,7 +8107,7 @@
    "district": "비례대표",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKHONGBAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p017",
+   "photoUrl": "./assets/assembly/official/p017.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/cdaf530a93c04f1cb5cb4795fa2cdc5e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8123,7 +8123,7 @@
    "district": "전북 남원시장수군임실군순창군",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/PARKHEESEONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m107",
+   "photoUrl": "./assets/assembly/official/m107.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1274f2557284473c956ef49751e00265.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8139,7 +8139,7 @@
    "district": "인천 중구강화군옹진군",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BAEJUNEYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m108",
+   "photoUrl": "./assets/assembly/official/m108.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c0680ca1b0ca410191f6597484db924f.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8155,7 +8155,7 @@
    "district": "서울 송파구을",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BAEHYUNJIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m109",
+   "photoUrl": "./assets/assembly/official/m109.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fc08975adb724900bfacc85909c69d02.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8171,7 +8171,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BAEKSUNHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p018",
+   "photoUrl": "./assets/assembly/official/p018.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/446b8aed67c64e6097539b99b0eb97a7.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8187,7 +8187,7 @@
    "district": "비례대표",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BAKSEUNGA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p019",
+   "photoUrl": "./assets/assembly/official/p019.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/82158c1c40eb4ce49cdcac02d8768457.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8203,7 +8203,7 @@
    "district": "부산 금정구",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BAEKJONGHEAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m110",
+   "photoUrl": "./assets/assembly/official/m110.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/335e79371cec41a7991431788b9fead9.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8219,7 +8219,7 @@
    "district": "경기 수원시을",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BACKHYERYUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m111",
+   "photoUrl": "./assets/assembly/official/m111.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/968e99ee8f8b4b6e9d4ce7eb16a92864.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8235,7 +8235,7 @@
    "district": "충남 아산시갑",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BOKKIWANG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m112",
+   "photoUrl": "./assets/assembly/official/m112.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3ac9053137f440a69ea0aa559fa65933.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8251,7 +8251,7 @@
    "district": "경기 용인시병",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/BOOSEUNGCHAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m113",
+   "photoUrl": "./assets/assembly/official/m113.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/cad33fb09aa749e7961c0f67a6c6bbb9.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8267,7 +8267,7 @@
    "district": "서울 강남구갑",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SUHMYUNGOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m114",
+   "photoUrl": "./assets/assembly/official/m114.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6dce07c39f264381aeba58b69c846cd0.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8283,7 +8283,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SEOMIHWA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p020",
+   "photoUrl": "./assets/assembly/official/p020.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0694f551f21c40b2a4bbccd2e90ce40c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8299,7 +8299,7 @@
    "district": "울산 울주군",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SUHBUMSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m115",
+   "photoUrl": "./assets/assembly/official/m115.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/dc9bc21d63ef4cd5968a27eadd34e0f6.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8315,7 +8315,7 @@
    "district": "전남 영암군무안군신안군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SEOSAMSEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m116",
+   "photoUrl": "./assets/assembly/official/m116.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3733addd041f4802ade12300546171b1.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8331,7 +8331,7 @@
    "district": "서울 중랑구갑",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SEOYOUNGKYO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m117",
+   "photoUrl": "./assets/assembly/official/m117.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c061e90cf359465fa1408c443a4a7857.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8347,7 +8347,7 @@
    "district": "경기 부천시갑",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SEOYOUNGSEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m118",
+   "photoUrl": "./assets/assembly/official/m118.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/bdf94a0756144b4a9ff6e71eb8bed16e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8363,7 +8363,7 @@
    "district": "비례대표",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SEOWANGJIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p021",
+   "photoUrl": "./assets/assembly/official/p021.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e1f391e91c644541ab6208a90e78daaa.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8379,7 +8379,7 @@
    "district": "경남 거제시",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SEOILJUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m119",
+   "photoUrl": "./assets/assembly/official/m119.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8395,7 +8395,7 @@
    "district": "부산 동래구",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SEOJIYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m120",
+   "photoUrl": "./assets/assembly/official/m120.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a7e0edac99dd4fb89cbbc8bec657f222.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8411,7 +8411,7 @@
    "district": "경남 사천시남해군하동군",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SUHCHEONHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m121",
+   "photoUrl": "./assets/assembly/official/m121.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/45d0d0758d9b4e1e8e2b86434770e2fc.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8427,7 +8427,7 @@
    "district": "충남 서산시태안군",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SUNGILJONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m122",
+   "photoUrl": "./assets/assembly/official/m122.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8ac7d150f3434b12a31e2d441beea36c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8443,7 +8443,7 @@
    "district": "경기 광주시갑",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SOBYUNGHOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m123",
+   "photoUrl": "./assets/assembly/official/m123.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a8512c3a87fe463c9d063ecb7a34680c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8459,7 +8459,7 @@
    "district": "경기 용인시을",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONMYOUNGSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m124",
+   "photoUrl": "./assets/assembly/official/m124.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/10ede2449d5f4572a8c4e95dead683fd.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8475,7 +8475,7 @@
    "district": "비례대표",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONSOL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p022",
+   "photoUrl": "./assets/assembly/official/p022.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/2KM3589W.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8491,7 +8491,7 @@
    "district": "강원 원주시을",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONGKIHUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m125",
+   "photoUrl": "./assets/assembly/official/m125.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/02f408aec61446c0b0459b5bdffa4893.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8507,7 +8507,7 @@
    "district": "경기 이천시",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONGSEOGJUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m126",
+   "photoUrl": "./assets/assembly/official/m126.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/21eedc628d844950876d6cdb52a5988a.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8523,7 +8523,7 @@
    "district": "경북 김천시",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONGEONSEOG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m127",
+   "photoUrl": "./assets/assembly/official/m127.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b3c309f7dfd34dd486d7f60acfcd3254.JPG",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8539,7 +8539,7 @@
    "district": "인천 연수구갑",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONGYOUNGGIL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m128",
+   "photoUrl": "./assets/assembly/official/m128.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/PAO22428.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-05.jpg",
@@ -8555,7 +8555,7 @@
    "district": "경기 화성시갑",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONGOKJOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m129",
+   "photoUrl": "./assets/assembly/official/m129.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/93e541edffd440d6b5ee9a683b5342ae.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8571,7 +8571,7 @@
    "district": "충북 청주시청원구",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SONGJAEBONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m130",
+   "photoUrl": "./assets/assembly/official/m130.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/5cab64ea65bf44b994946c74dcfcb33b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8587,7 +8587,7 @@
    "district": "서울 서초구을",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SHINDONGUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m131",
+   "photoUrl": "./assets/assembly/official/m131.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/bef0ced14c4241cbbc5181e2bc9805ef.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8603,7 +8603,7 @@
    "district": "경남 산청군함양군거창군합천군",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SHINSungBum/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m132",
+   "photoUrl": "./assets/assembly/official/m132.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/90ebb7eaa3a648f5a96eea2037be33bf.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8619,7 +8619,7 @@
    "district": "비례대표",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SHINCHANGSIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p023",
+   "photoUrl": "./assets/assembly/official/p023.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b7e182c9e46d4c1d9cb850a67bb8706b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8635,7 +8635,7 @@
    "district": "전남 나주시화순군",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/SHINJEONGHOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m133",
+   "photoUrl": "./assets/assembly/official/m133.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c5cd673d75bd44bc9a7ab580f39eb663.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8651,7 +8651,7 @@
    "district": "서울 동대문구갑",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/AHNGYUBACK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m134",
+   "photoUrl": "./assets/assembly/official/m134.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2693865ca1a74cc2af5dc21a27502a30.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8667,7 +8667,7 @@
    "district": "광주 동구남구을",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/AHNDOGEOL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m135",
+   "photoUrl": "./assets/assembly/official/m135.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/be93bec1113e4085ad599f4971a4d71d.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8683,7 +8683,7 @@
    "district": "비례대표",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/AHNSANGHOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p024",
+   "photoUrl": "./assets/assembly/official/p024.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ba1a4675a60a42d8ad14b64f5f35a93c.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8699,7 +8699,7 @@
    "district": "경기 성남시분당구갑",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/AHNCHEOLSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m136",
+   "photoUrl": "./assets/assembly/official/m136.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e9f57c2b700c44c0845665b068385524.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8715,7 +8715,7 @@
    "district": "경기 광주시을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/ANTAEJUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m137",
+   "photoUrl": "./assets/assembly/official/m137.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0745032e5c7446fb83356bd42431f3a2.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8731,7 +8731,7 @@
    "district": "전북 완주군진안군무주군",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/ANHOYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m138",
+   "photoUrl": "./assets/assembly/official/m138.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1fe2778d67b2471897c5cc387b440f78.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8747,7 +8747,7 @@
    "district": "광주 서구을",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YANGBUNAM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m139",
+   "photoUrl": "./assets/assembly/official/m139.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ad5f325b02c94cc6b30b15196c1ad19c.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8763,7 +8763,7 @@
    "district": "충남 당진시",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/EOHKIYKU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m140",
+   "photoUrl": "./assets/assembly/official/m140.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/11132cfead5b4e7abbbf2021ab37033c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8779,7 +8779,7 @@
    "district": "충북 제천시단양군",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/EOMTAEYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m141",
+   "photoUrl": "./assets/assembly/official/m141.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1c796117e6084fc0b8d6b5ee4e44c077.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8795,7 +8795,7 @@
    "district": "경기 수원시무",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YEOMTAEYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m142",
+   "photoUrl": "./assets/assembly/official/m142.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/62507d5c8b1a48958d932ba76476a7a1.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8811,7 +8811,7 @@
    "district": "서울 도봉구을",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/OHGIHYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m143",
+   "photoUrl": "./assets/assembly/official/m143.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d1e20e55ce3d4ab3b4fce9b81cbf2989.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8827,7 +8827,7 @@
    "district": "비례대표",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/OHSAEHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p025",
+   "photoUrl": "./assets/assembly/official/p025.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ece2da5f35844a57afbad380771f062c.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8843,7 +8843,7 @@
    "district": "비례대표",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YONGHYEIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p026",
+   "photoUrl": "./assets/assembly/official/p026.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b71fbe23a11d45a9935a24fcfac4447b.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8859,7 +8859,7 @@
    "district": "서울 노원구갑",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/WOOWONSHIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m144",
+   "photoUrl": "./assets/assembly/official/m144.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3fd6bfb1196144ea9282aac6e4eaf5ef.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8875,7 +8875,7 @@
    "district": "대구 북구갑",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/WOOJAEJUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m145",
+   "photoUrl": "./assets/assembly/official/m145.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2ef1338017ed47cfb9106a90b6262bd7.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8891,7 +8891,7 @@
    "district": "인천 계양구갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOODONGSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m146",
+   "photoUrl": "./assets/assembly/official/m146.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a3a3255943634cd6ade1fa08d7e19144.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8907,7 +8907,7 @@
    "district": "강원 홍천군횡성군영월군평창군",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOOSANGBUM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m147",
+   "photoUrl": "./assets/assembly/official/m147.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9d4701db5dcd4eafa39d36c1dbc44e47.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8923,7 +8923,7 @@
    "district": "대구 달서구갑",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOOYEONGHA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m148",
+   "photoUrl": "./assets/assembly/official/m148.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c9167def76344dcd88bcfd20df8af621.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8939,7 +8939,7 @@
    "district": "비례대표",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YUYONGWEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p027",
+   "photoUrl": "./assets/assembly/official/p027.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b031714b64d9427ea119a6225c44bf1c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8955,7 +8955,7 @@
    "district": "경기 평택시을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YUEUIDONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m149",
+   "photoUrl": "./assets/assembly/official/m149.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e788f9a7eb3749f9958a1d357e6590c5.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8971,7 +8971,7 @@
    "district": "서울 구로구을",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOUNKUNYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m150",
+   "photoUrl": "./assets/assembly/official/m150.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/86149364515f47e0a4b1cdeaec6f19ca.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -8987,7 +8987,7 @@
    "district": "인천 동구미추홀구을",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOONSANGHYUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m151",
+   "photoUrl": "./assets/assembly/official/m151.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c55454347242441c9e75c5058f829b06.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -9003,7 +9003,7 @@
    "district": "경남 양산시갑",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOONYOUNGSEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m152",
+   "photoUrl": "./assets/assembly/official/m152.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/cb71903baa8340718ea02ae96cd6a25f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -9019,7 +9019,7 @@
    "district": "충남 공주시부여군청양군",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YUNYONGKEUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m153",
+   "photoUrl": "./assets/assembly/official/m153.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/W0154979.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-06.jpg",
@@ -9035,7 +9035,7 @@
    "district": "대구 달서구을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YUNJAEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m154",
+   "photoUrl": "./assets/assembly/official/m154.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d29bdfffbe0f4525ad4b74fa9b5482e5.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9051,7 +9051,7 @@
    "district": "경기 안성시",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOONJONGKUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m155",
+   "photoUrl": "./assets/assembly/official/m155.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/5832f8756f2d42289e17a614cbf3728a.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9067,7 +9067,7 @@
    "district": "울산 북구",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOONJONGO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m156",
+   "photoUrl": "./assets/assembly/official/m156.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4cc7cc8814354a4b85dde1c745f33b1c.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9083,7 +9083,7 @@
    "district": "전북 정읍시고창군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOONJOONBYEONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m157",
+   "photoUrl": "./assets/assembly/official/m157.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/89ccbbcada844034b529603534c9ad2e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9099,7 +9099,7 @@
    "district": "경남 창원시마산회원구",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOONHANHONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m158",
+   "photoUrl": "./assets/assembly/official/m158.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d175dc8a752d47059aa74a230ee93a5c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9115,7 +9115,7 @@
    "district": "경기 구리시",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YUNHOJUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m159",
+   "photoUrl": "./assets/assembly/official/m159.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a474780e3fb144e18a389ec50b76f694.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9131,7 +9131,7 @@
    "district": "경기 파주시갑",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YOONHUDUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m160",
+   "photoUrl": "./assets/assembly/official/m160.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/15cc6211fcf0401ea3a77571f888838e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9147,7 +9147,7 @@
    "district": "충북 청주시상당구",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEKANGILL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m161",
+   "photoUrl": "./assets/assembly/official/m161.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/5bc4b439fc4146bf9014462d61d3625c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9163,7 +9163,7 @@
    "district": "전남 담양군함평군영광군장성군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEKAIHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m162",
+   "photoUrl": "./assets/assembly/official/m162.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ece4aba7a7854848b574f9334278b58c.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9179,7 +9179,7 @@
    "district": "경기 부천시병",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEGEONTAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m163",
+   "photoUrl": "./assets/assembly/official/m163.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7355806cdad64eed8888ef6a17886585.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9195,7 +9195,7 @@
    "district": "경기 하남시갑",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEKWANGJAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m164",
+   "photoUrl": "./assets/assembly/official/m164.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/aabdbf41affe408a9c9dd155c87a8d6b.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9211,7 +9211,7 @@
    "district": "충북 청주시서원구",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEGOANGHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m165",
+   "photoUrl": "./assets/assembly/official/m165.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/15418961bc6146379f22d5d43443a1a3.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9227,7 +9227,7 @@
    "district": "경기 고양시병",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEKIHEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m166",
+   "photoUrl": "./assets/assembly/official/m166.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d73911ce9f2247269b2f64c0c74c08d3.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9243,7 +9243,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEDALHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p028",
+   "photoUrl": "./assets/assembly/official/p028.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/65be51449b5f4f8fb007b5bf0f9bd3e2.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9259,7 +9259,7 @@
    "district": "경북 영천시청도군",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEMANHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m167",
+   "photoUrl": "./assets/assembly/official/m167.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e1c9c9575d334b66943ed2fc9a8847ad.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9275,7 +9275,7 @@
    "district": "경기 용인시갑",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEESANGSIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m168",
+   "photoUrl": "./assets/assembly/official/m168.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1e8f242b4d9043058290c44dc7f92160.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9291,7 +9291,7 @@
    "district": "경북 포항시남구울릉군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEESANGHWI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m169",
+   "photoUrl": "./assets/assembly/official/m169.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c1e7c786106d4b2c8ca46821554496ba.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9307,7 +9307,7 @@
    "district": "부산 사하구갑",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEESEONGKWEUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m170",
+   "photoUrl": "./assets/assembly/official/m170.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/78f2eb1e7469435fa4460db98d0d2b0f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9323,7 +9323,7 @@
    "district": "전북 전주시을",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEESUNGYOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m171",
+   "photoUrl": "./assets/assembly/official/m171.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/366e0dd9307d43d5805b07c80a5aef0c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9339,7 +9339,7 @@
    "district": "경기 의왕시과천시",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEESOYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m172",
+   "photoUrl": "./assets/assembly/official/m172.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ecb476c1bd0747d8b310964db044aa9f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9355,7 +9355,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEESOHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p029",
+   "photoUrl": "./assets/assembly/official/p029.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/MRS4949T.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9371,7 +9371,7 @@
    "district": "경기 성남시중원구",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEESOOJIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m173",
+   "photoUrl": "./assets/assembly/official/m173.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/813a596915cc475d89c50722ce5764bc.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9387,7 +9387,7 @@
    "district": "강원 속초시인제군고성군양양군",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEYANGSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m174",
+   "photoUrl": "./assets/assembly/official/m174.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1496a4de2b2e4a4fb86597cef973a4a3.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9403,7 +9403,7 @@
    "district": "경기 용인시정",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEUNJU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m175",
+   "photoUrl": "./assets/assembly/official/m175.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/42ba0380cb4b42e9aee97f945ba89dd1.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9419,7 +9419,7 @@
    "district": "충북 청주시흥덕구",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEYEONHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m176",
+   "photoUrl": "./assets/assembly/official/m176.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/2ec212451ed942b599bdb9d786e2fa17.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9435,7 +9435,7 @@
    "district": "서울 양천구을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEYONGSUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m177",
+   "photoUrl": "./assets/assembly/official/m177.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/79cbe48e3fa3484fa90f07d64d3f638b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9451,7 +9451,7 @@
    "district": "인천 서구을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/YONGWOOLEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m178",
+   "photoUrl": "./assets/assembly/official/m178.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/25f7c40715b44561b1d8662afca0ed64.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9467,7 +9467,7 @@
    "district": "대구 수성구을",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEINSEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m179",
+   "photoUrl": "./assets/assembly/official/m179.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f7214149825143218b24268f4de14974.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9483,7 +9483,7 @@
    "district": "서울 구로구갑",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEINYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m180",
+   "photoUrl": "./assets/assembly/official/m180.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b84f1139ee484de5a94962ac9bcff09b.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9499,7 +9499,7 @@
    "district": "경기 의정부시을",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJAEGANG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m181",
+   "photoUrl": "./assets/assembly/official/m181.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/367a357ba6194b52afb0c393327adcde.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-07.jpg",
@@ -9515,7 +9515,7 @@
    "district": "충남 천안시을",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJAEKWAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m182",
+   "photoUrl": "./assets/assembly/official/m182.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/441f4017e95540d88bb05df0b767e7cd.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9531,7 +9531,7 @@
    "district": "경기 안양시동안구을",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJAEJUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m183",
+   "photoUrl": "./assets/assembly/official/m183.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d2583bbfba324a87b5b0e112316e16b8.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9547,7 +9547,7 @@
    "district": "충남 천안시병",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJUNGMUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m184",
+   "photoUrl": "./assets/assembly/official/m184.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e9e80a7f853440fbae403bdc797d44fe.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9563,7 +9563,7 @@
    "district": "서울 광진구갑",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJEONGHEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m185",
+   "photoUrl": "./assets/assembly/official/m185.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7c68150569c741f79fd55986f59991b1.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9579,7 +9579,7 @@
    "district": "충북 충주시",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJONGBAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m186",
+   "photoUrl": "./assets/assembly/official/m186.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1a333609d12f4175be43c95f32c57886.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9595,7 +9595,7 @@
    "district": "경남 창원시진해구",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJONHWOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m187",
+   "photoUrl": "./assets/assembly/official/m187.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/28fa12120325440fbd63d9953bcfa03f.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9611,7 +9611,7 @@
    "district": "비례대표",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUYOUNGLEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p030",
+   "photoUrl": "./assets/assembly/official/p030.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7ef5ba97fc634bb3a522cae7dc53fc0c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9627,7 +9627,7 @@
    "district": "비례대표",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LeeJuhee/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p031",
+   "photoUrl": "./assets/assembly/official/p031.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/bb77dacbd4964ba3a9492bddcdcfe7cc.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9643,7 +9643,7 @@
    "district": "경기 화성시을",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJUNSEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m188",
+   "photoUrl": "./assets/assembly/official/m188.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f150e375dc4a4a05b0c99ae1a313b432.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9659,7 +9659,7 @@
    "district": "대구 달성군",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEJINSOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m189",
+   "photoUrl": "./assets/assembly/official/m189.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1aff39e66641470891fe47049e07d07b.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9675,7 +9675,7 @@
    "district": "강원 동해시태백시삼척시정선군",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEECHULGYU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m190",
+   "photoUrl": "./assets/assembly/official/m190.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/605672fb126e40f5af71254fa546f3cd.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9691,7 +9691,7 @@
    "district": "전북 익산시갑",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEECHOONSUAK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m191",
+   "photoUrl": "./assets/assembly/official/m191.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d4c21d5cd5284c7583908d8c7692aec6.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9707,7 +9707,7 @@
    "district": "경기 군포시",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEHACKYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m192",
+   "photoUrl": "./assets/assembly/official/m192.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ef7ee584293c4134b263ebfc7cbf4a2d.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9723,7 +9723,7 @@
    "district": "서울 강동구을",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEHAESIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m193",
+   "photoUrl": "./assets/assembly/official/m193.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/931541823bd142f090e3b63461bbe976.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9739,7 +9739,7 @@
    "district": "부산 부산진구을",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEHUNSEUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m194",
+   "photoUrl": "./assets/assembly/official/m194.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e850e8db958c416bb749d3a5c77c55ae.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9755,7 +9755,7 @@
    "district": "인천 남동구을",
    "committee": "기획재정위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LEEHOONKI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m195",
+   "photoUrl": "./assets/assembly/official/m195.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ece0e563880b4537a847dd2a22a9a478.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9771,7 +9771,7 @@
    "district": "광주 광산구을",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LIMMUNYEONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m196",
+   "photoUrl": "./assets/assembly/official/m196.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7351e85e9d154f5f93e60577b03af1c4.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9787,7 +9787,7 @@
    "district": "비례대표",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LIMMIAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p033",
+   "photoUrl": "./assets/assembly/official/p033.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7181892839544a728a62343111231bf7.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9803,7 +9803,7 @@
    "district": "경기 광명시갑",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LIMOKYEONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m197",
+   "photoUrl": "./assets/assembly/official/m197.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/ccf42d7a80b54c5f86bc3f9dcd544a99.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9819,7 +9819,7 @@
    "district": "경북 상주시문경시",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LIMLEEJA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m198",
+   "photoUrl": "./assets/assembly/official/m198.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c7818d8fbee2421b93382a592e6f096e.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9835,7 +9835,7 @@
    "district": "경북 영주시영양군봉화군",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LIMJONGDEUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m199",
+   "photoUrl": "./assets/assembly/official/m199.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7d590ab64ffc4a3d8a089bee1440407f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9851,7 +9851,7 @@
    "district": "충북 증평군진천군음성군",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/LIMHOSEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m200",
+   "photoUrl": "./assets/assembly/official/m200.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0bb103b226db4ab6945d9108ccd4d72d.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9867,7 +9867,7 @@
    "district": "서울 동대문구을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JANGKYUNGTAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m201",
+   "photoUrl": "./assets/assembly/official/m201.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/efaef493a77043fd87f6c3ef1077bafd.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9883,7 +9883,7 @@
    "district": "충남 보령시서천군",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JANGDONGHYEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m202",
+   "photoUrl": "./assets/assembly/official/m202.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b2f14aea45064028b066431bce8d2d54.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9899,7 +9899,7 @@
    "district": "대전 서구갑",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHANGJONGTAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m203",
+   "photoUrl": "./assets/assembly/official/m203.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d8a1c67d7d8245e9bfe3cd037c809e49.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9915,7 +9915,7 @@
    "district": "대전 동구",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHULMINJANG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m204",
+   "photoUrl": "./assets/assembly/official/m204.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e37f006d030a4d14b04f17a0de512540.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9931,7 +9931,7 @@
    "district": "경기 화성시정",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONYONGGI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m205",
+   "photoUrl": "./assets/assembly/official/m205.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a1d9b90aba4145489d843bc040429d2a.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9947,7 +9947,7 @@
    "district": "충남 아산시을",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONEUNSU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m206",
+   "photoUrl": "./assets/assembly/official/m206.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3ac5572055754eb091ead29637685a21.JPG",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9963,7 +9963,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHUNJONGDUK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p034",
+   "photoUrl": "./assets/assembly/official/p034.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/03451d7c87ab45a79b703e74ab36cfa3.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9979,7 +9979,7 @@
    "district": "광주 북구을",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONJINSOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m207",
+   "photoUrl": "./assets/assembly/official/m207.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d43533d2cc1c47f9b529f5641d0a6a48.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-08.jpg",
@@ -9995,7 +9995,7 @@
    "district": "서울 중구성동구갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONHYUNHEUI/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m208",
+   "photoUrl": "./assets/assembly/official/m208.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4096501555d84d9bb2ac94a9597498a8.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10011,7 +10011,7 @@
    "district": "부산 기장군",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONGDONGMAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m209",
+   "photoUrl": "./assets/assembly/official/m209.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4d3fb96df94348cbaf03b2f55604a407.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10027,7 +10027,7 @@
    "district": "전북 전주시병",
    "committee": "기획재정위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHUNGDONGYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m210",
+   "photoUrl": "./assets/assembly/official/m210.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/079746ae718f4704b90a40bdc73d51bd.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10043,7 +10043,7 @@
    "district": "부산 부산진구갑",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUNGSUNGKOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m211",
+   "photoUrl": "./assets/assembly/official/m211.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a02c8dbf04f44c91a1ef88b432f9e220.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10059,7 +10059,7 @@
    "district": "경기 동두천시양주시연천군갑",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUNGSUNGHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m212",
+   "photoUrl": "./assets/assembly/official/m212.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9f5c026063fb44a6b8d81ccd0f9a7ac3.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10075,7 +10075,7 @@
    "district": "부산 수영구",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUNGYEONWOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m213",
+   "photoUrl": "./assets/assembly/official/m213.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d43e70cb8c88464e95f82b0f28a4ac5e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10091,7 +10091,7 @@
    "district": "인천 연수구을",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHUNGILYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m214",
+   "photoUrl": "./assets/assembly/official/m214.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/e1dca300e9d74ec0a5dfaca85efdfe61.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10107,7 +10107,7 @@
    "district": "경남 통영시고성군",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONGJEOMSIG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m215",
+   "photoUrl": "./assets/assembly/official/m215.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a50392c4f73b4699bed10d70dccf5ae2.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10123,7 +10123,7 @@
    "district": "광주 북구갑",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONGJUNHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m216",
+   "photoUrl": "./assets/assembly/official/m216.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/15558489b5d3481bb3546b40f72716e1.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10139,7 +10139,7 @@
    "district": "광주 동구남구갑",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHUNGCHINOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m217",
+   "photoUrl": "./assets/assembly/official/m217.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/67b4125f7c1443eabf80267dcb82e2e9.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10155,7 +10155,7 @@
    "district": "서울 마포구을",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUNGCHUNGRAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m218",
+   "photoUrl": "./assets/assembly/official/m218.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9f6decd03010411db7bf51e526fbf348.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10171,7 +10171,7 @@
    "district": "비례대표",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHUNGCHOONSAENG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p035",
+   "photoUrl": "./assets/assembly/official/p035.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/69ac62e637b447b6a7ada23613cb4193.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10187,7 +10187,7 @@
    "district": "서울 관악구을",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUNGTAEHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m219",
+   "photoUrl": "./assets/assembly/official/m219.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4102e3f5e32448a890f3f213bc0976ae.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10203,7 +10203,7 @@
    "district": "비례대표",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JEONGHYEKYEONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p036",
+   "photoUrl": "./assets/assembly/official/p036.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/baa473cf4afa4eada10f1f4526432e8e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10219,7 +10219,7 @@
    "district": "경북 고령군성주군칠곡군",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUNGHEEYONG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m220",
+   "photoUrl": "./assets/assembly/official/m220.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0d948db5655245a6afac2fa7beb66e81.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10235,7 +10235,7 @@
    "district": "부산 사하구을",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOKYOUNGTAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m221",
+   "photoUrl": "./assets/assembly/official/m221.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/979f97345f794d5892e7b8cff8a7aa45.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10251,7 +10251,7 @@
    "district": "전남 여수시을",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOGYEWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m222",
+   "photoUrl": "./assets/assembly/official/m222.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7b4eedcf7c2d4b9a8792f7ba5d0103a6.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10267,7 +10267,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOBAESOOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p037",
+   "photoUrl": "./assets/assembly/official/p037.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/4927504637a6435c84ff327c77eaf735.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10283,7 +10283,7 @@
    "district": "대전 유성구갑",
    "committee": "재정경제기획위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JOSEOUNGLAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m223",
+   "photoUrl": "./assets/assembly/official/m223.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9e7bee59f70f453e9fad4939bd7f72c2.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10299,7 +10299,7 @@
    "district": "부산 중구영도구",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOSEUNGHWAN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m224",
+   "photoUrl": "./assets/assembly/official/m224.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c4da5dd92ac649af8262ead37610dc29.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10315,7 +10315,7 @@
    "district": "서울 서초구갑",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOEUNHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m225",
+   "photoUrl": "./assets/assembly/official/m225.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/67f9e0c2b48249b3b008743913f7ca25.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10331,7 +10331,7 @@
    "district": "광주 서구갑",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOINCHEUL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m226",
+   "photoUrl": "./assets/assembly/official/m226.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/264a103fd8ca4218be7239d650d86011.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10347,7 +10347,7 @@
    "district": "경기 시흥시을",
    "committee": "",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOJEONGSIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m227",
+   "photoUrl": "./assets/assembly/official/m227.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/340424a491b7497cbfee7a446cdcbaa3.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10362,7 +10362,7 @@
    "district": "서울 마포구갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOJUNGHUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m228",
+   "photoUrl": "./assets/assembly/official/m228.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/adbf0bf5375e47fba83d7834d3e70a0d.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10378,7 +10378,7 @@
    "district": "경북 경산시",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOJIYEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m229",
+   "photoUrl": "./assets/assembly/official/m229.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/56eed1de2412435f98a26e9318f5eb96.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10394,7 +10394,7 @@
    "district": "부산 해운대구갑",
    "committee": "법제사법위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JOOJINWOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m230",
+   "photoUrl": "./assets/assembly/official/m230.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d0d57704f9484dc0949d294fd6f754be.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10410,7 +10410,7 @@
    "district": "전남 여수시갑",
    "committee": "농림축산식품해양수산위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JUCHEOLHYEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m231",
+   "photoUrl": "./assets/assembly/official/m231.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7a6b0d6426f6474e9e2ec55ff6f18045.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10426,7 +10426,7 @@
    "district": "대구 수성구갑",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JOOHOYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m232",
+   "photoUrl": "./assets/assembly/official/m232.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/18605df0f43547089061fa7f6a63f311.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10442,7 +10442,7 @@
    "district": "서울 강동구갑",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JINSUNMEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m233",
+   "photoUrl": "./assets/assembly/official/m233.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fc074bddf5af4c0d9722b31dffad6f87.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10458,7 +10458,7 @@
    "district": "서울 강서구을",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JINSUNGJOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m234",
+   "photoUrl": "./assets/assembly/official/m234.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-09.jpg",
@@ -10474,7 +10474,7 @@
    "district": "비례대표",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/JINJONGOH/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p038",
+   "photoUrl": "./assets/assembly/official/p038.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c39a39eef1a54ac79afc0124ac6a1598.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10490,7 +10490,7 @@
    "district": "비례대표",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHAGYUGEUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p039",
+   "photoUrl": "./assets/assembly/official/p039.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b0844cd3027340e58a98404b7cc979ce.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10506,7 +10506,7 @@
    "district": "경기 오산시",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHAJIHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m235",
+   "photoUrl": "./assets/assembly/official/m235.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8cc552a68fa24bdf9a8df0dcbd9b0311.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10522,7 +10522,7 @@
    "district": "서울 영등포구갑",
    "committee": "행정안전위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHAIHYUNIL/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m236",
+   "photoUrl": "./assets/assembly/official/m236.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8882bbc77730433ab09ebfec08f32bb8.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10538,7 +10538,7 @@
    "district": "서울 강북구갑",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHEONJUNHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m237",
+   "photoUrl": "./assets/assembly/official/m237.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1ecd18672c604ef5a6c90dd06133006e.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10554,7 +10554,7 @@
    "district": "비례대표",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHUNHARAM/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p040",
+   "photoUrl": "./assets/assembly/official/p040.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c53e6e6ba35148d9bd27bf1ae2dc4083.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10570,7 +10570,7 @@
    "district": "서울 금천구",
    "committee": "기후에너지환경노동위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOIKISANG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m238",
+   "photoUrl": "./assets/assembly/official/m238.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/d4b4ccd08ada4ed8a82ec5ca04a45d2a.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10586,7 +10586,7 @@
    "district": "경기 남양주시갑",
    "committee": "문화체육관광위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOIMinhee/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m239",
+   "photoUrl": "./assets/assembly/official/m239.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/0797d25588a14280a94de3bbe12ca8eb.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10602,7 +10602,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOIBOYUN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p041",
+   "photoUrl": "./assets/assembly/official/p041.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/084ad27bfd414d249c73484f8a1abe40.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10618,7 +10618,7 @@
    "district": "비례대표",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOISOOJIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p042",
+   "photoUrl": "./assets/assembly/official/p042.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/c56e78585d2f4bc99937063689d3ca42.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10634,7 +10634,7 @@
    "district": "대구 동구군위군갑",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOIEUNSEOK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m240",
+   "photoUrl": "./assets/assembly/official/m240.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9434f70d32fa4f5d9fdf1765e541b175.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10650,7 +10650,7 @@
    "district": "비례대표",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/ChoiHyuckJin/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p043",
+   "photoUrl": "./assets/assembly/official/p043.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1d9a03dadae24c80b84c737608798be6.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10666,7 +10666,7 @@
    "district": "경남 창원시마산합포구",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/CHOIHYUNGDU/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m241",
+   "photoUrl": "./assets/assembly/official/m241.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1805fd8990824622aec468b87cc3bb87.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10682,7 +10682,7 @@
    "district": "강원 춘천시철원군화천군양구군을",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANKIHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m242",
+   "photoUrl": "./assets/assembly/official/m242.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9bb2d649d55a495d99c6750cc124e5bf.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10698,7 +10698,7 @@
    "district": "부산 북구갑",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANDONGHOON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m243",
+   "photoUrl": "./assets/assembly/official/m243.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/9d3f1cb210bb41bea3d8260653bba3f4.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10714,7 +10714,7 @@
    "district": "서울 강북구을",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANMINSOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m244",
+   "photoUrl": "./assets/assembly/official/m244.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/005a3d5dd9ea4299a1d3e4c457395e9a.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10730,7 +10730,7 @@
    "district": "전북 익산시을",
    "committee": "교육위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANBYUNGDO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m245",
+   "photoUrl": "./assets/assembly/official/m245.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/a7695c6d5955474aa1962ffcaabcf804.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10746,7 +10746,7 @@
    "district": "서울 강서구병",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANJEOUNGAE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m246",
+   "photoUrl": "./assets/assembly/official/m246.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7b04f535d62d401da2af886555ee4e4f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10762,7 +10762,7 @@
    "district": "경기 고양시을",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANJUNHO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m247",
+   "photoUrl": "./assets/assembly/official/m247.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/b5057465eeae44a38be3efb878ac21aa.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10778,7 +10778,7 @@
    "district": "비례대표",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANZEEA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p044",
+   "photoUrl": "./assets/assembly/official/p044.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3748b905b7394465962c8676cd0813dd.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10794,7 +10794,7 @@
    "district": "비례대표",
    "committee": "정무위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANCHANGMIN/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p045",
+   "photoUrl": "./assets/assembly/official/p045.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7d13fce5339741b6a51b3dfddb37e866.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10810,7 +10810,7 @@
    "district": "경남 창원시성산구",
    "committee": "산업통상자원중소벤처기업위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HUHSUNGMOO/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m248",
+   "photoUrl": "./assets/assembly/official/m248.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/f7e7a709f5454ca7b4c838506b1e004f.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10826,7 +10826,7 @@
    "district": "강원 춘천시철원군화천군양구군갑",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HUHYOUNG/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m249",
+   "photoUrl": "./assets/assembly/official/m249.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/52e5baf2188242e8b7688e9ca3748bab.png",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10842,7 +10842,7 @@
    "district": "인천 동구미추홀구갑",
    "committee": "보건복지위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HEOJONGSIK/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m250",
+   "photoUrl": "./assets/assembly/official/m250.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/339cde11231c491fa74e47d685b0dbc4.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10858,7 +10858,7 @@
    "district": "경기 평택시갑",
    "committee": "외교통일위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HONGKEEWON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m251",
+   "photoUrl": "./assets/assembly/official/m251.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/5bc90241361f4d89b8c647297d88f394.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10874,7 +10874,7 @@
    "district": "충남 논산시계룡시금산군",
    "committee": "국방위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HWANGMYEONGSEON/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m252",
+   "photoUrl": "./assets/assembly/official/m252.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/1656aae7b6f041d292ed503036fe0071.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10890,7 +10890,7 @@
    "district": "비례대표",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HWANGUNHA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/p046",
+   "photoUrl": "./assets/assembly/official/p046.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06c8428e6785477abb1f105fa11685b4.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10906,7 +10906,7 @@
    "district": "대전 유성구을",
    "committee": "과학기술정보방송통신위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HWANGJUNGA/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m253",
+   "photoUrl": "./assets/assembly/official/m253.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3fb9d9e029ee438c9ad6c9050c36feee.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",
@@ -10922,7 +10922,7 @@
    "district": "서울 양천구갑",
    "committee": "국토교통위원회",
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HWANGHEE/",
-   "photoUrl": "https://korean-eyes.com/api/member-photo/m254",
+   "photoUrl": "./assets/assembly/official/m254.jpg",
    "assemblyPhotoUrl": "https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/99e78cb9dfd447fb8ef4bb0dfb51b79c.jpg",
    "portrait": {
     "asset": "./assets/assembly/portraits-10.jpg",

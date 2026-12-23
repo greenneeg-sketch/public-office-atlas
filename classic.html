@@ -138,11 +138,11 @@
   <script type="module">
     import { agencyGuides, matchAgencySections } from "./src/agency-guides.js";
     import { isDate, latestOfficeDate, officeholdersOn, portraitViewBox } from "./src/catalog.js?v=estimated-end";
-    import { assemblyPhoto, createPeopleApi, loadAtlasData } from "./src/people-api.js?v=estimated-end";
+    import { assemblyPhoto, createPeopleApi, loadAtlasData } from "./src/people-api.js?v=official-portraits";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js?v=estimated-end";
-    import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=estimated-end";
+    import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=official-portraits";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
-      historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=party-leadership-fix";
+      historyForMember, historySources, memberPortrait, partyChangesForMember } from "./src/assembly-members.js?v=official-portraits";
 
     const search = document.querySelector('#search');
     const searchForm = document.querySelector('#search-form');
@@ -257,7 +257,6 @@
 
     function memberPhotoSources(member, snapshot) {
       return [
-        { title: '이글아이 · 표시한 사진의 원본', url: member.photoUrl },
         { title: '대한민국 국회 · 공개 프로필 사진', url: member.assemblyPhotoUrl },
         snapshot.sources.rights
       ];
@@ -362,7 +361,7 @@
         memberLink.target = '_blank'; memberLink.rel = 'noopener'; memberLink.title = '사진 원본 보기';
         memberLink.append(memberPortrait(member, assemblyRoster.portraitLayout, 'member-portrait member-portrait-large'));
         identity.prepend(memberLink);
-        element('p', '사진 대한민국 국회 · 제공 이글아이', profile, 'muted photo-credit');
+        element('p', '사진 대한민국 국회', profile, 'muted photo-credit');
       } else if (person.photo) {
         const portrait = element('div');
         const photoLink = element('a', '', portrait);

@@ -105,12 +105,19 @@ for (const person of catalog.people) {
     body: await readFile(new URL('.' + asset, import.meta.url))
   });
 }
-const portraitSheets = new Set(roster.members.map(member => member.portrait.asset));
+const portraitSheets = new Set(roster.members.map(member => member.portrait?.asset).filter(Boolean));
 for (const asset of portraitSheets) {
   if (!/^\.\/assets\/assembly\/portraits-\d+\.jpg$/.test(asset)) continue;
   staticFiles.set(asset.slice(1), {
     type: 'image/jpeg',
     body: await readFile(new URL('.' + asset, import.meta.url))
+  });
+}
+for (const { photoUrl } of roster.members) {
+  if (!/^\.\/assets\/assembly\/official\/[mp]\d+\.jpg$/.test(photoUrl ?? '')) continue;
+  staticFiles.set(photoUrl.slice(1), {
+    type: 'image/jpeg',
+    body: await readFile(new URL('.' + photoUrl, import.meta.url))
   });
 }
 

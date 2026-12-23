@@ -271,7 +271,7 @@ export function setUpAssemblyPrint(roster, getPhoto) {
       }
       const footer = append(sheet, 'footer', '', 'roster-sheet-footer');
       append(footer, 'span', '공직 인물 지도');
-      append(footer, 'span', '명부·사진 출처 대한민국 국회 · 이글아이');
+      append(footer, 'span', '사진 출처 대한민국 국회 · 명부 출처 이글아이');
       const unavailable = await waitForPhotos(images);
       for (const photo of unavailable) {
         const original = photo.parentElement;

@@ -49,24 +49,27 @@ function catalogPhoto(person, baseUrl) {
 
 export function assemblyPhoto(member, roster, baseUrl) {
   if (member?.photo) return catalogPhoto(member, baseUrl);
-  if (!member?.portrait) return null;
-  const { asset, column, row } = member.portrait;
+  if (!member?.portrait && !member?.photoUrl) return null;
+  // 국회 공식 사진을 사이트에 보관해 쓴다. 새로 등록된 의원만 외부 사진을 임시로 쓴다.
+  const imageUrl = member.photoUrl ? new URL(member.photoUrl, baseUrl).href : null;
+  const official = !/^https?:/.test(member.photoUrl ?? '');
+  const { asset, column, row } = member.portrait ?? {};
   const { columns, rows, cellWidth, cellHeight } = roster.portraitLayout;
   return {
-    imageUrl: member.photoUrl,
-    originalUrl: member.assemblyPhotoUrl,
-    credit: '대한민국 국회 · 제공 이글아이',
+    imageUrl,
+    originalUrl: member.assemblyPhotoUrl ?? imageUrl,
+    credit: official ? '대한민국 국회' : '대한민국 국회 · 제공 이글아이',
     license: { label: roster.sources.rights.title, url: roster.sources.rights.url },
     capturedOn: null,
     sources: [
-      { title: '이글아이 · 표시 사진', url: member.photoUrl },
-      { title: '대한민국 국회 · 공개 프로필 사진', url: member.assemblyPhotoUrl }
+      ...(official ? [] : [{ title: '이글아이 · 표시 사진', url: imageUrl }]),
+      ...(member.assemblyPhotoUrl ? [{ title: '대한민국 국회 · 공개 프로필 사진', url: member.assemblyPhotoUrl }] : [])
     ],
-    sprite: {
+    sprite: member.portrait ? {
       url: new URL(asset, baseUrl).href, column, row, columns, rows,
       crop: cellWidth && cellHeight
         ? { x: column * cellWidth, y: row * cellHeight, width: cellWidth, height: cellHeight } : null
-    }
+    } : null
   };
 }
 
