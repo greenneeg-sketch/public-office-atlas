@@ -306,7 +306,6 @@
 import * as THREE from 'three';
 import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=living-flame';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { hangangBridges, createHangangBridge, dressHangangBridges, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=blender-bridges';
 import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=estimated-end';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=estimated-end';
@@ -314,23 +313,23 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=estimated-end';
-import { createBlueDragon } from './src/blue-dragon.js?v=ground';
-import { loadFigure, loadScenery, wearFigure } from './src/figures.js?v=ground';
-import { createChristmas, dressModel, dressSurface, keepDressing, snowOrigin } from './src/christmas.js?v=ground';
-import { createGround } from './src/map-ground.js?v=ground';
-import { createPark } from './src/map-park.js?v=ground';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=ground';
+import { createBlueDragon } from './src/blue-dragon.js?v=order';
+import { loadFigure, loadModel, loadScenery, wearFigure } from './src/figures.js?v=order';
+import { createChristmas, dressModel, dressSurface, keepDressing, snowOrigin } from './src/christmas.js?v=order';
+import { createGround } from './src/map-ground.js?v=order';
+import { createPark } from './src/map-park.js?v=order';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=order';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=ground';
+import { createMapEnvironment } from './src/map-environment.js?v=order';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
-import { createMapDrone } from './src/map-drone.js?v=ground';
-import { createPressRotation } from './src/press-crew.js?v=ground';
-import { createRiverCruise } from './src/river-cruise.js?v=ground';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=ground';
-import { createIslandTurtle } from './src/island-turtle.js?v=ground';
-import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=ground';
+import { createMapDrone } from './src/map-drone.js?v=order';
+import { createPressRotation } from './src/press-crew.js?v=order';
+import { createRiverCruise } from './src/river-cruise.js?v=order';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=order';
+import { createIslandTurtle } from './src/island-turtle.js?v=order';
+import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
 
@@ -1840,7 +1839,7 @@ function riverLampShell() {
   return lamp;
 }
 const island = createIsland(islandStage,
-  dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), .53), islandVoyage);
+  dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), .74), islandVoyage);
 const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock);
 // 한강
 const riverShape = new THREE.Shape();
@@ -2057,8 +2056,8 @@ const plazaToCoast = new THREE.CubicBezierCurve(
   coastJunction.clone().add(new THREE.Vector2(1.12, -4.4)), coastJunction
 );
 const paverMap = stoneTexture('#ded9c9', '#9b97816b', concretePavementDataUri, .5);
-const paving = new THREE.MeshStandardMaterial({ map: paverMap, roughness: .91 });
-const pavingEdge = new THREE.MeshStandardMaterial({ color: 0x969d8b, roughness: .94 });
+const paving = dressSurface(new THREE.MeshStandardMaterial({ map: paverMap, roughness: .91 }), .10);
+const pavingEdge = dressSurface(new THREE.MeshStandardMaterial({ color: 0x969d8b, roughness: .94 }), .10);
 function walkwayStrip(curve, halfWidth, height, material) {
   const positions = [], uv = [], indices = [];
   const length = curve.getLength();
@@ -2613,10 +2612,8 @@ rushmoreShell.push(addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 
   // 새 산을 받는 동안은 비워 두고, 3초가 지나거나 실패하면 옛 산을 보여준다.
   const showShell = visible => { for (const part of rushmoreShell) part.visible = visible; };
   showShell(false);
-  const fallback = setTimeout(showShell, 3000, true);
-  import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./assets/models/rushmore.glb')
-  ).then(({ scene: model }) => {
+  let fallback;
+  loadModel('rushmore.glb', () => { fallback = setTimeout(showShell, 3000, true); }).then(model => {
     clearTimeout(fallback); showShell(false);
     model.position.set(0, .05, -14.2);
     model.traverse(o => {
@@ -2676,10 +2673,8 @@ function loadBuildingModel(group, building, file, fixtureY) {
   const shells = [shell, ...halves.map(half => half.group.children.slice(0, shell.length))].flat();
   const showShell = visible => { for (const part of shells) part.visible = visible; };
   showShell(false);
-  const fallback = setTimeout(showShell, 3000, true);
-  import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`./assets/models/${file}?v=ground`)
-  ).then(({ scene: model }) => {
+  let fallback;
+  loadModel(file, () => { fallback = setTimeout(showShell, 3000, true); }).then(model => {
     // 창과 단청 띠는 기존 재질을 써서 야간 조명이 그대로 켜진다.
     const shared = { glass0: windowGlass[0], glass1: windowGlass[1], glass2: windowGlass[2],
       pane0: deepGlass[0], pane1: deepGlass[1], pane2: deepGlass[2], frieze: eaveFrieze, lamp: lampMaterial };
@@ -3295,9 +3290,7 @@ kaijuPickables.push(kaijuTouchArea);
 kaiju.visible = false; kaiju.scale.setScalar(.7); scene.add(kaiju);
 // 블렌더로 빚은 피부를 위의 관절 그룹에 묶는다. 움직임·불·깃발·누르는 영역은 그대로 쓴다.
 // 불러오지 못하면 위에서 만든 기본 모양이 남는다.
-import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) =>
-  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./assets/models/kaiju.glb')
-).then(({ scene: model }) => {
+loadModel('kaiju.glb').then(model => {
   const skins = [];
   model.traverse(o => { if (o.isSkinnedMesh) skins.push(o); });
   for (const skin of skins) {

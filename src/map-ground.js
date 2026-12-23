@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { seoulMonth } from './christmas.js?v=ground';
+import { seoulMonth } from './christmas.js?v=order';
 
 // 계절마다 놓이는 것. 월은 서울 시간이다. 적지 않은 것은 늘 있다.
 const seasons = [
@@ -10,11 +10,10 @@ const seasons = [
 export const inSeason = (name, month) => seasons.every(([pattern, months]) => !pattern.test(name) || months.includes(month));
 
 // 길·앞마당·풀·해변 소품(scripts/blender/ground.py). mounds는 둔덕이 놓일 건물 그룹,
-// oldParts는 모형이 오지 않을 때만 보이는 옛 바닥이다.
+// oldParts는 모형이 올 때까지 보이는 간단한 바닥이다.
 export function createGround({ parent, loadScenery, roadMaterial, mounds, oldParts, onMound }) {
-  for (const part of oldParts) part.visible = false;
   const month = seoulMonth(Date.now());
-  loadScenery('ground.glb', pieces => {
+  const lay = pieces => {
     for (const [name, { geometry, material }] of Object.entries(pieces)) {
       if (!inSeason(name, month)) continue;
       const mound = /^mound-(\w+)-/.exec(name)?.[1];
@@ -27,11 +26,13 @@ export function createGround({ parent, loadScenery, roadMaterial, mounds, oldPar
       (mound ? mounds[mound] : parent).add(mesh);
       if (mound) onMound(mesh, mound);
     }
+  };
+  loadScenery('ground.glb', pieces => {
+    lay(pieces);
     for (const part of oldParts) part.removeFromParent();
-  }, () => {
-    for (const part of oldParts) part.visible = true;
-    return oldParts;
-  });
+  }, () => []);
+  loadScenery('ground-extras.glb', lay, () => []);
+  if (inSeason('flowers', month)) loadScenery('ground-warm.glb', lay, () => []);     // 파라솔 철은 꽃 철 안에 있다
 }
 
 function layAsphalt(geometry) {

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { dressSurface } from './christmas.js?v=ground';
+import { dressSurface } from './christmas.js?v=order';
 
 export const seaLevel = -.38;
 
@@ -69,8 +69,8 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
 
   // 해안 모델이 오지 않을 때만 쓰는 옛 모래띠
   const buildShoreShell = () => [
-    band(1, 1.036, -.02, -.16, shoreMaterial({ color: 0xcbb994 })),
-    band(1.036, 1.055, -.16, seaLevel - .04, shoreMaterial({ color: 0x8c816a }))
+    band(1, 1.036, -.02, -.16, dressSurface(shoreMaterial({ color: 0xcbb994 }), .55)),
+    band(1.036, 1.055, -.16, seaLevel - .04, dressSurface(shoreMaterial({ color: 0x8c816a }), .55))
   ];
   function dressShore({ geometry }) {
     const mesh = new THREE.Mesh(geometry, dressSurface(shoreMaterial({ vertexColors: true }), .55));

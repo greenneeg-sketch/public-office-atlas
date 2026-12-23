@@ -1,7 +1,8 @@
 """바닥: 대법원 앞길의 연석·차선, 판석 산책로, 청사 앞마당, 잔디 둔덕, 풀·들꽃·낙엽·잔돌, 해변 소품.
 
-실행: Blender --background --python scripts/blender/ground.py
+실행: Blender --background --python scripts/blender/ground.py -- ground (ground-extras, ground-warm도 차례로)
 다음: npx @gltf-transform/cli@4.2.1 meshopt --level medium --quantize-position 16 assets/models/ground.glb assets/models/ground.glb
+      ground-extras.glb와 ground-warm.glb(4~10월에만 받는다)는 --level high로 줄인다.
       (export의 compress와 level high는 좌표를 1/64로 반올림해 차선·판석·바탕의 높이가 같아지고 화면이 깨진다)
 길의 곡선·건물 자리·빈 잔디(mask)·모래 높이는 화면에서 뽑은 ground-layout.json에 있다. index.html에서 길이나
 건물·공원 배치를 바꾸면 이 파일도 다시 뽑아야 한다. 좌표는 지도와 같고, 둔덕(mound-*)만 건물 그룹 좌표다.
@@ -16,7 +17,8 @@ import zlib
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from figure import Batch, ball, begin, block, export, hard, lathe, rgb, slab, tube
+import bpy
+from figure import JOINTS, Batch, ball, begin, block, export, hard, lathe, objects, rgb, slab, tube
 from texture import noise
 
 L = json.load(open(os.path.join(HERE, 'ground-layout.json')))
@@ -645,4 +647,13 @@ if castle:                                                                   # �
     hard('summer', 'solid', '#d9574a', [p + (0, .30, 0), p + (.07, .278, 0), p + (0, .256, 0)], [(0, 1, 2)])
     lathe('summer', 'solid', '#3f86a8', [(.034, 0), (.046, .075), (.040, .075), (.030, .01)], p + (.30, .0, .08), n=12)
 print('해변 자리', len(spots), '모래성', bool(castle))
-export('ground.glb', reach=.16, dark=.5, apart=True)
+# 한 번 실행할 때 파일 하나만 내보낸다. 놓이는 자리는 늘 같다.
+name = sys.argv[-1]
+wanted = {'ground': ('paving', 'road', 'mound'), 'ground-extras': ('meadow', 'fallen', 'pebble', 'beach'), 'ground-warm': ('flowers', 'summer')}[name]
+for o in list(objects):
+    if not o['joint'].startswith(wanted):
+        objects.remove(o)
+        bpy.data.objects.remove(o)
+for joint in [n for n in JOINTS if not n.startswith(wanted)]:
+    del JOINTS[joint]
+export(name + '.glb', reach=.16, dark=.5, apart=True)

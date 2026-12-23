@@ -8,10 +8,12 @@ export const christmas = isChristmasSeason(Date.now());
 // 눈이 쌓이는 정도(0~1). 표에 없는 모형에는 쌓이지 않는다.
 const snowCover = {
   'mountains.glb': .95, 'trees.glb': .62, 'riverside.glb': .8, 'street.glb': .72, 'shore.glb': .55, 'bridges.glb': .3,
-  'props.glb': .8, 'park.glb': .45, 'ground.glb': .45, 'entrances.glb': .6, 'christmas.glb': .34, 'rushmore.glb': .85, building: .7
+  'props.glb': .8, 'park.glb': .45, 'ground.glb': .10, 'ground-extras.glb': .5, 'entrances.glb': .6, 'christmas.glb': .34, 'rushmore.glb': .85, building: .7
 };
 const noSnow = /water|jet|glow|pane|^lake|^fall|snowman|^star/;
 export const snowOrigin = { value: new THREE.Vector3() };
+// 흐린 낮에도 눈이 잿빛으로 보이지 않게 낮에만 밝힌다. 밤에는 1이다.
+const snowShine = { value: 1 };
 
 const noise = `
   float snowHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -45,6 +47,7 @@ export function dressSurface(material, amount, woodland = false, scale = 1) {
   material.onBeforeCompile = (shader, renderer) => {
     before.call(material, shader, renderer);
     shader.uniforms.snowOrigin = snowOrigin;
+    shader.uniforms.snowShine = snowShine;
     shader.uniforms.snowAmount = { value: amount };
     shader.uniforms.snowScale = { value: scale };
     shader.vertexShader = 'uniform vec3 snowOrigin;\nvarying vec3 surfacePoint;\nvarying float surfaceUp;\n' + shader.vertexShader.replace(
@@ -57,7 +60,7 @@ export function dressSurface(material, amount, woodland = false, scale = 1) {
       #endif
       surfacePoint = (modelMatrix * surfaceAt).xyz - snowOrigin;
       surfaceUp = normalize(mat3(modelMatrix) * surfaceNormal).y;`);
-    shader.fragmentShader = `varying vec3 surfacePoint;\nvarying float surfaceUp;\nuniform float snowAmount, snowScale;\n${noise}\n` + shader.fragmentShader.replace(
+    shader.fragmentShader = `varying vec3 surfacePoint;\nvarying float surfaceUp;\nuniform float snowAmount, snowScale, snowShine;\n${noise}\n` + shader.fragmentShader.replace(
       '#include <color_fragment>', `#include <color_fragment>
       ${woodland ? canopy : ''}
       ${snowy ? `{
@@ -65,7 +68,7 @@ export function dressSurface(material, amount, woodland = false, scale = 1) {
         float patches = .46 * snowNoise(lay * 1.15) + .32 * snowNoise(lay * 4.7) + .22 * snowNoise(lay * 13.0);
         float settled = smoothstep(.40, .78, surfaceUp + (patches - .5) * .62);
         float thin = smoothstep(1.02 - snowAmount * 1.05, 1.24 - snowAmount * .85, patches + .28);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.84, .90, .98), settled * thin * min(1.0, .35 + snowAmount * .62));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.92, .97, 1.04) * snowShine, settled * thin * min(1.0, .35 + snowAmount * .62));
       }` : ''}`);
   };
   material.customProgramCacheKey = () => `${key}|dress${+snowy}${+woodland}`;
@@ -84,7 +87,7 @@ export function keepDressing(copy, source) {
 export function dressModel(file, name, material) {
   // 청기와의 푸른빛은 눈 사이로 남긴다.
   const tiled = /^(tile|ridge)$/.test(name);
-  const amount = noSnow.test(name) ? 0 : tiled ? .37 : snowCover[file] ?? 0;
+  const amount = noSnow.test(name) ? 0 : tiled ? .37 : /^mound-.*leaf/.test(name) ? .55 : snowCover[file] ?? 0;   // 길은 눈을 치워 두고 둔덕에는 쌓는다
   return dressSurface(material, amount, file === 'mountains.glb' && /bugak|halla/.test(name), tiled ? 2.6 : 1);
 }
 
@@ -215,6 +218,7 @@ export function createChristmas({ parent, loadScenery, trees, lamps, reducedMoti
   }, () => []);
 
   return (time, night) => {
+    snowShine.value = 1 + .75 * (1 - night);
     bulbs.update(reducedMotion.matches ? 0 : time, night);
     if (star) star.emissiveIntensity = .25 + night * 1.5;
     if (needles) needles.emissiveIntensity = night * .42;
