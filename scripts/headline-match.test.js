@@ -60,6 +60,36 @@ test('새 직책 뒤에 적힌 전 직책을 후임 인사로 읽지 않는다',
   assert.deepEqual(successors('이 대통령, 법무부 차관에 홍길동 서울동부지방공소청장 임명'), [`${vice} 홍길동`]);
 });
 
+test('다른 자리에 임명된 현직자를 그 자리의 후임으로 읽지 않는다', () => {
+  for (const title of ['신임 대통령 비서실장, 홍길동 국세청장 임명', '이 대통령, 신임 비서실장 홍길동 국세청장 임명']) {
+    assert.ok(!successors(title).some(found => found.startsWith('nts-chief')), title);
+  }
+  assert.ok(successors('李대통령, 신임 비서실장에 홍길동 국세청장 임명').every(found => !found.startsWith('nts-chief')));
+  assert.equal(successors('李대통령, 신임 비서실장에 홍길동 국세청장 임명').length, 1);
+  assert.deepEqual(successors('이 대통령, 당대표 비서실장에 홍길동 임명'), []);
+});
+
+test('이름이 같은 구는 제목에 적힌 시도로 구분한다', () => {
+  const head = title => live.offices.find(o => o.title === title).id;
+  assert.deepEqual(successors('대구 중구청장에 홍길동 당선'), [`${head('대구 중구청장')} 홍길동`]);
+  assert.deepEqual(successors('부산 강서구, 홍길동 강서구청장 취임'), []);
+  assert.deepEqual(successors('중구청장에 홍길동 당선'), []);
+  assert.deepEqual(successors('서울 중구청장에 홍길동 당선'), [`${head('중구청장')} 홍길동`]);
+});
+
+test('광역단체장의 흔한 표기를 읽는다', () => {
+  const of = (org, title) => officeId(org, title);
+  assert.deepEqual(successors('서울시장에 홍길동 당선'), [`${of('서울특별시', '시장')} 홍길동`]);
+  assert.deepEqual(successors('홍길동 경기지사 취임'), [`${of('경기도', '도지사')} 홍길동`]);
+  assert.deepEqual(successors('국민연금공단 제주지사 홍길동 취임'), []);
+});
+
+test('취임 100일이나 당선무효를 새 인사로 읽지 않는다', () => {
+  for (const title of ['홍길동 경찰청장 취임 100일', '홍길동 경찰청장, 취임 1주년 간담회', '홍길동 서울시장 당선무효형 확정',
+    '서울시의회 운영위원장에 홍길동 선출']) assert.deepEqual(successors(title), [], title);
+  assert.deepEqual(successors('경찰청장에 전주 출신 홍길동 임명'), ['police-chief 홍길동']);
+});
+
 test('장관급은 지명 단계에서 바꾸지 않고 임명안 재가나 취임 보도로 바꾼다', () => {
   assert.deepEqual(successors('교육부 장관에 홍길동 지명'), []);
   assert.deepEqual(successors('李대통령, 홍길동 교육부 장관 임명'), []);

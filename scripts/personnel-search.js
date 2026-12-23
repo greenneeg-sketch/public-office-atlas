@@ -1,26 +1,28 @@
 // 인사 자동 반영에 쓰는 뉴스 검색. 검색어를 그대로 보내고, 실패한 검색은 세어 '변동 없음'과 구분한다.
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-const JOIN = '(임명 OR 취임)';
-const LEAVE = '(사임 OR 사퇴 OR 면직 OR 해임 OR 퇴임 OR 별세)';
+// 한 검색어에 직책 하나와 변동 하나만 넣는다. 여러 낱말을 OR로 묶으면 Google이 기사를 절반 넘게 빠뜨린다
+// (2026-12-23 확인: 장관 47건 대 105건, 청장 43건 대 86건).
+const each = (offices, changes) => offices.flatMap(office => changes.map(change => `${office} ${change}`));
 // 정기 확인이 매번 훑는 검색어. 장관급부터 기초단체장까지 모든 자동 반영 직책을 덮는다.
 export const REGULAR_QUERIES = [
-  '장관 (임명 OR 재가 OR 취임)', '장관 (지명 OR 내정)', '장관 (사의 OR 면직 OR 사임 OR 사퇴 OR 퇴임)', '장관 (직무대행 OR 권한대행)',
-  `국무총리 (지명 OR 임명 OR 사의 OR 사임)`, `(국정원장 OR 합참의장 OR 대통령비서실장) (지명 OR 내정 OR 임명 OR 취임 OR 사의)`,
-  `차관 ${JOIN}`, `차관 ${LEAVE}`, `청장 ${JOIN}`, `청장 (사의 OR 사임 OR 면직 OR 직무대행 OR 퇴임)`,
-  `(국세청장 OR 관세청장 OR 조달청장 OR 방위사업청장 OR 소방청장) ${JOIN}`, `(경찰청장 OR 해양경찰청장) ${JOIN}`,
-  `(시도경찰청장 OR 지방경찰청장) (인사 OR 취임)`, `(참모총장 OR 해병대사령관) ${JOIN}`,
-  `청와대 (수석비서관 OR 비서관 OR 대변인) (임명 OR 사의 OR 사임)`, '(국가안보실장 OR 정책실장 OR 경호처장) (임명 OR 사의)',
-  `(공정거래위원장 OR 금융위원장 OR 방송통신위원장 OR 국무조정실장) ${JOIN}`, `(처장 OR 감사원장 OR 헌법재판소장) ${JOIN}`,
-  `(대법원장 OR 법원행정처장 OR 검찰총장 OR 공소청장) (임명 OR 취임 OR 사의 OR 권한대행)`, `(고등법원장 OR 지방법원장) (보임 OR 취임)`,
-  `(주미대사 OR 주중대사 OR 주일대사) (임명 OR 부임 OR 내정)`, '교육감 (취임 OR 당선 OR 사퇴 OR 별세 OR 직무정지)',
-  '도지사 (취임 OR 당선 OR 사퇴 OR 별세 OR 권한대행)', '시장 (사퇴 OR 별세 OR 당선무효 OR 직무정지)', '군수 (사퇴 OR 별세 OR 당선무효 OR 직무정지)',
-  '구청장 (사퇴 OR 별세 OR 당선무효 OR 직무정지)', '(시장 OR 군수 OR 구청장) 권한대행', '(시장 OR 군수 OR 구청장) 보궐선거 당선',
-  '(시의회 OR 도의회) 의장 선출', '(당대표 OR 원내대표) 선출', '(국회의장 OR 상임위원장) 선출'
+  ...each(['장관'], ['임명', '취임', '임명안 재가', '지명', '사의', '면직', '사퇴', '퇴임', '직무대행']),
+  ...each(['국무총리'], ['지명', '취임', '사의']), ...each(['국정원장', '합참의장'], ['임명', '취임']),
+  ...each(['차관'], ['임명', '취임', '사의', '면직']), ...each(['청장'], ['임명', '취임', '사의', '퇴임', '직무대행']),
+  ...each(['국세청장', '관세청장', '방위사업청장', '소방청장', '해양경찰청장'], ['임명']), ...each(['경찰청장'], ['임명', '취임', '직무대행']),
+  '시도경찰청장 인사', ...each(['참모총장'], ['임명', '취임']), '해병대사령관 취임',
+  ...each(['청와대 비서실장', '청와대 수석', '청와대 비서관', '청와대 대변인'], ['임명', '사의']), '국가안보실장 임명', '국가안보실 차장 임명',
+  '경호처장 임명', '공정거래위원장 임명', '금융위원장 임명', '방송미디어통신위원장 임명', '국무조정실장 임명', '감사원장 임명', '처장 임명',
+  '헌법재판소장 취임', ...each(['대법원장'], ['취임', '권한대행']), '법원행정처장 임명', '검찰총장 임명', '검찰총장 직무대행',
+  ...each(['공소청장'], ['임명', '취임']), ...each(['고등법원장', '지방법원장'], ['취임']), '법원장 인사',
+  ...each(['주미대사', '주중대사', '주일대사'], ['임명']), ...each(['교육감'], ['취임', '사퇴', '직무정지', '권한대행']),
+  ...each(['도지사'], ['취임', '사퇴', '권한대행']), ...each(['시장', '군수', '구청장'], ['사퇴', '별세', '당선무효', '직무정지', '권한대행']),
+  '시장 보궐선거 당선', '군수 보궐선거 당선', '구청장 보궐선거 당선', '시의회 의장 선출', '도의회 의장 선출',
+  '당대표 선출', '원내대표 선출', '국회의장 선출', '상임위원장 선출'
 ];
 export const FULL_QUERIES = [...REGULAR_QUERIES,
-  '차관급 인사 임명', '외청장 임명', '청와대 비서관 교체', '국정원 차장 임명', '중앙선거관리위원장 (선출 OR 사임)', '법제처장 임명',
-  '시도지사 사퇴', '구청장 직 상실', '시장 직 상실', '군수 직 상실', '교육감 권한대행', '의회 의장 사퇴', '지방공소청장 (임명 OR 취임)', '이임식 청장'];
+  '차관급 인사 임명', '외청장 임명', '국정원 차장 임명', '중앙선거관리위원장 선출', '법제처장 임명', '조달청장 임명', '통계청장 임명',
+  ...each(['시장', '군수', '구청장'], ['직 상실', '취임']), '의회 의장 사퇴', '지방공소청장 취임', '청장 이임식', '장관 이임식'];
 
 export function parseFeed(xml) {
   if (!/<rss[\s>]/i.test(xml) || !/<\/rss>/i.test(xml)) throw new Error('RSS 응답 형식 오류');
@@ -53,9 +55,13 @@ export function createSearch({ fetcher = fetch, days = 3, gap = 600, wait = paus
   }
   async function searchAll(queries, period) {
     const seen = new Map();
-    for (const query of queries) for (const article of await search(query, period)) {
-      if (!seen.has(article.title)) seen.set(article.title, article);
-    }
+    const waiting = [...queries];
+    const worker = async () => {
+      while (waiting.length) for (const article of await search(waiting.shift(), period)) {
+        if (!seen.has(article.title)) seen.set(article.title, article);
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
     return [...seen.values()];
   }
   return { search, searchAll, stats };

@@ -5,7 +5,7 @@
 // 직책(지역 포함)이 정확히 일치할 때만 반영하고, 애매하면 반영하지 않는다
 // (애매한 건은 인사 검토 이슈가 잡는다).
 import { closeTerm, outletOf, resolvePerson, OFFICE_KEYWORDS } from './appointment-autoapply.js';
-import { actingIn, appointeeIn, cleanTitle, departureIn, isPersonName } from './headline-match.js';
+import { actingIn, appointeeIn, cleanTitle, compact, departureIn, isPersonName } from './headline-match.js';
 
 const NOT_YET = ['사의', '검토', '전망', '예정', '촉구', '요구', '요청', '후보', '출마', '경선', '가능성', '논란', '반대', '철회',
   '제청', '차기', '유력', '거론', '하마평', '인선'];
@@ -33,7 +33,11 @@ const MINISTRY_SHORT = { '재정경제부': '재경부', '과학기술정보통�
   '기후에너지환경부': '기후부', '고용노동부': '노동부', '성평등가족부': '성평등부', '국토교통부': '국토부',
   '해양수산부': '해수부', '중소벤처기업부': '중기부' };
 const TITLE_SHORT = { '육군참모총장': ['육군총장'], '해군참모총장': ['해군총장'], '공군참모총장': ['공군총장'],
-  '방위사업청장': ['방사청장'], '해양경찰청장': ['해경청장'] };
+  '방위사업청장': ['방사청장'], '해양경찰청장': ['해경청장'], '대통령비서실장': ['비서실장'],
+  '성평등가족비서관': ['성평등비서관'], '보건복지비서관': ['복지비서관'] };
+const REGION_SHORT = { '서울특별시': '서울', '부산광역시': '부산', '대구광역시': '대구', '인천광역시': '인천', '광주광역시': '광주',
+  '대전광역시': '대전', '울산광역시': '울산', '세종특별자치시': '세종', '경기도': '경기', '강원특별자치도': '강원', '충청북도': '충북',
+  '충청남도': '충남', '전북특별자치도': '전북', '전라남도': '전남', '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주' };
 // 정당·지방의회·회사에도 있는 이름이라, 청와대 이야기임이 제목에 드러날 때만 쓰는 직책
 const PRESIDENTIAL = /청와대|대통령|靑|李/;
 
@@ -67,11 +71,19 @@ export function officeTargets(catalog) {
         }
       }
     }
+    // 보도에서 흔히 쓰는 '서울시장', '경기지사', '충북도지사'
+    const region = REGION_SHORT[org?.name];
+    if (region && office.title === '시장') addCandidate(office, `${region}시장`);
+    if (region && office.title === '도지사') {
+      for (const name of [`${region}지사`, `${region}도지사`, `${org.name}지사`]) addCandidate(office, name);
+    }
     if (!GENERIC_TITLES.has(office.title)) addCandidate(office, office.title);
     for (const short of TITLE_SHORT[office.title] ?? []) addCandidate(office, short);
-    if (office.id in OFFICE_KEYWORDS && MINISTRY_SHORT[org?.name]) {
-      addCandidate(office, `${MINISTRY_SHORT[org.name]} 장관`);
-      addCandidate(office, `${MINISTRY_SHORT[org.name].slice(0, -1)}장관`);
+    if (office.id in OFFICE_KEYWORDS && /장관$/.test(office.title) && /부$/.test(org?.name ?? '')) {
+      for (const ministry of [org.name, MINISTRY_SHORT[org.name]].filter(Boolean)) {
+        addCandidate(office, `${ministry} 장관`);
+        addCandidate(office, `${ministry.slice(0, -1)}장관`);
+      }
     }
     const vice = office.title.match(/^(?:제([12]))?차관$/);
     if (vice && org) {
@@ -82,10 +94,21 @@ export function officeTargets(catalog) {
       }
     }
   }
-  const uniqueKeywords = office => [...candidates.entries()]
-    .filter(([, ids]) => ids.size === 1 && ids.has(office.id))
-    .map(([keyword]) => keyword)
-    .filter(k => k.length >= 4 || /[가-힣]{3}/.test(k));
+  const ownKeywords = new Map();
+  for (const [keyword, ids] of candidates) {
+    if (ids.size !== 1 || !(keyword.length >= 4 || /[가-힣]{3}/.test(keyword))) continue;
+    const [id] = ids;
+    if (!ownKeywords.has(id)) ownKeywords.set(id, []);
+    ownKeywords.get(id).push(keyword);
+  }
+  const uniqueKeywords = office => ownKeywords.get(office.id) ?? [];
+
+  // '중구'·'강서구'처럼 여러 시도에 있는 이름은 제목에 시도가 적혀 있어야 구분된다.
+  const sameName = new Map();
+  for (const org of orgs.values()) {
+    if (org.kind !== 'local-government') continue;
+    for (const alias of org.aliases ?? []) if (!alias.includes(' ')) sameName.set(alias, (sameName.get(alias) ?? 0) + 1);
+  }
 
   const targets = [];
   for (const office of catalog.offices) {
@@ -108,25 +131,54 @@ export function officeTargets(catalog) {
     // 제목에서 쓸 수 있는 직책 표기: 이 직책만 가리키는 표기만
     // ('군수'·'제1차관' 같은 일반 명칭은 지역·부처 혼동 위험이라 제외)
     const isMinister = office.id in OFFICE_KEYWORDS;
+    // 비서실장은 청문회 없이 바로 임명되므로 임명 보도로 확정한다.
+    const hasHearing = isMinister && office.id !== 'presidential-chief-of-staff';
     let keywords = isMinister ? [...new Set([...OFFICE_KEYWORDS[office.id], ...uniqueKeywords(office)])] : uniqueKeywords(office);
     if (special) {
       keywords = keywords.filter(k =>
         k === office.title || (k.length > 3 && /(시장|군수|구청장|법원장|지법장|교육감|의회 의장)$/.test(k)));
     }
     if (!keywords.length) continue;
+    const actingId = actingOfficeId(catalog, office.id);
     targets.push({
       officeId: office.id, title: office.title, keywords: [...new Set(keywords)],
+      region: isLocalHead && (org?.aliases ?? []).some(a => sameName.get(a) > 1)
+        ? REGION_SHORT[orgs.get(org.parentId)?.name] ?? null : null,
       holderName: holder?.name ?? null, vacant: Boolean(office.vacant) || !term,
-      suspended: Boolean(term?.status), needsContext: office.organizationId === 'executive' && !isMinister,
+      suspended: Boolean(term?.status), needsContext: office.organizationId === 'executive' && !hasHearing,
       formerNames: catalog.terms.filter(t => t.officeId === office.id && t.endsOn)
         .map(t => catalog.people.find(p => p.id === t.personId)?.name),
-      actingNames: catalog.terms.filter(t => !t.endsOn && t.officeId === actingOfficeId(catalog, office.id))
+      actingNames: catalog.terms.filter(t => !t.endsOn && t.officeId === actingId)
         .map(t => catalog.people.find(p => p.id === t.personId)?.name),
-      kind: isMinister ? 'minister' : isLocalHead ? 'local-head' : isCourtChief ? 'court-chief'
+      kind: hasHearing ? 'minister' : isLocalHead ? 'local-head' : isCourtChief ? 'court-chief'
         : isCouncilChair ? 'council-chair' : isSuperintendent ? 'superintendent' : 'general'
     });
   }
   return targets;
+}
+
+// 직책마다 모든 기사를 훑으면 느리므로, 제목에 적힌 직책 이름으로 기사를 먼저 나눈다.
+function articlesByOffice(articles, targets) {
+  const owners = new Map();
+  for (const target of targets) for (const keyword of target.keywords) {
+    const key = compact(keyword);
+    if (!owners.has(key)) owners.set(key, []);
+    owners.get(key).push(target.officeId);
+  }
+  const lengths = [...new Set([...owners.keys()].map(key => key.length))];
+  const byOffice = new Map();
+  for (const article of articles) {
+    const title = compact(cleanTitle(article.title));
+    const offices = new Set();
+    for (let i = 0; i < title.length; i++) for (const length of lengths) {
+      for (const officeId of owners.get(title.slice(i, i + length)) ?? []) offices.add(officeId);
+    }
+    for (const officeId of offices) {
+      if (!byOffice.has(officeId)) byOffice.set(officeId, []);
+      byOffice.get(officeId).push(article);
+    }
+  }
+  return targets.filter(target => byOffice.has(target.officeId)).map(target => [target, byOffice.get(target.officeId)]);
 }
 
 function twoOutlets(hits) {
@@ -135,8 +187,11 @@ function twoOutlets(hits) {
 }
 
 const earliest = hits => hits.reduce((a, b) => (a.date < b.date ? a : b));
-const about = (target, title) => !target.needsContext || PRESIDENTIAL.test(title)
-  || target.keywords.some(k => /청와대|대통령|국가안보|국무|선거관리/.test(k) && title.includes(k));
+const REGIONS = Object.values(REGION_SHORT);
+const elsewhere = (target, title) => Boolean(target.region) && !title.includes(target.region)
+  && (!target.holderName || !title.includes(target.holderName) || REGIONS.some(r => title.includes(r)));
+const about = (target, title) => !elsewhere(target, title) && (!target.needsContext || PRESIDENTIAL.test(title)
+  || target.keywords.some(k => /청와대|대통령|국가안보|국무|선거관리/.test(k) && title.includes(k)));
 
 // 제목마다 읽어 낸 이름을 모아, 매체 두 곳 이상이 한 이름만 말하면 확정한다.
 // 매체가 한 곳뿐이거나 이름이 엇갈리면 review에 남겨 사람이 확인하게 한다.
@@ -163,10 +218,10 @@ function settle(byName, target, type, review) {
 // 현직 이탈(면직·사임·별세·직무정지) 확정 판정. '사의 표명' 단계는 반영하지 않는다.
 export function detectVacancies(articles, targets, review) {
   const found = [];
-  for (const target of targets) {
+  for (const [target, related] of articlesByOffice(articles, targets)) {
     if (!target.holderName || target.vacant) continue;
     const byType = new Map();
-    for (const article of articles) {
+    for (const article of related) {
       const title = cleanTitle(article.title);
       if (!title.includes(target.holderName) || !about(target, title)) continue;
       const type = departureIn(title, target.keywords, target.holderName);
@@ -190,8 +245,8 @@ export function detectVacancies(articles, targets, review) {
 // 후임 확정 판정. 장관급은 지명 기사도 '임명'이라고 쓰는 일이 있어 재가·취임이 적힌 제목만 쓴다.
 export function detectSuccessors(articles, targets, review) {
   const found = [];
-  for (const target of targets) {
-    const byName = namesFor(target, articles, title => {
+  for (const [target, related] of articlesByOffice(articles, targets)) {
+    const byName = namesFor(target, related, title => {
       if (undecided(title) || (target.kind === 'minister' && !settled(title))) return null;
       const name = appointeeIn(title, target.keywords);
       return name === target.holderName ? null : name;
@@ -216,8 +271,8 @@ export function detectSuccessors(articles, targets, review) {
 // 권한대행·직무대행 판정. 등록된 현직자가 있으면 예전 기사이거나 이탈을 놓친 것이므로 사람이 확인한다.
 export function detectActing(articles, targets, review) {
   const found = [];
-  for (const target of targets) {
-    const byName = namesFor(target, articles, title => {
+  for (const [target, related] of articlesByOffice(articles, targets)) {
+    const byName = namesFor(target, related, title => {
       if (NOT_YET.some(w => title.includes(w))) return null;
       const name = actingIn(title, target.keywords);
       return name === target.holderName || target.actingNames?.includes(name) ? null : name;

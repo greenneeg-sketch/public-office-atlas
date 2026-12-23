@@ -30,7 +30,7 @@ const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // 두 글자 이름은 일반 낱말과 구분하기 어려워, 아래 낱말을 빼고도 자동 반영하지 않고 사람이 확인한다.
 export function isPersonName(name) {
-  if (!name || /^(?:선출|임명|취임|당선|지명|내정|보임|사퇴|사임|해임|면직|퇴임|권한|직무|대행)/.test(name) || NOT_NAMES.has(name) || COUNTRIES.includes(name)) return false;
+  if (!name || /^(?:선출|임명|취임|당선|지명|내정|보임|사퇴|사임|해임|면직|퇴임|권한|직무|대행|승진|임박|발탁|금명간)/.test(name) || NOT_NAMES.has(name) || COUNTRIES.includes(name)) return false;
   if (REGIONS.some(region => name === region || (name.startsWith(region) && /^(시|도|시청|도청|지방|지역|교육|경찰)/.test(name.slice(region.length))))) return false;
   if (name.length === 4) return DOUBLE_SURNAMES.some(surname => name.startsWith(surname));
   return SURNAMES.has(name[0]) && (name.length === 3 || (name.length === 2 && !SHORT_WORDS.has(name)));
@@ -48,11 +48,14 @@ function otherOffice(before, keyword) {
   const previous = before.trimEnd();
   if (/(?:^|[^가-힣])(?:전|前|옛)$/.test(previous)) return true;
   if (COUNTRIES.some(country => previous.endsWith(country))) return true;
+  // 지방의회·공단·대학의 위원장이나 지사, 정당 대표나 장관의 비서실장
+  if (/(?:의회|공단|공사|한전|대학|대학교|협회|재단|병원|은행|노조|연맹)$/.test(previous)) return true;
+  if (keyword === '비서실장' && !/대통령$/.test(previous) && /(?:대표|장관|의장|지사|시장|총리|교육감|원장|회장|총장|군수|구청장)$/.test(previous)) return true;
   return !REGIONS.some(region => keyword.startsWith(region)) && /지방$/.test(previous)
     || (!/(시장|군수|구청장|지사|교육감|의장|법원장|지법장|고법장)$/.test(keyword) && REGIONS.some(region => previous.endsWith(region)));
 }
 // 정규식은 느리므로 제목에 직책 이름이 실제로 있는 것만 자세히 읽는다.
-const compact = text => text.replace(/\s+/g, '');
+export const compact = text => text.replace(/\s+/g, '');
 function mentioned(title, keywords) {
   const joined = compact(title);
   return keywords.filter(keyword => joined.includes(compact(keyword)));
@@ -66,6 +69,9 @@ function firstName(title, keyword, patterns) {
       if (otherOffice(title.slice(0, at), keyword)) continue;
       // "법무부 차관에 서정민 서울동부공소청장 임명"에서 뒤의 직책은 전 직책이다.
       if (at > match.index && /[장관사인석령]\s?(?:에|으로|로)\s*(?:신임\s*)?$/.test(title.slice(0, match.index))) continue;
+      // "신임 비서실장 임광현 국세청장 임명"도 마찬가지로 앞의 직책에 임명된 것이다.
+      if (at > match.index && (/신임\s*[가-힣\s]{1,14}(?:장관|차관|장|수석|비서관|대사|총리|사령관)\s*,?\s*$/.test(title.slice(0, match.index))
+        || /(?:장관|차관|[실청처원]장|총장|수석|비서관|대사|총리|사령관)\s+$/.test(title.slice(0, match.index)))) continue;
       if (isPersonName(match[nameGroup])) return match[nameGroup];
     }
   }
@@ -76,13 +82,14 @@ function firstName(title, keyword, patterns) {
 export function appointeeIn(title, keywords, verbs = ['당선', '취임', '보임', '선출', '임명']) {
   const present = mentioned(title, keywords);
   if (!present.length || foreignHeadline(title)) return null;
-  const verb = `(?:${verbs.join('|')})`;
+  // '취임 100일'은 새 인사가 아니고 '당선무효'는 당선이 아니다.
+  const verb = `(?:${verbs.join('|')})(?!\\s*무효|\\s*(?:\\d+\\s*(?:일|주년|개월|년|달)|한\\s*달|첫\\s*돌))`;
   for (const keyword of present) {
     const kw = START + role(keyword) + NOT_ACTING;
     const name = firstName(title, keyword, [
-      { source: `${kw}\\s*(?:에|으로|로)\\s*(?:${MODIFIERS}\\s*)?${NAME}(?=.{0,45}?${verb})` },
+      { source: `${kw}\\s*(?:에|으로|로)\\s*(?:${MODIFIERS}\\s*)?(?:[가-힣]{2,8}\\s*출신\\s*)?${NAME}(?=.{0,45}?${verb})` },
       { source: `${kw}\\s+${NAME}(?=\\s*${verb}|\\s*[·,(].{0,45}?${verb})` },
-      { source: `${NAME_BEFORE}[,\\s]\\s*(?:${MODIFIERS}\\s*)*${kw}(?:에|으로|로)?(?:\\s*후보자)?(?=\\s*(?:공식|전격|정식|최종|오늘)?\\s*${verb}|\\s*[·,].{0,45}?${verb})` },
+      { source: `${NAME_BEFORE}[,\\s]\\s*(?:${MODIFIERS}\\s*)*${kw}(?:에|으로|로)?(?:\\s*후보자)?(?=\\s*(?:공식|전격|정식|최종|오늘)?\\s*${verb}|\\s*[·,]\\s*${verb}|\\s*[·,]\\s*(?:[가-힣]{3,4}\\s|오늘|공식|\\d+일)[^"“‘]{0,45}?${verb})` },
       { source: `(?:^|[^가-힣])신임\\s*${kw}(?:에)?\\s*${NAME}` },
       { source: `${NAME_BEFORE}\\s*신임\\s*${kw}(?![가-힣])` },
       { source: `${kw}\\s*보궐선거[^가-힣]*${NAME}(?=\\s*(?:당선|취임))` }
@@ -113,7 +120,7 @@ const LEAVING = [
   { type: 'suspension', source: `(?:직무\\s?정지)(?!\\s*(?:효력|가처분|취소|기간|무효|해제))${UNDECIDED}` },
   { type: 'death', source: '(?:숙환으로\\s*|지병으로\\s*)?(?:별세|타계|사망|숨져|숨진)' },
   { type: 'resignation', source: '(?:면직안|면직|사표|사의|사임안|사직서|사임서)\\s*(?:를|을)?\\s*(?:당일\\s*|전격\\s*)?(?:재가|수리|수용|수락)(?!\\s*(?:않|안|여부|검토|촉구|요구|예정|거부|할|하나))' },
-  { type: 'resignation', source: `(?:전격\\s*|자진\\s*|결국\\s*|끝내\\s*)?(?:사임|사퇴|퇴임|면직|해임|파면|경질)(?:했다|됐다|식)?(?=$|[\\s,.…·"'”’(])${UNDECIDED}` }
+  { type: 'resignation', source: `(?:[\\d가-힣 ]{1,14}만에\\s*)?(?:전격\\s*|자진\\s*|결국\\s*|끝내\\s*)?(?:사임|사퇴|퇴임|이임|면직|해임|파면|경질)(?:했다|됐다|식)?(?=$|[\\s,.…·"'”’(])${UNDECIDED}` }
 ];
 
 // 등록된 현직자 본인이 물러났거나 직무가 정지됐는지 본다. 가족 부고나 부하 직원 징계는 제외한다.
