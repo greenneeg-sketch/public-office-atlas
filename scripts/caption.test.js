@@ -6,7 +6,7 @@ import { captionFromSearch } from '../src/caption.js';
 const atlas = await loadPeopleApi();
 
 test('caption: role title line', () => {
-  const result = captionFromSearch(atlas.search({ q: '국회의장' }));
+  const result = captionFromSearch(atlas.search({ q: '국회의장', date: '2026-12-11' }));
   assert.equal(result.status, 'ok');
   assert.equal(result.caption.line, '조정식 국회의장');
 });

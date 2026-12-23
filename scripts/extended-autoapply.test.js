@@ -108,6 +108,23 @@ test('법원장 보임 후임을 반영한다', () => {
   assert.equal(found[0].name, '홍길동');
 });
 
+const vacated = () => {
+  const c = catalog();
+  c.terms.find(t => t.officeId === 'local-suwon-head').endsOn = '2026-12-17';
+  c.offices.find(o => o.id === 'local-suwon-head').vacant = true;
+  return c;
+};
+
+test('현직자가 등록돼 있으면 대행 보도만으로 바꾸지 않고 사람이 확인한다', () => {
+  const review = [];
+  const found = detectActing([
+    art('수원시장 권한대행에 최영희 - 연합뉴스'),
+    art('최영희, 수원시장 권한대행 맡아 - 뉴시스')
+  ], officeTargets(catalog()), review);
+  assert.equal(found.length, 0);
+  assert.equal(review[0].name, '최영희');
+});
+
 test('권한대행 지정을 판정한다', () => {
   const found = detectActing([
     art('수원시장 권한대행에 박부시장 - 연합뉴스'),
@@ -118,7 +135,7 @@ test('권한대행 지정을 판정한다', () => {
   const found2 = detectActing([
     art('수원시장 권한대행에 최영희 - 연합뉴스'),
     art('최영희, 수원시장 권한대행 맡아 - 뉴시스')
-  ], officeTargets(catalog()));
+  ], officeTargets(vacated()));
   assert.equal(found2.length, 1);
 });
 

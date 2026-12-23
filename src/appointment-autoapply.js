@@ -1,6 +1,8 @@
 // 지명 후보자의 임명 확정을 보도 제목으로 판정한다.
 // 엄격 기준: 이름+직책+재가/임명 확정 표현, 서로 다른 매체 2곳 이상.
 // 지명·청문·전망 단계 기사는 확정으로 치지 않는다.
+import { appointeeIn, cleanTitle } from './headline-match.js';
+
 const CONFIRM = ['재가', '임명장 수여', '임명했다', '임명을 확정', '취임했다', '취임식'];
 const NOT_YET = ['지명', '후보', '청문', '전망', '가능성', '예정', '철회', '사퇴', '반대'];
 
@@ -58,7 +60,9 @@ export function resolvePerson(catalog, officeIds, name, observedOn) {
 
 // 보도일로 어림한 종료일은 추정으로 표시하고, 실제로 확인한 마지막 날은 바꾸지 않는다.
 export function closeTerm(term, endsOn, sourceId, verifiedOn = null) {
-  term.endsOn = endsOn;
+  // 취임한 날 바뀌어도 종료일이 시작일보다 앞서지 않게 한다.
+  const start = term.startsOn ?? term.firstVerifiedOn;
+  term.endsOn = start && start > endsOn ? start : endsOn;
   if (verifiedOn) term.lastVerifiedOn = verifiedOn;
   else term.endsOnEstimated = true;
   term.verificationSourceIds = [...new Set([...(term.verificationSourceIds ?? []), sourceId])];
@@ -135,8 +139,6 @@ export const OFFICE_KEYWORDS = {
   'jcs-chair': ['합동참모의장', '합참의장'],
   'presidential-chief-of-staff': ['대통령비서실장', '청와대 비서실장']
 };
-const NAME_STOP = new Set(['대통령', '장관', '후보', '청문', '국회', '정부', '여당', '야당', '신임', '후임', '전임', '현직', '차기', '내정', '지명', '임명', '재가', '취임', '사퇴', '교체', '인선', '발표', '확정', '검토', '추진', '논란', '반대', '찬성', '임명안', '후보자', '전격', '청문회', '보고서', '재가안', '인사안', '인선안', '지명안', '장관급', '차관급', '후속', '추가', '일괄', '소폭', '대폭', '개각', '쇄신', '발탁', '기용', '선임', '위촉', '추천', '제청', '동의', '승인', '통과', '채택', '송부', '요청', '협의', '조율', '마무리', '임박', '초읽기', '수순', '절차', '일정', '계획', '방침', '결정', '최종', '사실상', '유력', '거론', '하마평', '물망', '선두', '압축', '좁혀', '고심', '숙고', '장고', '파격', '깜짝', '예상', '관측', '분석', '평가', '반응', '여론', '지지', '비판', '우려', '기대', '주목', '관심', '초점', '쟁점', '변수', '복병', '암초', '난관', '벽', '문턱', '고비', '시험대', '검증', '자질', '도덕성', '전문성', '경험', '이력', '프로필', '인물', '얼굴', '새얼굴', '신선', '안정', '변화', '혁신', '개혁', '쇄신안']);
-
 export function discoverFromArticles(articles, catalog, watchlist) {
   const found = [];
   const currentHolder = officeId => {
@@ -144,21 +146,12 @@ export function discoverFromArticles(articles, catalog, watchlist) {
     return t ? catalog.people.find(p => p.id === t.personId)?.name : null;
   };
   for (const a of articles) {
-    const t = a.title.replace(/\s+-\s+[^-]+$/, '');
+    const t = cleanTitle(a.title);
     if (!/(지명|내정|임명|재가|인선)/.test(t)) continue;
     if (/(철회|사퇴|반대|논란|검토|전망|가능성)/.test(t) && !t.includes('재가')) continue;
     for (const [officeId, keywords] of Object.entries(OFFICE_KEYWORDS)) {
-      const kw = keywords.find(k => t.includes(k));
-      if (!kw) continue;
-      // 패턴 1: "직책에 이름 지명/임명"  패턴 2: "이름, 직책 지명/임명"
-      const esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const candidates = [
-        t.match(new RegExp(`${esc}(?:에|으로|로)?\\s*([가-힣]{2,4})(?:을|를)?\\s*(?:지명|내정|임명|재가)`))?.[1],
-        t.match(new RegExp(`([가-힣]{2,4})(?:을|를|,)?\\s*(?:신임\\s*)?${esc}(?:에|으로|로)?\\s*(?:후보자\\s*)?(?:지명|내정|임명|재가)`))?.[1]
-      ].filter(n => n && !NAME_STOP.has(n));
-      if (!candidates.length) continue;
-      const name = candidates[0];
-      if (NAME_STOP.has(name) || /(안|자|회|급|설|론|측|감)$/.test(name) || name === currentHolder(officeId)) continue;
+      const name = appointeeIn(t, keywords, ['지명', '내정', '임명', '재가']);
+      if (!name || name === currentHolder(officeId)) continue;
       if (watchlist.some(w => w.name === name && w.officeId === officeId)) continue;
       const prev = found.find(w => w.name === name && w.officeId === officeId);
       if (prev) prev._count++;

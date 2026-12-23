@@ -1,0 +1,135 @@
+// 기사 제목에서 '누가 어느 직책에 어떻게 됐는지'를 읽는다.
+// 단어가 함께 들어 있는 것만으로는 인정하지 않는다. 이름과 직책이 붙어 있고 그 사람의 일일 때만 읽는다.
+const SURNAMES = new Set([...'김이박최정강조윤장임한오서신권황안송류유홍전고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예경봉사부태피감승시']);
+const DOUBLE_SURNAMES = ['남궁', '선우', '황보', '제갈', '사공', '독고', '서문'];
+const REGIONS = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남',
+  '경북', '경남', '제주', '충청', '전라', '경상', '호남', '영남', '수도권', '중부', '남부', '북부', '동해', '서해', '남해'];
+const COUNTRIES = ['미국', '중국', '일본', '북한', '러시아', '영국', '프랑스', '독일', '이탈리아', '캐나다', '호주', '인도', '이란',
+  '이라크', '이스라엘', '우크라이나', '우크라', '대만', '베트남', '태국', '터키', '튀르키예', '폴란드', '스페인', '브라질',
+  '멕시코', '페루', '시리아', '사우디', '이집트', '필리핀', '몽골', '유럽', '트럼프', '한국계'];
+const NOT_NAMES = new Set(['대통령', '이대통령', '한국인', '신임장', '임명장', '임명안', '임명식', '이임식', '취임식', '전임자', '후임자',
+  '내정자', '후보자', '당선인', '당선자', '여성가', '정부가', '정부는', '정부서', '국회가', '국회서', '국회는', '여야가', '이달말',
+  '오늘부', '내년초', '연말께', '최고위', '최종안', '주요국', '차기에', '공직자', '공무원', '공석에', '공식화', '전격적', '전문가',
+  '전직원', '현직자', '인사안', '인선안', '인사혁', '지휘부', '지도부', '사무처', '사무국', '위원장', '의원이', '의원을', '장관이',
+  '장관은', '장관급', '차관급', '차관이', '부시장', '부군수', '부구청', '부지사', '부교육', '부위원', '정무직', '정무수', '민주당',
+  '국민의', '조국당', '진보당', '개혁신', '경찰관', '경찰이', '검찰이', '법원이', '법무부', '국방부', '외교부', '교육부', '통일부',
+  '기재부', '재경부', '행안부', '문체부', '산업부', '복지부', '노동부', '국토부', '해수부', '중기부', '보훈부', '기후부',
+  '안보실', '경호처', '국정원', '감사원', '방위사', '국세청', '관세청', '조달청', '통계청', '소방청', '경찰청', '육군이', '해군이',
+  '공군이', '주미대', '주중대', '주일대', '한달만', '석달만', '일주일', '사상첫', '역대급', '여론조', '임기말', '연임에', '연임안']);
+
+const SHORT_WORDS = new Set(['신임', '전격', '공식', '정식', '최종', '이임', '강행', '임명', '임기', '선임', '조직', '현장', '안보', '전임',
+  '현직', '오늘', '내일', '이번', '정부', '정권', '여당', '여야', '국회', '국힘', '국민', '전국', '인사', '인선', '주요', '주말', '지역',
+  '지방', '지난', '지명', '연임', '유임', '유력', '한국', '경찰', '검찰', '경찰', '민주', '진보', '조국', '표창', '금융', '기관', '기업',
+  '신규', '신설', '차기', '차관', '장관', '총리', '총장', '청장', '원장', '의장', '위원', '의원', '예비', '사상', '사임', '사퇴', '사의',
+  '마침', '이어', '이후', '이날', '추가', '공석', '공백', '고위', '도청', '시청', '구청', '시장', '변화', '문책', '정무', '정책', '제청',
+  '강조', '강력', '성탄', '연말', '연초', '원내', '전원', '전체', '최초', '최고', '남성', '여성', '육군', '해군', '공군', '해병', '국방',
+  '국세', '관세', '방위', '소방', '법원', '법관', '대법', '대통', '대표', '대행', '대신', '대장', '중장', '소장', '준장', '부장', '부산']);
+
+export const cleanTitle = title => title.normalize('NFC').replace(/\s+-\s+[^-]+$/, '').trim();
+const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// 두 글자 이름은 일반 낱말과 구분하기 어려워, 아래 낱말을 빼고도 자동 반영하지 않고 사람이 확인한다.
+export function isPersonName(name) {
+  if (!name || /^(?:선출|임명|취임|당선|지명|내정|보임|사퇴|사임|해임|면직|퇴임|권한|직무|대행)/.test(name) || NOT_NAMES.has(name) || COUNTRIES.includes(name)) return false;
+  if (REGIONS.some(region => name === region || (name.startsWith(region) && /^(시|도|시청|도청|지방|지역|교육|경찰)/.test(name.slice(region.length))))) return false;
+  if (name.length === 4) return DOUBLE_SURNAMES.some(surname => name.startsWith(surname));
+  return SURNAMES.has(name[0]) && (name.length === 3 || (name.length === 2 && !SHORT_WORDS.has(name)));
+}
+
+const NAME = '([가-힣]{3,4}?|[가-힣]{2})(?:씨|을|를|이|가|은|는)?(?![가-힣])';
+const NAME_BEFORE = '(?<![가-힣])([가-힣]{2,4})(?:이|가)?';
+const MODIFIERS = '(?:신임|현|초대|제?\\s?\\d{1,3}\\s?대)';
+const role = keyword => [...keyword.replace(/\s+/g, '')].map(escape).join('\\s?');
+const NOT_ACTING = '(?!\\s*(?:직무|권한)?\\s*(?:대행|대리))';
+const START = '(?<![가-힣A-Za-z])';
+
+// 다른 지역·외국의 같은 직책이거나 전직이면 이 직책의 이야기가 아니다.
+function otherOffice(before, keyword) {
+  const previous = before.trimEnd();
+  if (/(?:^|[^가-힣])(?:전|前|옛)$/.test(previous)) return true;
+  if (COUNTRIES.some(country => previous.endsWith(country))) return true;
+  return !REGIONS.some(region => keyword.startsWith(region)) && /지방$/.test(previous)
+    || (!/(시장|군수|구청장|지사|교육감|의장|법원장|지법장|고법장)$/.test(keyword) && REGIONS.some(region => previous.endsWith(region)));
+}
+// 정규식은 느리므로 제목에 직책 이름이 실제로 있는 것만 자세히 읽는다.
+const compact = text => text.replace(/\s+/g, '');
+function mentioned(title, keywords) {
+  const joined = compact(title);
+  return keywords.filter(keyword => joined.includes(compact(keyword)));
+}
+const foreignHeadline = title => COUNTRIES.some(country => new RegExp(`^(?:\\[[^\\]]*\\]\\s*)?${country}(?:[,\\s]|$)`).test(title));
+
+function firstName(title, keyword, patterns) {
+  for (const { source, nameGroup = 1 } of patterns) {
+    for (const match of title.matchAll(new RegExp(source, 'g'))) {
+      const at = match.index + match[0].search(new RegExp(role(keyword)));
+      if (otherOffice(title.slice(0, at), keyword)) continue;
+      // "법무부 차관에 서정민 서울동부공소청장 임명"에서 뒤의 직책은 전 직책이다.
+      if (at > match.index && /[장관사인석령]\s?(?:에|으로|로)\s*(?:신임\s*)?$/.test(title.slice(0, match.index))) continue;
+      if (isPersonName(match[nameGroup])) return match[nameGroup];
+    }
+  }
+  return null;
+}
+
+// "국방부 차관에 홍길동 전 합참차장 임명", "홍길동 제53대 육군참모총장 취임", "신임 국방부 차관 홍길동" 등에서 이름을 읽는다.
+export function appointeeIn(title, keywords, verbs = ['당선', '취임', '보임', '선출', '임명']) {
+  const present = mentioned(title, keywords);
+  if (!present.length || foreignHeadline(title)) return null;
+  const verb = `(?:${verbs.join('|')})`;
+  for (const keyword of present) {
+    const kw = START + role(keyword) + NOT_ACTING;
+    const name = firstName(title, keyword, [
+      { source: `${kw}\\s*(?:에|으로|로)\\s*(?:${MODIFIERS}\\s*)?${NAME}(?=.{0,45}?${verb})` },
+      { source: `${kw}\\s+${NAME}(?=\\s*${verb}|\\s*[·,(].{0,45}?${verb})` },
+      { source: `${NAME_BEFORE}[,\\s]\\s*(?:${MODIFIERS}\\s*)*${kw}(?:에|으로|로)?(?:\\s*후보자)?(?=\\s*(?:공식|전격|정식|최종|오늘)?\\s*${verb}|\\s*[·,].{0,45}?${verb})` },
+      { source: `(?:^|[^가-힣])신임\\s*${kw}(?:에)?\\s*${NAME}` },
+      { source: `${NAME_BEFORE}\\s*신임\\s*${kw}(?![가-힣])` },
+      { source: `${kw}\\s*보궐선거[^가-힣]*${NAME}(?=\\s*(?:당선|취임))` }
+    ]);
+    if (name) return name;
+  }
+  return null;
+}
+
+// "최은옥 교육부 장관 직무대행", "수원시장 권한대행에 최영희"
+export function actingIn(title, keywords) {
+  const present = mentioned(title, keywords);
+  if (!present.length || foreignHeadline(title)) return null;
+  for (const keyword of present) {
+    const kw = START + role(keyword) + '\\s*(?:직무|권한)\\s?대행';
+    const name = firstName(title, keyword, [
+      { source: `${NAME_BEFORE}[,\\s]\\s*${kw}` },
+      { source: `${kw}\\s*(?:에|으로|로)?\\s*${NAME}` }
+    ]);
+    if (name) return name;
+  }
+  return null;
+}
+
+const FAMILY = /부친|모친|장인상|장모|부인|배우자|남편|아들|딸|자녀|시부|시모|빙부|빙모|조모|조부|부고|부음/;
+const UNDECIDED = '(?!\\s*["\'”’]?\\s*(?:요구|촉구|압박|하라|하나|해야|안\\b|론|설|위기|여부|기로|반대|거부|일축|시사|검토|의사|임박|가능|전망|예정|공방|논란|철회|청원|건의|주장|선언|권고|추진|될|되나|시\\s|무효))';
+const LEAVING = [
+  { type: 'suspension', source: `(?:직무\\s?정지)(?!\\s*(?:효력|가처분|취소|기간|무효|해제))${UNDECIDED}` },
+  { type: 'death', source: '(?:숙환으로\\s*|지병으로\\s*)?(?:별세|타계|사망|숨져|숨진)' },
+  { type: 'resignation', source: '(?:면직안|면직|사표|사의|사임안|사직서|사임서)\\s*(?:를|을)?\\s*(?:당일\\s*|전격\\s*)?(?:재가|수리|수용|수락)(?!\\s*(?:않|안|여부|검토|촉구|요구|예정|거부|할|하나))' },
+  { type: 'resignation', source: `(?:전격\\s*|자진\\s*|결국\\s*|끝내\\s*)?(?:사임|사퇴|퇴임|면직|해임|파면|경질)(?:했다|됐다|식)?(?=$|[\\s,.…·"'”’(])${UNDECIDED}` }
+];
+
+// 등록된 현직자 본인이 물러났거나 직무가 정지됐는지 본다. 가족 부고나 부하 직원 징계는 제외한다.
+export function departureIn(title, keywords, holderName) {
+  if (!holderName || !title.includes(holderName) || FAMILY.test(title) || foreignHeadline(title)) return null;
+  const name = escape(holderName);
+  for (const keyword of mentioned(title, keywords)) {
+    const kw = role(keyword);
+    const holder = `(?:(?<![가-힣])${name}\\s*,?\\s*(?:${MODIFIERS}\\s*)*${kw}|${START}${kw}\\s*${name})(?:이|가)?`;
+    for (const { type, source } of LEAVING) {
+      const match = new RegExp(`${holder}\\s*,?\\s*${source}`).exec(title);
+      if (match && !/(?:^|[^가-힣])(?:전|前)$/.test(title.slice(0, match.index).trimEnd())) return type;
+    }
+    if (/(시장|군수|구청장|지사|교육감)$/.test(keyword) && new RegExp(
+      `${holder}.{0,25}?직\\s*(?:상실|잃)(?!\\s*(?:위기|기로|위험|할|하나|되나|여부|가능|형))`).test(title)
+      && !/면해|면했|피해|피했|유지|구형|항소|상고/.test(title)) return 'resignation';
+  }
+  return null;
+}

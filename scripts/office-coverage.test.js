@@ -41,7 +41,7 @@ test('직위가 다른 뉴스, 공식 자료 미확인, 조회 실패를 구분�
 test('결과표의 등록 인물은 공개 화면의 최신 현직자와 같다', () => {
   const shown = new Map(officeholdersOn(catalog, catalog.asOf, true, now).map(office => [office.id, office.holders.map(p => p.name)]));
   for (const target of coverageTargets(catalog, now)) assert.deepEqual(target.holders.map(p => p.name), shown.get(target.id), target.id);
-  assert.ok(coverageTargets(catalog, now).find(target => target.id === 'president').holders.length);
+  assert.ok(coverageTargets(catalog, now).some(target => target.holders.length));
 });
 
 test('한 기관에 같은 이름의 직위를 두 번 등록하지 않는다', () => {

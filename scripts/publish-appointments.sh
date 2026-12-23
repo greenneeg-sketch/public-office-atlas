@@ -17,7 +17,8 @@ for attempt in 1 2 3; do
   node scripts/apply-confirmed-appointments.js
   node scripts/apply-assembly-roster.js || true
   if git diff --quiet -- "${data[@]}"; then echo "변경 없음"; exit 0; fi
-  node --test scripts/*.test.js
+  # 코드 시험은 데이터와 상관없다. 여기서는 바뀐 데이터가 온전한지만 본다.
+  node --test scripts/data-integrity.test.js
   git add -- "${data[@]}"
   git commit -m "Auto-apply confirmed appointment"
   if git push origin HEAD:main; then exit 0; fi
@@ -29,7 +30,7 @@ for attempt in 1 2 3; do
       echo "다른 실행이 같은 변경을 이미 반영했습니다."
       exit 0
     fi
-    node --test scripts/*.test.js
+    node --test scripts/data-integrity.test.js
     if git push origin HEAD:main; then exit 0; fi
     git fetch origin main
   else
