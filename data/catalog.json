@@ -22259,16 +22259,10 @@
     "source": "wikipedia-ko"
    },
    "photo": {
-    "url": "https://img1.newsis.com/2026/12/11/NISI20261211_0021565056_web.jpg",
+    "url": "https://www.newsthevoice.com/news/photo/202605/45980_63667_3929.jpg",
     "sourceId": "hyun-su-yeop-photo",
-    "credit": "뉴시스",
-    "rights": "출처 표시 · 언론/기관 제공 사진",
-    "crop": [
-     17,
-     39,
-     61,
-     49
-    ]
+    "credit": "뉴스더보이스헬스케어",
+    "rights": "출처 표시 · 언론/기관 제공 사진"
    }
   },
   {
@@ -22696,10 +22690,10 @@
     "credit": "뉴데일리",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     13,
-     22,
-     33,
-     22
+     3,
+     0,
+     0,
+     0
     ]
    }
   },
@@ -23136,7 +23130,13 @@
     "url": "https://img1.newsis.com/2026/05/12/NISI20260512_0021280569_web.jpg",
     "sourceId": "kr-person-4-photo",
     "credit": "뉴시스",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     15,
+     42,
+     52,
+     40
+    ]
    }
   },
   {
@@ -23525,10 +23525,10 @@
     "credit": "뉴시스",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     5,
-     38,
-     49,
-     14
+     2,
+     11,
+     20,
+     7
     ]
    }
   },
@@ -23717,9 +23717,9 @@
     "credit": "뉴데일리",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     25,
-     35,
-     35,
+     6,
+     32,
+     34,
      35
     ]
    }
@@ -23864,16 +23864,10 @@
     "source": "wikipedia-ko"
    },
    "photo": {
-    "url": "https://img4.yna.co.kr/photo/yna/YH/2026/03/31/PYH2026033114170001300_P4.jpg",
+    "url": "https://img1.newsis.com/2019/03/03/NISI20190303_0000283321_web.jpg",
     "sourceId": "kr-person-25-photo",
-    "credit": "연합뉴스",
-    "rights": "출처 표시 · 언론/기관 제공 사진",
-    "crop": [
-     27,
-     38,
-     53,
-     52
-    ]
+    "credit": "서울시 제공 · 뉴시스",
+    "rights": "출처 표시 · 언론/기관 제공 사진"
    }
   },
   {
@@ -24406,10 +24400,10 @@
     "credit": "뉴시스",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     5,
-     8,
-     49,
-     66
+     4,
+     16,
+     36,
+     49
     ]
    }
   },
@@ -24540,18 +24534,6 @@
      }
     ],
     "source": "wikipedia-ko"
-   },
-   "photo": {
-    "url": "https://img1.newsis.com/2026/09/10/NISI20260910_0021431451_web.jpg",
-    "sourceId": "kr-person-43-photo",
-    "credit": "뉴시스",
-    "rights": "출처 표시 · 언론/기관 제공 사진",
-    "crop": [
-     0,
-     20,
-     40,
-     25
-    ]
    }
   },
   {
@@ -25768,13 +25750,7 @@
    "name": "박광웅",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ],
-   "photo": {
-    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049857.jpg",
-    "sourceId": "kp-person-21-photo",
-    "credit": "북한정보포털(통일부)",
-    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
-   }
+   ]
   },
   {
    "id": "kp-person-22",
@@ -26647,10 +26623,10 @@
     "credit": "뉴스1",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     10,
-     30,
-     30,
-     30
+     0,
+     14,
+     27,
+     12
     ]
    }
   },
@@ -26808,10 +26784,10 @@
     "credit": "뉴시스",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     0,
-     20,
-     40,
-     25
+     5,
+     17,
+     16,
+     0
     ]
    }
   },
@@ -28118,7 +28094,13 @@
     "sourceId": "ip-chief-holder-photo",
     "credit": "지식재산처",
     "rights": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "crop": [
+     10,
+     67,
+     5,
+     2
+    ]
    },
    "bio": {
     "bornOn": "1967",
@@ -28782,16 +28764,10 @@
     "source": "wikipedia-ko"
    },
    "photo": {
-    "url": "https://img2.yna.co.kr/photo/yna/YH/2026/10/14/PYH2026101400210007201_P4.jpg",
+    "url": "https://img1.newsis.com/2025/09/15/NISI20250915_0001943460_web.jpg",
     "sourceId": "ambassador-un-holder-photo",
-    "credit": "연합뉴스",
-    "rights": "출처 표시 · 언론/기관 제공 사진",
-    "crop": [
-     10,
-     25,
-     35,
-     35
-    ]
+    "credit": "법무법인 화우 제공 · 뉴시스",
+    "rights": "출처 표시 · 언론/기관 제공 사진"
    }
   },
   {
@@ -28828,10 +28804,10 @@
     "credit": "연합뉴스",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     18,
-     37,
-     42,
-     41
+     32,
+     45,
+     52,
+     46
     ]
    }
   },
@@ -30207,9 +30183,10 @@
    "relatedSourceIds": [],
    "profileUrl": "https://www.spo.go.kr/site/anyang/05/10501010000002018102506.jsp",
    "photo": {
-    "url": "https://www.spo.go.kr/upload/general/202610220451523980",
-    "sourceId": "regional-prosecution-anyang-head-record",
-    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+    "url": "https://t1.daumcdn.net/news/202508/23/dailian/20250823050607348ovmy.webp",
+    "sourceId": "regional-prosecution-anyang-portrait-source",
+    "credit": "연합뉴스 · 데일리안",
+    "rights": "출처 표시 · 언론/기관 제공 사진"
    },
    "bio": {
     "bornOn": "1977",
@@ -33343,10 +33320,10 @@
     "credit": "수원회생법원",
     "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
     "crop": [
-     25,
-     35,
-     35,
-     25
+     8,
+     24,
+     37,
+     22
     ]
    },
    "bio": {
@@ -34093,7 +34070,13 @@
     "url": "https://img.tf.co.kr/article/home/2026/11/23/20264924179552026800.jpg",
     "sourceId": "local-seoul-09-portrait-source",
     "credit": "더팩트",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     0,
+     6,
+     28,
+     51
+    ]
    },
    "profileUrl": "http://m.tf.co.kr/read/life/2392952.htm",
    "bio": {
@@ -34450,10 +34433,10 @@
     "credit": "서울특별시 영등포구",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     0,
-     58,
-     35,
-     2
+     4,
+     53,
+     31,
+     18
     ]
    },
    "bio": {
@@ -34968,7 +34951,13 @@
     "url": "https://www.goheung.go.kr/imageView/'M-jZxQpmVkpUlPRtcnud7DA9Ea_kaqJpKdmeIMxclRM0k_puBmzmHJLArpS2Za3S'",
     "sourceId": "local-jeonnam-gwangju-09-portrait-source",
     "credit": "출처: 고흥군청",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     31,
+     40,
+     36,
+     41
+    ]
    },
    "bio": {
     "bornOn": "1954-02-02",
@@ -35000,7 +34989,13 @@
     "url": "http://www.boseong.go.kr/build/images/module/board/www_donation_activity/og_img_1729059029.jpg",
     "sourceId": "local-jeonnam-gwangju-10-portrait-source",
     "credit": "출처: 보성군청",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     21,
+     39,
+     44,
+     38
+    ]
    },
    "bio": {
     "bornOn": "1964-09-28",
@@ -35711,10 +35706,10 @@
     "credit": "부산광역시 동구청 공식 홈페이지",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     25,
-     20,
-     35,
-     40
+     34,
+     42,
+     39,
+     45
     ]
    },
    "bio": {
@@ -35749,7 +35744,13 @@
     "url": "https://www.yeongdo.go.kr/_res/portal/img/sub/p03292_img02_2026.jpg",
     "sourceId": "local-busan-05-portrait-source",
     "credit": "부산광역시 영도구청 공식 홈페이지(열린구청장실)",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     0,
+     9,
+     25,
+     57
+    ]
    },
    "bio": {
     "bornOn": "1959-08-08",
@@ -36057,7 +36058,13 @@
     "url": "https://www.yeonje.go.kr/common/imgView.do?attachId=31de8b40370b022caf72046fdddb58c139919bc91326a079e66b4ed1b83fca1c&fileSn=fc09c2e552ad02f8367a5451d344cdb8&mode=origin",
     "sourceId": "local-busan-14-portrait-source",
     "credit": "부산광역시 연제구청 공식 홈페이지(구청장실 현장스케치)",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     26,
+     39,
+     36,
+     40
+    ]
    },
    "bio": {
     "bornOn": "1962-12-04",
@@ -36781,7 +36788,13 @@
     "url": "https://m.incheonin.com/news/photo/202612/123057_193380_2634.jpg",
     "sourceId": "local-incheon-10-portrait-source",
     "credit": "출처 표시 · 언론/기관 제공 사진 (인천in)",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     27,
+     42,
+     35,
+     35
+    ]
    },
    "bio": {
     "bornOn": "1965-07-21",
@@ -36854,7 +36867,13 @@
     "url": "https://www.pressian.com/_resources/10/2026/09/22/2026092122180386758_l.jpg",
     "sourceId": "local-daejeon-01-portrait-source",
     "credit": "출처 표시 · 언론/기관 제공 사진 (프레시안)",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     32,
+     33,
+     30,
+     37
+    ]
    },
    "bio": {
     "bornOn": "1958-08-25",
@@ -37514,7 +37533,13 @@
     "url": "https://photo.ansan.go.kr//data/file/normal/2010109170_dupX79YA_b22f3bc01b9fc93027bce01bf275f741e51e5bb6.jpeg",
     "sourceId": "local-gyeonggi-09-portrait-source",
     "credit": "안산시",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     13,
+     36,
+     38,
+     37
+    ]
    },
    "bio": {
     "bornOn": "1969-02-14",
@@ -37981,10 +38006,10 @@
     "credit": "안성시",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     12,
-     0,
-     38,
-     60
+     1,
+     14,
+     32,
+     64
     ]
    },
    "bio": {
@@ -38466,7 +38491,13 @@
     "url": "https://image.ajunews.com/content/image/2026/07/01/20260701115032109399.jpg",
     "sourceId": "local-gangwon-04-portrait-source",
     "credit": "아주경제",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     12,
+     25,
+     56,
+     38
+    ]
    },
    "bio": {
     "bornOn": "1963-04-03",
@@ -39270,7 +39301,13 @@
     "url": "https://www.eumseong.go.kr/site/mayor/images/contents/cts776_img.png",
     "sourceId": "local-chungbuk-10-portrait-source",
     "credit": "음성군청",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     11,
+     45,
+     62,
+     22
+    ]
    },
    "profileUrl": "https://www.eumseong.go.kr/mayor/contents.do?key=776",
    "bio": {
@@ -39299,9 +39336,9 @@
    "name": "김문근",
    "relatedSourceIds": [],
    "photo": {
-    "url": "https://www.danyang.go.kr/File/Download/48e36b16a18b2f2b55c556cf7ce0c371",
+    "url": "https://i3n.news1.kr/system/photos/2026/7/2/7987988/high.jpg",
     "sourceId": "local-chungbuk-11-portrait-source",
-    "credit": "단양군청",
+    "credit": "뉴스1",
     "rights": "출처 표시 · 언론/기관 제공 사진"
    },
    "profileUrl": "https://www.danyang.go.kr/mayor/1629",
@@ -39529,7 +39566,13 @@
     "url": "https://www.gyeryong.go.kr/ar/asset/20250717105050_6fllliy7xk4a6bvsrt7t5p357m1ec2.jpg",
     "sourceId": "local-chungnam-07-portrait-source",
     "credit": "계룡시",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     25,
+     44,
+     42,
+     38
+    ]
    },
    "bio": {
     "bornOn": "1957-02-12",
@@ -39892,7 +39935,13 @@
     "url": "https://www.gunsan.go.kr/www/images/main/ceoMain.jpg",
     "sourceId": "local-jeonbuk-02-portrait-source",
     "credit": "군산시청",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     1,
+     6,
+     22,
+     57
+    ]
    },
    "profileUrl": "https://www.gunsan.go.kr/main"
   },
@@ -40226,10 +40275,10 @@
     "credit": "출처: 순창군청",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     18,
-     8,
-     32,
-     52
+     3,
+     29,
+     45,
+     44
     ]
    },
    "bio": {
@@ -40523,10 +40572,10 @@
     "credit": "영주시청 열린시장실",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     25,
-     45,
-     25,
-     15
+     15,
+     37,
+     35,
+     36
     ]
    },
    "bio": {
@@ -40907,7 +40956,13 @@
     "url": "https://www.sj.go.kr/S0002/images/greeting_260625.jpg",
     "sourceId": "local-gyeongbuk-17-portrait-source",
     "credit": "성주군",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     8,
+     59,
+     15,
+     4
+    ]
    },
    "profileUrl": "https://www.sj.go.kr/S0002/page.do?mnu_uid=3434"
   },
@@ -41252,7 +41307,13 @@
     "url": "https://cdn.pressian.com/_resources/10/2026/12/03/2026120316042618487_x.jpg",
     "sourceId": "local-gyeongnam-06-portrait-source",
     "credit": "프레시안",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     15,
+     38,
+     46,
+     40
+    ]
    },
    "profileUrl": "https://m.pressian.com/m/pages/articles/2026120316052350405",
    "bio": {
@@ -41543,7 +41604,13 @@
     "url": "https://cdn.weeklytoday.com/news/photo/202612/804150_1006321_5020.jpg",
     "sourceId": "local-gyeongnam-15-portrait-source",
     "credit": "위클리오늘",
-    "rights": "출처 표시 · 언론/기관 제공 사진"
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     34,
+     42,
+     41,
+     44
+    ]
    },
    "profileUrl": "https://www.weeklytoday.com/news/articleView.html?idxno=804150",
    "bio": {
@@ -41929,10 +41996,10 @@
     "credit": "노컷뉴스",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     12,
-     18,
-     38,
-     52
+     17,
+     37,
+     55,
+     45
     ]
    },
    "bio": {
@@ -41972,10 +42039,10 @@
     "credit": "대전일보",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     0,
-     8,
-     32,
-     42
+     7,
+     30,
+     34,
+     34
     ]
    },
    "bio": {
@@ -42135,9 +42202,9 @@
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
      8,
-     34,
-     0,
-     38
+     48,
+     28,
+     30
     ]
    },
    "bio": {
@@ -42417,9 +42484,9 @@
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
      0,
-     45,
-     35,
-     15
+     24,
+     7,
+     25
     ]
    },
    "bio": {
@@ -42635,10 +42702,10 @@
     "credit": "충북도의회 제공 · 뉴데일리",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     0,
-     28,
-     45,
-     50
+     18,
+     25,
+     24,
+     44
     ]
    },
    "bio": {
@@ -42668,10 +42735,10 @@
     "credit": "충남도의회 제공 · 노컷뉴스",
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "crop": [
-     0,
-     0,
+     9,
+     25,
      40,
-     55
+     40
     ]
    },
    "bio": {
@@ -58139,11 +58206,6 @@
    "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49953"
   },
   {
-   "id": "kp-person-21-photo",
-   "title": "북한정보포털 · 인물 사진 원문",
-   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49857"
-  },
-  {
    "id": "kp-person-23-photo",
    "title": "북한정보포털 · 인물 사진 원문",
    "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=23951"
@@ -59883,8 +59945,10 @@
   },
   {
    "id": "ambassador-un-holder-photo",
-   "title": "차지훈 사진 출처",
-   "url": "https://www.yna.co.kr/view/AKR20261019146500504"
+   "title": "뉴시스 · 차지훈 신임 주유엔대사 사진(2025-09-15)",
+   "url": "https://mobile.newsis.com/view/NISX20250917_0003333353",
+   "kind": "article",
+   "datedOn": "2025-09-15"
   },
   {
    "id": "ambassador-ru-holder-photo",
@@ -59943,8 +60007,10 @@
   },
   {
    "id": "kr-person-25-photo",
-   "title": "주진우 사진 출처",
-   "url": "https://www.yna.co.kr/view/PYH20260331141700013"
+   "title": "뉴시스 · 주진우 당시 서울시 사회서비스원장 사진(2019-03-03)",
+   "url": "https://mobile.newsis.com/view/NISX20190303_0000574561",
+   "kind": "article",
+   "datedOn": "2019-03-03"
   },
   {
    "id": "kr-person-26-photo",
@@ -60000,11 +60066,6 @@
    "id": "kr-person-42-photo",
    "title": "이지수 사진 출처",
    "url": "https://v2.inews24.com/view/2021647"
-  },
-  {
-   "id": "kr-person-43-photo",
-   "title": "임호근 사진 출처",
-   "url": "https://www.newsis.com/view/NISI20260910_0021431451"
   },
   {
    "id": "kr-person-44-photo",
@@ -60073,8 +60134,10 @@
   },
   {
    "id": "hyun-su-yeop-photo",
-   "title": "현수엽 사진 출처",
-   "url": "https://www.newsis.com/view/NISI20261211_0021565056"
+   "title": "뉴스더보이스헬스케어 · 현수엽 제1차관 임명 사진(2026-05-15)",
+   "url": "https://newsthevoice.com/news/articleView.html?idxno=45980",
+   "kind": "article",
+   "datedOn": "2026-05-15"
   },
   {
    "id": "auto-foreign-affairs-minister-2026-12-17",
@@ -61815,10 +61878,10 @@
   },
   {
    "id": "local-chungbuk-11-portrait-source",
-   "title": "단양군수 김문근 사진 원본",
-   "url": "https://www.danyang.go.kr/mayor/1629",
-   "kind": "official",
-   "datedOn": "2026-12-18"
+   "title": "뉴스1 · 김문근 단양군수 인터뷰 사진(2026-07-02)",
+   "url": "https://www.news1.kr/local/sejong-chungbuk/6215431",
+   "kind": "article",
+   "datedOn": "2026-07-02"
   },
   {
    "id": "local-chungnam-01-portrait-source",
@@ -62805,6 +62868,13 @@
    "title": "뉴스핌 · 최은옥 교육장관 직무대행, 공공기관 노조와 간담회",
    "url": "https://www.newspim.com/news/view/20261221000054",
    "datedOn": "2026-12-21"
+  },
+  {
+   "id": "regional-prosecution-anyang-portrait-source",
+   "title": "데일리안 · 최재아 서울중앙지검 1차장검사 사진(2025-08-23)",
+   "url": "https://v.daum.net/v/20250823031311040",
+   "kind": "article",
+   "datedOn": "2025-08-23"
   }
  ]
 }
