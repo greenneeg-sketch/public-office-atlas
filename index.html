@@ -54,6 +54,7 @@
     white-space: nowrap; box-shadow: 0 4px 14px rgba(19,46,54,.35); cursor: pointer; }
   .drone-tag { width: 50px; height: 32px; padding: 0; font-size: 12px;
     background: #204958; border: 1px solid #86b9c7; }
+  .live-tag { width: 84px; background: #a51d27; border-color: #f0a3a8; }
   .press-speech {
     position: absolute; top: 0; left: 0; width: 126px; height: 27px; padding: 0 6px;
     transform: translate(var(--lx, 0px), var(--ly, 0px)) translate(-50%,-100%);
@@ -98,6 +99,23 @@
   .character-actions kbd { margin-left: .25em; color: #fff1bc; font-size: .8em; }
   @media (pointer: coarse) { .character-actions kbd { display: none; } }
   body.character-controlling #hint { visibility: hidden; }
+  body.live-watching #character-controls { display: none; }
+  #live-screen[hidden], .live-frame[hidden], #live-sound[hidden] { display: none; }
+  .live-frame { position: fixed; z-index: 13; left: 0; top: 0; transform-origin: 0 0; background: #000; }
+  .live-frame iframe { display: block; border: 0; }
+  .live-bar { position: fixed; z-index: 16; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; max-width: calc(100vw - 20px);
+    box-sizing: border-box; padding: 8px 8px 8px 16px; border-radius: 16px; background: #102a34eb; color: #f6fafb; }
+  #live-title { margin: 0; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.35;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .live-bar :is(button, a) { flex: none; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px;
+    border: 1px solid #ffffff3d; border-radius: 10px; background: #ffffff17; color: #fff; font: inherit; font-size: 13px; font-weight: 700;
+    text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .live-bar :is(button, a):hover { background: #ffffff2b; }
+  .live-bar :is(button, a):focus-visible { outline: 2px solid #ffdc8a; outline-offset: 2px; }
+  #live-close { background: #f6fafb; color: #102a34; }
+  #live-close:hover { background: #dcebf0; }
+  @media (max-width: 640px) { .live-bar { flex-wrap: wrap; width: calc(100vw - 20px); padding: 10px; } #live-title { flex: 0 0 100%; text-align: center; } }
   body.character-controlling #scene canvas:focus { outline: none; }
   body:is(.street-playing, .boat-playing) .label { pointer-events: none; }
   #street-tip:empty { display: none; }
@@ -154,6 +172,7 @@
     .label small { display: none; }
     .label::after { content: ''; position: absolute; inset: -9px -3px; }   /* 작아도 누르기 쉽게 */
     .drone-tag { width: 38px; height: 24px; font-size: 11px; }
+    .live-tag { width: 66px; }
     .card { background: rgba(255,255,255,.97); }
     #hint { white-space: normal; text-align: center; width: max-content; }
     body.panel-open #hint { display: none; }
@@ -307,6 +326,15 @@
 <p id="drone-photo-status" role="status"></p>
 <p id="street-tip" role="status"></p>
 <div id="boat-gauge" hidden><b></b><i></i></div>
+<section id="live-screen" hidden aria-label="SBS 뉴스 라이브 전광판">
+  <div class="live-frame" hidden></div>
+  <div class="live-bar">
+    <p id="live-title" role="status"></p>
+    <button type="button" id="live-sound" aria-pressed="false" hidden>소리 켜기</button>
+    <a id="live-youtube" target="_blank" rel="noopener">유튜브에서 보기</a>
+    <button type="button" id="live-close">닫기</button>
+  </div>
+</section>
 <section id="character-controls" hidden aria-label="캐릭터 조종">
   <div class="stick" id="move-stick" role="img" aria-label="이동 스틱, 방향키로도 움직입니다"><span>이동</span><i class="stick-knob"></i></div>
   <div class="character-actions">
@@ -353,6 +381,7 @@ import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js';
 import { createWaterways } from './src/waterways.js';
+import { createLiveBillboard } from './src/live-billboard.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=order';
 import { createIslandTurtle } from './src/island-turtle.js?v=order';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
@@ -2852,6 +2881,7 @@ const updateChristmas = createChristmas({
   parent: islandStage, loadScenery, reducedMotion, lamps: riverLamps, glow: lampGlow,
   trees: kaijuTrees.map(({ x, z, group }, i) => ({ x, z, scale: group.scale.x, kind: species[i % species.length] }))
 });
+const liveBillboard = createLiveBillboard({ parent: islandStage, loadScenery, lampMaterial, x: -12.6, z: 16.2, yaw: .24 });
 let sceneW = innerWidth, sceneH = innerHeight;
 let labelTop = 78, labelBottom = innerHeight - 60;
 function measureLabelArea() {
@@ -2904,6 +2934,7 @@ addEventListener('pointerup', e => {
     updatePressCrew.vanTouch])[0];
   const boatHit = ray.intersectObject(updateCruise.touch)[0];
   const droneHit = ray.intersectObject(drone.hitArea)[0];
+  const screenHit = ray.intersectObject(liveBillboard.touch)[0];
   const building = hits.find(({ object }) => object.material.visible !== false && object.userData.building.group.visible);
   const visibleDistance = building?.distance ?? Infinity;
   if (droneHit && droneHit.distance < Math.min(visibleDistance, model?.distance ?? Infinity)) {
@@ -2916,6 +2947,10 @@ addEventListener('pointerup', e => {
   }
   if (boatHit && boatHit.distance < Math.min(visibleDistance, model?.distance ?? Infinity)) {
     startBoatControl();
+    return;
+  }
+  if (screenHit && screenHit.distance < Math.min(visibleDistance, model?.distance ?? Infinity)) {
+    startLiveScreen();
     return;
   }
   if (model && model.distance < visibleDistance) {
@@ -3495,7 +3530,7 @@ const droneShapeButton = document.querySelector('#drone-shape');
 const shipFireButton = document.querySelector('#ship-fire');
 const characterStopButton = document.querySelector('#character-stop');
 const characterRiseButton = document.querySelector('#character-rise');
-const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론', street: '기자', boat: '거북선' };
+const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론', street: '기자', boat: '거북선', screen: '전광판' };
 function beginCharacterControl(kind) {
   if (characterView || panel.classList.contains('open') || updateDialog?.open) return false;
   Object.assign(characterOrbit, { yaw: 0, pitch: 0, at: null, dt: 0, height: null });
@@ -3531,6 +3566,13 @@ function restoreCharacterView() {
   controls.update();
   if (focusInControls) renderer.domElement.focus({ preventScroll: true });
 }
+function startLiveScreen() {
+  if (!beginCharacterControl('screen')) return;
+  document.body.classList.add('live-watching');
+  liveBillboard.start(camera, controls);
+  document.querySelector('#live-close').focus({ preventScroll: true });
+}
+document.querySelector('#live-close').addEventListener('click', () => stopCharacter(clock.getElapsedTime()));
 function stopCharacter(time, followReturn = true) {
   if (characterView?.kind === 'kaiju') finishKaiju(time);
   else if (characterView?.kind === 'robot') finishRobot(time);
@@ -3551,6 +3593,10 @@ function stopCharacter(time, followReturn = true) {
     endStreetPlay();
   } else if (characterView?.kind === 'boat') {
     endBoatControl(time);
+  } else if (characterView?.kind === 'screen') {
+    document.body.classList.remove('live-watching');
+    liveBillboard.stop();
+    restoreCharacterView();
   } else if (characterView?.kind === 'turtle') {
     islandTurtle.returnHome(time);
     if (followReturn) {
@@ -3568,7 +3614,7 @@ function startKaijuControl(time) {
     ground: Math.max(-.9, kaiju.position.y), jumpAt: null, breathAt: -Infinity };
 }
 function characterAction(action) {
-  if (!characterView || characterView.kind === 'turtle') return;
+  if (!characterView || characterView.kind === 'turtle' || characterView.kind === 'screen') return;
   const time = clock.getElapsedTime();
   if (characterView.kind === 'street') {
     if (action === 'jump') streetJump = true;
@@ -3639,6 +3685,10 @@ function clearLift() {
 addEventListener('keydown', event => {
   if (!characterView || event.isComposing || event.metaKey || event.ctrlKey || event.altKey
       || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  if (characterView.kind === 'screen') {   // 단추와 영상이 나머지 키를 쓴다
+    if (event.key === 'Escape') { event.preventDefault(); stopCharacter(clock.getElapsedTime()); }
+    return;
+  }
   if (streetPlay.inside) {   // 건물 안에서는 조직도 창이 키를 쓴다
     if (event.key === 'Escape') { event.preventDefault(); closePanel(); }
     return;
@@ -4362,6 +4412,15 @@ droneTag.hidden = true;
 droneTag.addEventListener('click', startDroneControl);
 sceneEl.append(droneTag);
 const droneLabel = { el: droneTag, width: 50, height: 32 };
+const liveTag = document.createElement('button');
+liveTag.type = 'button';
+liveTag.className = 'label drone-tag live-tag';
+liveTag.textContent = 'SBS 라이브';
+liveTag.setAttribute('aria-label', '전광판에서 SBS 뉴스 라이브 보기');
+liveTag.hidden = true;
+liveTag.addEventListener('click', startLiveScreen);
+sceneEl.append(liveTag);
+const liveLabel = { el: liveTag, width: 84, height: 32 };
 const droneBearing = document.querySelector('#drone-bearing');
 const droneArrow = document.querySelector('#drone-arrow');
 const dronePhotoStatus = document.querySelector('#drone-photo-status');
@@ -4859,12 +4918,15 @@ const clock = new THREE.Clock();
     : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · '
     : canControlUfo() ? 'UFO를 누르면 조종할 수 있어요 · '
     : islandTurtle.canControl() ? '거북이 머리를 누르면 조종할 수 있어요 · '
-    : '기자·취재차량·거북선을 누르면 직접 움직일 수 있어요 · ';
+    : '기자·취재차량·거북선·전광판을 눌러 보세요 · ';
   if (characterPrompt.textContent !== prompt) {
     characterPrompt.textContent = prompt;
     characterPrompt.hidden = !prompt;
   }
+  liveBillboard.update(lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches);
+  if (characterView?.kind === 'screen') liveBillboard.approach(camera, controls, frameMs / 1000, sceneW, sceneH, reducedMotion.matches);
   controls.update();
+  if (characterView?.kind === 'screen') liveBillboard.align(camera, sceneW, sceneH);
   if (smallScreen && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
   const renderCamera = dronePiloted ? drone.camera : camera;
   ocean.followCamera(renderCamera);
@@ -4891,6 +4953,17 @@ const clock = new THREE.Clock();
   }
   // Place foreground labels first so farther buildings can use the rows above them.
   visibleLabels.sort((a, b) => b.anchorY - a.anchorY);
+  let showLive = false;
+  if (!characterView && !panelOpen) {
+    const v = liveBillboard.board.localToWorld(labelVector.set(0, liveBillboard.labelHeight, 0)).project(camera);
+    showLive = v.z >= -1 && v.z <= 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1;
+    if (showLive) {
+      liveLabel.anchorX = (v.x * .5 + .5) * sceneW;
+      liveLabel.anchorY = (-v.y * .5 + .5) * sceneH;
+      visibleLabels.push(liveLabel);
+    }
+  }
+  liveTag.hidden = !showLive;
   let showDrone = false;
   if (!characterView && !panelOpen) {
     const v = drone.model.getWorldPosition(labelVector);
@@ -4905,7 +4978,7 @@ const clock = new THREE.Clock();
   }
   droneTag.hidden = !showDrone;
   let showSpeech = false;
-  if (pressSpeech.position && pressSpeech.opacity > 0) {
+  if (pressSpeech.position && pressSpeech.opacity > 0 && characterView?.kind !== 'screen') {
     const v = labelVector.copy(pressSpeech.position);
     v.y += 1.07;
     v.applyMatrix4(islandStage.matrixWorld).project(renderCamera);

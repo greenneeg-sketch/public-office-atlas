@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { hourlyCheck } from './hourly.js';
+import { currentLive, loadLivePage } from './live.js';
 import { holdersFromCatalog, diffHolders, pickRun, runPhase } from './scan-logic.js';
 import { initializeVisits, readVisits, recordVisit } from './visitor-counts.js';
 
@@ -15,6 +16,7 @@ const PUBLIC_ORIGIN = 'https://greenneeg-sketch.github.io';
 const LOCAL_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/;
 const STORAGE_KEY = 'scan-state';
 const HOURLY_KEY = 'hourly-check';
+const LIVE_KEY = 'sbs-live';
 
 async function github(env, path, init = {}) {
   return fetch(`https://api.github.com${path}`, {
@@ -73,6 +75,15 @@ export class UpdateCheck extends DurableObject {
       : { at: Date.now(), result: 'token_missing' };
     this.ctx.storage.kv.put(HOURLY_KEY, outcome);
     return outcome;
+  }
+
+  // 전광판을 누른 사람이 많아도 유튜브에는 3분에 한 번만 묻는다.
+  async live() {
+    this.lookup ??= currentLive(this.ctx.storage.kv.get(LIVE_KEY), Date.now(), loadLivePage)
+      .then(found => { this.ctx.storage.kv.put(LIVE_KEY, found); return found; })
+      .finally(() => { this.lookup = null; });
+    const { id, title, checkedAt } = await this.lookup;
+    return { id, title, checkedAt };
   }
 
   async start() {
@@ -157,11 +168,20 @@ export default {
     const allowed = origin === PUBLIC_ORIGIN || (env.ATLAS_ALLOW_LOCAL === '1' && LOCAL_ORIGIN.test(origin ?? ''));
     const visits = url.pathname === '/visitors';
     const readingVisits = visits && request.method === 'GET';
+    const readingLive = url.pathname === '/sbs-live' && request.method === 'GET';
     const headers = new Headers({ 'Cache-Control': 'no-store', Vary: 'Origin' });
-    if (readingVisits) headers.set('Access-Control-Allow-Origin', '*');
+    if (readingVisits || readingLive) headers.set('Access-Control-Allow-Origin', '*');
     else if (allowed) headers.set('Access-Control-Allow-Origin', origin);
     const reply = (data, status = 200) => Response.json(data, { status, headers });
 
+    if (readingLive) {
+      try {
+        return reply(await env.UPDATE_CHECK.getByName('public-office-atlas-live').live());
+      } catch (error) {
+        console.error('SBS live unavailable', error);
+        return reply({ error: 'unavailable' }, 503);
+      }
+    }
     if (!visits && !['/status', '/scan'].includes(url.pathname)) return reply({ error: 'not_found' }, 404);
     if (origin && !allowed && !readingVisits) return reply({ error: 'origin_denied' }, 403);
     if (request.method === 'OPTIONS') {
