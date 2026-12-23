@@ -4,7 +4,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  "triggers": { "crons": ["17 * * * *"] },
+  "triggers": { "crons": ["17,29 * * * *", "47 21 * * *", "19 23 * * *"] },
   "durable_objects": {
     "bindings": [{ "name": "UPDATE_CHECK", "class_name": "UpdateCheck" }]
   },

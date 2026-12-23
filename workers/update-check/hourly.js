@@ -1,24 +1,32 @@
 // 매시간 '인사 변동 확인' 워크플로를 실행한다. GitHub 예약 실행은 몇 시간씩 건너뛰므로 여기서 직접 부른다.
+// 17분 실행이 실패했으면 29분에 한 번 더 부른다. 성공했거나 도는 중이면 겹쳐 부르지 않는다.
 const WORKFLOW = 'personnel-watch.yml';
 const RECENT_MS = 40 * 60 * 1000;
+// 하루 한 번(UTC) 도는 대조. 어제 늦게 돈 예비 실행 때문에 오늘 것을 건너뛰지 않게 3시간만 본다.
+const DAILY = { '47 21 * * *': 'official-pages.yml', '19 23 * * *': 'secretariat-roster.yml' };
+const DAILY_RECENT_MS = 3 * 3600 * 1000;
+export const dailyWorkflow = cron => DAILY[cron] ?? null;
 
 // 이미 돌고 있거나 40분 안에 성공한 실행이 있으면 다시 부르지 않는다.
-export function alreadyChecked(runs, now) {
+export function alreadyChecked(runs, now, recent = RECENT_MS) {
   return (runs ?? []).some(run => {
     const age = now - Date.parse(run.created_at);
-    return run.status === 'completed' ? run.conclusion === 'success' && age < RECENT_MS : age < 30 * 60 * 1000;
+    return run.status === 'completed' ? run.conclusion === 'success' && age < recent : age < 30 * 60 * 1000;
   });
 }
 
 // request(path, init)는 GitHub API를 부른다. 결과는 { at, result }로 남긴다.
-export async function hourlyCheck(request, repo, now = Date.now(), wait = ms => new Promise(r => setTimeout(r, ms))) {
-  const base = `/repos/${repo}/actions/workflows/${WORKFLOW}`;
+export const hourlyCheck = (request, repo, now, wait) => startWorkflow(request, repo, WORKFLOW, { ref: 'main', inputs: { scan: 'regular' } }, RECENT_MS, now, wait);
+export const dailyCheck = (request, repo, workflow, now, wait) => startWorkflow(request, repo, workflow, { ref: 'main' }, DAILY_RECENT_MS, now, wait);
+
+async function startWorkflow(request, repo, workflow, body, fresh, now = Date.now(), wait = ms => new Promise(r => setTimeout(r, ms))) {
+  const base = `/repos/${repo}/actions/workflows/${workflow}`;
   const recent = await request(`${base}/runs?per_page=5`).catch(() => null);
-  if (recent?.ok && alreadyChecked((await recent.json()).workflow_runs, now)) return { at: now, result: 'recent_run' };
+  if (recent?.ok && alreadyChecked((await recent.json()).workflow_runs, now, fresh)) return { at: now, result: 'recent_run' };
   let result = 'dispatch_unavailable';
   for (let attempt = 1; attempt <= 3; attempt++) {
     const response = await request(`${base}/dispatches`,
-      { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { scan: 'regular' } }) }).catch(() => null);
+      { method: 'POST', body: JSON.stringify(body) }).catch(() => null);
     if (response?.ok) return { at: now, result: 'started' };
     result = response ? `dispatch_http_${response.status}` : 'dispatch_unavailable';
     // 권한·설정 문제는 다시 해도 같으므로 일시 장애만 다시 시도한다.

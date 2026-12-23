@@ -35,20 +35,27 @@ export function parseFeed(xml) {
   });
 }
 
-export function createSearch({ fetcher = fetch, days = 3, gap = 600, wait = pause } = {}) {
+// Google이 이 서버에 답하지 않으면 검색마다 30초씩 걸려 실행이 15분 제한에 잘린다(2026-12-24 08:17).
+// 잇달아 giveUpAfter건 실패하거나 모두 합쳐 limit을 넘기면, 남은 검색은 묻지 않고 실패로 적는다.
+export function createSearch({ fetcher = fetch, days = 3, gap = 600, wait = pause, giveUpAfter = 9, limit = 5 * 60_000, now = Date.now } = {}) {
   const stats = { requests: 0, failures: [] };
+  const startedAt = now();
+  let missed = 0;
   async function search(query, period = `when:${days}d`) {
     stats.requests++;
+    const stopped = missed >= giveUpAfter ? '연달아 실패해 검색을 멈춤' : now() - startedAt >= limit ? '제한 시간을 넘겨 검색을 멈춤' : null;
+    if (stopped) { stats.failures.push({ query, reason: stopped }); return []; }
     const url = 'https://news.google.com/rss/search?' + new URLSearchParams({ q: `${query} ${period}`, hl: 'ko', gl: 'KR', ceid: 'KR:ko' });
     for (let attempt = 1; ; attempt++) {
       try {
         const response = await fetcher(url, { headers: { 'user-agent': 'public-office-atlas appointment check' }, signal: AbortSignal.timeout(8000) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const articles = parseFeed(await response.text());
+        missed = 0;
         await wait(gap);
         return articles;
       } catch (error) {
-        if (attempt === 3) { stats.failures.push({ query, reason: error.message }); return []; }
+        if (attempt === 3) { missed++; stats.failures.push({ query, reason: error.message }); return []; }
         await wait(attempt * 2500);
       }
     }

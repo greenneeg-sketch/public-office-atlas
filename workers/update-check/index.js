@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { hourlyCheck } from './hourly.js';
+import { dailyCheck, dailyWorkflow, hourlyCheck } from './hourly.js';
 import { currentLive, loadLivePage } from './live.js';
 import { holdersFromCatalog, diffHolders, pickRun, runPhase } from './scan-logic.js';
 import { initializeVisits, readVisits, recordVisit } from './visitor-counts.js';
@@ -157,6 +157,14 @@ export class UpdateCheck extends DurableObject {
 
 export default {
   async scheduled(controller, env) {
+    const workflow = dailyWorkflow(controller.cron);
+    if (workflow) {
+      if (!env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN missing');
+      const { result } = await dailyCheck((path, init) => github(env, path, init), REPO, workflow);
+      console.log('Daily check', workflow, result);
+      if (!['started', 'recent_run'].includes(result)) throw new Error(`Daily check failed: ${workflow} ${result}`);
+      return;
+    }
     const { result } = await env.UPDATE_CHECK.getByName('public-office-atlas').hourly();
     console.log('Hourly check', result);
     if (!['started', 'recent_run'].includes(result)) throw new Error(`Hourly check failed: ${result}`);

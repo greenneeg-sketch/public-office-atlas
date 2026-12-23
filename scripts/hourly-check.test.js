@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hourlyCheck } from '../workers/update-check/hourly.js';
+import { dailyCheck, dailyWorkflow, hourlyCheck } from '../workers/update-check/hourly.js';
 
 const now = Date.parse('2026-12-23T03:17:00Z');
 const run = (minutesAgo, status, conclusion) => ({ created_at: new Date(now - minutesAgo * 60_000).toISOString(), status, conclusion });
@@ -43,4 +43,30 @@ test('일시 장애는 다시 시도하고 권한 문제는 바로 알린다', a
   const denied = fakeGitHub([], 403);
   assert.equal((await denied.check()).result, 'dispatch_http_403');
   assert.equal(denied.sent.length, 1);
+});
+
+test('하루 한 번 도는 대조는 제시간에 부르고, 오늘 이미 성공했으면 부르지 않는다', async () => {
+  assert.equal(dailyWorkflow('47 21 * * *'), 'official-pages.yml');
+  assert.equal(dailyWorkflow('19 23 * * *'), 'secretariat-roster.yml');
+  assert.equal(dailyWorkflow('17,29 * * * *'), null);
+  const check = async (runs) => {
+    const sent = [];
+    const { result } = await dailyCheck(async (path, init) => {
+      if (!init) return { ok: true, json: async () => ({ workflow_runs: runs }) };
+      sent.push([path, JSON.parse(init.body)]);
+      return { ok: true, status: 204 };
+    }, 'owner/repo', 'official-pages.yml', now, async () => {});
+    return [result, sent];
+  };
+  // 어제 늦게 돈 예비 실행(약 20시간 전)이 오늘 실행을 막으면 안 된다.
+  assert.deepEqual(await check([run(20 * 60, 'completed', 'success')]),
+    ['started', [['/repos/owner/repo/actions/workflows/official-pages.yml/dispatches', { ref: 'main' }]]]);
+  assert.deepEqual(await check([run(90, 'completed', 'success')]), ['recent_run', []]);
+});
+
+test('wrangler 예약과 코드가 아는 예약이 같다', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { triggers } = JSON.parse(await readFile(new URL('../workers/update-check/wrangler.jsonc', import.meta.url), 'utf8'));
+  assert.deepEqual(triggers.crons.filter(cron => !dailyWorkflow(cron)), ['17,29 * * * *']);
+  assert.equal(triggers.crons.filter(dailyWorkflow).length, 2);
 });
