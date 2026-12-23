@@ -5750,7 +5750,26 @@
    "organizationId": "education",
    "title": "교육부 장관",
    "parentId": null,
-   "aliases": []
+   "aliases": [],
+   "asOf": "2026-12-21",
+   "vacant": true,
+   "structureSourceIds": [
+    "education-minister-dismissal"
+   ]
+  },
+  {
+   "id": "education-minister-acting",
+   "organizationId": "education",
+   "title": "교육부 장관 직무대행",
+   "parentId": "education-minister",
+   "asOf": "2026-12-21",
+   "structureFrom": "2026-11-22",
+   "structureSourceIds": [
+    "education-minister-dismissal"
+   ],
+   "aliases": [
+    "교육부 장관 권한대행"
+   ]
   },
   {
    "id": "foreign-affairs-minister",
@@ -19964,7 +19983,8 @@
      },
      {
       "title": "교육부 장관",
-      "from": "2025"
+      "from": "2025",
+      "to": "2026"
      }
     ],
     "source": "wikipedia-ko"
@@ -44189,14 +44209,14 @@
   {
    "officeId": "education-minister",
    "personId": "choi-kyo-jin",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-11",
+   "endsOn": "2026-11-22",
+   "lastVerifiedOn": "2026-11-22",
    "sourceIds": [
     "education-start"
    ],
    "verificationSourceIds": [
     "education-profile",
-    "ministry-cabinet-crosscheck"
+    "education-minister-dismissal"
    ],
    "firstVerifiedOn": "2025-09-12"
   },
@@ -55549,6 +55569,19 @@
     "president-secretariat-roster-2026-12-22"
    ],
    "verificationSourceIds": []
+  },
+  {
+   "officeId": "education-minister-acting",
+   "personId": "choi-eun-ok",
+   "firstVerifiedOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-21",
+   "sourceIds": [
+    "education-acting-minister-20261221"
+   ],
+   "verificationSourceIds": [
+    "education-minister-dismissal"
+   ]
   }
  ],
  "sources": [
@@ -62758,6 +62791,20 @@
    "title": "전북도민일보 · 김성재 고창경찰서장 취임 100일",
    "url": "https://www.domin.co.kr/news/articleView.html?idxno=1191265",
    "datedOn": "2018-04-03"
+  },
+  {
+   "id": "education-minister-dismissal",
+   "kind": "article",
+   "title": "한국경제 · 이 대통령, 최교진 교육부 장관 면직안 재가",
+   "url": "https://www.hankyung.com/article/2026112225967",
+   "datedOn": "2026-11-22"
+  },
+  {
+   "id": "education-acting-minister-20261221",
+   "kind": "article",
+   "title": "뉴스핌 · 최은옥 교육장관 직무대행, 공공기관 노조와 간담회",
+   "url": "https://www.newspim.com/news/view/20261221000054",
+   "datedOn": "2026-12-21"
   }
  ]
 }
