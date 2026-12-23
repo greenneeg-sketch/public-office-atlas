@@ -3,7 +3,7 @@
 실행: Blender --background --python scripts/blender/nkcabinet.py
 다음: npx @gltf-transform/cli@4.2.1 meshopt --level high <파일> <같은 파일>
 김일성광장 옆 청사 사진에서 확인한 모습: 밝은 양끝 벽, 회갈색 가운데 벽의 납작한 기둥 줄,
-아치형 맨 위층 창, 굵은 어두운 처마와 받침돌, 옥상 난간. 국기·구호판은 지도 코드가 그린다.
+아치형 맨 위층 창, 굵은 어두운 처마와 받침돌, 옥상 난간. 국기는 지도 코드가 그린다.
 """
 import math
 import os
@@ -98,7 +98,7 @@ for x in (-3.65, 3.65):
 box('eave', 7.62, .09, 3.38, 0, 3.27, 0)
 box('eave', 7.78, .06, 3.54, 0, 3.345, 0)
 box('roof', 7.3, .08, 3.06, 0, 3.41, 0)
-# 옥상 난간과 구호판 받침대
+# 옥상 난간과 국기 받침대
 for z in (-1.66, 1.66):
     box('trim', 7.5, .03, .05, 0, 3.57, z)
     for i in range(51):
@@ -107,10 +107,10 @@ for x in (-3.74, 3.74):
     box('trim', .05, .03, 3.32, x, 3.57, 0)
     for i in range(23):
         box('trim', .035, .19, .035, x, 3.47, (i - 11) * .148)
-for i in range(12):
-    x = (i - 5.5) * .56
+for i in range(4):
+    x = (i - 1.5) * .46
     box('steel', .035, 1.0, .035, x, 3.92, .46)
     sweep('steel', [(x, 3.45, -.10), (x + .0001, 4.20, .44)], .028, .028)
 for y in (3.72, 4.28):
-    box('steel', 6.5, .035, .035, 0, y, .45)
+    box('steel', 1.55, .035, .035, 0, y, .45)
 print(export('nkcabinet.glb', no_shade=('body', 'end', 'pier', 'roof', 'eave')))

@@ -1672,7 +1672,7 @@ function monumentShell() {
     monument.add(box(.085, .16, .085, 0x61554a, x, .08, .49));
   return monument;
 }
-function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 기와 처마, 옥상 국기·구호판
+function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 기와 처마, 옥상 국기
   const group = new THREE.Group();
   const stone = 0x9aa0a3, dark = 0x6e7478, trim = 0xc9cdd0;
   group.add(box(7.6, .55, 3.4, trim, 0, .28, .3));            // 기단
@@ -1693,13 +1693,8 @@ function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 
   group.add(box(1.1, .8, .2, 0x3c4247, 0, .95, 1.36));       // 중앙 현관
   stairs(group, 2.2, 3, 2.35, trim);
   group.userData.shell = [...group.children];
-  const sign = canvasTexture((x, w, h) => {                  // 옥상 구호판 + 국기
-    x.fillStyle = '#e8e6df'; x.fillRect(0, 0, w, h);
-    x.fillStyle = '#c8102e'; x.font = `900 ${h * .4}px sans-serif`;
-    x.textBaseline = 'middle';
-    x.fillText('조선민주주의', w * .02, h * .54);
-    x.fillText('인민공화국만세!', w * .655, h * .54);
-    const fx = w * .375, fw = w * .25;                        // 인공기
+  const sign = canvasTexture((x, w, h) => {                  // 옥상 국기
+    const fx = 0, fw = w;
     x.fillStyle = '#024fa2'; x.fillRect(fx, 0, fw, h);
     x.fillStyle = '#fff'; x.fillRect(fx, h / 6, fw, h * 2 / 3);
     x.fillStyle = '#ed1c27'; x.fillRect(fx, h * 5 / 24, fw, h * 7 / 12);
@@ -1712,11 +1707,11 @@ function nkCabinet() { // 평양 내각종합청사: 회색 석재, 긴 열주, 
       x.lineTo(fx + fw / 3 + Math.cos(a) * fw * .086 * tip, h * .5 + Math.sin(a) * h * .172 * tip);
     }
     x.closePath(); x.fill();
-  }, 2048, 256, 1, 1);
-  const board = new THREE.Mesh(new THREE.BoxGeometry(6.6, .82, .12),
+  }, 512, 256, 1, 1);
+  const board = new THREE.Mesh(new THREE.BoxGeometry(1.65, .82, .12),
     [mat(trim), mat(trim), mat(trim), mat(trim),
      new THREE.MeshStandardMaterial({ map: sign, roughness: .8 }), mat(trim)]);
-  board.name = '북한 국기와 구호판';
+  board.name = '북한 국기';
   board.position.set(0, 4.0, .55); group.add(board);
   // Keep the model's baseline size independent of the outer UFO animation scale.
   group.scale.setScalar(.6);
