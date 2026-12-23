@@ -97,7 +97,7 @@ const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
 
 지도와 인물 조직도의 **최신 정보 확인** 버튼은 공개 의원 명부와 주요 인사 소식의 즉시 대조를 요청합니다. 방문자 전체를 기준으로 3시간에 한 번 실행하며, 마지막 확인 시각과 공개 자료에서 확인된 마지막 변경 시각을 표시합니다. 의원 명부의 차이는 기록만 하고, 매체 두 곳 이상이 보도한 확정 인사는 공개 자료에 자동으로 반영합니다.
 
-확인 서버 코드는 `workers/update-check/`에 있습니다. 로컬에서 사이트와 함께 확인하려면 별도 터미널에서 `npx wrangler@4.173.1 dev --config workers/update-check/wrangler.jsonc --port 8787 --var ATLAS_ALLOW_LOCAL:1`을 실행합니다.
+확인 서버 코드는 `workers/update-check/`에 있습니다. 이 서버는 매시 17분에 인사 변동 확인도 실행하며, 마지막 결과는 `/status` 응답의 `hourly`에 남습니다. 로컬에서 사이트와 함께 확인하려면 별도 터미널에서 `npx wrangler@4.173.1 dev --config workers/update-check/wrangler.jsonc --port 8787 --var ATLAS_ALLOW_LOCAL:1`을 실행합니다.
 
 [GitHub Actions](https://github.com/greenneeg-sketch/public-office-atlas/actions/workflows/assembly-observations.yml)가 3시간마다 이글아이 공개 API와 모두의정치 국회 명단을 대조하도록 예약합니다. 두 명단의 자료 기준일, 인원수, 이름, 정당과 선거구를 확인합니다. 통합 전후 지역명만 달라진 광주·전남 선거구는 같은 표기로 비교하며 양쪽 원문 표기를 기록합니다.
 

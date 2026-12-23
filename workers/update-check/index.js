@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { hourlyCheck } from './hourly.js';
 import { holdersFromCatalog, diffHolders, pickRun, runPhase } from './scan-logic.js';
 import { initializeVisits, readVisits, recordVisit } from './visitor-counts.js';
 
@@ -13,6 +14,7 @@ const MAX_RUN_MS = 30 * 60 * 1000;
 const PUBLIC_ORIGIN = 'https://greenneeg-sketch.github.io';
 const LOCAL_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/;
 const STORAGE_KEY = 'scan-state';
+const HOURLY_KEY = 'hourly-check';
 
 async function github(env, path, init = {}) {
   return fetch(`https://api.github.com${path}`, {
@@ -62,7 +64,15 @@ export class UpdateCheck extends DurableObject {
     const { before, ...state } = this.read();
     const phase = (state.phase === 'queued' || state.phase === 'running')
       && now - state.startedAt > MAX_RUN_MS ? 'failed' : state.phase;
-    return { ...state, phase, now };
+    return { ...state, phase, now, hourly: this.ctx.storage.kv.get(HOURLY_KEY) ?? null };
+  }
+
+  async hourly() {
+    const outcome = this.env.GITHUB_TOKEN
+      ? await hourlyCheck((path, init) => github(this.env, path, init), REPO)
+      : { at: Date.now(), result: 'token_missing' };
+    this.ctx.storage.kv.put(HOURLY_KEY, outcome);
+    return outcome;
   }
 
   async start() {
@@ -135,6 +145,12 @@ export class UpdateCheck extends DurableObject {
 }
 
 export default {
+  async scheduled(controller, env) {
+    const { result } = await env.UPDATE_CHECK.getByName('public-office-atlas').hourly();
+    console.log('Hourly check', result);
+    if (!['started', 'recent_run'].includes(result)) throw new Error(`Hourly check failed: ${result}`);
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');

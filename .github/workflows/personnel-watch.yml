@@ -1,9 +1,15 @@
 name: 인사 변동 확인
 on:
   schedule:
-    # GitHub은 예약을 자주 건너뛴다. 3시간 안에 한 번은 돌도록 매시간 예약한다.
-    - cron: '53 * * * *'
+    # 매시간 실행은 Cloudflare(workers/update-check/hourly.js)가 맡는다. 이 예약은 그쪽이 멈췄을 때의 예비다.
+    - cron: '53 */3 * * *'
   workflow_dispatch:
+    inputs:
+      scan:
+        description: '확인 범위'
+        type: choice
+        options: [full, regular]
+        default: full
 
 permissions:
   contents: write
@@ -28,6 +34,7 @@ jobs:
       - name: Apply confirmed appointments
         env:
           PERSONNEL_RESULT: ${{ runner.temp }}/personnel-result.json
+          SCAN: ${{ inputs.scan }}
         run: scripts/publish-appointments.sh
       - name: Check personnel news
         if: ${{ !cancelled() }}

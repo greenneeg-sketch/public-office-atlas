@@ -7,8 +7,8 @@ import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectP
 import { createSearch, FULL_QUERIES, incomplete, REGULAR_QUERIES } from './personnel-search.js';
 
 const dryRun = process.argv.includes('--dry-run');
-// '최신 정보 확인' 버튼(workflow_dispatch)으로 실행되면 질의를 넓히고 기간을 7일로 늘린다.
-const fullScan = process.argv.includes('--full') || process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+// '최신 정보 확인' 버튼(workflow_dispatch)으로 실행되면 질의를 넓히고 기간을 7일로 늘린다. 매시간 실행은 SCAN=regular로 구분한다.
+const fullScan = process.argv.includes('--full') || (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.SCAN !== 'regular');
 const { search, searchAll, stats } = createSearch({ days: fullScan ? 7 : 3 });
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
 let watchlist = JSON.parse(await readFile('data/appointment-watchlist.json', 'utf8'));
