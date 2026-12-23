@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { insideOutline } from './waterways.js';
 
 // 사람과 취재차량이 다닐 수 있는 땅. 섬에 놓인 모형을 그대로 훑어 바닥 높이와 막힌 자리를 만든다.
 // 그래서 건물·나무·가로등을 옮기거나 더해도 따로 고칠 것이 없다.
@@ -9,31 +10,11 @@ const index = (x, z) => {
   return column < 0 || row < 0 || column >= size || row >= size ? -1 : row * size + column;
 };
 
-export function insideOutline(outline, x, z) {
-  let inside = false;
-  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
-    const a = outline[i], b = outline[j];
-    if ((a.y > z) !== (b.y > z) && x < (b.x - a.x) * (z - a.y) / (b.y - a.y) + a.x) inside = !inside;
-  }
-  return inside;
-}
-
-// classify(mesh): 'skip' 움직이거나 상관없는 것 · 'land' 산과 둔덕 · 'water' 연못 · 'building' 건물 · 'prop' 나머지
-export function createStreetGround({ stage, outline, riverBanks, bridges, decks, classify }) {
-  const floor = new Float32Array(size * size), solid = new Uint8Array(size * size);
-  const wet = new Uint8Array(size * size), top = new Float32Array(size * size);
+// 섬에 놓인 보이는 모형의 삼각형을 섬 좌표로 하나씩 돌려준다. 꼭짓점은 a, b, c에 담긴다.
+export function createStageScan(stage, classify) {
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
   const place = new THREE.Matrix4(), toStage = new THREE.Matrix4(), copy = new THREE.Matrix4();
   const bounds = new THREE.Box3();
-
-  const bridgeAt = (x, z) => bridges.find(bridge => Math.abs(x - bridge.x) <= bridge.width / 2 + .04
-    && z >= bridge.northLanding.y && z <= bridge.southLanding.y);
-  const deckAt = (x, z) => decks.find(deck => {
-    const dx = x - deck.x, dz = z - deck.z, cos = Math.cos(deck.angle), sin = Math.sin(deck.angle);
-    const across = dx * cos - dz * sin, along = dx * sin + dz * cos;
-    return deck.parts.some(part => Math.abs(across) <= part.halfWidth && along >= part.from && along <= part.to);
-  });
-
   function eachTriangle(kinds, highest, visit) {
     stage.updateWorldMatrix(true, true);
     toStage.copy(stage.matrixWorld).invert();
@@ -59,6 +40,22 @@ export function createStreetGround({ stage, outline, riverBanks, bridges, decks,
       }
     });
   }
+  return { a, b, c, eachTriangle };
+}
+
+// classify(mesh): 'skip' 움직이거나 상관없는 것 · 'land' 산과 둔덕 · 'water' 연못 · 'building' 건물 · 'prop' 나머지
+export function createStreetGround({ stage, outline, riverBanks, bridges, decks, classify }) {
+  const floor = new Float32Array(size * size), solid = new Uint8Array(size * size);
+  const wet = new Uint8Array(size * size), top = new Float32Array(size * size);
+  const { a, b, c, eachTriangle } = createStageScan(stage, classify);
+
+  const bridgeAt = (x, z) => bridges.find(bridge => Math.abs(x - bridge.x) <= bridge.width / 2 + .04
+    && z >= bridge.northLanding.y && z <= bridge.southLanding.y);
+  const deckAt = (x, z) => decks.find(deck => {
+    const dx = x - deck.x, dz = z - deck.z, cos = Math.cos(deck.angle), sin = Math.sin(deck.angle);
+    const across = dx * cos - dz * sin, along = dx * sin + dz * cos;
+    return deck.parts.some(part => Math.abs(across) <= part.halfWidth && along >= part.from && along <= part.to);
+  });
 
   // 위에서 내려다본 삼각형 안의 칸마다 높이를 구한다.
   function fill(paint) {

@@ -1,11 +1,18 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=order';
+import { boatSpeed } from './boat-motion.js';
+import { createBoatSpray } from './boat-spray.js';
 
 const { euclideanModulo, lerp, smoothstep } = THREE.MathUtils;
 
 export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pier) {
-  const boat = new THREE.Group();
-  boat.name = 'hangang-cruise-boat';
+  const craft = new THREE.Group(), boat = new THREE.Group();
+  craft.name = 'hangang-cruise-boat';
+  craft.add(boat);
+  // 작은 배라 누르는 영역은 넉넉하게 잡는다.
+  const touch = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1, 2.6), new THREE.MeshBasicMaterial({ visible: false }));
+  touch.position.y = .3;
+  craft.add(touch);
   const hullPaint = new THREE.MeshStandardMaterial({ color: 0x246a79, roughness: .55 });
   const deckPaint = new THREE.MeshStandardMaterial({ color: 0xfff1d5, roughness: .7 });
   const trimPaint = new THREE.MeshStandardMaterial({ color: 0xbd563c, roughness: .7 });
@@ -35,7 +42,8 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
     part(.542, .114, .018, deckPaint, 0, .15, z);
   }
   part(.137, .046, .20, trimPaint, 0, .110, -.67);
-  voyage.add(boat);
+  voyage.add(craft);
+  const spray = createBoatSpray(voyage, craft);
   loadFigure('cruise.glb').then(joints => {
     boat.clear();
     // 밤에 켜지는 선실 불빛은 창문 재질이 이어받는다.
@@ -75,8 +83,9 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
   const cruisingAt = launchAt + departureTime;
   const lapTime = cruisingAt + (length - approachLength - departureLength) / cruiseSpeed;
   const approachStart = berthDistance - approachLength;
+  let delay = 1.9;
   function flightSample(time) {
-    const phase = euclideanModulo(time - 1.9, lapTime);
+    const phase = euclideanModulo(time - delay, lapTime);
     if (phase < approachTime) {
       const fraction = phase / approachTime;
       return { distance: approachStart + approachLength * (2 * fraction - fraction ** 2),
@@ -147,25 +156,80 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
     return lerp(seaLevel, Math.max(seaLevel, riverHeight(x)) + lift * mouth, channel);
   }
 
-  return function updateCruise(time, nightPower, steady, islandLift) {
-    const { distance, speed, docked } = steady
-      ? { distance: berthDistance, speed: 0, docked: true } : flightSample(time);
-    const t = at(distance);
-    route.getPointAt(t, position);
-    route.getTangentAt(t, forward);
+  // 직접 모는 동안의 배와 지나온 자리, 조종을 마치고 항로로 돌아가는 움직임
+  let helm = null, rejoin = null, lastTime = null;
+  const track = [];
+  const turnBetween = (from, to) => euclideanModulo(to - from + Math.PI, Math.PI * 2) - Math.PI;
+  function trackAt(time) {
+    for (let i = track.length - 1; i > 0; i--) {
+      const before = track[i - 1], after = track[i];
+      if (before.time > time) continue;
+      const part = Math.min(1, (time - before.time) / (after.time - before.time || 1));
+      return { x: lerp(before.x, after.x, part), z: lerp(before.z, after.z, part),
+        yaw: before.yaw + turnBetween(before.yaw, after.yaw) * part, speed: lerp(before.speed, after.speed, part) };
+    }
+    return track[0];
+  }
+  // 항로에서 지금 배와 가장 가까운 곳에 닿는 시각을 찾는다.
+  function nearestPhase(x, z) {
+    let best = 0, gap = Infinity;
+    for (let phase = 0; phase < lapTime; phase += .1) {
+      route.getPointAt(at(flightSample(phase + delay).distance), position);
+      const distance = Math.hypot(position.x - x, position.z - z);
+      if (distance < gap) { gap = distance; best = phase; }
+    }
+    return { phase: best, gap };
+  }
+
+  function updateCruise(time, nightPower, steady, islandLift) {
+    const dt = THREE.MathUtils.clamp(time - (lastTime ?? time), 0, .05);
+    lastTime = time;
+    const { distance, speed, docked } = helm ? { distance: 0, speed: helm.speed, docked: false }
+      : steady ? { distance: berthDistance, speed: 0, docked: true } : flightSample(time);
+    let yaw;
+    if (helm) {
+      position.set(helm.x, 0, helm.z);
+      yaw = helm.yaw;
+    } else {
+      const t = at(distance);
+      route.getPointAt(t, position);
+      route.getTangentAt(t, forward);
+      yaw = Math.atan2(forward.x, forward.z);
+      if (rejoin) {
+        const left = 1 - smoothstep(time - rejoin.time, 0, 3);
+        position.x += (rejoin.x - rejoin.toX) * left;
+        position.z += (rejoin.z - rejoin.toZ) * left;
+        yaw += turnBetween(rejoin.toYaw, rejoin.yaw) * left;
+        if (left <= 0) rejoin = null;
+      }
+    }
     const water = waterHeight(position.x, position.z, islandLift);
-    const moving = speed / cruiseSpeed;
-    const bob = docked ? .005 : .008;
-    boat.position.set(position.x, water + (steady ? 0 : Math.sin(time * 2.4) * bob), position.z);
-    boat.rotation.y = Math.atan2(forward.x, forward.z);
+    const moving = Math.min(1, Math.abs(speed) / cruiseSpeed);
+    const bob = docked ? .005 : helm ? .008 + .010 * helm.boosting : .008;
+    craft.position.set(position.x, water + (steady ? 0 : Math.sin(time * 2.4) * bob), position.z);
+    craft.rotation.y = yaw;
     boat.rotation.z = steady ? 0 : Math.sin(time * 2) * (.008 + .014 * moving);
+    boat.rotation.x = 0;
+    boat.position.y = 0;
+    if (helm) {
+      // 돌 때 안쪽으로 기울고, 부스터를 켜면 뱃머리가 들린다.
+      const pace = helm.speed / boatSpeed.top;
+      boat.rotation.z += helm.rudder * Math.min(1.2, Math.abs(pace)) * .15;
+      boat.rotation.x = -.012 * pace - .085 * helm.boosting * Math.min(1, pace) + .05 * helm.bumped;
+      if (!steady) boat.rotation.x += Math.sin(time * 9) * .012 * helm.boosting;
+      boat.position.y = .035 * helm.boosting;
+      if (dt > 0) track.push({ x: helm.x, z: helm.z, yaw, speed: helm.speed, time });
+      while (track.length > 2 && track[1].time < time - 2.4) track.shift();
+    }
+    spray.update(dt, time, helm, helm ? age => trackAt(time - age) : null,
+      (x, z) => waterHeight(x, z, islandLift), steady, nightPower);
 
     cabinPaint.emissiveIntensity = nightPower * 1.12;
     reflection.visible = nightPower > .01;
     if (reflection.visible) {
       const waterOffset = docked ? .32 : 0;
       reflection.position.set(position.x + faceZ * waterOffset, water + .019, position.z + faceX * waterOffset);
-      reflection.rotation.z = -boat.rotation.y;
+      reflection.rotation.z = -yaw;
       reflection.material.opacity = nightPower * (steady ? .43 : .40 + Math.sin(time * 6) * .046);
     }
     for (const { glow, phase } of lampReflections) {
@@ -174,8 +238,8 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
       glow.scale.x = steady ? 1 : 1 + Math.sin(time * 3.2 + phase) * .12;
     }
 
-    wake.visible = !steady;
-    if (steady) return;
+    wake.visible = !steady && !helm && !rejoin;
+    if (!wake.visible) return;
     let vertex = 0;
     for (const side of [-1, 1]) {
       for (let line = 0; line < wakeSegments; line++) {
@@ -202,5 +266,28 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
       }
     }
     wakeGeometry.attributes.position.needsUpdate = wakeGeometry.attributes.color.needsUpdate = true;
-  };
+  }
+  return Object.assign(updateCruise, {
+    craft, touch, waterHeight,
+    place: steady => ({ x: craft.position.x, z: craft.position.z, yaw: craft.rotation.y,
+      speed: steady ? 0 : flightSample(lastTime).speed }),
+    // 이 배를 직접 몬다. body는 boat-motion.js의 배이고 바뀐 자리를 매 프레임 따라간다.
+    hold(body) {
+      helm = body;
+      rejoin = null;
+      track.length = 0;
+    },
+    // 항로에서 가장 가까운 곳으로 돌려보낸다. 멀리 나갔으면 바로 옮긴다.
+    release(time) {
+      const { x, z, yaw } = helm;
+      helm = null;
+      const { phase, gap } = nearestPhase(x, z);
+      delay = time - phase;
+      if (gap > 4) return;
+      const t = at(flightSample(time).distance);
+      route.getPointAt(t, position);
+      route.getTangentAt(t, forward);
+      rejoin = { x, z, yaw, time, toX: position.x, toZ: position.z, toYaw: Math.atan2(forward.x, forward.z) };
+    }
+  });
 }
