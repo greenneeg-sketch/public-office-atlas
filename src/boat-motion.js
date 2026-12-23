@@ -1,4 +1,4 @@
-// 유람선 항해 계산. 화면과 떼어 두어 따로 시험한다.
+// 거북선 항해 계산. 화면과 떼어 두어 따로 시험한다.
 // water는 { blocked(x, z) }이고 방향 yaw는 0일 때 +z를 본다.
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const damp = (from, to, rate, dt) => to + (from - to) * Math.exp(-rate * dt);

@@ -313,6 +313,7 @@
     <button type="button" id="character-rise" hidden>상승<kbd>E</kbd></button>
     <button type="button" id="character-jump"><span>점프</span><kbd hidden>Q</kbd></button>
     <button type="button" id="character-action"><span>브레스</span><kbd>F</kbd></button>
+    <button type="button" id="ship-fire" hidden>용머리 불<kbd>E</kbd></button>
     <button type="button" id="drone-shape" hidden></button>
     <button type="button" id="character-stop">조종 종료</button>
   </div>
@@ -347,8 +348,10 @@ import { createMapDrone } from './src/map-drone.js?v=order';
 import { createPressRotation } from './src/press-crew.js?v=street';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=boat';
 import { createStreetPlay } from './src/street-play.js?v=street';
-import { createRiverCruise } from './src/river-cruise.js?v=boat';
+import { createRiverCruise } from './src/river-cruise.js?v=turtleship';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
+import { createBattle } from './src/sea-battle.js';
+import { createShipBattle } from './src/ship-battle.js';
 import { createWaterways } from './src/waterways.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=order';
 import { createIslandTurtle } from './src/island-turtle.js?v=order';
@@ -2159,7 +2162,7 @@ const cruisePier = {
   anchor: deckAnchor, angle: overlook.rotation.y, edgeZ: 7.28,
   lamps: [new THREE.Vector2(-2.0, 6.87), new THREE.Vector2(2.0, 6.87)]
 };
-const pierSign = signBoard('유람선 선착장', .95, '#253b43', '#f6edcf', .78);
+const pierSign = signBoard('거북선 나루', .95, '#253b43', '#f6edcf', .78);
 pierSign.position.set(-1.41, .39, 5.90);
 pierSign.material[5] = pierSign.material[4];
 pierSign.rotation.y = Math.PI;
@@ -3478,17 +3481,21 @@ function changeCharacterAltitude(amount) {
 function showAltitudeControls() {
   const shown = canChangeAltitude();
   characterRiseButton.hidden = !shown;
-  characterJumpButton.hidden = !shown && characterView.kind !== 'kaiju';
-  characterJumpButton.querySelector('kbd').hidden = !shown;
-  characterJumpLabel.textContent = shown ? '하강' : '점프';
+  const onShip = characterView.kind === 'boat', jumpKey = characterJumpButton.querySelector('kbd');
+  characterJumpButton.hidden = !shown && !onShip && characterView.kind !== 'kaiju';
+  jumpKey.hidden = !shown && !onShip;
+  jumpKey.textContent = onShip ? 'Space' : 'Q';
+  characterJumpLabel.textContent = shown ? '하강' : onShip ? '대포' : '점프';
+  shipFireButton.hidden = !onShip;
 }
 const characterJumpButton = document.querySelector('#character-jump');
 const characterActionLabel = characterActionButton.querySelector('span');
 const characterJumpLabel = characterJumpButton.querySelector('span');
 const droneShapeButton = document.querySelector('#drone-shape');
+const shipFireButton = document.querySelector('#ship-fire');
 const characterStopButton = document.querySelector('#character-stop');
 const characterRiseButton = document.querySelector('#character-rise');
-const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론', street: '기자', boat: '유람선' };
+const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론', street: '기자', boat: '거북선' };
 function beginCharacterControl(kind) {
   if (characterView || panel.classList.contains('open') || updateDialog?.open) return false;
   Object.assign(characterOrbit, { yaw: 0, pitch: 0, at: null, dt: 0, height: null });
@@ -3505,6 +3512,7 @@ function beginCharacterControl(kind) {
   characterActionButton.removeAttribute('aria-pressed');
   characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀', turtle: '원래 자리로', drone: '지도 시점으로' }[kind] ?? '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
+  characterJumpButton.removeAttribute('aria-disabled');
   characterActionButton.disabled = kind === 'drone' && dronePhotoBusy;
   document.body.classList.add('character-controlling');
   renderer.domElement.focus({ preventScroll: true });
@@ -3566,7 +3574,9 @@ function characterAction(action) {
     if (action === 'jump') streetJump = true;
     else if (action === 'primary') useVan();
   } else if (characterView.kind === 'boat') {
-    if (action === 'primary') boatBurstUntil = time + 2;   // 누르고 있을 수 없는 입력은 2초 동안 켠다
+    if (action === 'jump') battle.fire(boat);
+    else if (action === 'fire') battle.breathe();
+    else if (action === 'primary') boatBurstUntil = time + 2;   // 누르고 있을 수 없는 입력은 2초 동안 켠다
   } else if (characterView.kind === 'robot') {
     if (action !== 'primary') return changeCharacterAltitude(action === 'rise' ? 1.6 : -1.6);
     robotEvent.boosting = !robotEvent.boosting;
@@ -3595,6 +3605,7 @@ for (const [button, run, lift] of [
   [characterRiseButton, () => characterAction('rise'), 'rise'],
   [characterJumpButton, () => characterAction('jump'), 'descend'],
   [characterActionButton, () => characterAction('primary')],
+  [shipFireButton, () => characterAction('fire')],
   [droneShapeButton, switchPhotoShape],
   [characterStopButton, () => stopCharacter(clock.getElapsedTime())]
 ]) {
@@ -3642,15 +3653,19 @@ addEventListener('keydown', event => {
     characterKeyboard.set(event.code, event.code === 'KeyE' ? 'rise' : 'descend');
     return;
   }
-  if (characterView.kind === 'boat' && (event.key === 'Shift' || event.code === 'KeyF'
-      || (event.code === 'Space' && !event.target.closest?.('button')))) {
+  if (characterView.kind === 'boat' && (event.key === 'Shift' || event.code === 'KeyF')) {
     event.preventDefault();
     characterKeyboard.set(event.code, 'boost');
     return;
   }
+  if (characterView.kind === 'boat' && event.code === 'KeyE') {
+    event.preventDefault();
+    characterAction('fire');      // 누르고 있으면 되풀이된다
+    return;
+  }
   if (event.code === 'KeyF' || (event.code === 'Space' && !event.target.closest?.('button'))) {
     event.preventDefault();
-    if (!event.repeat) characterAction(event.code === 'KeyF' || characterView.kind === 'robot' ? 'primary' : 'jump');
+    if (!event.repeat || characterView.kind === 'boat') characterAction(event.code === 'KeyF' || characterView.kind === 'robot' ? 'primary' : 'jump');
     return;
   }
   if (event.key === 'Shift' && characterView.kind === 'street') {
@@ -4353,7 +4368,7 @@ const dronePhotoStatus = document.querySelector('#drone-photo-status');
 const islandBearing = new THREE.Vector3(), droneForward = new THREE.Vector3();
 let displayedBearing, dronePhotoPending = false, dronePhotoBusy = false, dronePhotoMessageTimer;
 
-// 섬에서 멀어지면 섬이 있는 쪽을 화살표로 알려 준다. view는 드론이나 유람선을 따라가는 카메라다.
+// 섬에서 멀어지면 섬이 있는 쪽을 화살표로 알려 준다. view는 드론이나 거북선을 따라가는 카메라다.
 function updateIslandBearing(view) {
   if (!view) {
     droneBearing.hidden = true;
@@ -4665,7 +4680,7 @@ function updateStreet(time, panelOpen) {
   const message = streetMessage(time);
   if (streetTip.textContent !== message) streetTip.textContent = message;
 }
-// 유람선을 눌러 한강과 바다를 몬다. 바다는 끝이 없다.
+// 거북선을 눌러 한강과 바다를 몬다. 바다는 끝이 없고, 먼바다에서는 적선이 나온다.
 const waterways = createWaterways({
   shore: shoreline.map(point => point.clone().multiplyScalar(1.05)), riverBanks, waterHeight: updateCruise.waterHeight,
   // 해안 모래는 강어귀에서 그리지 않는 부분이 있어 윤곽선으로 따로 막는다.
@@ -4674,6 +4689,8 @@ const waterways = createWaterways({
 const boatGauge = document.querySelector('#boat-gauge');
 const boatGaugeText = boatGauge.querySelector('b');
 let boat = null, boatBurstUntil = 0, boatDistance = 5, boatStart = 0;
+let battle = null, shipNews = '', shipNewsUntil = 0;
+const shipBattle = createShipBattle(islandVoyage, (x, z) => updateCruise.waterHeight(x, z, 0));
 function startBoatControl() {
   if (!beginCharacterControl('boat')) return;
   const time = clock.getElapsedTime();
@@ -4683,6 +4700,9 @@ function startBoatControl() {
   const { x, z, yaw, speed } = updateCruise.place(reducedMotion.matches);
   boat = createBoat(x, z, yaw, speed);
   updateCruise.hold(boat);
+  battle = createBattle();
+  shipBattle.prepare();
+  shipNewsUntil = 0;
   characterOrbit.yaw = yaw + Math.PI;
   Object.assign(controls, { minDistance: .2, minPolarAngle: .05, maxPolarAngle: Math.PI * .6 });
   document.body.classList.add('boat-playing');
@@ -4692,7 +4712,8 @@ function startBoatControl() {
 }
 function endBoatControl(time) {
   updateCruise.release(time);
-  boat = null;
+  shipBattle.clear();
+  boat = battle = null;
   document.body.classList.remove('boat-playing');
   Object.assign(controls, { minDistance: 5, minPolarAngle: Math.PI * .08, maxPolarAngle: Math.PI * .46 });
   boatGauge.hidden = true;
@@ -4703,6 +4724,17 @@ function endBoatControl(time) {
 function steerBoat(time) {
   sail(boat, waterways, { throttle: steering.throttle, turn: steering.strafe,
     boost: steering.boost || time < boatBurstUntil }, characterOrbit.dt);
+}
+function fightAtSea(time) {
+  const { dt } = characterOrbit, events = battle.update(dt, boat, waterways);
+  boat.fighting = battle.left > 0;
+  shipBattle.update(dt, time, battle, events, updateCruise.craft, updateCruise.muzzle, boat,
+    lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches);
+  for (const { type, count, wave } of events) {
+    const news = { wave: `적선 ${count}척이 나타났다! 옆구리를 보이고 대포를 쏘세요`,
+      won: `승리! ${wave}번째 해전에서 적선을 모두 물리쳤습니다`, escaped: '적선을 따돌렸습니다' }[type];
+    if (news) { shipNews = news; shipNewsUntil = time + 6; }
+  }
 }
 function followBoat(time) {
   fly = null;
@@ -4715,15 +4747,17 @@ function followBoat(time) {
   boatDistance = THREE.MathUtils.damp(boatDistance, wanted, 2.5, dt);
   controls.target.set(boat.x, updateCruise.waterHeight(boat.x, boat.z, 0) + .55, boat.z).add(islandVoyage.position);
   chaseCamera(boat.x, boat.z, polar, boatDistance, dt);
-  const text = `${Math.round(Math.abs(boat.speed) * 4)}노트${boat.boosting > .3 ? ' · 부스터' : ''}`;
+  const text = `${Math.round(Math.abs(boat.speed) * 4)}노트${boat.boosting > .3 ? ' · 부스터' : ''}${battle.left ? ` · 적선 ${battle.left}척` : battle.sunk ? ` · 격침 ${battle.sunk}척` : ''}`;
   if (boatGaugeText.textContent !== text) {
     boatGaugeText.textContent = text;
     boatGauge.style.setProperty('--pace', Math.min(1, Math.abs(boat.speed) / boatSpeed.boost).toFixed(3));
   }
   boatGauge.classList.toggle('boosting', boat.boosting > .3);
-  const message = time - boatStart > 9 ? ''
-    : coarsePointer ? '왼쪽 스틱으로 운전 · 부스터 단추를 누르고 있으면 더 빨라집니다'
-    : 'W 가속 · S 후진 · A D 방향 · Shift를 누르고 있으면 부스터';
+  const message = time < shipNewsUntil ? shipNews : time - boatStart > 12 ? ''
+    : coarsePointer ? '왼쪽 스틱으로 운전 · 먼바다로 나가면 적선이 나타납니다'
+    : 'WASD 운전 · Shift 부스터 · Space 대포 · E 용머리 불 · 먼바다로 나가면 적선이 나타납니다';
+  const loading = battle.loading > .05 ? 'true' : 'false';
+  if (characterJumpButton.getAttribute('aria-disabled') !== loading) characterJumpButton.setAttribute('aria-disabled', loading);
   if (streetTip.textContent !== message) streetTip.textContent = message;
 }
 const updateMapEnvironment = createMapEnvironment({
@@ -4782,7 +4816,7 @@ const clock = new THREE.Clock();
   updateCruise(t, lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches, islandStage.position.y);
   updatePressCrew(t, !panelOpen && !document.hidden, reducedMotion.matches);
   if (onStreet) updateStreet(t, panelOpen);
-  if (onBoat) followBoat(t);
+  if (onBoat) { fightAtSea(t); followBoat(t); }
   const cameraPullback = islandTurtle.operating ? (camera.aspect < .75 ? .53 : .44)
     : (camera.aspect < .75 ? .45 : .40);
   const turtleZoom = 1 - islandTurtle.framing * cameraPullback;
@@ -4825,7 +4859,7 @@ const clock = new THREE.Clock();
     : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · '
     : canControlUfo() ? 'UFO를 누르면 조종할 수 있어요 · '
     : islandTurtle.canControl() ? '거북이 머리를 누르면 조종할 수 있어요 · '
-    : '기자·취재차량·유람선을 누르면 직접 움직일 수 있어요 · ';
+    : '기자·취재차량·거북선을 누르면 직접 움직일 수 있어요 · ';
   if (characterPrompt.textContent !== prompt) {
     characterPrompt.textContent = prompt;
     characterPrompt.hidden = !prompt;

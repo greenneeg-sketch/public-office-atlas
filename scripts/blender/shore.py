@@ -1,9 +1,9 @@
-"""섬 해안(모래사장·갯바위·층진 절벽), 산책로 바위, 남쪽 전망 데크와 유람선 선착장.
+"""섬 해안(모래사장·갯바위·층진 절벽), 산책로 바위, 남쪽 전망 데크와 거북선 나루.
 
 실행: Blender --background --python scripts/blender/shore.py
 해안은 섬 좌표이고 src/map-island.js의 해안선을 따른다. 한강 하구는 지도 코드가 잘라 낸다.
 선착장은 index.html의 overlook 그룹 좌표다(z가 바다 쪽). 배를 대는 끝은 z 7.545, 데크 윗면은 y .176이고
-난간 높이와 등 자리는 index.html의 cruisePier와 같다. '유람선 선착장' 간판은 지도 코드가 단다.
+난간 높이와 등 자리는 index.html의 cruisePier와 같다. '거북선 나루' 간판은 지도 코드가 단다.
 """
 import math
 import os
@@ -148,7 +148,7 @@ def along(a):
     return math.atan2(-(z1 - z0), x1 - x0)
 
 
-estuary = lambda x, z: abs(x) > 21 and abs(z - (.73 if x > 0 else 1.13)) < 3.9              # 유람선이 드나드는 하구
+estuary = lambda x, z: abs(x) > 21 and abs(z - (.73 if x > 0 else 1.13)) < 3.9              # 거북선이 드나드는 하구
 seed = 0
 # 절벽 윗줄, 가운데 줄, 물가의 낮은 바위, 바다에 흩어진 바위
 for k0, gap, wide, top0, top1, chance in ((1.012, .66, 1.12, .10, .42, 1), (1.032, .62, .98, -.14, .16, 1), (1.050, .72, .72, -.32, -.12, .85), (1.072, 1.5, .50, -.36, -.18, .55)):

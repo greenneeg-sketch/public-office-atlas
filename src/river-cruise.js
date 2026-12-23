@@ -7,17 +7,17 @@ const { euclideanModulo, lerp, smoothstep } = THREE.MathUtils;
 
 export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pier) {
   const craft = new THREE.Group(), boat = new THREE.Group();
-  craft.name = 'hangang-cruise-boat';
+  craft.name = 'turtle-ship';
   craft.add(boat);
   // 작은 배라 누르는 영역은 넉넉하게 잡는다.
   const touch = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1, 2.6), new THREE.MeshBasicMaterial({ visible: false }));
   touch.position.y = .3;
   craft.add(touch);
-  const hullPaint = new THREE.MeshStandardMaterial({ color: 0x246a79, roughness: .55 });
-  const deckPaint = new THREE.MeshStandardMaterial({ color: 0xfff1d5, roughness: .7 });
+  const hullPaint = new THREE.MeshStandardMaterial({ color: 0x7a4d2c, roughness: .75 });
+  const deckPaint = new THREE.MeshStandardMaterial({ color: 0x3f5a55, roughness: .5 });
   const trimPaint = new THREE.MeshStandardMaterial({ color: 0xbd563c, roughness: .7 });
   const cabinPaint = new THREE.MeshStandardMaterial({
-    color: 0x31556b, emissive: 0xffc17a, emissiveIntensity: 0, roughness: .45
+    color: 0x241812, emissive: 0xff9d4a, emissiveIntensity: 0, roughness: .6
   });
   const hullShape = new THREE.Shape([
     [-.30, .83], [.30, .83], [.33, -.52], [.25, -.75], [0, -1.01], [-.25, -.75], [-.33, -.52]
@@ -44,11 +44,55 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
   part(.137, .046, .20, trimPaint, 0, .110, -.67);
   voyage.add(craft);
   const spray = createBoatSpray(voyage, craft);
-  loadFigure('cruise.glb').then(joints => {
+  // 돛대와 장군은 바다에서 서고 한강 다리 밑에서는 눕거나 안으로 들어간다. 노는 한 자루를 양옆에 나눠 놓는다.
+  const joints = {}, oars = [], oarCount = 16, oarPose = new THREE.Object3D();
+  oarPose.rotation.order = 'YZX';
+  loadFigure('turtleship.glb').then(parts => {
     boat.clear();
-    // 밤에 켜지는 선실 불빛은 창문 재질이 이어받는다.
-    for (const mesh of wearFigure(boat, joints.get('boat'), { glass: cabinPaint })) mesh.receiveShadow = true;
-  }).catch(error => console.warn('유람선 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
+    for (const [name, x, y, z] of [['boat', 0, 0, 0], ['mastA', 0, .222, .44], ['mastB', 0, .222, -.10],
+      ['sailA', 0, .222, .44], ['sailB', 0, .222, -.10], ['admiral', 0, .20, -.50]]) {
+      const joint = joints[name] = new THREE.Group();
+      joint.position.set(x, y, z);
+      // 밤에 켜지는 불빛은 포구멍 재질이 이어받는다.
+      for (const mesh of wearFigure(joint, parts.get(name), { glass: cabinPaint })) mesh.castShadow = mesh.receiveShadow = true;
+      boat.add(joint);
+    }
+    for (const { geometry, material } of parts.get('oar')) {
+      const row = new THREE.InstancedMesh(geometry, material, oarCount);
+      row.frustumCulled = false;
+      oars.push(row);
+      boat.add(row);
+    }
+    touch.position.y = .5;
+    touch.scale.y = 1.4;
+  }).catch(error => console.warn('거북선 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
+  let stroke = 0, rowing = 0, ready = 0;
+  function trim(raise, stand, dt, speed, wading, steady) {   // wading이면 노를 젓는다
+    if (!joints.boat) return;
+    const upright = smoothstep(raise, .15, .85), spread = smoothstep(raise, .55, 1);
+    for (const name of ['A', 'B']) {
+      joints['mast' + name].rotation.x = (1 - upright) * -Math.PI / 2;
+      const sail = joints['sail' + name];
+      sail.visible = spread > .02;
+      sail.scale.set(1, Math.max(.02, spread), 1);
+      sail.rotation.x = joints['mast' + name].rotation.x;
+    }
+    joints.admiral.position.y = .20 - .27 * (1 - stand);
+    joints.admiral.visible = stand > .05;
+    rowing = THREE.MathUtils.damp(rowing, wading ? 1 : 0, 3, dt);
+    if (steady) rowing = wading ? 1 : 0;
+    stroke += dt * (2.2 + Math.min(9, Math.abs(speed)) * .75) * Math.sign(speed || 1);
+    for (let i = 0; i < oarCount; i++) {
+      const side = i % 2 ? 1 : -1, beat = steady ? 0 : stroke - Math.floor(i / 2) * .16;
+      oarPose.position.set(side * .285, .052, -.60 + Math.floor(i / 2) * .158);
+      // 저을 때는 옆으로 벌리고, 쉴 때는 뱃전에 붙인다.
+      const swing = (1.34 - rowing * 1.34) + rowing * Math.cos(beat) * .42;
+      oarPose.rotation.set(0, side > 0 ? swing : Math.PI - swing, rowing * Math.sin(beat) * .16 + (1 - rowing) * .30);
+      oarPose.updateMatrix();
+      for (const row of oars) row.setMatrixAt(i, oarPose.matrix);
+    }
+    for (const row of oars) row.instanceMatrix.needsUpdate = true;
+  }
 
   const faceX = Math.cos(pier.angle), faceZ = Math.sin(pier.angle);
   const pierPoint = (x, z) => new THREE.Vector3(
@@ -156,6 +200,12 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
     return lerp(seaLevel, Math.max(seaLevel, riverHeight(x)) + lift * mouth, channel);
   }
 
+  // 1이면 돛대를 세우고 0이면 눕힌다. 다리가 있는 한강 안쪽에서만 눕힌다.
+  function mastRoom(x, z) {
+    if (Math.abs(x) >= 21 || Math.abs(z - riverCenter(x)) > 3.5) return 1;
+    return smoothstep(Math.abs(x), 14.5, 20.5);
+  }
+
   // 직접 모는 동안의 배와 지나온 자리, 조종을 마치고 항로로 돌아가는 움직임
   let helm = null, rejoin = null, lastTime = null;
   const track = [];
@@ -211,13 +261,19 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
     boat.rotation.z = steady ? 0 : Math.sin(time * 2) * (.008 + .014 * moving);
     boat.rotation.x = 0;
     boat.position.y = 0;
+    // 싸울 때도 돛대를 눕혀 앞을 틔운다.
+    ready = THREE.MathUtils.damp(ready, helm?.fighting ? 1 : 0, 2.6, dt);
+    const room = mastRoom(position.x, position.z), raise = room * (1 - ready);
+    trim(raise, smoothstep(room, .15, .85), dt, speed, room > .9 && Math.abs(speed) > .15 && !docked, steady);
     if (helm) {
       // 돌 때 안쪽으로 기울고, 부스터를 켜면 뱃머리가 들린다.
       const pace = helm.speed / boatSpeed.top;
       boat.rotation.z += helm.rudder * Math.min(1.2, Math.abs(pace)) * .15;
-      boat.rotation.x = -.012 * pace - .085 * helm.boosting * Math.min(1, pace) + .05 * helm.bumped;
-      if (!steady) boat.rotation.x += Math.sin(time * 9) * .012 * helm.boosting;
-      boat.position.y = .035 * helm.boosting;
+      // 다리 밑에서는 머리가 닿지 않게 덜 들린다.
+      const freely = .04 + .96 * room;
+      boat.rotation.x = (-.012 * pace - .085 * helm.boosting * Math.min(1, pace) + .05 * helm.bumped) * freely;
+      if (!steady) boat.rotation.x += Math.sin(time * 9) * .012 * helm.boosting * freely;
+      boat.position.y = .035 * helm.boosting * freely;
       if (dt > 0) track.push({ x: helm.x, z: helm.z, yaw, speed: helm.speed, time });
       while (track.length > 2 && track[1].time < time - 2.4) track.shift();
     }
@@ -268,7 +324,7 @@ export function createRiverCruise(voyage, riverCenter, riverHeight, seaLevel, pi
     wakeGeometry.attributes.position.needsUpdate = wakeGeometry.attributes.color.needsUpdate = true;
   }
   return Object.assign(updateCruise, {
-    craft, touch, waterHeight,
+    craft, touch, waterHeight, muzzle: new THREE.Vector3(0, .17, 1.16),
     place: steady => ({ x: craft.position.x, z: craft.position.z, yaw: craft.rotation.y,
       speed: steady ? 0 : flightSample(lastTime).speed }),
     // 이 배를 직접 몬다. body는 boat-motion.js의 배이고 바뀐 자리를 매 프레임 따라간다.
