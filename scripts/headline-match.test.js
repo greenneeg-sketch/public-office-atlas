@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { officeTargets, detectSuccessors, detectVacancies, detectActing, applyVacancy, applyActing } from '../src/extended-autoapply.js';
+import { officeTargets, detectSuccessors, detectVacancies, detectActing, applyVacancy, applyActing, applySuccessor } from '../src/extended-autoapply.js';
+import { applyAppointment } from '../src/appointment-autoapply.js';
 import { createSearch, incomplete } from './personnel-search.js';
 
 const live = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8'));
@@ -139,4 +140,33 @@ test('검색어를 바꾸지 않고 보내며, 실패를 변동 없음과 구분
   assert.deepEqual(await bad.searchAll(['차관 임명']), []);
   assert.equal(bad.stats.failures[0].reason, 'HTTP 429');
   assert.equal(incomplete(bad.stats), true);
+});
+
+test('승진한 사람의 전 직책을 비우고 같은 인물 기록을 쓴다', () => {
+  const eastern = live.offices.find(o => o.title === '서울동부지방공소청장').id;
+  const vice = officeId('법무부', '차관');
+  const run = title => {
+    const catalog = seated({ [eastern]: '홍길동', [vice]: '전차관' });
+    const [change] = detectSuccessors(two(title), officeTargets(catalog));
+    return { catalog, person: applySuccessor(catalog, change) };
+  };
+  const moved = run('이 대통령, 법무부 차관에 홍길동 서울동부지방공소청장 임명');
+  assert.equal(moved.person.id, `test-${eastern}`);
+  assert.equal(moved.catalog.offices.find(o => o.id === eastern).vacant, true);
+  assert.ok(moved.catalog.terms.every(t => t.officeId !== eastern || t.endsOn));
+  // 전 직책이 적혀 있지 않으면 이름이 같아도 다른 사람일 수 있어 그대로 둔다.
+  const other = run('이 대통령, 법무부 차관에 홍길동 임명');
+  assert.notEqual(other.person.id, `test-${eastern}`);
+  assert.ok(other.catalog.terms.some(t => t.officeId === eastern && !t.endsOn));
+});
+
+test('공석이던 장관이 후보 목록을 거쳐 임명되면 공석과 직무대행이 함께 끝난다', () => {
+  const catalog = structuredClone(c);
+  applyVacancy(catalog, detectVacancies(two('최교진 교육부 장관 면직안 재가'), officeTargets(catalog))[0]);
+  applyActing(catalog, detectActing(two('한차관 교육부 장관 직무대행, 회의 주재'), officeTargets(catalog))[0]);
+  const person = applyAppointment(catalog, { name: '홍길동', officeId: 'education-minister', keywords: ['교육부 장관'] },
+    { approvalOn: '2026-12-20', startsOn: null, articles: two('홍길동 교육부 장관 임명안 재가') });
+  assert.equal(catalog.offices.find(o => o.id === 'education-minister').vacant, undefined);
+  const open = catalog.terms.filter(t => t.officeId.startsWith('education-minister') && !t.endsOn);
+  assert.deepEqual(open.map(t => t.personId), [person.id]);
 });

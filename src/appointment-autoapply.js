@@ -76,6 +76,21 @@ export function photoIdentifies(page, entry) {
   return text.includes(entry.name) && entry.keywords.some(k => text.includes(k));
 }
 
+export function actingOfficeId(catalog, officeId) {
+  const base = catalog.offices.find(o => o.id === officeId);
+  return catalog.offices.find(o => base && o.organizationId === base.organizationId
+    && [`${base.title} 권한대행`, `${base.title} 직무대행`].includes(o.title))?.id ?? `${officeId}-acting`;
+}
+
+// 다른 직책으로 옮긴 사람의 전 직책을 비운다.
+export function leaveOffice(catalog, officeId, personId, endsOn, sourceId, asOf) {
+  const term = catalog.terms.find(t => t.officeId === officeId && t.personId === personId && !t.endsOn);
+  if (!term) return;
+  closeTerm(term, endsOn, sourceId);
+  const office = catalog.offices.find(o => o.id === officeId);
+  if (office) { office.vacant = true; office.asOf = asOf; }
+}
+
 export function applyAppointment(catalog, entry, confirmed, photo = null) {
   const observedOn = confirmed.startsOn ?? confirmed.approvalOn;
   const dayBefore = new Date(observedOn + 'T00:00:00Z');
@@ -90,11 +105,13 @@ export function applyAppointment(catalog, entry, confirmed, photo = null) {
       datedOn: confirmed.approvalOn
     });
   }
-  const person = resolvePerson(catalog, [entry.officeId], entry.name, observedOn);
+  const actingId = actingOfficeId(catalog, entry.officeId);
+  const person = resolvePerson(catalog, [entry.officeId, actingId, entry.previousOfficeId].filter(Boolean), entry.name, observedOn);
+  if (entry.previousOfficeId) leaveOffice(catalog, entry.previousOfficeId, person.id, endsOn, sourceId, observedOn);
   person.relatedSourceIds = [...new Set([...(person.relatedSourceIds ?? []), sourceId])];
   if (photo && !person.photo) person.photo = photo;
   for (const t of catalog.terms) {
-    if (t.officeId === entry.officeId && !t.endsOn && t.personId !== person.id) {
+    if (!t.endsOn && (t.officeId === actingId || (t.officeId === entry.officeId && t.personId !== person.id))) {
       closeTerm(t, endsOn, sourceId, confirmed.startsOn ? confirmed.approvalOn : null);
     }
   }
@@ -108,7 +125,7 @@ export function applyAppointment(catalog, entry, confirmed, photo = null) {
     });
   }
   const office = catalog.offices.find(o => o.id === entry.officeId);
-  if (office) office.asOf = confirmed.startsOn ? endsOn : observedOn;
+  if (office) { delete office.vacant; office.asOf = confirmed.startsOn ? endsOn : observedOn; }
   return person;
 }
 

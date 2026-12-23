@@ -140,3 +140,11 @@ export function departureIn(title, keywords, holderName) {
   }
   return null;
 }
+
+// "법무부 차관에 서정민 서울동부지방공소청장 임명"처럼 새 직책과 맡고 있던 직책이 함께 적혔는지 본다. 겸직은 제외한다.
+export function movedFromIn(title, name, oldKeywords, newKeywords) {
+  if (!title.includes(name) || /겸직|겸임|겸\s/.test(title)) return false;
+  return mentioned(title, newKeywords).some(next => new RegExp(START + role(next)).test(title))
+    && mentioned(title, oldKeywords).some(old => new RegExp(
+      `(?<![가-힣])${escape(name)}\\s*(?:現|현)?\\s*(?:靑|청와대|대통령실)?\\s*${role(old)}(?:을|를)?\\s*(?:승진|발탁|전격|파격)?\\s*(?:임명|지명|내정|발탁|후보자|$)`).test(title));
+}

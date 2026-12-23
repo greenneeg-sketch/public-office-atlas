@@ -4,8 +4,8 @@
 // 기존 장관급 자동 반영과 같은 엄격함: 확정 표현 + 서로 다른 매체 2곳 이상,
 // 직책(지역 포함)이 정확히 일치할 때만 반영하고, 애매하면 반영하지 않는다
 // (애매한 건은 인사 검토 이슈가 잡는다).
-import { closeTerm, outletOf, resolvePerson, OFFICE_KEYWORDS } from './appointment-autoapply.js';
-import { actingIn, appointeeIn, cleanTitle, compact, departureIn, isPersonName } from './headline-match.js';
+import { actingOfficeId, closeTerm, leaveOffice, outletOf, resolvePerson, OFFICE_KEYWORDS } from './appointment-autoapply.js';
+import { actingIn, appointeeIn, movedFromIn, cleanTitle, compact, departureIn, isPersonName } from './headline-match.js';
 
 const NOT_YET = ['사의', '검토', '전망', '예정', '촉구', '요구', '요청', '후보', '출마', '경선', '가능성', '논란', '반대', '철회',
   '제청', '차기', '유력', '거론', '하마평', '인선'];
@@ -34,6 +34,8 @@ const MINISTRY_SHORT = { '재정경제부': '재경부', '과학기술정보통�
   '해양수산부': '해수부', '중소벤처기업부': '중기부' };
 const TITLE_SHORT = { '육군참모총장': ['육군총장'], '해군참모총장': ['해군총장'], '공군참모총장': ['공군총장'],
   '방위사업청장': ['방사청장'], '해양경찰청장': ['해경청장'], '대통령비서실장': ['비서실장'],
+  '국가안보실장': ['안보실장'], '국가안보실 제1차장': ['국가안보실 1차장', '안보실 1차장'], '국가안보실 제2차장': ['국가안보실 2차장', '안보실 2차장'],
+  '국가안보실 제3차장': ['국가안보실 3차장', '안보실 3차장'],
   '성평등가족비서관': ['성평등비서관'], '보건복지비서관': ['복지비서관'] };
 const REGION_SHORT = { '서울특별시': '서울', '부산광역시': '부산', '대구광역시': '대구', '인천광역시': '인천', '광주광역시': '광주',
   '대전광역시': '대전', '울산광역시': '울산', '세종특별자치시': '세종', '경기도': '경기', '강원특별자치도': '강원', '충청북도': '충북',
@@ -263,9 +265,19 @@ export function detectSuccessors(articles, targets, review) {
     const party = ['더불어민주당', '국민의힘', '조국혁신당', '진보당', '개혁신당', '기본소득당', '사회민주당', '무소속']
       .find(p => hits.some(a => a.title.includes(p)));
     found.push({ type: 'successor', officeId: target.officeId, title: target.title, name,
+      previousOfficeId: previousOffice(name, target.officeId, articles, targets),
       startsOn: kstDate(earliest(hits).date), party: party ?? null, articles: hits.slice(0, 3) });
   }
   return found;
+}
+
+// 새 직책에 임명된 사람이 맡고 있던 직책을 찾는다. 이름만 같은 다른 사람과 섞이지 않게, 제목에
+// 이름과 전 직책이 붙어 있고 새 직책도 함께 적힌 보도가 매체 두 곳 이상일 때만 인정한다.
+export function previousOffice(name, newOfficeId, articles, targets) {
+  const next = targets.find(target => target.officeId === newOfficeId);
+  const found = targets.filter(target => target.officeId !== newOfficeId && target.holderName === name && next
+    && twoOutlets(articles.filter(article => movedFromIn(cleanTitle(article.title), name, target.keywords, next.keywords))));
+  return found.length === 1 ? found[0].officeId : null;
 }
 
 // 권한대행·직무대행 판정. 등록된 현직자가 있으면 예전 기사이거나 이탈을 놓친 것이므로 사람이 확인한다.
@@ -305,13 +317,6 @@ function addSource(catalog, change, label) {
   return sourceId;
 }
 
-// 이미 등록된 권한대행 직책(예: acting-chief-justice)이 있으면 그 ID를 쓴다.
-function actingOfficeId(catalog, officeId) {
-  const base = catalog.offices.find(o => o.id === officeId);
-  return catalog.offices.find(o => base && o.organizationId === base.organizationId
-    && [`${base.title} 권한대행`, `${base.title} 직무대행`].includes(o.title))?.id ?? `${officeId}-acting`;
-}
-
 export function applyVacancy(catalog, change) {
   const sourceId = addSource(catalog, change,
     change.type === 'death' ? '별세' : change.type === 'suspension' ? '직무정지' : '사임');
@@ -332,9 +337,10 @@ export function applyVacancy(catalog, change) {
 export function applySuccessor(catalog, change) {
   const sourceId = addSource(catalog, change, '취임 확정');
   const actingId = actingOfficeId(catalog, change.officeId);
-  const person = resolvePerson(catalog, [change.officeId, actingId], change.name, change.startsOn);
+  const person = resolvePerson(catalog, [change.officeId, actingId, change.previousOfficeId].filter(Boolean), change.name, change.startsOn);
   person.relatedSourceIds = [...new Set([...(person.relatedSourceIds ?? []), sourceId])];
   const endsOn = shiftDay(change.startsOn, -1);
+  if (change.previousOfficeId) leaveOffice(catalog, change.previousOfficeId, person.id, endsOn, sourceId, change.startsOn);
   for (const t of catalog.terms) {
     if (!t.endsOn && (t.officeId === actingId || (t.officeId === change.officeId && t.personId !== person.id))) {
       closeTerm(t, endsOn, sourceId);

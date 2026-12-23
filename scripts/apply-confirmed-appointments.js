@@ -2,7 +2,7 @@
 // 확정 기준은 src/appointment-autoapply.js 참고 (매체 2곳 이상, 재가/임명 확정 표현).
 import { readFile, writeFile } from 'node:fs/promises';
 import { confirmFromArticles, applyAppointment, discoverFromArticles, photoIdentifies } from '../src/appointment-autoapply.js';
-import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectPartyLeadership,
+import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectPartyLeadership, previousOffice,
   applyVacancy, applySuccessor, applyActing, applyPartyLeadership } from '../src/extended-autoapply.js';
 import { createSearch, FULL_QUERIES, incomplete, REGULAR_QUERIES } from './personnel-search.js';
 
@@ -38,7 +38,12 @@ const broad = await searchAll(fullScan ? FULL_QUERIES : REGULAR_QUERIES);
 // 1) 모르는 인사 발견: 장관급 지명·임명 기사에서 새 후보자를 찾아 watchlist에 추가
 try {
   const discovered = discoverFromArticles(broad, catalog, watchlist);
-  for (const d of discovered) { watchlist.push(d); console.log(`발견: ${d.name} (${d.officeId}) watchlist 추가`); }
+  const known = officeTargets(catalog);
+  for (const d of discovered) {
+    const previousOfficeId = previousOffice(d.name, d.officeId, broad, known);
+    if (previousOfficeId) d.previousOfficeId = previousOfficeId;
+    watchlist.push(d); console.log(`발견: ${d.name} (${d.officeId}) watchlist 추가`);
+  }
   if (discovered.length && !dryRun) {
     await writeFile('data/appointment-watchlist.json', JSON.stringify(watchlist, null, 2) + '\n');
   }
@@ -79,6 +84,8 @@ try {
     if (applyVacancy(catalog, change)) extended.push(`${change.title} ${change.name} ${change.type}`);
   }
   for (const change of detectSuccessors(broad, officeTargets(catalog), review)) {
+    // 지명 때 확인해 둔 전 직책
+    change.previousOfficeId ??= watchlist.find(w => w.officeId === change.officeId && w.name === change.name)?.previousOfficeId;
     applySuccessor(catalog, change);
     extended.push(`${change.title} ${change.name} 취임 ${change.startsOn}`);
   }
