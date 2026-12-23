@@ -17,7 +17,7 @@ function text(value) {
   return typeof value === 'string' ? value.normalize('NFC').trim().replace(/\s+/gu, ' ') : '';
 }
 
-function districtKey(district) {
+export function districtKey(district) {
   // The law merged the two province names in July 2026. The seat text after the prefix still has to match.
   return district.replace(/^(전남|광주|전라남도|광주광역시|광주특별시) /u, '전남광주통합특별시 ');
 }

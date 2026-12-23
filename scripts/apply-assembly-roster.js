@@ -2,9 +2,16 @@
 // 동명이인 식별이 필요한 변동은 자동 반영하지 않고 검토 이슈에 맡긴다.
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseEyes, parseModu, publishedRoster, reviewObservation, sources } from './assembly-observations.js';
+import { registerOfficialPhotos } from './assembly-photo.js';
 
 const dryRun = process.argv.includes('--dry-run');
 const catalog = JSON.parse(await readFile('data/assembly-members.json', 'utf8'));
+async function save() {
+  if (!dryRun) await writeFile('data/assembly-members.json', JSON.stringify(catalog, null, 1) + '\n');
+}
+// 명단 대조가 막혀도, 아직 공식 사진이 없는 의원의 사진은 매번 다시 찾는다.
+if ((await registerOfficialPhotos(catalog, { dryRun })).length) await save();
+
 async function download(source) {
   const res = await fetch(source.url, {
     headers: { 'User-Agent': 'PublicOfficeAtlas/1.0 (public legislative roster monitoring)' },
@@ -39,7 +46,7 @@ if (!diffs.length) {
   if (report.snapshot.date > catalog.asOf) {
     catalog.asOf = report.snapshot.date;
     extendVerified(catalog, catalog.asOf);
-    if (!dryRun) await writeFile('data/assembly-members.json', JSON.stringify(catalog, null, 1) + '\n');
+    await save();
     console.log(`명단 동일, 기준일만 ${report.snapshot.date}로 갱신`);
   } else console.log('명단 변동 없음');
   process.exit(0);
@@ -68,5 +75,6 @@ for (const d of diffs) {
 }
 catalog.asOf = report.snapshot.date;
 extendVerified(catalog, catalog.asOf);
-if (!dryRun) await writeFile('data/assembly-members.json', JSON.stringify(catalog, null, 1) + '\n');
+await registerOfficialPhotos(catalog, { dryRun });
+await save();
 console.log(`의원 명단 자동 반영 ${diffs.length}건, 기준일 ${catalog.asOf}, 현재 ${catalog.members.length}명`);

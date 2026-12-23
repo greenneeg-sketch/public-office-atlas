@@ -40,6 +40,9 @@ jobs:
         env:
           PERSONNEL_RESULT: ${{ runner.temp }}/personnel-result.json
         run: scripts/publish-appointments.sh
+      - name: Check that official Assembly photos can be fetched
+        if: ${{ !cancelled() }}
+        run: node scripts/assembly-photo.js --check | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check personnel news
         if: ${{ !cancelled() }}
         env:
