@@ -27619,9 +27619,9 @@
    },
    "profileUrl": "https://www.police.go.kr/chief/intro/intro.do",
    "photo": {
-    "url": "https://www.police.go.kr/chief/chief_n/images/main/quick_2.png",
+    "url": "https://image.inews24.com/v1/2affc321f0725d.jpg",
     "sourceId": "police-chief-portrait",
-    "rights": "경찰청 공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+    "rights": "연합뉴스 촬영 · 아이뉴스24 게재 · 이용 조건은 원본에서 확인"
    }
   },
   {
@@ -36022,7 +36022,7 @@
    "relatedSourceIds": [],
    "profileUrl": "https://www.bsgangseo.go.kr/mayor/main.do",
    "photo": {
-    "url": "https://www.bsgangseo.go.kr/mayor/img/main/v-mem02.png",
+    "url": "https://www.bsgangseo.go.kr/mayor/img/main/v-mem02_2026.png",
     "sourceId": "local-busan-13-portrait-source",
     "credit": "부산광역시 강서구청 공식 홈페이지(구청장실)",
     "rights": "출처 표시 · 언론/기관 제공 사진"
@@ -59532,10 +59532,10 @@
   },
   {
    "id": "police-chief-portrait",
-   "title": "경찰청 열린청장실 · 김종철 청장 사진",
-   "url": "https://www.police.go.kr/chief/intro/intro.do",
-   "kind": "official",
-   "datedOn": "2026-12-14"
+   "title": "아이뉴스24 · 김종철 경찰청장 후보자 사진(2026-11-06)",
+   "url": "https://inews24.com/view/2023487",
+   "kind": "article",
+   "datedOn": "2026-11-06"
   },
   {
    "id": "police-investigation-bureau-chief-portrait",
