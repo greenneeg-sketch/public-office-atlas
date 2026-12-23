@@ -1,0 +1,1181 @@
+[
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22024",
+  "officeIds": [
+   "house-steering-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22026",
+  "officeIds": [
+   "national-policy-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22027",
+  "officeIds": [
+   "finance-planning-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22029",
+  "officeIds": [
+   "science-ict-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22030",
+  "officeIds": [
+   "foreign-affairs-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22031",
+  "officeIds": [
+   "defense-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22032",
+  "officeIds": [
+   "public-administration-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22033",
+  "officeIds": [
+   "culture-tourism-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22038",
+  "officeIds": [
+   "land-transport-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22039",
+  "officeIds": [
+   "intelligence-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22040",
+  "officeIds": [
+   "gender-family-chair"
+  ]
+ },
+ {
+  "url": "https://ampos.nanet.go.kr/activityCommitteeDetail.do?commit_no=M22041",
+  "officeIds": [
+   "legislation-judiciary-chair"
+  ]
+ },
+ {
+  "url": "https://bsb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "rehabilitation-court-busan-chief"
+  ]
+ },
+ {
+  "url": "https://bsfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-busan-chief"
+  ]
+ },
+ {
+  "url": "https://bsgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "high-court-busan-chief"
+  ]
+ },
+ {
+  "url": "https://busan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-busan-chief"
+  ]
+ },
+ {
+  "url": "https://changwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-changwon-chief"
+  ]
+ },
+ {
+  "url": "https://cheongju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-cheongju-chief"
+  ]
+ },
+ {
+  "url": "https://chuncheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-chuncheon-chief"
+  ]
+ },
+ {
+  "url": "https://council.daejeon.go.kr/svc/cmp/ChairmanGreeting.do",
+  "officeIds": [
+   "council-daejeon-chair"
+  ]
+ },
+ {
+  "url": "https://council.gb.go.kr/kr/cms/profile",
+  "officeIds": [
+   "council-gyeongbuk-chair"
+  ]
+ },
+ {
+  "url": "https://council.sejong.go.kr/mnu/aoc/chairmanComposite.do",
+  "officeIds": [
+   "council-sejong-chair"
+  ]
+ },
+ {
+  "url": "https://daegu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-daegu-chief"
+  ]
+ },
+ {
+  "url": "https://daejeon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-daejeon-chief"
+  ]
+ },
+ {
+  "url": "https://dgb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "rehabilitation-court-daegu-chief"
+  ]
+ },
+ {
+  "url": "https://dgfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-daegu-chief"
+  ]
+ },
+ {
+  "url": "https://dggodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "high-court-daegu-chief"
+  ]
+ },
+ {
+  "url": "https://djb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "rehabilitation-court-daejeon-chief"
+  ]
+ },
+ {
+  "url": "https://djfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-daejeon-chief"
+  ]
+ },
+ {
+  "url": "https://djgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "high-court-daejeon-chief"
+  ]
+ },
+ {
+  "url": "https://en.president.go.kr/president",
+  "officeIds": [
+   "president"
+  ]
+ },
+ {
+  "url": "https://gjb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "rehabilitation-court-gwangju-chief"
+  ]
+ },
+ {
+  "url": "https://gjfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-gwangju-chief"
+  ]
+ },
+ {
+  "url": "https://gjgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "high-court-gwangju-chief"
+  ]
+ },
+ {
+  "url": "https://gwangju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-gwangju-chief"
+  ]
+ },
+ {
+  "url": "https://icfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-incheon-chief"
+  ]
+ },
+ {
+  "url": "https://incheon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-incheon-chief"
+  ]
+ },
+ {
+  "url": "https://jeju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-jeju-chief"
+  ]
+ },
+ {
+  "url": "https://jeonju.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-jeonju-chief"
+  ]
+ },
+ {
+  "url": "https://ko.wikipedia.org/w/index.php?title=광역지방자치단체장&action=raw",
+  "officeIds": [
+   "local-governor-busan",
+   "local-governor-chungbuk",
+   "local-governor-chungnam",
+   "local-governor-daegu",
+   "local-governor-daejeon",
+   "local-governor-gangwon",
+   "local-governor-gyeongbuk",
+   "local-governor-gyeonggi",
+   "local-governor-gyeongnam",
+   "local-governor-incheon",
+   "local-governor-jeju",
+   "local-governor-jeonbuk",
+   "local-governor-sejong",
+   "local-governor-seoul",
+   "local-governor-ulsan"
+  ]
+ },
+ {
+  "url": "https://ko.wikipedia.org/w/index.php?title=기초지방자치단체장&action=raw",
+  "officeIds": [
+   "local-busan-01-head",
+   "local-busan-02-head",
+   "local-busan-03-head",
+   "local-busan-04-head",
+   "local-busan-05-head",
+   "local-busan-06-head",
+   "local-busan-07-head",
+   "local-busan-08-head",
+   "local-busan-09-head",
+   "local-busan-10-head",
+   "local-busan-11-head",
+   "local-busan-12-head",
+   "local-busan-13-head",
+   "local-busan-14-head",
+   "local-busan-15-head",
+   "local-busan-16-head",
+   "local-chungbuk-01-head",
+   "local-chungbuk-02-head",
+   "local-chungbuk-03-head",
+   "local-chungbuk-04-head",
+   "local-chungbuk-05-head",
+   "local-chungbuk-06-head",
+   "local-chungbuk-07-head",
+   "local-chungbuk-08-head",
+   "local-chungbuk-09-head",
+   "local-chungbuk-10-head",
+   "local-chungbuk-11-head",
+   "local-chungnam-01-head",
+   "local-chungnam-02-head",
+   "local-chungnam-03-head",
+   "local-chungnam-04-head",
+   "local-chungnam-05-head",
+   "local-chungnam-06-head",
+   "local-chungnam-07-head",
+   "local-chungnam-08-head",
+   "local-chungnam-09-head",
+   "local-chungnam-10-head",
+   "local-chungnam-11-head",
+   "local-chungnam-12-head",
+   "local-chungnam-13-head",
+   "local-chungnam-14-head",
+   "local-chungnam-15-head",
+   "local-daegu-01-head",
+   "local-daegu-02-head",
+   "local-daegu-03-head",
+   "local-daegu-04-head",
+   "local-daegu-05-head",
+   "local-daegu-06-head",
+   "local-daegu-07-head",
+   "local-daegu-08-head",
+   "local-daegu-09-head",
+   "local-daejeon-01-head",
+   "local-daejeon-02-head",
+   "local-daejeon-03-head",
+   "local-daejeon-04-head",
+   "local-daejeon-05-head",
+   "local-gangwon-01-head",
+   "local-gangwon-02-head",
+   "local-gangwon-03-head",
+   "local-gangwon-04-head",
+   "local-gangwon-05-head",
+   "local-gangwon-06-head",
+   "local-gangwon-07-head",
+   "local-gangwon-08-head",
+   "local-gangwon-09-head",
+   "local-gangwon-10-head",
+   "local-gangwon-11-head",
+   "local-gangwon-12-head",
+   "local-gangwon-13-head",
+   "local-gangwon-14-head",
+   "local-gangwon-15-head",
+   "local-gangwon-16-head",
+   "local-gangwon-17-head",
+   "local-gangwon-18-head",
+   "local-gyeongbuk-01-head",
+   "local-gyeongbuk-02-head",
+   "local-gyeongbuk-03-head",
+   "local-gyeongbuk-04-head",
+   "local-gyeongbuk-05-head",
+   "local-gyeongbuk-06-head",
+   "local-gyeongbuk-07-head",
+   "local-gyeongbuk-08-head",
+   "local-gyeongbuk-09-head",
+   "local-gyeongbuk-10-head",
+   "local-gyeongbuk-11-head",
+   "local-gyeongbuk-12-head",
+   "local-gyeongbuk-13-head",
+   "local-gyeongbuk-14-head",
+   "local-gyeongbuk-15-head",
+   "local-gyeongbuk-16-head",
+   "local-gyeongbuk-17-head",
+   "local-gyeongbuk-18-head",
+   "local-gyeongbuk-19-head",
+   "local-gyeongbuk-20-head",
+   "local-gyeongbuk-21-head",
+   "local-gyeongbuk-22-head",
+   "local-gyeonggi-01-head",
+   "local-gyeonggi-02-head",
+   "local-gyeonggi-03-head",
+   "local-gyeonggi-04-head",
+   "local-gyeonggi-05-head",
+   "local-gyeonggi-06-head",
+   "local-gyeonggi-07-head",
+   "local-gyeonggi-08-head",
+   "local-gyeonggi-09-head",
+   "local-gyeonggi-10-head",
+   "local-gyeonggi-11-head",
+   "local-gyeonggi-12-head",
+   "local-gyeonggi-13-head",
+   "local-gyeonggi-14-head",
+   "local-gyeonggi-15-head",
+   "local-gyeonggi-16-head",
+   "local-gyeonggi-17-head",
+   "local-gyeonggi-18-head",
+   "local-gyeonggi-19-head",
+   "local-gyeonggi-20-head",
+   "local-gyeonggi-21-head",
+   "local-gyeonggi-22-head",
+   "local-gyeonggi-23-head",
+   "local-gyeonggi-24-head",
+   "local-gyeonggi-25-head",
+   "local-gyeonggi-26-head",
+   "local-gyeonggi-27-head",
+   "local-gyeonggi-28-head",
+   "local-gyeonggi-29-head",
+   "local-gyeonggi-30-head",
+   "local-gyeonggi-31-head",
+   "local-gyeongnam-01-head",
+   "local-gyeongnam-02-head",
+   "local-gyeongnam-03-head",
+   "local-gyeongnam-04-head",
+   "local-gyeongnam-05-head",
+   "local-gyeongnam-06-head",
+   "local-gyeongnam-07-head",
+   "local-gyeongnam-08-head",
+   "local-gyeongnam-09-head",
+   "local-gyeongnam-10-head",
+   "local-gyeongnam-11-head",
+   "local-gyeongnam-12-head",
+   "local-gyeongnam-13-head",
+   "local-gyeongnam-14-head",
+   "local-gyeongnam-15-head",
+   "local-gyeongnam-16-head",
+   "local-gyeongnam-17-head",
+   "local-gyeongnam-18-head",
+   "local-incheon-01-head",
+   "local-incheon-02-head",
+   "local-incheon-03-head",
+   "local-incheon-04-head",
+   "local-incheon-05-head",
+   "local-incheon-06-head",
+   "local-incheon-07-head",
+   "local-incheon-08-head",
+   "local-incheon-09-head",
+   "local-incheon-10-head",
+   "local-incheon-11-head",
+   "local-jeonbuk-01-head",
+   "local-jeonbuk-02-head",
+   "local-jeonbuk-03-head",
+   "local-jeonbuk-04-head",
+   "local-jeonbuk-05-head",
+   "local-jeonbuk-06-head",
+   "local-jeonbuk-07-head",
+   "local-jeonbuk-08-head",
+   "local-jeonbuk-09-head",
+   "local-jeonbuk-10-head",
+   "local-jeonbuk-11-head",
+   "local-jeonbuk-12-head",
+   "local-jeonbuk-13-head",
+   "local-jeonbuk-14-head",
+   "local-jeonnam-gwangju-01-head",
+   "local-jeonnam-gwangju-02-head",
+   "local-jeonnam-gwangju-03-head",
+   "local-jeonnam-gwangju-04-head",
+   "local-jeonnam-gwangju-05-head",
+   "local-jeonnam-gwangju-06-head",
+   "local-jeonnam-gwangju-07-head",
+   "local-jeonnam-gwangju-08-head",
+   "local-jeonnam-gwangju-09-head",
+   "local-jeonnam-gwangju-10-head",
+   "local-jeonnam-gwangju-11-head",
+   "local-jeonnam-gwangju-12-head",
+   "local-jeonnam-gwangju-13-head",
+   "local-jeonnam-gwangju-14-head",
+   "local-jeonnam-gwangju-15-head",
+   "local-jeonnam-gwangju-16-head",
+   "local-jeonnam-gwangju-17-head",
+   "local-jeonnam-gwangju-18-head",
+   "local-jeonnam-gwangju-19-head",
+   "local-jeonnam-gwangju-20-head",
+   "local-jeonnam-gwangju-21-head",
+   "local-jeonnam-gwangju-22-head",
+   "local-jeonnam-gwangju-23-head",
+   "local-jeonnam-gwangju-24-head",
+   "local-jeonnam-gwangju-25-head",
+   "local-jeonnam-gwangju-26-head",
+   "local-jeonnam-gwangju-27-head",
+   "local-seoul-01-head",
+   "local-seoul-02-head",
+   "local-seoul-03-head",
+   "local-seoul-04-head",
+   "local-seoul-05-head",
+   "local-seoul-06-head",
+   "local-seoul-07-head",
+   "local-seoul-08-head",
+   "local-seoul-09-head",
+   "local-seoul-10-head",
+   "local-seoul-11-head",
+   "local-seoul-12-head",
+   "local-seoul-13-head",
+   "local-seoul-14-head",
+   "local-seoul-15-head",
+   "local-seoul-16-head",
+   "local-seoul-17-head",
+   "local-seoul-18-head",
+   "local-seoul-19-head",
+   "local-seoul-20-head",
+   "local-seoul-21-head",
+   "local-seoul-22-head",
+   "local-seoul-23-head",
+   "local-seoul-24-head",
+   "local-seoul-25-head",
+   "local-ulsan-01-head",
+   "local-ulsan-02-head",
+   "local-ulsan-03-head",
+   "local-ulsan-04-head",
+   "local-ulsan-05-head"
+  ]
+ },
+ {
+  "url": "https://ko.wikipedia.org/w/index.php?title=대한민국의 교육감&action=raw",
+  "officeIds": [
+   "edu-busan-superintendent",
+   "edu-chungbuk-superintendent",
+   "edu-chungnam-superintendent",
+   "edu-daegu-superintendent",
+   "edu-daejeon-superintendent",
+   "edu-gangwon-superintendent",
+   "edu-gyeongbuk-superintendent",
+   "edu-gyeonggi-superintendent",
+   "edu-gyeongnam-superintendent",
+   "edu-incheon-superintendent",
+   "edu-jeju-superintendent",
+   "edu-jeonbuk-superintendent",
+   "edu-jeonnam-gwangju-superintendent",
+   "edu-sejong-superintendent",
+   "edu-seoul-superintendent",
+   "edu-ulsan-superintendent"
+  ]
+ },
+ {
+  "url": "https://mcee.go.kr/minister/web/index.do?menuId=364",
+  "officeIds": [
+   "climate-minister"
+  ]
+ },
+ {
+  "url": "https://mcee.go.kr/minister/web/index.do?menuId=365",
+  "officeIds": [
+   "climate-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://mohw.go.kr/menu.es?mid=a10606010000",
+  "officeIds": [
+   "health-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://mss.go.kr/site/smba/contents/view.do?menuCd=20806010000002025100128&siteCd=smba",
+  "officeIds": [
+   "smes-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://patent.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "patent-court-chief"
+  ]
+ },
+ {
+  "url": "https://seoul.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-seoul-central-chief"
+  ]
+ },
+ {
+  "url": "https://sinam.mpva.go.kr/mpva/contents.do?key=240",
+  "officeIds": [
+   "veterans-vice-minister"
+  ]
+ },
+ {
+  "url": "https://sladmin.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "administrative-court-seoul-chief"
+  ]
+ },
+ {
+  "url": "https://slb.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "rehabilitation-court-seoul-chief"
+  ]
+ },
+ {
+  "url": "https://slbukbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-seoul-north-chief"
+  ]
+ },
+ {
+  "url": "https://sldongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-seoul-east-chief"
+  ]
+ },
+ {
+  "url": "https://slfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-seoul-chief"
+  ]
+ },
+ {
+  "url": "https://slgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "high-court-seoul-chief"
+  ]
+ },
+ {
+  "url": "https://slnambu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-seoul-south-chief"
+  ]
+ },
+ {
+  "url": "https://slseobu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-seoul-west-chief"
+  ]
+ },
+ {
+  "url": "https://suwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-suwon-chief"
+  ]
+ },
+ {
+  "url": "https://swfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-suwon-chief"
+  ]
+ },
+ {
+  "url": "https://swgodung.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "high-court-suwon-chief"
+  ]
+ },
+ {
+  "url": "https://uijeongbu.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-uijeongbu-chief"
+  ]
+ },
+ {
+  "url": "https://ulsan.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "district-court-ulsan-chief"
+  ]
+ },
+ {
+  "url": "https://usfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
+  "officeIds": [
+   "family-court-ulsan-chief"
+  ]
+ },
+ {
+  "url": "https://www.cbpolice.go.kr/intro/leader-msg.pol",
+  "officeIds": [
+   "regional-police-cbpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.ccourt.go.kr/site/history/02/10201000000002020101203.jsp",
+  "officeIds": [
+   "constitutional-justice"
+  ]
+ },
+ {
+  "url": "https://www.ccourt.go.kr/site/kor/06/10602010000002020100509.jsp",
+  "officeIds": [
+   "constitutional-justice"
+  ]
+ },
+ {
+  "url": "https://www.djpolice.go.kr/intro/leader-msg.pol",
+  "officeIds": [
+   "regional-police-djpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.gjpolice.go.kr/sub.do?r=gjpolice&mid=7020043",
+  "officeIds": [
+   "regional-police-gjpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.icpolice.go.kr/intro/leader-msg.pol",
+  "officeIds": [
+   "regional-police-icpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.jbpolice.go.kr/index.police?menuCd=DOM_000000205001001000",
+  "officeIds": [
+   "regional-police-jbpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.jjpolice.go.kr/jjpolice/communi/director.htm",
+  "officeIds": [
+   "regional-police-jjpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.mafra.go.kr/home/5304/subview.do",
+  "officeIds": [
+   "agriculture-minister"
+  ]
+ },
+ {
+  "url": "https://www.mafra.go.kr/home/5374/subview.do",
+  "officeIds": [
+   "agriculture-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.mcee.go.kr/minister/web/index.do?menuId=401",
+  "officeIds": [
+   "climate-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp",
+  "officeIds": [
+   "culture-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp?pTab=03",
+  "officeIds": [
+   "culture-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://www.mnd.go.kr/mnd/325/subview.do",
+  "officeIds": [
+   "defense-minister"
+  ]
+ },
+ {
+  "url": "https://www.mnd.go.kr/mnd/334/subview.do",
+  "officeIds": [
+   "defense-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.moel.go.kr/agency/overview/vice/intro.do",
+  "officeIds": [
+   "labor-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.mof.go.kr/page/ko/selectPage.do?menuSeq=417&pageSeq=435",
+  "officeIds": [
+   "oceans-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.mogef.go.kr/mi/mui/mi_mui_f006.do",
+  "officeIds": [
+   "gender-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.mois.go.kr/frt/a07/searchStaff.do?mgrDetailFlag=N&orgnzt_id=1741001&selectedTeamId=1741001",
+  "officeIds": [
+   "interior-minister-chief-of-staff"
+  ]
+ },
+ {
+  "url": "https://www.mois.go.kr/mns/sub/a02/firstProfile/screen.do",
+  "officeIds": [
+   "interior-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.mpva.go.kr/mpva/contents.do?key=239",
+  "officeIds": [
+   "veterans-minister"
+  ]
+ },
+ {
+  "url": "https://www.msit.go.kr/user/mnstrSchdl/firstVcmnstr.do",
+  "officeIds": [
+   "science-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://www.msit.go.kr/user/mnstrSchdl/firstVcmnstr.do?mId=135&mPid=132&sCode=user",
+  "officeIds": [
+   "science-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://www.msit.go.kr/user/mnstrSchdl/mnstr.do?mId=313&mPid=312&sCode=user",
+  "officeIds": [
+   "science-minister"
+  ]
+ },
+ {
+  "url": "https://www.msit.go.kr/user/mnstrSchdl/scdVcmnstr.do?mId=136&mPid=132&sCode=user",
+  "officeIds": [
+   "science-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20803010000002024122946&siteCd=smba",
+  "officeIds": [
+   "smes-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://www.sjpolice.go.kr/intro/leader-msg.pol",
+  "officeIds": [
+   "regional-police-sjpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.smpa.go.kr/user/nd85201.do",
+  "officeIds": [
+   "seoul-metropolitan-police-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/andong/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-andong-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/ansan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-ansan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/anyang/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-anyang-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/bucheon/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-bucheon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/busan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-busan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/changwon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-changwon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/cheonan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-cheonan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/cheongju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-cheongju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/chuncheon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-chuncheon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/chungju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-chungju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/daegu/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-daegu-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/daejeon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-daejeon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/eastbusan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-eastbusan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/eastseoul/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-eastseoul-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/geochang/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-geochang-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/gimcheon/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-gimcheon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/gongju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-gongju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/goyang/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-goyang-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/gunsan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-gunsan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/gwangju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-gwangju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/gyeongju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-gyeongju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/haenam/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-haenam-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/highbusan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-highbusan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/highdaegu/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-highdaegu-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/highdaejeon/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-highdaejeon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/highgwangju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-highgwangju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/highsuwon/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-highsuwon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/incheon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-incheon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/jangheung/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-jangheung-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/jecheon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-jecheon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/jeju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-jeju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/jeongeup/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-jeongeup-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/jeonju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-jeonju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/masan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-masan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/miryang/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-miryang-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/mokpo/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-mokpo-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/namwon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-namwon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/namyangju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-namyangju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/nonsan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-nonsan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/northseoul/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-northseoul-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/pohang/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-pohang-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/pyeongtaek/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-pyeongtaek-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/sangju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-sangju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/seongnam/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-seongnam-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/seosan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-seosan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/seoul/ex/general/General_List.do",
+  "officeIds": [
+   "seoul-central-prosecution-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/sokcho/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-sokcho-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/southseoul/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-southseoul-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/suncheon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-suncheon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/suwon/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-suwon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/tongyeong/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-tongyeong-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/uijeongbu/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-uijeongbu-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/uiseong/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-uiseong-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/ulsan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-ulsan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/westbusan/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-westbusan-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/westdaegu/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-westdaegu-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/westseoul/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-westseoul-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/wonju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-wonju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/yeoju/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-yeoju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/yeongdeok/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-yeongdeok-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/yeongdong/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-yeongdong-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/yeongwol/ex/general/General_List.do",
+  "officeIds": [
+   "regional-prosecution-yeongwol-chief"
+  ]
+ },
+ {
+  "url": "https://www.unikorea.go.kr/web/unikorea/contents/ViceMinister_introduce",
+  "officeIds": [
+   "unification-vice-minister"
+  ]
+ }
+]

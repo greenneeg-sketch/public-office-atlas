@@ -1,0 +1,85 @@
+// 기관 공식 소개 페이지에 등록된 현직자 이름이 아직 있는지 본다.
+// 이름이 사라지면 사람이 바뀌었을 수 있다는 단서일 뿐이므로, 자동으로 고치지 않고 검토 이슈로 보낸다.
+import { createHash } from 'node:crypto';
+
+// 보도자료·연설문처럼 날짜가 박힌 글과 역대 명단은 사람이 바뀌어도 이름이 남아 있어 쓰지 않는다.
+const DATED = /artclView|NewsView|selectBbs|selectNtt|nttSn|NttId|docSeq|\/briefings\/|articleNo|seqnum|SearchDetail|BultnDetail|BoardGubun|view=view|his\.do|assemblyHistory|latestTrend|ListAction|listUpdt|bbsSeq|boardView|\/board\/|\/bbs\/|mvpnes|news|press/i;
+// 회의록, 특정 의원 개인 페이지, 최신 소식이 도는 첫 화면도 같은 이유로 뺀다. 청와대 명단은 따로 대조한다.
+const NOT_POST = /record\.assembly|president\.go\.kr\/information|\/blog\/|\/member\/|[?&](?:uid|search_code)=|council\.busan\.go\.kr\/kangmugil|\.kr\/?$|\/(?:index|main)\.\w+$/i;
+const GRACE_DAYS = 14; // 취임 직후에는 기관 페이지가 아직 전임자일 수 있다
+export const WIKI_PAGES = [
+  { url: 'https://ko.wikipedia.org/w/index.php?title=기초지방자치단체장&action=raw', covers: o => (o.aliases ?? []).includes('기초자치단체장') },
+  { url: 'https://ko.wikipedia.org/w/index.php?title=광역지방자치단체장&action=raw', covers: o => ['시장', '도지사'].includes(o.title) },
+  { url: 'https://ko.wikipedia.org/w/index.php?title=대한민국의 교육감&action=raw', covers: o => /교육감$/.test(o.title) }
+];
+export const isOfficialPage = url => /^https?:\/\/[^/]+\.(?:go|or)\.kr(?:\/|$)/.test(url)
+  && !/korea\.kr|law\.go\.kr|data\.go\.kr/.test(url) && !DATED.test(url) && !NOT_POST.test(url);
+
+export function pageText(bytes, contentType = '') {
+  const head = new TextDecoder('latin1').decode(bytes.slice(0, 3000));
+  const charset = (/charset=["']?([\w-]+)/i.exec(contentType) ?? /charset=["']?([\w-]+)/i.exec(head))?.[1] ?? 'utf-8';
+  let html;
+  try { html = new TextDecoder(charset).decode(bytes); } catch { html = new TextDecoder().decode(bytes); }
+  // 인사말을 그림으로 올린 기관은 이름이 그림 설명에만 있다.
+  const captions = [...html.matchAll(/<img\b[^>]*?\balt="([^"]*)"/gi)].map(match => match[1]).join(' ');
+  return `${html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')} ${captions}`
+    .replace(/&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ').normalize('NFC').trim();
+}
+export const names = (text, name) => text.replace(/\s/g, '').includes(name);
+
+// firstVerifiedOn은 사이트가 처음 확인한 날이라, 자동 반영된 임명이 아니면 취임일로 보지 않는다.
+const startedOn = t => t.startsOn ?? t.appointmentAnnouncedOn
+  ?? ((t.sourceIds ?? []).some(id => id.startsWith('auto-')) ? t.firstVerifiedOn : null) ?? '';
+export function currentHolders(catalog) {
+  const people = new Map(catalog.people.map(p => [p.id, p.name]));
+  const orgs = new Map(catalog.organizations.map(o => [o.id, o]));
+  const holders = new Map();
+  for (const office of catalog.offices) {
+    const org = orgs.get(office.organizationId);
+    const named = catalog.terms.filter(t => t.officeId === office.id && !t.endsOn).map(t => people.get(t.personId));
+    const started = catalog.terms.filter(t => t.officeId === office.id && !t.endsOn).map(startedOn).sort().at(-1) ?? '';
+    holders.set(office.id, { title: office.title, organization: org?.name ?? '', names: named, started });
+  }
+  return holders;
+}
+
+// pages: [{ url, officeIds }], texts: url → 글(읽지 못했으면 없음)
+export function comparePages(pages, texts, catalog, today) {
+  const recent = new Date(Date.parse(today) - GRACE_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const holders = currentHolders(catalog);
+  const result = { checked: new Set(), missing: [], unread: [] };
+  for (const { url, officeIds } of pages) {
+    const text = texts.get(url);
+    if (!text || text.length < 150) { result.unread.push(url); continue; }
+    for (const officeId of officeIds) {
+      const holder = holders.get(officeId);
+      if (!holder?.names.length || holder.started > recent) continue; // 공석은 뉴스 확인이 맡는다
+      result.checked.add(officeId);
+      for (const name of holder.names) {
+        if (!names(text, name)) result.missing.push({ officeId, title: holder.title, organization: holder.organization, name, url });
+      }
+    }
+  }
+  // 한 직책에 페이지가 여러 개면 하나라도 이름이 있으면 바뀌지 않은 것으로 본다.
+  const seen = new Set(pages.flatMap(({ url, officeIds }) => {
+    const text = texts.get(url);
+    return text ? officeIds.flatMap(id => (holders.get(id)?.names ?? []).filter(name => names(text, name)).map(name => `${id} ${name}`)) : [];
+  }));
+  result.missing = result.missing.filter(m => !seen.has(`${m.officeId} ${m.name}`));
+  return result;
+}
+
+const link = url => (/[^\x00-\x7F]| /.test(url) ? encodeURI(url) : url);
+export function renderReport({ checked, missing, unread }, pageCount) {
+  const lines = missing.map(m => `- **${m.title.includes(m.organization) ? m.title : `${m.organization} ${m.title}`}**: `
+    + `사이트에 등록된 ${m.name} 이름이 [확인 페이지](${link(m.url)})에 없음`).sort();
+  const fingerprint = createHash('sha256').update(lines.join('\n')).digest('hex').slice(0, 16);
+  return {
+    fingerprint, unread: unread.map(link).join('\n'),
+    summary: `## 기관 공식 페이지 대조\n\n직책 ${checked.size}개 확인, 이름이 없는 곳 ${lines.length}건, 열지 못한 페이지 ${unread.length}/${pageCount}개\n`
+      + (lines.length ? `\n${lines.join('\n')}\n` : '') + (unread.length ? `\n열지 못한 페이지\n${unread.map(url => `- ${link(url)}`).join('\n')}\n` : ''),
+    issue: lines.length ? `기관 소개 페이지 등에서 사이트에 등록된 현직자 이름이 보이지 않습니다. 인사이동일 수도, 페이지가 개편된 것일 수도 있습니다. `
+      + `데이터는 자동으로 고치지 않았습니다. 확인한 뒤 data/catalog.json에 반영하세요.\n\n${lines.join('\n')}\n\n`
+      + `차이가 모두 없어지면 이 이슈는 자동으로 닫힙니다.\n\n<!-- official-pages:${fingerprint} -->\n` : null
+  };
+}

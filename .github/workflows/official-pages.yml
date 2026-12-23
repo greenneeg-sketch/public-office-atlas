@@ -1,0 +1,33 @@
+name: 기관 공식 페이지 대조
+on:
+  schedule:
+    # 매일 오전 6시 47분(한국 시간)
+    - cron: '47 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: official-pages
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Compare official pages with the catalog
+        run: |
+          node scripts/check-official-pages.js --report "$RUNNER_TEMP/official-pages"
+          cat "$RUNNER_TEMP/official-pages/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/official-pages" official-pages '[명단 차이] 기관 공식 페이지 대조' '기관 공식 페이지와 현직자 차이'
