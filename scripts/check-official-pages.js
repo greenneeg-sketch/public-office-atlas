@@ -13,6 +13,7 @@ const LIST = new URL('../data/official-pages.json', import.meta.url);
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
 
+const failures = new Map();
 async function read(url) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
@@ -20,16 +21,17 @@ async function read(url) {
         headers: { 'User-Agent': 'PublicOfficeAtlas/1.0 (public personnel source monitoring)' } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return pageText(new Uint8Array(await response.arrayBuffer()), response.headers.get('content-type') ?? '');
-    } catch { if (attempt === 1) await pause(2000); }
+    } catch (error) { failures.set(url, error.cause?.code ?? (error.message || error.name)); if (attempt === 1) await pause(3000); }
   }
   return null;
 }
+// 법원·공소청처럼 같은 기관의 페이지가 많으면 몰아서 요청할 때 거절될 수 있어, 기관마다 두 개씩만 읽는다.
 async function readAll(urls) {
   const texts = new Map();
-  const waiting = [...urls];
-  await Promise.all(Array.from({ length: 10 }, async () => {
+  const sites = Map.groupBy(urls, url => new URL(url).hostname.split('.').slice(-3).join('.'));
+  await Promise.all([...sites.values()].flatMap(waiting => [0, 1].map(async () => {
     while (waiting.length) { const url = waiting.shift(); const text = await read(url); if (text) texts.set(url, text); }
-  }));
+  })));
   return texts;
 }
 
@@ -71,4 +73,5 @@ if (values.report) {
   await writeFile(join(values.report, 'unread.txt'), report.unread);
   if (report.issue) await writeFile(join(values.report, 'issue.md'), report.issue);
   console.log(report.summary);
+  for (const url of compared.unread) console.log(`실패 이유 ${failures.get(url) ?? '내용이 거의 없음'} ${url}`);
 }
