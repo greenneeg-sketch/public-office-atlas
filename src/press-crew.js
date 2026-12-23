@@ -447,7 +447,10 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   const approachLength = approach.getLength();
   const departureLength = departure.getLength();
   const turnaroundLength = turnaround.getLength();
-  return (age, steady) => {
+  // 사람이 운전하는 동안에는 정해진 길 대신 받은 자리에 세운다.
+  let held = false;
+  const update = (age, steady) => {
+    if (held) return { setup: 0, rolling: false };
     const phase = steady ? 10 : age % shiftLength;
     const lap = Math.floor(age / shiftLength);
     const arriving = lap === 0 ? smoothstep(phase, .25, 5.2) : 1;
@@ -460,10 +463,10 @@ function makePressVan(stage, { approach, departure, turnaround }) {
     road.getPointAt(progress, point);
     van.position.set(point.x, .045, point.y);
     road.getTangentAt(progress, point);
-    van.rotation.y = Math.atan2(point.x, point.y);
+    van.rotation.set(0, Math.atan2(point.x, point.y), 0);
     const traveled = lap * (approachLength + departureLength + turnaroundLength)
       + approachLength * (arriving + nextArrival) + departureLength * leaving + turnaroundLength * turning;
-    for (const wheel of wheels) wheel.rotation.x = -traveled / .125;
+    for (const wheel of wheels) wheel.rotation.set(-traveled / .125, 0, 0);
     const braking = (lap === 0 && phase > 3.9 && phase < 5.6)
       || (phase > 27.3 && phase < 29.3) || (phase > 36.1 && phase < 37.6);
     for (const light of rearLights) light.material = brake[braking ? 0 : 1];
@@ -475,7 +478,21 @@ function makePressVan(stage, { approach, departure, turnaround }) {
     antenna.rotation.y = steady ? 0 : Math.sin((phase - open) * .62) * smoothstep(raised, .7, 1) * .75;
     return { setup: smoothstep(phase, 7.55, 9.2), rolling: phase >= 9.2 && phase < 15.1 };
   };
-
+  return Object.assign(update, {
+    model: van,
+    hold() { held = true; },
+    release() { held = false; },
+    pose({ x, y, z, yaw, pitch, travel, steer, speed, braking }, dt) {
+      van.position.set(x, y, z);
+      van.rotation.set(pitch, yaw, speed * steer * .045, 'YXZ');
+      for (const wheel of wheels) wheel.rotation.set(travel / .125, wheel.position.z > 0 ? -steer : 0, 0, 'YXZ');
+      for (const light of rearLights) light.material = brake[braking ? 0 : 1];
+      const fold = 1 - Math.exp(-6 * dt);
+      mast.position.y = lerp(mast.position.y, mastRest, fold);
+      dish.rotation.x = lerp(dish.rotation.x, 0, fold);
+      antenna.rotation.y = lerp(antenna.rotation.y, 0, fold);
+    }
+  });
 }
 
 const crewProfiles = [
@@ -565,9 +582,13 @@ function makeBriefing(stage, doors, walk, plaza) {
   const yawOut = Math.atan2(end.x - from.x, end.z - from.z);
   const beat = (phase, from, to) => smoothstep(phase, from, from + .28) * (1 - smoothstep(phase, to - .32, to));
 
-  return (phase, scheduled, crew) => {
+  return Object.assign((phase, scheduled, crew) => {
     const doorOpen = scheduled ? smoothstep(phase, 1.8, 3.1) * (1 - smoothstep(phase, 17.0, 18.2)) : 0;
     for (const [i, leaf] of doors.entries()) leaf.rotation.y = (1 - 2 * i) * 1.18 * doorOpen;
+    if (speaker.held) {
+      for (const rig of cameras) deployTripod(rig, 0, false);
+      return { subject: null, asking: 0, answering: 0, exchanging: false };
+    }
     const visible = scheduled && phase > 1.8 && phase < 18.2;
     speaker.person.visible = visible;
     const inbound = smoothstep(phase, 13, 16.85);
@@ -603,9 +624,11 @@ function makeBriefing(stage, doors, walk, plaza) {
     }
     const exchanging = visible && phase >= 7.05 && phase < 12.2;
     return { subject: visible ? subject : null, asking, answering, exchanging };
-  };
+  }, { speaker });
 }
 
+const touchShape = new THREE.CapsuleGeometry(.30, .55, 4, 10);
+const touchMaterial = new THREE.MeshBasicMaterial({ visible: false });
 export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoors, briefingWalk, speech }) {
   const routes = paths.map((path, index) =>
     makeRoute(path, stops[index].positions[0], stops[(index + 1) % stops.length].positions[0]));
@@ -627,7 +650,7 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
 
   const sample = new THREE.Vector3(), ahead = new THREE.Vector3(), behind = new THREE.Vector3();
   let last = null, vanAge = 0, initialized = false;
-  return function updatePressRotation(time, running, steady) {
+  function updatePressRotation(time, running, steady) {
     const dt = Math.min(.05, Math.max(0, time - (last ?? time)));
     last = time;
     const elapsed = running && !steady ? dt : 0;
@@ -677,7 +700,9 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
         : 0;
       const settled = stint === startStop ? 1 : smoothstep(phase, 0, 1.2);
       const record = settled * (1 - smoothstep(phase, depart - 1.25, depart));
-      for (const [i, { person, head, legs, arms, equipment, camera, notebook, microphone, tally }] of members.entries()) {
+      for (const [i, member] of members.entries()) {
+        if (member.held) continue;
+        const { person, head, legs, arms, equipment, camera, notebook, microphone, tally } = member;
         const position = local.positions[i], destination = next.positions[i];
         const gather = smoothstep(distance, i * .10, 1.26 + i * .14);
         const spread = smoothstep(distance, route.length - 1.55 + i * .16, route.length);
@@ -741,5 +766,24 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
       speech.opacity = exchanging ? Math.max(asking, answering) : opacity;
     }
     initialized = true;
-  };
+  }
+  // 직접 움직일 수 있는 사람과 차. 놓아주면 하던 일로 돌아간다.
+  const people = [...teams.flatMap(team => team.members), updateBriefing.speaker];
+  for (const member of people) {
+    member.touchArea = new THREE.Mesh(touchShape, touchMaterial);
+    member.touchArea.position.y = .52;
+    member.person.add(member.touchArea);
+  }
+  const vanTouch = new THREE.Mesh(box, touchMaterial);
+  vanTouch.position.set(0, .45, -.06);
+  vanTouch.scale.set(.95, 1.0, 1.7);
+  updateVan.model.add(vanTouch);
+  return Object.assign(updatePressRotation, {
+    people, van: updateVan, vanTouch,
+    release() {
+      for (const member of people) { member.held = false; member.person.visible = true; member.dodge = null; }
+      updateVan.release();
+      initialized = false;   // 움직임을 줄인 화면에서도 제자리로 한 번 돌려놓는다
+    }
+  });
 }

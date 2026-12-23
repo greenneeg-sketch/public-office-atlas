@@ -1,0 +1,156 @@
+import * as THREE from 'three';
+import { besideCar, createCar, createWalker, doorstep, drive, turnBetween, walk } from './street-motion.js';
+
+const { clamp, lerp, smoothstep } = THREE.MathUtils;
+const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
+
+// 기자단 한 사람이 되어 걷고, 취재차량을 몰고, 건물에 들어간다.
+// doors: [{ building, x, z, yaw, inner, height }] 건물 정면 가운데. yaw는 바깥쪽을 본다.
+export function createStreetPlay({ crew, ground, doors }) {
+  let member = null, walker = null, car = null, driving = false, passage = null, inside = null, leftDoor = null;
+
+  function findDoors() {
+    for (const door of doors) door.step = doorstep(ground, door);
+  }
+  function takeVan() {
+    if (car) return;
+    const { position, rotation } = crew.van.model;
+    car = createCar(position.x, position.z, rotation.y);
+    car.y = position.y;
+    crew.van.hold();
+  }
+  const vanGap = () => {
+    const { position } = crew.van.model;
+    return Math.hypot(position.x - walker.x, position.z - walker.z);
+  };
+  // 문 앞에 있는지, 안쪽으로 가고 있는지 본다.
+  function doorNear(reach) {
+    return doors.find(({ step, building }) => step && (building.group.visible || building.halves)   // 갈라져 열린 의사당에도 들어간다
+      && Math.hypot(step.x - walker.x, step.z - walker.z) < reach);
+  }
+
+  function pose(dt, time) {
+    const { person, head, arms, legs, equipment, camera, microphone } = member;
+    const running = smoothstep(walker.speed, 1.9, 3.2), moving = smoothstep(walker.speed, .08, .9);
+    const swing = Math.sin(walker.step * lerp(8.4, 6.1, running)) * moving;
+    const air = walker.lift > .02 ? 1 : 0;
+    const bob = Math.abs(swing) * lerp(.02, .05, running);
+    person.position.set(walker.x, walker.y + walker.lift + bob, walker.z);
+    person.rotation.set(running * .13, walker.yaw, .03 * swing, 'YXZ');
+    legs[0].rotation.x = air ? -.55 : swing * lerp(.5, .95, running);
+    legs[1].rotation.x = air ? .35 : -swing * lerp(.5, .95, running);
+    const hold = camera ? -.62 : -.22;
+    arms[0].rotation.set(lerp(hold * (camera ? 1 : 0), -.45, running) - swing * lerp(.34, .9, running) * (camera ? .3 : 1), 0, -.05 - .1 * running);
+    arms[1].rotation.set(lerp(hold, -.45, running) + swing * lerp(.34, .9, running) * (camera ? .3 : 1), 0, .05 + .1 * running);
+    head.rotation.set(-running * .1, moving ? 0 : Math.sin(time * .7) * .22, 0);
+    if (camera) equipment.rotation.set(0, 0, 0);
+    if (microphone) equipment.quaternion.copy(arms[1].quaternion).invert();
+  }
+  // 다가오는 차에서 옆으로 비켜선다. 기자단 자리는 매 프레임 새로 정해지므로 그 위에 더한다.
+  function clearTheWay(dt) {
+    for (const other of crew.people) {
+      if (other === member || !other.person.visible) continue;
+      other.dodge ??= { x: 0, z: 0 };
+      let x = 0, z = 0;
+      if (driving) {
+        const dx = other.person.position.x - car.x, dz = other.person.position.z - car.z;
+        const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);
+        const across = dx * cos - dz * sin, along = dx * sin + dz * cos;
+        const near = smoothstep(1.9 + Math.abs(car.speed) * .25 - Math.abs(along), 0, .8);
+        const push = Math.max(0, .72 - Math.abs(across)) * near * (across < 0 ? -1 : 1);
+        x = push * cos; z = -push * sin;
+      }
+      const ease = 1 - Math.exp(-12 * dt);
+      other.dodge.x += (x - other.dodge.x) * ease;
+      other.dodge.z += (z - other.dodge.z) * ease;
+      other.person.position.x += other.dodge.x;
+      other.person.position.z += other.dodge.z;
+    }
+  }
+
+  return {
+    get active() { return Boolean(member); },
+    get driving() { return driving; },
+    get inside() { return inside; },
+    get busy() { return Boolean(passage || inside); },
+    // 드나드는 동안과 안에 있는 동안 카메라가 바라볼 현관
+    get doorway() { return passage?.door ?? inside; },
+    get body() { return driving ? car : walker; },
+    begin(chosen, byVan = false) {
+      ground.rebuild();
+      findDoors();
+      member = chosen ?? [...crew.people].filter(({ person }) => person.visible)
+        .sort((a, b) => a.person.position.distanceToSquared(crew.van.model.position) - b.person.position.distanceToSquared(crew.van.model.position))[0];
+      const { position, rotation } = member.person;
+      member.held = true;
+      walker = createWalker(position.x, position.z, rotation.y);
+      walker.y = position.y;
+      if (member.tally) member.tally.visible = false;
+      if (byVan) this.board();
+    },
+    refresh() { ground.rebuild(); findDoors(); },
+    end() {
+      member = walker = car = passage = inside = leftDoor = null;
+      driving = false;
+      crew.release();
+    },
+    canBoard() { return !driving && !passage && !inside && vanGap() < 1.35; },
+    board() {
+      takeVan();
+      driving = true;
+      member.person.visible = false;
+    },
+    leaveVan() {
+      if (Math.abs(car.speed) > 1.5) return false;
+      const spot = besideCar(car, ground);
+      if (!spot) return false;
+      car.speed = 0; car.braking = false;
+      Object.assign(walker, { ...spot, yaw: car.yaw, y: ground.heightAt(spot.x, spot.z), vx: 0, vz: 0, lift: 0, rising: 0 });
+      driving = false;
+      member.person.visible = true;
+      return true;
+    },
+    nearDoor: reach => (driving ? doors.find(({ step }) => step && Math.hypot(step.x - car.x, step.z - car.z) < reach) : doorNear(reach)) ?? null,
+    // 조직도 창을 닫으면 들어간 문으로 다시 나온다.
+    comeOut() {
+      passage = { door: inside, out: true, at: 0 };
+      inside = null;
+      member.person.visible = true;
+    },
+    // 건물 안으로 막 들어섰으면 그 건물을 돌려준다.
+    update(dt, time, input) {
+      let entered = null;
+      if (passage) {
+        const { door, out } = passage;
+        passage.at = Math.min(1, passage.at + dt / crossing);
+        const k = out ? 1 - passage.at : passage.at;
+        const from = door.step, fromX = walker.x, fromZ = walker.z;
+        walker.x = lerp(from.x, door.inner.x, k);
+        walker.z = lerp(from.z, door.inner.z, k);
+        walker.y = lerp(ground.heightAt(from.x, from.z), door.height, smoothstep(k, 0, .72));
+        walker.yaw += turnBetween(walker.yaw, out ? door.yaw : door.yaw + Math.PI) * (1 - Math.exp(-14 * dt));
+        const moved = Math.hypot(walker.x - fromX, walker.z - fromZ);
+        walker.step += moved; walker.speed = dt ? moved / dt : 0; walker.lift = 0;
+        if (passage.at >= 1) {
+          passage = null;
+          if (out) { leftDoor = door; walker.vx = walker.vz = walker.speed = 0; }
+          else { inside = door; member.person.visible = false; entered = door.building; }
+        }
+      } else if (!inside && driving) {
+        drive(car, ground, input, dt);
+        walker.x = car.x; walker.z = car.z;
+      } else if (!inside) {
+        walk(walker, ground, input, dt);
+        const door = doorNear(.8);
+        if (leftDoor && door !== leftDoor) leftDoor = null;
+        const inward = door ? -(input.x * Math.sin(door.yaw) + input.z * Math.cos(door.yaw)) : 0;
+        // 막 나온 문은 다시 안쪽으로 향할 때만 연다.
+        if (door && inward > .35 && walker.lift === 0) { passage = { door, out: false, at: 0 }; leftDoor = null; }
+      }
+      if (!driving) pose(dt, time);
+      if (car) crew.van.pose(car, dt);
+      if (dt > 0 && !inside && input.crewMoving) clearTheWay(dt);
+      return entered;
+    }
+  };
+}
