@@ -5,7 +5,7 @@ import { applyRoster, confirmNominees, portalNumbers, snapshot } from '../src/ro
 import { decide, settleActing } from '../src/foreign-holders.js';
 import { commonsPortrait, foreignRows } from './foreign-sources.js';
 import { CHART_URLS, chartSeats, parseChart } from './north-korea-chart.js';
-import { download } from './official-download.js';
+import { PATIENT, download } from './official-download.js';
 import { ROSTER_URL, parseRoster, rosterSeats } from './secretariat-roster.js';
 
 const roster = process.argv[2];
@@ -17,7 +17,7 @@ const before = JSON.stringify(catalog);
 const holds = test => person => catalog.terms.some(t => t.personId === person.id && test(t.officeId));
 
 async function northKorea() {
-  const pages = Object.fromEntries(await Promise.all(Object.entries(CHART_URLS).map(async ([page, url]) => [page, await download(url)])));
+  const pages = Object.fromEntries(await Promise.all(Object.entries(CHART_URLS).map(async ([page, url]) => [page, await download(url, { waits: PATIENT })])));
   const chart = parseChart(pages);
   const seats = chartSeats(chart, catalog).map(seat => ({ ...seat, sourceId: `nk-chart-${seat.page}-${today}` }));
   const result = applyRoster(catalog, seats, remembered[roster], { today, belongs: holds(id => id.startsWith('nk-')) });

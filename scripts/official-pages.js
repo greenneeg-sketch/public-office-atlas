@@ -83,3 +83,9 @@ export function renderReport({ checked, missing, unread }, pageCount) {
       + `차이가 모두 없어지면 이 이슈는 자동으로 닫힙니다.\n\n<!-- official-pages:${fingerprint} -->\n` : null
   };
 }
+
+// 날마다 7곳씩 시작 위치를 옮긴다.
+export function rotate(urls, today) {
+  const start = urls.length ? (Date.parse(today) / 86_400_000 * 7) % urls.length : 0;
+  return [...urls.slice(start), ...urls.slice(0, start)];
+}

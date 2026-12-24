@@ -3,14 +3,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { download } from './official-download.js';
+import { PATIENT, download } from './official-download.js';
 import { CHART_URLS, compareChart, parseChart, renderReport } from './north-korea-chart.js';
 
 const { values } = parseArgs({ options: { report: { type: 'string' }, catalog: { type: 'string' } } });
 if (!values.report) throw new Error('--report 경로가 필요합니다.');
 
 const catalog = JSON.parse(await readFile(values.catalog ?? new URL('../data/catalog.json', import.meta.url), 'utf8'));
-const pages = Object.fromEntries(await Promise.all(Object.entries(CHART_URLS).map(async ([page, url]) => [page, await download(url)])));
+const pages = Object.fromEntries(await Promise.all(Object.entries(CHART_URLS).map(async ([page, url]) => [page, await download(url, { waits: PATIENT })])));
 const seats = parseChart(pages);
 const report = renderReport(compareChart(seats, catalog), seats.size);
 await mkdir(values.report, { recursive: true });

@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { comparePages, isOfficialPage, pageText, renderReport } from './official-pages.js';
-import { readSite } from './official-download.js';
+import { comparePages, isOfficialPage, pageText, renderReport, rotate } from './official-pages.js';
+import { PATIENT, download } from './official-download.js';
 
 const filler = ' 기관 소개와 연혁 안내'.repeat(20);
 const catalog = (startsOn = '2026-02-09') => ({
@@ -81,19 +81,24 @@ test('이슈를 열고, 같은 차이는 다시 알리지 않고, 페이지를 �
   } finally { rmSync(dir, { recursive: true }); }
 });
 
-test('법원처럼 한 서버를 함께 쓰는 곳은 하나씩 쉬어 가며 읽고, 끊기면 오래 쉬었다가 다시 읽는다', async () => {
-  const waits = [], tried = [];
-  let blocked = 2;
-  const read = async url => { tried.push(url); return url === 'b' && blocked-- > 0 ? null : `글 ${url}`; };
-  const texts = await readSite(['a', 'b', 'c'], read, { gap: 4000, rest: 45_000, wait: async ms => { waits.push(ms); } });
-  assert.deepEqual([...texts.keys()], ['a', 'b', 'c']);
-  assert.deepEqual(tried, ['a', 'b', 'b', 'b', 'c']);
-  assert.deepEqual(waits, [4000, 45_000, 45_000, 4000]);
+test('법원은 날마다 시작하는 곳을 바꿔 엿새면 모두 한 번씩 앞쪽에서 읽는다', () => {
+  const courts = Array.from({ length: 39 }, (_, i) => `court${i}`);
+  const first = new Set();
+  for (let day = 24; day < 30; day++) {
+    const order = rotate(courts, `2026-12-${day}`);
+    assert.deepEqual([...order].sort(), [...courts].sort());
+    order.slice(0, 7).forEach(court => first.add(court));
+  }
+  assert.equal(first.size, 39);
+  assert.deepEqual(rotate([], '2026-12-24'), []);
 });
 
-test('계속 끊기면 남은 페이지를 더 두드리지 않는다', async () => {
-  const tried = [];
-  const texts = await readSite(['a', 'b', 'c'], async url => { tried.push(url); return null; }, { gap: 1, rest: 1, wait: async () => {} });
-  assert.equal(texts.size, 0);
-  assert.deepEqual(tried, ['a', 'a', 'a']);
+test('연결이 안 되면 정한 시간만큼 기다리며 다시 시도하고, 끝내 안 되면 실패로 끝낸다', async () => {
+  const waits = [];
+  let calls = 0;
+  const wait = async ms => { waits.push(ms); };
+  const fetcher = async () => { if (++calls < 4) throw new Error('timeout'); return { ok: true, status: 200, text: async () => '글' }; };
+  assert.equal(await download('https://x', { waits: PATIENT, wait, fetcher }), '글');
+  assert.deepEqual(waits, PATIENT.slice(0, 3));
+  await assert.rejects(download('https://x', { waits: [1], wait, fetcher: async () => { throw new Error('timeout'); } }), /열기 실패/);
 });
