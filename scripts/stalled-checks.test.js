@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { CHECKS, renderStalled, stalled } from './stalled-checks.js';
+import { CHECKS, renderStalled, rerunnable, stalled } from './stalled-checks.js';
 
 const now = Date.parse('2026-12-24T07:00:00Z');
 const run = (hours, conclusion = 'success', event = 'workflow_dispatch') => ({ created_at: new Date(now - hours * 3600_000).toISOString(), status: 'completed', conclusion, event });
@@ -46,4 +46,17 @@ test('화면은 여섯 시간 넘게 성공한 확인이 없으면 멈췄다고 
   assert.match(ago(7).text, /7시간째 멈춰/);
   assert.match(ago(72).text, /3일째 멈춰/);
   assert.equal(watchText(undefined, now), null);
+});
+
+test('하루 한 번 도는 대조가 실패하면 두 시간 뒤부터 실패한 작업만 세 번까지 다시 돌린다', () => {
+  const failed = (hours, attempt = 1, conclusion = 'failure') => ({ id: 7, run_attempt: attempt, created_at: new Date(now - 9 * 3600_000).toISOString(),
+    updated_at: new Date(now - hours * 3600_000).toISOString(), status: 'completed', conclusion });
+  const pick = list => rerunnable({ 'official-pages.yml': list }, now).map(r => r.id);
+  assert.deepEqual(pick([failed(2.1)]), [7]);
+  assert.deepEqual(pick([failed(1)]), [], '방금 실패했으면 기다린다');
+  assert.deepEqual(pick([failed(2.1, 4)]), [], '네 번째 실패 뒤에는 멈춘다');
+  assert.deepEqual(pick([{ ...failed(3), status: 'in_progress', conclusion: null }]), []);
+  assert.deepEqual(pick([run(1), failed(5)]), [], '뒤에 성공한 실행이 있으면 다시 돌리지 않는다');
+  assert.deepEqual(pick([{ ...failed(3), created_at: new Date(now - 21 * 3600_000).toISOString() }]), [], '다음 날 점검이 가까우면 맡긴다');
+  assert.deepEqual(rerunnable({ 'personnel-watch.yml': [failed(3)] }, now), [], '매시간 도는 점검은 저절로 다시 돈다');
 });

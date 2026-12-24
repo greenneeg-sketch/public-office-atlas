@@ -375,6 +375,8 @@ export function applyActing(catalog, change) {
   const colleagues = catalog.offices.filter(o => base?.organizationId && o.organizationId === base.organizationId).map(o => o.id);
   const person = resolvePerson(catalog, [actingId, ...colleagues], change.name, change.startsOn);
   person.relatedSourceIds = [...new Set([...(person.relatedSourceIds ?? []), sourceId])];
+  // 대행이 바뀌면 앞사람의 대행을 끝낸다.
+  for (const t of catalog.terms) if (t.officeId === actingId && t.personId !== person.id && !t.endsOn) closeTerm(t, shiftDay(change.startsOn, -1), sourceId);
   if (!catalog.terms.some(t => t.officeId === actingId && t.personId === person.id && !t.endsOn)) {
     catalog.terms.push({
       officeId: actingId, personId: person.id,
@@ -425,8 +427,12 @@ export function applyPartyLeadership(assembly, change) {
   const roles = assembly.leadership.parties[change.party];
   const role = roles.find(r => r.title === change.title);
   if (!role || role.name === change.name) return false;
-  const sourceId = `auto-party-${change.startsOn}`;
+  // 같은 날 여러 자리가 바뀌어도 출처가 섞이지 않게 정당과 자리의 순서를 붙인다.
+  const sourceId = `auto-party-${change.startsOn}-${Object.keys(assembly.leadership.parties).indexOf(change.party)}-${roles.indexOf(role)}`;
+  role.previous = { name: role.name, memberId: role.memberId, sourceId: role.sourceId };
+  delete role.recheck;
   assembly.leadership.sources[sourceId] = {
+    datedOn: change.startsOn,
     title: `${change.party} ${change.title} ${change.name} 선출 보도 (자동 반영)`,
     url: change.articles[0].link
   };

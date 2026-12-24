@@ -62,7 +62,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      actions: read
+      # 실패한 하루 한 번 대조를 다시 돌리려면 write가 필요하다.
+      actions: write
       contents: read
       issues: write
     steps:
@@ -76,7 +77,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/check-stalled.js --report "$RUNNER_TEMP/stalled"
+          node scripts/check-stalled.js --rerun --report "$RUNNER_TEMP/stalled"
           cat "$RUNNER_TEMP/stalled/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Open, update or close the alert issue
         env:

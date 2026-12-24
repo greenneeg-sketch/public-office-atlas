@@ -116,10 +116,10 @@ export function actingIn(title, keywords) {
 }
 
 const FAMILY = /부친|모친|장인상|장모|부인|배우자|남편|아들|딸|자녀|시부|시모|빙부|빙모|조모|조부|부고|부음/;
-const UNDECIDED = '(?!\\s*["\'”’]?\\s*(?:요구|촉구|압박|하라|하나|해야|안\\b|론|설|위기|여부|기로|반대|거부|일축|시사|검토|의사|임박|가능|전망|예정|공방|논란|철회|청원|건의|주장|선언|권고|추진|될|되나|시\\s|무효))';
+const UNDECIDED = '(?!\\s*["\'”’]?\\s*(?:요구|촉구|압박|하라|하나|해야|안\\b|론|설|위기|여부|기로|반대|거부|일축|시사|검토|의사|임박|가능|전망|예정|공방|논란|철회|청원|건의|주장|선언|권고|추진|될|되나|시\\s|무효|취소|번복|반려|(?:보도[는가]?\\s*)?(?:오보|사실\\s*(?:아냐|아니|무근))))';
 const LEAVING = [
   { type: 'suspension', source: `(?:직무\\s?정지)(?!\\s*(?:효력|가처분|취소|기간|무효|해제))${UNDECIDED}` },
-  { type: 'death', source: '(?:숙환으로\\s*|지병으로\\s*)?(?:별세|타계|사망|숨져|숨진)' },
+  { type: 'death', source: '(?:숙환으로\\s*|지병으로\\s*)?(?:별세|타계|사망|숨져|숨진)(?!\\s*(?:설|보도|소식|은|는)?\\s*(?:오보|사실\\s*(?:아냐|아니|무근)|확산|부인)|설)' },
   { type: 'resignation', source: '(?:면직안|면직|사표|사의|사임안|사직서|사임서)\\s*(?:를|을)?\\s*(?:당일\\s*|전격\\s*)?(?:재가|수리|수용|수락)(?!\\s*(?:않|안|여부|검토|촉구|요구|예정|거부|할|하나))' },
   { type: 'resignation', source: `(?:[\\d가-힣 ]{1,14}만에\\s*)?(?:전격\\s*|자진\\s*|결국\\s*|끝내\\s*)?(?:사임|사퇴|퇴임|이임|면직|해임|파면|경질)(?:했다|됐다|식)?(?=$|[\\s,.…·"'”’(])${UNDECIDED}` }
 ];
@@ -166,11 +166,36 @@ function namedAs(title, keywords, name, after = '') {
 // 자동 반영한 임명이 취소됐거나 오보였는지. 요구·주장·소송 단계는 제외한다.
 export function cancelledIn(title, keywords, name) {
   if (!namedAs(title, keywords, name)) return false;
-  const act = '(?:임명|발탁|선임|지명|내정|취임)\\s*안?\\s*(?:을|를|이|은|는)?\\s*';
+  const act = '(?:임명|발탁|선임|지명|지정|내정|취임|선출|당선)\\s*안?\\s*(?:을|를|이|은|는)?\\s*';
   const revoked = new RegExp(`${act}(?:재가\\s*)?(?:을|를)?\\s*(?:전격\\s*|공식\\s*)?(?:취소|철회|번복)${UNDECIDED}`).test(title);
   const mistaken = new RegExp(`${act}(?:보도[는가]?\\s*)?(?:오보|사실\\s*(?:아냐|아니|무근))${UNDECIDED}`).test(title);
   return (revoked || mistaken) && !/[?？]|요구|촉구|하라|해야|소송|신청|청구|않|없|주장|서명|청원|검토|논의|불가|집회/.test(title);
 }
+
+const NOT_DONE = /[?？]|요구|촉구|하라|하나|해야|되나|될까|소송|청구|판결|법원|[12]심|항소|상고|않|없|안\s?(?:해|돼|한|된)|못|주장|서명|청원|검토|논의|불가|불투명|무산|실패|가능|전망|여부|시사|거부|집회/;
+
+// '특허법원장'의 '법원'처럼 직책이나 이름에 든 낱말은 빼고 본다.
+const unsettled = (title, keywords, name) => NOT_DONE.test(mentioned(title, keywords).sort((a, b) => b.length - a.length)
+  .reduce((text, keyword) => text.replace(new RegExp(role(keyword), 'g'), ' '), title).replaceAll(name, ' '));
+
+// 물러났다는 보도가 없던 일이 됐는지: 사표 반려, 사의 철회, 해임 취소, 오보
+export function reinstatedIn(title, keywords, name) {
+  if (!namedAs(title, keywords, name) || unsettled(title, keywords, name)) return false;
+  const leave = '(?:사의|사표|사직서|사임서|사임|사퇴|퇴임|면직|해임|파면|경질)';
+  return new RegExp(`${leave}\\s*(?:의사|표명|안|처분|재가)?\\s*(?:를|을)?\\s*(?:전격\\s*|공식\\s*)?(?:철회|반려|취소|번복)`).test(title)
+    || new RegExp(`(?:${leave}|별세|사망|타계)설?\\s*(?:보도|소식)?\\s*(?:은|는)?\\s*(?:오보|사실\\s*(?:아냐|아니|무근))`).test(title);
+}
+
+// 직무정지가 풀려 일을 다시 하는지
+export function liftedIn(title, keywords, name) {
+  if (!namedAs(title, keywords, name) || unsettled(title.replace(/법원(?!장)/g, ''), keywords, name)) return false;
+  return /직무\s?정지\s*(?:처분\s*)?(?:(?:효력|집행)\s?정지\s*)?(?:가처분\s*)?(?:신청\s*)?(?:을|를|이)?\s*(?:인용|해제|취소|풀려|풀렸)/.test(title)
+    || /(?:직무|업무)(?:에)?\s*(?:즉시\s*|전격\s*|공식\s*)?복귀/.test(title);
+}
+
+// 전직이나 고인으로 부르는 제목인지
+export const formerIn = (title, keywords, name) => mentioned(title, keywords).some(keyword =>
+  new RegExp(`(?<![가-힣])${escape(name)}\\s*(?:전|前)\\s*${role(keyword)}|(?:^|[^가-힣])(?:고|故|전|前)\\s*(?:${escape(name)}\\s*${role(keyword)}|${role(keyword)}\\s*${escape(name)})`).test(title));
 
 // 그 사람을 지금 그 직책에 있는 사람으로 부르는 제목인지
 export const servingIn = (title, keywords, name) => !/후보|내정|지명|하마평|거론|취소|철회|오보|물망/.test(title)

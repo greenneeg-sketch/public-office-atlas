@@ -1,9 +1,10 @@
-// 최근 자동 반영한 임명을 공식 페이지와 후속 보도로 다시 확인한다.
+// 최근 자동 반영한 임명·이탈·직무정지·대행·정당 지도부를 공식 페이지와 후속 보도로 다시 확인한다.
 //   node scripts/recheck-appointments.js [--report <폴더>] [--dry-run]
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { judge, recentAppointments, record, renderRecheck, undoAppointment } from '../src/appointment-recheck.js';
+import { judgeDeparture, judgeParty, recentDepartures, recentParty, recordDeparture, recordParty, undoDeparture, undoParty } from '../src/departure-recheck.js';
 import { pageText } from './official-pages.js';
 import { createSearch, incomplete } from './personnel-search.js';
 
@@ -26,28 +27,44 @@ async function readPages(officeId) {
   return texts.filter(Boolean);
 }
 
+const assembly = await read('assembly-members');
+const QUERIES = {
+  appointment: e => [`${e.name} ${e.keywords[0]}`, `${e.name} 임명 취소`, `${e.name} 임명 철회`],
+  vacancy: e => [`${e.name} ${e.keywords[0]}`, `${e.name} 전 ${e.keywords[0]}`, `${e.name} 사표 반려`, `${e.name} 사의 철회`],
+  suspension: e => [`${e.name} ${e.keywords[0]}`, `${e.name} 직무 복귀`, `${e.name} 직무정지`],
+  acting: e => [`${e.name} 직무대행`, `${e.name} 권한대행`],
+  party: e => [`${e.name} ${e.party} ${e.title}`, `${e.name} 선출 취소`]
+};
 const checked = [];
-for (const entry of recentAppointments(catalog, today)) {
+// 임명을 되돌리면 이탈·대행 기록도 달라지므로, 앞 단계를 마친 뒤 다음 대상을 고른다.
+for (const list of [() => recentAppointments(catalog, today).map(e => ({ kind: 'appointment', ...e })), () => recentDepartures(catalog, today), () => recentParty(assembly, today)]) for (const entry of list()) {
+  const { kind } = entry;
+  // 앞에서 이탈을 되돌리며 이미 끝낸 대행은 건너뛴다.
+  if (kind === 'acting' && (entry.term.endsOn || !catalog.terms.includes(entry.term))) continue;
   const missed = stats.failures.length;
   const articles = new Map();
-  for (const query of [`${entry.name} ${entry.keywords[0]}`, `${entry.name} 임명 취소`, `${entry.name} 임명 철회`]) for (const article of await search(query)) articles.set(article.title, article);
-  const found = await readPages(entry.officeId);
-  let verdict = judge(entry, [...articles.values()], found, today);
+  const [found, ...results] = await Promise.all([kind === 'party' ? [] : readPages(entry.officeId), ...QUERIES[kind](entry).map(search)]);
+  for (const article of results.flat()) articles.set(article.title, article);
+  const news = [...articles.values()];
+  let verdict = kind === 'party' ? judgeParty(entry, news, today) : (kind === 'appointment' ? judge : judgeDeparture)(entry, news, found, today);
   // 검색이 빠진 채로는 취소가 없었다고도, 반박 보도가 없었다고도 할 수 없다.
   if (stats.failures.length > missed) verdict = { result: 'waiting' };
-  if (verdict.result === 'cancelled' && !undoAppointment(catalog, entry, today)) {
-    verdict = { ...verdict, result: 'conflict', reason: '취소 보도가 확인됐지만 전임자 기록이 달라져 자동으로 되돌리지 못함' };
-  }
   if (verdict.result === 'cancelled') {
-    reversals.push({ officeId: entry.officeId, title: entry.title, name: entry.name, at: now.toISOString(),
+    const undone = kind === 'party' ? undoParty(assembly, entry) : kind === 'appointment' ? undoAppointment(catalog, entry, today) : undoDeparture(catalog, entry, verdict, today);
+    if (undone) reversals.push({ officeId: entry.officeId, kind, title: entry.title, name: entry.name, at: now.toISOString(),
       articles: verdict.articles.slice(0, 3).map(({ title, link }) => ({ title, link })) });
+    else verdict = { ...verdict, result: 'conflict', reason: '취소 보도가 확인됐지만 앞뒤 기록이 달라져 자동으로 되돌리지 못함' };
   }
-  if (['official', 'news'].includes(verdict.result)) record(catalog, entry, verdict, today);
+  if (['official', 'news'].includes(verdict.result)) {
+    if (kind === 'party') recordParty(entry, today);
+    else (kind === 'appointment' ? record : recordDeparture)(catalog, entry, verdict, today);
+  }
   checked.push({ entry, verdict });
-  console.log(`${entry.title} ${entry.name}: ${verdict.result}${verdict.reason ? ` (${verdict.reason})` : ''}${verdict.url ? ` ${verdict.url}` : ''}`);
+  console.log(`${entry.title} ${entry.name} ${kind}: ${verdict.result}${verdict.reason ? ` (${verdict.reason})` : ''}${verdict.url ? ` ${verdict.url}` : ''}`);
 }
 if (!values['dry-run'] && checked.some(c => ['official', 'news', 'cancelled'].includes(c.verdict.result))) {
   await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
+  if (checked.some(c => c.entry.kind === 'party')) await writeFile('data/assembly-members.json', JSON.stringify(assembly, null, 1) + '\n');
   await writeFile('data/appointment-reversals.json', JSON.stringify(reversals, null, 1) + '\n');
 }
 const { summary, issue } = renderRecheck(checked, reversals, today);

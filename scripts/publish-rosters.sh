@@ -3,7 +3,7 @@
 # GitHub Actions 전용: 다시 시도할 때 작업 폴더를 origin/main으로 되돌린다.
 set -euo pipefail
 if [ "${GITHUB_ACTIONS:-}" != "true" ]; then echo "GitHub Actions에서만 실행합니다." >&2; exit 1; fi
-data=(data/catalog.json data/official-rosters.json data/appointment-reversals.json data/official-portraits.json)
+data=(data/catalog.json data/official-rosters.json data/appointment-reversals.json data/official-portraits.json data/assembly-members.json)
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for attempt in 1 2 3; do

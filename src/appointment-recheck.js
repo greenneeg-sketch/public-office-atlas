@@ -6,11 +6,11 @@ import { outletOf } from './appointment-autoapply.js';
 import { officeTargets } from './extended-autoapply.js';
 import { cancelledIn, cleanTitle, servingIn } from './headline-match.js';
 
-const WINDOW_DAYS = 30;
-const PATIENCE_DAYS = 14;
-const kstDate = date => new Date(date.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
-const daysBetween = (from, to) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
-const outlets = articles => new Set(articles.map(a => outletOf(a.title)).filter(Boolean)).size;
+export const WINDOW_DAYS = 30;
+export const PATIENCE_DAYS = 14;
+export const kstDate = date => new Date(date.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+export const daysBetween = (from, to) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
+export const outlets = articles => new Set(articles.map(a => outletOf(a.title)).filter(Boolean)).size;
 
 export function recentAppointments(catalog, today) {
   const people = new Map(catalog.people.map(p => [p.id, p.name]));
@@ -99,16 +99,19 @@ export function undoAppointment(catalog, { officeId, term, sourceId, name }, tod
 export const withoutReversed = (articles, reversals) => articles.filter(a =>
   !reversals.some(r => a.title.includes(r.name) && a.date.getTime() <= Date.parse(r.at)));
 
+const LABEL = { vacancy: '이탈', suspension: '직무정지', acting: '대행', party: '선출' };
+const UNDONE = { vacancy: '사표 반려·사임 철회·오보가 매체 두 곳 이상에서 확인돼 다시 현직으로 되돌림', suspension: '직무 복귀가 매체 두 곳 이상에서 확인돼 직무정지를 풂',
+  acting: '대행 지정 취소·오보가 매체 두 곳 이상에서 확인돼 지움', party: '선출 취소·오보가 매체 두 곳 이상에서 확인돼 앞사람으로 되돌림' };
 export function renderRecheck(checked, reversals, today) {
   const link = a => `[${a.title}](${a.link})`;
   const count = result => checked.filter(c => c.verdict.result === result).length;
   const lines = checked.flatMap(({ entry, verdict }) => {
-    const who = `- **${entry.title} ${entry.name}** (${entry.appliedOn} 반영): `;
+    const who = `- **${entry.title} ${entry.name}** (${entry.appliedOn} ${LABEL[entry.kind] ?? '임명'} 반영): `;
     if (verdict.result === 'conflict') return [`${who}${verdict.reason} ${verdict.articles.slice(0, 2).map(link).join(', ')}`];
     return verdict.result === 'unconfirmed' ? [`${who}2주가 지나도록 공식 페이지나 후속 보도로 확인되지 않음`] : [];
   });
   const undone = reversals.filter(r => daysBetween(kstDate(new Date(r.at)), today) <= 7)
-    .map(r => `- **${r.title} ${r.name}**: 임명 취소·오보가 매체 두 곳 이상에서 확인돼 반영 전으로 되돌림 ${r.articles.slice(0, 2).map(link).join(', ')}`);
+    .map(r => `- **${r.title} ${r.name}**: ${UNDONE[r.kind] ?? '임명 취소·오보가 매체 두 곳 이상에서 확인돼 반영 전으로 되돌림'} ${r.articles.slice(0, 2).map(link).join(', ')}`);
   const all = [...undone, ...lines];
   const keys = [...undone.map(line => line.split('**')[1] + '되돌림'), ...lines.map(line => line.split(' [')[0])];
   const fingerprint = createHash('sha256').update(keys.sort().join('\n')).digest('hex').slice(0, 16);

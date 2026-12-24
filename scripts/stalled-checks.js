@@ -22,6 +22,16 @@ export function stalled(runs, now) {
   });
 }
 
+// 하루 한 번 도는 대조가 실패하면 다음 날까지 기다리지 않고, 두 시간 뒤부터 실패한 작업만 다시 돌린다(합쳐서 네 번까지).
+const DAILY = ['official-pages.yml', 'secretariat-roster.yml'];
+export function rerunnable(runs, now) {
+  return DAILY.flatMap(file => {
+    const last = runs[file]?.[0];
+    return last?.status === 'completed' && last.conclusion === 'failure' && last.run_attempt < 4
+      && now - Date.parse(last.updated_at) >= 2 * 3600_000 && now - Date.parse(last.created_at) < 20 * 3600_000 ? [{ file, id: last.id, attempt: last.run_attempt }] : [];
+  });
+}
+
 const kst = iso => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 export function renderStalled(list, now) {
   const lines = list.map(s => `- **${s.name}**: ${s.last ? `마지막 ${s.name.includes('호출') ? '호출' : '성공'} ${kst(s.last)}` : '성공한 기록 없음'}, `
