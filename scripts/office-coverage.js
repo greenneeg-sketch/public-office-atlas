@@ -15,7 +15,7 @@ export function coverageTargets(catalog, now) {
   const orgs = new Map(catalog.organizations.map(org => [org.id, org]));
   const visible = new Map(officeholdersOn(catalog, catalog.asOf, true, now)
     .map(office => [office.id, office]));
-  const candidates = catalog.offices.map(office => {
+  const candidates = catalog.offices.filter(o => !o.structureUntil).map(office => {
     const org = orgs.get(office.organizationId);
     const holders = visible.get(office.id)?.holders ?? [];
     const combined = office.title.includes(org.name) ? office.title : `${org.name} ${office.title}`;

@@ -32,6 +32,12 @@ test('공석으로 표시한 직책에는 현직자가 없다', () => {
   }
 });
 
+test('명단에서 사라진 직책에는 현직자와 딸린 직책이 없다', () => {
+  const retired = ids(catalog.offices.filter(o => o.structureUntil));
+  assert.deepEqual(catalog.terms.filter(t => retired.has(t.officeId) && !t.endsOn), []);
+  assert.deepEqual(catalog.offices.filter(o => !o.structureUntil && retired.has(o.parentId)), []);
+});
+
 test('한 사람이 같은 직책을 동시에 두 번 맡지 않는다', () => {
   const open = catalog.terms.filter(t => !t.endsOn).map(t => `${t.officeId} ${t.personId} ${t.label ?? ''}`);
   assert.deepEqual(open.filter((key, i) => open.indexOf(key) !== i), []);

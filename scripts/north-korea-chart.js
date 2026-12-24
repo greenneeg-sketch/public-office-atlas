@@ -16,8 +16,8 @@ const TOKEN = /<h3\b[^>]*>([\s\S]*?)<\/h3>|<span class="top"[^>]*>([\s\S]*?)<\/s
 export function parseChart(pages, minimum = MIN_PEOPLE) {
   const seats = new Map();
   let total = 0;
-  const add = (page, key, title, name, no) => {
-    if (!seats.has(key)) seats.set(key, { title, page, people: [] });
+  const add = (page, key, title, name, no, post) => {
+    if (!seats.has(key)) seats.set(key, { title, post, page, people: [] });
     // '-'라고 적힌 공석은 사람 없는 자리로 남긴다.
     if (!squash(name)) return;
     seats.get(key).people.push({ name: squash(name), no });
@@ -35,7 +35,7 @@ export function parseChart(pages, minimum = MIN_PEOPLE) {
         const inline = plain(m[5]).match(/^(총비서|위원장)\s*\((.+)\)$/);
         if (!inline && /[()]/.test(m[5])) continue;
         const post = inline ? inline[1] : /^부총리/.test(role) ? '부총리' : role;
-        add(page, `${squash(section)}/${squash(post)}`, plain(`${section} ${post}`), inline ? inline[2] : plain(m[5]), no);
+        add(page, `${squash(section)}/${squash(post)}`, plain(`${section} ${post}`), inline ? inline[2] : plain(m[5]), no, plain(post));
         no = null;
       }
     }
@@ -44,7 +44,7 @@ export function parseChart(pages, minimum = MIN_PEOPLE) {
   const before = total;
   for (const [, box] of uncomment(pages.outer).matchAll(/<div class="boxes[^"]*">\s*<p[^>]*>([\s\S]*?)<\/p>/g)) {
     const m = box.match(/^([\s\S]*)<strong>\s*(위원장|회장)\s+([\s\S]*?)<\/strong>/);
-    if (m) add('outer', `외곽기구/${squash(plain(m[1]) + m[2])}`, `외곽기구 ${plain(m[1])} ${m[2]}`, plain(m[3]), null);
+    if (m) add('outer', `외곽기구/${squash(plain(m[1]) + m[2])}`, `외곽기구 ${plain(m[1])} ${m[2]}`, plain(m[3]), null, plain(`${m[1]} ${m[2]}`));
   }
   if (total === before) throw new Error('외곽기구 기구도에서 아무도 읽지 못했습니다. 페이지 구조를 확인하세요.');
   // 페이지 구조가 바뀌어 일부만 읽은 결과를 '변동'으로 알리지 않는다.
@@ -82,7 +82,8 @@ const CABINET = { 내각사무국장: '내각사무국', 제2경제위원장겸�
 // 기구도가 다른 자리와 겹쳐 적는 자리. 의장은 상임위원장이, 상임위 부위원장은 부의장이 겸한다.
 const REPEATED = new Set(['최고인민회의/의장', '최고인민회의상임위원회/부위원장']);
 
-export function chartSeat({ id, title }) {
+export function chartSeat({ id, title, chartKey }) {
+  if (chartKey) return chartKey;
   if (SEATS[id]) return SEATS[id];
   const name = squash(title);
   if (id.startsWith('nk-party-dept-')) return `전문부서/${name.replace(/^당/, '').replace(/장$/, '')}`;
@@ -94,11 +95,35 @@ export function chartSeat({ id, title }) {
 }
 
 // 등록된 직책과 이어지는 기구도 자리. 자동 반영에 쓴다.
-export const chartSeats = (seats, catalog) => catalog.offices.filter(o => o.id.startsWith('nk-')).flatMap(office => {
+export const chartSeats = (seats, catalog) => catalog.offices.filter(o => o.id.startsWith('nk-') && !o.structureUntil).flatMap(office => {
   const key = chartSeat(office);
   const seat = key && seats.get(key);
   return seat ? [{ officeId: office.id, key, page: seat.page, people: seat.people }] : [];
 });
+
+// 기구도의 모든 자리(다른 자리와 겹쳐 적은 것과, 사람 없이 처음 보는 자리는 뺀다)
+export function chartList(seats, catalog) {
+  const own = catalog.offices.filter(o => o.id.startsWith('nk-'));
+  const by = retired => new Map(own.filter(o => Boolean(o.structureUntil) === retired).map(o => [chartSeat(o), o]));
+  const active = by(false), retired = by(true);
+  return [...seats].filter(([key, seat]) => !REPEATED.has(key) && (seat.people.length || active.has(key)))
+    .map(([key, seat]) => ({ key, title: seat.title, post: seat.post, page: seat.page, people: seat.people, office: active.get(key), retired: retired.get(key) }));
+}
+
+// '내각 우주공업성' → 우주공업상. 처음 보는 묶음이나 끝말을 모르는 이름은 정하지 않는다.
+const HEADS = [[/공업성$|성$/, m => m.replace(/성$/, '상')], [/위원회$/, m => m.replace(/회$/, '장')], [/국$/, m => `${m}장`], [/은행$/, m => `${m} 총재`], [/원$/, m => `${m}장`]];
+export function newChartOffice({ key, title, post: words, page }, catalog) {
+  const [section, post] = [key.split('/')[0], key.slice(key.indexOf('/') + 1)];
+  const siblings = catalog.offices.filter(o => o.id.startsWith('nk-') && !o.structureUntil && chartSeat(o)?.split('/')[0] === section);
+  if (!siblings.length || !post) return null;
+  const name = section === '내각' ? HEADS.find(([end]) => end.test(post))?.[1](words)
+    : section === '전문부서' ? (/부$/.test(post) ? `당 ${words}장` : null)
+      : section === '도직할시특별시당위원회' ? `${words} 당위원회 책임비서` : section === '도직할시특별시인민위원회' ? `${words} 인민위원회 위원장`
+        : section === '외곽기구' ? words : title;
+  if (!name) return null;
+  const parents = new Set(siblings.map(o => o.parentId ?? null));
+  return { id: `nk-chart-${page}`, organizationId: siblings[0].organizationId, title: name, ...(parents.size === 1 && !parents.has(null) ? { parentId: [...parents][0] } : {}), chartKey: key };
+}
 
 export function compareChart(seats, catalog) {
   const people = new Map(catalog.people.map(p => [p.id, p]));
@@ -107,7 +132,7 @@ export function compareChart(seats, catalog) {
   const matched = new Set(REPEATED);
   const numberOf = new Map();
   const sorted = list => list.map(p => p.name).sort().join();
-  for (const office of catalog.offices.filter(o => o.id.startsWith('nk-'))) {
+  for (const office of catalog.offices.filter(o => o.id.startsWith('nk-') && !o.structureUntil)) {
     const terms = catalog.terms.filter(t => t.officeId === office.id && !t.endsOn);
     const key = chartSeat(office);
     const seat = key ? seats.get(key) : null;
@@ -120,7 +145,7 @@ export function compareChart(seats, catalog) {
       return { name: squash(person.name), no, term };
     });
     const official = seat?.people ?? [];
-    const finding = type => ({ type, title: office.title, official, catalog: current.map(({ name, no }) => ({ name, no })) });
+    const finding = type => ({ type, key, title: office.title, official, catalog: current.map(({ name, no }) => ({ name, no })) });
     if (!seat) { findings.push(finding('unlisted')); continue; }
     if (sorted(official) !== sorted(current)) { findings.push(finding('changed')); continue; }
     // 이름이 같아도 포털의 인물 번호가 다르면 다른 사람이다. 사진이 없으면 그 사람의 다른 자리에 적힌 번호와 견준다.
@@ -141,7 +166,7 @@ export function compareChart(seats, catalog) {
       findings.push({ ...finding('confirm'), session: seats.session });
     }
   }
-  for (const [key, seat] of seats) if (!matched.has(key) && seat.people.length) findings.push({ type: 'missing', title: seat.title, official: seat.people, catalog: [] });
+  for (const [key, seat] of seats) if (!matched.has(key) && seat.people.length) findings.push({ type: 'missing', key, title: seat.title, official: seat.people, catalog: [] });
   return findings;
 }
 

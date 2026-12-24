@@ -55,7 +55,7 @@ export function officeTargets(catalog) {
     if (!candidates.has(keyword)) candidates.set(keyword, new Set());
     candidates.get(keyword).add(office.id);
   };
-  for (const office of catalog.offices) {
+  for (const office of catalog.offices.filter(o => !o.structureUntil)) {
     const org = orgs.get(office.organizationId);
     for (const a of office.aliases ?? []) addCandidate(office, a);
     if (org) addCandidate(office, `${org.name} ${office.title}`);
@@ -113,7 +113,7 @@ export function officeTargets(catalog) {
   }
 
   const targets = [];
-  for (const office of catalog.offices) {
+  for (const office of catalog.offices.filter(o => !o.structureUntil)) {
     const aliases = office.aliases ?? [];
     const org = orgs.get(office.organizationId);
     const country = office.country ?? org?.country ?? 'KR';

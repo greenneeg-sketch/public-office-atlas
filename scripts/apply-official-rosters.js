@@ -2,11 +2,12 @@
 //   node scripts/apply-official-rosters.js north-korea|secretariat|foreign
 import { readFile, writeFile } from 'node:fs/promises';
 import { applyRoster, confirmNominees, portalNumbers, snapshot } from '../src/roster-autoapply.js';
+import { settleStructure } from '../src/roster-structure.js';
 import { decide, settleActing } from '../src/foreign-holders.js';
 import { commonsPortrait, foreignRows } from './foreign-sources.js';
-import { CHART_URLS, chartSeats, parseChart } from './north-korea-chart.js';
+import { CHART_URLS, chartList, chartSeat, chartSeats, newChartOffice, parseChart } from './north-korea-chart.js';
 import { PATIENT, download } from './official-download.js';
-import { ROSTER_URL, parseRoster, rosterSeats } from './secretariat-roster.js';
+import { ROSTER_URL, newSecretary, parseRoster, rosterList, rosterSeats } from './secretariat-roster.js';
 
 const roster = process.argv[2];
 const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
@@ -16,12 +17,24 @@ const remembered = await read('official-rosters');
 const before = JSON.stringify(catalog);
 const holds = test => person => catalog.terms.some(t => t.personId === person.id && test(t.officeId));
 
+// 생기거나 사라진 직책을 먼저 정한 뒤, 새 직책까지 포함해 사람을 반영한다.
+function settle(listed, options) {
+  const done = settleStructure(catalog, listed, remembered[roster], remembered[`${roster}-pending`], { today, ...options });
+  remembered[roster] = done.memory;
+  remembered[`${roster}-pending`] = done.pending;
+  return done;
+}
+
+const chartPage = key => (/^(?:조선노동당|당중앙|정치국|비서국|전문부서|도직할시특별시당)/.test(key) ? 'party' : key.startsWith('외곽기구') ? 'outer' : 'state');
 async function northKorea() {
   const pages = Object.fromEntries(await Promise.all(Object.entries(CHART_URLS).map(async ([page, url]) => [page, await download(url, { waits: PATIENT })])));
   const chart = parseChart(pages);
+  const structure = settle(chartList(chart, catalog), { sourceId: seat => `nk-chart-${seat.page ?? chartPage(seat.key)}-${today}`,
+    officeFor: key => catalog.offices.find(o => o.id.startsWith('nk-') && !o.structureUntil && chartSeat(o) === key), create: seat => newChartOffice(seat, catalog), fields: seat => ({ chartKey: seat.key }) });
   const seats = chartSeats(chart, catalog).map(seat => ({ ...seat, sourceId: `nk-chart-${seat.page}-${today}` }));
   const result = applyRoster(catalog, seats, remembered[roster], { today, belongs: holds(id => id.startsWith('nk-')) });
   if (chart.session) result.applied.push(...confirmNominees(catalog, seats, chart.session, today));
+  result.structure = structure;
   const names = { party: '노동당', state: '국가기구', outer: '외곽기구' };
   const sources = Object.entries(CHART_URLS).map(([page, url]) => ({ id: `nk-chart-${page}-${today}`, kind: 'official',
     title: `통일부 북한정보포털 · ${names[page]} 권력기구도 (${today} 확인)`, url, datedOn: today }));
@@ -40,9 +53,13 @@ async function northKorea() {
 }
 
 async function secretariat() {
-  const seats = rosterSeats(parseRoster(await download(ROSTER_URL)), catalog).map(seat => ({ ...seat, sourceId: `president-roster-${today}` }));
+  const rows = parseRoster(await download(ROSTER_URL));
+  const listed = rosterList(rows, catalog);
+  const structure = settle(listed, { sourceId: () => `president-roster-${today}`, create: seat => newSecretary(seat, listed, catalog) });
+  const seats = rosterSeats(rows, catalog).map(seat => ({ ...seat, sourceId: `president-roster-${today}` }));
   const executive = new Set(catalog.offices.filter(o => o.organizationId === 'executive').map(o => o.id));
   const result = applyRoster(catalog, seats, remembered[roster], { today, belongs: holds(id => executive.has(id)), flagNamesakes: true });
+  result.structure = structure;
   return { seats, result, sources: [{ id: `president-roster-${today}`, kind: 'official',
     title: `청와대 · 대통령비서실 비서관급 공개 명단 (${today} 확인)`, url: ROSTER_URL, datedOn: today }] };
 }
@@ -86,6 +103,8 @@ const next = { ...remembered, [roster]: { ...remembered[roster], ...snapshot(sea
 const lines = Object.entries(next).map(([name, list]) =>
   ` ${JSON.stringify(name)}: {\n${Object.entries(list).map(([key, people]) => `  ${JSON.stringify(key)}: ${JSON.stringify(people)}`).join(',\n')}\n }`);
 await writeFile('data/official-rosters.json', `{\n${lines.join(',\n')}\n}\n`);
-for (const { text: line } of result.applied) console.log(`반영: ${line}`);
+const structure = result.structure ?? { applied: [], held: [] };
+for (const { text: line } of [...structure.applied, ...result.applied]) console.log(`반영: ${line}`);
 for (const seat of result.skipped) console.log(`보류(같은 이름이 여럿): ${seat.key}`);
-console.log(`공식 명단 ${seats.length}자리 확인, 자동 반영 ${result.applied.length}건, 새 인물 ${result.added.length}명`);
+for (const [reason, list] of Map.groupBy(structure.held, h => h.reason)) console.log(`직책 보류(${reason}): ${list.map(h => h.title).join(', ')}`);
+console.log(`공식 명단 ${seats.length}자리 확인, 자동 반영 ${structure.applied.length + result.applied.length}건, 새 인물 ${result.added.length}명`);

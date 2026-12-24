@@ -1,4 +1,4 @@
-import { isDate, latestOfficeDate, officeholdersOn } from './catalog.js?v=estimated-end';
+import { isDate, latestOfficeDate, officeholdersOn } from './catalog.js?v=structure-until';
 import { assemblyOn, assemblyPeople, datedMembership, districtSearchText, historySources } from './assembly-members.js';
 
 const root = new URL('../', import.meta.url);

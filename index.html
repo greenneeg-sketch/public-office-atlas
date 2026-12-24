@@ -452,8 +452,8 @@ import * as THREE from 'three';
 import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=living-flame';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, dressHangangBridges, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=blender-bridges';
-import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=official-portraits';
-import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=estimated-end';
+import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=structure-until';
+import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=structure-until';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
@@ -5357,7 +5357,10 @@ function executiveChart() {
   const sections = relevant.map(org => {
     const root = org.id === rootId;
     const roles = organizationRows(org, root ? 'president' : null);
-    return roles ? `<details><summary>${esc(root ? '청와대 비서실' : org.name)}</summary><ul>${roles}</ul></details>` : '';
+    // 공식 명단에서 사라진 직책은 지우지 않고 마지막으로 있던 날과 함께 적는다.
+    const retired = selectedDate ? '' : catalog.offices.filter(office => office.organizationId === org.id && office.structureUntil)
+      .map(office => `<li><span class="executive-role-empty">${esc(office.title)} · 폐지(공식 명단에서 빠짐), ${esc(office.structureUntil)}까지</span></li>`).join('');
+    return roles ? `<details><summary>${esc(root ? '청와대 비서실' : org.name)}</summary><ul>${roles}${retired}</ul></details>` : '';
   }).join('');
   const params = new URLSearchParams({ scope: 'executive' });
   if (selectedDate) params.set('date', selectedDate);

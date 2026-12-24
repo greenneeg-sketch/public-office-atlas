@@ -24,9 +24,31 @@ export function parseRoster(html) {
 const findOffice = (offices, key) => offices.find(o => squash(o.title) === key)
   ?? offices.find(o => (o.aliases ?? []).some(alias => squash(alias) === key));
 
+const executive = (catalog, retired = false) => catalog.offices.filter(o => o.organizationId === 'executive' && Boolean(o.structureUntil) === retired);
+
+// 명단의 모든 자리. 등록되지 않은 자리도 순서대로 담는다.
+export function rosterList(rows, catalog) {
+  const seats = new Map();
+  for (const { title, name } of rows) {
+    const key = squash(title);
+    if (!seats.has(key)) seats.set(key, { key, title, people: [], office: findOffice(executive(catalog), key), retired: findOffice(executive(catalog, true), key) });
+    if (name) seats.get(key).people.push({ name, no: null });
+  }
+  return [...seats.values()];
+}
+
+// 명단은 상급자별로 묶여 있다. 앞뒤 자리의 상급자가 같으면 그 아래에, 아니면 비서실장 아래에 둔다.
+export function newSecretary(seat, listed, catalog) {
+  const at = listed.indexOf(seat);
+  const [before, after] = [listed.slice(0, at).findLast(s => s.office), listed.slice(at + 1).find(s => s.office)].map(s => s?.office.parentId);
+  const chief = catalog.offices.find(o => o.title === '대통령비서실장');
+  const parentId = /수석비서관$|보좌관$/.test(seat.title) ? chief?.parentId ?? null : before && before === after ? before : chief?.id ?? null;
+  return { id: 'secretary-roster', organizationId: 'executive', title: seat.title, parentId };
+}
+
 // 공개 명단의 자리를 등록된 직책과 잇는다. 자동 반영에 쓴다.
 export function rosterSeats(rows, catalog) {
-  const offices = catalog.offices.filter(o => o.organizationId === 'executive');
+  const offices = executive(catalog);
   const seats = new Map();
   for (const { title, name } of rows) {
     const key = squash(title);
@@ -50,7 +72,7 @@ export function compareRoster(rows, catalog, now = Date.now()) {
   const matched = new Set();
   for (const [key, { title, names }] of listed) {
     const office = findOffice(offices, key);
-    if (!office) { findings.push({ type: 'missing', title, official: names, catalog: [] }); continue; }
+    if (!office) { findings.push({ type: 'missing', key, title, official: names, catalog: [] }); continue; }
     matched.add(office.id);
     const current = office.holders.map(holder => holder.name);
     if (names.map(squash).sort().join() !== current.map(squash).sort().join()) {
@@ -62,7 +84,7 @@ export function compareRoster(rows, catalog, now = Date.now()) {
     // 명단에 없다고 사이트에 이미 표시한 사람은 다시 알리지 않는다.
     const cited = office.holders.filter(holder => !holder.term.label?.includes('공식 명단에 직책 없음') &&
       [...holder.term.sources, ...holder.term.verificationSources].some(source => source.url === ROSTER_URL));
-    if (cited.length) findings.push({ type: 'unlisted', title: office.title, official: [], catalog: cited.map(h => h.name) });
+    if (cited.length) findings.push({ type: 'unlisted', key: squash(office.title), title: office.title, official: [], catalog: cited.map(h => h.name) });
   }
   return findings;
 }

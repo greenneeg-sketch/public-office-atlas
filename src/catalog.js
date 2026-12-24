@@ -44,7 +44,8 @@ export function officeholdersOn(catalog, date, latest = false, now = Date.now())
   const resolveSources = ids => ids.map(id => sources.get(id)).filter(Boolean);
   const appointments = latest ? appointmentDates(catalog, now) : new Map();
   const dateFor = office => latest ? officeDate(office, date, appointments) : date;
-  return catalog.offices.filter(office => !office.structureFrom || office.structureFrom <= dateFor(office)).map(office => {
+  return catalog.offices.filter(office => (!office.structureFrom || office.structureFrom <= dateFor(office))
+    && (!office.structureUntil || dateFor(office) <= office.structureUntil)).map(office => {
     const lookupDate = dateFor(office);
     const terms = catalog.terms.filter(term => term.officeId === office.id);
     const records = terms.filter(term => (term.startsOn ?? term.firstVerifiedOn) <= lookupDate
