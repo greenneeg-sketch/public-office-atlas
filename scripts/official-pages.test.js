@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { comparePages, isOfficialPage, pageText, renderReport } from './official-pages.js';
+import { readSite } from './official-download.js';
 
 const filler = ' 기관 소개와 연혁 안내'.repeat(20);
 const catalog = (startsOn = '2026-02-09') => ({
@@ -78,4 +79,21 @@ test('이슈를 열고, 같은 차이는 다시 알리지 않고, 페이지를 �
     assert.doesNotMatch(run([], '7', opened.issue).calls, /issue (edit|comment|close|create)/);
     assert.match(run([[page.url, `홍길동${filler}`]], '7', opened.issue).calls, /issue close/);
   } finally { rmSync(dir, { recursive: true }); }
+});
+
+test('법원처럼 한 서버를 함께 쓰는 곳은 하나씩 쉬어 가며 읽고, 끊기면 오래 쉬었다가 다시 읽는다', async () => {
+  const waits = [], tried = [];
+  let blocked = 2;
+  const read = async url => { tried.push(url); return url === 'b' && blocked-- > 0 ? null : `글 ${url}`; };
+  const texts = await readSite(['a', 'b', 'c'], read, { gap: 4000, rest: 45_000, wait: async ms => { waits.push(ms); } });
+  assert.deepEqual([...texts.keys()], ['a', 'b', 'c']);
+  assert.deepEqual(tried, ['a', 'b', 'b', 'b', 'c']);
+  assert.deepEqual(waits, [4000, 45_000, 45_000, 4000]);
+});
+
+test('계속 끊기면 남은 페이지를 더 두드리지 않는다', async () => {
+  const tried = [];
+  const texts = await readSite(['a', 'b', 'c'], async url => { tried.push(url); return null; }, { gap: 1, rest: 1, wait: async () => {} });
+  assert.equal(texts.size, 0);
+  assert.deepEqual(tried, ['a', 'a', 'a']);
 });

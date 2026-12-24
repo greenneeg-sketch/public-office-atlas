@@ -59,3 +59,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/north-korea-chart" north-korea-chart '[명단 차이] 북한 권력기구도 대조' '통일부 북한 권력기구도와 현직자 차이'
+
+  # 북한을 뺀 해외 직책. 위키백과와 위키데이터가 이틀 이어서 같은 사람을 가리킬 때만 반영한다.
+  foreign:
+    permissions:
+      contents: write
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Apply confirmed changes of foreign office holders
+        shell: bash
+        run: scripts/publish-rosters.sh foreign | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Summarize unsettled foreign changes
+        if: ${{ !cancelled() }}
+        run: |
+          node scripts/check-foreign-holders.js --report "$RUNNER_TEMP/foreign-holders"
+          cat "$RUNNER_TEMP/foreign-holders/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the review issue
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/foreign-holders" foreign-holders '[인사 검토] 해외 인사 대조' '자동으로 정하지 못한 해외 인사'

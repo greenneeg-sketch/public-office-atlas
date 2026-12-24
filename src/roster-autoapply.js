@@ -10,13 +10,14 @@ const entries = seat => seat.people.map(entry).sort();
 export const snapshot = (seats, { previous = {}, skipped = [] } = {}) => Object.fromEntries(seats
   .map(seat => [seat.key, skipped.some(s => s.key === seat.key) ? previous[seat.key] : entries(seat)]).sort(([a], [b]) => (a < b ? -1 : 1)));
 
+const numberField = no => (no.startsWith('Q') ? 'wikidataId' : 'portalId');
 const spaceless = name => name.replace(/\s/g, '');
 const dayBefore = iso => new Date(Date.parse(iso) - 86_400_000).toISOString().slice(0, 10);
 
-// 북한정보포털 인물 번호. 사진 출처 주소에도 적혀 있다.
+// 인물 고유 번호: 북한정보포털 번호(사진 출처 주소에도 적혀 있다)나 위키데이터 번호(Q로 시작)
 export function portalNumbers(catalog) {
   const urls = new Map(catalog.sources.map(s => [s.id, s.url]));
-  return new Map(catalog.people.map(p => [p.id, p.portalId ?? urls.get(p.photo?.sourceId)?.match(/prsnMngNo=(\d+)/)?.[1]]).filter(([, no]) => no));
+  return new Map(catalog.people.map(p => [p.id, p.portalId ?? p.wikidataId ?? urls.get(p.photo?.sourceId)?.match(/prsnMngNo=(\d+)/)?.[1]]).filter(([, no]) => no));
 }
 
 // seats: [{ officeId, key, sourceId, people: [{ name, no }] }], previous: 지난번 snapshot
@@ -52,14 +53,14 @@ export function applyRoster(catalog, seats, previous, { today, belongs = () => t
       const { name, no } = seat.people[i];
       let person = found[0];
       if (!person) {
-        const id = no ? `kp-portal-${no}` : `roster-${seat.officeId}-${today.replaceAll('-', '')}${i ? `-${i + 1}` : ''}`;
+        const id = no ? `${no.startsWith('Q') ? 'wikidata' : 'kp-portal'}-${no}` : `roster-${seat.officeId}-${today.replaceAll('-', '')}${i ? `-${i + 1}` : ''}`;
         person = { id, name, relatedSourceIds: [seat.sourceId] };
         const namesakes = flagNamesakes ? catalog.people.filter(p => spaceless(p.name) === spaceless(name)) : unsure;
         if (namesakes.length) person.identityReviewIds = namesakes.map(p => p.id);
         catalog.people.push(person);
         result.added.push(person);
       }
-      if (no && !numbers.has(person.id)) { person.portalId = no; numbers.set(person.id, no); }
+      if (no && !numbers.has(person.id)) { person[numberField(no)] = no; numbers.set(person.id, no); }
       return person;
     });
     const wanted = new Set(people.map(p => p.id));
@@ -67,8 +68,9 @@ export function applyRoster(catalog, seats, previous, { today, belongs = () => t
     const leaving = open.filter(t => !wanted.has(t.personId));
     const joining = people.filter(p => !open.some(t => t.personId === p.id));
     if (!leaving.length && !joining.length) continue;
-    for (const term of leaving) closeTerm(term, dayBefore(today), seat.sourceId);
-    for (const person of joining) catalog.terms.push({ officeId: seat.officeId, personId: person.id, firstVerifiedOn: today,
+    for (const term of leaving) closeTerm(term, dayBefore(seat.startsOn ?? today), seat.sourceId);
+    for (const person of joining) catalog.terms.push({ officeId: seat.officeId, personId: person.id,
+      ...(seat.startsOn ? { startsOn: seat.startsOn } : { firstVerifiedOn: today }), ...(seat.label ? { label: seat.label } : {}),
       endsOn: null, lastVerifiedOn: today, sourceIds: [seat.sourceId], verificationSourceIds: [seat.sourceId] });
     const office = catalog.offices.find(o => o.id === seat.officeId);
     office.asOf = today;
@@ -90,7 +92,7 @@ function rememberNumbers(catalog, seats) {
     const holders = catalog.people.filter(p => !numbers.has(p.id) && spaceless(p.name) === spaceless(name)
       && catalog.terms.some(t => t.officeId === seat.officeId && t.personId === p.id && !t.endsOn));
     if (holders.length !== 1) continue;
-    holders[0].portalId = no;
+    holders[0][numberField(no)] = no;
     numbers.set(holders[0].id, no);
     used.add(no);
   }

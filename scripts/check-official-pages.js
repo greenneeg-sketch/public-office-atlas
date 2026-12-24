@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
+import { readSite } from './official-download.js';
 import { WIKI_PAGES, comparePages, currentHolders, isOfficialPage, names, pageText, renderReport } from './official-pages.js';
 
 const { values } = parseArgs({ options: { report: { type: 'string' }, build: { type: 'boolean' } } });
@@ -14,24 +15,29 @@ const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).forma
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
 
 const failures = new Map();
-async function read(url) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
+async function read(url, attempts = 2) {
+  for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(12_000),
         headers: { 'User-Agent': 'PublicOfficeAtlas/1.0 (public personnel source monitoring)' } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return pageText(new Uint8Array(await response.arrayBuffer()), response.headers.get('content-type') ?? '');
-    } catch (error) { failures.set(url, error.cause?.code ?? (error.message || error.name)); if (attempt === 1) await pause(3000); }
+    } catch (error) { failures.set(url, error.cause?.code ?? (error.message || error.name)); if (attempt < attempts) await pause(3000); }
   }
   return null;
 }
-// 법원·공소청처럼 같은 기관의 페이지가 많으면 몰아서 요청할 때 거절될 수 있어, 기관마다 두 개씩만 읽는다.
+// 같은 기관의 페이지가 많으면 몰아서 요청할 때 거절될 수 있어, 기관마다 두 개씩만 읽는다.
+// 법원 39곳은 서버 하나를 함께 쓰고, GitHub에서는 17곳쯤 읽으면 끊긴다(2026-12-24). 그래서 하나씩 천천히 읽는다.
+const SHARED_SERVER = 'scourt.go.kr';
 async function readAll(urls) {
   const texts = new Map();
   const sites = Map.groupBy(urls, url => new URL(url).hostname.split('.').slice(-3).join('.'));
-  await Promise.all([...sites.values()].flatMap(waiting => [0, 1].map(async () => {
-    while (waiting.length) { const url = waiting.shift(); const text = await read(url); if (text) texts.set(url, text); }
-  })));
+  const shared = sites.get(SHARED_SERVER) ?? [];
+  sites.delete(SHARED_SERVER);
+  await Promise.all([readSite(shared, url => read(url, 1)).then(found => { for (const [url, text] of found) texts.set(url, text); }),
+    ...[...sites.values()].flatMap(waiting => [0, 1].map(async () => {
+      while (waiting.length) { const url = waiting.shift(); const text = await read(url); if (text) texts.set(url, text); }
+    }))]);
   return texts;
 }
 

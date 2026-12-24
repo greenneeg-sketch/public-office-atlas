@@ -1,7 +1,9 @@
-// 통일부 권력기구도나 청와대 비서관급 명단에서 바뀐 자리를 data/catalog.json에 반영한다.
-//   node scripts/apply-official-rosters.js north-korea|secretariat
+// 통일부 권력기구도, 청와대 비서관급 명단, 해외 직책 문서에서 바뀐 자리를 data/catalog.json에 반영한다.
+//   node scripts/apply-official-rosters.js north-korea|secretariat|foreign
 import { readFile, writeFile } from 'node:fs/promises';
 import { applyRoster, confirmNominees, portalNumbers, snapshot } from '../src/roster-autoapply.js';
+import { decide, settleActing } from '../src/foreign-holders.js';
+import { commonsPortrait, foreignRows } from './foreign-sources.js';
 import { CHART_URLS, chartSeats, parseChart } from './north-korea-chart.js';
 import { download } from './official-download.js';
 import { ROSTER_URL, parseRoster, rosterSeats } from './secretariat-roster.js';
@@ -45,8 +47,34 @@ async function secretariat() {
     title: `청와대 · 대통령비서실 비서관급 공개 명단 (${today} 확인)`, url: ROSTER_URL, datedOn: today }] };
 }
 
-const work = { 'north-korea': northKorea, secretariat }[roster];
-if (!work) throw new Error('north-korea 또는 secretariat 중 하나를 적어야 합니다.');
+async function foreign() {
+  const offices = await read('foreign-offices');
+  const rows = await foreignRows(offices, remembered.foreign);
+  const unread = rows.filter(row => row.unread);
+  if (unread.length > rows.length / 3) throw new Error(`해외 직책 ${rows.length}개 중 ${unread.length}개를 읽지 못했습니다.`);
+  const { seats: decided, pending } = decide(rows, remembered.foreign, remembered['foreign-pending'] ?? {}, today);
+  const seats = decided.map(seat => ({ ...seat, sourceId: `foreign-${seat.officeId}-${today}` }));
+  const ids = new Set(offices.map(o => o.officeId));
+  const result = applyRoster(catalog, seats, remembered.foreign, { today, belongs: holds(id => ids.has(id)) });
+  result.applied.push(...settleActing(catalog, rows, today));
+  remembered['foreign-pending'] = pending;
+  const title = id => catalog.offices.find(o => o.id === id).title;
+  const sources = offices.map(({ officeId, article }) => ({ id: `foreign-${officeId}-${today}`, title: `영문 위키백과 · ${title(officeId)} (${today} 확인)`,
+    url: `https://en.wikipedia.org/wiki/${encodeURIComponent(article.replaceAll(' ', '_'))}`, datedOn: today }));
+  for (const person of result.added) {
+    const row = rows.find(r => r.person?.no === person.wikidataId);
+    person.nativeName = row.native;
+    const photo = row.image ? await commonsPortrait(row.image).catch(() => null) : null;
+    if (!photo) continue;
+    const { page, ...shown } = photo;
+    person.photo = { ...shown, sourceId: `${person.id}-photo` };
+    sources.push({ id: `${person.id}-photo`, title: '위키미디어 공용 · 사진 원문과 이용 조건', url: page });
+  }
+  return { seats, result, sources };
+}
+
+const work = { 'north-korea': northKorea, secretariat, foreign }[roster];
+if (!work) throw new Error('north-korea, secretariat, foreign 중 하나를 적어야 합니다.');
 const { seats, result, sources } = await work();
 const text = JSON.stringify(catalog);
 for (const source of sources) {

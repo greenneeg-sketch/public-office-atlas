@@ -16833,7 +16833,8 @@
       "title": "상원의원"
      }
     ]
-   }
+   },
+   "wikidataId": "Q324546"
   },
   {
    "id": "scott-bessent",
@@ -16878,7 +16879,8 @@
      "예일대학교 정치학 학사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q7435987"
   },
   {
    "id": "pete-hegseth",
@@ -16919,7 +16921,8 @@
      "하버드대학교 케네디스쿨 공공정책학 석사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q7172014"
   },
   {
    "id": "todd-blanche",
@@ -16970,7 +16973,8 @@
      "브루클린로스쿨 법학박사(JD)"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q125628262"
   },
   {
    "id": "doug-burgum",
@@ -17011,7 +17015,8 @@
      "스탠퍼드대학교 경영학 석사(MBA)"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q22095395"
   },
   {
    "id": "brooke-rollins",
@@ -17042,7 +17047,8 @@
       "from": "2025"
      }
     ]
-   }
+   },
+   "wikidataId": "Q4974474"
   },
   {
    "id": "howard-lutnick",
@@ -17082,7 +17088,8 @@
      "해버퍼드칼리지 경제학 학사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q16194176"
   },
   {
    "id": "keith-sonderling",
@@ -17127,7 +17134,8 @@
       "from": "2026"
      }
     ]
-   }
+   },
+   "wikidataId": "Q73030183"
   },
   {
    "id": "robert-f-kennedy-jr",
@@ -17169,7 +17177,8 @@
      "페이스대학교 법학석사(LLM)"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q1352872"
   },
   {
    "id": "scott-turner",
@@ -17214,7 +17223,8 @@
      "일리노이대학교 어바나-섐페인 음성커뮤니케이션 학사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q7437419"
   },
   {
    "id": "sean-duffy",
@@ -17259,7 +17269,8 @@
       "title": "검사"
      }
     ]
-   }
+   },
+   "wikidataId": "Q1729888"
   },
   {
    "id": "chris-wright",
@@ -17299,7 +17310,8 @@
      "매사추세츠공과대학교(MIT) 기계공학 학사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q131225840"
   },
   {
    "id": "linda-mcmahon",
@@ -17339,7 +17351,8 @@
      "이스트캐롤라이나대학교 프랑스어 학사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q233905"
   },
   {
    "id": "doug-collins",
@@ -17381,7 +17394,8 @@
       "from": "2025"
      }
     ]
-   }
+   },
+   "wikidataId": "Q3162841"
   },
   {
    "id": "markwayne-mullin",
@@ -17422,7 +17436,8 @@
       "from": "2026"
      }
     ]
-   }
+   },
+   "wikidataId": "Q3448772"
   },
   {
    "id": "jd-vance",
@@ -17468,7 +17483,8 @@
      "예일대학교 법학박사(JD)"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q28935729"
   },
   {
    "id": "park-chan-dae",
@@ -18996,7 +19012,8 @@
      "펜실베이니아대학교 와튼스쿨 경제학 학사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q22686"
   },
   {
    "id": "takaichi-sanae",
@@ -19048,7 +19065,8 @@
      "고베대학교 경영학 학사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q1705028"
   },
   {
    "id": "xi-jinping",
@@ -19106,7 +19124,8 @@
      "칭화대학교 법학박사"
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q15031"
   },
   {
    "id": "oh-gyeong-mi",
@@ -20719,7 +20738,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q52395487"
   },
   {
    "id": "anthony-albanese",
@@ -20769,7 +20789,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q335697"
   },
   {
    "id": "lula-da-silva",
@@ -20806,7 +20827,8 @@
       "from": "2003"
      }
     ]
-   }
+   },
+   "wikidataId": "Q37181"
   },
   {
    "id": "mark-carney",
@@ -20858,7 +20880,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q192533"
   },
   {
    "id": "emmanuel-macron",
@@ -20911,7 +20934,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q3052772"
   },
   {
    "id": "friedrich-merz",
@@ -20959,7 +20983,8 @@
       "from": "2025"
      }
     ]
-   }
+   },
+   "wikidataId": "Q566257"
   },
   {
    "id": "narendra-modi",
@@ -21001,7 +21026,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q1058"
   },
   {
    "id": "prabowo-subianto",
@@ -21046,7 +21072,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q2107268"
   },
   {
    "id": "giorgia-meloni",
@@ -21096,7 +21123,8 @@
       "to": "2026"
      }
     ]
-   }
+   },
+   "wikidataId": "Q451791"
   },
   {
    "id": "claudia-sheinbaum",
@@ -21148,7 +21176,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q5771800"
   },
   {
    "id": "vladimir-putin",
@@ -21205,7 +21234,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q7747"
   },
   {
    "id": "mohammed-bin-salman",
@@ -21249,7 +21279,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q6892571"
   },
   {
    "id": "cyril-ramaphosa",
@@ -21300,7 +21331,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q1148669"
   },
   {
    "id": "recep-tayyip-erdogan",
@@ -21349,7 +21381,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q39259"
   },
   {
    "id": "andy-burnham",
@@ -21406,7 +21439,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q269909"
   },
   {
    "id": "antonio-costa",
@@ -21457,7 +21491,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q610788"
   },
   {
    "id": "ursula-von-der-leyen",
@@ -21508,7 +21543,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q60772"
   },
   {
    "id": "mahmoud-ali-youssouf",
@@ -21555,7 +21591,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "wikidataId": "Q58256"
   },
   {
    "id": "kwon-dae-young",
