@@ -3,7 +3,7 @@ const order = [
   ['prosecution', 'police', 'supreme', 'assembly', 'nkcabinet', 'constitutional', 'whitehouse', 'bluehouse'],
   ['mountains', 'rushmore', 'trees', 'bridges', 'ground'],
   ['christmas', 'shore', 'riverside', 'street'],
-  ['park', 'entrances', 'props', 'press-crew', 'press-van', 'clouds']
+  ['park', 'entrances', 'props', 'reporters', 'press-van', 'clouds']
 ];
 export function loadRank(file) {
   const rank = order.findIndex(row => row.includes(file.replace('.glb', '')));

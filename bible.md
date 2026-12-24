@@ -414,3 +414,6 @@
 - 2026-12-24: 뉴스 검색이 연달아 9건 실패하거나 모두 5분을 넘기면 멈추고 '불완전'(실행 실패)으로 남긴다.
   Cloudflare는 매시 17분에 부르고, 실패했으면 29분에 한 번 더 부른다. 기관 공식 페이지 대조(06:47)와
   비서관급 대조(08:19)도 Cloudflare가 부르며, GitHub 자체 예약은 예비로 둔다.
+- 2026-12-24: 기자단은 `scripts/blender/press.py`(→ `reporters.glb`)의 조각을 `src/press-figure.js`가 사람마다 골라 뼈대에 묶는다.
+  자세는 `src/crew-pose.js`가 물건을 쥔 손부터 정하므로, 손과 물건을 따로 움직이지 않는다(시험 `scripts/crew-pose.test.js`).
+  관절 자리는 두 파일이 같아야 하고, 옷차림은 `src/press-crew.js`의 `crews`에서 고른다. 얼굴은 모두 지어낸 것이다.

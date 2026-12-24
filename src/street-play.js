@@ -30,21 +30,15 @@ export function createStreetPlay({ crew, ground, doors }) {
   }
 
   function pose(dt, time) {
-    const { person, head, arms, legs, equipment, camera, microphone } = member;
+    const { person, head } = member;
     const running = smoothstep(walker.speed, 1.9, 3.2), moving = smoothstep(walker.speed, .08, .9);
     const swing = Math.sin(walker.step * lerp(8.4, 6.1, running)) * moving;
     const air = walker.lift > .02 ? 1 : 0;
     const bob = Math.abs(swing) * lerp(.02, .05, running);
     person.position.set(walker.x, walker.y + walker.lift + bob, walker.z);
     person.rotation.set(running * .13, walker.yaw, .03 * swing, 'YXZ');
-    legs[0].rotation.x = air ? -.55 : swing * lerp(.5, .95, running);
-    legs[1].rotation.x = air ? .35 : -swing * lerp(.5, .95, running);
-    const hold = camera ? -.62 : -.22;
-    arms[0].rotation.set(lerp(hold * (camera ? 1 : 0), -.45, running) - swing * lerp(.34, .9, running) * (camera ? .3 : 1), 0, -.05 - .1 * running);
-    arms[1].rotation.set(lerp(hold, -.45, running) + swing * lerp(.34, .9, running) * (camera ? .3 : 1), 0, .05 + .1 * running);
+    member.pose({ swing, run: running, air, time });
     head.rotation.set(-running * .1, moving ? 0 : Math.sin(time * .7) * .22, 0);
-    if (camera) equipment.rotation.set(0, 0, 0);
-    if (microphone) equipment.quaternion.copy(arms[1].quaternion).invert();
   }
   // 다가오는 차에서 옆으로 비켜선다. 기자단 자리는 매 프레임 새로 정해지므로 그 위에 더한다.
   function clearTheWay(dt) {

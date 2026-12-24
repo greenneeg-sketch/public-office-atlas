@@ -1,0 +1,114 @@
+// 기자단의 자세. 물건을 쥔 손의 자리를 먼저 정하고 어깨와 팔꿈치를 거기에 맞춘다.
+// 좌표는 그 사람 기준이다: x+가 왼쪽, y+가 위, z+가 앞. 관절 자리는 scripts/blender/press.py와 같다.
+export const joints = { shoulder: [.122, .648], elbow: .518, wrist: .398, hip: [.048, .385], knee: .205, ankle: .048, head: .824 };
+// 손목에서 본 자리: [손바닥이 향하는 쪽, 손가락 쪽, 엄지 쪽]
+export const grips = { grip: [.016, .034, 0], cup: [.014, .036, 0], hold: [.0135, .045, 0], pen: [.037, .0686, .021], open: [0, 0, 0] };
+
+const upperArm = joints.shoulder[1] - joints.elbow, foreArm = joints.elbow - joints.wrist;
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+function unit(v) {
+  const size = Math.hypot(...v) || 1;
+  return v.map(value => value / size);
+}
+
+export function reachArm(side, target, pole) {
+  const shoulder = [side * joints.shoulder[0], joints.shoulder[1], 0];
+  const line = add(target, shoulder, -1), way = unit(line);
+  const length = Math.min(upperArm + foreArm - .0005, Math.max(.03, Math.hypot(...line)));
+  const along = (upperArm ** 2 - foreArm ** 2 + length ** 2) / (2 * length);
+  const bend = unit(add(pole, way, -dot(pole, way)));
+  return {
+    shoulder,
+    elbow: add(add(shoulder, way, along), bend, Math.sqrt(Math.max(0, upperArm ** 2 - along ** 2))),
+    wrist: add(shoulder, way, length)
+  };
+}
+
+// 손의 세 방향을 서로 직각으로 맞춘다. 엄지 쪽은 왼손과 오른손이 반대다.
+function handAxes(side, fingers, palm) {
+  const f = unit(fingers), p = unit(add(palm, f, -dot(palm, f)));
+  return { fingers: f, palm: p, thumb: side < 0 ? cross(f, p) : cross(p, f) };
+}
+const offset = ({ palm, fingers, thumb }, [a, b, c]) => add(add(add([0, 0, 0], palm, a), fingers, b), thumb, c);
+export const handPoint = (arm, place) => add(arm.wrist, offset(arm, place));
+
+const gearRight = ({ up, front }) => cross(up, front);
+export function gearPoint(gear, [x, y, z]) {
+  return add(add(add(gear.at, gearRight(gear), x), gear.up, y), gear.front, z);
+}
+
+// 쥐는 점(at)과 손의 방향으로 팔 하나를 정한다.
+function makeArm(side, { at, fingers, palm, pole }, place) {
+  const axes = handAxes(side, fingers, palm);
+  return { side, ...reachArm(side, add(at, offset(axes, place), -1), pole), ...axes };
+}
+const blend = (a, b, t) => ({ at: mix(a.at, b.at, t), fingers: mix(a.fingers, b.fingers, t), palm: mix(a.palm, b.palm, t), pole: mix(a.pole, b.pole, t) });
+
+// 아무것도 들지 않은 팔. angle이 양수면 뒤로 간다.
+function hanging(side, angle, bend, out = .07) {
+  const fore = angle - bend, way = unit([side * -.05, -Math.cos(fore), -Math.sin(fore)]);
+  const elbow = add([side * joints.shoulder[0], joints.shoulder[1], 0], unit([side * out, -Math.cos(angle), -Math.sin(angle)]), upperArm);
+  const at = add(elbow, way, foreArm), middle = mix([side * joints.shoulder[0], joints.shoulder[1], 0], at, .5);
+  return { at, fingers: way, palm: [-side, 0, 0], pole: unit(add(elbow, middle, -1)) };
+}
+
+const cameraRest = { at: [-.135, .756, .055], up: [0, 1, 0], front: [0, 0, 1] };
+
+/**
+ * role: camera(촬영) | microphone(방송) | notebook(취재) | speaker(발언자)
+ * swing -1..1 걸음, run 뛰기, air 뜬 상태, record 일하는 자세, gesture·emphasis 말할 때의 손짓,
+ * reach 마이크를 상대에게 내밀기, jot 적기, tilt [끄덕임, 좌우] 카메라가 향하는 쪽, time 초
+ */
+export function crewPose(role, { swing = 0, run = 0, air = 0, record = 0, gesture = 0, emphasis = 0, reach = 0, jot = 0, tilt = [0, 0], time = 0 } = {}) {
+  const stride = lerp(.48, .95, run), sweep = lerp(.42, .85, run), fold = lerp(.22, 1.05, run);
+  const legs = [swing, -swing].map((step, i) => air
+    ? { hip: i ? .35 : -.60, knee: i ? .75 : .95 }
+    : { hip: step * stride - .04 * run, knee: .05 + Math.max(0, step) * lerp(.5, 1.15, run) + .12 * run });
+  const free = (side, busy = 0) => {
+    const angle = side * swing * sweep * (1 - busy);
+    return hanging(side, angle + (air ? -.5 : 0), fold + Math.max(0, -angle) * .35 + (air ? .5 : 0), .07 + .10 * run + (air ? .5 : 0));
+  };
+  // 말하면서 손바닥을 위로 펴 보인다.
+  const talk = side => blend(free(side), { at: [side * .150, .545 + .02 * Math.sin(time * 5), .150], fingers: [side * .25, .25, .95], palm: [-side * .55, .85, 0], pole: [side * .4, -1, -.4] },
+    Math.min(1, Math.max(gesture * .75, emphasis)));
+  const arms = [];
+  let gear = null;
+
+  if (role === 'camera') {
+    const [nod, turn] = tilt, up = unit([0, 1, -nod * .5]), front = unit([turn * .4, nod * .5, 1]);
+    gear = { at: [cameraRest.at[0], cameraRest.at[1], cameraRest.at[2]], up: null, front };
+    gear.up = unit(add(up, front, -dot(up, front)));
+    const right = gearRight(gear);
+    arms[0] = makeArm(-1, { at: gearPoint(gear, [-.057, 0, .139]), fingers: add(gear.front, right, .10), palm: right, pole: [-.12, -1, 0] }, grips.cup);
+    arms[1] = makeArm(1, talk(1), grips.open);
+  } else if (role === 'microphone') {
+    const carry = { at: [-.135, .468 + .012 * Math.abs(swing), .125 - swing * .020 + .03 * run], fingers: [.15, -.10, 1], palm: [1, 0, -.15], pole: [-.35, -.5, -1] };
+    const say = { at: [-.034, .662 + .006 * Math.sin(time * 3), .152], fingers: [.62, .25, .75], palm: [.72, -.10, -.60], pole: [-.75, -1, .1] };
+    const offer = { at: [-.075, .672, .196], fingers: [.25, .10, 1], palm: [1, .22, -.25], pole: [-.6, -1, 0] };
+    arms[0] = makeArm(-1, blend(blend(carry, say, record), offer, reach * record), grips.grip);
+    arms[1] = makeArm(1, talk(1), grips.open);
+    gear = { at: handPoint(arms[0], grips.grip), up: arms[0].thumb, front: arms[0].fingers };
+  } else if (role === 'notebook') {
+    const side = { ...free(1, .4) }, read = { at: [.045, .555 + .012 * gesture, .148], fingers: [-.78, .30, .55], palm: [-.10, .86, -.50], pole: [.5, -1, -.4] };
+    side.at = add(side.at, side.fingers, .045);
+    arms[1] = makeArm(1, blend(side, read, record), grips.hold);
+    const { palm, fingers, thumb } = arms[1];
+    gear = { up: palm, front: unit(add(add([0, 0, 0], fingers, .55), thumb, .835)) };
+    gear.at = add(handPoint(arms[1], grips.hold), gear.up, .006);
+    const line = Math.floor(time / 1.5) % 3, across = (time % 1.5) / 1.5;
+    const nib = gearPoint(gear, [lerp(.024, -.024, across), .006, .012 - line * .012]);
+    const write = { at: nib, fingers: [.55, -.42, .72], palm: [.62, -.45, -.62], pole: [-.7, -1, -.2] };
+    const ready = { at: gearPoint(gear, [-.030, .040, -.012]), fingers: write.fingers, palm: write.palm, pole: write.pole };
+    const loose = free(-1), work = blend(ready, write, Math.min(1, jot * 1.6));
+    arms[0] = makeArm(-1, blend({ ...loose, at: add(loose.at, offset(handAxes(-1, loose.fingers, loose.palm), grips.pen)) }, work, record), grips.pen);
+  } else {
+    arms[0] = makeArm(-1, free(-1), grips.open);
+    arms[1] = makeArm(1, talk(1), grips.open);
+    if (gesture || emphasis) arms[0] = makeArm(-1, talk(-1), grips.open);
+  }
+  return { arms, legs, gear };
+}

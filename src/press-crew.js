@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadFigure, wearFigure } from './figures.js?v=order';
+import { crewPose } from './crew-pose.js?v=grip';
+import { createFigure, wearGear } from './press-figure.js?v=grip';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
 const paint = color => new THREE.MeshStandardMaterial({ color, roughness: .83 });
-const dark = paint(0x263743), gear = paint(0x22323b), shoes = paint(0x313737);
-const paper = paint(0xd4d4c4), lens = paint(0x7c9da4);
+const dark = paint(0x263743), gear = paint(0x22323b);
 const shiftLength = 38;
 const footHeight = .057;
 const cylinder = new THREE.CylinderGeometry(1, 1, 1, 12);
@@ -19,16 +19,9 @@ function piece(parent, geometry, material, position, scale) {
   return mesh;
 }
 
-const rounded = new THREE.SphereGeometry(1, 12, 8);
-const sleeve = new THREE.CapsuleGeometry(1, 1, 4, 10);
-const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .83 });
-const browColor = paint(0x342822);
-const microphoneFlag = paint(0x337e93);
-const microphoneHousing = paint(0x344956);
-const highlight = paint(0xf0efe5);
 const tallyGlow = new THREE.MeshBasicMaterial({ color: 0xff3324, toneMapped: false });
+const cameraLight = new THREE.MeshBasicMaterial({ color: 0xfff1c4, toneMapped: false });
 const tallyGlass = paint(0x752820);
-const warmSkinLight = new THREE.Color(0xffecd9);
 
 const signatureWidth = 384, signatureHeight = 162;
 function signatureMaterial() {
@@ -72,280 +65,41 @@ function pressSignature(parent, width, x, y, z, yaw = 0, material = equipmentSig
   parent.add(badge);
 }
 
-function bakeParts(parent) {
-  const parts = parent.children.filter(child => child.isMesh && !child.material.map);
-  if (parts.length < 2) return;
-  const shapes = parts.map(part => {
-    part.updateMatrix();
-    const geometry = part.geometry.clone();
-    geometry.applyMatrix4(part.matrix);
-    const colors = new Float32Array(geometry.attributes.position.count * 3);
-    for (let i = 0; i < colors.length; i += 3) part.material.color.toArray(colors, i);
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    return geometry;
-  });
-  const geometry = mergeGeometries(shapes);
-  for (const shape of shapes) shape.dispose();
-  parent.remove(...parts);
-  parent.add(new THREE.Mesh(geometry, cloth));
-}
-
-// 코드로 만든 모양을 먼저 세우고, 블렌더 모델을 불러오면 같은 관절에서 바꿔 입힌다.
-const crewFigure = loadFigure('press-crew.glb');
+// 차는 코드로 만든 모양을 먼저 세우고, 블렌더 모델을 불러오면 바꿔 입힌다.
 const vanFigure = loadFigure('press-van.glb');
 const keepBasic = error => console.warn('기자단 모델을 불러오지 못해 기본 모델을 보여줍니다.', error);
 
-function dress(parent, names, tones = {}) {
-  crewFigure.then(joints => {
-    const shapes = names.flatMap(name => joints.get(name)).map(({ look, geometry: source }) => {
-      const geometry = source.clone();
-      const { color } = geometry.attributes, tone = tones[look];
-      for (let i = 0; tone && i < color.count; i++)
-        color.setXYZ(i, color.getX(i) * tone.r, color.getY(i) * tone.g, color.getZ(i) * tone.b);
-      return geometry;
-    });
-    parent.remove(...parent.children.filter(child => child.isMesh && !child.material.map));
-    parent.add(new THREE.Mesh(mergeGeometries(shapes), cloth));
-    for (const shape of shapes) shape.dispose();
-  }).catch(keepBasic);
-}
-
-// Height, half-width, front depth and rear depth of the head at each landmark.
-const headSections = [
-  [-.113, .018, .037, .039],
-  [-.104, .040, .058, .053],
-  [-.082, .055, .067, .066],
-  [-.056, .068, .071, .077],
-  [-.026, .078, .070, .086],
-  [ .003, .086, .072, .091],
-  [ .032, .085, .069, .094],
-  [ .057, .084, .070, .092],
-  [ .083, .077, .066, .085],
-  [ .106, .059, .049, .068],
-  [ .121, .036, .028, .043],
-  [ .130, .002, .001, .003]
-];
-
-const gaussian = (value, center, radius) => Math.exp(-(((value - center) / radius) ** 2));
-
-function headSize(y, jaw) {
-  const upper = headSections.findIndex(section => section[0] > y);
-  const b = upper < 0 ? headSections.at(-1) : headSections[Math.max(1, upper)];
-  const a = upper < 0 ? headSections.at(-2) : headSections[Math.max(0, upper - 1)];
-  const fraction = clamp((y - a[0]) / (b[0] - a[0]), 0, 1);
-  const w = lerp(a[1], b[1], fraction) * lerp(jaw, 1, smoothstep(y, -.085, .024));
-  return [w, lerp(a[2], b[2], fraction), lerp(a[3], b[3], fraction)];
-}
-
-function facialRelief(x, y) {
-  const side = Math.abs(x);
-  const bridge = .020 * gaussian(x, 0, .014) * gaussian(y, -.006, .040);
-  const nose = .026 * gaussian(x, 0, .017) * gaussian(y, -.029, .015);
-  const wings = .010 * gaussian(side, .019, .008) * gaussian(y, -.038, .008);
-  const eyeSocket = .011 * gaussian(side, .038, .024) * gaussian(y, .018, .014);
-  const cheekbone = .008 * gaussian(side, .058, .026) * gaussian(y, -.010, .020);
-  const mouth = .011 * gaussian(x, 0, .036) * gaussian(y, -.064, .013);
-  return bridge + nose + wings - eyeSocket + cheekbone + mouth;
-}
-
-function frontDepth(x, y, jaw) {
-  const [width, depth] = headSize(y, jaw);
-  const plane = Math.sqrt(Math.max(0, 1 - (x / width) ** 2));
-  return depth * plane ** .63 + facialRelief(x, y) * plane;
-}
-
-function surfaceGrid(columns, rows, point) {
-  const vertices = [], uvs = [], triangles = [];
-  const stride = columns + 1;
-  for (let row = 0; row <= rows; row++) {
-    for (let column = 0; column <= columns; column++) {
-      const u = column / columns, v = row / rows;
-      vertices.push(...point(u, v));
-      uvs.push(u, v);
-      if (row === rows || column === columns) continue;
-      const index = row * stride + column;
-      triangles.push(index, index + 1, index + stride, index + 1, index + stride + 1, index + stride);
-    }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(triangles);
-  geometry.computeVertexNormals();
-  return geometry;
-}
-
-function makeFace(head, skinTone, hairColor, style) {
-  const bob = style === 'bob';
-  const cropped = style === 'cropped';
-  const jaw = bob ? .90 : cropped ? 1.06 : 1;
-  const lipTone = paint(skinTone.color.clone().lerp(new THREE.Color(0x874b45), .52));
-  const socketTone = paint(skinTone.color.clone().lerp(browColor.color, .45));
-  const sclera = paint(0xccbfb4);
-
-  const skull = surfaceGrid(48, 44, (u, v) => {
-    const theta = (u - .5) * Math.PI * 2;
-    const y = lerp(headSections[0][0], headSections.at(-1)[0], v);
-    const [width, , rear] = headSize(y, jaw);
-    const x = Math.sin(theta) * width;
-    const cosine = Math.cos(theta);
-    return [x, y, cosine >= 0 ? frontDepth(x, y, jaw) : cosine * rear];
-  });
-  head.add(new THREE.Mesh(skull, skinTone));
-
-  // Lids and lips share the face contour so the features read as surfaces in profile.
-  const ribbon = (material, center, width, baseline, thickness, offset) => {
-    const geometry = surfaceGrid(14, 2, (u, v) => {
-      const t = 2 * u - 1;
-      const x = center + t * width;
-      const y = baseline(t) + (v * 2 - 1) * thickness * Math.sqrt(1 - t * t);
-      return [x, y, frontDepth(x, y, jaw) + offset];
-    });
-    head.add(new THREE.Mesh(geometry, material));
-  };
-  for (const side of [-1, 1]) {
-    const eyeX = side * .038;
-    const eyeLine = t => .016 + side * t * .003;
-    ribbon(socketTone, eyeX, .020, t => eyeLine(t) + .0018, .0064, .0011);
-    ribbon(sclera, eyeX, .018, eyeLine, .0049, .0026);
-    ribbon(browColor, eyeX + side * .001, .0065, eyeLine, .005, .0038);
-    ribbon(hairColor, eyeX, .022, t => .034 + .004 * (1 - t * t) - side * t * .0015, .0026, .0014);
-    if (!bob) {
-      const ear = piece(head, rounded, skinTone, [side * .080, -.015, -.008], [.014, .026, .014]);
-      ear.rotation.z = side * -.13;
-      piece(head, rounded, socketTone, [side * .090, -.014, -.002], [.005, .013, .007]);
-    }
-  }
-  ribbon(lipTone, 0, .028, t => -.063 - .003 * t * t, .0045, .0013);
-  ribbon(socketTone, 0, .026, t => -.064 - .002 * t * t, .0011, .0024);
-
-  const hairPart = style === 'part-left' ? -1 : 1;
-  const cap = surfaceGrid(48, 24, (u, v) => {
-    const theta = (u - .5) * Math.PI * 2;
-    const cosine = Math.cos(theta), side = Math.sin(theta);
-    const temple = smoothstep(cosine, -.12, .86);
-    const hairline = lerp(bob ? -.169 : -.047, cropped ? .079 : .071, temple)
-      + (cropped ? 0 : .012 * hairPart * side * temple);
-    // Sample the crown at the same heights around the head and close it at one point.
-    const y = v < .75 ? lerp(hairline, .105, v / .75) : lerp(.105, .140, (v - .75) / .25);
-    const headY = clamp(y - .014, headSections[0][0], headSections.at(-1)[0]);
-    const [width, front, rear] = headSize(headY, jaw);
-    const fall = bob ? .076 * (1 - smoothstep(y, -.087, -.015)) * (1 - temple) : 0;
-    const tip = 1 - smoothstep(y, .130, .140);
-    const volume = cropped ? .005 : .011;
-    return [side * (width + volume + fall) * tip, y,
-      cosine * ((cosine >= 0 ? front : rear) + volume * .8 + fall * .62) * tip];
-  });
-  head.add(new THREE.Mesh(cap, hairColor));
-}
-
-function makeCamera(equipment, compact = false) {
-  piece(equipment, box, gear, [0, 0, 0], [.143, .142, .242]);
-  piece(equipment, box, dark, [.072, .005, -.045], [.028, .080, .107]);
-  const barrel = piece(equipment, cylinder, dark, [0, .009, .148], [.060, .092, .060]);
-  barrel.rotation.x = Math.PI / 2;
-  const glass = piece(equipment, cylinder, lens, [0, .009, .198], [.042, .009, .042]);
-  glass.rotation.x = Math.PI / 2;
-  piece(equipment, box, gear, [0, .103, -.018], [.056, .044, .146]);
-  piece(equipment, box, tallyGlass, [.045, .052, .125], [.022, .019, .015]);
+// 표지판은 블렌더 모델에 비워 둔 자리에 붙인다. 켜진 촬영 표시등만 따로 껐다 켠다.
+function finishCamera(equipment) {
+  pressSignature(equipment, .080, .0458, -.002, -.022, Math.PI / 2);
+  pressSignature(equipment, .080, -.0458, -.002, -.010, -Math.PI / 2);
   const tally = new THREE.Group();
   tally.name = 'camera-tally';
   tally.visible = false;
-  piece(tally, box, tallyGlow, [.045, .052, .135], [.017, .014, .010]);
-  piece(tally, box, tallyGlow, [0, .087, -.084], [.027, .013, .012]);
+  for (const [at, size] of [[[.030, .040, .087], [.012, .008, .006]], [[.100, .081, .070], [.010, .005, .012]]]) {
+    piece(equipment, box, tallyGlass, at, size);
+    piece(tally, box, tallyGlow, at, size.map(value => value * 1.12));
+  }
+  piece(tally, box, cameraLight, [0, .125, .0965], [.034, .020, .003]);   // 촬영 중에 켜지는 위 조명
   equipment.add(tally);
-  if (!compact) piece(equipment, box, gear, [-.092, .028, -.045], [.041, .041, .065]);
-  pressSignature(equipment, .137, .089, -.020, -.020, Math.PI / 2);
-  pressSignature(equipment, .128, -.076, -.020, .027, -Math.PI / 2);
+  return tally;
 }
 
-function makeReporter({ color, skin, hair, hairstyle = 'part-left', stature = 1, camera, notebook, speaker = false, woman = false }) {
-  const person = new THREE.Group();
-  if (woman) person.name = 'woman-field-reporter';
+function makeReporter({ role, stature = 1, ...look }) {
+  const member = createFigure({ role, ...look });
+  const { person, equipment } = member;
   person.scale.setScalar(stature);
-  const jacket = paint(color), hairColor = paint(hair);
-  const skinTone = paint(new THREE.Color(skin).lerp(warmSkinLight, .15));
-  const lapel = paint(jacket.color.clone().multiplyScalar(.73));
-  const body = new THREE.Group();
-  person.add(body);
-  piece(body, rounded, jacket, [0, .555, 0], [.129, .171, .089]);
-  piece(body, rounded, jacket, [0, .462, -.006], [.119, .092, .085]);
-  piece(body, cylinder, skinTone, [0, .739, .002], [.044, .100, .044]);
-  piece(body, rounded, speaker ? highlight : paper, [0, .655, .071], [.055, .077, .026]);
-  for (const side of [-1, 1]) {
-    const collar = piece(body, box, lapel, [side * .041, .663, .083], [.030, .125, .022]);
-    collar.rotation.z = side * -.30;
-  }
-  if (speaker) {
-    piece(body, box, paint(0x754952), [0, .641, .100], [.024, .079, .012]);
-  } else {
-    piece(body, box, highlight, [-.067, .606, .083], [.046, .037, .012]);
-    piece(body, box, microphoneFlag, [-.067, .614, .091], [.033, .009, .010]);
-  }
-  const head = new THREE.Group();
-  head.position.set(0, .824, 0);
-  person.add(head);
-  makeFace(head, skinTone, hairColor, woman ? 'bob' : hairstyle);
-  const arms = [], legs = [];
-  for (const side of [-1, 1]) {
-    const arm = new THREE.Group();
-    arm.position.set(side * .122, .658, 0);
-    person.add(arm);
-    piece(arm, sleeve, jacket, [0, -.087, 0], [.043, .082, .049]);
-    piece(arm, cylinder, lapel, [0, -.180, 0], [.033, .034, .036]);
-    piece(arm, rounded, skinTone, [0, -.218, .010], [.032, .043, .034]);
-    piece(arm, rounded, skinTone, [side * -.023, -.210, .031], [.016, .025, .015]);
-    arms.push(arm);
-    const leg = new THREE.Group();
-    leg.position.set(side * .060, .365, 0);
-    person.add(leg);
-    piece(leg, sleeve, dark, [0, -.142, .002], [.057, .112, .054]);
-    piece(leg, rounded, shoes, [0, -.326, .028], [.057, .037, .084]);
-    piece(leg, rounded, gear, [0, -.350, .036], [.057, .015, .085]);
-    legs.push(leg);
-  }
-  const equipment = new THREE.Group();
-  const microphone = !camera && !notebook && !speaker;
-  if (camera) {
-    equipment.position.set(-.128, .717, .10);
-    person.add(equipment);
-    makeCamera(equipment);
-  } else {
-    arms[1].add(equipment);
-    equipment.position.set(0, -.217, .046);
-    if (notebook) {
-      piece(equipment, box, microphoneFlag, [0, 0, .048], [.105, .025, .138]);
-      piece(equipment, box, paper, [0, .016, .051], [.091, .009, .119]);
-      for (const z of [.024, .052, .079])
-        piece(equipment, box, lens, [0, .021, z], [.066, .003, .005]);
-    } else if (microphone) {
-      equipment.name = 'reporter-microphone';
-      piece(equipment, cylinder, gear, [0, .018, 0], [.015, .136, .015]);
-      piece(equipment, box, microphoneHousing, [0, .058, 0], [.090, .055, .087]);
-      piece(equipment, rounded, dark, [0, .118, 0], [.031, .038, .031]);
-      for (const side of [-1, 1]) {
-        pressSignature(equipment, .082, side * .046, .058, 0, side * Math.PI / 2);
-        pressSignature(equipment, .082, 0, .058, side * .044, side < 0 ? Math.PI : 0);
-      }
-    }
-    if (!speaker) {
-      const strap = piece(body, box, gear, [-.048, .558, .097], [.024, .238, .013]);
-      strap.rotation.z = -.29;
-      piece(body, rounded, gear, [-.127, .406, -.034], [.058, .104, .089]);
+  if (role === 'microphone') {
+    equipment.name = 'reporter-microphone';
+    for (const side of [-1, 1]) {
+      pressSignature(equipment, .060, side * .0316, .058, 0, side * Math.PI / 2);
+      pressSignature(equipment, .060, 0, .058, side * .0316, side < 0 ? Math.PI : 0);
     }
   }
-  // Combine static details within each moving part to keep draw calls low.
-  for (const part of [body, head, ...arms, ...legs, equipment]) bakeParts(part);
-  const tones = { jacket: jacket.color, lapel: lapel.color, skin: skinTone.color.clone().multiplyScalar(1.14), hair: hairColor.color };
-  dress(body, ['body', ...speaker ? ['tie'] : ['badge', 'bag']], tones);
-  dress(head, woman ? ['head', 'hair-bob'] : ['head', 'ears', `hair-${hairstyle}`], tones);
-  for (const [i, side] of ['L', 'R'].entries()) {
-    dress(arms[i], [`arm${side}`], tones);
-    dress(legs[i], [`leg${side}`], tones);
-  }
-  if (camera) dress(equipment, ['camera']);
-  return { person, head, arms, legs, equipment, camera, notebook, microphone,
-    tally: camera ? equipment.getObjectByName('camera-tally') : null };
+  member.tally = role === 'camera' ? finishCamera(equipment) : null;
+  member.pose = state => member.apply(crewPose(role, state));
+  member.pose({});
+  return member;
 }
 
 function aim(object, x, z) {
@@ -358,24 +112,29 @@ function makeTripod(parent) {
   for (let side = 0; side < 3; side++) {
     const mount = new THREE.Group();
     mount.rotation.y = side * Math.PI * 2 / 3;
-    const leg = piece(mount, cylinder, gear, [0, .32, .105], [.018, .66, .018]);
-    leg.rotation.x = -.31;
+    const leg = new THREE.Group();
+    leg.position.y = .605;
+    wearGear(leg, 'tripod-leg');
+    mount.add(leg);
     rig.add(mount);
   }
   const camera = new THREE.Group();
   camera.name = 'tripod-camera';
-  camera.position.y = .69;
+  camera.position.y = .745;
   rig.add(camera);
-  makeCamera(camera, true);
-  bakeParts(camera);
-  dress(camera, ['camera']);
+  wearGear(camera, 'camera');
+  const head = new THREE.Group();
+  head.position.set(0, -.066, .010);
+  camera.add(head);
+  wearGear(head, 'tripod-head');
+  finishCamera(camera);
   return rig;
 }
 
 function deployTripod(rig, amount, recording) {
   rig.visible = amount > .001;
   rig.scale.y = lerp(.62, 1, amount);
-  for (let i = 0; i < 3; i++) rig.children[i].children[0].rotation.x = lerp(-.04, -.31, amount);
+  for (let i = 0; i < 3; i++) rig.children[i].children[0].rotation.x = lerp(-.04, -.36, amount);
   rig.children[3].getObjectByName('camera-tally').visible = recording;
 }
 
@@ -495,22 +254,30 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   });
 }
 
-const crewProfiles = [
-  { skins: [0xdca184, 0xbf866d, 0xc99270], heights: [1, 1.04, .98] },
-  { skins: [0xc59272, 0xdca385, 0xb67d60], heights: [1.03, .98, 1.02] },
-  { skins: [0xd9a07d, 0xae745b, 0xe0ae8f], heights: [1.01, 1.04, .97] }
+// 팀마다 방송 기자, 촬영 기자, 취재 기자. 얼굴은 모두 지어낸 것이다.
+const crews = [
+  [
+    { name: 'woman-field-reporter', wear: ['body-slim', 'scarf', 'badge-slim', 'head-w', 'hair-bob', 'shoe'], jacket: 0x9d464b, lapel: 0x7c3a3e, pants: 0x252b31, skin: 0xe2ad90, hair: 0x302b29 },
+    { wear: ['body-vest', 'badge-vest', 'pack', 'head-b', 'hair-crop', 'headset', 'sneaker'], jacket: 0x777253, lapel: 0x625e44, sleeve: 0x507991, pants: 0x35414b, skin: 0xc48c72, hair: 0x48332b, stature: 1.04 },
+    { wear: ['body-puffer', 'badge-puffer', 'bag', 'head-a', 'hair-comma', 'glasses', 'sneaker'], jacket: 0x386a58, shirt: 0xd9d2c2, pants: 0x2c333b, skin: 0xcf9a7b, hair: 0x242a30, stature: .98 }
+  ],
+  [
+    { wear: ['body-suit', 'tie', 'badge-suit', 'head-a', 'hair-part', 'shoe'], jacket: 0x6d5a7c, lapel: 0x57476a, pants: 0x2b2d38, skin: 0xcb9a7c, hair: 0x302b29, stature: 1.03 },
+    { wear: ['body-puffer', 'badge-puffer', 'pack', 'head-b', 'hair-part', 'headset', 'sneaker'], jacket: 0x46627a, shirt: 0xc8c4b8, pants: 0x30363c, skin: 0xdba588, hair: 0x48332b, stature: .98 },
+    { wear: ['body-slim', 'badge-slim', 'bag', 'head-w', 'hair-tail', 'glasses', 'shoe'], jacket: 0xb39158, lapel: 0x94763f, pants: 0x3a3f49, skin: 0xdfab8d, hair: 0x3a2a22, stature: .97 }
+  ],
+  [
+    { wear: ['body-slim', 'badge-slim', 'head-w', 'hair-tail', 'shoe'], jacket: 0x377e79, lapel: 0x2b6561, pants: 0x262d31, skin: 0xe0a98a, hair: 0x33251f, stature: .99 },
+    { wear: ['body-vest', 'badge-vest', 'pack', 'head-a', 'hair-comma', 'headset', 'sneaker'], jacket: 0x3f5a63, lapel: 0x324a52, sleeve: 0xb9b6a8, pants: 0x4a4a45, skin: 0xb98068, hair: 0x2b2624, stature: 1.04 },
+    { wear: ['body-suit', 'badge-suit', 'bag', 'head-b', 'hair-crop', 'glasses', 'shoe'], jacket: 0x776087, lapel: 0x5f4b6f, pants: 0x2f3138, skin: 0xe0ae8f, hair: 0x242a30, stature: 1.01 }
+  ]
 ];
 
-function makeCrew(stage, index, colors) {
+function makeCrew(stage, index) {
   const group = new THREE.Group();
   group.name = `rotating-press-team-${index + 1}`;
   stage.add(group);
-  const { skins, heights } = crewProfiles[index];
-  const members = [
-    { hair: 0x302b29, woman: index === 0 },
-    { hair: 0x48332b, hairstyle: 'cropped', camera: true },
-    { hair: 0x242a30, hairstyle: 'part-right', notebook: true }
-  ].map((role, i) => makeReporter({ ...role, color: colors[i], skin: skins[i], stature: heights[i] }));
+  const members = crews[index].map((look, i) => makeReporter({ ...look, role: ['microphone', 'camera', 'notebook'][i] }));
   for (const { person } of members) group.add(person);
   return members;
 }
@@ -566,7 +333,7 @@ const pressLines = [
 ];
 
 function makeBriefing(stage, doors, walk, plaza) {
-  const speaker = makeReporter({ color: 0x363e54, skin: 0xcf9f82, hair: 0x332b29, speaker: true });
+  const speaker = makeReporter({ role: 'speaker', wear: ['body-suit', 'tie', 'head-a', 'hair-part', 'shoe'], jacket: 0x363e54, lapel: 0x5d3540, pants: 0x363e54, skin: 0xd3a386, hair: 0x332b29 });
   const subject = speaker.person.position;
   speaker.person.name = 'fictional-briefing-speaker';
   stage.add(speaker.person);
@@ -601,18 +368,14 @@ function makeBriefing(stage, doors, walk, plaza) {
     const answering = visible ? beat(phase, 9.35, 12.2) : 0;
     const turning = smoothstep(phase, 12.25, 13.2);
     const walking = beat(phase, 3.05, 6.8) + beat(phase, 13, 16.85);
-    const step = Math.sin(distance * 20) * walking * .41;
+    const swing = Math.sin(distance * 9.5) * walking;
     const asker = crew?.[0].person.position;
     const faceAsk = asker ? Math.atan2(asker.x - subject.x, asker.z - subject.z) : yawOut;
     const faceShift = smoothstep(phase, 6.6, 7.65);
     const nearestAsk = yawOut + Math.atan2(Math.sin(faceAsk - yawOut), Math.cos(faceAsk - yawOut));
     speaker.person.rotation.y = lerp(lerp(yawOut, nearestAsk, faceShift), yawOut + Math.PI, turning);
-    speaker.person.position.y += Math.abs(step) * .032;
-    speaker.legs[0].rotation.x = step;
-    speaker.legs[1].rotation.x = -step;
-    speaker.arms[0].rotation.x = -step * .36;
-    speaker.arms[1].rotation.x = step * .36 - answering * (.38 + .19 * Math.sin(phase * 5.6));
-    speaker.arms[1].rotation.z = .26 * answering;
+    speaker.person.position.y += Math.abs(swing) * .014;
+    speaker.pose({ swing, emphasis: answering, time: phase });
     speaker.head.rotation.x = asking * .10 + answering * .075 * Math.sin(phase * 4.2);
 
     for (const [i, rig] of cameras.entries()) {
@@ -633,10 +396,8 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
   const routes = paths.map((path, index) =>
     makeRoute(path, stops[index].positions[0], stops[(index + 1) % stops.length].positions[0]));
   const departures = routes.map(route => Math.max(12.6, shiftLength - route.length / 1.48));
-  const teamColors = [[0x9d464b, 0x507991, 0x386a58], [0x7d598c, 0x46627a, 0xb39158],
-    [0x377e79, 0x4e8291, 0x776087]];
-  const teams = teamColors.map((colors, index) => ({
-    members: makeCrew(stage, index, colors),
+  const teams = crews.map((_, index) => ({
+    members: makeCrew(stage, index),
     startStop: index,
     age: index * (shiftLength + .65)
   }));
@@ -702,7 +463,7 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
       const record = settled * (1 - smoothstep(phase, depart - 1.25, depart));
       for (const [i, member] of members.entries()) {
         if (member.held) continue;
-        const { person, head, legs, arms, equipment, camera, notebook, microphone, tally } = member;
+        const { person, head, camera, notebook, tally } = member;
         const position = local.positions[i], destination = next.positions[i];
         const gather = smoothstep(distance, i * .10, 1.26 + i * .14);
         const spread = smoothstep(distance, route.length - 1.55 + i * .16, route.length);
@@ -741,23 +502,18 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
         const direction = walking ? Math.atan2(ahead.x, ahead.z) : reportYaw + .10 * glance;
         const turn = direction - person.rotation.y;
         person.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (initialized ? 1 - Math.exp(-9 * dt) : 1);
-        legs[0].rotation.x = swing * (.48 - i * .026);
-        legs[1].rotation.x = -legs[0].rotation.x;
-        arms[0].rotation.x = (camera ? -.76 * record : 0) - swing * (camera ? .16 : .34)
-          - (notebook ? .92 : .30) * gesture - .34 * emphasis - .63 * assemble
-          - jot * (.21 + .25 * Math.sin(phase * 11));
-        arms[0].rotation.z = -(.21 * gesture + .27 * emphasis);
-        arms[1].rotation.x = -(notebook ? 1.15 : camera ? .72 : 1.28) * record + swing * (notebook ? .21 : .36)
-          - (camera ? .09 : .31) * gesture - .44 * assemble;
-        arms[1].rotation.z = .12 * gesture + .17 * emphasis;
-        head.rotation.x = .16 * Math.sin(beat * 1.5) * working + (notebook ? .20 * gesture : 0) + .23 * jot + .24 * assemble;
-        head.rotation.y = .33 * glance;
+        // 손에 든 물건은 crew-pose.js가 걸음과 손짓에 맞춰 함께 움직인다.
+        member.pose({
+          swing, record, gesture: Math.max(gesture, assemble), emphasis, jot: notebook ? Math.max(jot, gesture) : 0,
+          reach: onBriefing && i === 0 ? answering : 0, time: phase,
+          tilt: camera ? [-.10 * gesture, interview ? -.18 * asking + .19 * answering : .20 * glance] : undefined
+        });
+        // 촬영 기자는 뷰파인더에서 눈을 떼지 않는다.
+        head.rotation.x = (camera ? .03 : .10) * Math.sin(beat * 1.5) * working + (notebook ? .24 * Math.max(jot, gesture) * record : 0) + .24 * assemble;
+        head.rotation.y = camera ? .08 * glance : .33 * glance;
         if (camera) {
-          equipment.rotation.set(-.14 * gesture, interview ? -.18 * asking + .19 * answering : .20 * glance, .055 * gesture);
           tally.visible = !steady && (interview ? briefingDialogue : stop === 1 ? Boolean(courtDuty && vanStatus.rolling && setup > .95) : !walking && record > .85);
         }
-        // Follow the hand position while cancelling the arm swing so the mic points up.
-        if (microphone) equipment.quaternion.copy(arms[1].quaternion).invert();
       }
     }
     if (running && !steady) {
