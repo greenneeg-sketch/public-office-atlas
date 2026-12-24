@@ -51986,14 +51986,19 @@
    "appointmentAnnouncedOn": "2026-12-17",
    "startsOn": "2026-12-17",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-18",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "im-woong-soon-minister-dec17",
     "auto-foreign-affairs-minister-2026-12-17"
    ],
    "verificationSourceIds": [
-    "im-woong-soon-minister-dec17"
-   ]
+    "im-woong-soon-minister-dec17",
+    "recheck-foreign-affairs-minister-news-2026-12-24"
+   ],
+   "recheck": {
+    "on": "2026-12-24",
+    "by": "news"
+   }
   },
   {
    "officeId": "district-court-seoul-central-chief",
@@ -56454,26 +56459,38 @@
    "personId": "auto-unification-minister-holder",
    "appointmentAnnouncedOn": "2026-12-19",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-19",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "dec19-minister-nis-approval",
     "auto-unification-minister-2026-12-19"
    ],
-   "verificationSourceIds": [],
-   "firstVerifiedOn": "2026-12-19"
+   "verificationSourceIds": [
+    "recheck-unification-minister-news-2026-12-24"
+   ],
+   "firstVerifiedOn": "2026-12-19",
+   "recheck": {
+    "on": "2026-12-24",
+    "by": "news"
+   }
   },
   {
    "officeId": "nis-director",
    "personId": "auto-nis-director-holder",
    "appointmentAnnouncedOn": "2026-12-19",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-19",
+   "lastVerifiedOn": "2026-12-21",
    "sourceIds": [
     "dec19-minister-nis-approval",
     "auto-nis-director-2026-12-19"
    ],
-   "verificationSourceIds": [],
-   "firstVerifiedOn": "2026-12-19"
+   "verificationSourceIds": [
+    "recheck-nis-director-news-2026-12-24"
+   ],
+   "firstVerifiedOn": "2026-12-19",
+   "recheck": {
+    "on": "2026-12-24",
+    "by": "news"
+   }
   },
   {
    "officeId": "jcs-chair",
@@ -56481,11 +56498,17 @@
    "appointmentAnnouncedOn": "2026-12-21",
    "firstVerifiedOn": "2026-12-21",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-21",
+   "lastVerifiedOn": "2026-12-22",
    "sourceIds": [
     "auto-jcs-chair-2026-12-21"
    ],
-   "verificationSourceIds": []
+   "verificationSourceIds": [
+    "recheck-jcs-chair-news-2026-12-24"
+   ],
+   "recheck": {
+    "on": "2026-12-24",
+    "by": "news"
+   }
   },
   {
    "officeId": "presidential-strategic-investment-advisor",
@@ -65433,6 +65456,30 @@
    "id": "kp-person-x1089-photo",
    "title": "북한정보포털 · 인물 사진 원문",
    "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=22838"
+  },
+  {
+   "id": "recheck-foreign-affairs-minister-news-2026-12-24",
+   "title": "외교부 장관 임웅순 재임 후속 보도 (자동 확인)",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQb1NJWlBLV2FJeGxlbmVIRmVWTWRvVWFNdDcxWTNsS0p0WUFqdVpaUW1fMjRyci1RVktISGRIa2VpTlVDNlNmTlc5SnA3aUd0TkxxaENpTGNUb19pLXV4RTB2eFJCY3RPdnJkTG1LWW5OeHBWTVJfRzVoVzY3elNDUE5B?oc=5",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "recheck-unification-minister-news-2026-12-24",
+   "title": "통일부 장관 홍익표 재임 후속 보도 (자동 확인)",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBXYnk4Z3pQc1lTbVVTZ0pIM1VzRUQ4Wk5aSmhkbWtlNHQtS0dpTDVSN2NxSkVOTVBaQXZ2WGo1a0FQbkdJR2VvbkdrcUtRQlFzSGFuYU12SFJMVlJLZ1BPYmxXSWUwN0hmMHp6UnJJUXdQQmtR?oc=5",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "recheck-nis-director-news-2026-12-24",
+   "title": "국가정보원장 강금실 재임 후속 보도 (자동 확인)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBWczA1U3pZTjdvcGxxeGdtb2xWdnM4d2NpR2Q1OVQ2SmM4QTJVTHJMYWprZHlQTUhiSF85RXpuNTRTSERxY0JjaUJBRG1QdG1JMUxnLQ?oc=5",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "recheck-jcs-chair-news-2026-12-24",
+   "title": "합동참모의장 김규하 재임 후속 보도 (자동 확인)",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE14TzVmQTliaHFPR0lZTFdZYXA4SDNISlNVem12SzViSkg3SUVpVDhSc0pOZG1Ud21JNVpmSlRvYXl5UXd3NGpTVm9MenVPMWRfUEVEZEFMYzNMTWJGX2R2aC1WUlV5cE0?oc=5",
+   "datedOn": "2026-12-24"
   }
  ]
 }
