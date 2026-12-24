@@ -56465,12 +56465,13 @@
     "auto-unification-minister-2026-12-19"
    ],
    "verificationSourceIds": [
-    "recheck-unification-minister-news-2026-12-24"
+    "recheck-unification-minister-news-2026-12-24",
+    "recheck-unification-minister-official-2026-12-24"
    ],
    "firstVerifiedOn": "2026-12-19",
    "recheck": {
     "on": "2026-12-24",
-    "by": "news"
+    "by": "official"
    }
   },
   {
@@ -65479,6 +65480,13 @@
    "id": "recheck-jcs-chair-news-2026-12-24",
    "title": "합동참모의장 김규하 재임 후속 보도 (자동 확인)",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE14TzVmQTliaHFPR0lZTFdZYXA4SDNISlNVem12SzViSkg3SUVpVDhSc0pOZG1Ud21JNVpmSlRvYXl5UXd3NGpTVm9MenVPMWRfUEVEZEFMYzNMTWJGX2R2aC1WUlV5cE0?oc=5",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "recheck-unification-minister-official-2026-12-24",
+   "kind": "official",
+   "title": "통일부 장관 홍익표 · 기관 공식 페이지 (2026-12-24 확인)",
+   "url": "https://www.unikorea.go.kr/web/minister/contents/introduce_minister",
    "datedOn": "2026-12-24"
   }
  ]
