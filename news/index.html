@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공직 인물 뉴스</title>
+<meta name="description" content="장관부터 시장·군수, 법원장까지 공직 인사를 자동으로 정리합니다.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="./news.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-row">
+    <a class="name" href="./">공직 인물 뉴스</a>
+    <p class="checked"><span id="today"></span> <span id="watch"></span></p>
+    <a class="to-map" href="../">공직 인물 지도</a>
+  </div>
+  <nav id="sections" aria-label="분야"></nav>
+</header>
+<main id="main" tabindex="-1"><p class="loading">인사 소식을 불러오는 중입니다.</p></main>
+<footer>
+  <p>공개 자료와 언론 보도를 대조해 자동으로 작성한 인사 정보입니다. 언론사가 아닙니다.</p>
+  <p>언론 보도는 제목과 원문 링크만 싣습니다. 인물 사진의 출처는 각 기사에 있습니다.</p>
+</footer>
+<script type="module" src="./news.js"></script>
+</body>
+</html>

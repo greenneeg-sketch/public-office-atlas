@@ -6,6 +6,13 @@ import { createPeopleApi } from './people-api.js';
 const json = 'application/json; charset=utf-8';
 const staticFiles = new Map([
   ['/', { path: '../index.html', type: 'text/html; charset=utf-8' }],
+  ['/news/', { path: '../news/index.html', type: 'text/html; charset=utf-8' }],
+  ['/news/news.css', { path: '../news/news.css', type: 'text/css; charset=utf-8' }],
+  ['/news/news.js', { path: '../news/news.js', type: 'text/javascript; charset=utf-8' }],
+  ['/news/map.jpg', { path: '../news/map.jpg', type: 'image/jpeg' }],
+  ['/data/press-headlines.json', { path: '../data/press-headlines.json', type: json }],
+  ['/src/news-articles.js', { path: './news-articles.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/headline-match.js', { path: './headline-match.js', type: 'text/javascript; charset=utf-8' }],
   ['/prototype.html', { path: '../prototype.html', type: 'text/html; charset=utf-8' }],
   ['/classic.html', { path: '../classic.html', type: 'text/html; charset=utf-8' }],
   ['/data/assembly-members.json', { path: '../data/assembly-members.json', type: json }],

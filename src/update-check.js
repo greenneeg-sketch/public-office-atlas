@@ -13,7 +13,7 @@ const time = new Intl.DateTimeFormat('ko-KR', {
 });
 
 // GitHub도 Cloudflare도 멈추면 이슈로 알릴 수 없으므로, 화면이 마지막 자동 확인 시각을 직접 묻는다.
-const WATCH_RUNS = 'https://api.github.com/repos/greenneeg-sketch/public-office-atlas/actions/workflows/personnel-watch.yml/runs?branch=main&status=success&per_page=1';
+export const WATCH_RUNS = 'https://api.github.com/repos/greenneeg-sketch/public-office-atlas/actions/workflows/personnel-watch.yml/runs?branch=main&status=success&per_page=1';
 const ISSUES = 'https://api.github.com/repos/greenneeg-sketch/public-office-atlas/issues?state=open&per_page=30';
 const RECENT_DAYS = 30;
 export function watchText(lastSuccess, now) {

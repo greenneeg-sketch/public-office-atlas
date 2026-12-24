@@ -45,6 +45,9 @@ async function commonsPhoto(entry) {
 
 const broad = withoutReversed(await searchAll(fullScan ? FULL_QUERIES : REGULAR_QUERIES), reversals);
 
+// '공직 인물 뉴스'의 언론 보도 목록이 같은 검색을 되풀이하지 않게 모은 기사를 넘긴다.
+if (process.env.PRESS_ARTICLES) await writeFile(process.env.PRESS_ARTICLES, JSON.stringify(broad));
+
 // 1) 모르는 인사 발견: 장관급 지명·임명 기사에서 새 후보자를 찾아 watchlist에 추가
 try {
   const discovered = await recentOnly(discoverFromArticles(broad, catalog, watchlist).map(d => ({ type: 'successor', title: d.keywords[0], ...d })))
