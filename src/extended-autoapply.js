@@ -5,7 +5,7 @@
 // 직책(지역 포함)이 정확히 일치할 때만 반영하고, 애매하면 반영하지 않는다
 // (애매한 건은 인사 검토 이슈가 잡는다).
 import { actingOfficeId, closeTerm, leaveOffice, outletOf, resolvePerson, OFFICE_KEYWORDS } from './appointment-autoapply.js';
-import { actingIn, appointeeIn, movedFromIn, cleanTitle, compact, departureIn } from './headline-match.js';
+import { actingIn, appointeeIn, movedFromIn, cleanTitle, compact, departureIn, listedIn } from './headline-match.js';
 import { HEADS, partyLeadersIn } from './party-headline.js';
 
 const NOT_YET = ['사의', '검토', '전망', '예정', '촉구', '요구', '요청', '후보', '출마', '경선', '가능성', '논란', '반대', '철회',
@@ -42,6 +42,12 @@ const REGION_SHORT = { '서울특별시': '서울', '부산광역시': '부산',
   '충청남도': '충남', '전북특별자치도': '전북', '전라남도': '전남', '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주' };
 // 정당·지방의회·회사에도 있는 이름이라, 청와대 이야기임이 제목에 드러날 때만 쓰는 직책
 const PRESIDENTIAL = /청와대|대통령|靑|李/;
+// 원안위원장·인사혁신처장처럼 한 기관에만 있는 이름은 청와대 이야기가 아니어도 된다.
+const AGENCY_HEAD = /(?:위원장|처장|감사원장|국무조정실장)$/;
+// 청문회를 거치는 자리는 지명 기사도 '임명'이라고 쓰는 일이 있어 재가나 취임이 적힌 제목만 쓴다.
+const HEARING = /^(?:(?:공정거래|금융|방송미디어통신|국가인권|중앙선거관리)위원장|감사원장|고위공직자범죄수사처장|중대범죄수사청장)$/;
+// 아래 자리는 나열 제목("국세청장 ○○○·검찰총장 ○○○")이 지명 단계인지 선거 이야기인지 알 수 없다.
+const NOT_LISTED = /^(?:국세청장|검찰총장|경찰청장|대법원장|헌법재판소장|한국은행 총재)$|(?:시장|지사)$/;
 
 export function officeTargets(catalog) {
   const orgs = new Map((catalog.organizations ?? []).map(o => [o.id, o]));
@@ -147,7 +153,9 @@ export function officeTargets(catalog) {
       region: isLocalHead && (org?.aliases ?? []).some(a => sameName.get(a) > 1)
         ? REGION_SHORT[orgs.get(org.parentId)?.name] ?? null : null,
       holderName: holder?.name ?? null, vacant: Boolean(office.vacant) || !term,
-      suspended: Boolean(term?.status), needsContext: office.organizationId === 'executive' && !hasHearing,
+      suspended: Boolean(term?.status), needsApproval: hasHearing || HEARING.test(office.title),
+      needsContext: office.organizationId === 'executive' && !hasHearing
+        && !(AGENCY_HEAD.test(office.title) && !/^(?:presidential|national-security)-/.test(office.id)),
       formerNames: catalog.terms.filter(t => t.officeId === office.id && t.endsOn)
         .map(t => catalog.people.find(p => p.id === t.personId)?.name),
       actingNames: catalog.terms.filter(t => !t.endsOn && t.officeId === actingId)
@@ -249,8 +257,9 @@ export function detectSuccessors(articles, targets, review) {
   const found = [];
   for (const [target, related] of articlesByOffice(articles, targets)) {
     const byName = namesFor(target, related, title => {
-      if (undecided(title) || (target.kind === 'minister' && !settled(title))) return null;
-      const name = appointeeIn(title, target.keywords);
+      if (undecided(title) || (target.needsApproval && !settled(title))) return null;
+      const name = appointeeIn(title, target.keywords)
+        ?? (['general', 'court-chief'].includes(target.kind) && !target.needsApproval && !NOT_LISTED.test(target.title) ? listedIn(title, target.keywords) : null);
       return name === target.holderName ? null : name;
     });
     const result = settle(byName, target, 'successor', review);

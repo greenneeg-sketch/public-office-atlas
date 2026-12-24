@@ -200,3 +200,34 @@ export const formerIn = (title, keywords, name) => mentioned(title, keywords).so
 // 그 사람을 지금 그 직책에 있는 사람으로 부르는 제목인지
 export const servingIn = (title, keywords, name) => !/후보|내정|지명|하마평|거론|취소|철회|오보|물망/.test(title)
   && namedAs(title, keywords, name, '(?!\\s*(?:후보|내정|지명|직무대행|권한대행|출신))');
+
+// 제목이 그 직책에 있는 사람으로 부르는 이름들. 누구인지 모르는 새 사람을 찾을 때 쓴다.
+export function holdersIn(title, keywords) {
+  const found = mentioned(title, keywords).flatMap(keyword => {
+    const kw = START + role(keyword);
+    return [`${NAME_BEFORE}\\s*(?:${MODIFIERS}\\s*)*${role(keyword)}`, `${kw}(?:에)?\\s+${NAME}`]
+      .flatMap(source => [...title.matchAll(new RegExp(source, 'g'))].map(match => match[1]));
+  });
+  return [...new Set(found)].filter(name => isPersonName(name) && servingIn(title, keywords, name));
+}
+
+// "서울중수청장 최재민·중수청 차장 전종민…광주 임은정(종합)"처럼 직책과 이름만 늘어놓은 인사 제목.
+// 다른 말이 섞이면 행사나 대담일 수 있어 읽지 않는다.
+const POST_AND_NAME = /^(?:(?:신임|초대|새)\s*)?([가-힣\d][가-힣\d\s]*?(?:장|장관|차관|수석|비서관|대변인|총리|대사|위원))\s+([가-힣]{2,4})$/;
+export function listedIn(title, keywords) {
+  if (!mentioned(title, keywords).length) return null;
+  const body = title.replace(/^(?:\[(?:속보|단독|[1-9]보|종합\d?|인사)\]\s*)+/, '').replace(/\s*\((?:종합\d?보?|[1-9]보|속보)\)$/, '');
+  const parts = body.split(/\s*(?:[·ㆍ,…]|\.{2,})+\s*/).filter(Boolean);
+  const pairs = [];
+  for (const [index, part] of parts.entries()) {
+    const pair = POST_AND_NAME.exec(part);
+    if (pair && isPersonName(pair[2])) { pairs.push([compact(pair[1]), pair[2]]); continue; }
+    const words = part.split(' ');
+    const another = index > 0 && isPersonName(words.at(-1)) && (words.length === 1 || (words.length === 2 && REGIONS.includes(words[0])));
+    const ending = index === parts.length - 1 && index > 0 && /^(?:[가-힣]+\s)?(?:첫\s)?인사(?:\s단행)?$|^임명(?:안 재가)?$/.test(part);
+    if (!another && !ending) return null;
+  }
+  if (new Set(pairs.map(([post]) => post)).size < 2) return null;
+  const names = new Set(pairs.filter(([post]) => keywords.some(keyword => compact(keyword) === post)).map(([, name]) => name));
+  return names.size === 1 ? [...names][0] : null;
+}

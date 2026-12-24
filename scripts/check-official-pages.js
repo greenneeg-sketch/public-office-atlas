@@ -1,15 +1,20 @@
 // 매일 기관 공식 페이지와 등록된 현직자를 대조한다.
 //   node scripts/check-official-pages.js --report <폴더>   대조 결과를 쓴다
+//     --apply 를 함께 주면, 바뀐 이름이 보도로도 확인된 직책을 data/catalog.json에 먼저 반영한다
 //   node scripts/check-official-pages.js --build           출처 가운데 지금 이름이 확인되는 페이지로 목록을 다시 만든다
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { WIKI_PAGES, comparePages, currentHolders, isOfficialPage, names, pageText, renderReport, rotate } from './official-pages.js';
+import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
+import { withoutReversed } from '../src/appointment-recheck.js';
+import { createSearch } from './personnel-search.js';
 
-const { values } = parseArgs({ options: { report: { type: 'string' }, build: { type: 'boolean' } } });
+const { values } = parseArgs({ options: { report: { type: 'string' }, build: { type: 'boolean' }, apply: { type: 'boolean' } } });
 if (!values.report && !values.build) throw new Error('--report 경로나 --build가 필요합니다.');
 const LIST = new URL('../data/official-pages.json', import.meta.url);
+const SEEN = new URL('../data/official-page-names.json', import.meta.url);
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
 
@@ -69,14 +74,47 @@ if (values.report) {
   // 이름이 없는 페이지는 잠깐의 오류일 수 있어 한 번 더 읽는다.
   const doubtful = new Set(comparePages(pages, texts, catalog, today).missing.map(m => m.url));
   if (doubtful.size) { await pause(5000); for (const [url, text] of await readAll(doubtful)) texts.set(url, text); }
+  const reasons = new Map();
+  const applied = [];
+  if (values.apply) {
+    const reversals = JSON.parse(await readFile(new URL('../data/appointment-reversals.json', import.meta.url), 'utf8'));
+    const { search, stats } = createSearch({ days: 45 });
+    const seen = JSON.parse(await readFile(SEEN, 'utf8').catch(() => '{}'));
+    const offices = successorOffices(pages, catalog, today);
+    for (const { urls, holderName } of offices) for (const url of urls) {
+      if (holderName && names(texts.get(url) ?? '', holderName)) rememberPage(seen, url, holderName, texts.get(url));
+    }
+    const gone = offices.map(target => [target, target.urls.filter(url => (texts.get(url)?.length ?? 0) >= 150).map(url => ({ url, text: texts.get(url) }))])
+      .filter(([target, read]) => read.length && !read.some(p => names(p.text, target.previous)));
+    for (const [target, read] of gone) {
+      const missed = stats.failures.length;
+      const articles = new Map();
+      for (const keyword of target.keywords.filter(k => !k.includes(target.title) || k === target.title).slice(0, 3)) {
+        for (const query of [keyword, `${keyword} 취임`]) for (const article of await search(query)) articles.set(article.title, article);
+      }
+      const news = withoutReversed([...articles.values()], reversals);
+      // 검색이 빠진 채로는 전임자를 현직으로 부르는 보도가 없었다고 할 수 없다.
+      const result = stats.failures.length > missed ? { reason: '뉴스 검색에 실패해 다음에 다시 확인함' } : twoDays(target, read, pageSuccessor(target, read, news, today), seen, today, news);
+      if (result.name) { applyPageSuccessor(catalog, result, today, news); applied.push(`${target.title}: ${target.previous} → ${result.name}`); }
+      else reasons.set(target.officeId, result.reason);
+    }
+    if (applied.length) await writeFile(new URL('../data/catalog.json', import.meta.url), JSON.stringify(catalog, null, 1) + '\n');
+    const listed = new Set(pages.map(p => p.url));
+    const kept = Object.entries(seen).filter(([url]) => listed.has(url)).sort(([a], [b]) => a.localeCompare(b));
+    await writeFile(SEEN, `{\n${kept.map(([url, memory]) => ` ${JSON.stringify(url)}: ${JSON.stringify(memory)}`).join(',\n')}\n}\n`);
+    for (const line of applied) console.log(`반영: ${line}`);
+    for (const [id, reason] of reasons) console.log(`보류: ${id} (${reason})`);
+  }
   const compared = comparePages(pages, texts, catalog, today);
+  for (const m of compared.missing) m.reason = reasons.get(m.officeId);
   // 접속 자체가 막힌 날의 결과로 이슈를 고치거나 닫지 않는다.
   if (compared.unread.length > pages.length / 3) throw new Error(`페이지 ${pages.length}개 중 ${compared.unread.length}개를 열지 못했습니다.`);
   const report = renderReport(compared, pages.length);
   await mkdir(values.report, { recursive: true });
   await writeFile(join(values.report, 'summary.md'), report.summary);
   await writeFile(join(values.report, 'unread.txt'), report.unread);
-  if (report.issue) await writeFile(join(values.report, 'issue.md'), report.issue);
+  // main이 먼저 바뀌어 다시 돌 때 앞서 쓴 이슈가 남지 않게 한다.
+  if (report.issue) await writeFile(join(values.report, 'issue.md'), report.issue); else await rm(join(values.report, 'issue.md'), { force: true });
   console.log(report.summary);
   for (const url of compared.unread) console.log(`실패 이유 ${failures.get(url) ?? '내용이 거의 없음'} ${url}`);
 }

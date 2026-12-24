@@ -1,12 +1,12 @@
 // 기관 공식 소개 페이지에 등록된 현직자 이름이 아직 있는지 본다.
-// 이름이 사라지면 사람이 바뀌었을 수 있다는 단서일 뿐이므로, 자동으로 고치지 않고 검토 이슈로 보낸다.
+// 이름이 사라진 것만으로는 고치지 않는다. 새 이름이 보도로도 확인되면 official-successor.js가 반영하고, 나머지는 검토 이슈로 보낸다.
 import { createHash } from 'node:crypto';
 
 // 보도자료·연설문처럼 날짜가 박힌 글과 역대 명단은 사람이 바뀌어도 이름이 남아 있어 쓰지 않는다.
 const DATED = /artclView|NewsView|selectBbs|selectNtt|nttSn|NttId|docSeq|\/briefings\/|articleNo|seqnum|SearchDetail|BultnDetail|BoardGubun|view=view|his\.do|assemblyHistory|latestTrend|ListAction|listUpdt|bbsSeq|boardView|\/board\/|\/bbs\/|mvpnes|news|press/i;
 // 회의록, 특정 의원 개인 페이지, 최신 소식이 도는 첫 화면도 같은 이유로 뺀다. 청와대 명단은 따로 대조한다.
 const NOT_POST = /record\.assembly|president\.go\.kr\/information|\/blog\/|\/member\/|[?&](?:uid|search_code)=|council\.busan\.go\.kr\/kangmugil|\.kr\/?$|\/(?:index|main)\.\w+$/i;
-const GRACE_DAYS = 14; // 취임 직후에는 기관 페이지가 아직 전임자일 수 있다
+export const GRACE_DAYS = 14; // 취임 직후에는 기관 페이지가 아직 전임자일 수 있다
 export const WIKI_PAGES = [
   { url: 'https://ko.wikipedia.org/w/index.php?title=기초지방자치단체장&action=raw', covers: o => (o.aliases ?? []).includes('기초자치단체장') },
   { url: 'https://ko.wikipedia.org/w/index.php?title=광역지방자치단체장&action=raw', covers: o => ['시장', '도지사'].includes(o.title) },
@@ -74,14 +74,16 @@ export function comparePages(pages, texts, catalog, today) {
 const link = url => (/[^\x00-\x7F]| /.test(url) ? encodeURI(url) : url);
 export function renderReport({ checked, missing, unread }, pageCount) {
   const lines = missing.map(m => `- **${m.title.includes(m.organization) ? m.title : `${m.organization} ${m.title}`}**: `
-    + `사이트에 등록된 ${m.name} 이름이 [확인 페이지](${link(m.url)})에 없음`).sort();
-  const fingerprint = createHash('sha256').update(lines.join('\n')).digest('hex').slice(0, 16);
+    + `사이트에 등록된 ${m.name} 이름이 [확인 페이지](${link(m.url)})에 없음`
+    + (m.reason ? ` (자동 반영 보류: ${m.reason})` : '')).sort();
+  // 보류 이유는 날마다 달라질 수 있어, 이유만 바뀐 것은 새 차이로 치지 않는다.
+  const fingerprint = createHash('sha256').update(lines.map(line => line.split(' (자동 반영 보류:')[0]).join('\n')).digest('hex').slice(0, 16);
   return {
     fingerprint, unread: unread.map(link).join('\n'),
     summary: `## 기관 공식 페이지 대조\n\n직책 ${checked.size}개 확인, 이름이 없는 곳 ${lines.length}건, 열지 못한 페이지 ${unread.length}/${pageCount}개\n`
       + (lines.length ? `\n${lines.join('\n')}\n` : '') + (unread.length ? `\n열지 못한 페이지\n${unread.map(url => `- ${link(url)}`).join('\n')}\n` : ''),
     issue: lines.length ? `기관 소개 페이지 등에서 사이트에 등록된 현직자 이름이 보이지 않습니다. 인사이동일 수도, 페이지가 개편된 것일 수도 있습니다. `
-      + `데이터는 자동으로 고치지 않았습니다. 확인한 뒤 data/catalog.json에 반영하세요.\n\n${lines.join('\n')}\n\n`
+      + `새 사람이 공식 페이지와 보도에서 함께 확인되지 않아 자동으로 고치지 않았습니다. 확인한 뒤 data/catalog.json에 반영하세요.\n\n${lines.join('\n')}\n\n`
       + `차이가 모두 없어지면 이 이슈는 자동으로 닫힙니다.\n\n<!-- official-pages:${fingerprint} -->\n` : null
   };
 }
