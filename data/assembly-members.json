@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-25",
  "assembly": 22,
  "sources": {
   "data": {
@@ -5206,7 +5206,7 @@
     "party": "무소속",
     "district": "세종특별자치시갑",
     "startsOn": "2024-09-01",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "kimJongminDeparture",
      "kimJongminNatv",
@@ -5229,7 +5229,7 @@
     "district": "경기 안산시갑",
     "label": "6·3 재·보궐선거 당선으로 2026-06-04 재임 시작",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "ansanByElection",
@@ -5244,7 +5244,7 @@
     "district": "인천 계양구을",
     "label": "6·3 보궐선거 당선으로 2026-06-04 재임 시작",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "june2026ElectionReport",
@@ -5259,7 +5259,7 @@
     "district": "제주 서귀포시",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5273,7 +5273,7 @@
     "district": "전북 군산시김제시부안군갑",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5287,7 +5287,7 @@
     "district": "울산 남구갑",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5301,7 +5301,7 @@
     "district": "전북 군산시김제시부안군을",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5315,7 +5315,7 @@
     "district": "인천 연수구갑",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5329,7 +5329,7 @@
     "district": "경기 평택시을",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5343,7 +5343,7 @@
     "district": "충남 공주시부여군청양군",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5357,7 +5357,7 @@
     "district": "경기 하남시갑",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5371,7 +5371,7 @@
     "district": "대구 달성군",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5385,7 +5385,7 @@
     "district": "광주 광산구을",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5399,7 +5399,7 @@
     "district": "충남 아산시을",
     "label": "6·3 보궐선거 당선으로 2026-06-04 재임 시작",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "june2026ElectionReport",
@@ -5414,7 +5414,7 @@
     "district": "부산 북구갑",
     "label": "6·3 재·보궐선거 당선",
     "startsOn": "2026-06-04",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "nec",
      "winners",
@@ -5440,7 +5440,7 @@
     "district": "경기 시흥시을",
     "label": "국회의장 선출 다음 날 당적 이탈",
     "startsOn": "2026-06-06",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "speaker",
      "roster"
@@ -5702,7 +5702,7 @@
     "party": "더불어민주당",
     "district": "서울 노원구갑",
     "startsOn": "2026-05-30",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "wooReturn",
      "roster"
@@ -5750,7 +5750,7 @@
     "party": "진보당",
     "district": "비례대표",
     "startsOn": "2025-06-16",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "sonSolReturn",
      "roster"
@@ -5781,7 +5781,7 @@
     "party": "무소속",
     "district": "비례대표",
     "startsOn": "2025-06-13",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "proportionalExpulsion",
      "roster"
@@ -5811,7 +5811,7 @@
     "party": "무소속",
     "district": "전북 익산시갑",
     "startsOn": "2025-08-05",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "leeChunSeokLeave",
      "roster"
@@ -5841,7 +5841,7 @@
     "party": "무소속",
     "district": "서울 강서구갑",
     "startsOn": "2026-01-01",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "kangSunWooLeave",
      "roster"
@@ -5871,7 +5871,7 @@
     "party": "무소속",
     "district": "서울 동작구갑",
     "startsOn": "2026-01-19",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "kimByungKeeLeave",
      "roster"
@@ -5901,7 +5901,7 @@
     "party": "무소속",
     "district": "서울 동대문구을",
     "startsOn": "2026-03-20",
-    "lastVerifiedOn": "2026-12-24",
+    "lastVerifiedOn": "2026-12-25",
     "sourceIds": [
      "jangKyungTaeLeave",
      "roster"
@@ -5936,7 +5936,7 @@
     "sourceIds": [
      "successionCho"
     ],
-    "lastVerifiedOn": "2026-12-24"
+    "lastVerifiedOn": "2026-12-25"
    },
    {
     "memberId": "wi-seong-rak",
@@ -5984,7 +5984,7 @@
     "sourceIds": [
      "successionLim"
     ],
-    "lastVerifiedOn": "2026-12-24"
+    "lastVerifiedOn": "2026-12-25"
    },
    {
     "memberId": "in-yo-han",
@@ -6008,7 +6008,7 @@
     "sourceIds": [
      "successionIn"
     ],
-    "lastVerifiedOn": "2026-12-24"
+    "lastVerifiedOn": "2026-12-25"
    },
    {
     "memberId": "jeong-eul-ho",
@@ -6032,7 +6032,7 @@
     "sourceIds": [
      "successionJeong"
     ],
-    "lastVerifiedOn": "2026-12-24"
+    "lastVerifiedOn": "2026-12-25"
    },
    {
     "memberId": "lee-hae-min",
@@ -6056,7 +6056,7 @@
     "sourceIds": [
      "successionLee"
     ],
-    "lastVerifiedOn": "2026-12-24"
+    "lastVerifiedOn": "2026-12-25"
    },
    {
     "memberId": "m227",
