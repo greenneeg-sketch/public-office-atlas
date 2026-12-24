@@ -38866,9 +38866,9 @@
    "id": "local-gangwon-15-head-holder",
    "name": "김왕규",
    "relatedSourceIds": [],
-   "profileUrl": "https://www.yanggu.go.kr/user_sub?bcd=photo_yanggu_news&sbfd=&sbt=&bk=SMUAH260227172341971&pg=1&mu_idx=229&scateid=0&bt=rd",
+   "profileUrl": "https://www.yanggu.go.kr/cyber/user_sub?gfnc=www&mu_idx=392",
    "photo": {
-    "url": "https://www.yanggu.go.kr/fnc_pds/board/photo_yanggu_news/1772180623558_-1698595292.jpg",
+    "url": "https://www.yanggu.go.kr/resources/images/fnc_images/cyber/sub/profile_img_new.png",
     "sourceId": "local-gangwon-15-portrait-source",
     "credit": "양구군",
     "rights": "출처 표시 · 언론/기관 제공 사진"
@@ -61265,7 +61265,7 @@
   {
    "id": "local-gangwon-15-portrait-source",
    "title": "양구군수 김왕규 사진 원본",
-   "url": "https://www.yanggu.go.kr/user_sub?bcd=photo_yanggu_news&sbfd=&sbt=&bk=SMUAH260227172341971&pg=1&mu_idx=229&scateid=0&bt=rd",
+   "url": "https://www.yanggu.go.kr/cyber/user_sub?gfnc=www&mu_idx=584",
    "kind": "official",
    "datedOn": "2026-12-18"
   },
