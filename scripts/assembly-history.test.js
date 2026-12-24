@@ -349,3 +349,14 @@ test('US cabinet lookup starts on the recorded swearing-in date', () => {
   assert.equal(record.reference.term.startsOn, '2025-01-21');
   assert.equal(record.reference.term.firstVerifiedOn, undefined);
 });
+
+test('North Korean coal and education ministers named 리영철 are two people with their own photos', () => {
+  const catalog = read('data/catalog.json');
+  const holder = officeId => catalog.people.find(person => person.id === catalog.terms.find(term => term.officeId === officeId && !term.endsOn).personId);
+  const coal = holder('nk-cabinet-ministry-7'), education = holder('nk-cabinet-ministry-32');
+  assert.equal(coal.name, '리영철');
+  assert.equal(education.name, '리영철');
+  assert.notEqual(coal.id, education.id);
+  assert.match(coal.photo.url, /000000049979\./);
+  assert.match(education.photo.url, /000000049987\./);
+});
