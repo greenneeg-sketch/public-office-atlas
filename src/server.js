@@ -113,7 +113,7 @@ const catalog = JSON.parse(staticFiles.get('/data/catalog.json').body);
 const roster = JSON.parse(staticFiles.get('/data/assembly-members.json').body);
 for (const person of catalog.people) {
   const asset = person.photo?.asset;
-  if (!asset || !/^\.\/assets\/[a-z0-9-]+\.(jpg|png)$/.test(asset)) continue;
+  if (!asset || !/^\.\/assets\/(?:officials\/)?[a-z0-9-]+\.(jpg|png)$/.test(asset)) continue;
   staticFiles.set(asset.slice(1), {
     type: asset.endsWith('.png') ? 'image/png' : 'image/jpeg',
     body: await readFile(new URL('.' + asset, import.meta.url))

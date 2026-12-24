@@ -15,11 +15,13 @@ export const WIKI_PAGES = [
 export const isOfficialPage = url => /^https?:\/\/[^/]+\.(?:go|or)\.kr(?:\/|$)/.test(url)
   && !/korea\.kr|law\.go\.kr|data\.go\.kr/.test(url) && !DATED.test(url) && !NOT_POST.test(url);
 
-export function pageText(bytes, contentType = '') {
+export function pageHtml(bytes, contentType = '') {
   const head = new TextDecoder('latin1').decode(bytes.slice(0, 3000));
   const charset = (/charset=["']?([\w-]+)/i.exec(contentType) ?? /charset=["']?([\w-]+)/i.exec(head))?.[1] ?? 'utf-8';
-  let html;
-  try { html = new TextDecoder(charset).decode(bytes); } catch { html = new TextDecoder().decode(bytes); }
+  try { return new TextDecoder(charset).decode(bytes); } catch { return new TextDecoder().decode(bytes); }
+}
+export function pageText(bytes, contentType = '') {
+  const html = pageHtml(bytes, contentType);
   // 인사말을 그림으로 올린 기관은 이름이 그림 설명에만 있다.
   const captions = [...html.matchAll(/<img\b[^>]*?\balt="([^"]*)"/gi)].map(match => match[1]).join(' ');
   return `${html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')} ${captions}`

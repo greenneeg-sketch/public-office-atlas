@@ -67,8 +67,11 @@ async function downloadPhoto(url, fetcher) {
 const browsers = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 
+export const resizePhoto = async bytes => (await inspectPhoto(bytes)).photo;
+
 // GitHub 실행 환경에 이미 있는 크롬으로 줄인다. 증명사진이라 위쪽을 조금 더 남긴다.
-export async function resizePhoto(bytes) {
+// skin은 살빛 화소의 비율이다. 기관이 사진 자리에 로고를 올린 경우를 가리는 데 쓴다.
+export async function inspectPhoto(bytes) {
   const browser = browsers.find(path => path && existsSync(path));
   if (!browser) throw new Error('사진을 줄일 크롬이 없습니다.');
   const work = await mkdtemp(join(tmpdir(), 'assembly-photo-'));
@@ -81,14 +84,20 @@ onload = () => {
   c.width = ${width}; c.height = ${height};
   x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high';
   if (w) x.drawImage(i, (w - cw) / 2, (h - ch) * 0.2, cw, ch, 0, 0, c.width, c.height);
-  document.body.innerHTML = w ? '<p>' + c.toDataURL('image/jpeg', 0.85) + '</p>' : '';
+  const d = x.getImageData(0, 0, c.width, c.height).data;
+  let skin = 0;
+  for (let k = 0; k < d.length; k += 4) {
+    const [r, g, b] = [d[k], d[k + 1], d[k + 2]], cb = 128 - .169 * r - .331 * g + .5 * b, cr = 128 + .5 * r - .419 * g - .081 * b;
+    if (cb > 77 && cb < 127 && cr > 133 && cr < 173 && r > 60) skin++;
+  }
+  document.body.innerHTML = w ? '<p>' + [w, h, (skin * 4 / d.length).toFixed(3)].join(' ') + '</p><p>' + c.toDataURL('image/jpeg', 0.85) + '</p>' : '';
 };</script>`);
     const { stdout } = await promisify(execFile)(browser, ['--headless=new', '--disable-gpu', '--no-first-run',
       `--user-data-dir=${join(work, 'profile')}`, '--dump-dom', pathToFileURL(page).href],
     { timeout: 40_000, maxBuffer: 50_000_000 });
-    const result = stdout.match(/<p>data:image\/jpeg;base64,([A-Za-z0-9+/=]+)<\/p>/)?.[1];
+    const [, w, h, skin, result] = stdout.match(/<p>(\d+) (\d+) ([\d.]+)<\/p><p>data:image\/jpeg;base64,([A-Za-z0-9+/=]+)<\/p>/) ?? [];
     if (!result) throw new Error('사진을 읽을 수 없습니다.');
-    return Buffer.from(result, 'base64');
+    return { photo: Buffer.from(result, 'base64'), width: Number(w), height: Number(h), skin: Number(skin) };
   } finally {
     await rm(work, { recursive: true, force: true, maxRetries: 3 });
   }

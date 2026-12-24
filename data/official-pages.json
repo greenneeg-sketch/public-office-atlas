@@ -114,6 +114,18 @@
   ]
  },
  {
+  "url": "https://council.busan.go.kr/council/introduce0101",
+  "officeIds": [
+   "council-busan-chair"
+  ]
+ },
+ {
+  "url": "https://council.daegu.go.kr/kr/cms/greeting",
+  "officeIds": [
+   "council-daegu-chair"
+  ]
+ },
+ {
   "url": "https://council.daejeon.go.kr/svc/cmp/ChairmanGreeting.do",
   "officeIds": [
    "council-daejeon-chair"
@@ -519,6 +531,12 @@
   ]
  },
  {
+  "url": "https://mods.go.kr/menu.es?mid=a10603010000",
+  "officeIds": [
+   "data-chief"
+  ]
+ },
+ {
   "url": "https://mohw.go.kr/menu.es?mid=a10606010000",
   "officeIds": [
    "health-vice-minister-1"
@@ -534,6 +552,12 @@
   "url": "https://patent.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
   "officeIds": [
    "patent-court-chief"
+  ]
+ },
+ {
+  "url": "https://pipc.go.kr/np/default/page.do?mCode=F010040020",
+  "officeIds": [
+   "pipc-chair"
   ]
  },
  {
@@ -633,6 +657,12 @@
   ]
  },
  {
+  "url": "https://www.acrc.go.kr/menu.es?mid=a10601010000",
+  "officeIds": [
+   "acrc-chair"
+  ]
+ },
+ {
   "url": "https://www.cbpolice.go.kr/intro/leader-msg.pol",
   "officeIds": [
    "regional-police-cbpolice-chief"
@@ -651,9 +681,33 @@
   ]
  },
  {
+  "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=3154&cntntsId=915",
+  "officeIds": [
+   "customs-chief"
+  ]
+ },
+ {
+  "url": "https://www.dapa.go.kr/dapa/page/selectPage.do?menuSeq=3134&pageSeq=3517",
+  "officeIds": [
+   "dapa-chief"
+  ]
+ },
+ {
   "url": "https://www.djpolice.go.kr/intro/leader-msg.pol",
   "officeIds": [
    "regional-police-djpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.forest.go.kr/kfsweb/kfi/kfs/cms/cmsView.do?mn=NKFS_01_03_01&cmsId=FC_000099",
+  "officeIds": [
+   "forest-chief"
+  ]
+ },
+ {
+  "url": "https://www.ggc.go.kr/site/main/content/grtng",
+  "officeIds": [
+   "council-gyeonggi-chair"
   ]
  },
  {
@@ -678,6 +732,18 @@
   "url": "https://www.jjpolice.go.kr/jjpolice/communi/director.htm",
   "officeIds": [
    "regional-police-jjpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.kasa.go.kr/kor/sub06_02_02.do",
+  "officeIds": [
+   "kasa-chief"
+  ]
+ },
+ {
+  "url": "https://www.kmcc.go.kr/user.do?page=A04020101&dc=K04020101",
+  "officeIds": [
+   "bmcc-chair"
   ]
  },
  {
@@ -711,6 +777,18 @@
   ]
  },
  {
+  "url": "https://www.mfds.go.kr/wpge/m_285/de010708l0001.do",
+  "officeIds": [
+   "mfds-chief"
+  ]
+ },
+ {
+  "url": "https://www.mma.go.kr/contents.do?mc=usr0000253",
+  "officeIds": [
+   "mma-chief"
+  ]
+ },
+ {
   "url": "https://www.mnd.go.kr/mnd/325/subview.do",
   "officeIds": [
    "defense-minister"
@@ -720,6 +798,13 @@
   "url": "https://www.mnd.go.kr/mnd/334/subview.do",
   "officeIds": [
    "defense-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.moe.go.kr/sub/infoRenew.do?m=060301&page=060301&s=moe",
+  "officeIds": [
+   "education-minister-acting",
+   "education-vice-minister"
   ]
  },
  {
@@ -735,9 +820,33 @@
   ]
  },
  {
+  "url": "https://www.mof.go.kr/page/ko/selectPage.do?menuSeq=468&pageSeq=441",
+  "officeIds": [
+   "oceans-minister"
+  ]
+ },
+ {
   "url": "https://www.mogef.go.kr/mi/mui/mi_mui_f006.do",
   "officeIds": [
    "gender-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.mohw.go.kr/menu.es?mid=a10605010000",
+  "officeIds": [
+   "health-minister"
+  ]
+ },
+ {
+  "url": "https://www.mohw.go.kr/menu.es?mid=a10607010000",
+  "officeIds": [
+   "health-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://www.moip.go.kr/ko/kpoContentView.do?menuCd=SCD0200438",
+  "officeIds": [
+   "ip-chief"
   ]
  },
  {
@@ -747,9 +856,27 @@
   ]
  },
  {
+  "url": "https://www.mois.go.kr/mns/a01/mnsMain.do",
+  "officeIds": [
+   "interior-minister"
+  ]
+ },
+ {
   "url": "https://www.mois.go.kr/mns/sub/a02/firstProfile/screen.do",
   "officeIds": [
    "interior-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.moleg.go.kr/menu.es?mid=a10704010000",
+  "officeIds": [
+   "legislation-chief"
+  ]
+ },
+ {
+  "url": "https://www.mpb.go.kr/content.do?key=2607150099",
+  "officeIds": [
+   "budget-minister"
   ]
  },
  {
@@ -783,9 +910,21 @@
   ]
  },
  {
+  "url": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20801050101002024122937&siteCd=smba",
+  "officeIds": [
+   "smes-minister"
+  ]
+ },
+ {
   "url": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20803010000002024122946&siteCd=smba",
   "officeIds": [
    "smes-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6752&cntntsId=8151",
+  "officeIds": [
+   "nts-chief"
   ]
  },
  {
@@ -1173,33 +1312,15 @@
   ]
  },
  {
+  "url": "https://www.unikorea.go.kr/web/minister/contents/introduce_minister",
+  "officeIds": [
+   "unification-minister"
+  ]
+ },
+ {
   "url": "https://www.unikorea.go.kr/web/unikorea/contents/ViceMinister_introduce",
   "officeIds": [
    "unification-vice-minister"
-  ]
- },
- {
-  "url": "https://www.mois.go.kr/mns/a01/mnsMain.do",
-  "officeIds": [
-   "interior-minister"
-  ]
- },
- {
-  "url": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20801050101002024122937&siteCd=smba",
-  "officeIds": [
-   "smes-minister"
-  ]
- },
- {
-  "url": "https://www.mpb.go.kr/content.do?key=2607150099",
-  "officeIds": [
-   "budget-minister"
-  ]
- },
- {
-  "url": "https://www.mohw.go.kr/menu.es?mid=a10605010000",
-  "officeIds": [
-   "health-minister"
   ]
  }
 ]
