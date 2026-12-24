@@ -132,6 +132,16 @@ test('현직자의 사진을 기억했다가, 이름만 바뀐 페이지의 같�
   assert.match(missed[0].reason, /전임자 때와 같은/);
 });
 
+test('사진을 기억하는 일은 정한 시간을 넘기지 않고, 날짜가 주소에 있는 공소청은 읽지 않는다', async () => {
+  const before = world(), read = [];
+  before.terms = [{ ...before.terms[0], endsOn: null }];
+  const fetcher = async url => { read.push(url); return new Response('<b>김이전</b>'); };
+  await rememberPortraits(before, [{ url: 'https://www.spo.go.kr/a', officeIds: ['mma-head'] }], {}, { today: '2026-12-01', fetcher });
+  let clock = 0;
+  await rememberPortraits(before, [{ url: base, officeIds: ['mma-head'] }], {}, { today: '2026-12-01', fetcher, limit: 10, now: () => (clock += 20) });
+  assert.deepEqual(read, []);
+});
+
 test('현직 의원이면 국회 공식 사진에 잇는다', async () => {
   const catalog = world();
   await run(catalog, { members: [{ id: 'm001', name: '홍길동' }], articles: said('홍길동 의원, 병무청장 임명') });

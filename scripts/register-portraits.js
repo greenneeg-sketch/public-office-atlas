@@ -41,13 +41,13 @@ export function withoutPhoto(catalog) {
   return [...waiting.values()];
 }
 
-async function open(url, fetcher) {
+async function open(url, fetcher, tries = 2) {
   for (let attempt = 1; ; attempt++) {
     try {
       const response = await fetcher(url, { signal: AbortSignal.timeout(12_000), headers: agent });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return { bytes: Buffer.from(await response.arrayBuffer()), headers: response.headers, url: response.url || url };
-    } catch (error) { if (attempt === 2) throw error; }
+    } catch (error) { if (attempt >= tries) throw error; }
   }
 }
 
@@ -94,21 +94,22 @@ async function fromWikipedia(entry, tools) {
 }
 
 /** 주소에 날짜가 없는 공식 사진을, 지금 그 자리에 있는 사람의 사진으로 기억해 둔다. 못 읽은 곳은 지난 기억을 남긴다. */
-export async function rememberPortraits(catalog, pages, memory, { today, fetcher = fetch }) {
+export async function rememberPortraits(catalog, pages, memory, { today, fetcher = fetch, limit = 3 * 60_000, now = Date.now }) {
+  const startedAt = now();
   const waiting = new Set(withoutPhoto(catalog).flatMap(e => e.posts.map(p => p.officeId))), people = new Map(catalog.people.map(p => [p.id, p]));
   const names = id => catalog.terms.filter(t => t.officeId === id && !t.endsOn).map(t => people.get(t.personId).name);
-  // 법원 사진은 주소에 날짜가 있고, 법원 서버는 GitHub에서 조금만 열려 읽지 않는다.
-  const jobs = pages.filter(p => !/wikipedia\.org|scourt\.go\.kr|nanet\.go\.kr/.test(p.url))
+  // 법원과 공소청 사진은 주소에 날짜가 있어 기억할 것이 없다. 페이지가 100개쯤이라 읽으면 11분이 걸렸다(2026-12-24).
+  const jobs = pages.filter(p => !/wikipedia\.org|scourt\.go\.kr|spo\.go\.kr|nanet\.go\.kr/.test(p.url))
     .map(page => ({ page, ids: page.officeIds.filter(id => !waiting.has(id) && names(id).length === 1) })).filter(job => job.ids.length);
   const hosts = Map.groupBy(jobs, job => new URL(job.page.url).hostname.split('.').slice(-3).join('.'));
   await Promise.all([...hosts.values()].flatMap(list => [0, 1].map(async () => {
-    while (list.length) {
+    while (list.length && now() - startedAt < limit) {
       const { page, ids } = list.shift();
       try {
-        const { bytes, headers, url } = await open(page.url, fetcher), html = pageHtml(bytes, headers.get('content-type') ?? '');
+        const { bytes, headers, url } = await open(page.url, fetcher, 1), html = pageHtml(bytes, headers.get('content-type') ?? '');
         for (const id of ids) {
           const [name] = names(id), found = findPortrait(html, url, { name, single: page.officeIds.length === 1 });
-          if (found.url && !uploadedOn(found.url, today)) memory[id] = { name, hash: digest((await open(found.url, fetcher)).bytes) };
+          if (found.url && !uploadedOn(found.url, today)) memory[id] = { name, hash: digest((await open(found.url, fetcher, 1)).bytes) };
         }
       } catch { /* 지난 기억을 남긴다 */ }
     }
