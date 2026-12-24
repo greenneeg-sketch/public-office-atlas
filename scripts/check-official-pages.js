@@ -44,6 +44,8 @@ if (values.build) {
   const holders = currentHolders(catalog);
   const pages = new Map();
   const add = (url, officeId) => pages.set(url, (pages.get(url) ?? new Set()).add(officeId));
+  // 장관 소개 페이지처럼 손으로 찾아 넣은 곳은 출처에 없으므로 지금 목록도 후보로 둔다.
+  for (const { url, officeIds } of JSON.parse(await readFile(LIST, 'utf8'))) for (const id of officeIds) add(url, id);
   for (const office of catalog.offices) {
     if ((office.country ?? orgs.get(office.organizationId)?.country ?? 'KR') !== 'KR') continue;
     for (const term of catalog.terms.filter(t => t.officeId === office.id && !t.endsOn)) {

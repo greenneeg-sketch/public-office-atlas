@@ -56,3 +56,29 @@ jobs:
       - name: Fail when the news check was incomplete
         if: ${{ !cancelled() }}
         run: node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1]));if(r.failed){console.error("뉴스 검색이 불완전했습니다.",JSON.stringify(r.failures),r.errors);process.exit(1)}' "$RUNNER_TEMP/personnel-result.json"
+
+  # 실패하지도 않고 아예 시작되지 않은 점검을 찾아 알린다. 위 작업이 실패해도 따로 돈다.
+  stalled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check that every scheduled check still runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/check-stalled.js --report "$RUNNER_TEMP/stalled"
+          cat "$RUNNER_TEMP/stalled/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/stalled" stalled-checks '[점검 멈춤] 자동 점검이 돌지 않습니다' '제때 돌지 않은 자동 점검' '모든 점검이 다시 제때 돌아 닫습니다.'

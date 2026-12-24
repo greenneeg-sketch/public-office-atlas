@@ -5,6 +5,7 @@ report="$1"
 label="${2:-secretariat-roster}"
 title="${3:-[명단 차이] 청와대 비서관급 공식 명단 대조}"
 description="${4:-청와대 비서관급 명단 차이}"
+settled="${5:-공식 명단과 사이트 데이터의 차이가 모두 없어져 닫습니다.}"
 if [ ! -f "$report/summary.md" ]; then echo '대조 결과가 없습니다.' >&2; exit 1; fi
 number="$(gh issue list --label "$label" --state open --limit 1 --json number --jq '.[0].number // empty')"
 # 이미 알린 페이지를 오늘 열지 못했고 새로 알릴 것도 없으면, 해결된 것으로 보지 않고 그대로 둔다.
@@ -16,7 +17,7 @@ if [ -n "$number" ] && [ -s "$report/unread.txt" ]; then
 fi
 if [ ! -f "$report/issue.md" ]; then
   if [ -n "$number" ]; then
-    gh issue close "$number" --comment '공식 명단과 사이트 데이터의 차이가 모두 없어져 닫습니다.'
+    gh issue close "$number" --comment "$settled"
   fi
   exit 0
 fi

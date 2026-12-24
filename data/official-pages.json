@@ -1177,5 +1177,29 @@
   "officeIds": [
    "unification-vice-minister"
   ]
+ },
+ {
+  "url": "https://www.mois.go.kr/mns/a01/mnsMain.do",
+  "officeIds": [
+   "interior-minister"
+  ]
+ },
+ {
+  "url": "https://www.mss.go.kr/site/smba/contents/view.do?menuCd=20801050101002024122937&siteCd=smba",
+  "officeIds": [
+   "smes-minister"
+  ]
+ },
+ {
+  "url": "https://www.mpb.go.kr/content.do?key=2607150099",
+  "officeIds": [
+   "budget-minister"
+  ]
+ },
+ {
+  "url": "https://www.mohw.go.kr/menu.es?mid=a10605010000",
+  "officeIds": [
+   "health-minister"
+  ]
  }
 ]

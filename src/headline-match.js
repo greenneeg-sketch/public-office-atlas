@@ -83,7 +83,8 @@ export function appointeeIn(title, keywords, verbs = ['당선', '취임', '보�
   const present = mentioned(title, keywords);
   if (!present.length || foreignHeadline(title)) return null;
   // '취임 100일'은 새 인사가 아니고 '당선무효'는 당선이 아니다.
-  const verb = `(?:${verbs.join('|')})(?!\\s*무효|\\s*(?:\\d+\\s*(?:일|주년|개월|년|달)|한\\s*달|첫\\s*돌))`;
+  // '임명 취소'와 '임명은 오보'도 임명이 아니다.
+  const verb = `(?:${verbs.join('|')})(?!\\s*무효|\\s*안?\\s*(?:을|를|이|은|는)?\\s*(?:재가\\s*)?(?:보도[는가]?\\s*)?(?:전격\\s*)?(?:취소|철회|번복|오보)|\\s*(?:\\d+\\s*(?:일|주년|개월|년|달)|한\\s*달|첫\\s*돌))`;
   for (const keyword of present) {
     const kw = START + role(keyword) + NOT_ACTING;
     const name = firstName(title, keyword, [
@@ -148,3 +149,29 @@ export function movedFromIn(title, name, oldKeywords, newKeywords) {
     && mentioned(title, oldKeywords).some(old => new RegExp(
       `(?<![가-힣])${escape(name)}\\s*(?:現|현)?\\s*(?:靑|청와대|대통령실)?\\s*${role(old)}(?:을|를)?\\s*(?:승진|발탁|전격|파격)?\\s*(?:임명|지명|내정|발탁|후보자|$)`).test(title));
 }
+
+// 제목에 이름과 직책이 붙어 있는지. 다른 기관의 같은 직책이나 전직이면 제외한다.
+function namedAs(title, keywords, name, after = '') {
+  return !foreignHeadline(title) && mentioned(title, keywords).some(keyword => {
+    const kw = role(keyword);
+    return [`(?<![가-힣])${escape(name)}\\s*(?:${MODIFIERS}\\s*)*(${kw})${after}`, `${START}(${kw})(?:에)?\\s*${escape(name)}${after}`].some(source => {
+      const match = new RegExp(source).exec(title);
+      if (!match) return false;
+      const at = match.index + match[0].search(new RegExp(kw));
+      return !otherOffice(title.slice(0, at), keyword);
+    });
+  });
+}
+
+// 자동 반영한 임명이 취소됐거나 오보였는지. 요구·주장·소송 단계는 제외한다.
+export function cancelledIn(title, keywords, name) {
+  if (!namedAs(title, keywords, name)) return false;
+  const act = '(?:임명|발탁|선임|지명|내정|취임)\\s*안?\\s*(?:을|를|이|은|는)?\\s*';
+  const revoked = new RegExp(`${act}(?:재가\\s*)?(?:을|를)?\\s*(?:전격\\s*|공식\\s*)?(?:취소|철회|번복)${UNDECIDED}`).test(title);
+  const mistaken = new RegExp(`${act}(?:보도[는가]?\\s*)?(?:오보|사실\\s*(?:아냐|아니|무근))${UNDECIDED}`).test(title);
+  return (revoked || mistaken) && !/[?？]|요구|촉구|하라|해야|소송|신청|청구|않|없|주장|서명|청원|검토|논의|불가|집회/.test(title);
+}
+
+// 그 사람을 지금 그 직책에 있는 사람으로 부르는 제목인지
+export const servingIn = (title, keywords, name) => !/후보|내정|지명|하마평|거론|취소|철회|오보|물망/.test(title)
+  && namedAs(title, keywords, name, '(?!\\s*(?:후보|내정|지명|직무대행|권한대행|출신))');

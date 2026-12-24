@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { confirmFromArticles, applyAppointment, discoverFromArticles, photoIdentifies } from '../src/appointment-autoapply.js';
 import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectPartyLeadership, previousOffice,
   applyVacancy, applySuccessor, applyActing, applyPartyLeadership } from '../src/extended-autoapply.js';
+import { withoutReversed } from '../src/appointment-recheck.js';
 import { createSearch, FULL_QUERIES, incomplete, REGULAR_QUERIES } from './personnel-search.js';
 
 const dryRun = process.argv.includes('--dry-run');
@@ -14,7 +15,9 @@ const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
 let watchlist = JSON.parse(await readFile('data/appointment-watchlist.json', 'utf8'));
 const review = [];
 const errors = [];
-const articlesFor = entry => search(`${entry.name} ${entry.keywords[0]} (임명 OR 재가 OR 취임)`);
+// 되돌린 임명은 그전 기사로 다시 반영하지 않는다.
+const reversals = JSON.parse(await readFile('data/appointment-reversals.json', 'utf8'));
+const articlesFor = async entry => withoutReversed(await search(`${entry.name} ${entry.keywords[0]} (임명 OR 재가 OR 취임)`), reversals);
 
 async function commonsPhoto(entry) {
   try {
@@ -33,7 +36,7 @@ async function commonsPhoto(entry) {
   return null;
 }
 
-const broad = await searchAll(fullScan ? FULL_QUERIES : REGULAR_QUERIES);
+const broad = withoutReversed(await searchAll(fullScan ? FULL_QUERIES : REGULAR_QUERIES), reversals);
 
 // 1) 모르는 인사 발견: 장관급 지명·임명 기사에서 새 후보자를 찾아 watchlist에 추가
 try {

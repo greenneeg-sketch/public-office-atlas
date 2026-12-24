@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# 공식 명단에서 바뀐 자리를 반영해 main에 푸시한다. 그사이 main이 바뀌었으면 최신 main에서 처음부터 다시 반영한다.
+# 공식 명단에서 바뀐 자리(recheck는 자동 반영한 인사를 다시 확인한 결과)를 반영해 main에 푸시한다. 그사이 main이 바뀌었으면 최신 main에서 처음부터 다시 반영한다.
 # GitHub Actions 전용: 다시 시도할 때 작업 폴더를 origin/main으로 되돌린다.
 set -euo pipefail
 if [ "${GITHUB_ACTIONS:-}" != "true" ]; then echo "GitHub Actions에서만 실행합니다." >&2; exit 1; fi
-data=(data/catalog.json data/official-rosters.json)
+data=(data/catalog.json data/official-rosters.json data/appointment-reversals.json)
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for attempt in 1 2 3; do
-  node scripts/apply-official-rosters.js "$1"
+  if [ "$1" = recheck ]; then node scripts/recheck-appointments.js --report "$2"; else node scripts/apply-official-rosters.js "$1"; fi
   if git diff --quiet -- "${data[@]}"; then echo "변경 없음"; exit 0; fi
   node --test scripts/data-integrity.test.js
   git add -- "${data[@]}"

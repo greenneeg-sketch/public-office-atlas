@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { CHECKS, renderStalled, stalled } from './stalled-checks.js';
+
+const now = Date.parse('2026-12-24T07:00:00Z');
+const run = (hours, conclusion = 'success', event = 'workflow_dispatch') => ({ created_at: new Date(now - hours * 3600_000).toISOString(), status: 'completed', conclusion, event });
+const fresh = () => Object.fromEntries(CHECKS.map(c => [c.file, [run(1)]]));
+
+test('모두 제때 돌면 알리지 않는다', () => {
+  assert.deepEqual(stalled(fresh(), now), []);
+  assert.equal(renderStalled([], now).issue, null);
+});
+
+test('시작되지 않은 점검과 계속 실패한 점검을 알아챈다', () => {
+  const runs = fresh();
+  runs['official-pages.yml'] = [run(31)];
+  runs['secretariat-roster.yml'] = [run(1, 'failure'), run(40)];
+  assert.deepEqual(stalled(runs, now).map(s => [s.file, s.failing]), [['official-pages.yml', false], ['secretariat-roster.yml', true]]);
+});
+
+test('GitHub 예비 실행만 돌고 매시간 호출이 끊긴 것을 알아챈다', () => {
+  const runs = fresh();
+  runs['personnel-watch.yml'] = [run(1, 'success', 'schedule'), run(6)];
+  assert.deepEqual(stalled(runs, now).map(s => s.name), ['매시간 실행 호출(Cloudflare)']);
+});
+
+test('기록이 없으면 멈춘 것으로 보고, 같은 멈춤은 시간이 지나도 다시 알리지 않는다', () => {
+  assert.equal(stalled({ ...fresh(), 'official-pages.yml': [] }, now).length, 1);
+  const runs = { ...fresh(), 'official-pages.yml': [run(31)] };
+  const marker = when => renderStalled(stalled(runs, when), when).issue.match(/stalled-checks:[0-9a-f]+/)[0];
+  assert.equal(marker(now), marker(now + 1800_000));
+});
+
+test('예약된 점검은 빠짐없이 지켜본다', () => {
+  const files = readdirSync(new URL('../.github/workflows/', import.meta.url));
+  for (const { file } of CHECKS) assert.ok(files.includes(file), file);
+  assert.deepEqual(new Set(CHECKS.map(c => c.file)), new Set(['personnel-watch.yml', 'assembly-observations.yml', 'official-pages.yml', 'secretariat-roster.yml']));
+});
+
+test('화면은 여섯 시간 넘게 성공한 확인이 없으면 멈췄다고 적는다', async () => {
+  const { watchText } = await import('../src/update-check.js');
+  const ago = hours => watchText(new Date(now - hours * 3600_000).toISOString(), now);
+  assert.deepEqual(ago(0.2), { stopped: false, text: '자동 확인 12분 전' });
+  assert.equal(ago(5.9).stopped, false);
+  assert.match(ago(7).text, /7시간째 멈춰/);
+  assert.match(ago(72).text, /3일째 멈춰/);
+  assert.equal(watchText(undefined, now), null);
+});
