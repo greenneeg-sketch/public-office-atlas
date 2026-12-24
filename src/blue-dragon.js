@@ -403,6 +403,7 @@ export function createBlueDragon(island, building, summit, flightFloor) {
   pose(0);
   return {
     get active() { return startedAt !== null; },
+    get strikes() { return strikeIndex; },
     head, pickables, canControl, beginControl, guide, returnToPeak, play,
     changeAltitude(amount) {
       if (!controlled) return;

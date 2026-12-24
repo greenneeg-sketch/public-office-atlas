@@ -468,6 +468,8 @@ export function createRooftopDuel(building) {
 
   return {
     get active() { return startedAt !== null; },
+    // 지금까지 맞부딪친 횟수(소리용)
+    blows(time) { return startedAt === null ? 0 : CLASH_TIMES.filter(beat => beat <= time - startedAt).length; },
     play,
     update(time, allowAuto) {
       if (startedAt === null && allowAuto && time >= nextAt) play(time);

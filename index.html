@@ -33,6 +33,18 @@
   #visit-count { position: fixed; top: var(--toolbar-height, 62px); left: 12px; z-index: 19; margin: 2px 0 0;
     color: #f4fbfa; text-shadow: 0 1px 2px #132e36, 0 0 4px #132e36; font-size: 12px;
     font-variant-numeric: tabular-nums; pointer-events: none; }
+  #sound-box { position: fixed; top: calc(var(--toolbar-height, 62px) + 8px); right: 12px; z-index: 18; display: flex; gap: 6px; }
+  #sound-box button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px 0 10px; border: 1px solid #ffffff52;
+    border-radius: 999px; background: #132e36d9; color: #f4fbfa; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #sound-box button[hidden] { display: none; }
+  #sound-box #sound-music { padding: 0 13px; }
+  #sound-box button[aria-pressed="false"] { color: #c6d9dc; }
+  #sound-box #sound-music[aria-pressed="false"] { text-decoration: line-through; }
+  #sound-box button:focus-visible { outline: 3px solid #ffd877; outline-offset: 2px; }
+  #sound-box svg { width: 20px; height: 20px; fill: currentColor; }
+  #sound-box :is(.sound-waves, .sound-cross) { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  #sound-toggle[aria-pressed="true"] .sound-cross, #sound-toggle[aria-pressed="false"] .sound-waves { display: none; }
+  body.panel-open #sound-box { visibility: hidden; }
   #building-buttons, #search { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
   #search-q { width: 9rem; min-height: 44px; font: inherit; padding: 6px 10px;
     border: 1.5px solid #9fc6ba; border-radius: 999px; }
@@ -125,7 +137,7 @@
     background: #102a34eb; color: #f6fafb; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none; }
   body.street-inside #character-controls { display: none; }
   /* 촬영 기자의 카메라 화면 */
-  body.filming :is(header, #visit-count, .press-speech, #hint) { visibility: hidden; }
+  body.filming :is(header, #visit-count, #sound-box, .press-speech, #hint) { visibility: hidden; }
   body.filming .character-actions > button { display: none; }
   body.filming #street-tip { display: none; }
   #film[hidden], #film-trigger[hidden], #film-stop-row[hidden], #film-frame[hidden], #film-share[hidden] { display: none; }
@@ -384,6 +396,10 @@
   </div>
   <nav id="building-buttons" aria-label="지도 건물"></nav>
 </header>
+<div id="sound-box">
+  <button type="button" id="sound-music" aria-pressed="true" hidden>음악</button>
+  <button type="button" id="sound-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="sound-waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="sound-cross" d="m15.4 9.6 5 5m0-5-5 5"/></svg><span>소리 켜기</span></button>
+</div>
 <p id="visit-count" data-visit-count aria-live="polite">오늘 방문 — · 누적 방문 —</p>
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint"><span id="character-prompt" hidden></span>드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다
@@ -460,15 +476,17 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=official-portraits';
-import { createBlueDragon } from './src/blue-dragon.js?v=order';
+import { createBlueDragon } from './src/blue-dragon.js?v=sound';
 import { loadFigure, loadModel, loadScenery, wearFigure } from './src/figures.js?v=order';
-import { createChristmas, dressModel, dressSurface, keepDressing, snowOrigin } from './src/christmas.js?v=order';
+import { christmas, createChristmas, dressModel, dressSurface, keepDressing, snowOrigin } from './src/christmas.js?v=order';
 import { createGround } from './src/map-ground.js?v=order';
 import { createPark } from './src/map-park.js?v=order';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=order';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=sound';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=order';
+import { createMapEnvironment } from './src/map-environment.js?v=santa';
+import { createMapSound } from './src/map-sound.js?v=santa';
+import { createSantaSleigh } from './src/santa-sleigh.js?v=santa';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
@@ -3068,6 +3086,7 @@ addEventListener('pointerup', e => {
     }
   }
   if (hits.length) selectBuilding(hits[0].object.userData.building);
+  else if (moonUnder(pointer.x, pointer.y, r.width, r.height)) santa.call(t);
 });
 
 // 가끔 하늘을 지나가는 UFO
@@ -3261,7 +3280,7 @@ function updateUfo(t) {
     if (age > 4) d.piece.scale.setScalar(Math.max(.01, 1 - (age - 4)));
     if (age > 5) removeDebris(i);
   }
-  if (t > nextUfoAt && !turtleReserved && !kaijuEvent && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startUfo(t);
+  if (t > nextUfoAt && !turtleReserved && !santa.active && !kaijuEvent && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startUfo(t);
   if (!ufoFlight) return;
   const f = ufoFlight, beam = ufoBeam, beamCore = ufoBeamCore;
   const ease = k => 1 - Math.pow(1 - k, 3);
@@ -3975,7 +3994,7 @@ function updateControlledKaiju(f, t) {
   return inWater;
 }
 function updateKaiju(t) {
-  if (!kaijuEvent && t > nextKaijuAt && !turtleReserved && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startKaiju(t);
+  if (!kaijuEvent && t > nextKaijuAt && !turtleReserved && !santa.active && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startKaiju(t);
   if (!kaijuEvent) return;
   const f = kaijuEvent, ease = k => 1 - Math.pow(1 - k, 3);
   const easeInOut = k => k * k * (3 - 2 * k);
@@ -4455,7 +4474,7 @@ function finishRobot(t) {
 }
 
 function updateRobot(t) {
-  if (!robotEvent && t > nextRobotAt && !turtleReserved && !ufoFlight && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startRobot(t);
+  if (!robotEvent && t > nextRobotAt && !turtleReserved && !santa.active && !ufoFlight && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startRobot(t);
   if (!robotEvent) return;
   if (robotEvent.controlled) {
     updateControlledRobot(robotEvent, t);
@@ -4939,6 +4958,8 @@ function fightAtSea(time) {
   shipBattle.update(dt, time, battle, events, updateCruise.craft, updateCruise.muzzle, boat,
     lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches);
   for (const { type, count, wave } of events) {
+    const noise = { cannon: 'cannon', splash: 'splash', hit: 'hit', struck: 'hit', ram: 'hit', sink: 'collapse', won: 'win' }[type];
+    if (noise) mapSound.play(noise, null, hearing, noise === 'splash' ? .4 : .75);
     const news = { wave: `적선 ${count}척이 나타났다! 옆구리를 보이고 대포를 쏘세요`,
       won: `승리! ${wave}번째 해전에서 적선을 모두 물리쳤습니다`, escaped: '적선을 따돌렸습니다' }[type];
     if (news) { shipNews = news; shipNewsUntil = time + 6; }
@@ -4971,6 +4992,61 @@ function followBoat(time) {
 const updateMapEnvironment = createMapEnvironment({
   scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer
 });
+// 산타 썰매: 12월에는 저절로 되풀이되고, 달을 누르면 언제든 온다. 달은 하늘에 붙어 있어 섬과 함께 움직이지 않는다.
+const santa = createSantaSleigh({
+  parent: scene, island: islandStage, moon: () => updateMapEnvironment.moon.position,
+  landing: (x, z) => robotSurface(x, z, false)
+});
+function moonUnder(x, y, width, height) {
+  const { moon } = updateMapEnvironment, middle = moon.position.clone().project(camera);
+  if (middle.z > 1) return false;
+  const edge = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(moon.scale.x * .48).add(moon.position).project(camera);
+  const reach = Math.max(24, Math.abs(edge.x - middle.x) * width / 2);
+  return Math.hypot((middle.x - x) * width, (middle.y - y) * height) / 2 < reach;
+}
+// 소리: 장면마다 무슨 일이 벌어지는지 모아 map-sound.js에 넘긴다. 켜기 전에는 아무 일도 하지 않는다.
+const mapSound = createMapSound({ button: document.querySelector('#sound-toggle'), musicButton: document.querySelector('#sound-music'), christmas });
+const soundSpot = new THREE.Vector3(), liveSoundButton = document.querySelector('#live-sound');
+let soundCamera = camera, wasStep = 0;
+const spotOf = object => object.getWorldPosition(new THREE.Vector3());
+// 화면의 어느 쪽에서 얼마나 멀리 난 소리인지
+const hearing = { hear(at) {
+  const far = soundSpot.copy(at).distanceTo(soundCamera.position);
+  soundSpot.applyMatrix4(soundCamera.matrixWorldInverse);
+  const side = soundSpot.x / Math.max(4, Math.hypot(soundSpot.x, soundSpot.z));
+  return { pan: side * .85, gain: Math.min(1.25, 1.6 / (1 + (far / 38) ** 1.3)) };
+} };
+function updateSound(time, renderCamera) {
+  if (!mapSound.on) return;
+  soundCamera = renderCamera;
+  const { sky } = updateMapEnvironment, kind = characterView?.kind, inside = kind === 'street' && streetPlay.inside;
+  const flight = ufoFlight, monster = kaijuEvent, machine = robotEvent;
+  const breathing = monster?.phase === 'controlled' && time - monster.breathAt < breathDuration;
+  const jet = !machine ? 0 : machine.controlled ? machine.boosting ? .86 : robot.position.y - robotFootOffset > robotSurface(robot.position.x, robot.position.z, false) + .3 ? .3 : 0
+    : Math.min(1, Math.max(0, (time - machine.start - 2.63) / .8));
+  const beaming = flight && (flight.phase === 'controlled' ? flight.beamOn : false);
+  const walking = kind === 'street' && !streetPlay.driving && !inside ? Math.floor(streetPlay.body.step / .62) : 0;
+  if (walking && walking !== wasStep) mapSound.play('step', null, hearing, streetPlay.body.speed > 2 ? 1 : .6);
+  wasStep = walking;
+  mapSound.update({
+    ...hearing, month: Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'numeric' }).format()), night: sky.night, rain: sky.rain, snow: sky.snow,
+    sea: kind === 'boat' ? 1 : kind === 'street' ? .25 : .5, broadcast: kind === 'screen' && liveSoundButton.getAttribute('aria-pressed') === 'true',
+    ufo: flight && { phase: flight.phase === 'controlled' ? beaming ? 'beam' : 'controlled' : flight.phase, at: spotOf(ufo) },
+    kaiju: monster && { phase: monster.phase, step: monster.phase === 'controlled' ? monster.step : time * 1.55, at: spotOf(kaiju), breathing, roaring: monster.phase !== 'sink' && Math.sin(time * .55) > .96 },
+    robot: machine && { jet, stride: machine.stride, at: spotOf(robot) },
+    dragon: blueDragon.active ? { strikes: blueDragon.strikes, at: spotOf(blueDragon.head) } : null,
+    duel: rooftopDuel.active ? { blows: rooftopDuel.blows(time), at: spotOf(whiteHouseBuilding.group) } : null,
+    turtle: islandTurtle.framing, bridges: bridges.filter(({ hitAt }) => hitAt !== null).length,
+    santa: santa.position && { at: santa.position, onMoon: santa.onMoon }, fighting: kind === 'boat' && battle?.left > 0,
+    loops: {
+      hum: { level: flight ? .9 : 0, at: flight && spotOf(ufo) }, jet: { level: jet * .8, at: machine && spotOf(robot) },
+      engine: { level: kind === 'street' && streetPlay.driving ? .7 : 0, pace: 1 + Math.abs(kind === 'street' ? streetPlay.body.speed : 0) * .22 },
+      rotor: { level: kind === 'drone' ? .8 : 0 }, fire: { level: battle?.breathing ? .9 : 0 },
+      wake: { level: kind === 'boat' ? Math.min(1, Math.abs(boat.speed) / boatSpeed.top) * .8 : 0 }
+    }
+  });
+  for (const { type, at } of santa.events) if (type !== 'start') mapSound.play(type, at, hearing);
+}
 let turtleReserved = false;
 let updateDialog = null;
 let frameCount = 0, frameTimeEma = 16.7, lastFrameAt = performance.now();
@@ -4999,14 +5075,14 @@ const clock = new THREE.Clock();
   }
   // 휴대폰을 돌릴 때 resize 신호가 크기가 바뀌기 전에 오거나 빠져도 실제 크기를 따라간다.
   if (sceneEl.clientWidth !== sceneW || sceneEl.clientHeight !== sceneH) resize();
-  updateMapEnvironment(t);
+  updateMapEnvironment(t, santa.nightfall);
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
   incenseBurner.update(t, lampMaterial.emissiveIntensity / 1.9, sceneH * pixelRatio, reducedMotion.matches);
   snowOrigin.value.copy(islandVoyage.position).add(islandStage.position);
   if (frameCount % 2 === 0) updateBuildingFlags(t, reducedMotion.matches);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
-  const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active;
+  const quiet = !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !santa.active;
   if (!updateDialog?.isConnected) updateDialog = document.querySelector('.atlas-update-dialog');
   const panelOpen = panel.classList.contains('open') || Boolean(updateDialog?.open);
   if (panelOpen && !streetPlay.inside) stopCharacter(t, false);
@@ -5057,7 +5133,7 @@ const clock = new THREE.Clock();
     finishKaiju(t);
     nextKaijuAt = t + 20;
   }
-  const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !islandTurtle.active && !turtleReserved && !reducedMotion.matches;
+  const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !islandTurtle.active && !turtleReserved && !santa.active && !reducedMotion.matches;
   if (characterView?.kind === 'dragon') updateDragonControl(t);
   else blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active, reducedMotion.matches);
   rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
@@ -5068,7 +5144,8 @@ const clock = new THREE.Clock();
     : blueDragon.canControl() ? '청룡을 누르면 조종할 수 있어요 · '
     : canControlUfo() ? 'UFO를 누르면 조종할 수 있어요 · '
     : islandTurtle.canControl() ? '거북이 머리를 누르면 조종할 수 있어요 · '
-    : '기자·취재차량·거북선·전광판을 눌러 보세요 · ';
+    : santa.position ? '산타가 선물을 뿌리고 있어요 · ' : christmas ? '달을 누르면 산타가 와요 · 기자·취재차량·거북선도 눌러 보세요 · '
+    : '기자·취재차량·거북선·전광판·달을 눌러 보세요 · ';
   if (characterPrompt.textContent !== prompt) {
     characterPrompt.textContent = prompt;
     characterPrompt.hidden = !prompt;
@@ -5077,6 +5154,12 @@ const clock = new THREE.Clock();
   if (characterView?.kind === 'screen') liveBillboard.approach(camera, controls, frameMs / 1000, sceneW, sceneH, reducedMotion.matches);
   controls.update();
   if (characterView?.kind === 'screen') liveBillboard.align(camera, sceneW, sceneH);
+  try {
+    santa.update(t, { may: christmas && !panelOpen && !document.hidden && !turtleReserved && !reducedMotion.matches,
+      free: !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active }, dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera, reducedMotion.matches, updateMapEnvironment.sky.night);
+  } catch (error) { console.error(error); santa.cancel(t); }
+  try { updateSound(t, dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera); } catch (error) { console.error(error); }
+  santa.events.length = 0;
   if (smallScreen && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
   const renderCamera = dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera;
   ocean.followCamera(renderCamera);
@@ -5499,6 +5582,7 @@ function selectBuilding(b, moveCamera = true) {
     pendingSelection = { building: b, moveCamera };
     return;
   }
+  mapSound.play('tap', null, hearing);
   current = b; backTo = null; openPanel();
   if (moveCamera) flyTo(new THREE.Vector3(b.x, b.focusHeight ?? 1.1, b.z), 11.5, .95);
   ring.visible = true; ring.position.set(b.x, .03, b.z);

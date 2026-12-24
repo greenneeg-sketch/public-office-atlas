@@ -213,7 +213,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const sunDirection = new THREE.Vector3(0, 1, 0);
   // Visible moon sits upper-left in the home view; its light comes from a
   // little higher on the same azimuth so night shadows stay readable.
-  const moonDirection = new THREE.Vector3(-.42, .18, -.87).normalize();
+  const moonDirection = new THREE.Vector3(-.42, .155, -.87).normalize();   // 위 도구 막대에 가리지 않는 높이
   const moonLightDirection = new THREE.Vector3(-.42, .52, -.74).normalize();
   const cloudDay = color(0xffffff), cloudNight = color(0x7284a6);
   const offBulb = color(0xa7b4ad), onBulb = color(0xffe7b1);
@@ -232,7 +232,8 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   let cover = reading.weather.cover, haze = reading.weather.haze;
   let rainOpacity = 0, snowOpacity = 0;
 
-  return time => {
+  // nightfall(0~1)은 실제 시각과 상관없이 하늘을 밤으로 끌어당긴다(산타가 달 앞을 지날 때).
+  return Object.assign((time, nightfall = 0) => {
     const now = Date.now();
     if (now >= nextReading) {
       reading = seoulWeather(now);
@@ -245,8 +246,8 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     previous = time;
     // Continuous daylight from the sun's altitude: dawn and dusk now
     // fade through twilight instead of flipping day/night at once.
-    night = blend(night, 1 - (reading.sun?.daylight ?? Number(!reading.night)), rate);
-    twilight = blend(twilight, reading.sun?.twilight ?? 0, rate);
+    night = blend(night, Math.max(nightfall, 1 - (reading.sun?.daylight ?? Number(!reading.night))), rate);
+    twilight = blend(twilight, (reading.sun?.twilight ?? 0) * (1 - nightfall), rate);
     cover = blend(cover, target.cover, rate);
     haze = blend(haze, target.haze, rate);
     rainOpacity = blend(rainOpacity, target.rain, rate);
@@ -299,14 +300,17 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     starsA.opacity = starlight * twinkle;
     starsB.opacity = starlight * (reduce ? .92 : .86 + Math.sin(time * 1.7 + Math.PI) * .14);
     const moonlight = THREE.MathUtils.smoothstep(night, .18, .8);
+    // 세로 화면에서는 왼쪽으로 잘리지 않게 가운데 쪽에 띄운다.
+    moonDirection.set(innerWidth < innerHeight * .75 ? -.2 : -.42, .155, -.87).normalize();
     moonDisc.position.copy(moonDirection).multiplyScalar(190);
     moonHalo.position.copy(moonDisc.position);
-    moonDisc.material.opacity = moonlight * (1 - haze * .22);
+    // 낮에도 눌러 볼 수 있게 희미한 낮달을 남긴다.
+    moonDisc.material.opacity = Math.max(moonlight, .3) * (1 - haze * .22);
     moonHalo.material.opacity = moonlight * .8 * (1 - haze * .45);
     // Sun disc + halo carry the sunrise/sunset moment; they sink with the
     // true sun and are gone once it is well below the horizon.
     const sunVisible = solar
-      ? THREE.MathUtils.smoothstep(solar.altitude, -.1, -.015) * (1 - haze * .55)
+      ? THREE.MathUtils.smoothstep(solar.altitude, -.1, -.015) * (1 - haze * .55) * (1 - nightfall)
       : 0;
     sunDisc.position.copy(visualSun).multiplyScalar(190);
     sunHalo.position.copy(sunDisc.position);
@@ -329,5 +333,5 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
 
     rain(reduce ? 0 : time, rainOpacity * (reduce ? .42 : 1));
     snow(reduce ? 0 : time, snowOpacity * (reduce ? .48 : 1));
-  };
+  }, { moon: moonDisc, sky: { get night() { return night; }, get rain() { return rainOpacity; }, get snow() { return snowOpacity; } } });
 }
