@@ -29,19 +29,24 @@ export function startTape({ screen, size, small, signed, done, failed }) {
   const { type, ending } = recordingWay();
   const canvas = Object.assign(document.createElement('canvas'), size);
   const context = canvas.getContext('2d', { alpha: false });
-  const stream = canvas.captureStream(30), parts = [], from = performance.now();
-  const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: small ? 6e6 : 1e7 });
-  let drawn = -Infinity, broken = false;
-  recorder.ondataavailable = ({ data }) => { if (data.size) parts.push(data); };
-  recorder.onerror = () => { broken = true; tape.stop(); };
-  recorder.onstop = () => {
-    for (const track of stream.getTracks()) track.stop();
-    if (parts.length) done(new Blob(parts, { type: type.split(';')[0] }), ending);
-    else failed();
-    if (broken) console.warn('녹화가 도중에 멈췄습니다');
-  };
+  const parts = [];
+  let stream = null, recorder = null, from = 0, drawn = -Infinity;
+  // 첫 장면을 그린 뒤에 녹화를 시작한다. 빈 캔버스부터 담으면 동영상이 검은 화면으로 시작한다.
+  function roll() {
+    stream = canvas.captureStream(30);
+    recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: small ? 6e6 : 1e7 });
+    recorder.ondataavailable = ({ data }) => { if (data.size) parts.push(data); };
+    recorder.onerror = () => { console.warn('녹화가 도중에 멈췄습니다'); tape.stop(); };
+    recorder.onstop = () => {
+      for (const track of stream.getTracks()) track.stop();
+      if (parts.length) done(new Blob(parts, { type: type.split(';')[0] }), ending);
+      else failed();
+    };
+    recorder.start(1000);
+    from = performance.now();
+  }
   const tape = {
-    get seconds() { return (performance.now() - from) / 1000; },
+    get seconds() { return recorder ? (performance.now() - from) / 1000 : 0; },
     // 지도를 그린 바로 그 프레임 안에서 불러야 캔버스가 비어 있지 않다.
     draw({ x, y, width, height }, scale) {
       const now = performance.now();
@@ -49,10 +54,13 @@ export function startTape({ screen, size, small, signed, done, failed }) {
       drawn = now;
       context.drawImage(screen, x * scale, y * scale, width * scale, height * scale, 0, 0, canvas.width, canvas.height);
       if (signed) signPicture(context, canvas.width, canvas.height);
+      if (!recorder) roll();
     },
-    stop() { if (recorder.state !== 'inactive') recorder.stop(); }
+    stop() {
+      if (!recorder) failed();
+      else if (recorder.state !== 'inactive') recorder.stop();
+    }
   };
-  recorder.start(1000);
   return tape;
 }
 

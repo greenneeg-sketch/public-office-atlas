@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { blurPower, clampLens, cropView, filmFrame, filmSize, lensFov, lensRange, lensToSlider, sliderToLens, stops, tapeTime, videoSize } from './film-lens.js';
 import { createFilmFocus } from './film-focus.js';
-import { longestTape, recordingWay, shutterSound, signPicture, startTape } from './film-tape.js';
+import { longestTape, recordingWay, shutterSound, signPicture, startTape } from './film-tape.js?v=first';
 
 const metres = 2;                 // 지도 1은 사람 키로 재면 2m쯤이다
 const heights = { min: .4, start: 1.65, max: 3.6 };
@@ -77,6 +77,13 @@ export function createFilmMode({ renderer, scene, small, reducedMotion, screenSi
     const bottom = height - Math.min(find('#film-lens').getBoundingClientRect().top, trigger.getBoundingClientRect().top) + 10;
     frame = filmFrame(width, height, shape, { top, bottom: Math.min(bottom, height * .4) });
     frameBox.hidden = shape === 'full';
+    // 휴대폰 세로에서 가로 사진을 찍을 때는 높이 막대가 틀을 가리지 않게 틀 아래에 둔다.
+    const side = find('#film-side'), room = height - bottom - frame.y - frame.height;
+    const below = shape !== 'full' && frame.x + frame.width > width - 60 && room >= 130;
+    side.classList.toggle('below', below);
+    side.style.top = below ? `${frame.y + frame.height + 10}px` : '';
+    if (below) side.style.setProperty('--side', `${Math.min(230, room - 10)}px`);
+    else side.style.removeProperty('--side');
     Object.assign(frameBox.style, { left: `${frame.x}px`, top: `${frame.y}px`, width: `${frame.width}px`, height: `${frame.height}px` });
   }
   // 초점 자리: 손으로 누른 곳, 없으면 틀 안에서 가운데에 가까운 얼굴, 얼굴도 없으면 한가운데
@@ -239,7 +246,6 @@ export function createFilmMode({ renderer, scene, small, reducedMotion, screenSi
   document.addEventListener('visibilitychange', () => { if (document.hidden && tape) stopTape(); });
 
   setLens(mm); setStop(stop); setHeight(tall); setMode(mode); setShape(shape); setBlur(false);
-  let chosen = false;
   return {
     get on() { return on; },
     get pinching() { return fingers.size > 1; },
@@ -247,8 +253,6 @@ export function createFilmMode({ renderer, scene, small, reducedMotion, screenSi
     // 당겨 찍을수록 시점을 천천히 돌린다.
     get steadiness() { return on ? clamp(lens.fov / 62, .06, 1.1) : 1; },
     open() {
-      const { width, height } = screenSize();
-      if (!chosen) { chosen = true; setShape(height > width ? 'story' : 'wide'); }
       setLens(lensRange.start); setHeight(heights.start);
       on = true; wanted = false; aimed = null; frameKey = '';
       fromPlace.copy(startView.position); fromFacing.copy(startView.quaternion); fromFov = startView.fov;
@@ -290,7 +294,8 @@ export function createFilmMode({ renderer, scene, small, reducedMotion, screenSi
       draw();
       if (wanted) takePhoto();
       if (!tape) return;
-      tape.draw(frame, renderer.getPixelRatio());
+      try { tape.draw(frame, renderer.getPixelRatio()); }
+      catch (error) { console.error(error); stopTape(); return; }
       const { seconds } = tape, text = tapeTime(seconds);
       if (clockBox.textContent !== text) clockBox.textContent = text;
       if (seconds >= longestTape) stopTape();

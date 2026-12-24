@@ -154,10 +154,11 @@
     padding: 0 13px; border-radius: 12px; background: #102a34d9; }
   .film-row b { min-width: 3.4em; text-align: right; color: #ffd877; font-variant-numeric: tabular-nums; }
   #film input[type=range] { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: #ffd877; cursor: pointer; touch-action: none; }
-  #film-side { position: absolute; right: 10px; top: 50%; transform: translateY(-62%); width: 44px; height: min(230px, 34vh); display: flex; flex-direction: column;
+  #film-side { position: absolute; right: 10px; top: 50%; transform: translateY(-62%); width: 44px; height: var(--side, min(230px, 34vh)); display: flex; flex-direction: column;
     align-items: center; justify-content: space-between; padding: 10px 0; box-sizing: border-box; border-radius: 22px; background: #102a34d9; font-size: 11px; }
   #film-side b { color: #ffd877; font-variant-numeric: tabular-nums; }
-  #film #film-height { flex: none; width: calc(min(230px, 34vh) - 74px); transform: rotate(-90deg); margin: calc((min(230px, 34vh) - 106px) / 2) 0; }
+  #film #film-height { flex: none; width: calc(var(--side, min(230px, 34vh)) - 74px); transform: rotate(-90deg); margin: calc((var(--side, min(230px, 34vh)) - 106px) / 2) 0; }
+  #film #film-side.below { transform: none; }
   #film-ring { position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border: 2px solid #ffd877; border-radius: 8px; opacity: 0;
     transform: scale(1.25); transition: opacity .3s, transform .2s; }
   #film-ring.shown { opacity: 1; transform: none; }
@@ -467,7 +468,7 @@ import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=order';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
-import { createFilmMode } from './src/film-mode.js';
+import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=order';
 import { createPressRotation } from './src/press-crew.js?v=film';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=boat';
