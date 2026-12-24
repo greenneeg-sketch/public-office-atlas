@@ -123,6 +123,72 @@
     width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box; margin: 0; padding: 7px 14px; border-radius: 12px;
     background: #102a34eb; color: #f6fafb; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none; }
   body.street-inside #character-controls { display: none; }
+  /* 촬영 기자의 카메라 화면 */
+  body.filming :is(header, #visit-count, .press-speech, #hint) { visibility: hidden; }
+  body.filming .character-actions > button { display: none; }
+  body.filming #street-tip { display: none; }
+  #film[hidden], #film-trigger[hidden], #film-stop-row[hidden], #film-frame[hidden], #film-share[hidden] { display: none; }
+  #film { position: fixed; inset: 0; z-index: 16; pointer-events: none; color: #f6fafb; font-size: 13px; font-weight: 700;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #film :is(button, input), #film-trigger :is(button) { pointer-events: auto; }
+  #film button, #film-trigger button { min-height: 44px; box-sizing: border-box; padding: 0 11px; border: 0; border-radius: 12px;
+    background: #102a34d9; color: #f6fafb; font: inherit; font-weight: 750; white-space: nowrap; cursor: pointer; }
+  #film button[aria-pressed="true"], #film-trigger [data-mode][aria-pressed="true"] { background: #f6fafb; color: #102a34; }
+  #film :is(#film-blur, #film-mark)[aria-pressed="true"] { background: #102a34d9; color: #ffd877; box-shadow: inset 0 0 0 2px #ffd877; }
+  #film :focus-visible, #film-trigger :focus-visible { outline: 3px solid #fce5a3; outline-offset: 2px; }
+  #film-frame { position: absolute; box-sizing: border-box; border: 1.5px solid #ffffffc7; box-shadow: 0 0 0 200vmax #0a1a228c;
+    background: linear-gradient(90deg, transparent calc(33.33% - .5px), #ffffff3d 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), #ffffff3d 0 calc(66.66% + .5px), transparent 0),
+      linear-gradient(transparent calc(33.33% - .5px), #ffffff3d 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), #ffffff3d 0 calc(66.66% + .5px), transparent 0); }
+  #film-top { position: absolute; inset: max(12px, env(safe-area-inset-top)) 12px auto; display: flex; justify-content: space-between; gap: 6px; }
+  .film-shapes { display: flex; border-radius: 12px; background: #102a34d9; overflow: hidden; }
+  #film .film-shapes button { border-radius: 0; background: none; padding: 0 clamp(7px, 2.3vw, 14px); }
+  #film .film-shapes button[aria-pressed="true"] { background: #f6fafb; border-radius: 12px; }
+  #film-note:empty, #film-clock:empty { display: none; }
+  #film-note, #film-clock { position: absolute; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 58px); transform: translateX(-50%); margin: 0;
+    width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box; padding: 7px 14px; border-radius: 12px; background: #102a34eb; text-align: center; }
+  #film-clock { background: #c5281c; font-variant-numeric: tabular-nums; }
+  #film-lens { position: absolute; left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 28px));
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 136px); display: grid; gap: 6px; }
+  .film-row { display: flex; align-items: center; gap: 8px; }
+  .film-row label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box;
+    padding: 0 13px; border-radius: 12px; background: #102a34d9; }
+  .film-row b { min-width: 3.4em; text-align: right; color: #ffd877; font-variant-numeric: tabular-nums; }
+  #film input[type=range] { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: #ffd877; cursor: pointer; touch-action: none; }
+  #film-side { position: absolute; right: 10px; top: 50%; transform: translateY(-62%); width: 44px; height: min(230px, 34vh); display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; padding: 10px 0; box-sizing: border-box; border-radius: 22px; background: #102a34d9; font-size: 11px; }
+  #film-side b { color: #ffd877; font-variant-numeric: tabular-nums; }
+  #film #film-height { flex: none; width: calc(min(230px, 34vh) - 74px); transform: rotate(-90deg); margin: calc((min(230px, 34vh) - 106px) / 2) 0; }
+  #film-ring { position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border: 2px solid #ffd877; border-radius: 8px; opacity: 0;
+    transform: scale(1.25); transition: opacity .3s, transform .2s; }
+  #film-ring.shown { opacity: 1; transform: none; }
+  #film-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #film-trigger { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; }
+  .film-modes { display: flex; border-radius: 12px; background: #102a34d9; }
+  #film-trigger .film-modes button { min-width: 0; min-height: 40px; padding: 0 9px; background: none; border: 0; }
+  #film-trigger #film-shutter { width: 76px; height: 76px; padding: 5px; border: 4px solid #fff; border-radius: 50%; background: #ffffff2e; }
+  #film-shutter i { display: block; width: 100%; height: 100%; margin: auto; border-radius: 50%; background: #fff; transition: transform .12s, width .15s, height .15s, border-radius .15s; }
+  #film-shutter[data-mode="video"] i { background: #e33a2c; }
+  #film-shutter:active i { transform: scale(.9); }
+  body.film-rolling #film-shutter i { width: 48%; height: 48%; border-radius: 6px; }
+  body.film-rolling :is(.film-shapes, .film-modes, #film-blur, #film-mark) { visibility: hidden; }
+  @media (max-width: 599px) { body.filming #character-controls { grid-template: "move actions view" / 124px 1fr 124px; gap: 4px; } }
+  @media (max-height: 480px) {   /* 휴대폰 가로: 스틱을 양 끝에 두고 그 사이에 막대를 한 줄로 놓는다 */
+    body.filming #character-controls { width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+    #film-trigger { flex-direction: row; justify-content: center; }
+    #film-lens { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 84px); display: flex; width: max-content; max-width: calc(100vw - 300px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+    #film-lens .film-row { min-width: 0; }
+    #film-lens .film-row b { min-width: 2.7em; }
+    #film-side { transform: translateY(-78%); right: calc(10px + env(safe-area-inset-right)); }
+  }
+  #film-result { box-sizing: border-box; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 14px; border: 0; border-radius: 18px;
+    background: #102a34; color: #f6fafb; }
+  #film-result::backdrop { background: #0a1a22b8; }
+  #film-result h2 { margin: 0 0 10px; font-size: 16px; }
+  #film-shown :is(img, video) { display: block; max-width: 100%; max-height: calc(100dvh - 150px); margin: 0 auto; border-radius: 10px; background: #000; }
+  .film-result-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .film-result-actions button { flex: 1; min-height: 46px; border: 1px solid #ffffff3d; border-radius: 12px; background: #ffffff17; color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+  .film-result-actions #film-save { background: #f6fafb; color: #102a34; }
+  .film-result-actions button:focus-visible { outline: 3px solid #fce5a3; outline-offset: 2px; }
   #boat-gauge[hidden] { display: none; }
   #boat-gauge { position: fixed; z-index: 16; left: 50%; top: calc(var(--toolbar-height, 62px) + 18px); transform: translateX(-50%);
     display: flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: #102a34eb; color: #f6fafb;
@@ -335,6 +401,30 @@
     <button type="button" id="live-close">닫기</button>
   </div>
 </section>
+<section id="film" hidden aria-label="촬영 기자의 카메라">
+  <div id="film-frame"></div>
+  <div id="film-ring"></div>
+  <div id="film-top">
+    <button type="button" id="film-walk">걷기</button>
+    <div class="film-shapes" role="group" aria-label="사진 비율">
+      <button type="button" data-shape="story">9:16</button><button type="button" data-shape="square">1:1</button><button type="button" data-shape="wide">16:9</button><button type="button" data-shape="full">전체</button>
+    </div>
+    <button type="button" id="film-mark" aria-pressed="true">로고</button>
+  </div>
+  <p id="film-note" role="status"></p>
+  <p id="film-clock" aria-label="녹화 시간"></p>
+  <div id="film-side"><b id="film-tall"></b><input id="film-height" type="range" min=".4" max="3.6" step=".05" aria-label="카메라 높이"><span aria-hidden="true">높이</span></div>
+  <div id="film-lens">
+    <div class="film-row" id="film-stop-row" hidden><label>흐림<input id="film-stop" type="range" min="0" max="8" step="1"><b id="film-f"></b></label></div>
+    <div class="film-row"><label>줌<input id="film-zoom" type="range" min="0" max="1" step=".001"><b id="film-mm"></b></label><button type="button" id="film-blur" aria-pressed="false">아웃포커스</button></div>
+  </div>
+  <div id="film-flash"></div>
+</section>
+<dialog id="film-result" aria-labelledby="film-result-title">
+  <h2 id="film-result-title"></h2>
+  <div id="film-shown"></div>
+  <div class="film-result-actions"><button type="button" id="film-save">저장</button><button type="button" id="film-share">공유</button><button type="button" id="film-again">다시 찍기</button></div>
+</dialog>
 <section id="character-controls" hidden aria-label="캐릭터 조종">
   <div class="stick" id="move-stick" role="img" aria-label="이동 스틱, 방향키로도 움직입니다"><span>이동</span><i class="stick-knob"></i></div>
   <div class="character-actions">
@@ -343,6 +433,11 @@
     <button type="button" id="character-action"><span>브레스</span><kbd>F</kbd></button>
     <button type="button" id="ship-fire" hidden>용머리 불<kbd>E</kbd></button>
     <button type="button" id="drone-shape" hidden></button>
+    <button type="button" id="film-open" hidden>촬영<kbd>C</kbd></button>
+    <div id="film-trigger" hidden>
+      <div class="film-modes" role="group" aria-label="사진과 동영상"><button type="button" data-mode="photo">사진</button><button type="button" data-mode="video">영상</button></div>
+      <button type="button" id="film-shutter"><i></i></button>
+    </div>
     <button type="button" id="character-stop">조종 종료</button>
   </div>
   <div class="stick" id="view-stick" role="img" aria-label="시점 스틱, I J K L 키로도 돌립니다"><span>시점</span><i class="stick-knob"></i></div>
@@ -372,10 +467,11 @@ import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=order';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
+import { createFilmMode } from './src/film-mode.js';
 import { createMapDrone } from './src/map-drone.js?v=order';
-import { createPressRotation } from './src/press-crew.js?v=grip';
+import { createPressRotation } from './src/press-crew.js?v=film';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=boat';
-import { createStreetPlay } from './src/street-play.js?v=grip';
+import { createStreetPlay } from './src/street-play.js?v=film';
 import { createRiverCruise } from './src/river-cruise.js?v=turtleship';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -3415,6 +3511,11 @@ const characterOrbit = { yaw: 0, pitch: 0, at: null, dt: 0, height: null };
 const characterOffset = new THREE.Spherical(), characterCamera = new THREE.Vector3();
 const kaijuCameraOffset = new THREE.Vector3(0, 5.8, 10.0);
 let characterView = null;
+const filmResult = document.querySelector('#film-result');
+const filmMode = createFilmMode({ renderer, scene, small: smallScreen, reducedMotion, startView: camera, leave: closeFilm,
+  screenSize: () => ({ width: sceneW, height: sceneH }),
+  faces: () => updatePressCrew.people.filter(member => member !== streetPlay.member && member.person.visible)
+    .map(({ head }) => head.localToWorld(new THREE.Vector3(0, .06, 0))) });
 
 function canControlKaiju() {
   return kaijuEvent?.phase === 'roam' || (kaijuEvent?.phase === 'rise' && kaiju.position.y > -2.55);
@@ -3440,7 +3541,7 @@ function readSteering(time) {
     steering.strafe = limit(moveStick.x + axis('right', 'left'));
     steering.throttle = -limit(moveStick.y + axis('down', 'up'));
     // 스틱은 끝까지 밀면, 키보드는 Shift를 누르면 달린다.
-    steering.run = held.has('run') || Math.hypot(moveStick.x, moveStick.y) > .93;
+    steering.run = held.has('run') || (!filmMode.on && Math.hypot(moveStick.x, moveStick.y) > .93);
     steering.boost = held.has('boost');
     if (steering.turn || steering.tilt) streetViewAt = time;
   }
@@ -3455,6 +3556,7 @@ function readSteering(time) {
   if (steering.lift && characterView.kind !== 'kaiju') changeCharacterAltitude(steering.lift * dt * 6.5);
 }
 function turnCharacterView(right, down) {
+  right *= filmMode.steadiness; down *= filmMode.steadiness;
   characterOrbit.yaw = THREE.MathUtils.euclideanModulo(characterOrbit.yaw - right, Math.PI * 2);
   characterOrbit.pitch -= down;
 }
@@ -3528,6 +3630,7 @@ const characterActionLabel = characterActionButton.querySelector('span');
 const characterJumpLabel = characterJumpButton.querySelector('span');
 const droneShapeButton = document.querySelector('#drone-shape');
 const shipFireButton = document.querySelector('#ship-fire');
+const filmOpenButton = document.querySelector('#film-open');
 const characterStopButton = document.querySelector('#character-stop');
 const characterRiseButton = document.querySelector('#character-rise');
 const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론', street: '기자', boat: '거북선', screen: '전광판' };
@@ -3544,6 +3647,7 @@ function beginCharacterControl(kind) {
   characterActionButton.hidden = ['turtle', 'dragon', 'street'].includes(kind);
   characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '', ufo: '빔 켜기', turtle: '', drone: '사진 저장', street: '타기', boat: '부스터' }[kind];
   droneShapeButton.hidden = kind !== 'drone';
+  filmOpenButton.hidden = true;
   characterActionButton.removeAttribute('aria-pressed');
   characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀', turtle: '원래 자리로', drone: '지도 시점으로' }[kind] ?? '조종 종료';
   characterActionButton.removeAttribute('aria-disabled');
@@ -3653,6 +3757,7 @@ for (const [button, run, lift] of [
   [characterActionButton, () => characterAction('primary')],
   [shipFireButton, () => characterAction('fire')],
   [droneShapeButton, switchPhotoShape],
+  [filmOpenButton, openFilm],
   [characterStopButton, () => stopCharacter(clock.getElapsedTime())]
 ]) {
   let pressed = null;
@@ -3683,7 +3788,7 @@ function clearLift() {
   for (const code of ['KeyE', 'KeyQ']) characterKeyboard.delete(code);
 }
 addEventListener('keydown', event => {
-  if (!characterView || event.isComposing || event.metaKey || event.ctrlKey || event.altKey
+  if (!characterView || filmResult.open || event.isComposing || event.metaKey || event.ctrlKey || event.altKey
       || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
   if (characterView.kind === 'screen') {   // 단추와 영상이 나머지 키를 쓴다
     if (event.key === 'Escape') { event.preventDefault(); stopCharacter(clock.getElapsedTime()); }
@@ -3693,6 +3798,14 @@ addEventListener('keydown', event => {
     if (event.key === 'Escape') { event.preventDefault(); closePanel(); }
     return;
   }
+  if (filmMode.on && (event.key === 'Escape' || ['KeyC', 'KeyF', 'Space'].includes(event.code))) {
+    if (event.code === 'Space' && event.target.closest?.('button')) return;
+    event.preventDefault();
+    if (event.code === 'Space') { if (!event.repeat) filmMode.press(); }
+    else if (event.code !== 'KeyF') closeFilm();
+    return;
+  }
+  if (event.code === 'KeyC' && !filmOpenButton.hidden) { event.preventDefault(); openFilm(); return; }
   if (event.key === 'Escape') {
     event.preventDefault();
     stopCharacter(clock.getElapsedTime());
@@ -4538,7 +4651,7 @@ viewCanvas.addEventListener('pointermove', event => {
   if (viewDrag?.id !== event.pointerId) return;
   const dx = event.clientX - viewDrag.x, dy = event.clientY - viewDrag.y;
   if (characterView?.kind === 'drone') drone.look(dx, dy);
-  else lookAround(dx, dy);
+  else if (!filmMode.pinching) lookAround(dx, dy);
   viewDrag.x = event.clientX;
   viewDrag.y = event.clientY;
 });
@@ -4631,8 +4744,28 @@ function startStreetPlay(member) {
   document.body.classList.add('street-playing');
   streetShift.x = streetShift.z = 0; streetTilt = streetHeight = NaN;
   streetViewAt = -Infinity; streetJump = false; streetReach = 3; streetStart = time; streetSize = stageSize();
+  if (member?.camera) openFilm();
+}
+// 촬영 기자는 누르는 순간 카메라를 들여다본다. 걷기로 바꾸면 뒤에서 따라가는 시점으로 돌아온다.
+function openFilm() {
+  if (filmMode.on || characterView?.kind !== 'street' || streetPlay.driving || streetPlay.busy) return;
+  clearCharacterInput();
+  characterOrbit.pitch = 0;
+  filmMode.open();
+}
+function closeFilm() {
+  if (!filmMode.on) return;
+  filmMode.close();
+  updatePressCrew.light(0);
+  streetPlay.member.person.visible = true;
+  characterOrbit.pitch = 0;
+  streetTilt = streetHeight = NaN;
+  streetStart = clock.getElapsedTime();
+  renderer.domElement.focus({ preventScroll: true });
 }
 function endStreetPlay() {
+  filmMode.close();
+  updatePressCrew.light(0);
   streetPlay.end();
   document.body.classList.remove('street-playing', 'street-inside');
   Object.assign(controls, { minDistance: 5, minPolarAngle: Math.PI * .08, maxPolarAngle: Math.PI * .46 });
@@ -4704,7 +4837,7 @@ function updateStreet(time, panelOpen) {
   }
   if (frameCount % 90 === 0 && stageSize() !== streetSize) { streetSize = stageSize(); streetStage.clear(); streetPlay.refresh(); }
   const entered = streetPlay.update(dt, time, { x: steering.x, z: steering.z, run: steering.run, jump: streetJump,
-    throttle: steering.throttle, turn: steering.strafe, crewMoving: !reducedMotion.matches && !panelOpen });
+    outside: filmMode.on, throttle: steering.throttle, turn: steering.strafe, crewMoving: !reducedMotion.matches && !panelOpen });
   streetJump = false;
   if (entered) {
     clearCharacterInput();
@@ -4713,6 +4846,14 @@ function updateStreet(time, panelOpen) {
     selectBuilding(entered, false);
   }
   const { body, driving } = streetPlay;
+  if (filmMode.on) {
+    characterOrbit.pitch = THREE.MathUtils.clamp(characterOrbit.pitch, -1.2, 1.2);
+    controls.target.set(body.x, body.y + body.lift, body.z).add(islandVoyage.position);
+    filmMode.place(controls.target, characterOrbit.yaw, characterOrbit.pitch, dt);
+    streetPlay.member.person.visible = !filmMode.settled;
+    updatePressCrew.light(filmMode.settled ? lampMaterial.emissiveIntensity / 1.9 * .7 : 0);
+    return;
+  }
   if (driving) trailBehind(body, time, dt);
   // 건물을 드나들 때는 현관 밖에 서서 문을 바라본다.
   const door = streetPlay.doorway, follow = 1 - Math.exp(-6 * dt);
@@ -4735,6 +4876,8 @@ function updateStreet(time, panelOpen) {
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
   const label = driving ? '내리기' : '타기';
   if (characterActionLabel.textContent !== label) characterActionLabel.textContent = label;
+  const filmable = streetPlay.member.camera && !driving && !busy;
+  if (filmOpenButton.hidden === filmable) filmOpenButton.hidden = !filmable;
   if (characterJumpButton.hidden !== driving) characterJumpButton.hidden = driving;
   const message = streetMessage(time);
   if (streetTip.textContent !== message) streetTip.textContent = message;
@@ -4928,9 +5071,10 @@ const clock = new THREE.Clock();
   controls.update();
   if (characterView?.kind === 'screen') liveBillboard.align(camera, sceneW, sceneH);
   if (smallScreen && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
-  const renderCamera = dronePiloted ? drone.camera : camera;
+  const renderCamera = dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera;
   ocean.followCamera(renderCamera);
-  renderer.render(scene, renderCamera);
+  if (filmMode.on) filmMode.render();
+  else renderer.render(scene, renderCamera);
   if (dronePiloted && dronePhotoPending) saveDronePhoto();
   updateIslandBearing(dronePiloted ? drone.camera : onBoat ? camera : null);
   updateDroneFrame(dronePiloted);
@@ -4940,7 +5084,7 @@ const clock = new THREE.Clock();
     // 백악관 이름표는 러시모어 얼굴 아래에 두고, 옥상 결투 때만 인물 위로 올린다.
     const labelY = b === whiteHouseBuilding && rooftopDuel.active ? 4.6 : b.labelHeight ?? 4.6;
     const v = labelVector.set(b.x, labelY, b.z).applyMatrix4(islandStage.matrixWorld).project(camera);
-    const hidden = Boolean(characterView && !onStreet && !onBoat) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
+    const hidden = Boolean(characterView && (filmMode.on || (!onStreet && !onBoat))) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
     if (hidden !== el.hidden) el.hidden = hidden;
     if (hidden) continue;
     const size = labelSizes.get(el);

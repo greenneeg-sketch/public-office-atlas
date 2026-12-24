@@ -66,6 +66,7 @@ export function createStreetPlay({ crew, ground, doors }) {
     get active() { return Boolean(member); },
     get driving() { return driving; },
     get inside() { return inside; },
+    get member() { return member; },
     get busy() { return Boolean(passage || inside); },
     // 드나드는 동안과 안에 있는 동안 카메라가 바라볼 현관
     get doorway() { return passage?.door ?? inside; },
@@ -139,7 +140,7 @@ export function createStreetPlay({ crew, ground, doors }) {
         if (leftDoor && door !== leftDoor) leftDoor = null;
         const inward = door ? -(input.x * Math.sin(door.yaw) + input.z * Math.cos(door.yaw)) : 0;
         // 막 나온 문은 다시 안쪽으로 향할 때만 연다.
-        if (door && inward > .35 && walker.lift === 0) { passage = { door, out: false, at: 0 }; leftDoor = null; }
+        if (door && !input.outside && inward > .35 && walker.lift === 0) { passage = { door, out: false, at: 0 }; leftDoor = null; }
       }
       if (!driving) pose(dt, time);
       if (car) crew.van.pose(car, dt);

@@ -7,11 +7,19 @@ import { joints } from './crew-pose.js?v=grip';
 const crewFigure = loadFigure('reporters.glb');
 const roughness = { skin: .58, hair: .5, eye: .1, gloss: .32 };
 const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86 });
+/** 촬영 카메라 위의 조명. 밤에 렌즈 앞에 선 사람만 밝힌다. 지도 전체의 조명 수가 늘지 않아 다른 재질은 그대로다. */
+export const cameraLamp = { value: 0 };
 cloth.onBeforeCompile = shader => {
   shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float sheen;\nvarying float vSheen;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSheen = sheen;');
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSheen;')
     .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSheen;');
+  shader.uniforms.cameraLamp = cameraLamp;
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', '#include <common>\nuniform float cameraLamp;')
+    .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1., .93, .82) * cameraLamp
+        * saturate(dot(normal, normalize(vViewPosition))) / (1. + .22 * dot(vViewPosition, vViewPosition));`);
 };
 // 작은 화면에서는 기자단 그림자를 그리지 않아 부담을 줄인다.
 const shadows = Math.min(innerWidth, innerHeight) >= 600;
