@@ -81,6 +81,8 @@ const staticFiles = new Map([
   ['/src/ship-battle.js', { path: './ship-battle.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/boat-spray.js', { path: './boat-spray.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/live-view.js', { path: './live-view.js', type: 'text/javascript; charset=utf-8' }],
+  ['/assets/models/incense-burner.glb', { path: '../assets/models/incense-burner.glb', type: 'model/gltf-binary' }],
+  ['/src/incense-burner.js', { path: './incense-burner.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/live-billboard.js', { path: './live-billboard.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/waterways.js', { path: './waterways.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/river-cruise.js', { path: './river-cruise.js', type: 'text/javascript; charset=utf-8' }],

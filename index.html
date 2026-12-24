@@ -481,6 +481,7 @@ import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js';
 import { createWaterways } from './src/waterways.js';
 import { createLiveBillboard } from './src/live-billboard.js';
+import { createIncenseBurner } from './src/incense-burner.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=order';
 import { createIslandTurtle } from './src/island-turtle.js?v=order';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
@@ -2981,6 +2982,7 @@ const updateChristmas = createChristmas({
   trees: kaijuTrees.map(({ x, z, group }, i) => ({ x, z, scale: group.scale.x, kind: species[i % species.length] }))
 });
 const liveBillboard = createLiveBillboard({ parent: islandStage, loadScenery, lampMaterial, x: -12.6, z: 16.2, yaw: .24 });
+const incenseBurner = createIncenseBurner({ parent: islandStage, loadScenery, lampMaterial, lampGlow, x: 12.9, z: 15.6, yaw: -.12, size: .66 });
 let sceneW = innerWidth, sceneH = innerHeight;
 let labelTop = 78, labelBottom = innerHeight - 60;
 function measureLabelArea() {
@@ -4999,6 +5001,7 @@ const clock = new THREE.Clock();
   updateMapEnvironment(t);
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
+  incenseBurner.update(t, lampMaterial.emissiveIntensity / 1.9, sceneH * pixelRatio, reducedMotion.matches);
   snowOrigin.value.copy(islandVoyage.position).add(islandStage.position);
   if (frameCount % 2 === 0) updateBuildingFlags(t, reducedMotion.matches);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
