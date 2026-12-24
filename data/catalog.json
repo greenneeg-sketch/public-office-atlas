@@ -5242,6 +5242,103 @@
    "aliases": [
     "제주특별자치도의회"
    ]
+  },
+  {
+   "id": "serious-crimes-agency",
+   "country": "KR",
+   "kind": "agency",
+   "name": "중대범죄수사청",
+   "aliases": [
+    "중수청"
+   ],
+   "parentId": "interior",
+   "structureFrom": "2026-10-02",
+   "website": "https://www.sci.go.kr/main.do",
+   "address": "(우)04523 서울특별시 중구 충무로9길 38-5 (수표동)"
+  },
+  {
+   "id": "sci-seoul",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "서울지방중대범죄수사청",
+   "aliases": [
+    "서울중수청",
+    "서울지방중수청"
+   ],
+   "parentId": "serious-crimes-agency",
+   "structureFrom": "2026-10-02",
+   "website": "https://www.sci.go.kr/seoul/main.do",
+   "address": "(우)04523 서울특별시 중구 충무로9길 38-5 (수표동)"
+  },
+  {
+   "id": "sci-suwon",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "수원지방중대범죄수사청",
+   "aliases": [
+    "수원중수청",
+    "수원지방중수청"
+   ],
+   "parentId": "serious-crimes-agency",
+   "structureFrom": "2026-10-02",
+   "website": "https://www.sci.go.kr/suwon/main.do",
+   "address": "(우)16508 경기도 수원시 영통구 도청로 52"
+  },
+  {
+   "id": "sci-daejeon",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "대전지방중대범죄수사청",
+   "aliases": [
+    "대전중수청",
+    "대전지방중수청"
+   ],
+   "parentId": "serious-crimes-agency",
+   "structureFrom": "2026-10-02",
+   "website": "https://www.sci.go.kr/daejeon/main.do",
+   "address": "(우)30150 세종특별자치시 소담동 577"
+  },
+  {
+   "id": "sci-daegu",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "대구지방중대범죄수사청",
+   "aliases": [
+    "대구중수청",
+    "대구지방중수청"
+   ],
+   "parentId": "serious-crimes-agency",
+   "structureFrom": "2026-10-02",
+   "website": "https://www.sci.go.kr/daegu/main.do",
+   "address": "(우)42416 대구광역시 남구 중앙대로 207"
+  },
+  {
+   "id": "sci-busan",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "부산지방중대범죄수사청",
+   "aliases": [
+    "부산중수청",
+    "부산지방중수청"
+   ],
+   "parentId": "serious-crimes-agency",
+   "structureFrom": "2026-10-02",
+   "website": "https://www.sci.go.kr/busan/main.do",
+   "address": "(우)46726 부산광역시 강서구 명지동 3595-2"
+  },
+  {
+   "id": "sci-gwangju",
+   "country": "KR",
+   "kind": "agency-unit",
+   "name": "광주지방중대범죄수사청",
+   "aliases": [
+    "광주중수청",
+    "광주지방중수청"
+   ],
+   "parentId": "serious-crimes-agency",
+   "structureFrom": "2026-10-02",
+   "website": "https://www.sci.go.kr/gwangju/main.do",
+   "address": "(우)61238 광주광역시 북구 중흥동 712-3"
   }
  ],
  "offices": [
@@ -16779,6 +16876,210 @@
    "structureFrom": "2026-07-01",
    "structureSourceIds": [
     "local-council-chairs-2026"
+   ]
+  },
+  {
+   "id": "sci-chief",
+   "organizationId": "serious-crimes-agency",
+   "title": "중대범죄수사청장",
+   "parentId": null,
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "중수청장"
+   ],
+   "structureSourceIds": [
+    "sci-chief-profile"
+   ]
+  },
+  {
+   "id": "sci-deputy",
+   "organizationId": "serious-crimes-agency",
+   "title": "중대범죄수사청 차장",
+   "parentId": "sci-chief",
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "중수청 차장"
+   ],
+   "structureSourceIds": [
+    "sci-organization-chart"
+   ]
+  },
+  {
+   "id": "sci-seoul-chief",
+   "organizationId": "sci-seoul",
+   "title": "서울지방중대범죄수사청장",
+   "parentId": null,
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "서울중수청장",
+    "서울지방중수청장",
+    "서울중대범죄수사청장"
+   ],
+   "structureSourceIds": [
+    "sci-seoul-profile"
+   ]
+  },
+  {
+   "id": "sci-suwon-chief",
+   "organizationId": "sci-suwon",
+   "title": "수원지방중대범죄수사청장",
+   "parentId": null,
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "수원중수청장",
+    "수원지방중수청장",
+    "수원중대범죄수사청장"
+   ],
+   "structureSourceIds": [
+    "sci-suwon-profile"
+   ]
+  },
+  {
+   "id": "sci-daejeon-chief",
+   "organizationId": "sci-daejeon",
+   "title": "대전지방중대범죄수사청장",
+   "parentId": null,
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "대전중수청장",
+    "대전지방중수청장",
+    "대전중대범죄수사청장"
+   ],
+   "structureSourceIds": [
+    "sci-daejeon-profile"
+   ]
+  },
+  {
+   "id": "sci-daegu-chief",
+   "organizationId": "sci-daegu",
+   "title": "대구지방중대범죄수사청장",
+   "parentId": null,
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "대구중수청장",
+    "대구지방중수청장",
+    "대구중대범죄수사청장"
+   ],
+   "structureSourceIds": [
+    "sci-daegu-profile"
+   ]
+  },
+  {
+   "id": "sci-busan-chief",
+   "organizationId": "sci-busan",
+   "title": "부산지방중대범죄수사청장",
+   "parentId": null,
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "부산중수청장",
+    "부산지방중수청장",
+    "부산중대범죄수사청장"
+   ],
+   "structureSourceIds": [
+    "sci-busan-profile"
+   ]
+  },
+  {
+   "id": "sci-gwangju-chief",
+   "organizationId": "sci-gwangju",
+   "title": "광주지방중대범죄수사청장",
+   "parentId": null,
+   "asOf": "2026-12-24",
+   "structureFrom": "2026-10-02",
+   "aliases": [
+    "광주중수청장",
+    "광주지방중수청장",
+    "광주중대범죄수사청장"
+   ],
+   "structureSourceIds": [
+    "sci-gwangju-profile"
+   ]
+  },
+  {
+   "id": "mpm-chief",
+   "organizationId": "executive",
+   "title": "인사혁신처장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-24",
+   "aliases": [
+    "인사처장"
+   ],
+   "structureSourceIds": [
+    "mpm-chief-profile"
+   ]
+  },
+  {
+   "id": "nssc-chair",
+   "organizationId": "executive",
+   "title": "원자력안전위원장",
+   "parentId": "prime-minister",
+   "asOf": "2026-12-24",
+   "aliases": [
+    "원안위원장",
+    "원자력안전위원회 위원장"
+   ],
+   "structureSourceIds": [
+    "nssc-chair-profile"
+   ]
+  },
+  {
+   "id": "naacc-chief",
+   "organizationId": "land",
+   "title": "행정중심복합도시건설청장",
+   "parentId": "land-minister",
+   "asOf": "2026-12-24",
+   "aliases": [
+    "행복청장"
+   ],
+   "structureSourceIds": [
+    "naacc-chief-profile"
+   ]
+  },
+  {
+   "id": "saemangeum-chief",
+   "organizationId": "land",
+   "title": "새만금개발청장",
+   "parentId": "land-minister",
+   "asOf": "2026-12-24",
+   "aliases": [
+    "새만금청장"
+   ],
+   "structureSourceIds": [
+    "saemangeum-chief-profile"
+   ]
+  },
+  {
+   "id": "cio-chief",
+   "organizationId": "executive",
+   "title": "고위공직자범죄수사처장",
+   "parentId": "president",
+   "asOf": "2026-12-24",
+   "aliases": [
+    "공수처장"
+   ],
+   "structureSourceIds": [
+    "cio-chief-profile"
+   ]
+  },
+  {
+   "id": "national-education-chair",
+   "organizationId": "executive",
+   "title": "국가교육위원장",
+   "parentId": "president",
+   "asOf": "2026-12-24",
+   "aliases": [
+    "국교위원장",
+    "국가교육위원회 위원장"
+   ],
+   "structureSourceIds": [
+    "ne-chair-profile"
    ]
   }
  ],
@@ -43609,6 +43910,254 @@
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
    }
+  },
+  {
+   "id": "kim-ji-yong",
+   "name": "김지용",
+   "relatedSourceIds": [
+    "sci-chief-approval",
+    "sci-chief-start",
+    "sci-chief-profile"
+   ],
+   "photo": {
+    "url": "https://www.sci.go.kr/sys/atch/download.do?atchFileSn=fa1c95fd59d448649d4ce3506f3ff757",
+    "sourceId": "sci-chief-profile",
+    "credit": "중대범죄수사청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
+  },
+  {
+   "id": "jeon-jong-min",
+   "name": "전종민",
+   "relatedSourceIds": [
+    "sci-first-appointments",
+    "sci-deputy-start",
+    "sci-organization-chart"
+   ],
+   "photo": {
+    "url": "https://image.fnnews.com/resource/media/image/2026/10/02/202610021135121192_e.jpg",
+    "sourceId": "sci-deputy-photo",
+    "credit": "파이낸셜뉴스",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     5,
+     31,
+     45,
+     38
+    ],
+    "capturedOn": "2026-10-02"
+   }
+  },
+  {
+   "id": "choi-jae-min",
+   "name": "최재민",
+   "relatedSourceIds": [
+    "sci-first-appointments",
+    "sci-seoul-profile"
+   ],
+   "photo": {
+    "url": "https://www.sci.go.kr/sys/atch/download.do?atchFileSn=e6302b98221d4b349cc8edb05f811063",
+    "sourceId": "sci-seoul-profile",
+    "credit": "서울지방중대범죄수사청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
+  },
+  {
+   "id": "kim-hyung-geun",
+   "name": "김형근",
+   "relatedSourceIds": [
+    "sci-first-appointments",
+    "sci-suwon-profile"
+   ],
+   "photo": {
+    "url": "https://www.sci.go.kr/sys/atch/download.do?atchFileSn=eff9f20954714666a729e9ec657ff016",
+    "sourceId": "sci-suwon-profile",
+    "credit": "수원지방중대범죄수사청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
+  },
+  {
+   "id": "moon-hong-ju",
+   "name": "문홍주",
+   "relatedSourceIds": [
+    "sci-first-appointments",
+    "sci-daejeon-profile"
+   ],
+   "photo": {
+    "url": "https://www.sci.go.kr/sys/atch/download.do?atchFileSn=e18e2dbc515849f4abf1190cd07e1edb",
+    "sourceId": "sci-daejeon-profile",
+    "credit": "대전지방중대범죄수사청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
+  },
+  {
+   "id": "hong-jong-hee",
+   "name": "홍종희",
+   "relatedSourceIds": [
+    "sci-first-appointments",
+    "sci-daegu-profile"
+   ],
+   "photo": {
+    "url": "https://www.sci.go.kr/sys/atch/download.do?atchFileSn=5c674e9271da42ae9aafd47db181eec5",
+    "sourceId": "sci-daegu-profile",
+    "credit": "대구지방중대범죄수사청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
+  },
+  {
+   "id": "kim-gi-uk",
+   "name": "김기욱",
+   "relatedSourceIds": [
+    "sci-first-appointments",
+    "sci-busan-profile"
+   ],
+   "photo": {
+    "url": "https://www.sci.go.kr/sys/atch/download.do?atchFileSn=3407c775fb75434398da92b831f0d5c1",
+    "sourceId": "sci-busan-profile",
+    "credit": "부산지방중대범죄수사청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     2,
+     22,
+     45,
+     22
+    ]
+   }
+  },
+  {
+   "id": "lim-eun-jeong",
+   "name": "임은정",
+   "relatedSourceIds": [
+    "sci-first-appointments",
+    "sci-gwangju-profile"
+   ],
+   "photo": {
+    "url": "https://www.sci.go.kr/sys/atch/download.do?atchFileSn=07bfe15c7dfa465da085bea6c8f2f30f",
+    "sourceId": "sci-gwangju-profile",
+    "credit": "광주지방중대범죄수사청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     8,
+     22,
+     42,
+     22
+    ]
+   }
+  },
+  {
+   "id": "choi-dong-seok",
+   "name": "최동석",
+   "relatedSourceIds": [
+    "mpm-chief-history",
+    "mpm-chief-profile"
+   ],
+   "photo": {
+    "url": "https://www.mpm.go.kr/openminister/common/images/content/profile_img.jpg",
+    "sourceId": "mpm-chief-profile",
+    "credit": "인사혁신처",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     5,
+     14,
+     22,
+     14
+    ]
+   }
+  },
+  {
+   "id": "choi-won-ho",
+   "name": "최원호",
+   "relatedSourceIds": [
+    "nssc-chair-career",
+    "nssc-chair-profile"
+   ],
+   "photo": {
+    "url": "https://www.nssc.go.kr/attach/202412/1735524514725_0.jpg",
+    "sourceId": "nssc-chair-profile",
+    "credit": "원자력안전위원회",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     20,
+     24,
+     40,
+     24
+    ]
+   }
+  },
+  {
+   "id": "kang-ju-yeop",
+   "name": "강주엽",
+   "relatedSourceIds": [
+    "naacc-chief-start",
+    "naacc-chief-profile"
+   ],
+   "photo": {
+    "url": "https://naacc.go.kr/afile/fileDownload/LYwmn",
+    "sourceId": "naacc-chief-photo",
+    "credit": "행정중심복합도시건설청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인",
+    "crop": [
+     5,
+     71,
+     25,
+     12
+    ]
+   }
+  },
+  {
+   "id": "moon-seong-yo",
+   "name": "문성요",
+   "relatedSourceIds": [
+    "saemangeum-chief-start",
+    "saemangeum-chief-profile"
+   ],
+   "photo": {
+    "url": "https://www.saemangeum.go.kr/resources/images/introduce/profile16.png",
+    "sourceId": "saemangeum-chief-profile",
+    "credit": "새만금개발청",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   }
+  },
+  {
+   "id": "oh-dong-woon",
+   "name": "오동운",
+   "relatedSourceIds": [
+    "cio-chief-profile"
+   ],
+   "photo": {
+    "url": "https://img1.newsis.com/2026/06/15/NISI20260615_0021320816_web.jpg",
+    "sourceId": "cio-chief-photo",
+    "credit": "뉴시스 · 배훈식 기자",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     2,
+     55,
+     45,
+     18
+    ],
+    "capturedOn": "2026-06-15"
+   }
+  },
+  {
+   "id": "cha-jeong-in",
+   "name": "차정인",
+   "relatedSourceIds": [
+    "ne-chair-start",
+    "ne-chair-profile"
+   ],
+   "photo": {
+    "url": "https://www.segye.com/content/image/2026/01/08/20260108518432.jpg",
+    "sourceId": "ne-chair-photo",
+    "credit": "세계일보",
+    "rights": "출처 표시 · 언론/기관 제공 사진",
+    "crop": [
+     0,
+     36,
+     38,
+     31
+    ],
+    "capturedOn": "2026-01-08"
+   }
   }
  ],
  "terms": [
@@ -56995,6 +57544,194 @@
    "verificationSourceIds": [
     "north-korea-government-chart-2026"
    ]
+  },
+  {
+   "officeId": "sci-chief",
+   "personId": "kim-ji-yong",
+   "appointmentAnnouncedOn": "2026-10-15",
+   "startsOn": "2026-10-20",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-chief-approval",
+    "sci-chief-start"
+   ],
+   "verificationSourceIds": [
+    "sci-chief-profile"
+   ]
+  },
+  {
+   "officeId": "sci-deputy",
+   "personId": "jeon-jong-min",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-first-appointments",
+    "sci-deputy-start"
+   ],
+   "verificationSourceIds": [
+    "sci-organization-chart"
+   ]
+  },
+  {
+   "officeId": "sci-seoul-chief",
+   "personId": "choi-jae-min",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-first-appointments"
+   ],
+   "verificationSourceIds": [
+    "sci-seoul-profile"
+   ]
+  },
+  {
+   "officeId": "sci-suwon-chief",
+   "personId": "kim-hyung-geun",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-first-appointments"
+   ],
+   "verificationSourceIds": [
+    "sci-suwon-profile"
+   ]
+  },
+  {
+   "officeId": "sci-daejeon-chief",
+   "personId": "moon-hong-ju",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-first-appointments"
+   ],
+   "verificationSourceIds": [
+    "sci-daejeon-profile"
+   ]
+  },
+  {
+   "officeId": "sci-daegu-chief",
+   "personId": "hong-jong-hee",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-first-appointments"
+   ],
+   "verificationSourceIds": [
+    "sci-daegu-profile"
+   ]
+  },
+  {
+   "officeId": "sci-busan-chief",
+   "personId": "kim-gi-uk",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-first-appointments"
+   ],
+   "verificationSourceIds": [
+    "sci-busan-profile"
+   ]
+  },
+  {
+   "officeId": "sci-gwangju-chief",
+   "personId": "lim-eun-jeong",
+   "startsOn": "2026-10-02",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "sci-first-appointments"
+   ],
+   "verificationSourceIds": [
+    "sci-gwangju-profile"
+   ]
+  },
+  {
+   "officeId": "mpm-chief",
+   "personId": "choi-dong-seok",
+   "startsOn": "2025-07-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "mpm-chief-history"
+   ],
+   "verificationSourceIds": [
+    "mpm-chief-profile"
+   ]
+  },
+  {
+   "officeId": "nssc-chair",
+   "personId": "choi-won-ho",
+   "startsOn": "2024-12-04",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "nssc-chair-career"
+   ],
+   "verificationSourceIds": [
+    "nssc-chair-profile"
+   ]
+  },
+  {
+   "officeId": "naacc-chief",
+   "personId": "kang-ju-yeop",
+   "appointmentAnnouncedOn": "2025-07-13",
+   "startsOn": "2025-07-14",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "naacc-chief-start"
+   ],
+   "verificationSourceIds": [
+    "naacc-chief-profile"
+   ]
+  },
+  {
+   "officeId": "saemangeum-chief",
+   "personId": "moon-seong-yo",
+   "appointmentAnnouncedOn": "2026-05-15",
+   "startsOn": "2026-05-18",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "saemangeum-chief-start"
+   ],
+   "verificationSourceIds": [
+    "saemangeum-chief-profile"
+   ]
+  },
+  {
+   "officeId": "cio-chief",
+   "personId": "oh-dong-woon",
+   "startsOn": "2024-05-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "cio-chief-profile"
+   ],
+   "verificationSourceIds": [
+    "cio-chief-profile"
+   ]
+  },
+  {
+   "officeId": "national-education-chair",
+   "personId": "cha-jeong-in",
+   "appointmentAnnouncedOn": "2025-09-13",
+   "startsOn": "2025-09-15",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "ne-chair-start"
+   ],
+   "verificationSourceIds": [
+    "ne-chair-profile"
+   ]
   }
  ],
  "sources": [
@@ -65488,6 +66225,195 @@
    "title": "통일부 장관 홍익표 · 기관 공식 페이지 (2026-12-24 확인)",
    "url": "https://www.unikorea.go.kr/web/minister/contents/introduce_minister",
    "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-first-appointments",
+   "title": "더시사법률 · 중수청 초대 차장과 6개 지방청장 명단 발표",
+   "url": "https://www.tsisalaw.com/news/article.html?no=30680",
+   "kind": "article",
+   "datedOn": "2026-10-01"
+  },
+  {
+   "id": "sci-organization-chart",
+   "title": "중대범죄수사청 · 조직구성도",
+   "url": "https://www.sci.go.kr/org/chart.do?key=101031",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-chief-profile",
+   "title": "중대범죄수사청 · 청장 인사말",
+   "url": "https://www.sci.go.kr/content.do?key=101021",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-chief-approval",
+   "title": "경향신문 · 이 대통령, 김지용 중수청장 임명안 재가",
+   "url": "https://khan.co.kr/article/202610151740001",
+   "kind": "article",
+   "datedOn": "2026-10-15"
+  },
+  {
+   "id": "sci-chief-start",
+   "title": "법률신문 · 김지용 중수청장 취임",
+   "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=228075",
+   "kind": "article",
+   "datedOn": "2026-10-20"
+  },
+  {
+   "id": "sci-deputy-start",
+   "title": "법률신문 · 전종민 신임 중수청 차장 개청식 기념사",
+   "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=227225",
+   "kind": "article",
+   "datedOn": "2026-10-02"
+  },
+  {
+   "id": "sci-deputy-photo",
+   "title": "전종민 사진 출처 (파이낸셜뉴스 · 중수청 개청식)",
+   "url": "https://www.fnnews.com/news/202610021142532633",
+   "kind": "article",
+   "datedOn": "2026-10-02"
+  },
+  {
+   "id": "sci-seoul-profile",
+   "title": "서울지방중대범죄수사청 · 청장 인사말",
+   "url": "https://www.sci.go.kr/seoul/content.do?key=111011",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-suwon-profile",
+   "title": "수원지방중대범죄수사청 · 청장 인사말",
+   "url": "https://www.sci.go.kr/suwon/content.do?key=121011",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-daejeon-profile",
+   "title": "대전지방중대범죄수사청 · 청장 인사말",
+   "url": "https://www.sci.go.kr/daejeon/content.do?key=131011",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-daegu-profile",
+   "title": "대구지방중대범죄수사청 · 청장 인사말",
+   "url": "https://www.sci.go.kr/daegu/content.do?key=141011",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-busan-profile",
+   "title": "부산지방중대범죄수사청 · 청장 인사말",
+   "url": "https://www.sci.go.kr/busan/content.do?key=151011",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "sci-gwangju-profile",
+   "title": "광주지방중대범죄수사청 · 청장 인사말",
+   "url": "https://www.sci.go.kr/gwangju/content.do?key=161011",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "mpm-chief-profile",
+   "title": "인사혁신처 · 처장 약력",
+   "url": "https://www.mpm.go.kr/openminister/minister/briefHistory/",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "mpm-chief-history",
+   "title": "인사혁신처 · 역대 처장 (최동석 2025-07-21~현재)",
+   "url": "https://www.mpm.go.kr/openminister/formerMinister/ministerList",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "nssc-chair-profile",
+   "title": "원자력안전위원회 · 위원장 소개",
+   "url": "https://www.nssc.go.kr/ko/cms/FR_CON/index.do?MENU_ID=990",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "nssc-chair-career",
+   "title": "원자력안전위원회 · 위원장 약력 (2024-12-04~현재)",
+   "url": "https://www.nssc.go.kr/ko/cms/FR_CON/index.do?MENU_ID=1000",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "naacc-chief-profile",
+   "title": "행정중심복합도시건설청 · 청장 인사말",
+   "url": "https://naacc.go.kr/WEB/contents/N6030100000.do",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "naacc-chief-photo",
+   "title": "행정중심복합도시건설청 · 청·차장 약력",
+   "url": "https://naacc.go.kr/WEB/contents/N6030200000.do",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "naacc-chief-start",
+   "title": "아시아경제 · 신임 행복청장 강주엽 인터뷰",
+   "url": "https://www.asiae.co.kr/en/article/2025071408550219599",
+   "kind": "article",
+   "datedOn": "2025-07-14"
+  },
+  {
+   "id": "saemangeum-chief-profile",
+   "title": "새만금개발청 · 청·차장 소개",
+   "url": "https://www.saemangeum.go.kr/sda/content.do?key=2010083635260",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "saemangeum-chief-start",
+   "title": "문화일보 · 문성요 제8대 새만금개발청장 취임",
+   "url": "https://www.munhwa.com/article/11589678",
+   "kind": "article",
+   "datedOn": "2026-05-18"
+  },
+  {
+   "id": "cio-chief-profile",
+   "title": "고위공직자범죄수사처 · 처장 약력 (2024-05-21~)",
+   "url": "https://www.cio.go.kr/content/102",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "cio-chief-photo",
+   "title": "오동운 사진 출처 (뉴시스 · 취임 2주년 기자간담회)",
+   "url": "https://www.newsis.com/view/NISX20260615_0003669345",
+   "kind": "article",
+   "datedOn": "2026-06-15"
+  },
+  {
+   "id": "ne-chair-profile",
+   "title": "국가교육위원회 · 위원장 인사말",
+   "url": "https://www.ne.go.kr/user/contents/BD_selectContents.do?q_userMenuEngNm=010201",
+   "kind": "official",
+   "datedOn": "2026-12-24"
+  },
+  {
+   "id": "ne-chair-start",
+   "title": "노컷뉴스 · 차정인 신임 국교위원장 취임식",
+   "url": "https://www.nocutnews.co.kr/news/6400427",
+   "kind": "article",
+   "datedOn": "2025-09-15"
+  },
+  {
+   "id": "ne-chair-photo",
+   "title": "차정인 사진 출처 (세계일보 · 집무실 인터뷰)",
+   "url": "https://www.segye.com/newsView/20260108517361",
+   "kind": "article",
+   "datedOn": "2026-01-09"
   }
  ]
 }

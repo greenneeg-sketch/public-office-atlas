@@ -218,9 +218,10 @@ test('전반기 상임·특별위원장 lookup follows election, resignation, an
       assert.match(editingMemo(record), /공식 사임 처리일 미확인/);
     }
   }
-  for (const [q, date] of [['정무위원장', '2024-06-26'], ['교육위원장', '2026-06-01'],
-    ['예결위원장', '2025-06-01'], ['예결위원장', '2026-01-05'], ['예결위원장', '2026-03-11']]) {
-    assert.equal(api.search({ q, date }).data.length, 0, `${q} ${date}`);
+  // '교육위원장'은 정부의 국가교육위원장도 함께 찾으므로, 국회 위원장으로 나온 사람만 센다.
+  for (const [q, officeId, date] of [['정무위원장', 'national-policy-chair', '2024-06-26'], ['교육위원장', 'education-chair', '2026-06-01'],
+    ['예결위원장', 'budget-accounts-chair', '2025-06-01'], ['예결위원장', 'budget-accounts-chair', '2026-01-05'], ['예결위원장', 'budget-accounts-chair', '2026-03-11']]) {
+    assert.deepEqual(api.search({ q, date }).data.filter(p => p.roles.some(r => r.id === officeId)).map(p => p.name), [], `${q} ${date}`);
   }
 });
 

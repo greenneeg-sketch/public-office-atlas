@@ -295,7 +295,8 @@
   .executive-roles li { margin-top: 6px; }
   .executive-role { width: 100%; font: inherit; font-size: 13px; text-align: left; color: inherit;
     border: 0; border-radius: 5px; padding: 7px 8px; background: #e8f3ee; cursor: pointer; }
-  .executive-role img { width: 30px; height: 38px; object-fit: cover; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+  .executive-role .ph { position: relative; display: inline-block; width: 30px; height: 38px; overflow: hidden; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+  .executive-role img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .executive-role small { margin-left: 5px; color: #465e5a; }
   .executive-roles li ul { border-left: 1px solid #bed5cd; margin-top: 6px; }
   .local-region { margin: 6px 0; } .local-region summary { cursor: pointer; font-weight: 700; color: #075f52; padding: 8px 4px; }
@@ -5320,15 +5321,17 @@ function executiveChart() {
   const rootId = 'executive';
   const relevant = catalog.organizations.filter(org => org.id === rootId || org.parentId === rootId);
 
-  function rows(organizationId, parentId) {
+  // 감사원장·공수처장처럼 대통령 바로 아래에 두었지만 청와대 참모가 아닌 기관장은 따로 묶는다.
+  const isStaff = office => /^(?:presidential|national-security)-/.test(office.id);
+  function rows(organizationId, parentId, include = parentId === 'president' ? isStaff : () => true) {
     return offices.filter(office => office.organizationId === organizationId && office.parentId === parentId
-      && office.id !== 'prime-minister').map(office => {
+      && office.id !== 'prime-minister' && include(office)).map(office => {
       const entries = office.holders.flatMap(holder => {
         const person = atlas.search(searchOpts({ id: holder.assemblyMemberId ?? holder.id })).data[0];
         const roleIndex = person?.roles.findIndex(role => role.id === office.id) ?? -1;
         return roleIndex < 0 ? [] : [`<button type="button" class="executive-role" data-person="${esc(person.id)}"
           data-role-index="${roleIndex}">
-          ${person.photo?.imageUrl ? `<img src="${esc(person.photo.imageUrl)}" alt="" loading="lazy">` : ''}
+          ${person.photo?.imageUrl ? `<span class="ph"><img src="${esc(person.photo.imageUrl)}" alt="" loading="lazy"${portraitStyle(person.photo)}></span>` : ''}
           ${esc(office.title)} · <strong>${esc(person.name)}</strong>
           ${!selectedDate && office.structureFrom && office.date < catalog.asOf ? `<small>확인 ${esc(office.date)}</small>` : ''}</button>`];
       });
@@ -5362,9 +5365,13 @@ function executiveChart() {
       .map(office => `<li><span class="executive-role-empty">${esc(office.title)} · 폐지(공식 명단에서 빠짐), ${esc(office.structureUntil)}까지</span></li>`).join('');
     return roles ? `<details><summary>${esc(root ? '청와대 비서실' : org.name)}</summary><ul>${roles}${retired}</ul></details>` : '';
   }).join('');
+  const underPrimeMinister = rows(rootId, 'prime-minister');
+  const primeMinister = underPrimeMinister ? `<details><summary>국무총리 소속 기관</summary><ul>${underPrimeMinister}</ul></details>` : '';
+  const underPresident = rows(rootId, 'president', office => !isStaff(office));
+  const independent = underPresident ? `<details><summary>대통령 소속·독립 기관</summary><ul>${underPresident}</ul></details>` : '';
   const params = new URLSearchParams({ scope: 'executive' });
   if (selectedDate) params.set('date', selectedDate);
-  return `<div class="executive-roles"><h3 class="section-title">부처 및 소속 기관</h3>${sections}</div>
+  return `<div class="executive-roles"><h3 class="section-title">부처 및 소속 기관</h3>${independent}${primeMinister}${sections}</div>
     <a class="building-reference" href="./classic.html?${esc(params)}">행정부 전체 조직도 보기</a>`;
 }
 function usCabinetCards() {

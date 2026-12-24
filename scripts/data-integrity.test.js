@@ -53,3 +53,12 @@ test('의원 명부와 후보 목록을 읽을 수 있다', () => {
   const offices = ids(catalog.offices);
   for (const entry of read('appointment-watchlist')) assert.ok(entry.name && offices.has(entry.officeId), entry.name);
 });
+
+// 2026-12-24: 10월에 출범한 중수청이 석 달 가까이 빠져 있었다. 정부조직법의 처·청·위원회와 독립 기관이 모두 있는지 본다.
+test('중앙행정기관과 독립 수사·교육 기관의 기관장 직책이 모두 있다', () => {
+  const titles = new Set(catalog.offices.filter(o => !o.structureUntil).map(o => o.title));
+  const wanted = ['법제처장', '식품의약품안전처장', '인사혁신처장', '지식재산처장', '국가데이터처장', '기획예산처 장관', '국세청장', '관세청장', '조달청장', '우주항공청장',
+    '재외동포청장', '검찰총장', '중대범죄수사청장', '병무청장', '방위사업청장', '경찰청장', '소방청장', '국가유산청장', '농촌진흥청장', '산림청장', '질병관리청장', '기상청장', '해양경찰청장',
+    '행정중심복합도시건설청장', '새만금개발청장', '방송미디어통신위원장', '공정거래위원장', '금융위원장', '국민권익위원장', '개인정보보호위원장', '원자력안전위원장', '국가교육위원장', '고위공직자범죄수사처장'];
+  assert.deepEqual(wanted.filter(title => !titles.has(title)), []);
+});

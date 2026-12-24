@@ -549,6 +549,12 @@
   ]
  },
  {
+  "url": "https://naacc.go.kr/WEB/contents/N6030100000.do",
+  "officeIds": [
+   "naacc-chief"
+  ]
+ },
+ {
   "url": "https://patent.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
   "officeIds": [
    "patent-court-chief"
@@ -678,6 +684,12 @@
   "url": "https://www.ccourt.go.kr/site/kor/06/10602010000002020100509.jsp",
   "officeIds": [
    "constitutional-justice"
+  ]
+ },
+ {
+  "url": "https://www.cio.go.kr/content/102",
+  "officeIds": [
+   "cio-chief"
   ]
  },
  {
@@ -880,6 +892,12 @@
   ]
  },
  {
+  "url": "https://www.mpm.go.kr/openminister/minister/greeting/",
+  "officeIds": [
+   "mpm-chief"
+  ]
+ },
+ {
   "url": "https://www.mpva.go.kr/mpva/contents.do?key=239",
   "officeIds": [
    "veterans-minister"
@@ -922,9 +940,69 @@
   ]
  },
  {
+  "url": "https://www.ne.go.kr/user/contents/BD_selectContents.do?q_userMenuEngNm=010201",
+  "officeIds": [
+   "national-education-chair"
+  ]
+ },
+ {
+  "url": "https://www.nssc.go.kr/ko/cms/FR_CON/index.do?MENU_ID=990",
+  "officeIds": [
+   "nssc-chair"
+  ]
+ },
+ {
   "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6752&cntntsId=8151",
   "officeIds": [
    "nts-chief"
+  ]
+ },
+ {
+  "url": "https://www.saemangeum.go.kr/sda/content.do?key=2010083635260",
+  "officeIds": [
+   "saemangeum-chief"
+  ]
+ },
+ {
+  "url": "https://www.sci.go.kr/busan/content.do?key=151011",
+  "officeIds": [
+   "sci-busan-chief"
+  ]
+ },
+ {
+  "url": "https://www.sci.go.kr/content.do?key=101021",
+  "officeIds": [
+   "sci-chief"
+  ]
+ },
+ {
+  "url": "https://www.sci.go.kr/daegu/content.do?key=141011",
+  "officeIds": [
+   "sci-daegu-chief"
+  ]
+ },
+ {
+  "url": "https://www.sci.go.kr/daejeon/content.do?key=131011",
+  "officeIds": [
+   "sci-daejeon-chief"
+  ]
+ },
+ {
+  "url": "https://www.sci.go.kr/gwangju/content.do?key=161011",
+  "officeIds": [
+   "sci-gwangju-chief"
+  ]
+ },
+ {
+  "url": "https://www.sci.go.kr/seoul/content.do?key=111011",
+  "officeIds": [
+   "sci-seoul-chief"
+  ]
+ },
+ {
+  "url": "https://www.sci.go.kr/suwon/content.do?key=121011",
+  "officeIds": [
+   "sci-suwon-chief"
   ]
  },
  {
