@@ -45096,33 +45096,38 @@
   {
    "officeId": "presidential-chief-of-staff",
    "personId": "im-kwang-hyun",
+   "appointmentAnnouncedOn": "2026-10-14",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-chief-of-staff-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "presidential-secretary-1",
    "personId": "kim-hyun-ji-secretariat",
+   "appointmentAnnouncedOn": "2025-09-29",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-secretary-1-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "presidential-secretary-2",
    "personId": "oh-sang-ho-secretariat",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-11-11",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-secretary-2-start-source"
    ],
    "verificationSourceIds": []
   },
@@ -45234,10 +45239,12 @@
   {
    "officeId": "presidential-policy-chief",
    "personId": "kr-person",
+   "appointmentAnnouncedOn": "2026-10-01",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-policy-chief-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45247,10 +45254,12 @@
   {
    "officeId": "presidential-political-senior",
    "personId": "kr-person-2",
+   "appointmentAnnouncedOn": "2026-11-06",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-political-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45260,10 +45269,12 @@
   {
    "officeId": "presidential-communications-senior",
    "personId": "kr-person-3",
+   "appointmentAnnouncedOn": "2026-06-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-communications-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45273,10 +45284,12 @@
   {
    "officeId": "presidential-listening-senior",
    "personId": "kr-person-4",
+   "appointmentAnnouncedOn": "2025-06-29",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-listening-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45286,10 +45299,12 @@
   {
    "officeId": "presidential-civil-affairs-senior",
    "personId": "kr-person-5",
+   "appointmentAnnouncedOn": "2026-06-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-civil-affairs-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45299,10 +45314,12 @@
   {
    "officeId": "presidential-hr-senior",
    "personId": "kr-person-6",
+   "appointmentAnnouncedOn": "2025-09-09",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-hr-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45312,10 +45329,12 @@
   {
    "officeId": "presidential-finance-advisor",
    "personId": "kr-person-7",
+   "appointmentAnnouncedOn": "2025-06-06",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-finance-advisor-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45325,10 +45344,12 @@
   {
    "officeId": "presidential-economy-senior",
    "personId": "kr-person-8",
+   "appointmentAnnouncedOn": "2026-10-01",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-economy-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45338,10 +45359,12 @@
   {
    "officeId": "presidential-social-senior",
    "personId": "kr-person-9",
+   "appointmentAnnouncedOn": "2026-06-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-social-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45351,10 +45374,12 @@
   {
    "officeId": "presidential-ai-senior",
    "personId": "kr-person-10",
+   "appointmentAnnouncedOn": "2026-08-30",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "presidential-ai-senior-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45364,10 +45389,12 @@
   {
    "officeId": "secretary-general-affairs",
    "personId": "kr-person-11",
+   "appointmentAnnouncedOn": "2025-09-29",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-general-affairs-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45390,10 +45417,12 @@
   {
    "officeId": "secretary-speech",
    "personId": "kr-person-13",
+   "appointmentAnnouncedOn": "2025-10-24",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-speech-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45403,23 +45432,26 @@
   {
    "officeId": "secretary-situation",
    "personId": "kr-person-14",
+   "startsOn": "2026-11-08",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-situation-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
+   ]
   },
   {
    "officeId": "secretary-management",
    "personId": "kr-person-15",
+   "appointmentAnnouncedOn": "2025-06-09",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-management-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45430,10 +45462,12 @@
   {
    "officeId": "secretary-youth",
    "personId": "kr-person-16",
+   "appointmentAnnouncedOn": "2026-07-16",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-youth-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45443,10 +45477,12 @@
   {
    "officeId": "secretary-political",
    "personId": "kr-person-17",
+   "appointmentAnnouncedOn": "2026-03-03",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-political-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45469,10 +45505,12 @@
   {
    "officeId": "secretary-publicity-planning",
    "personId": "kr-person-19",
+   "appointmentAnnouncedOn": "2025-07-07",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-publicity-planning-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45495,23 +45533,26 @@
   {
    "officeId": "secretary-spokesperson",
    "personId": "kr-person-21",
+   "startsOn": "2026-09-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-spokesperson-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
+   ]
   },
   {
    "officeId": "secretary-overseas-press",
    "personId": "kr-person-22",
+   "appointmentAnnouncedOn": "2026-07-30",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-overseas-press-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45521,10 +45562,12 @@
   {
    "officeId": "secretary-press-center",
    "personId": "kr-person-23",
+   "appointmentAnnouncedOn": "2026-08-20",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-press-center-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45534,10 +45577,12 @@
   {
    "officeId": "secretary-public-listening",
    "personId": "kr-person-24",
+   "appointmentAnnouncedOn": "2025-07-09",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-public-listening-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45547,10 +45592,12 @@
   {
    "officeId": "secretary-public-conflict",
    "personId": "kr-person-25",
+   "appointmentAnnouncedOn": "2025-10-27",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-public-conflict-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45560,28 +45607,30 @@
   {
    "officeId": "secretary-civil-affairs",
    "personId": "kr-person-26",
+   "startsOn": "2026-04-24",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-civil-affairs-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
+   ]
   },
   {
    "officeId": "secretary-integrity",
    "personId": "kr-person-27",
+   "startsOn": "2026-04-24",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-civil-affairs-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
+   ]
   },
   {
    "officeId": "secretary-legal",
@@ -45599,23 +45648,26 @@
   {
    "officeId": "secretary-judicial-reform",
    "personId": "kr-person-29",
+   "startsOn": "2026-06-22",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-judicial-reform-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
+   ]
   },
   {
    "officeId": "secretary-human-resources",
    "personId": "kr-person-30",
+   "appointmentAnnouncedOn": "2025-06-05",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-human-resources-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45625,10 +45677,12 @@
   {
    "officeId": "secretary-balanced-hr",
    "personId": "kr-person-31",
+   "appointmentAnnouncedOn": "2025-09-28",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-balanced-hr-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45638,10 +45692,12 @@
   {
    "officeId": "secretary-national-agenda",
    "personId": "kr-person-32",
+   "appointmentAnnouncedOn": "2026-07-30",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-national-agenda-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45651,10 +45707,12 @@
   {
    "officeId": "secretary-economic-growth",
    "personId": "kr-person-33",
+   "appointmentAnnouncedOn": "2026-01-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-economic-growth-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45664,10 +45722,12 @@
   {
    "officeId": "secretary-industry-policy",
    "personId": "kr-person-34",
+   "appointmentAnnouncedOn": "2025-06-11",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-industry-policy-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45677,23 +45737,26 @@
   {
    "officeId": "secretary-agriculture",
    "personId": "kr-person-35",
+   "startsOn": "2025-06-06",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-agriculture-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
+   ]
   },
   {
    "officeId": "secretary-smes",
    "personId": "kr-person-36",
+   "appointmentAnnouncedOn": "2025-09-09",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "kr-person-36-photo"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45703,10 +45766,12 @@
   {
    "officeId": "secretary-marine",
    "personId": "kr-person-37",
+   "appointmentAnnouncedOn": "2026-01-26",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-marine-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45716,64 +45781,70 @@
   {
    "officeId": "secretary-health",
    "personId": "kr-person-38",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
-   "sourceIds": [
-    "president-secretariat-roster"
-   ],
-   "verificationSourceIds": [
-    "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
-  },
-  {
-   "officeId": "secretary-labor",
-   "personId": "kr-person-39",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
-   "sourceIds": [
-    "president-secretariat-roster"
-   ],
-   "verificationSourceIds": [
-    "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
-  },
-  {
-   "officeId": "secretary-education",
-   "personId": "kr-person-40",
+   "startsOn": "2026-12-04",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "president-secretariat-roster",
-    "education-secretary-resignation-edpl"
+    "secretary-health-start-source"
+   ],
+   "verificationSourceIds": [
+    "president-secretariat-roster"
+   ]
+  },
+  {
+   "officeId": "secretary-labor",
+   "personId": "kr-person-39",
+   "startsOn": "2025-07-22",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-13",
+   "sourceIds": [
+    "president-secretariat-roster",
+    "secretary-labor-start-source"
+   ],
+   "verificationSourceIds": [
+    "president-secretariat-roster"
+   ]
+  },
+  {
+   "officeId": "secretary-education",
+   "personId": "kr-person-40",
+   "startsOn": "2025-09-25",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-13",
+   "sourceIds": [
+    "president-secretariat-roster",
+    "education-secretary-resignation-edpl",
+    "secretary-education-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
    ],
-   "firstVerifiedOn": "2026-12-13",
    "label": "2026-12-11 사의 표명 보도 · 수리 여부 미확인"
   },
   {
    "officeId": "secretary-gender",
    "personId": "kr-person-41",
+   "startsOn": "2026-12-04",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-health-start-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
-   ],
-   "firstVerifiedOn": "2026-12-13"
+   ]
   },
   {
    "officeId": "secretary-ai-policy",
    "personId": "kr-person-42",
+   "appointmentAnnouncedOn": "2026-11-02",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-ai-policy-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45783,10 +45854,12 @@
   {
    "officeId": "secretary-population",
    "personId": "kr-person-43",
+   "appointmentAnnouncedOn": "2026-02-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-population-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -45796,10 +45869,12 @@
   {
    "officeId": "secretary-climate",
    "personId": "kr-person-44",
+   "appointmentAnnouncedOn": "2025-06-26",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "president-secretariat-roster"
+    "president-secretariat-roster",
+    "secretary-climate-appointment-source"
    ],
    "verificationSourceIds": [
     "president-secretariat-roster"
@@ -47436,10 +47511,12 @@
   {
    "officeId": "security-strategy-secretary",
    "personId": "jo-hyeon-woo",
+   "appointmentAnnouncedOn": "2025-08-14",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
-    "national-security-office-roster"
+    "national-security-office-roster",
+    "security-strategy-secretary-appointment-source"
    ],
    "verificationSourceIds": [],
    "firstVerifiedOn": "2026-12-14"
@@ -47447,10 +47524,12 @@
   {
    "officeId": "defense-secretary",
    "personId": "kwak-tae-sin",
+   "appointmentAnnouncedOn": "2025-07-17",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
-    "national-security-office-roster"
+    "national-security-office-roster",
+    "defense-secretary-appointment-source"
    ],
    "verificationSourceIds": [],
    "firstVerifiedOn": "2026-12-14"
@@ -47458,10 +47537,12 @@
   {
    "officeId": "foreign-policy-secretary",
    "personId": "choi-hee-deok",
+   "appointmentAnnouncedOn": "2025-06-27",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
-    "national-security-office-roster"
+    "national-security-office-roster",
+    "foreign-policy-secretary-appointment-source"
    ],
    "verificationSourceIds": [],
    "firstVerifiedOn": "2026-12-14"
@@ -47469,10 +47550,12 @@
   {
    "officeId": "unification-policy-secretary",
    "personId": "jeong-dae-jin",
+   "appointmentAnnouncedOn": "2025-08-25",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
-    "national-security-office-roster"
+    "national-security-office-roster",
+    "unification-policy-secretary-appointment-source"
    ],
    "verificationSourceIds": [],
    "firstVerifiedOn": "2026-12-14"
@@ -47480,10 +47563,12 @@
   {
    "officeId": "economic-security-secretary",
    "personId": "kim-seong-yeol",
+   "appointmentAnnouncedOn": "2026-07-19",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
-    "national-security-office-roster"
+    "national-security-office-roster",
+    "economic-security-secretary-appointment-source"
    ],
    "verificationSourceIds": [],
    "firstVerifiedOn": "2026-12-14"
@@ -47491,13 +47576,14 @@
   {
    "officeId": "cyber-security-secretary",
    "personId": "kim-hwi-gang",
+   "startsOn": "2026-09-01",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
-    "national-security-office-roster"
+    "national-security-office-roster",
+    "cyber-security-secretary-start-source"
    ],
-   "verificationSourceIds": [],
-   "firstVerifiedOn": "2026-12-14"
+   "verificationSourceIds": []
   },
   {
    "officeId": "presidential-security-director",
@@ -49940,11 +50026,12 @@
   {
    "officeId": "seoul-metropolitan-police-chief",
    "personId": "seoul-metropolitan-police-chief-holder",
-   "firstVerifiedOn": "2026-12-10",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
-    "seoul-police-chief-appointments"
+    "seoul-police-chief-appointments",
+    "seoul-metropolitan-police-chief-start-source"
    ],
    "verificationSourceIds": [
     "seoul-police-chief-december",
@@ -50879,10 +50966,11 @@
   {
    "officeId": "regional-police-dgpolice-chief",
    "personId": "regional-police-dgpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-dgpolice-head-record"
+    "regional-police-dgpolice-head-record",
+    "regional-police-dgpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50892,10 +50980,11 @@
   {
    "officeId": "regional-police-icpolice-chief",
    "personId": "regional-police-icpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-icpolice-head-record"
+    "regional-police-icpolice-head-record",
+    "regional-police-icpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50905,10 +50994,11 @@
   {
    "officeId": "regional-police-gjpolice-chief",
    "personId": "regional-police-gjpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-gjpolice-head-record"
+    "regional-police-gjpolice-head-record",
+    "regional-police-gjpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50918,10 +51008,11 @@
   {
    "officeId": "regional-police-djpolice-chief",
    "personId": "regional-police-djpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-04-06",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-djpolice-head-record"
+    "regional-police-djpolice-head-record",
+    "regional-police-djpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50931,10 +51022,11 @@
   {
    "officeId": "regional-police-uspolice-chief",
    "personId": "regional-police-uspolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-uspolice-head-record"
+    "regional-police-uspolice-head-record",
+    "regional-police-uspolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50944,10 +51036,11 @@
   {
    "officeId": "regional-police-sjpolice-chief",
    "personId": "regional-police-sjpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-29",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-sjpolice-head-record"
+    "regional-police-sjpolice-head-record",
+    "regional-police-sjpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50957,11 +51050,12 @@
   {
    "officeId": "regional-police-ggpolice-chief",
    "personId": "regional-police-ggpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-11-17",
    "endsOn": null,
    "sourceIds": [
     "regional-police-ggpolice-head-record",
-    "regional-police-ggpolice-head-appointment"
+    "regional-police-ggpolice-head-appointment",
+    "regional-police-ggpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50971,10 +51065,11 @@
   {
    "officeId": "regional-police-ggbpolice-chief",
    "personId": "regional-police-ggbpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-ggbpolice-head-record"
+    "regional-police-ggbpolice-head-record",
+    "regional-police-ggbpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50997,10 +51092,11 @@
   {
    "officeId": "regional-police-cbpolice-chief",
    "personId": "regional-police-cbpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-cbpolice-head-record"
+    "regional-police-cbpolice-head-record",
+    "regional-police-cbpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -51010,24 +51106,27 @@
   {
    "officeId": "regional-police-cnpolice-chief",
    "personId": "regional-police-cnpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
     "regional-police-cnpolice-head-record",
-    "regional-police-cnpolice-head-appointment"
+    "regional-police-cnpolice-head-appointment",
+    "regional-police-cnpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
     "regional-police-cnpolice-head-record"
-   ]
+   ],
+   "note": "2026-09-03 직무대리로 취임, 2026-11-26 치안감 승진과 함께 청장 보임"
   },
   {
    "officeId": "regional-police-jbpolice-chief",
    "personId": "regional-police-jbpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-02",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-jbpolice-head-record"
+    "regional-police-jbpolice-head-record",
+    "regional-police-jbpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -51037,10 +51136,11 @@
   {
    "officeId": "regional-police-jnpolice-chief",
    "personId": "regional-police-jnpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-jnpolice-head-record"
+    "regional-police-jnpolice-head-record",
+    "regional-police-jnpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-11",
    "verificationSourceIds": [
@@ -51050,10 +51150,11 @@
   {
    "officeId": "regional-police-gbpolice-chief",
    "personId": "regional-police-gbpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-gbpolice-head-record"
+    "regional-police-gbpolice-head-record",
+    "regional-police-gbpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -51083,10 +51184,11 @@
   {
    "officeId": "regional-police-jjpolice-chief",
    "personId": "regional-police-jjpolice-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-09-03",
    "endsOn": null,
    "sourceIds": [
-    "regional-police-jjpolice-head-record"
+    "regional-police-jjpolice-head-record",
+    "regional-police-jjpolice-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -55629,11 +55731,13 @@
   {
    "officeId": "secretary-public-safety",
    "personId": "kim-seong-jae-public-safety",
+   "appointmentAnnouncedOn": "2026-11-15",
    "firstVerifiedOn": "2026-12-22",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-22",
    "sourceIds": [
-    "president-secretariat-roster-2026-12-22"
+    "president-secretariat-roster-2026-12-22",
+    "secretary-public-safety-appointment-source"
    ],
    "verificationSourceIds": []
   },
@@ -62875,6 +62979,440 @@
    "url": "https://v.daum.net/v/20250823031311040",
    "kind": "article",
    "datedOn": "2025-08-23"
+  },
+  {
+   "id": "presidential-chief-of-staff-appointment-source",
+   "title": "신문고뉴스 · 이재명 대통령, 신임 대통령비서실장에 임광현 국세청장 임명",
+   "url": "http://www.shinmoongo.net/182586",
+   "kind": "article",
+   "datedOn": "2026-10-14"
+  },
+  {
+   "id": "presidential-secretary-1-appointment-source",
+   "title": "경기일보 · 대통령실 \"김남준 부속실장, 대변인 발령\"…부속실장에 김현지 총무비서관",
+   "url": "https://www.kyeonggi.com/article/20250929580273",
+   "kind": "article",
+   "datedOn": "2025-09-29"
+  },
+  {
+   "id": "presidential-secretary-2-start-source",
+   "title": "서울경제 · '盧정부 의전비서관' 오상호, 제2부속실장에 임명",
+   "url": "https://www.sedaily.com/article/14142048",
+   "kind": "article",
+   "datedOn": "2025-11-11"
+  },
+  {
+   "id": "presidential-policy-chief-appointment-source",
+   "title": "중앙일보 · 신임 靑정책실장에 하준경…경제성장수석에 문신학",
+   "url": "https://www.joongang.co.kr/article/25466331",
+   "kind": "article",
+   "datedOn": "2026-10-01"
+  },
+  {
+   "id": "presidential-political-senior-appointment-source",
+   "title": "프레시안 · '노무현의 비서관' 최인호, 이재명 청와대 정무수석 내정",
+   "url": "https://www.pressian.com/pages/articles/2026110616021402623",
+   "kind": "article",
+   "datedOn": "2026-11-06"
+  },
+  {
+   "id": "presidential-communications-senior-appointment-source",
+   "title": "스트레이트뉴스 · 李대통령, 홍보소통수석 성기홍·민정수석 한찬식·사회수석 김경자 임명",
+   "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=305250",
+   "kind": "article",
+   "datedOn": "2026-06-21"
+  },
+  {
+   "id": "presidential-listening-senior-appointment-source",
+   "title": "경향신문 · 대통령실 민정수석에 검찰 출신 김앤장 변호사 봉욱, 경청통합수석 전성환 임명",
+   "url": "https://www.khan.co.kr/article/202506291508011",
+   "kind": "article",
+   "datedOn": "2025-06-29"
+  },
+  {
+   "id": "presidential-civil-affairs-senior-appointment-source",
+   "title": "연합뉴스 · 신임 민정수석 한찬식…'정통 검사' 출신",
+   "url": "https://www.yna.co.kr/view/AKR20260621020900004",
+   "kind": "article",
+   "datedOn": "2026-06-21"
+  },
+  {
+   "id": "presidential-hr-senior-appointment-source",
+   "title": "경향신문 · 이 대통령, 인사수석 조성주·국민통합위원장 이석연 임명",
+   "url": "https://www.khan.co.kr/article/202509091648011",
+   "kind": "article",
+   "datedOn": "2025-09-09"
+  },
+  {
+   "id": "presidential-finance-advisor-appointment-source",
+   "title": "뉴스1 · '재정 전문가' 류덕현 재정기획보좌관…'재원 확보' 집중",
+   "url": "https://www.news1.kr/politics/president/5806422",
+   "kind": "article",
+   "datedOn": "2025-06-06"
+  },
+  {
+   "id": "presidential-economy-senior-appointment-source",
+   "title": "아이뉴스24 · 李, 정책실장 하준경·경제수석 문신학 임명",
+   "url": "http://www.inews24.com/view/2010921",
+   "kind": "article",
+   "datedOn": "2026-10-01"
+  },
+  {
+   "id": "presidential-social-senior-appointment-source",
+   "title": "아이뉴스24 · 李, 사회수석 김경자·안보 1차장 강건작·3차장 송기호 임명",
+   "url": "http://www.inews24.com/view/1978276",
+   "kind": "article",
+   "datedOn": "2026-06-21"
+  },
+  {
+   "id": "presidential-ai-senior-appointment-source",
+   "title": "한국경제 · '구글 출신' 이해민, 신임 AI수석…하정우, 4개월 만에 '장관급' 복귀",
+   "url": "https://www.hankyung.com/article/2026083020251",
+   "kind": "article",
+   "datedOn": "2026-08-30"
+  },
+  {
+   "id": "secretary-general-affairs-appointment-source",
+   "title": "KBS 뉴스 · 김현지 대통령실 총무비서관, 부속실장으로…총무비서관에 윤기천",
+   "url": "https://news.kbs.co.kr/news/view.do?ncd=8370279",
+   "kind": "article",
+   "datedOn": "2025-09-29"
+  },
+  {
+   "id": "secretary-speech-appointment-source",
+   "title": "뉴시스 · 대통령실 연설비서관에 광고 기획 전문가 서용민 크리에이티브 디렉터 임명",
+   "url": "https://www.newsis.com/view/NISX20251024_0003375032",
+   "kind": "article",
+   "datedOn": "2025-10-24"
+  },
+  {
+   "id": "secretary-situation-start-source",
+   "title": "중앙일보 · 청와대 신임 국정상황실장에 김태근 자치발전비서관 내정",
+   "url": "https://www.joongang.co.kr/article/25476652",
+   "kind": "article",
+   "datedOn": "2026-11-08"
+  },
+  {
+   "id": "secretary-management-appointment-source",
+   "title": "노컷뉴스 · '통곡의 벽' 이정도 비서관 복귀 소식에",
+   "url": "https://www.nocutnews.co.kr/news/6351858",
+   "kind": "article",
+   "datedOn": "2025-06-09"
+  },
+  {
+   "id": "secretary-youth-appointment-source",
+   "title": "연합뉴스TV · 靑 \"청년미래비서관에 구글 출신 김태원 임명\"",
+   "url": "https://www.yonhapnewstv.co.kr/news/AKR20260716133832g2l",
+   "kind": "article",
+   "datedOn": "2026-07-16"
+  },
+  {
+   "id": "secretary-political-appointment-source",
+   "title": "뉴시스 · 정을호 의원, 靑 정무비서관 내정",
+   "url": "https://www.newsis.com/view/NISX20260303_0003533400",
+   "kind": "article",
+   "datedOn": "2026-03-03"
+  },
+  {
+   "id": "secretary-publicity-planning-appointment-source",
+   "title": "파이낸셜뉴스 · 대통령실 국정과제·정책조정 비서관에 한상익…홍보기획비서관 조한상 내정",
+   "url": "https://www.fnnews.com/news/202507071524094707",
+   "kind": "article",
+   "datedOn": "2025-07-07"
+  },
+  {
+   "id": "secretary-spokesperson-start-source",
+   "title": "중앙일보 · 청와대 신임 대변인에 김성완 시사평론가 임명",
+   "url": "https://www.joongang.co.kr/article/25463574",
+   "kind": "article",
+   "datedOn": "2026-09-21"
+  },
+  {
+   "id": "secretary-overseas-press-appointment-source",
+   "title": "경향신문 · 청와대 신임 해외언론비서관에 이승원 전 한양대 겸임교수",
+   "url": "https://www.khan.co.kr/article/202607301438001",
+   "kind": "article",
+   "datedOn": "2026-07-30"
+  },
+  {
+   "id": "secretary-press-center-appointment-source",
+   "title": "뉴시스 · 이 대통령, 靑춘추관장에 김회승 전 한겨레 논설위원 임명",
+   "url": "https://www.newsis.com/view/NISX20260820_0003756669",
+   "kind": "article",
+   "datedOn": "2026-08-20"
+  },
+  {
+   "id": "secretary-public-listening-appointment-source",
+   "title": "동아일보 · 전직의원 속속 합류하는 대통령실…이영호·배진교도 비서관에",
+   "url": "https://www.donga.com/news/Politics/article/all/20250709/131967176/1",
+   "kind": "article",
+   "datedOn": "2025-07-09"
+  },
+  {
+   "id": "secretary-public-conflict-appointment-source",
+   "title": "매일노동뉴스 · 공공갈등조정비서관에 주진우 전 서울시 정책특보",
+   "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=230891",
+   "kind": "article",
+   "datedOn": "2025-10-27"
+  },
+  {
+   "id": "secretary-civil-affairs-start-source",
+   "title": "MBC 뉴스 · 청와대 민정 핵심 참모 보직 맞바꿔‥전치영 비서관이 민정비서관으로",
+   "url": "https://imnews.imbc.com/news/2026/politics/article/6817838_36911.html",
+   "kind": "article",
+   "datedOn": "2026-04-24"
+  },
+  {
+   "id": "secretary-judicial-reform-start-source",
+   "title": "파이낸스투데이 · ‘사법개혁 담당’ 청 사법제도비서관에 검찰 출신 박지영 변호사 임명",
+   "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=386757",
+   "kind": "article",
+   "datedOn": "2026-06-22"
+  },
+  {
+   "id": "secretary-human-resources-appointment-source",
+   "title": "주간조선 · 김남국, 국민디지털소통비서관으로 대통령실 합류(김용채 출근 포함)",
+   "url": "https://weekly.chosun.com/news/articleView.html?idxno=42399",
+   "kind": "article",
+   "datedOn": "2025-06-05"
+  },
+  {
+   "id": "secretary-balanced-hr-appointment-source",
+   "title": "동아일보 · 대통령실, 균형인사제도비서관 채수경 국장·교육비서관 김용련 교수 임명",
+   "url": "https://www.donga.com/news/Politics/article/all/20250928/132477824/1",
+   "kind": "article",
+   "datedOn": "2025-09-28"
+  },
+  {
+   "id": "secretary-national-agenda-appointment-source",
+   "title": "동아일보 · 靑 국정과제비서관 김락중·해외언론비서관 이승원 내정",
+   "url": "https://www.donga.com/news/Politics/article/all/20260730/134398004/1",
+   "kind": "article",
+   "datedOn": "2026-07-30"
+  },
+  {
+   "id": "secretary-economic-growth-appointment-source",
+   "title": "동아일보 · 靑 성장경제비서관에 이동진 재경부 정책보좌관 내정",
+   "url": "https://www.donga.com/news/Politics/article/all/20260123/133221046/1",
+   "kind": "article",
+   "datedOn": "2026-01-23"
+  },
+  {
+   "id": "secretary-industry-policy-appointment-source",
+   "title": "서울경제 · 대통령실 산업정책비서관에 윤성혁 산업부 국장",
+   "url": "https://www.sedaily.com/article/14077539",
+   "kind": "article",
+   "datedOn": "2025-06-11"
+  },
+  {
+   "id": "secretary-agriculture-start-source",
+   "title": "돼지와사람 · 새 정부 농림축산비서관에 한돈산업과 인연 깊은 이영수 경북도당위원장 내정",
+   "url": "https://pigpeople.net/mobile/article.html?no=17179",
+   "kind": "article",
+   "datedOn": "2025-06-06"
+  },
+  {
+   "id": "secretary-marine-appointment-source",
+   "title": "부산일보 · 靑 해양수산비서관에 이현 전 전재수 장관 정책보좌관",
+   "url": "https://www.busan.com/view/busan/view.php?code=2026012614001616604",
+   "kind": "article",
+   "datedOn": "2026-01-26"
+  },
+  {
+   "id": "secretary-health-start-source",
+   "title": "서울Pn · 靑 성평등가족비서관에 이경숙, 보건복지비서관에 최영준",
+   "url": "https://m.go.seoul.co.kr/news/politics/2026/12/04/20261204500118?cp=go",
+   "kind": "article",
+   "datedOn": "2026-12-04"
+  },
+  {
+   "id": "secretary-labor-start-source",
+   "title": "매일노동뉴스 · 이옥남 대통령실 노동비서관 업무 시작",
+   "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=229276",
+   "kind": "article",
+   "datedOn": "2025-07-22"
+  },
+  {
+   "id": "secretary-education-start-source",
+   "title": "교육플러스 · 이재명 정부, 첫 교육비서관에 김용련 교수 임명",
+   "url": "https://www.edpl.co.kr/news/articleView.html?idxno=18262",
+   "kind": "article",
+   "datedOn": "2025-09-25"
+  },
+  {
+   "id": "secretary-ai-policy-appointment-source",
+   "title": "한국경제 · 靑 AI비서관에 이지수 前삼성전자 상무",
+   "url": "https://www.hankyung.com/article/2026110211101",
+   "kind": "article",
+   "datedOn": "2026-11-02"
+  },
+  {
+   "id": "secretary-population-appointment-source",
+   "title": "한겨레 · 이재명 정부 출범 9달 만에 인구정책비서관 내정…임호근 복지부 기조실장",
+   "url": "https://www.hani.co.kr/arti/politics/bluehouse/1246084.html",
+   "kind": "article",
+   "datedOn": "2026-02-23"
+  },
+  {
+   "id": "secretary-climate-appointment-source",
+   "title": "아시아경제 · 대통령실 새 기후비서관에 이유진 녹색전환연구소장",
+   "url": "https://www.asiae.co.kr/article/2025062607232031145",
+   "kind": "article",
+   "datedOn": "2025-06-26"
+  },
+  {
+   "id": "security-strategy-secretary-appointment-source",
+   "title": "조선일보 · 대통령실 안보전략비서관에 조현우 전 유엔대표부 차석대사",
+   "url": "https://www.chosun.com/politics/politics_general/2025/08/14/UKO45MC33BEBNF2YC6VSRNKPCQ/",
+   "kind": "article",
+   "datedOn": "2025-08-14"
+  },
+  {
+   "id": "defense-secretary-appointment-source",
+   "title": "동아일보 · 대통령실 국방비서관에 곽태신 국방부 방위정책관",
+   "url": "https://www.donga.com/news/article/all/20250717/132019415/1",
+   "kind": "article",
+   "datedOn": "2025-07-17"
+  },
+  {
+   "id": "foreign-policy-secretary-appointment-source",
+   "title": "한겨레 · 국가안보실 외교비서관에 최희덕 선양총영사 임명",
+   "url": "https://www.hani.co.kr/arti/politics/bluehouse/1205006.html",
+   "kind": "article",
+   "datedOn": "2025-06-27"
+  },
+  {
+   "id": "unification-policy-secretary-appointment-source",
+   "title": "아시아경제 · 이재명 대통령실 첫 '통일정책비서관'에 정대진 교수 내정",
+   "url": "https://www.asiae.co.kr/article/2025082511490895844",
+   "kind": "article",
+   "datedOn": "2025-08-25"
+  },
+  {
+   "id": "economic-security-secretary-appointment-source",
+   "title": "동아일보 · 李, 靑 경제안보비서관에 김성열 산업부 실장 임명",
+   "url": "https://www.donga.com/news/Politics/article/all/20260719/134322841/1",
+   "kind": "article",
+   "datedOn": "2026-07-19"
+  },
+  {
+   "id": "cyber-security-secretary-start-source",
+   "title": "뉴시스 · 靑 사이버안보비서관에 해커 출신 김휘강 교수 발탁",
+   "url": "https://www.newsis.com/view/NISX20260901_0003772106",
+   "kind": "article",
+   "datedOn": "2026-09-01"
+  },
+  {
+   "id": "seoul-metropolitan-police-chief-start-source",
+   "title": "edaily.co.kr · \"국민안전 최우선\"…고범석 서울청장, 취임 첫 행보로 '불꽃축제' 현장점검",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=05064326645576512&mediaCodeNo=257",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-dgpolice-chief-start-source",
+   "title": "경북일보 · 박준성 대구경찰청장 취임…“수사역량·공정성 증명”",
+   "url": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4083156",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-icpolice-chief-start-source",
+   "title": "인천투데이 · 유승렬 신임 인천경찰청장 취임 \"공항·항만·섬 아우르는 맞춤 치안“",
+   "url": "https://www.incheontoday.com/news/articleView.html?idxno=323128",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-gjpolice-chief-start-source",
+   "title": "연합뉴스 · 양영우 광주경찰청장 취임 \"뼈를 깎는 성찰·쇄신 약속\"",
+   "url": "https://www.yna.co.kr/view/AKR20260903156200054",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-djpolice-chief-start-source",
+   "title": "로컬투데이 · 백동흠 대전경찰청장 취임일성 \"시민 안전 수호·공정 치안\"",
+   "url": "https://www.localtoday.co.kr/news/articleView.html?idxno=409407",
+   "kind": "article",
+   "datedOn": "2026-04-06"
+  },
+  {
+   "id": "regional-police-uspolice-chief-start-source",
+   "title": "울산종합일보 · 제33대 울산경찰청장에 최보현 서울청 수사차장",
+   "url": "https://ujnews.co.kr/news/newsview.php?ncode=1065573365573322",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-sjpolice-chief-start-source",
+   "title": "뉴시스 · 세종경찰청장 김보준 취임…\"시민눈높이 치안활동\" 강조",
+   "url": "https://www.newsis.com/view/NISX20260929_0003807493",
+   "kind": "article",
+   "datedOn": "2026-09-29"
+  },
+  {
+   "id": "regional-police-ggpolice-chief-start-source",
+   "title": "연합뉴스 · 이종원 신임 경기남부경찰청장 취임…\"도민 지키는 경찰 될 것\"",
+   "url": "https://www.yna.co.kr/view/AKR20261117125100061",
+   "kind": "article",
+   "datedOn": "2026-11-17"
+  },
+  {
+   "id": "regional-police-ggbpolice-chief-start-source",
+   "title": "세계일보 · 이승협 경기북부경찰청장 취임… “경찰활동의 중심은 도민”",
+   "url": "https://www.segye.com/newsView/20260903516192",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-cbpolice-chief-start-source",
+   "title": "뉴스1 · 박종섭 충북경찰청장 취임 \"국민 신뢰 지키는 경찰 만들 것\"",
+   "url": "https://www.news1.kr/local/sejong-chungbuk/6279238",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-cnpolice-chief-start-source",
+   "title": "노컷뉴스 · 이서영 신임 충남경찰청장 직무대리 취임",
+   "url": "https://www.nocutnews.co.kr/news/6571851",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-jbpolice-chief-start-source",
+   "title": "프레시안 · 신효섭 제39대 전북특별자치도경찰청장에 취임",
+   "url": "https://www.pressian.com/pages/articles/2026090214095393062",
+   "kind": "article",
+   "datedOn": "2026-09-02"
+  },
+  {
+   "id": "regional-police-jnpolice-chief-start-source",
+   "title": "OhmyNews · 김호승 전남경찰청장 취임... \"시민 안전 최우선\"",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003264345",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-gbpolice-chief-start-source",
+   "title": "안동인터넷뉴스 · 박헌수 신임 경북경찰청장 취임...\"국민의 눈높이에 부응하는 경북경찰, 경찰답게\"",
+   "url": "http://www.adinews.co.kr/news/articleView.html?idxno=67988",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "regional-police-jjpolice-chief-start-source",
+   "title": "뉴스제주 · “문제점 촘촘히 개선, 신뢰 되찾겠다”...김병찬 제주경찰청장 취임",
+   "url": "https://www.newsjeju.net/news/articleView.html?idxno=425367",
+   "kind": "article",
+   "datedOn": "2026-09-03"
+  },
+  {
+   "id": "secretary-public-safety-appointment-source",
+   "title": "아주경제 · 청와대 새 국민안전비서관에 김성재 경찰청 대변인 내정",
+   "url": "https://www.ajunews.com/view/20261115213947764",
+   "kind": "article",
+   "datedOn": "2026-11-15"
   }
  ]
 }
