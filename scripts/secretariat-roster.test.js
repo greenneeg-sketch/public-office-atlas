@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { ROSTER_URL, compareRoster, parseRoster, renderReport } from './secretariat-roster.js';
+import { ROSTER_URL, compareRoster, parseRoster, renderReport, rosterSeats } from './secretariat-roster.js';
 
 const table = (caption, rows) => `<table><caption>${caption}</caption><thead><tr><th scope="col">실장수석비서관</th><th scope="col">성명</th></tr></thead>` +
   rows.map(([title, name]) => `<tbody><tr>\n<th scope="row">${title}</th>\n<td>${name}</td></tr></tbody>`).join('') + '</table>';
@@ -45,6 +45,21 @@ test('교체, 빠진 직책, 명단에 없는 직책, 공석을 구분한다', (
     ['missing', '국민안전비서관', ['한추가'], []],
     ['changed', '교육비서관', [], ['최사임']],
     ['unlisted', '관리비서관', [], ['박미등재']]
+  ]);
+});
+
+test('명단에 없다고 이미 표시한 직책은 다시 알리지 않는다', () => {
+  const catalog = fixture([['관리비서관', '박미등재']]);
+  assert.equal(compareRoster([], catalog).length, 1);
+  catalog.terms[0].label = '공식 명단에 직책 없음 · 재직 여부 미확인';
+  assert.deepEqual(compareRoster([], catalog), []);
+});
+
+test('공개 명단의 자리를 이름이나 별칭으로 등록된 직책과 잇는다', () => {
+  const catalog = fixture([['의전비서관', '김옛날'], ['국가전략투자보좌관', '정별칭', { aliases: ['메가프로젝트 보좌관'] }]]);
+  assert.deepEqual(rosterSeats([{ title: '의전 비서관', name: '홍새로' }, { title: '메가프로젝트보좌관', name: null }, { title: '없는비서관', name: '한추가' }], catalog), [
+    { officeId: '의전비서관', key: '의전비서관', people: [{ name: '홍새로', no: null }] },
+    { officeId: '국가전략투자보좌관', key: '메가프로젝트보좌관', people: [] }
   ]);
 });
 

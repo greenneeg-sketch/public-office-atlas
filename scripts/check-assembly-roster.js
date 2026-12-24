@@ -85,6 +85,6 @@ await writeFile(join(values.report, 'summary.md'), lines.join('\n') + '\n');
 if (issue) {
   await writeFile(join(values.report, 'issue-title.txt'), issue.title + '\n');
   await writeFile(join(values.report, 'issue.md'), issue.body + '\n');
-}
+} else await writeFile(join(values.report, 'resolved.txt'), `두 명단과 공개 명부가 모두 일치해 닫습니다. (기준일 ${report.snapshot.date}, ${report.snapshot.members.length}명)\n`);
 console.log(lines.join('\n'));
 if (report.status !== 'matched') process.exitCode = 1;

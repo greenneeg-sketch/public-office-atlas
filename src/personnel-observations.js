@@ -97,3 +97,7 @@ export function identityReviewLines(catalog) {
     `- ${p.name}: ${roles(p.id)} (\`${p.id}\`) ↔ `
     + p.identityReviewIds.map(id => `${roles(id)} (\`${id}\`)`).join(' / '));
 }
+
+// 확인이 온전히 끝났고 정하지 못한 단서도 동명이인도 없을 때만 검토 이슈를 닫는다.
+export const settledReview = (result, catalog) =>
+  Boolean(result) && !result.failed && !result.review.length && !identityReviewLines(catalog).length;

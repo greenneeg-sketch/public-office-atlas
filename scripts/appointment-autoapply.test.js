@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyAppointment, confirmFromArticles, photoIdentifies } from '../src/appointment-autoapply.js';
-import { identityReviewLines } from '../src/personnel-observations.js';
+import { identityReviewLines, settledReview } from '../src/personnel-observations.js';
 import { officeholdersOn } from '../src/catalog.js';
 
 const entry = { name: '강유정', officeId: 'culture-minister', keywords: ['문화체육관광부 장관', '문체부 장관'] };
@@ -140,4 +140,13 @@ test('사진은 이름과 직책이 함께 적힌 파일만 쓴다', () => {
   assert.equal(photoIdentifies(page('File:강유정.jpg', '배구 선수'), entry), false);
   assert.equal(photoIdentifies(page('File:강유정.jpg', '<p>문체부 장관 강유정</p>'), entry), true);
   assert.equal(photoIdentifies(page('File:취임식.jpg', '문체부 장관'), entry), false);
+});
+
+test('확인이 온전하고 남은 단서가 없을 때만 검토 이슈를 닫는다', () => {
+  const clean = { people: [], terms: [], offices: [] };
+  assert.equal(settledReview({ failed: false, review: [] }, clean), true);
+  assert.equal(settledReview({ failed: true, review: [] }, clean), false);
+  assert.equal(settledReview({ failed: false, review: [{}] }, clean), false);
+  assert.equal(settledReview(null, clean), false);
+  assert.equal(settledReview({ failed: false, review: [] }, { ...clean, people: [{ id: 'a', name: '가', identityReviewIds: ['b'] }] }), false);
 });

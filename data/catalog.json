@@ -25166,7 +25166,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "portalId": "22195"
   },
   {
    "id": "kp-person-2",
@@ -25207,7 +25208,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "portalId": "9738"
   },
   {
    "id": "kp-person-3",
@@ -25254,7 +25256,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "portalId": "45158"
   },
   {
    "id": "kp-person-4",
@@ -25582,7 +25585,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "portalId": "8286"
   },
   {
    "id": "kp-person-15",
@@ -25641,7 +25645,8 @@
      }
     ],
     "source": "wikipedia-ko"
-   }
+   },
+   "portalId": "10302"
   },
   {
    "id": "kp-person-17",
@@ -25745,7 +25750,8 @@
     "rights": "퍼블릭 도메인",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "capturedOn": "2018-10-07"
-   }
+   },
+   "portalId": "42249"
   },
   {
    "id": "kp-person-21",
@@ -29008,17 +29014,20 @@
   {
    "id": "kp-person-x1011",
    "name": "조정철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "49973"
   },
   {
    "id": "kp-person-x1012",
    "name": "박진명",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "49955"
   },
   {
    "id": "kp-person-x1013",
    "name": "배성철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "49974"
   },
   {
    "id": "kp-person-x1014",
@@ -29201,7 +29210,8 @@
   {
    "id": "kp-person-x1028",
    "name": "리주명",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "49978"
   },
   {
    "id": "kp-person-x1029",
@@ -29219,7 +29229,8 @@
   {
    "id": "kp-person-x1030",
    "name": "서광웅",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "22643"
   },
   {
    "id": "kp-person-x1031",
@@ -29380,7 +29391,8 @@
   {
    "id": "kp-person-x1043",
    "name": "김정수",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "49946"
   },
   {
    "id": "kp-person-x1044",
@@ -29515,7 +29527,8 @@
   {
    "id": "kp-person-x1054",
    "name": "김동칠",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "49990"
   },
   {
    "id": "kp-person-x1055",
@@ -29570,7 +29583,8 @@
   {
    "id": "kp-person-x1059",
    "name": "지형록",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "portalId": "49991"
   },
   {
    "id": "kp-person-x1060",
@@ -43491,7 +43505,8 @@
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
     "nk-plenum-9-3-personnel"
-   ]
+   ],
+   "portalId": "50000"
   },
   {
    "id": "kp-person-x1085",
@@ -43499,7 +43514,8 @@
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
     "nk-plenum-9-3-personnel"
-   ]
+   ],
+   "portalId": "49999"
   },
   {
    "id": "kp-person-x1086",

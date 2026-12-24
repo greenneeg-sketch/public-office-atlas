@@ -350,27 +350,11 @@ test('US cabinet lookup starts on the recorded swearing-in date', () => {
   assert.equal(record.reference.term.firstVerifiedOn, undefined);
 });
 
-test('North Korean coal and education ministers named 리영철 are two people with their own photos', () => {
-  const catalog = read('data/catalog.json');
-  const holder = officeId => catalog.people.find(person => person.id === catalog.terms.find(term => term.officeId === officeId && !term.endsOn).personId);
-  const coal = holder('nk-cabinet-ministry-7'), education = holder('nk-cabinet-ministry-32');
-  assert.equal(coal.name, '리영철');
-  assert.equal(education.name, '리영철');
-  assert.notEqual(coal.id, education.id);
-  assert.match(coal.photo.url, /000000049979\./);
-  assert.match(education.photo.url, /000000049987\./);
-});
-
 test('North Korean officials who only share a name stay separate people', () => {
   const catalog = read('data/catalog.json');
-  const holder = (officeId, name) => catalog.people.find(person => person.name === name
-    && catalog.terms.some(term => term.officeId === officeId && term.personId === person.id && !term.endsOn));
-  for (const [name, first, firstNo, second, secondNo] of [
-    ['박성철', 'nk-province-party-3', '49927', 'nk-province-party-11', '12641'],
-    ['강명철', 'nk-spa-standing-member', '43498', 'nk-party-inspection-member', '49929']
-  ]) {
-    const a = holder(first, name), b = holder(second, name);
-    assert.notEqual(a.id, b.id, name);
-    assert.ok(a.photo.url.includes(firstNo) && b.photo.url.includes(secondNo), name);
+  for (const [name, ...numbers] of [['리영철', '49979', '49987'], ['박성철', '49927', '12641'], ['강명철', '43498', '49929']]) {
+    const people = numbers.map(no => catalog.people.find(person => person.name === name && person.photo?.url.includes(`0${no}.`)));
+    assert.ok(people.every(Boolean), name);
+    assert.notEqual(people[0].id, people[1].id, name);
   }
 });

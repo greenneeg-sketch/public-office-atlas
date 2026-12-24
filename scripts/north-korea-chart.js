@@ -1,5 +1,6 @@
 // 통일부 북한정보포털 권력기구도와 등록된 북한 현직자를 대조한다. catalog는 고치지 않는다.
 import { createHash } from 'node:crypto';
+import { isNominee, portalNumbers } from '../src/roster-autoapply.js';
 
 const BASE = 'https://nkinfo.unikorea.go.kr/nkp/pge/ps/';
 export const CHART_URLS = { party: `${BASE}dang.do?menuId=PO009`, state: `${BASE}jung.do?menuId=PO009`, outer: `${BASE}kwak.do?menuId=PO009` };
@@ -15,9 +16,10 @@ const TOKEN = /<h3\b[^>]*>([\s\S]*?)<\/h3>|<span class="top"[^>]*>([\s\S]*?)<\/s
 export function parseChart(pages, minimum = MIN_PEOPLE) {
   const seats = new Map();
   let total = 0;
-  const add = (key, title, name, no) => {
+  const add = (page, key, title, name, no) => {
+    if (!seats.has(key)) seats.set(key, { title, page, people: [] });
+    // '-'라고 적힌 공석은 사람 없는 자리로 남긴다.
     if (!squash(name)) return;
-    if (!seats.has(key)) seats.set(key, { title, people: [] });
     seats.get(key).people.push({ name: squash(name), no });
     total++;
   };
@@ -33,7 +35,7 @@ export function parseChart(pages, minimum = MIN_PEOPLE) {
         const inline = plain(m[5]).match(/^(총비서|위원장)\s*\((.+)\)$/);
         if (!inline && /[()]/.test(m[5])) continue;
         const post = inline ? inline[1] : /^부총리/.test(role) ? '부총리' : role;
-        add(`${squash(section)}/${squash(post)}`, plain(`${section} ${post}`), inline ? inline[2] : plain(m[5]), no);
+        add(page, `${squash(section)}/${squash(post)}`, plain(`${section} ${post}`), inline ? inline[2] : plain(m[5]), no);
         no = null;
       }
     }
@@ -42,7 +44,7 @@ export function parseChart(pages, minimum = MIN_PEOPLE) {
   const before = total;
   for (const [, box] of uncomment(pages.outer).matchAll(/<div class="boxes[^"]*">\s*<p[^>]*>([\s\S]*?)<\/p>/g)) {
     const m = box.match(/^([\s\S]*)<strong>\s*(위원장|회장)\s+([\s\S]*?)<\/strong>/);
-    if (m) add(`외곽기구/${squash(plain(m[1]) + m[2])}`, `외곽기구 ${plain(m[1])} ${m[2]}`, plain(m[3]), null);
+    if (m) add('outer', `외곽기구/${squash(plain(m[1]) + m[2])}`, `외곽기구 ${plain(m[1])} ${m[2]}`, plain(m[3]), null);
   }
   if (total === before) throw new Error('외곽기구 기구도에서 아무도 읽지 못했습니다. 페이지 구조를 확인하세요.');
   // 페이지 구조가 바뀌어 일부만 읽은 결과를 '변동'으로 알리지 않는다.
@@ -91,9 +93,16 @@ export function chartSeat({ id, title }) {
   return null;
 }
 
+// 등록된 직책과 이어지는 기구도 자리. 자동 반영에 쓴다.
+export const chartSeats = (seats, catalog) => catalog.offices.filter(o => o.id.startsWith('nk-')).flatMap(office => {
+  const key = chartSeat(office);
+  const seat = key && seats.get(key);
+  return seat ? [{ officeId: office.id, key, page: seat.page, people: seat.people }] : [];
+});
+
 export function compareChart(seats, catalog) {
   const people = new Map(catalog.people.map(p => [p.id, p]));
-  const urls = new Map(catalog.sources.map(s => [s.id, s.url]));
+  const numbers = portalNumbers(catalog);
   const findings = [];
   const matched = new Set(REPEATED);
   const numberOf = new Map();
@@ -104,10 +113,10 @@ export function compareChart(seats, catalog) {
     const seat = key ? seats.get(key) : null;
     if (seat) matched.add(key);
     // 정치국처럼 묶음만 나타내는 항목은 사람이 없고 기구도 자리와도 이어지지 않는다.
-    if (!seat && !terms.length) continue;
+    if (!seat?.people.length && !terms.length) continue;
     const current = terms.map(term => {
       const person = people.get(term.personId);
-      const no = urls.get(person.photo?.sourceId)?.match(/prsnMngNo=(\d+)/)?.[1] ?? null;
+      const no = numbers.get(person.id) ?? null;
       return { name: squash(person.name), no, term };
     });
     const official = seat?.people ?? [];
@@ -128,11 +137,11 @@ export function compareChart(seats, catalog) {
       const found = finding('identity');
       findings.push({ ...found, official: only(found.official), catalog: only(found.catalog) });
     }
-    if (seats.session && current.some(({ term }) => !term.startsOn && term.appointmentAnnouncedOn < seats.session)) {
+    if (seats.session && current.some(({ term }) => isNominee(term) && term.appointmentAnnouncedOn < seats.session)) {
       findings.push({ ...finding('confirm'), session: seats.session });
     }
   }
-  for (const [key, seat] of seats) if (!matched.has(key)) findings.push({ type: 'missing', title: seat.title, official: seat.people, catalog: [] });
+  for (const [key, seat] of seats) if (!matched.has(key) && seat.people.length) findings.push({ type: 'missing', title: seat.title, official: seat.people, catalog: [] });
   return findings;
 }
 
@@ -155,7 +164,7 @@ export function renderReport(findings, total) {
     fingerprint,
     summary: `## 북한 권력기구도 대조\n\n기구도 ${total}자리, 확인할 차이 ${lines.length}건\n\n${lines.join('\n')}\n`,
     issue: lines.length ? `통일부 북한정보포털 권력기구도([당](${CHART_URLS.party}), [정](${CHART_URLS.state}), [외곽기구](${CHART_URLS.outer}))와 사이트 데이터를 대조한 결과입니다. ` +
-      `데이터는 자동으로 고치지 않았습니다. 인사 보도와 날짜를 확인한 뒤 data/catalog.json에 반영하세요.\n\n` +
+      `기구도에서 바뀐 자리는 자동으로 반영했고, 아래는 자동으로 정할 수 없어 남은 차이입니다.\n\n` +
       `${lines.join('\n')}\n\n기구도는 실제 인사보다 늦게 바뀔 수 있습니다. 차이가 모두 없어지면 이 이슈는 자동으로 닫힙니다.\n\n` +
       `<!-- north-korea-chart:${fingerprint} -->\n` : null
   };

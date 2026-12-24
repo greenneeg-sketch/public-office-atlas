@@ -52,18 +52,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          report="$RUNNER_TEMP/personnel-report"
-          if [ ! -f "$report/issue.md" ]; then exit 0; fi
-          gh label create personnel-review --description '공직 인사 변동 검토' --color 1D76DB --force
-          number="$(gh issue list --label personnel-review --state open --limit 1 --json number --jq '.[0].number // empty')"
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --body-file "$report/issue.md"
-          else
-            gh issue create --label personnel-review \
-              --title "$(cat "$report/issue-title.txt")" --body-file "$report/issue.md"
-          fi
+        run: scripts/publish-review.sh "$RUNNER_TEMP/personnel-report" personnel-review '공직 인사 변동 검토'
       - name: Fail when the news check was incomplete
         if: ${{ !cancelled() }}
         run: node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1]));if(r.failed){console.error("뉴스 검색이 불완전했습니다.",JSON.stringify(r.failures),r.errors);process.exit(1)}' "$RUNNER_TEMP/personnel-result.json"

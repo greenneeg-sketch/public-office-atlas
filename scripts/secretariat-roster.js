@@ -21,6 +21,23 @@ export function parseRoster(html) {
   return rows;
 }
 
+const findOffice = (offices, key) => offices.find(o => squash(o.title) === key)
+  ?? offices.find(o => (o.aliases ?? []).some(alias => squash(alias) === key));
+
+// 공개 명단의 자리를 등록된 직책과 잇는다. 자동 반영에 쓴다.
+export function rosterSeats(rows, catalog) {
+  const offices = catalog.offices.filter(o => o.organizationId === 'executive');
+  const seats = new Map();
+  for (const { title, name } of rows) {
+    const key = squash(title);
+    const office = findOffice(offices, key);
+    if (!office) continue;
+    if (!seats.has(key)) seats.set(key, { officeId: office.id, key, people: [] });
+    if (name) seats.get(key).people.push({ name, no: null });
+  }
+  return [...seats.values()];
+}
+
 export function compareRoster(rows, catalog, now = Date.now()) {
   const offices = officeholdersOn(catalog, catalog.asOf, true, now).filter(o => o.organizationId === 'executive');
   const listed = new Map();
@@ -32,8 +49,7 @@ export function compareRoster(rows, catalog, now = Date.now()) {
   const findings = [];
   const matched = new Set();
   for (const [key, { title, names }] of listed) {
-    const office = offices.find(o => squash(o.title) === key)
-      ?? offices.find(o => (o.aliases ?? []).some(alias => squash(alias) === key));
+    const office = findOffice(offices, key);
     if (!office) { findings.push({ type: 'missing', title, official: names, catalog: [] }); continue; }
     matched.add(office.id);
     const current = office.holders.map(holder => holder.name);
@@ -43,7 +59,8 @@ export function compareRoster(rows, catalog, now = Date.now()) {
   }
   for (const office of offices) {
     if (matched.has(office.id)) continue;
-    const cited = office.holders.filter(holder =>
+    // 명단에 없다고 사이트에 이미 표시한 사람은 다시 알리지 않는다.
+    const cited = office.holders.filter(holder => !holder.term.label?.includes('공식 명단에 직책 없음') &&
       [...holder.term.sources, ...holder.term.verificationSources].some(source => source.url === ROSTER_URL));
     if (cited.length) findings.push({ type: 'unlisted', title: office.title, official: [], catalog: cited.map(h => h.name) });
   }
@@ -64,7 +81,7 @@ export function renderReport(findings, total) {
     fingerprint,
     summary: `## 청와대 비서관급 명단 대조\n\n공식 명단 ${total}건, 확인할 차이 ${lines.length}건\n\n${lines.join('\n')}\n`,
     issue: lines.length ? `[청와대 공개 명단](${ROSTER_URL}) ${total}건과 사이트 데이터를 대조한 결과입니다. ` +
-      `데이터는 자동으로 고치지 않았습니다. 임명 보도와 실제 적용일을 확인한 뒤 data/catalog.json에 반영하세요.\n\n` +
+      `명단에서 바뀐 자리는 자동으로 반영했고, 아래는 자동으로 정할 수 없어 남은 차이입니다.\n\n` +
       `${lines.join('\n')}\n\n명단에 없는 직책은 공개 대상이 아닐 수도 있으므로 폐지로 단정하지 마세요. ` +
       `차이가 모두 없어지면 이 이슈는 자동으로 닫힙니다.\n\n<!-- secretariat-roster:${fingerprint} -->\n` : null
   };

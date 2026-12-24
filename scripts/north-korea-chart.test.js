@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { chartSeat, compareChart, latestAssemblySession, parseChart, renderReport } from './north-korea-chart.js';
+import { chartSeat, chartSeats, compareChart, latestAssemblySession, parseChart, renderReport } from './north-korea-chart.js';
 
 const face = ([name, no]) => `<div><img src="x.png" ${no ? `onclick="go_detail('${no}');"` : ''} alt="${name}"><p class="name">${name}</p></div>`;
 const seat = (role, ...people) => `<div class="unit"><p class="head long">${role}</p>${people.map(face).join('')}</div>`;
@@ -42,6 +42,16 @@ test('기구도에서 자리마다 이름과 인물 번호를 읽고 공석과 �
   assert.ok(![...seats.keys()].some(key => key.includes('옛성') || key.includes('여성협회') || key.includes('당대회')));
 });
 
+test('공석이라고 적힌 자리는 사람 없는 자리로 남기고 차이로 알리지 않는다', () => {
+  const vacant = { ...pages, state: state.replace(seat('육해운성', ['박영조', '6']), seat('육해운성', ['-', ''])) };
+  const seats = parseChart(vacant, 1);
+  assert.deepEqual(seats.get('내각/육해운성').people, []);
+  const data = fixture(same);
+  assert.deepEqual(chartSeats(seats, data).find(s => s.key === '내각/육해운성'), { officeId: 'nk-cabinet-ministry-9', key: '내각/육해운성', page: 'state', people: [] });
+  data.terms = data.terms.filter(t => t.officeId !== 'nk-cabinet-ministry-9');
+  assert.deepEqual(compareChart(seats, data), []);
+});
+
 test('일부만 읽힌 기구도는 변동으로 보지 않고 실패한다', () => {
   assert.throws(() => parseChart(pages), /명만 읽/);
   assert.throws(() => parseChart({ ...pages, outer: '<html>점검 중</html>' }, 1), /외곽기구/);
@@ -75,7 +85,7 @@ test('사진이 없어도 한 사람에게 묶인 두 자리의 인물 번호가
 });
 
 test('내정 뒤에 최고인민회의가 열린 것이 기구도에 적히면 확정 여부를 묻는다', () => {
-  const nominee = same.map(h => h[2] === '박영조' ? [h[0], h[1], h[2], '6', { appointmentAnnouncedOn: '2026-12-22' }] : h);
+  const nominee = same.map(h => h[2] === '박영조' ? [h[0], h[1], h[2], '6', { appointmentAnnouncedOn: '2026-12-22', label: '전원회의에서 내정' }] : h);
   assert.equal(latestAssemblySession(state), '2026-03-22');
   assert.deepEqual(compare(nominee), []);
   const later = { ...pages, state: state.replace('<p class="txt01">', '<p class="txt01">※최고인민회의 제15기 제3차 회의(’26.12.28.~29.) 결과 반영<br>') };
