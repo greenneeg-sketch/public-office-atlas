@@ -66,6 +66,7 @@ test('모든 직위의 자동 교체 방법을 세고, 안 되는 자리는 이�
   assert.equal(found.total, catalog.offices.filter(o => !o.structureUntil).length);
   assert.equal(found.official + found.news + found.manual.length, found.total);
   assert.ok(found.official > 300 && found.news > 300, JSON.stringify(found));
-  assert.ok(found.manual.some(m => m.title === '대법관' && /여러 명/.test(m.reason)));
+  // 여러 명이 함께 맡는 자리도 공식 명단으로 고친다(2026-12-25). 남은 것은 사람을 등록하지 않은 북한 기구뿐이다.
+  assert.ok(!found.manual.some(m => /여러 명/.test(m.reason)), JSON.stringify(found.manual));
   assert.ok(!found.manual.some(m => /당대표|직무대행|권한대행/.test(m.title)));
 });

@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 import { WIKI_PAGES, comparePages, currentHolders, isOfficialPage, names, pageText, renderReport, rotate } from './official-pages.js';
 import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
+import { SHARED_SEATS } from '../src/shared-seats.js';
 import { createSearch } from './personnel-search.js';
 
 const { values } = parseArgs({ options: { report: { type: 'string' }, build: { type: 'boolean' }, apply: { type: 'boolean' } } });
@@ -50,9 +51,10 @@ if (values.build) {
   const pages = new Map();
   const add = (url, officeId) => pages.set(url, (pages.get(url) ?? new Set()).add(officeId));
   // 장관 소개 페이지처럼 손으로 찾아 넣은 곳은 출처에 없으므로 지금 목록도 후보로 둔다.
-  for (const { url, officeIds } of JSON.parse(await readFile(LIST, 'utf8'))) for (const id of officeIds) add(url, id);
+  for (const { url, officeIds } of JSON.parse(await readFile(LIST, 'utf8'))) for (const id of officeIds) if (!SHARED_SEATS.some(s => s.officeId === id)) add(url, id);
   for (const office of catalog.offices) {
     if ((office.country ?? orgs.get(office.organizationId)?.country ?? 'KR') !== 'KR') continue;
+    if (SHARED_SEATS.some(s => s.officeId === office.id)) continue; // 명단 전체를 따로 견준다
     for (const term of catalog.terms.filter(t => t.officeId === office.id && !t.endsOn)) {
       const person = catalog.people.find(p => p.id === term.personId);
       for (const id of [...(term.verificationSourceIds ?? []), ...(term.sourceIds ?? []), ...(person.relatedSourceIds ?? [])]) {

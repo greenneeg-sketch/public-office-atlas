@@ -48,6 +48,13 @@ test('공개 화면이 현직자 목록을 만들 수 있다', () => {
   assert.ok(shown.some(office => office.holders.length));
 });
 
+// 2026-12-25: 여러 명이 맡는 자리에서 한 명만 바꾸면 나머지의 확인일이 직책보다 뒤처져 화면에서 사라질 수 있었다.
+test('여러 명이 맡는 자리의 현직자가 화면에 모두 나온다', () => {
+  const shown = new Map(officeholdersOn(catalog, catalog.asOf, true, Date.now()).map(o => [o.id, [...o.holders, ...o.electionRecords].map(h => h.id)]));
+  const shared = [...Map.groupBy(catalog.terms.filter(t => !t.endsOn && !(t.startsOn > catalog.asOf)), t => t.officeId)].filter(([, terms]) => terms.length > 1);
+  assert.deepEqual(shared.flatMap(([id, terms]) => terms.filter(t => shown.has(id) && !shown.get(id).includes(t.personId)).map(t => `${id} ${t.personId}`)), []);
+});
+
 test('의원 명부와 후보 목록을 읽을 수 있다', () => {
   assert.ok(read('assembly-members').members.length > 250);
   const offices = ids(catalog.offices);

@@ -32,7 +32,7 @@ export function withoutPhoto(catalog) {
     if (term.endsOn || term.electionOnly || person.photo || person.assemblyMemberId || (office.country ?? org?.country ?? 'KR') !== 'KR') continue;
     const post = { officeId: office.id, organization: org?.name ?? '', title: office.title.includes(org?.name ?? '') ? office.title : `${org.name} ${office.title}`,
       keywords: keywords.get(office.id) ?? [], startsOn: term.startsOn ?? term.appointmentAnnouncedOn ?? term.firstVerifiedOn ?? null,
-      automatic: (term.sourceIds ?? []).some(id => /^auto-|-roster-\d{4}-/.test(id)),
+      automatic: (term.sourceIds ?? []).some(id => /^auto-|^shared-seat-|-roster-\d{4}-/.test(id)),
       previous: catalog.terms.filter(t => t.officeId === office.id && t.endsOn && t.personId !== person.id).map(t => people.get(t.personId).name).filter(name => name !== person.name),
       previousStart: catalog.terms.filter(t => t.officeId === office.id && t.endsOn && t.personId !== person.id).map(t => t.startsOn ?? t.appointmentAnnouncedOn).filter(Boolean).sort().at(-1) };
     if (!waiting.has(person.id)) waiting.set(person.id, { person, posts: [] });

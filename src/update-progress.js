@@ -37,7 +37,7 @@ export function progressOf(state, now) {
   return { percent: Math.max(1, Math.min(99, Math.floor(covered / total * 100))), stages };
 }
 
-const AUTO = /^(?:auto|president-roster|nk-chart|foreign)-.*\d{4}-\d{2}-\d{2}$/;
+const AUTO = /^(?:auto|president-roster|nk-chart|foreign|shared-seat)-.*\d{4}-\d{2}-\d{2}$/;
 /** 최근 며칠 사이 자동으로 바뀐 직위. 새 것부터 */
 export function recentChanges(catalog, today, days) {
   const from = new Date(Date.parse(today) - days * 86_400_000).toISOString().slice(0, 10);
@@ -51,9 +51,16 @@ export function recentChanges(catalog, today, days) {
     const now = open.find(t => pick(t, 'sourceIds'));
     const left = terms.filter(t => t.endsOn).sort((a, b) => b.endsOn.localeCompare(a.endsOn))[0];
     const source = pick(now, 'sourceIds') ?? (open.length ? null : pick(left, 'verificationSourceIds'));
-    if (!source) return [];
+    // 여러 명이 함께 맡는 자리는 이번에 들어오고 나간 사람을 모두 적는다.
+    const shared = [...sources.values()].filter(s => s.id.startsWith(`shared-seat-${office.id}-`)).sort((a, b) => b.datedOn.localeCompare(a.datedOn))[0];
+    if (!source && !shared) return [];
     const org = orgs.get(office.organizationId) ?? '';
-    return [{ title: office.organizationId === 'executive' || office.title.includes(org) ? office.title : `${org} ${office.title}`,
+    const title = office.organizationId === 'executive' || office.title.includes(org) ? office.title : `${org} ${office.title}`;
+    if (shared && (!source || source.id === shared.id)) {
+      const who = list => list.map(t => people.get(t.personId)).join(', ') || null;
+      return [{ title, before: who(terms.filter(t => t.endsOn && t.verificationSourceIds?.includes(shared.id))), after: who(terms.filter(t => t.sourceIds?.includes(shared.id))), on: shared.datedOn, url: shared.url }];
+    }
+    return [{ title,
       before: left ? people.get(left.personId) : null, after: now ? people.get(now.personId) : null, on: source.datedOn, url: source.url }];
   }).sort((a, b) => b.on.localeCompare(a.on) || a.title.localeCompare(b.title, 'ko'));
 }

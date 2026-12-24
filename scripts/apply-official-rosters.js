@@ -1,12 +1,14 @@
-// 통일부 권력기구도, 청와대 비서관급 명단, 해외 직책 문서에서 바뀐 자리를 data/catalog.json에 반영한다.
-//   node scripts/apply-official-rosters.js north-korea|secretariat|foreign
-import { readFile, writeFile } from 'node:fs/promises';
+// 통일부 권력기구도, 청와대 비서관급 명단, 해외 직책 문서, 여러 명이 함께 맡는 자리(shared)의 명단에서 바뀐 자리를 data/catalog.json에 반영한다.
+//   node scripts/apply-official-rosters.js north-korea|secretariat|foreign|shared [결과 폴더(shared만)]
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { applyRoster, confirmNominees, portalNumbers, snapshot } from '../src/roster-autoapply.js';
+import { SHARED_SEATS, renderShared, settleShared } from '../src/shared-seats.js';
 import { settleStructure } from '../src/roster-structure.js';
 import { decide, settleActing } from '../src/foreign-holders.js';
 import { commonsPortrait, foreignRows } from './foreign-sources.js';
 import { CHART_URLS, chartList, chartSeat, chartSeats, newChartOffice, parseChart } from './north-korea-chart.js';
 import { PATIENT, download } from './official-download.js';
+import { pageHtml } from './official-pages.js';
 import { ROSTER_URL, newSecretary, parseRoster, rosterList, rosterSeats } from './secretariat-roster.js';
 
 const roster = process.argv[2];
@@ -90,8 +92,43 @@ async function foreign() {
   return { seats, result, sources };
 }
 
+// 대법관·헌법재판관·국회부의장·예결위원장. 한 곳이 막혀도 나머지는 반영하고, 막힌 곳은 결과 폴더의 unread.txt에 남겨 작업을 실패로 끝낸다.
+async function shared() {
+  // 대법원 누리집은 EUC-KR이라 페이지에 적힌 글자 방식으로 읽는다.
+  const open = url => download(url, { read: async res => pageHtml(new Uint8Array(await res.arrayBuffer()), res.headers.get('content-type') ?? '') });
+  const folder = process.argv[3], failures = [], unread = [];
+  const { members } = await read('assembly-members');
+  const seats = (await Promise.all(SHARED_SEATS.map(async ({ officeId, url, parse, startsUrl, parseStarts }) => {
+    const { title } = catalog.offices.find(o => o.id === officeId);
+    try {
+      const people = parse(await open(url));
+      // 취임일 연혁은 없어도 사람은 바꿀 수 있다.
+      const known = startsUrl ? await open(startsUrl).then(parseStarts).catch(() => ({})) : {};
+      return { key: officeId, officeId, title, people: people.map(p => (known[p.name] ? { ...p, startsOn: known[p.name] } : p)) };
+    } catch (error) { failures.push(`${title}: ${error.message}`); unread.push(url); return null; }
+  }))).filter(Boolean);
+  const done = settleShared(catalog, seats, { memory: remembered.shared ?? {}, pending: remembered['shared-pending'] }, { today, members });
+  const report = renderShared(catalog, seats, done, failures, today);
+  if (folder) {
+    await mkdir(folder, { recursive: true });
+    await writeFile(`${folder}/summary.md`, report.summary);
+    await writeFile(`${folder}/unread.txt`, unread.join('\n'));
+    if (report.issue) await writeFile(`${folder}/issue.md`, report.issue); else await rm(`${folder}/issue.md`, { force: true });
+  }
+  if (JSON.stringify(catalog) !== before) await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
+  await saveRosters({ ...remembered, shared: done.memory, 'shared-pending': done.pending });
+  console.log(report.summary);
+}
+
+async function saveRosters(next) {
+  const lines = Object.entries(next).map(([name, list]) =>
+    ` ${JSON.stringify(name)}: {\n${Object.entries(list).map(([key, people]) => `  ${JSON.stringify(key)}: ${JSON.stringify(people)}`).join(',\n')}\n }`);
+  await writeFile('data/official-rosters.json', `{\n${lines.join(',\n')}\n}\n`);
+}
+
+if (roster === 'shared') { await shared(); process.exit(); }
 const work = { 'north-korea': northKorea, secretariat, foreign }[roster];
-if (!work) throw new Error('north-korea, secretariat, foreign 중 하나를 적어야 합니다.');
+if (!work) throw new Error('north-korea, secretariat, foreign, shared 중 하나를 적어야 합니다.');
 const { seats, result, sources } = await work();
 const text = JSON.stringify(catalog);
 for (const source of sources) {
@@ -99,10 +136,7 @@ for (const source of sources) {
 }
 if (JSON.stringify(catalog) !== before) await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
 // 읽히지 않은 자리는 지난 기억을 남긴다.
-const next = { ...remembered, [roster]: { ...remembered[roster], ...snapshot(seats, { previous: remembered[roster], skipped: result.skipped }) } };
-const lines = Object.entries(next).map(([name, list]) =>
-  ` ${JSON.stringify(name)}: {\n${Object.entries(list).map(([key, people]) => `  ${JSON.stringify(key)}: ${JSON.stringify(people)}`).join(',\n')}\n }`);
-await writeFile('data/official-rosters.json', `{\n${lines.join(',\n')}\n}\n`);
+await saveRosters({ ...remembered, [roster]: { ...remembered[roster], ...snapshot(seats, { previous: remembered[roster], skipped: result.skipped }) } });
 const structure = result.structure ?? { applied: [], held: [] };
 for (const { text: line } of [...structure.applied, ...result.applied]) console.log(`반영: ${line}`);
 for (const seat of result.skipped) console.log(`보류(같은 이름이 여럿): ${seat.key}`);

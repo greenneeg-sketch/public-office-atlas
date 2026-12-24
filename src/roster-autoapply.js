@@ -68,15 +68,22 @@ export function applyRoster(catalog, seats, previous, { today, belongs = () => t
     const leaving = open.filter(t => !wanted.has(t.personId));
     const joining = people.filter(p => !open.some(t => t.personId === p.id));
     if (!leaving.length && !joining.length) continue;
-    for (const term of leaving) closeTerm(term, dayBefore(seat.startsOn ?? today), seat.sourceId);
+    for (const term of leaving) closeTerm(term, seat.leavesOn?.(term) ?? dayBefore(seat.startsOn ?? today), seat.sourceId);
+    // 여러 명이 함께 맡는 자리는 사람마다 취임일이 다르다.
+    const startOf = person => seat.people[people.indexOf(person)].startsOn ?? seat.startsOn;
     for (const person of joining) catalog.terms.push({ officeId: seat.officeId, personId: person.id,
-      ...(seat.startsOn ? { startsOn: seat.startsOn } : { firstVerifiedOn: today }), ...(seat.label ? { label: seat.label } : {}),
+      ...(startOf(person) ? { startsOn: startOf(person) } : { firstVerifiedOn: today }), ...(seat.label ? { label: seat.label } : {}),
       endsOn: null, lastVerifiedOn: today, sourceIds: [seat.sourceId], verificationSourceIds: [seat.sourceId] });
+    // 직책의 확인일만 오늘로 바꾸면, 함께 맡은 나머지 사람이 확인일이 지난 것으로 보여 화면에서 사라진다.
+    for (const term of open) if (!term.endsOn) {
+      term.lastVerifiedOn = today;
+      term.verificationSourceIds = [...new Set([...(term.verificationSourceIds ?? []), seat.sourceId])];
+    }
     const office = catalog.offices.find(o => o.id === seat.officeId);
     office.asOf = today;
     if (people.length) delete office.vacant; else office.vacant = true;
     const names = list => list.map(id => catalog.people.find(p => p.id === id).name).join(', ') || '없음';
-    result.applied.push({ officeId: seat.officeId, sourceId: seat.sourceId,
+    result.applied.push({ officeId: seat.officeId, sourceId: seat.sourceId, joined: joining.map(p => ({ personId: p.id, startsOn: startOf(p) })),
       text: `${office.title}: ${names(leaving.map(t => t.personId))} → ${names(joining.map(p => p.id))}` });
   }
   rememberNumbers(catalog, seats);

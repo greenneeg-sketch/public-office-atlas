@@ -45092,13 +45092,14 @@
    "officeId": "budget-accounts-chair",
    "personId": "han-byung-do",
    "startsOn": "2025-06-27",
-   "endsOn": null,
+   "endsOn": "2026-01-04",
    "lastVerifiedOn": "2026-01-04",
    "sourceIds": [
     "chairs-june-2025",
     "budget-chair-jan-2026"
    ],
-   "label": "2026-01-04 사퇴 선언 · 공식 사임 처리일 미확인"
+   "label": "2026-01-04 사퇴 선언 · 공식 사임 처리일 미확인",
+   "endsOnEstimated": true
   },
   {
    "officeId": "budget-accounts-chair",

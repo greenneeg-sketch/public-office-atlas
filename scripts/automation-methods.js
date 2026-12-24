@@ -1,5 +1,6 @@
 // 직위마다 사람이 바뀌었을 때 자동으로 고칠 방법이 있는지 센다. '최신 정보 확인' 창과 결과표에 쓴다.
 import { officeTargets } from '../src/extended-autoapply.js';
+import { SHARED_SEATS } from '../src/shared-seats.js';
 import { chartSeat } from './north-korea-chart.js';
 
 const ACTING = /(?:권한|직무)대행$/;
@@ -14,7 +15,7 @@ export function automationMethods(catalog, { rosters, foreign, pages, seen }) {
   for (const office of catalog.offices.filter(o => !o.structureUntil)) {
     const org = orgs.get(office.organizationId);
     result.total++;
-    if (office.id.startsWith('nk-') ? chart.has(chartSeat(office)) : staff.has(office.title) && org?.id === 'executive' || abroad.has(office.id) || paged.has(office.id)) result.official++;
+    if (office.id.startsWith('nk-') ? chart.has(chartSeat(office)) : staff.has(office.title) && org?.id === 'executive' || abroad.has(office.id) || paged.has(office.id) || SHARED_SEATS.some(s => s.officeId === office.id)) result.official++;
     // 대행과 정당 대표는 뉴스의 대행·지도부 판정이 따로 맡는다.
     else if (news.has(office.id) || ACTING.test(office.title) || (org?.kind === 'party' && org.country !== 'KP' && office.title === '당대표')) result.news++;
     else {

@@ -242,5 +242,14 @@
  },
  "secretariat-pending": {
 
+ },
+ "shared": {
+  "constitutional-justice": ["김복형","김형두","마은혁","오영준","정계선","정정미","정형식","조한창"],
+  "deputy-speaker": ["남인순","박덕흠"],
+  "budget-accounts-chair": ["이광재"],
+  "supreme-justice": ["권영준","김성수","노경필","마용주","박영재","서경환","신숙희","엄상필","오경미","오석준","이숙연","천대엽"]
+ },
+ "shared-pending": {
+
  }
 }

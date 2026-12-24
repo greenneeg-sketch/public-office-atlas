@@ -7,7 +7,7 @@ data=(data/catalog.json data/official-rosters.json data/appointment-reversals.js
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for attempt in 1 2 3; do
-  if [ "$1" = recheck ]; then node scripts/recheck-appointments.js --report "$2"; elif [ "$1" = pages ]; then node scripts/check-official-pages.js --report "$2" --apply; elif [ "$1" = photos ]; then node scripts/register-portraits.js --report "$2"; else node scripts/apply-official-rosters.js "$1"; fi
+  if [ "$1" = recheck ]; then node scripts/recheck-appointments.js --report "$2"; elif [ "$1" = pages ]; then node scripts/check-official-pages.js --report "$2" --apply; elif [ "$1" = photos ]; then node scripts/register-portraits.js --report "$2"; else node scripts/apply-official-rosters.js "$@"; fi
   if git diff --quiet -- "${data[@]}"; then echo "변경 없음"; exit 0; fi
   node --test scripts/data-integrity.test.js
   git add -- "${data[@]}"
