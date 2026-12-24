@@ -42966,33 +42966,36 @@
   {
    "officeId": "us-cabinet-state",
    "personId": "marco-rubio",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-01-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-state-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-treasury",
    "personId": "scott-bessent",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-01-28",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-treasury-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-defense",
    "personId": "pete-hegseth",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-01-25",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-defense-start-source"
    ],
    "verificationSourceIds": []
   },
@@ -43012,33 +43015,36 @@
   {
    "officeId": "us-cabinet-interior",
    "personId": "doug-burgum",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-02-01",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-interior-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-agriculture",
    "personId": "brooke-rollins",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-02-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-agriculture-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-commerce",
    "personId": "howard-lutnick",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-02-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-commerce-profile"
+    "us-cabinet-commerce-profile",
+    "us-cabinet-commerce-start-source"
    ],
    "verificationSourceIds": [
     "us-cabinet-roster"
@@ -43060,77 +43066,84 @@
   {
    "officeId": "us-cabinet-health",
    "personId": "robert-f-kennedy-jr",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-02-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-health-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-housing",
    "personId": "scott-turner",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-02-05",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-housing-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-transportation",
    "personId": "sean-duffy",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-01-28",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-transportation-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-energy",
    "personId": "chris-wright",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-02-04",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-energy-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-education",
    "personId": "linda-mcmahon",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-03-03",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-education-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-veterans",
    "personId": "doug-collins",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-02-05",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-veterans-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "us-cabinet-homeland",
    "personId": "markwayne-mullin",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2026-03-24",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "us-cabinet-roster"
+    "us-cabinet-roster",
+    "us-cabinet-homeland-start-source"
    ],
    "verificationSourceIds": []
   },
@@ -44144,7 +44157,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "kim-hyeong-du",
-   "firstVerifiedOn": "2023-03-31",
+   "startsOn": "2023-03-31",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44157,7 +44170,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "jung-jung-mi",
-   "firstVerifiedOn": "2023-04-17",
+   "startsOn": "2023-04-17",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44170,7 +44183,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "jung-hyung-sik",
-   "firstVerifiedOn": "2023-12-18",
+   "startsOn": "2023-12-18",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44183,7 +44196,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "kim-bok-hyeong",
-   "firstVerifiedOn": "2024-09-23",
+   "startsOn": "2024-09-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44196,7 +44209,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "cho-han-chang",
-   "firstVerifiedOn": "2025-01-02",
+   "startsOn": "2025-01-02",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44209,7 +44222,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "jung-gye-seon",
-   "firstVerifiedOn": "2025-01-02",
+   "startsOn": "2025-01-02",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44222,7 +44235,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "ma-eun-hyeok",
-   "firstVerifiedOn": "2025-04-09",
+   "startsOn": "2025-04-09",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44235,7 +44248,7 @@
   {
    "officeId": "constitutional-justice",
    "personId": "oh-young-jun",
-   "firstVerifiedOn": "2025-07-24",
+   "startsOn": "2025-07-24",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
@@ -44262,11 +44275,12 @@
   {
    "officeId": "science-minister",
    "personId": "bae-kyung-hoon",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2025-07-17",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "science-profile"
+    "science-profile",
+    "science-minister-start-source"
    ],
    "verificationSourceIds": [
     "science-profile",
@@ -44322,27 +44336,29 @@
   {
    "officeId": "justice-minister",
    "personId": "lee-yong-cheol",
+   "startsOn": "2026-11-30",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
     "justice-start",
-    "justice-november"
+    "justice-november",
+    "justice-minister-start-source"
    ],
    "verificationSourceIds": [
     "justice-profile",
     "defense-justice-dec",
     "justice-december"
-   ],
-   "firstVerifiedOn": "2026-11-27"
+   ]
   },
   {
    "officeId": "defense-minister",
    "personId": "kang-shin-chul",
-   "firstVerifiedOn": "2026-10-19",
+   "startsOn": "2026-09-22",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "defense-profile"
+    "defense-profile",
+    "defense-minister-start-source"
    ],
    "verificationSourceIds": [
     "defense-profile",
@@ -44382,11 +44398,12 @@
   {
    "officeId": "veterans-minister",
    "personId": "kwon-oh-eul",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2025-07-25",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "veterans-profile"
+    "veterans-profile",
+    "veterans-minister-start-source"
    ],
    "verificationSourceIds": [
     "veterans-profile",
@@ -44411,11 +44428,12 @@
   {
    "officeId": "agriculture-minister",
    "personId": "song-mi-ryung",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2024-01-02",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "agriculture-profile"
+    "agriculture-profile",
+    "agriculture-minister-start-source"
    ],
    "verificationSourceIds": [
     "agriculture-profile",
@@ -44425,11 +44443,12 @@
   {
    "officeId": "industry-minister",
    "personId": "kim-jung-kwan",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2025-07-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "industry-profile"
+    "industry-profile",
+    "industry-minister-start-source"
    ],
    "verificationSourceIds": [
     "industry-profile",
@@ -44439,11 +44458,12 @@
   {
    "officeId": "health-minister",
    "personId": "jung-eun-kyeong",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2025-07-22",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "health-profile"
+    "health-profile",
+    "health-minister-start-source"
    ],
    "verificationSourceIds": [
     "health-profile",
@@ -44453,11 +44473,12 @@
   {
    "officeId": "climate-minister",
    "personId": "kim-sung-whan",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2025-07-22",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "climate-profile"
+    "climate-profile",
+    "climate-minister-start-source"
    ],
    "verificationSourceIds": [
     "climate-profile",
@@ -44467,11 +44488,12 @@
   {
    "officeId": "labor-minister",
    "personId": "kim-young-hoon-labor",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2025-07-22",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "labor-profile"
+    "labor-profile",
+    "labor-minister-start-source"
    ],
    "verificationSourceIds": [
     "labor-profile",
@@ -44481,11 +44503,12 @@
   {
    "officeId": "gender-minister",
    "personId": "won-min-kyung",
-   "firstVerifiedOn": "2026-12-11",
+   "startsOn": "2025-09-10",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "gender-profile"
+    "gender-profile",
+    "gender-minister-start-source"
    ],
    "verificationSourceIds": [
     "gender-profile",
@@ -44495,11 +44518,12 @@
   {
    "officeId": "land-minister",
    "personId": "hong-ji-seon",
-   "firstVerifiedOn": "2026-09-23",
+   "startsOn": "2026-09-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "land-inauguration"
+    "land-inauguration",
+    "land-minister-start-source"
    ],
    "verificationSourceIds": [
     "land-profile",
@@ -44510,11 +44534,12 @@
   {
    "officeId": "oceans-minister",
    "personId": "hwang-jong-woo",
-   "firstVerifiedOn": "2026-03-25",
+   "startsOn": "2026-03-25",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "oceans-inauguration"
+    "oceans-inauguration",
+    "oceans-minister-start-source"
    ],
    "verificationSourceIds": [
     "oceans-profile",
@@ -44797,99 +44822,111 @@
   {
    "officeId": "finance-vice-minister-1",
    "personId": "kwon-dae-young",
+   "appointmentAnnouncedOn": "2026-10-01",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "finance-vice-profiles"
+    "finance-vice-profiles",
+    "finance-vice-minister-1-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "finance-vice-minister-2",
    "personId": "hur-jang",
+   "appointmentAnnouncedOn": "2026-02-02",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "finance-vice-profiles"
+    "finance-vice-profiles",
+    "finance-vice-minister-2-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "science-vice-minister-1",
    "personId": "koo-hyuk-chae",
+   "appointmentAnnouncedOn": "2025-07-13",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "science-vice-minister-1-record"
+    "science-vice-minister-1-record",
+    "science-vice-minister-1-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "science-vice-minister-2",
    "personId": "ryu-je-myung",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-30",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "science-vice-minister-2-record"
+    "science-vice-minister-2-record",
+    "science-vice-minister-2-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "education-vice-minister",
    "personId": "choi-eun-ok",
-   "firstVerifiedOn": "2026-12-07",
+   "startsOn": "2025-07-14",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-07",
    "sourceIds": [
-    "education-vice-minister-record"
+    "education-vice-minister-record",
+    "education-vice-minister-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "foreign-affairs-vice-minister-1",
    "personId": "park-yoon-joo",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-12",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "foreign-affairs-vice-minister-1-record"
+    "foreign-affairs-vice-minister-1-record",
+    "foreign-affairs-vice-minister-1-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "foreign-affairs-vice-minister-2",
    "personId": "kim-jin-a",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-11",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "foreign-affairs-vice-minister-2-record"
+    "foreign-affairs-vice-minister-2-record",
+    "foreign-affairs-vice-minister-2-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "unification-vice-minister",
    "personId": "kim-nam-jung",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "unification-vice-minister-record"
+    "unification-vice-minister-record",
+    "unification-vice-minister-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "justice-vice-minister",
    "personId": "seo-jeong-min",
-   "firstVerifiedOn": "2026-12-01",
+   "startsOn": "2026-12-02",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-02",
    "sourceIds": [
-    "justice-vice-minister-record"
+    "justice-vice-minister-record",
+    "justice-vice-minister-start-source"
    ],
    "verificationSourceIds": [
     "justice-vice-inauguration"
@@ -44898,198 +44935,225 @@
   {
    "officeId": "defense-vice-minister",
    "personId": "lee-doo-hee",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-27",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "defense-vice-minister-record"
+    "defense-vice-minister-record",
+    "defense-vice-minister-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "interior-vice-minister",
    "personId": "kim-min-jae-mois",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "interior-vice-minister-record"
+    "interior-vice-minister-record",
+    "interior-vice-minister-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "veterans-vice-minister",
    "personId": "kang-yoon-jin",
+   "appointmentAnnouncedOn": "2025-07-13",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "veterans-vice-minister-record"
+    "veterans-vice-minister-record",
+    "veterans-vice-minister-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "culture-vice-minister-1",
    "personId": "kim-young-su-mcst",
+   "appointmentAnnouncedOn": "2025-08-13",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "culture-vice-minister-1-record"
+    "culture-vice-minister-1-record",
+    "culture-vice-minister-1-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "culture-vice-minister-2",
    "personId": "kim-dae-hyun",
+   "appointmentAnnouncedOn": "2025-08-13",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "culture-vice-minister-2-record"
+    "culture-vice-minister-2-record",
+    "culture-vice-minister-2-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "agriculture-vice-minister",
    "personId": "kim-jong-gu",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-12-29",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "agriculture-vice-minister-record"
+    "agriculture-vice-minister-record",
+    "agriculture-vice-minister-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "health-vice-minister-1",
    "personId": "hyun-su-yeop",
+   "appointmentAnnouncedOn": "2026-05-15",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "health-vice-minister-1-record"
+    "health-vice-minister-1-record",
+    "health-vice-minister-1-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "health-vice-minister-2",
    "personId": "lee-hyung-hoon",
+   "appointmentAnnouncedOn": "2025-06-29",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "health-vice-minister-2-record"
+    "health-vice-minister-2-record",
+    "health-vice-minister-2-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "climate-vice-minister-1",
    "personId": "keum-han-seung",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-27",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "climate-vice-minister-1-record"
+    "climate-vice-minister-1-record",
+    "climate-vice-minister-1-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "climate-vice-minister-2",
    "personId": "lee-ho-hyeon",
+   "appointmentAnnouncedOn": "2025-06-29",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "climate-vice-minister-2-record"
+    "climate-vice-minister-2-record",
+    "climate-vice-minister-2-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "labor-vice-minister",
    "personId": "kwon-chang-jun",
+   "appointmentAnnouncedOn": "2025-06-26",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "labor-vice-minister-record"
+    "labor-vice-minister-record",
+    "labor-vice-minister-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "gender-vice-minister",
    "personId": "jeong-gu-chang",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-09-09",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "gender-vice-minister-record"
+    "gender-vice-minister-record",
+    "gender-vice-minister-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "land-vice-minister-1",
    "personId": "kim-i-tak",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-12-02",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "land-vice-minister-1-record"
+    "land-vice-minister-1-record",
+    "land-vice-minister-1-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "land-vice-minister-2",
    "personId": "jeong-ui-gyeong",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2026-10-02",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "land-vice-minister-2-record"
+    "land-vice-minister-2-record",
+    "land-vice-minister-2-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "oceans-vice-minister",
    "personId": "nam-jae-heon",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2026-06-22",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "oceans-vice-minister-record"
+    "oceans-vice-minister-record",
+    "oceans-vice-minister-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "smes-vice-minister-1",
    "personId": "roh-yong-seok",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-07-14",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "smes-vice-minister-1-record"
+    "smes-vice-minister-1-record",
+    "smes-vice-minister-1-start-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "smes-vice-minister-2",
    "personId": "lee-byeong-gwon",
+   "appointmentAnnouncedOn": "2025-11-14",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "smes-vice-minister-2-record"
+    "smes-vice-minister-2-record",
+    "smes-vice-minister-2-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "budget-vice-minister",
    "personId": "cho-yong-beom",
+   "appointmentAnnouncedOn": "2026-07-20",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
-    "budget-vice-minister-record"
+    "budget-vice-minister-record",
+    "budget-vice-minister-appointment-source"
    ],
    "verificationSourceIds": []
   },
@@ -45189,11 +45253,13 @@
   {
    "officeId": "nis-1",
    "personId": "lee-dong-su-nis",
+   "appointmentAnnouncedOn": "2025-06-29",
    "firstVerifiedOn": "2026-10-29",
    "endsOn": null,
    "lastVerifiedOn": "2026-10-29",
    "sourceIds": [
-    "nis-audit-20261029"
+    "nis-audit-20261029",
+    "nis-1-appointment-source"
    ],
    "verificationSourceIds": [
     "nis-appointed-20250629"
@@ -45202,11 +45268,13 @@
   {
    "officeId": "nis-2",
    "personId": "kim-ho-hong-nis",
+   "appointmentAnnouncedOn": "2025-06-29",
    "firstVerifiedOn": "2026-10-29",
    "endsOn": null,
    "lastVerifiedOn": "2026-10-29",
    "sourceIds": [
-    "nis-audit-20261029"
+    "nis-audit-20261029",
+    "nis-1-appointment-source"
    ],
    "verificationSourceIds": [
     "nis-appointed-20250629"
@@ -45215,22 +45283,26 @@
   {
    "officeId": "nis-3",
    "personId": "kim-chang-seop-nis",
+   "appointmentAnnouncedOn": "2025-08-13",
    "firstVerifiedOn": "2026-10-29",
    "endsOn": null,
    "lastVerifiedOn": "2026-10-29",
    "sourceIds": [
-    "nis-audit-20261029"
+    "nis-audit-20261029",
+    "nis-3-appointment-source"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "nis-planning",
    "personId": "kim-hee-su-nis",
+   "appointmentAnnouncedOn": "2025-06-29",
    "firstVerifiedOn": "2026-10-29",
    "endsOn": null,
    "lastVerifiedOn": "2026-10-29",
    "sourceIds": [
-    "nis-audit-20261029"
+    "nis-audit-20261029",
+    "nis-1-appointment-source"
    ],
    "verificationSourceIds": [
     "nis-appointed-20250629"
@@ -47722,16 +47794,17 @@
   {
    "officeId": "prosecutor-general-acting",
    "personId": "prosecutor-general-acting-holder",
+   "startsOn": "2026-09-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "public-prosecution-service-opening",
-    "public-prosecution-service-act"
+    "public-prosecution-service-act",
+    "prosecutor-general-acting-start-source"
    ],
    "verificationSourceIds": [
     "prosecutor-general-acting-source"
-   ],
-   "firstVerifiedOn": "2026-10-02"
+   ]
   },
   {
    "officeId": "police-chief",
@@ -50133,7 +50206,7 @@
   {
    "officeId": "regional-prosecution-northseoul-chief",
    "personId": "regional-prosecution-northseoul-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-01-27",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-northseoul-head-record"
@@ -50159,7 +50232,7 @@
   {
    "officeId": "regional-prosecution-uijeongbu-chief",
    "personId": "regional-prosecution-uijeongbu-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-01-27",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-uijeongbu-head-record"
@@ -50172,7 +50245,7 @@
   {
    "officeId": "regional-prosecution-goyang-chief",
    "personId": "regional-prosecution-goyang-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-goyang-head-record"
@@ -50185,7 +50258,7 @@
   {
    "officeId": "regional-prosecution-namyangju-chief",
    "personId": "regional-prosecution-namyangju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-namyangju-head-record"
@@ -50231,7 +50304,7 @@
   {
    "officeId": "regional-prosecution-chuncheon-chief",
    "personId": "regional-prosecution-chuncheon-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-01-27",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-chuncheon-head-record"
@@ -50244,10 +50317,11 @@
   {
    "officeId": "regional-prosecution-gangneung-chief",
    "personId": "regional-prosecution-gangneung-chief-holder",
-   "firstVerifiedOn": "2026-12-08",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
-    "regional-prosecution-gangneung-head-record"
+    "regional-prosecution-gangneung-head-record",
+    "regional-prosecution-gangneung-portrait-source"
    ],
    "lastVerifiedOn": "2026-12-08",
    "verificationSourceIds": [
@@ -50257,7 +50331,7 @@
   {
    "officeId": "regional-prosecution-wonju-chief",
    "personId": "regional-prosecution-wonju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-wonju-head-record"
@@ -50270,7 +50344,7 @@
   {
    "officeId": "regional-prosecution-sokcho-chief",
    "personId": "regional-prosecution-sokcho-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-sokcho-head-record"
@@ -50283,7 +50357,7 @@
   {
    "officeId": "regional-prosecution-yeongwol-chief",
    "personId": "regional-prosecution-yeongwol-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-03",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-yeongwol-head-record"
@@ -50316,7 +50390,7 @@
   {
    "officeId": "regional-prosecution-suwon-chief",
    "personId": "regional-prosecution-suwon-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2025-12-15",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-suwon-head-record"
@@ -50329,7 +50403,7 @@
   {
    "officeId": "regional-prosecution-seongnam-chief",
    "personId": "regional-prosecution-seongnam-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-seongnam-head-record"
@@ -50342,7 +50416,7 @@
   {
    "officeId": "regional-prosecution-yeoju-chief",
    "personId": "regional-prosecution-yeoju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-yeoju-head-record"
@@ -50355,10 +50429,11 @@
   {
    "officeId": "regional-prosecution-pyeongtaek-chief",
    "personId": "regional-prosecution-pyeongtaek-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-10-02",
    "endsOn": null,
    "sourceIds": [
-    "regional-prosecution-pyeongtaek-head-record"
+    "regional-prosecution-pyeongtaek-head-record",
+    "regional-prosecution-pyeongtaek-chief-start-source"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50381,7 +50456,7 @@
   {
    "officeId": "regional-prosecution-anyang-chief",
    "personId": "regional-prosecution-anyang-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-anyang-head-record"
@@ -50420,10 +50495,11 @@
   {
    "officeId": "regional-prosecution-hongseong-chief",
    "personId": "regional-prosecution-hongseong-chief-holder",
-   "firstVerifiedOn": "2026-11-26",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
-    "regional-prosecution-hongseong-head-record"
+    "regional-prosecution-hongseong-head-record",
+    "regional-prosecution-hongseong-portrait-source"
    ],
    "lastVerifiedOn": "2026-11-26",
    "verificationSourceIds": [
@@ -50433,7 +50509,7 @@
   {
    "officeId": "regional-prosecution-gongju-chief",
    "personId": "regional-prosecution-gongju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-gongju-head-record"
@@ -50446,7 +50522,7 @@
   {
    "officeId": "regional-prosecution-nonsan-chief",
    "personId": "regional-prosecution-nonsan-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-nonsan-head-record"
@@ -50459,7 +50535,7 @@
   {
    "officeId": "regional-prosecution-seosan-chief",
    "personId": "regional-prosecution-seosan-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-13",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-seosan-head-record"
@@ -50498,7 +50574,7 @@
   {
    "officeId": "regional-prosecution-chungju-chief",
    "personId": "regional-prosecution-chungju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-chungju-head-record"
@@ -50511,7 +50587,7 @@
   {
    "officeId": "regional-prosecution-jecheon-chief",
    "personId": "regional-prosecution-jecheon-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-jecheon-head-record"
@@ -50524,10 +50600,12 @@
   {
    "officeId": "regional-prosecution-yeongdong-chief",
    "personId": "regional-prosecution-yeongdong-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
-    "regional-prosecution-yeongdong-head-record"
+    "regional-prosecution-yeongdong-head-record",
+    "regional-prosecution-yeongdong-chief-start-source",
+    "regional-prosecution-yeongdong-chief-start-source-2"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50563,7 +50641,7 @@
   {
    "officeId": "regional-prosecution-westdaegu-chief",
    "personId": "regional-prosecution-westdaegu-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-westdaegu-head-record"
@@ -50576,7 +50654,7 @@
   {
    "officeId": "regional-prosecution-andong-chief",
    "personId": "regional-prosecution-andong-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-andong-head-record"
@@ -50589,7 +50667,7 @@
   {
    "officeId": "regional-prosecution-gyeongju-chief",
    "personId": "regional-prosecution-gyeongju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-gyeongju-head-record"
@@ -50602,7 +50680,7 @@
   {
    "officeId": "regional-prosecution-pohang-chief",
    "personId": "regional-prosecution-pohang-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-pohang-head-record"
@@ -50615,10 +50693,12 @@
   {
    "officeId": "regional-prosecution-gimcheon-chief",
    "personId": "regional-prosecution-gimcheon-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
-    "regional-prosecution-gimcheon-head-record"
+    "regional-prosecution-gimcheon-head-record",
+    "regional-prosecution-yeongdong-chief-start-source",
+    "regional-prosecution-yeongdong-chief-start-source-2"
    ],
    "lastVerifiedOn": "2026-12-14",
    "verificationSourceIds": [
@@ -50628,7 +50708,7 @@
   {
    "officeId": "regional-prosecution-sangju-chief",
    "personId": "regional-prosecution-sangju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-sangju-head-record"
@@ -50641,7 +50721,7 @@
   {
    "officeId": "regional-prosecution-uiseong-chief",
    "personId": "regional-prosecution-uiseong-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-uiseong-head-record"
@@ -50654,7 +50734,7 @@
   {
    "officeId": "regional-prosecution-yeongdeok-chief",
    "personId": "regional-prosecution-yeongdeok-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-yeongdeok-head-record"
@@ -50693,7 +50773,7 @@
   {
    "officeId": "regional-prosecution-eastbusan-chief",
    "personId": "regional-prosecution-eastbusan-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-eastbusan-head-record"
@@ -50706,7 +50786,7 @@
   {
    "officeId": "regional-prosecution-westbusan-chief",
    "personId": "regional-prosecution-westbusan-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-westbusan-head-record"
@@ -50758,10 +50838,11 @@
   {
    "officeId": "regional-prosecution-jinju-chief",
    "personId": "regional-prosecution-jinju-chief-holder",
-   "firstVerifiedOn": "2026-11-03",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
-    "regional-prosecution-jinju-head-record"
+    "regional-prosecution-jinju-head-record",
+    "regional-prosecution-jinju-portrait-source"
    ],
    "lastVerifiedOn": "2026-11-03",
    "verificationSourceIds": [
@@ -50771,7 +50852,7 @@
   {
    "officeId": "regional-prosecution-tongyeong-chief",
    "personId": "regional-prosecution-tongyeong-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-tongyeong-head-record"
@@ -50784,7 +50865,7 @@
   {
    "officeId": "regional-prosecution-miryang-chief",
    "personId": "regional-prosecution-miryang-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-miryang-head-record"
@@ -50797,7 +50878,7 @@
   {
    "officeId": "regional-prosecution-geochang-chief",
    "personId": "regional-prosecution-geochang-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-03",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-geochang-head-record"
@@ -50810,7 +50891,7 @@
   {
    "officeId": "regional-prosecution-highgwangju-chief",
    "personId": "regional-prosecution-highgwangju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2025-11-21",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-highgwangju-head-record"
@@ -50836,7 +50917,7 @@
   {
    "officeId": "regional-prosecution-mokpo-chief",
    "personId": "regional-prosecution-mokpo-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-mokpo-head-record"
@@ -50849,7 +50930,7 @@
   {
    "officeId": "regional-prosecution-jangheung-chief",
    "personId": "regional-prosecution-jangheung-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-jangheung-head-record"
@@ -50862,7 +50943,7 @@
   {
    "officeId": "regional-prosecution-suncheon-chief",
    "personId": "regional-prosecution-suncheon-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-suncheon-head-record"
@@ -50875,7 +50956,7 @@
   {
    "officeId": "regional-prosecution-haenam-chief",
    "personId": "regional-prosecution-haenam-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-haenam-head-record"
@@ -50914,7 +50995,7 @@
   {
    "officeId": "regional-prosecution-jeongeup-chief",
    "personId": "regional-prosecution-jeongeup-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-jeongeup-head-record"
@@ -50927,7 +51008,7 @@
   {
    "officeId": "regional-prosecution-namwon-chief",
    "personId": "regional-prosecution-namwon-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-02-04",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-namwon-head-record"
@@ -50940,7 +51021,7 @@
   {
    "officeId": "regional-prosecution-jeju-chief",
    "personId": "regional-prosecution-jeju-chief-holder",
-   "firstVerifiedOn": "2026-12-14",
+   "startsOn": "2026-01-27",
    "endsOn": null,
    "sourceIds": [
     "regional-prosecution-jeju-head-record"
@@ -55744,11 +55825,13 @@
   {
    "officeId": "education-minister-acting",
    "personId": "choi-eun-ok",
+   "appointmentAnnouncedOn": "2026-11-22",
    "firstVerifiedOn": "2026-12-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-21",
    "sourceIds": [
-    "education-acting-minister-20261221"
+    "education-acting-minister-20261221",
+    "education-minister-acting-appointment-source"
    ],
    "verificationSourceIds": [
     "education-minister-dismissal"
@@ -63413,6 +63496,406 @@
    "url": "https://www.ajunews.com/view/20261115213947764",
    "kind": "article",
    "datedOn": "2026-11-15"
+  },
+  {
+   "id": "us-cabinet-state-start-source",
+   "title": "위키백과(영어) · Marco Rubio 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Marco_Rubio",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-treasury-start-source",
+   "title": "위키백과(영어) · Scott Bessent 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Scott_Bessent",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-defense-start-source",
+   "title": "위키백과(영어) · Pete Hegseth 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Pete_Hegseth",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-interior-start-source",
+   "title": "위키백과(영어) · Doug Burgum 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Doug_Burgum",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-agriculture-start-source",
+   "title": "위키백과(영어) · Brooke Rollins 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Brooke_Rollins",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-commerce-start-source",
+   "title": "위키백과(영어) · Howard Lutnick 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Howard_Lutnick",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-health-start-source",
+   "title": "위키백과(영어) · Robert F. Kennedy Jr. 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr.",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-housing-start-source",
+   "title": "위키백과(영어) · Scott Turner (politician) 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Scott_Turner_(politician)",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-transportation-start-source",
+   "title": "위키백과(영어) · Sean Duffy 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Sean_Duffy",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-energy-start-source",
+   "title": "위키백과(영어) · Chris Wright 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Chris_Wright",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-education-start-source",
+   "title": "위키백과(영어) · Linda McMahon 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Linda_McMahon",
+   "kind": "reference"
+  },
+  {
+   "id": "us-cabinet-veterans-start-source",
+   "title": "미국 보훈부 · 더그 콜린스 장관 약력",
+   "url": "https://department.va.gov/staff-biographies/douglas-a-collins/",
+   "kind": "official"
+  },
+  {
+   "id": "us-cabinet-homeland-start-source",
+   "title": "위키백과(영어) · Markwayne Mullin 임기 기록",
+   "url": "https://en.wikipedia.org/wiki/Markwayne_Mullin",
+   "kind": "reference"
+  },
+  {
+   "id": "science-minister-start-source",
+   "title": "지디넷코리아 · \"새 장관님은 ENTJ\"...취임 직후 직원소통 나선 배경훈 장관",
+   "url": "https://zdnet.co.kr/view/?no=20250717115738",
+   "kind": "article",
+   "datedOn": "2025-07-17"
+  },
+  {
+   "id": "justice-minister-start-source",
+   "title": "쿠키뉴스 · 이용철 법무장관, 오늘 취임…“새 형사사법체계 안착 최우선”",
+   "url": "https://www.kukinews.com/article/view/kuk202611300003",
+   "kind": "article",
+   "datedOn": "2026-11-30"
+  },
+  {
+   "id": "defense-minister-start-source",
+   "title": "뉴시스 · '취임' 강신철 국방장관 \"압도적인 능력으로 적 억제\" [뉴시스Pic]",
+   "url": "https://www.newsis.com/view/NISX20260922_0003800620",
+   "kind": "article",
+   "datedOn": "2026-09-22"
+  },
+  {
+   "id": "veterans-minister-start-source",
+   "title": "문화일보 · 권오을 보훈장관 취임…“군 근무경력 법제화할 것”",
+   "url": "https://www.munhwa.com/article/11521613",
+   "kind": "article",
+   "datedOn": "2025-07-25"
+  },
+  {
+   "id": "agriculture-minister-start-source",
+   "title": "OhmyNews · 송미령 장관 취임 일성은 '현장 농정'... \"든든한 농정 전환\"",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002990381",
+   "kind": "article",
+   "datedOn": "2024-01-02"
+  },
+  {
+   "id": "industry-minister-start-source",
+   "title": "데일리한국 · 김정관 산업부 장관 취임…”전환의 시간, 산업의 맥박을 뛰게 하자”",
+   "url": "https://daily.hankooki.com/news/articleView.html?idxno=1246350",
+   "kind": "article",
+   "datedOn": "2025-07-21"
+  },
+  {
+   "id": "health-minister-start-source",
+   "title": "메디파나뉴스 · 정은경 복지부 장관 \"국민과 부처 행복 고민하겠다\"",
+   "url": "https://www.medipana.com/news/articleView.html?idxno=344346",
+   "kind": "article",
+   "datedOn": "2025-07-22"
+  },
+  {
+   "id": "climate-minister-start-source",
+   "title": "기후에너지데이터뱅크 · 김정관·김성환 장관 취임, 공통 키워드 ‘재생에너지 확대·탄소중립 달성’",
+   "url": "https://edata.ekn.kr/article/view/ekn202507220004",
+   "kind": "article",
+   "datedOn": "2025-07-22"
+  },
+  {
+   "id": "labor-minister-start-source",
+   "title": "한국일보 · 김영훈 고용장관, 취임식 대신 건설현장 점검…허술한 안전발판 등 위법사항 적발",
+   "url": "https://www.hankookilbo.com/news/article/A2025072217480005551",
+   "kind": "article",
+   "datedOn": "2025-07-22"
+  },
+  {
+   "id": "gender-minister-start-source",
+   "title": "여성신문 · 원민경 여가부 장관 취임 “성평등 실현이 정부의 핵심 과제… 더 강한 성평등가족부로” [전문]",
+   "url": "https://www.womennews.co.kr/news/articleView.html?idxno=267283",
+   "kind": "article",
+   "datedOn": "2025-09-10"
+  },
+  {
+   "id": "land-minister-start-source",
+   "title": "연합인포맥스 · '닥공' 바통 이어받는 홍지선 국토장관…당면 과제는",
+   "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4436221",
+   "kind": "article",
+   "datedOn": "2026-09-23"
+  },
+  {
+   "id": "oceans-minister-start-source",
+   "title": "부산일보 · “해양수도권 육성으로 5극3특 실현하겠다”... 황종우 신임 해수부 장관 취임",
+   "url": "https://www.busan.com/view/busan/view.php?code=2026032511200876211",
+   "kind": "article",
+   "datedOn": "2026-03-25"
+  },
+  {
+   "id": "finance-vice-minister-1-appointment-source",
+   "title": "뉴스핌 · 李대통령, 재경부 1차관에 권대영, 국토부 2차관에 정의경 임명",
+   "url": "https://www.newspim.com/news/view/20261001000764",
+   "kind": "article",
+   "datedOn": "2026-10-01"
+  },
+  {
+   "id": "finance-vice-minister-2-appointment-source",
+   "title": "중앙일보 · 李대통령, 재경부 2차관 허장·우주항공청장 오태석 발탁",
+   "url": "https://www.joongang.co.kr/article/25402036",
+   "kind": "article",
+   "datedOn": "2026-02-02"
+  },
+  {
+   "id": "science-vice-minister-1-appointment-source",
+   "title": "헬로디디 · 과기정통부 1차관 구혁채·과기혁신본부장 박인규 임명",
+   "url": "https://www.hellodd.com/news/articleView.html?idxno=108514",
+   "kind": "article",
+   "datedOn": "2025-07-13"
+  },
+  {
+   "id": "science-vice-minister-2-start-source",
+   "title": "보안뉴스 · 류제명 신임 과기정통부 2차관 “AI 시대, 견고한 보안으로 꽃피운다”",
+   "url": "https://www.boannews.com/news/articleView.html?idxno=137915",
+   "kind": "article",
+   "datedOn": "2025-06-30"
+  },
+  {
+   "id": "education-vice-minister-start-source",
+   "title": "뉴스1 · 취임사하는 최은옥 교육부 차관",
+   "url": "https://www.news1.kr/photos/7392955",
+   "kind": "article",
+   "datedOn": "2025-07-14"
+  },
+  {
+   "id": "foreign-affairs-vice-minister-1-start-source",
+   "title": "뉴스1 · 취임식 참석하는 박윤주 외교부 1차관",
+   "url": "https://www.news1.kr/photos/7339284",
+   "kind": "article",
+   "datedOn": "2025-06-12"
+  },
+  {
+   "id": "foreign-affairs-vice-minister-2-start-source",
+   "title": "뉴스핌 · 김진아 신임 외교부 2차관 취임식...\"실용 외교는 시대적 요구\"",
+   "url": "https://www.newspim.com/news/view/20250611000924",
+   "kind": "article",
+   "datedOn": "2025-06-11"
+  },
+  {
+   "id": "unification-vice-minister-start-source",
+   "title": "경향신문 · 김남중 신임 통일부 차관, 첫 간부회의···“단절된 남북 연락채널 복원 시급”",
+   "url": "https://www.khan.co.kr/article/202506211812001",
+   "kind": "article",
+   "datedOn": "2025-06-21"
+  },
+  {
+   "id": "justice-vice-minister-start-source",
+   "title": "한국경제 · 서정민 법무차관 취임…\"공소청 업무 적체 매우 심각\"",
+   "url": "https://www.hankyung.com/article/2026120252667",
+   "kind": "article",
+   "datedOn": "2026-12-02"
+  },
+  {
+   "id": "defense-vice-minister-start-source",
+   "title": "뉴스핌 · 이두희 국방차관 취임 \"軍 본연 임무 매진토록 제도적 변화·혁신\"",
+   "url": "https://www.newspim.com/news/view/20250627000492",
+   "kind": "article",
+   "datedOn": "2025-06-27"
+  },
+  {
+   "id": "interior-vice-minister-start-source",
+   "title": "파이낸셜뉴스 · 김민재 신임 행안차관 \"'보여주기'식 아닌, 진짜 필요한 것 찾아야\"",
+   "url": "https://www.fnnews.com/news/202506231108234245",
+   "kind": "article",
+   "datedOn": "2025-06-23"
+  },
+  {
+   "id": "veterans-vice-minister-appointment-source",
+   "title": "퍼블릭타임스 · 李 대통령, 차관급 12명 인선…병무청장 홍소영·보훈처 차관 강윤진 여성 첫 타이틀",
+   "url": "https://www.public25.com/news/articleView.html?idxno=30073",
+   "kind": "article",
+   "datedOn": "2025-07-13"
+  },
+  {
+   "id": "culture-vice-minister-1-appointment-source",
+   "title": "BBS불교방송 · 이, 차관급 10명 임명...문체부 1·2차관에 김영수·김대현",
+   "url": "https://news.bbsi.co.kr/news/articleView.html?idxno=4042952",
+   "kind": "article",
+   "datedOn": "2025-08-13"
+  },
+  {
+   "id": "culture-vice-minister-2-appointment-source",
+   "title": "머니투데이 · 김대현 문체부 제2차관 임명... \"체육·관광 분야 풍부한 경험\"",
+   "url": "https://www.mt.co.kr/sports/2025/08/14/2025081408193012417",
+   "kind": "article",
+   "datedOn": "2025-08-13"
+  },
+  {
+   "id": "agriculture-vice-minister-start-source",
+   "title": "헤럴드경제 미주판 · 김종구 농림축산식품부 차관 취임 “농정 대전환 결실 맺겠다”",
+   "url": "http://www.heraldk.com/article/2025122918271662214",
+   "kind": "article",
+   "datedOn": "2025-12-29"
+  },
+  {
+   "id": "health-vice-minister-1-appointment-source",
+   "title": "경향신문 · 이 대통령, 복지부 1차관 현수엽 대변인·관세청장에 이종욱 차장 임명",
+   "url": "https://www.khan.co.kr/article/202605151417011",
+   "kind": "article",
+   "datedOn": "2026-05-15"
+  },
+  {
+   "id": "health-vice-minister-2-appointment-source",
+   "title": "히트뉴스 · 복지부 2차관에 이형훈 한국공공조직은행장 임명",
+   "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=66092",
+   "kind": "article",
+   "datedOn": "2025-06-29"
+  },
+  {
+   "id": "climate-vice-minister-1-start-source",
+   "title": "환경포커스 · 금한승 환경부 차관 취임… “국민 안전·탄소중립·현장 소통으로 새 길 열겠다”",
+   "url": "https://ecofocus.co.kr/news/article.html?no=71052",
+   "kind": "article",
+   "datedOn": "2025-06-27"
+  },
+  {
+   "id": "climate-vice-minister-2-appointment-source",
+   "title": "전기신문 · (프로필)이호현 산업부 2차관…11차 전기본 수립·체코 원전 수주 등 에너지 정책통",
+   "url": "https://www.electimes.com/news/articleView.html?idxno=357254",
+   "kind": "article",
+   "datedOn": "2025-06-29"
+  },
+  {
+   "id": "labor-vice-minister-appointment-source",
+   "title": "연합뉴스 · 권창준 고용노동부 차관… 고용·노동·기획 행정전문가",
+   "url": "https://www.yna.co.kr/view/AKR20250626146800530",
+   "kind": "article",
+   "datedOn": "2025-06-26"
+  },
+  {
+   "id": "gender-vice-minister-start-source",
+   "title": "농촌여성신문 · 성평등가족부 초대 장관 원민경, 차관 정구창",
+   "url": "https://www.rwn.co.kr/news/articleView.html?idxno=76858",
+   "kind": "article",
+   "datedOn": "2025-09-09"
+  },
+  {
+   "id": "land-vice-minister-1-start-source",
+   "title": "Chosunbiz · 김이탁 국토부 1차관 취임… “공급대책 후속조치에 역량 총동원”",
+   "url": "https://biz.chosun.com/real_estate/real_estate_general/2025/12/02/IWSLCGXLXRA7LMCJ2N37RN6AUA/",
+   "kind": "article",
+   "datedOn": "2025-12-02"
+  },
+  {
+   "id": "land-vice-minister-2-start-source",
+   "title": "노컷뉴스 · 정의경 국토부 2차관 취임 \"국민 체감 교통 성과 낼 것\"",
+   "url": "https://www.nocutnews.co.kr/news/6586443",
+   "kind": "article",
+   "datedOn": "2026-10-02"
+  },
+  {
+   "id": "oceans-vice-minister-start-source",
+   "title": "부산경제 · 남재헌 해수부 차관 취임… “북극항로·해양수도권·AI 혁신으로 해양강국 실현”",
+   "url": "https://www.bseconomy.com/m/view.php?idx=55100&mcode=msub1&page=4",
+   "kind": "article",
+   "datedOn": "2026-06-22"
+  },
+  {
+   "id": "smes-vice-minister-1-start-source",
+   "title": "중소기업투데이 · 노용석 신임 중기 차관 취임...“말 통하는 중기부 만들겠다”",
+   "url": "http://www.sbiztoday.kr/news/articleView.html?idxno=24387",
+   "kind": "article",
+   "datedOn": "2025-07-14"
+  },
+  {
+   "id": "smes-vice-minister-2-appointment-source",
+   "title": "머니투데이 · 중기부 2차관에 이병권 민주당 정책위 전문위원 임명",
+   "url": "https://www.mt.co.kr/economy/2025/11/14/2025111419321124157",
+   "kind": "article",
+   "datedOn": "2025-11-14"
+  },
+  {
+   "id": "budget-vice-minister-appointment-source",
+   "title": "제주일보 · 李대통령, 기획예산처 차관에 제주 출신 조용범 임명",
+   "url": "https://www.jejunews.com/news/articleView.html?idxno=2226766",
+   "kind": "article",
+   "datedOn": "2026-07-20"
+  },
+  {
+   "id": "nis-1-appointment-source",
+   "title": "뉴스핌 · [프로필] 국정원 1차장 이동수·2차장 김호홍·기조실장 김희수",
+   "url": "https://www.newspim.com/news/view/20250629000177",
+   "kind": "article",
+   "datedOn": "2025-06-29"
+  },
+  {
+   "id": "nis-3-appointment-source",
+   "title": "한국경제 · 李대통령, 국가정보원 3차장에 김창섭 임명",
+   "url": "https://www.hankyung.com/article/2025081389877",
+   "kind": "article",
+   "datedOn": "2025-08-13"
+  },
+  {
+   "id": "prosecutor-general-acting-start-source",
+   "title": "법치뉴스 · ‘대북송금 수사 사과’ 이정현 대검 차장 임명…공소청 출범 지휘",
+   "url": "http://www.bubb.co.kr/news/articleView.html?idxno=5636",
+   "kind": "article",
+   "datedOn": "2026-09-23"
+  },
+  {
+   "id": "regional-prosecution-pyeongtaek-chief-start-source",
+   "title": "법치뉴스 · 공소청 간부 첫 인사(10월 2일 자)",
+   "url": "http://www.bubb.co.kr/news/articleView.html?idxno=5673",
+   "kind": "article",
+   "datedOn": "2026-10-02"
+  },
+  {
+   "id": "regional-prosecution-yeongdong-chief-start-source",
+   "title": "법률신문 · 고검검사 인사이동",
+   "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=215460",
+   "kind": "article",
+   "datedOn": "2026-02-04"
+  },
+  {
+   "id": "regional-prosecution-yeongdong-chief-start-source-2",
+   "title": "법률신문 · 검찰 중간간부 인사(2월 4일 자 시행)",
+   "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=215463",
+   "kind": "article",
+   "datedOn": "2026-02-04"
+  },
+  {
+   "id": "education-minister-acting-appointment-source",
+   "title": "ISSUE ON (이슈온) · 최교진 교육장관, '수능 AI 대혼란' 책임지고 사퇴… 李대통령, 1시간 만에 전격 수락",
+   "url": "https://www.issueon.co.kr/news/articleView.html?idxno=14451",
+   "kind": "article",
+   "datedOn": "2026-11-22"
   }
  ]
 }

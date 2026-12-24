@@ -335,7 +335,7 @@ test('full Assembly roster reconstructs back to 2024-05-30', async () => {
   assert.equal(atlas.search({ q: '김종민', date: '2024-08-31' }).data[0].membership.party, '새로운미래');
 });
 
-test('US cabinet latest lookup uses its own verification date', () => {
+test('US cabinet lookup starts on the recorded swearing-in date', () => {
   const latest = api.search({ q: '장관', limit: 100 }).data;
   const cabinet = latest.flatMap(person => person.roles
     .filter(role => role.id?.startsWith('us-cabinet-'))
@@ -343,8 +343,9 @@ test('US cabinet latest lookup uses its own verification date', () => {
   assert.equal(new Set(cabinet.map(({ role }) => role.id)).size, 15);
   assert.ok(cabinet.every(({ role, photo }) => role.date === '2026-12-13'
     && role.sources.length > 0 && photo?.originalUrl));
-  assert.equal(api.search({ q: '미국 국무부 장관', date: '2026-12-12' }).meta.total, 0);
+  assert.equal(api.search({ q: '미국 국무부 장관', date: '2025-01-20' }).meta.total, 0);
+  assert.equal(api.search({ q: '미국 국무부 장관', date: '2025-01-21' }).meta.total, 1);
   const record = createEditingRecord(api, { id: 'marco-rubio', officeId: 'us-cabinet-state' });
-  assert.equal(record.reference.term.firstVerifiedOn, '2026-12-13');
-  assert.equal(record.reference.term.startsOn, null);
+  assert.equal(record.reference.term.startsOn, '2025-01-21');
+  assert.equal(record.reference.term.firstVerifiedOn, undefined);
 });
