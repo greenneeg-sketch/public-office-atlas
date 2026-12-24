@@ -31,3 +31,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/official-pages" official-pages '[명단 차이] 기관 공식 페이지 대조' '기관 공식 페이지와 현직자 차이'
+
+  # 통일부 권력기구도. 한쪽 사이트가 막혀도 다른 대조는 돌도록 작업을 나눈다.
+  north-korea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Compare the North Korean power chart with the catalog
+        run: |
+          node scripts/check-north-korea-chart.js --report "$RUNNER_TEMP/north-korea-chart"
+          cat "$RUNNER_TEMP/north-korea-chart/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/north-korea-chart" north-korea-chart '[명단 차이] 북한 권력기구도 대조' '통일부 북한 권력기구도와 현직자 차이'
