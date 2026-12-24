@@ -252,12 +252,17 @@ export function detectVacancies(articles, targets, review) {
   return found;
 }
 
+// "강금실 국정원장에 홍익표 통일장관 임명안 재가"의 국정원장은 이미 현직자의 자리다. 뒤에 나온 이름을 그 자리의 후임으로 읽지 않게 직책을 지운다.
+const withoutHolder = (title, { holderName, keywords }) => !holderName ? title : keywords.reduce((text, keyword) =>
+  text.replace(new RegExp(`(?<![가-힣])${holderName}\\s*${keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*')}(?:에|으로|로)?(?![가-힣])`, 'g'), `${holderName},`), title);
+
 // 후임 확정 판정. 장관급은 지명 기사도 '임명'이라고 쓰는 일이 있어 재가·취임이 적힌 제목만 쓴다.
 export function detectSuccessors(articles, targets, review) {
   const found = [];
   for (const [target, related] of articlesByOffice(articles, targets)) {
-    const byName = namesFor(target, related, title => {
-      if (undecided(title) || (target.needsApproval && !settled(title))) return null;
+    const byName = namesFor(target, related, full => {
+      if (undecided(full) || (target.needsApproval && !settled(full))) return null;
+      const title = withoutHolder(full, target);
       const name = appointeeIn(title, target.keywords)
         ?? (['general', 'court-chief'].includes(target.kind) && !target.needsApproval && !NOT_LISTED.test(target.title) ? listedIn(title, target.keywords) : null);
       return name === target.holderName ? null : name;
