@@ -7527,7 +7527,7 @@
    "organizationId": "workers-party",
    "title": "총비서",
    "parentId": "nk-party-central-committee",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7538,7 +7538,7 @@
    "organizationId": "workers-party",
    "title": "당중앙군사위원회 위원장",
    "parentId": "nk-party-central-military",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7549,7 +7549,7 @@
    "organizationId": "workers-party",
    "title": "정치국 상무위원",
    "parentId": "nk-party-political-bureau",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7560,7 +7560,7 @@
    "organizationId": "workers-party",
    "title": "당 조직지도부장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "jo-yong-won-nkinfo"
    ]
@@ -7570,7 +7570,7 @@
    "organizationId": "workers-party",
    "title": "당중앙군사위원회 부위원장",
    "parentId": "nk-party-central-military",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7581,7 +7581,7 @@
    "organizationId": "state-affairs-commission",
    "title": "국무위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-state-org-2026"
@@ -7592,7 +7592,7 @@
    "organizationId": "workers-party",
    "title": "정치국 위원",
    "parentId": "nk-party-political-bureau",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7603,7 +7603,7 @@
    "organizationId": "workers-party",
    "title": "정치국 후보위원",
    "parentId": "nk-party-political-bureau",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7614,7 +7614,7 @@
    "organizationId": "workers-party",
    "title": "당중앙위원회",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7625,7 +7625,7 @@
    "organizationId": "workers-party",
    "title": "정치국",
    "parentId": "nk-party-central-committee",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7636,7 +7636,7 @@
    "organizationId": "workers-party",
    "title": "당중앙군사위원회",
    "parentId": "nk-party-central-committee",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-02-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
@@ -7647,7 +7647,7 @@
    "organizationId": "state-affairs-commission",
    "title": "제1부위원장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7658,7 +7658,7 @@
    "organizationId": "state-affairs-commission",
    "title": "부위원장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7669,7 +7669,7 @@
    "organizationId": "state-affairs-commission",
    "title": "위원",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7680,7 +7680,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "최고인민회의 상임위원회",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7691,7 +7691,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "부의장",
    "parentId": "nk-spa-standing-committee",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7702,7 +7702,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "상임위원회 서기장",
    "parentId": "nk-spa-standing-committee",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7713,7 +7713,7 @@
    "organizationId": "cabinet-nk",
    "title": "내각 총리",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7724,7 +7724,7 @@
    "organizationId": "cabinet-nk",
    "title": "제1부총리",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7735,7 +7735,7 @@
    "organizationId": "cabinet-nk",
    "title": "부총리",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7746,7 +7746,7 @@
    "organizationId": "cabinet-nk",
    "title": "외무상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7757,7 +7757,7 @@
    "organizationId": "cabinet-nk",
    "title": "사회안전상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7768,7 +7768,7 @@
    "organizationId": "cabinet-nk",
    "title": "내각사무국장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7779,7 +7779,7 @@
    "organizationId": "cabinet-nk",
    "title": "금속공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7790,7 +7790,7 @@
    "organizationId": "cabinet-nk",
    "title": "화학공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7801,7 +7801,7 @@
    "organizationId": "cabinet-nk",
    "title": "전력공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7812,7 +7812,7 @@
    "organizationId": "cabinet-nk",
    "title": "석탄공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7823,7 +7823,7 @@
    "organizationId": "cabinet-nk",
    "title": "철도상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7834,7 +7834,7 @@
    "organizationId": "cabinet-nk",
    "title": "육해운상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7845,7 +7845,7 @@
    "organizationId": "cabinet-nk",
    "title": "채취공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7856,7 +7856,7 @@
    "organizationId": "cabinet-nk",
    "title": "자원개발상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7867,7 +7867,7 @@
    "organizationId": "cabinet-nk",
    "title": "임업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7878,7 +7878,7 @@
    "organizationId": "cabinet-nk",
    "title": "기계공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7889,7 +7889,7 @@
    "organizationId": "cabinet-nk",
    "title": "원자력공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7900,7 +7900,7 @@
    "organizationId": "cabinet-nk",
    "title": "제2경제위원장 겸 선박공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7911,7 +7911,7 @@
    "organizationId": "cabinet-nk",
    "title": "정보산업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7922,7 +7922,7 @@
    "organizationId": "cabinet-nk",
    "title": "건설건재공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7933,7 +7933,7 @@
    "organizationId": "cabinet-nk",
    "title": "국가건설감독상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7944,7 +7944,7 @@
    "organizationId": "cabinet-nk",
    "title": "경공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7955,7 +7955,7 @@
    "organizationId": "cabinet-nk",
    "title": "지방공업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7966,7 +7966,7 @@
    "organizationId": "cabinet-nk",
    "title": "수산상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7977,7 +7977,7 @@
    "organizationId": "cabinet-nk",
    "title": "재정상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7988,7 +7988,7 @@
    "organizationId": "cabinet-nk",
    "title": "노동상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -7999,7 +7999,7 @@
    "organizationId": "cabinet-nk",
    "title": "대외경제상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8010,7 +8010,7 @@
    "organizationId": "cabinet-nk",
    "title": "국가과학기술위원장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8021,7 +8021,7 @@
    "organizationId": "cabinet-nk",
    "title": "국가과학원장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8032,7 +8032,7 @@
    "organizationId": "cabinet-nk",
    "title": "국토환경보호상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8043,7 +8043,7 @@
    "organizationId": "cabinet-nk",
    "title": "도시경영상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8054,7 +8054,7 @@
    "organizationId": "cabinet-nk",
    "title": "재해방지상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8065,7 +8065,7 @@
    "organizationId": "cabinet-nk",
    "title": "양곡관리상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8076,7 +8076,7 @@
    "organizationId": "cabinet-nk",
    "title": "상업상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8087,7 +8087,7 @@
    "organizationId": "cabinet-nk",
    "title": "교육상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8098,7 +8098,7 @@
    "organizationId": "cabinet-nk",
    "title": "보건상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8109,7 +8109,7 @@
    "organizationId": "cabinet-nk",
    "title": "문화상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8120,7 +8120,7 @@
    "organizationId": "cabinet-nk",
    "title": "체육상",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8131,7 +8131,7 @@
    "organizationId": "cabinet-nk",
    "title": "중앙은행 총재",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8142,7 +8142,7 @@
    "organizationId": "cabinet-nk",
    "title": "중앙통계국장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8153,7 +8153,7 @@
    "organizationId": "judicial-organs-nk",
    "title": "최고재판소 소장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8164,7 +8164,7 @@
    "organizationId": "judicial-organs-nk",
    "title": "최고검찰소 소장",
    "parentId": null,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
@@ -8175,12 +8175,11 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "위원장 (최고인민회의 의장 겸임)",
    "parentId": "nk-spa-standing-committee",
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-24",
    "structureFrom": "2026-03-22",
    "structureSourceIds": [
     "north-korea-government-chart-2026"
-   ],
-   "vacant": true
+   ]
   },
   {
    "id": "national-security-director",
@@ -8825,7 +8824,7 @@
    "organizationId": "workers-party",
    "title": "당 비서국 비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8835,7 +8834,7 @@
    "organizationId": "workers-party",
    "title": "당 선전선동부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8845,7 +8844,7 @@
    "organizationId": "workers-party",
    "title": "당 군정지도부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8855,7 +8854,7 @@
    "organizationId": "workers-party",
    "title": "당 국제부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8865,7 +8864,7 @@
    "organizationId": "workers-party",
    "title": "당 간부부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8875,7 +8874,7 @@
    "organizationId": "workers-party",
    "title": "당 규율조사부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8885,7 +8884,7 @@
    "organizationId": "workers-party",
    "title": "당 근로단체부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8895,7 +8894,7 @@
    "organizationId": "workers-party",
    "title": "당 군수공업부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8905,7 +8904,7 @@
    "organizationId": "workers-party",
    "title": "당 경제부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8915,7 +8914,7 @@
    "organizationId": "workers-party",
    "title": "당 건설부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8925,7 +8924,7 @@
    "organizationId": "workers-party",
    "title": "당 과학교육부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8935,7 +8934,7 @@
    "organizationId": "workers-party",
    "title": "당 총무부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8945,7 +8944,7 @@
    "organizationId": "workers-party",
    "title": "당 법무부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8955,7 +8954,7 @@
    "organizationId": "workers-party",
    "title": "당 경공업부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8965,7 +8964,7 @@
    "organizationId": "workers-party",
    "title": "당 농업부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8975,7 +8974,7 @@
    "organizationId": "workers-party",
    "title": "당 민방위부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8985,7 +8984,7 @@
    "organizationId": "workers-party",
    "title": "당 재정경리부장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -8995,7 +8994,7 @@
    "organizationId": "workers-party",
    "title": "당중앙군사위원회 위원",
    "parentId": "nk-party-central-military",
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9005,7 +9004,7 @@
    "organizationId": "workers-party",
    "title": "당중앙검사위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9015,7 +9014,7 @@
    "organizationId": "workers-party",
    "title": "당중앙검사위원회 부위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9025,7 +9024,7 @@
    "organizationId": "workers-party",
    "title": "당중앙검사위원회 위원",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9035,7 +9034,7 @@
    "organizationId": "workers-party",
    "title": "평양시 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9045,7 +9044,7 @@
    "organizationId": "workers-party",
    "title": "남포시 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9055,7 +9054,7 @@
    "organizationId": "workers-party",
    "title": "개성시 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9065,7 +9064,7 @@
    "organizationId": "workers-party",
    "title": "나선시 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9075,7 +9074,7 @@
    "organizationId": "workers-party",
    "title": "평안남도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9085,7 +9084,7 @@
    "organizationId": "workers-party",
    "title": "평안북도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9095,7 +9094,7 @@
    "organizationId": "workers-party",
    "title": "황해남도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9105,7 +9104,7 @@
    "organizationId": "workers-party",
    "title": "황해북도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9115,7 +9114,7 @@
    "organizationId": "workers-party",
    "title": "함경남도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9125,7 +9124,7 @@
    "organizationId": "workers-party",
    "title": "함경북도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9135,7 +9134,7 @@
    "organizationId": "workers-party",
    "title": "자강도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9145,7 +9144,7 @@
    "organizationId": "workers-party",
    "title": "강원도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9155,7 +9154,7 @@
    "organizationId": "workers-party",
    "title": "양강도 당위원회 책임비서",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9165,7 +9164,7 @@
    "organizationId": "state-affairs-commission",
    "title": "국방상",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9175,7 +9174,7 @@
    "organizationId": "state-affairs-commission",
    "title": "국가정보국장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9185,7 +9184,7 @@
    "organizationId": "state-affairs-commission",
    "title": "국가체육지도위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9195,7 +9194,7 @@
    "organizationId": "state-affairs-commission",
    "title": "국가체육지도위원회 부위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9205,7 +9204,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "최고인민회의 상임위원회 위원",
    "parentId": "nk-spa-standing-committee",
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9215,7 +9214,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "예산위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9225,7 +9224,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "예산위원회 부위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9235,7 +9234,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "예산위원회 위원",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9245,7 +9244,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "법제위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9255,7 +9254,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "법제위원회 부위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9265,7 +9264,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "법제위원회 위원",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9275,7 +9274,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "외교위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9285,7 +9284,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "외교위원회 부위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9295,7 +9294,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "외교위원회 위원",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9305,7 +9304,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "평양시 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9315,7 +9314,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "남포시 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9325,7 +9324,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "개성시 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9335,7 +9334,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "나선시 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9345,7 +9344,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "평안남도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9355,7 +9354,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "평안북도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9365,7 +9364,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "황해남도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9375,7 +9374,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "황해북도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9385,7 +9384,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "함경남도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9395,7 +9394,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "함경북도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9405,7 +9404,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "자강도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9415,7 +9414,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "강원도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9425,7 +9424,7 @@
    "organizationId": "supreme-peoples-assembly",
    "title": "양강도 인민위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9435,7 +9434,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "사회주의애국청년동맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9445,7 +9444,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선직업총동맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9455,7 +9454,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선농업근로자동맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9465,7 +9464,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선사회주의여성동맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9475,7 +9474,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선사회민주당 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9485,7 +9484,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선천도교청우당 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9495,7 +9494,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "세계인민들과의 연대성조선위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9505,7 +9504,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선일본군위안부 및 강제연행피해자 보상대책위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9515,7 +9514,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선 외무성 민족환경조정위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9525,7 +9524,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "세계지적재산권기구 민족조정위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9535,7 +9534,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선적십자회 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9545,7 +9544,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선기자동맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9555,7 +9554,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선자연보호연맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9565,7 +9564,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선민주법률가협회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9575,7 +9574,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선중앙변호사협회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9585,7 +9584,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선학생위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9595,7 +9594,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선카톨릭협회 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9605,7 +9604,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선그리스도교연맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9615,7 +9614,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선불교도연맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9625,7 +9624,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선천도교회 중앙지도위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9635,7 +9634,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선종교인협의회 회장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9645,7 +9644,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선정교위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9655,7 +9654,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선문학예술총동맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9665,7 +9664,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선과학기술총연맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9675,7 +9674,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선건축가동맹 중앙위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9685,7 +9684,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선역사학학회 회장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9695,7 +9694,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선김일성화 김정일화위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9705,7 +9704,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선올림픽위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9715,7 +9714,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선태권도위원회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -9725,7 +9724,7 @@
    "organizationId": "nk-mass-organizations",
    "title": "조선축구협회 위원장",
    "parentId": null,
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-24",
    "structureSourceIds": [
     "north-korea-org-chart-2026"
    ]
@@ -25288,7 +25287,8 @@
      },
      {
       "title": "조선로동당 정치국 상무위원",
-      "from": "2026"
+      "from": "2026",
+      "to": "2026"
      }
     ],
     "source": "wikipedia-ko"
@@ -25321,11 +25321,13 @@
      },
      {
       "title": "조선로동당 중앙군사위원회 부위원장",
-      "from": "2026"
+      "from": "2026",
+      "to": "2026"
      },
      {
       "title": "조선로동당 군정지도부장",
-      "from": "2026"
+      "from": "2026",
+      "to": "2026"
      }
     ],
     "source": "wikipedia-ko"
@@ -25750,7 +25752,13 @@
    "name": "박광웅",
    "relatedSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049857.png",
+    "sourceId": "kp-person-21-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-22",
@@ -25860,7 +25868,8 @@
      },
      {
       "title": "인민군 총참모장",
-      "from": "2023"
+      "from": "2023",
+      "to": "2026"
      }
     ],
     "source": "wikipedia-ko"
@@ -25920,7 +25929,13 @@
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
     "kp-person-30-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000023729.jpg",
+    "sourceId": "kp-person-30-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-kim-jong-gwan",
@@ -26078,7 +26093,13 @@
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
     "kp-person-extra-7-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049869.jpg",
+    "sourceId": "kp-person-extra-7-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-8",
@@ -26099,7 +26120,13 @@
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
     "kp-person-extra-9-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000020357.png",
+    "sourceId": "kp-person-extra-9-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-10",
@@ -26287,7 +26314,13 @@
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
     "kp-person-extra-22-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049983.png",
+    "sourceId": "kp-person-extra-22-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-23",
@@ -26426,7 +26459,13 @@
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
     "kp-person-extra-32-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000037413.jpg",
+    "sourceId": "kp-person-extra-32-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-33",
@@ -26434,7 +26473,13 @@
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
     "kp-person-extra-33-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000025058.png",
+    "sourceId": "kp-person-extra-33-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-34",
@@ -26455,7 +26500,13 @@
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
     "kp-person-extra-35-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000007769.png",
+    "sourceId": "kp-person-extra-35-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-extra-36",
@@ -28829,70 +28880,130 @@
    "name": "최춘길",
    "relatedSourceIds": [
     "kp-person-x1001-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049952.png",
+    "sourceId": "kp-person-x1001-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1002",
    "name": "김성철",
    "relatedSourceIds": [
     "kp-person-x1002-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000006968.png",
+    "sourceId": "kp-person-x1002-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1003",
    "name": "김정식",
    "relatedSourceIds": [
     "kp-person-x1003-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000181.png",
+    "sourceId": "kp-person-x1003-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1004",
    "name": "리창호",
    "relatedSourceIds": [
     "kp-person-x1004-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000002307.jpg",
+    "sourceId": "kp-person-x1004-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1005",
    "name": "김철삼",
    "relatedSourceIds": [
     "kp-person-x1005-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000012332.png",
+    "sourceId": "kp-person-x1005-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1006",
    "name": "최준호",
    "relatedSourceIds": [
     "kp-person-x1006-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049908.png",
+    "sourceId": "kp-person-x1006-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1007",
    "name": "박광식",
    "relatedSourceIds": [
     "kp-person-x1007-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000007138.jpg",
+    "sourceId": "kp-person-x1007-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1008",
    "name": "전태수",
    "relatedSourceIds": [
     "kp-person-x1008-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049862.jpg",
+    "sourceId": "kp-person-x1008-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1009",
    "name": "정인철",
    "relatedSourceIds": [
     "kp-person-x1009-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000003367.png",
+    "sourceId": "kp-person-x1009-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1010",
    "name": "리성철",
    "relatedSourceIds": [
     "kp-person-x1010-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049954.jpg",
+    "sourceId": "kp-person-x1010-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1011",
@@ -28912,96 +29023,180 @@
   {
    "id": "kp-person-x1014",
    "name": "강명철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000043498.jpg",
+    "sourceId": "kp-person-x1014-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1015",
    "name": "오동일",
    "relatedSourceIds": [
     "kp-person-x1015-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049858.jpg",
+    "sourceId": "kp-person-x1015-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1016",
    "name": "김수길",
    "relatedSourceIds": [
     "kp-person-x1016-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000127.JPG",
+    "sourceId": "kp-person-x1016-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1017",
    "name": "서창렬",
    "relatedSourceIds": [
     "kp-person-x1017-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049975.png",
+    "sourceId": "kp-person-x1017-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1018",
    "name": "박성철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049927.png",
+    "sourceId": "kp-person-x1018-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1019",
    "name": "신영철",
    "relatedSourceIds": [
     "kp-person-x1019-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000003472.jpg",
+    "sourceId": "kp-person-x1019-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1020",
    "name": "리경철",
    "relatedSourceIds": [
     "kp-person-x1020-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000013353.png",
+    "sourceId": "kp-person-x1020-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1021",
    "name": "양명철",
    "relatedSourceIds": [
     "kp-person-x1021-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049965.png",
+    "sourceId": "kp-person-x1021-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1022",
    "name": "길봉찬",
    "relatedSourceIds": [
     "kp-person-x1022-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049976.png",
+    "sourceId": "kp-person-x1022-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1023",
    "name": "박창호",
    "relatedSourceIds": [
     "kp-person-x1023-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000019079.jpg",
+    "sourceId": "kp-person-x1023-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1024",
    "name": "리정남",
    "relatedSourceIds": [
     "kp-person-x1024-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000039800.jpg",
+    "sourceId": "kp-person-x1024-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1025",
    "name": "김두일",
    "relatedSourceIds": [
     "kp-person-x1025-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049820.jpg",
+    "sourceId": "kp-person-x1025-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1026",
    "name": "백성국",
    "relatedSourceIds": [
     "kp-person-x1026-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000022598.png",
+    "sourceId": "kp-person-x1026-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1027",
    "name": "김룡일",
    "relatedSourceIds": [
     "kp-person-x1027-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049977.png",
+    "sourceId": "kp-person-x1027-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1028",
@@ -29013,7 +29208,13 @@
    "name": "리영식",
    "relatedSourceIds": [
     "kp-person-x1029-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049915.png",
+    "sourceId": "kp-person-x1029-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1030",
@@ -29025,84 +29226,156 @@
    "name": "문철",
    "relatedSourceIds": [
     "kp-person-x1031-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000022432.jpg",
+    "sourceId": "kp-person-x1031-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1032",
    "name": "리원종",
    "relatedSourceIds": [
     "kp-person-x1032-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049956.png",
+    "sourceId": "kp-person-x1032-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1033",
    "name": "한종혁",
    "relatedSourceIds": [
     "kp-person-x1033-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049878.jpg",
+    "sourceId": "kp-person-x1033-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1034",
    "name": "전향순",
    "relatedSourceIds": [
     "kp-person-x1034-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049945.png",
+    "sourceId": "kp-person-x1034-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1035",
    "name": "리명철",
    "relatedSourceIds": [
     "kp-person-x1035-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000997.jpg",
+    "sourceId": "kp-person-x1035-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1036",
    "name": "리혁철",
    "relatedSourceIds": [
     "kp-person-x1036-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049896.jpg",
+    "sourceId": "kp-person-x1036-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1037",
    "name": "강지영",
    "relatedSourceIds": [
     "kp-person-x1037-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000003736.jpg",
+    "sourceId": "kp-person-x1037-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1038",
    "name": "최영만",
    "relatedSourceIds": [
     "kp-person-x1038-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049925.jpg",
+    "sourceId": "kp-person-x1038-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1039",
    "name": "리건성",
    "relatedSourceIds": [
     "kp-person-x1039-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049988.png",
+    "sourceId": "kp-person-x1039-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1040",
    "name": "박지민",
    "relatedSourceIds": [
     "kp-person-x1040-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000012447.jpg",
+    "sourceId": "kp-person-x1040-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1041",
    "name": "최희태",
    "relatedSourceIds": [
     "kp-person-x1041-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000024359.jpg",
+    "sourceId": "kp-person-x1041-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1042",
    "name": "김승찬",
    "relatedSourceIds": [
     "kp-person-x1042-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000013469.jpg",
+    "sourceId": "kp-person-x1042-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1043",
@@ -29114,70 +29387,130 @@
    "name": "리경훈",
    "relatedSourceIds": [
     "kp-person-x1044-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000031798.png",
+    "sourceId": "kp-person-x1044-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1045",
    "name": "김선경",
    "relatedSourceIds": [
     "kp-person-x1045-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000038653.png",
+    "sourceId": "kp-person-x1045-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1046",
    "name": "김성일",
    "relatedSourceIds": [
     "kp-person-x1046-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000121.jpg",
+    "sourceId": "kp-person-x1046-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1047",
    "name": "김성호",
    "relatedSourceIds": [
     "kp-person-x1047-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000004254.png",
+    "sourceId": "kp-person-x1047-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1048",
    "name": "리해임",
    "relatedSourceIds": [
     "kp-person-x1048-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000009015.png",
+    "sourceId": "kp-person-x1048-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1049",
    "name": "송승철",
    "relatedSourceIds": [
     "kp-person-x1049-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049865.jpg",
+    "sourceId": "kp-person-x1049-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1050",
    "name": "최경남",
    "relatedSourceIds": [
     "kp-person-x1050-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000009594.JPG",
+    "sourceId": "kp-person-x1050-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1051",
    "name": "신창일",
    "relatedSourceIds": [
     "kp-person-x1051-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049866.jpg",
+    "sourceId": "kp-person-x1051-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1052",
    "name": "리성범",
    "relatedSourceIds": [
     "kp-person-x1052-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000018136.jpg",
+    "sourceId": "kp-person-x1052-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1053",
    "name": "안명준",
    "relatedSourceIds": [
     "kp-person-x1053-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049989.png",
+    "sourceId": "kp-person-x1053-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1054",
@@ -29189,26 +29522,50 @@
    "name": "박현철",
    "relatedSourceIds": [
     "kp-person-x1055-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049947.png",
+    "sourceId": "kp-person-x1055-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1056",
    "name": "박명호",
    "relatedSourceIds": [
     "kp-person-x1056-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000042576.jpg",
+    "sourceId": "kp-person-x1056-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1057",
    "name": "신창길",
    "relatedSourceIds": [
     "kp-person-x1057-portrait-reference"
-   ]
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049934.png",
+    "sourceId": "kp-person-x1057-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1058",
    "name": "황만복",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049889.png",
+    "sourceId": "kp-person-x1058-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1059",
@@ -29218,12 +29575,24 @@
   {
    "id": "kp-person-x1060",
    "name": "백은철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049993.png",
+    "sourceId": "kp-person-x1060-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1061",
    "name": "서호원",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049884.jpg",
+    "sourceId": "kp-person-x1061-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1062",
@@ -29233,7 +29602,13 @@
   {
    "id": "kp-person-x1063",
    "name": "박명국",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000281.jpg",
+    "sourceId": "kp-person-x1063-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1064",
@@ -29243,7 +29618,13 @@
   {
    "id": "kp-person-x1065",
    "name": "김성준",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000010647.jpg",
+    "sourceId": "kp-person-x1065-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1066",
@@ -29258,7 +29639,13 @@
   {
    "id": "kp-person-x1068",
    "name": "엄정철",
-   "relatedSourceIds": []
+   "relatedSourceIds": [],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000009869.jpg",
+    "sourceId": "kp-person-x1068-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   },
   {
    "id": "kp-person-x1069",
@@ -42973,6 +43360,202 @@
      42
     ]
    }
+  },
+  {
+   "id": "kp-person-x1075",
+   "name": "박성철",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000012641.png",
+    "sourceId": "kp-person-x1075-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1076",
+   "name": "강명철",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049929.png",
+    "sourceId": "kp-person-x1076-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1077",
+   "name": "최창학",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049972.png",
+    "sourceId": "kp-person-x1077-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1078",
+   "name": "민승철",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000028932.png",
+    "sourceId": "kp-person-x1078-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1079",
+   "name": "림광일",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000023769.png",
+    "sourceId": "kp-person-x1079-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1080",
+   "name": "엄주호",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049992.png",
+    "sourceId": "kp-person-x1080-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1081",
+   "name": "강호국",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000050001.png",
+    "sourceId": "kp-person-x1081-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1082",
+   "name": "리일배",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000043480.png",
+    "sourceId": "kp-person-x1082-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1083",
+   "name": "천태길",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000010510.png",
+    "sourceId": "kp-person-x1083-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1084",
+   "name": "박충성",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ]
+  },
+  {
+   "id": "kp-person-x1085",
+   "name": "최성수",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ]
+  },
+  {
+   "id": "kp-person-x1086",
+   "name": "리두일",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000029453.png",
+    "sourceId": "kp-person-x1086-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1087",
+   "name": "박영조",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000050004.png",
+    "sourceId": "kp-person-x1087-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1088",
+   "name": "조영철",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000025305.png",
+    "sourceId": "kp-person-x1088-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
+  },
+  {
+   "id": "kp-person-x1089",
+   "name": "안성권",
+   "relatedSourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "photo": {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000022838.png",
+    "sourceId": "kp-person-x1089-photo",
+    "credit": "북한정보포털(통일부)",
+    "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   }
   }
  ],
  "terms": [
@@ -46227,7 +46810,7 @@
    "personId": "kp-person",
    "startsOn": "2026-02-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46240,7 +46823,7 @@
    "personId": "kp-person",
    "startsOn": "2026-02-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46253,7 +46836,7 @@
    "personId": "kp-person",
    "startsOn": "2026-02-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46266,7 +46849,7 @@
    "personId": "kp-person-2",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46279,7 +46862,7 @@
    "personId": "kp-person-3",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46291,34 +46874,36 @@
    "officeId": "nk-party-politburo-standing",
    "personId": "kp-person-4",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-central-military-deputy",
    "personId": "kp-person-5",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-central-military-deputy",
    "personId": "kp-person-6",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46331,7 +46916,7 @@
    "personId": "kp-person",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-state-org-2026"
    ],
@@ -46344,7 +46929,7 @@
    "personId": "kp-person-5",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46357,7 +46942,7 @@
    "personId": "kp-person-7",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46370,7 +46955,7 @@
    "personId": "kp-person-8",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46382,34 +46967,36 @@
    "officeId": "nk-party-politburo-member",
    "personId": "kp-person-9",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-politburo-member",
    "personId": "kp-person-10",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-politburo-member",
    "personId": "kp-person-11",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46422,7 +47009,7 @@
    "personId": "kp-person-12",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46435,7 +47022,7 @@
    "personId": "kp-kim-jong-gwan",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46448,7 +47035,7 @@
    "personId": "kp-person-13",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46461,7 +47048,7 @@
    "personId": "kp-person-14",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46474,7 +47061,7 @@
    "personId": "kp-person-15",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46487,7 +47074,7 @@
    "personId": "kp-person-16",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46499,60 +47086,64 @@
    "officeId": "nk-party-politburo-member",
    "personId": "kp-person-17",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-politburo-member",
    "personId": "kp-person-18",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-politburo-member",
    "personId": "kp-person-6",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-politburo-member",
    "personId": "kp-person-19",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-politburo-candidate",
    "personId": "kp-person-20",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46565,7 +47156,7 @@
    "personId": "kp-person-21",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46578,7 +47169,7 @@
    "personId": "kp-person-22",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46591,7 +47182,7 @@
    "personId": "kp-person-23",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46604,7 +47195,7 @@
    "personId": "kp-person-24",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46617,7 +47208,7 @@
    "personId": "kp-person-25",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46629,21 +47220,22 @@
    "officeId": "nk-party-politburo-candidate",
    "personId": "kp-person-26",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-politburo-candidate",
    "personId": "kp-person-27",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46656,7 +47248,7 @@
    "personId": "kp-person-28",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46669,7 +47261,7 @@
    "personId": "kp-person-29",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -46681,21 +47273,22 @@
    "officeId": "nk-party-politburo-candidate",
    "personId": "kp-person-30",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-sac-first-vice-chair",
    "personId": "kp-person-3",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46708,7 +47301,7 @@
    "personId": "kp-person-2",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46721,7 +47314,7 @@
    "personId": "kp-person-18",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46734,7 +47327,7 @@
    "personId": "kp-person-9",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46747,7 +47340,7 @@
    "personId": "kp-person-5",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46760,7 +47353,7 @@
    "personId": "kp-person-7",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46773,7 +47366,7 @@
    "personId": "kp-person-10",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46786,7 +47379,7 @@
    "personId": "kp-person-14",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46799,7 +47392,7 @@
    "personId": "kp-person-15",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46812,7 +47405,7 @@
    "personId": "kp-person-16",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46825,7 +47418,7 @@
    "personId": "kp-person-27",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46838,7 +47431,7 @@
    "personId": "kp-person-28",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46851,7 +47444,7 @@
    "personId": "kp-person-29",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46864,7 +47457,7 @@
    "personId": "kp-person-extra-1",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46876,21 +47469,23 @@
    "officeId": "nk-spa-vice-chair",
    "personId": "kp-person-extra-2",
    "startsOn": "2026-03-22",
-   "endsOn": null,
+   "endsOn": "2026-11-05",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
    "verificationSourceIds": [
-    "north-korea-government-chart-2026"
-   ]
+    "north-korea-government-chart-2026",
+    "ri-son-gwon-vice-chair-dismissal"
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-spa-standing-secretary",
    "personId": "kp-person-extra-3",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46903,7 +47498,7 @@
    "personId": "kp-person-2",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46916,7 +47511,7 @@
    "personId": "kp-person-16",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46928,21 +47523,22 @@
    "officeId": "nk-cabinet-vice-premier",
    "personId": "kp-person-17",
    "startsOn": "2026-03-22",
-   "endsOn": null,
+   "endsOn": "2026-12-21",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-cabinet-vice-premier",
    "personId": "kp-person-23",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46955,7 +47551,7 @@
    "personId": "kp-person-24",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46968,7 +47564,7 @@
    "personId": "kp-person-extra-4",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46981,7 +47577,7 @@
    "personId": "kp-person-extra-5",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -46994,7 +47590,7 @@
    "personId": "kp-person-extra-6",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47007,7 +47603,7 @@
    "personId": "kp-person-25",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47020,7 +47616,7 @@
    "personId": "kp-person-14",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47033,7 +47629,7 @@
    "personId": "kp-person-28",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47046,7 +47642,7 @@
    "personId": "kp-person-extra-7",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47059,7 +47655,7 @@
    "personId": "kp-person-extra-8",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47072,7 +47668,7 @@
    "personId": "kp-person-extra-9",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47085,7 +47681,7 @@
    "personId": "kp-person-extra-10",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47098,7 +47694,7 @@
    "personId": "kp-person-extra-11",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47111,7 +47707,7 @@
    "personId": "kp-person-extra-12",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47123,21 +47719,22 @@
    "officeId": "nk-cabinet-ministry-9",
    "personId": "kp-person-extra-13",
    "startsOn": "2026-03-22",
-   "endsOn": null,
+   "endsOn": "2026-12-21",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-cabinet-ministry-10",
    "personId": "kp-person-extra-14",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47150,7 +47747,7 @@
    "personId": "kp-person-extra-15",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47163,7 +47760,7 @@
    "personId": "kp-person-extra-16",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47176,7 +47773,7 @@
    "personId": "kp-person-extra-17",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47189,7 +47786,7 @@
    "personId": "kp-person-extra-18",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47202,7 +47799,7 @@
    "personId": "kp-person-extra-19",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47215,7 +47812,7 @@
    "personId": "kp-person-extra-20",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47228,7 +47825,7 @@
    "personId": "kp-person-extra-21",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47241,7 +47838,7 @@
    "personId": "kp-person-extra-22",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47254,7 +47851,7 @@
    "personId": "kp-person-extra-23",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47266,21 +47863,22 @@
    "officeId": "nk-cabinet-ministry-20",
    "personId": "kp-person-extra-24",
    "startsOn": "2026-03-22",
-   "endsOn": null,
+   "endsOn": "2026-12-21",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-cabinet-ministry-21",
    "personId": "kp-person-extra-25",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47293,7 +47891,7 @@
    "personId": "kp-person-extra-26",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47306,7 +47904,7 @@
    "personId": "kp-person-extra-27",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47319,7 +47917,7 @@
    "personId": "kp-person-extra-28",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47331,21 +47929,22 @@
    "officeId": "nk-cabinet-ministry-25",
    "personId": "kp-person-extra-29",
    "startsOn": "2026-03-22",
-   "endsOn": null,
+   "endsOn": "2026-12-21",
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-government-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-cabinet-ministry-26",
    "personId": "kp-person-extra-30",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47358,7 +47957,7 @@
    "personId": "kp-person-extra-31",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47371,7 +47970,7 @@
    "personId": "kp-person-extra-32",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47384,7 +47983,7 @@
    "personId": "kp-person-extra-33",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47397,7 +47996,7 @@
    "personId": "kp-person-extra-34",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47410,7 +48009,7 @@
    "personId": "kp-person-extra-35",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47423,7 +48022,7 @@
    "personId": "kp-person-extra-42",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47436,7 +48035,7 @@
    "personId": "kp-person-extra-36",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47449,7 +48048,7 @@
    "personId": "kp-person-extra-37",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47462,7 +48061,7 @@
    "personId": "kp-person-extra-38",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47475,7 +48074,7 @@
    "personId": "kp-person-extra-39",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47488,7 +48087,7 @@
    "personId": "kp-person-extra-40",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47501,7 +48100,7 @@
    "personId": "kp-person-extra-41",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47514,7 +48113,7 @@
    "personId": "kp-person-29",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-government-chart-2026"
    ],
@@ -47527,7 +48126,7 @@
    "personId": "kp-person-3",
    "startsOn": "2026-06-20",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-24",
    "label": "2026년 6월 당중앙위원회 전원회의에서 임명",
    "sourceIds": [
     "jo-yong-won-nkinfo"
@@ -48137,7 +48736,7 @@
    "personId": "kp-person-3",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48149,10 +48748,40 @@
    "officeId": "nk-party-secretary",
    "personId": "kp-person-4",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "endsOnEstimated": true
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-person-5",
+   "startsOn": "2026-02-24",
+   "endsOn": "2026-12-20",
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "endsOnEstimated": true
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-person-x1077",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
@@ -48160,23 +48789,53 @@
   },
   {
    "officeId": "nk-party-secretary",
-   "personId": "kp-person-5",
-   "startsOn": "2026-02-24",
+   "personId": "kp-person-6",
+   "startsOn": "2026-12-21",
    "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-person-9",
+   "startsOn": "2026-02-24",
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-person-10",
+   "startsOn": "2026-02-24",
+   "endsOn": "2026-12-20",
+   "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-secretary",
    "personId": "kp-person-7",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48189,7 +48848,7 @@
    "personId": "kp-person-8",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48199,12 +48858,14 @@
   },
   {
    "officeId": "nk-party-secretary",
-   "personId": "kp-person-9",
-   "startsOn": "2026-02-24",
+   "personId": "kp-person-x1020",
+   "startsOn": "2026-12-21",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
    "sourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
@@ -48212,64 +48873,14 @@
   },
   {
    "officeId": "nk-party-secretary",
-   "personId": "kp-person-10",
-   "startsOn": "2026-02-24",
+   "personId": "kp-person-x1078",
+   "startsOn": "2026-12-21",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
    "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-secretary",
-   "personId": "kp-person-11",
-   "startsOn": "2026-02-24",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-secretary",
-   "personId": "kp-person-12",
-   "startsOn": "2026-02-24",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-secretary",
-   "personId": "kp-kim-jong-gwan",
-   "startsOn": "2026-02-24",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-secretary",
-   "personId": "kp-person-13",
-   "startsOn": "2026-02-24",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
@@ -48279,34 +48890,36 @@
    "officeId": "nk-party-dept-1",
    "personId": "kp-person-4",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-dept-2",
    "personId": "kp-person-5",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-dept-3",
    "personId": "kp-person-7",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48319,7 +48932,7 @@
    "personId": "kp-person-8",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48331,34 +48944,36 @@
    "officeId": "nk-party-dept-5",
    "personId": "kp-person-9",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-dept-6",
    "personId": "kp-person-10",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-dept-7",
    "personId": "kp-person-11",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48371,7 +48986,7 @@
    "personId": "kp-person-12",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48384,7 +48999,7 @@
    "personId": "kp-kim-jong-gwan",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48397,7 +49012,7 @@
    "personId": "kp-person-13",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48410,7 +49025,7 @@
    "personId": "kp-person-20",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48423,7 +49038,7 @@
    "personId": "kp-person-21",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48435,21 +49050,22 @@
    "officeId": "nk-party-dept-13",
    "personId": "kp-person-30",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-dept-14",
    "personId": "kp-person-22",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48462,7 +49078,7 @@
    "personId": "kp-person-x1001",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48475,7 +49091,7 @@
    "personId": "kp-person-x1002",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48488,59 +49104,7 @@
    "personId": "kp-person-11",
    "startsOn": "2026-08-29",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-central-military-member",
-   "personId": "kp-person-15",
-   "startsOn": "2026-08-29",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-central-military-member",
-   "personId": "kp-person-26",
-   "startsOn": "2026-08-29",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-central-military-member",
-   "personId": "kp-person-28",
-   "startsOn": "2026-08-29",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
-   "sourceIds": [
-    "north-korea-org-chart-2026"
-   ],
-   "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
-  },
-  {
-   "officeId": "nk-party-central-military-member",
-   "personId": "kp-person-x1001",
-   "startsOn": "2026-08-29",
-   "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48553,7 +49117,60 @@
    "personId": "kp-person-x1003",
    "startsOn": "2026-08-29",
    "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-central-military-member",
+   "personId": "kp-person-26",
+   "startsOn": "2026-08-29",
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "endsOnEstimated": true
+  },
+  {
+   "officeId": "nk-party-central-military-member",
+   "personId": "kp-person-15",
+   "startsOn": "2026-08-29",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-central-military-member",
+   "personId": "kp-person-28",
+   "startsOn": "2026-08-29",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-central-military-member",
+   "personId": "kp-person-x1001",
+   "startsOn": "2026-08-29",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48565,21 +49182,22 @@
    "officeId": "nk-party-central-military-member",
    "personId": "kp-person-19",
    "startsOn": "2026-08-29",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-central-military-member",
    "personId": "kp-person-x1004",
    "startsOn": "2026-08-29",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48591,21 +49209,22 @@
    "officeId": "nk-party-inspection-chair",
    "personId": "kp-person-9",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-party-inspection-vice",
    "personId": "kp-person-21",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48618,7 +49237,7 @@
    "personId": "kp-person-x1005",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48631,7 +49250,7 @@
    "personId": "kp-person-x1006",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48644,7 +49263,7 @@
    "personId": "kp-person-x1007",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48657,7 +49276,7 @@
    "personId": "kp-person-x1008",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48670,7 +49289,7 @@
    "personId": "kp-person-x1009",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48683,7 +49302,7 @@
    "personId": "kp-person-x1010",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48696,7 +49315,7 @@
    "personId": "kp-person-x1011",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48709,7 +49328,7 @@
    "personId": "kp-person-x1012",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48722,7 +49341,7 @@
    "personId": "kp-person-29",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48735,7 +49354,7 @@
    "personId": "kp-person-extra-41",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48748,7 +49367,7 @@
    "personId": "kp-person-x1013",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48758,10 +49377,10 @@
   },
   {
    "officeId": "nk-party-inspection-member",
-   "personId": "kp-person-x1014",
+   "personId": "kp-person-x1076",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48774,7 +49393,7 @@
    "personId": "kp-person-x1015",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48787,7 +49406,7 @@
    "personId": "kp-person-x1016",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48800,7 +49419,7 @@
    "personId": "kp-person-x1017",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48813,7 +49432,7 @@
    "personId": "kp-person-x1018",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48826,7 +49445,7 @@
    "personId": "kp-person-x1019",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48838,21 +49457,22 @@
    "officeId": "nk-province-party-5",
    "personId": "kp-person-x1020",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-province-party-6",
    "personId": "kp-person-x1021",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48865,7 +49485,7 @@
    "personId": "kp-person-x1022",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48877,21 +49497,22 @@
    "officeId": "nk-province-party-8",
    "personId": "kp-person-x1023",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-province-party-9",
    "personId": "kp-person-x1024",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48904,7 +49525,7 @@
    "personId": "kp-person-x1025",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48914,10 +49535,10 @@
   },
   {
    "officeId": "nk-province-party-11",
-   "personId": "kp-person-x1018",
+   "personId": "kp-person-x1075",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48929,21 +49550,22 @@
    "officeId": "nk-province-party-12",
    "personId": "kp-person-x1026",
    "startsOn": "2026-02-24",
-   "endsOn": null,
+   "endsOn": "2026-12-20",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
     "north-korea-org-chart-2026"
-   ]
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-province-party-13",
    "personId": "kp-person-x1027",
    "startsOn": "2026-02-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48956,7 +49578,7 @@
    "personId": "kp-person-15",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48969,7 +49591,7 @@
    "personId": "kp-person-27",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48982,7 +49604,7 @@
    "personId": "kp-person-4",
    "startsOn": "2026-04-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -48995,7 +49617,7 @@
    "personId": "kp-person-17",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49008,7 +49630,7 @@
    "personId": "kp-person-x1028",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49021,7 +49643,7 @@
    "personId": "kp-person-21",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49034,7 +49656,7 @@
    "personId": "kp-person-x1020",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49047,7 +49669,7 @@
    "personId": "kp-person-x1012",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49060,7 +49682,7 @@
    "personId": "kp-person-x1029",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49073,7 +49695,7 @@
    "personId": "kp-person-x1030",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49086,7 +49708,7 @@
    "personId": "kp-person-x1031",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49099,7 +49721,7 @@
    "personId": "kp-person-x1032",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49112,7 +49734,7 @@
    "personId": "kp-person-x1033",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49125,7 +49747,7 @@
    "personId": "kp-person-x1034",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49138,7 +49760,7 @@
    "personId": "kp-person-x1035",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49151,7 +49773,7 @@
    "personId": "kp-person-x1036",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49164,7 +49786,7 @@
    "personId": "kp-person-x1014",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49177,7 +49799,7 @@
    "personId": "kp-person-x1037",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49190,7 +49812,7 @@
    "personId": "kp-person-12",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49203,7 +49825,7 @@
    "personId": "kp-person-17",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49216,7 +49838,7 @@
    "personId": "kp-person-25",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49229,7 +49851,7 @@
    "personId": "kp-person-extra-24",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49242,7 +49864,7 @@
    "personId": "kp-person-extra-26",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49255,7 +49877,7 @@
    "personId": "kp-person-x1026",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49268,7 +49890,7 @@
    "personId": "kp-person-x1038",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49281,7 +49903,7 @@
    "personId": "kp-person-x1039",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49294,7 +49916,7 @@
    "personId": "kp-person-x1040",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49307,7 +49929,7 @@
    "personId": "kp-person-9",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49320,7 +49942,7 @@
    "personId": "kp-person-28",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49333,7 +49955,7 @@
    "personId": "kp-person-29",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49346,7 +49968,7 @@
    "personId": "kp-person-extra-41",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49359,7 +49981,7 @@
    "personId": "kp-person-x1023",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49372,7 +49994,7 @@
    "personId": "kp-person-x1041",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49385,7 +50007,7 @@
    "personId": "kp-person-x1042",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49398,7 +50020,7 @@
    "personId": "kp-person-x1043",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49411,7 +50033,7 @@
    "personId": "kp-person-x1044",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49424,7 +50046,7 @@
    "personId": "kp-person-7",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49437,7 +50059,7 @@
    "personId": "kp-person-16",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49450,7 +50072,7 @@
    "personId": "kp-person-extra-1",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49463,7 +50085,7 @@
    "personId": "kp-person-extra-28",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49476,7 +50098,7 @@
    "personId": "kp-person-x1045",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49489,7 +50111,7 @@
    "personId": "kp-person-x1046",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49502,7 +50124,7 @@
    "personId": "kp-person-x1047",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49515,7 +50137,7 @@
    "personId": "kp-person-x1048",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49528,7 +50150,7 @@
    "personId": "kp-person-x1037",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49541,7 +50163,7 @@
    "personId": "kp-person-x1041",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49553,21 +50175,23 @@
    "officeId": "nk-province-people-2",
    "personId": "kp-person-x1049",
    "startsOn": "2026-03-22",
-   "endsOn": null,
+   "endsOn": "2026-12-23",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
+    "north-korea-org-chart-2026",
+    "north-korea-government-chart-2026"
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-province-people-3",
    "personId": "kp-person-x1050",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49580,7 +50204,7 @@
    "personId": "kp-person-x1051",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49592,21 +50216,23 @@
    "officeId": "nk-province-people-5",
    "personId": "kp-person-x1052",
    "startsOn": "2026-03-22",
-   "endsOn": null,
+   "endsOn": "2026-12-23",
    "lastVerifiedOn": "2026-12-14",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
    "verificationSourceIds": [
-    "north-korea-org-chart-2026"
-   ]
+    "north-korea-org-chart-2026",
+    "north-korea-government-chart-2026"
+   ],
+   "endsOnEstimated": true
   },
   {
    "officeId": "nk-province-people-6",
    "personId": "kp-person-x1038",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49619,7 +50245,7 @@
    "personId": "kp-person-x1053",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49632,7 +50258,7 @@
    "personId": "kp-person-x1054",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49645,7 +50271,7 @@
    "personId": "kp-person-x1055",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49658,7 +50284,7 @@
    "personId": "kp-person-x1056",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49671,7 +50297,7 @@
    "personId": "kp-person-x1057",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49684,7 +50310,7 @@
    "personId": "kp-person-x1058",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49697,7 +50323,7 @@
    "personId": "kp-person-x1059",
    "startsOn": "2026-03-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49710,7 +50336,7 @@
    "personId": "kp-person-x1060",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49723,7 +50349,7 @@
    "personId": "kp-person-x1032",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49736,7 +50362,7 @@
    "personId": "kp-person-x1033",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49749,7 +50375,7 @@
    "personId": "kp-person-x1034",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49762,7 +50388,7 @@
    "personId": "kp-person-extra-2",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49775,7 +50401,7 @@
    "personId": "kp-person-x1035",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49788,7 +50414,7 @@
    "personId": "kp-person-x1061",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49801,7 +50427,7 @@
    "personId": "kp-person-x1062",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49814,7 +50440,7 @@
    "personId": "kp-person-x1063",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49827,7 +50453,7 @@
    "personId": "kp-person-x1063",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49840,7 +50466,7 @@
    "personId": "kp-person-x1037",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49853,7 +50479,7 @@
    "personId": "kp-person-x1064",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49866,7 +50492,7 @@
    "personId": "kp-person-x1065",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49879,7 +50505,7 @@
    "personId": "kp-person-x1066",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49892,7 +50518,7 @@
    "personId": "kp-person-x1067",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49905,7 +50531,7 @@
    "personId": "kp-person-x1068",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49918,7 +50544,7 @@
    "personId": "kp-person-x1037",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49931,7 +50557,7 @@
    "personId": "kp-person-x1014",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49944,7 +50570,7 @@
    "personId": "kp-person-x1036",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49957,7 +50583,7 @@
    "personId": "kp-person-x1035",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49970,7 +50596,7 @@
    "personId": "kp-person-x1037",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49983,7 +50609,7 @@
    "personId": "kp-person-x1069",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -49996,7 +50622,7 @@
    "personId": "kp-person-x1070",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -50009,7 +50635,7 @@
    "personId": "kp-person-extra-29",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -50022,7 +50648,7 @@
    "personId": "kp-person-x1071",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -50035,7 +50661,7 @@
    "personId": "kp-person-x1072",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -50048,7 +50674,7 @@
    "personId": "kp-person-x1073",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -50061,7 +50687,7 @@
    "personId": "kp-person-extra-38",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -50074,7 +50700,7 @@
    "personId": "kp-person-x1074",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -50087,7 +50713,7 @@
    "personId": "kp-person-extra-38",
    "startsOn": "2026-01-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-14",
+   "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "north-korea-org-chart-2026"
    ],
@@ -55849,6 +56475,449 @@
    "verificationSourceIds": [
     "education-minister-dismissal"
    ]
+  },
+  {
+   "officeId": "nk-party-politburo-standing",
+   "personId": "kp-person-10",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-politburo-standing",
+   "personId": "kp-person-6",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-politburo-member",
+   "personId": "kp-person-x1077",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-politburo-member",
+   "personId": "kp-person-x1020",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-politburo-member",
+   "personId": "kp-person-x1078",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-politburo-member",
+   "personId": "kp-person-extra-6",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-politburo-candidate",
+   "personId": "kp-person-x1079",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-central-military-member",
+   "personId": "kp-person-5",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "통일부 추정: 당 제9기 제3차 전원회의(2026년 12월)에서 부위원장에서 위원으로 옮김",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-central-military-member",
+   "personId": "kp-person-x1079",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-central-military-member",
+   "personId": "kp-person-x1080",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-person-11",
+   "startsOn": "2026-02-24",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-person-12",
+   "startsOn": "2026-02-24",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-kim-jong-gwan",
+   "startsOn": "2026-02-24",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-secretary",
+   "personId": "kp-person-13",
+   "startsOn": "2026-02-24",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-org-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-inspection-chair",
+   "personId": "kp-person-x1020",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-dept-1",
+   "personId": "kp-person-x1077",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-dept-2",
+   "personId": "kp-person-6",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-dept-5",
+   "personId": "kp-person-x1020",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-dept-6",
+   "personId": "kp-person-x1078",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-party-dept-13",
+   "personId": "kp-person-x1081",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-province-party-5",
+   "personId": "kp-person-x1082",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-province-party-8",
+   "personId": "kp-person-x1026",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-province-party-12",
+   "personId": "kp-person-x1083",
+   "startsOn": "2026-12-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의(2026년 12월 18~21일)에서 선출·임명",
+   "sourceIds": [
+    "north-korea-org-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-org-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-province-people-2",
+   "personId": "kp-person-x1084",
+   "firstVerifiedOn": "2026-12-24",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-government-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-government-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-province-people-5",
+   "personId": "kp-person-x1085",
+   "firstVerifiedOn": "2026-12-24",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "sourceIds": [
+    "north-korea-government-chart-2026"
+   ],
+   "verificationSourceIds": [
+    "north-korea-government-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-cabinet-ministry-9",
+   "personId": "kp-person-x1087",
+   "appointmentAnnouncedOn": "2026-12-22",
+   "firstVerifiedOn": "2026-12-22",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의에서 내정. 최고인민회의의 선출·임명은 확인되지 않음",
+   "sourceIds": [
+    "north-korea-government-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-government-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-cabinet-ministry-20",
+   "personId": "kp-person-x1088",
+   "appointmentAnnouncedOn": "2026-12-22",
+   "firstVerifiedOn": "2026-12-22",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의에서 내정. 최고인민회의의 선출·임명은 확인되지 않음",
+   "sourceIds": [
+    "north-korea-government-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-government-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-cabinet-ministry-25",
+   "personId": "kp-person-x1089",
+   "appointmentAnnouncedOn": "2026-12-22",
+   "firstVerifiedOn": "2026-12-22",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의에서 내정. 최고인민회의의 선출·임명은 확인되지 않음",
+   "sourceIds": [
+    "north-korea-government-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-government-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-cabinet-vice-premier",
+   "personId": "kp-person-x1086",
+   "appointmentAnnouncedOn": "2026-12-22",
+   "firstVerifiedOn": "2026-12-22",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의에서 내정. 최고인민회의의 선출·임명은 확인되지 않음",
+   "sourceIds": [
+    "north-korea-government-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-government-chart-2026"
+   ]
+  },
+  {
+   "officeId": "nk-spa-standing-chair",
+   "personId": "kp-person-10",
+   "appointmentAnnouncedOn": "2026-12-22",
+   "firstVerifiedOn": "2026-12-22",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-24",
+   "label": "당 제9기 제3차 전원회의에서 내정. 최고인민회의의 선출·임명은 확인되지 않음",
+   "sourceIds": [
+    "north-korea-government-chart-2026",
+    "nk-plenum-9-3-personnel"
+   ],
+   "verificationSourceIds": [
+    "north-korea-government-chart-2026"
+   ]
   }
  ],
  "sources": [
@@ -57845,7 +58914,7 @@
    "kind": "official",
    "title": "통일부 북한정보포털 · 2026년 북한 노동당 권력기구도",
    "url": "https://nkinfo.unikorea.go.kr/nkp/pge/ps/ps.do?menuId=PO009",
-   "datedOn": "2026-08"
+   "datedOn": "2026-12"
   },
   {
    "id": "north-korea-state-org-2026",
@@ -57866,7 +58935,7 @@
    "kind": "official",
    "title": "통일부 북한정보포털 · 2026년 북한 국가기구 권력기구도",
    "url": "https://nkinfo.unikorea.go.kr/nkp/pge/ps/jung.do?menuId=PO009",
-   "datedOn": "2026-06"
+   "datedOn": "2026-12"
   },
   {
    "id": "im-kwang-hyun-photo",
@@ -63914,6 +64983,403 @@
    "url": "https://www.issueon.co.kr/news/articleView.html?idxno=14451",
    "kind": "article",
    "datedOn": "2026-11-22"
+  },
+  {
+   "id": "nk-plenum-9-3-personnel",
+   "title": "SPN 서울평양뉴스 · 노동당 제9기 제3차 전원회의 인사",
+   "url": "https://www.spnews.co.kr/news/articleView.html?idxno=113750",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "ri-son-gwon-vice-chair-dismissal",
+   "title": "세계일보 · 최고인민회의 부의장 해임",
+   "url": "https://www.segye.com/newsView/20261106507644",
+   "datedOn": "2026-11-06"
+  },
+  {
+   "id": "kp-person-x1075-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=12641"
+  },
+  {
+   "id": "kp-person-x1076-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49929"
+  },
+  {
+   "id": "kp-person-21-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49857"
+  },
+  {
+   "id": "kp-person-30-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=23729"
+  },
+  {
+   "id": "kp-person-extra-7-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49869"
+  },
+  {
+   "id": "kp-person-extra-9-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=20357"
+  },
+  {
+   "id": "kp-person-extra-22-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49983"
+  },
+  {
+   "id": "kp-person-extra-32-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=37413"
+  },
+  {
+   "id": "kp-person-extra-33-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=25058"
+  },
+  {
+   "id": "kp-person-extra-35-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=7769"
+  },
+  {
+   "id": "kp-person-x1001-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49952"
+  },
+  {
+   "id": "kp-person-x1002-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=6968"
+  },
+  {
+   "id": "kp-person-x1003-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=181"
+  },
+  {
+   "id": "kp-person-x1004-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=2307"
+  },
+  {
+   "id": "kp-person-x1005-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=12332"
+  },
+  {
+   "id": "kp-person-x1006-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49908"
+  },
+  {
+   "id": "kp-person-x1007-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=7138"
+  },
+  {
+   "id": "kp-person-x1008-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49862"
+  },
+  {
+   "id": "kp-person-x1009-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=3367"
+  },
+  {
+   "id": "kp-person-x1010-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49954"
+  },
+  {
+   "id": "kp-person-x1014-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=43498"
+  },
+  {
+   "id": "kp-person-x1015-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49858"
+  },
+  {
+   "id": "kp-person-x1016-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=127"
+  },
+  {
+   "id": "kp-person-x1017-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49975"
+  },
+  {
+   "id": "kp-person-x1018-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49927"
+  },
+  {
+   "id": "kp-person-x1019-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=3472"
+  },
+  {
+   "id": "kp-person-x1020-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=13353"
+  },
+  {
+   "id": "kp-person-x1021-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49965"
+  },
+  {
+   "id": "kp-person-x1022-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49976"
+  },
+  {
+   "id": "kp-person-x1023-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=19079"
+  },
+  {
+   "id": "kp-person-x1024-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=39800"
+  },
+  {
+   "id": "kp-person-x1025-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49820"
+  },
+  {
+   "id": "kp-person-x1026-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=22598"
+  },
+  {
+   "id": "kp-person-x1027-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49977"
+  },
+  {
+   "id": "kp-person-x1029-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49915"
+  },
+  {
+   "id": "kp-person-x1031-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=22432"
+  },
+  {
+   "id": "kp-person-x1032-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49956"
+  },
+  {
+   "id": "kp-person-x1033-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49878"
+  },
+  {
+   "id": "kp-person-x1034-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49945"
+  },
+  {
+   "id": "kp-person-x1035-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=997"
+  },
+  {
+   "id": "kp-person-x1036-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49896"
+  },
+  {
+   "id": "kp-person-x1037-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=3736"
+  },
+  {
+   "id": "kp-person-x1038-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49925"
+  },
+  {
+   "id": "kp-person-x1039-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49988"
+  },
+  {
+   "id": "kp-person-x1040-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=12447"
+  },
+  {
+   "id": "kp-person-x1041-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=24359"
+  },
+  {
+   "id": "kp-person-x1042-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=13469"
+  },
+  {
+   "id": "kp-person-x1044-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=31798"
+  },
+  {
+   "id": "kp-person-x1045-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=38653"
+  },
+  {
+   "id": "kp-person-x1046-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=121"
+  },
+  {
+   "id": "kp-person-x1047-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=4254"
+  },
+  {
+   "id": "kp-person-x1048-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=9015"
+  },
+  {
+   "id": "kp-person-x1049-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49865"
+  },
+  {
+   "id": "kp-person-x1050-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=9594"
+  },
+  {
+   "id": "kp-person-x1051-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49866"
+  },
+  {
+   "id": "kp-person-x1052-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=18136"
+  },
+  {
+   "id": "kp-person-x1053-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49989"
+  },
+  {
+   "id": "kp-person-x1055-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49947"
+  },
+  {
+   "id": "kp-person-x1056-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=42576"
+  },
+  {
+   "id": "kp-person-x1057-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49934"
+  },
+  {
+   "id": "kp-person-x1058-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49889"
+  },
+  {
+   "id": "kp-person-x1060-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49993"
+  },
+  {
+   "id": "kp-person-x1061-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49884"
+  },
+  {
+   "id": "kp-person-x1063-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=281"
+  },
+  {
+   "id": "kp-person-x1065-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=10647"
+  },
+  {
+   "id": "kp-person-x1068-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=9869"
+  },
+  {
+   "id": "kp-person-x1077-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49972"
+  },
+  {
+   "id": "kp-person-x1078-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=28932"
+  },
+  {
+   "id": "kp-person-x1079-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=23769"
+  },
+  {
+   "id": "kp-person-x1080-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49992"
+  },
+  {
+   "id": "kp-person-x1081-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=50001"
+  },
+  {
+   "id": "kp-person-x1082-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=43480"
+  },
+  {
+   "id": "kp-person-x1083-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=10510"
+  },
+  {
+   "id": "kp-person-x1086-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=29453"
+  },
+  {
+   "id": "kp-person-x1087-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=50004"
+  },
+  {
+   "id": "kp-person-x1088-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=25305"
+  },
+  {
+   "id": "kp-person-x1089-photo",
+   "title": "북한정보포털 · 인물 사진 원문",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=22838"
   }
  ]
 }

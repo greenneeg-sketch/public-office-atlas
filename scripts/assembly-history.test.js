@@ -360,3 +360,17 @@ test('North Korean coal and education ministers named 리영철 are two people w
   assert.match(coal.photo.url, /000000049979\./);
   assert.match(education.photo.url, /000000049987\./);
 });
+
+test('North Korean officials who only share a name stay separate people', () => {
+  const catalog = read('data/catalog.json');
+  const holder = (officeId, name) => catalog.people.find(person => person.name === name
+    && catalog.terms.some(term => term.officeId === officeId && term.personId === person.id && !term.endsOn));
+  for (const [name, first, firstNo, second, secondNo] of [
+    ['박성철', 'nk-province-party-3', '49927', 'nk-province-party-11', '12641'],
+    ['강명철', 'nk-spa-standing-member', '43498', 'nk-party-inspection-member', '49929']
+  ]) {
+    const a = holder(first, name), b = holder(second, name);
+    assert.notEqual(a.id, b.id, name);
+    assert.ok(a.photo.url.includes(firstNo) && b.photo.url.includes(secondNo), name);
+  }
+});
