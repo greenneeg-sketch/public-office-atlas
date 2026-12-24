@@ -5,6 +5,7 @@ import { confirmFromArticles, applyAppointment, discoverFromArticles, photoIdent
 import { officeTargets, detectVacancies, detectSuccessors, detectActing, detectPartyLeadership, previousOffice,
   applyVacancy, applySuccessor, applyActing, applyPartyLeadership } from '../src/extended-autoapply.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
+import { dropOldNews, findOldNews } from '../src/stale-news.js';
 import { createSearch, FULL_QUERIES, incomplete, REGULAR_QUERIES } from './personnel-search.js';
 
 const dryRun = process.argv.includes('--dry-run');
@@ -14,7 +15,13 @@ const { search, searchAll, stats } = createSearch({ days: fullScan ? 7 : 3 });
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
 let watchlist = JSON.parse(await readFile('data/appointment-watchlist.json', 'utf8'));
 const review = [];
+const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
 const errors = [];
+// Google이 옛 기사에 새 날짜를 붙이는 일이 있어, 바꾸기 직전에 예전에도 같은 보도가 있었는지 찾는다.
+const recentOnly = changes => {
+  const targets = new Map(officeTargets(catalog).map(t => [t.officeId, t.keywords]));
+  return dropOldNews(changes, c => targets.get(c.officeId) ?? c.keywords ?? [], { search, stats, today });
+};
 // 되돌린 임명은 그전 기사로 다시 반영하지 않는다.
 const reversals = JSON.parse(await readFile('data/appointment-reversals.json', 'utf8'));
 const articlesFor = async entry => withoutReversed(await search(`${entry.name} ${entry.keywords[0]} (임명 OR 재가 OR 취임)`), reversals);
@@ -40,7 +47,8 @@ const broad = withoutReversed(await searchAll(fullScan ? FULL_QUERIES : REGULAR_
 
 // 1) 모르는 인사 발견: 장관급 지명·임명 기사에서 새 후보자를 찾아 watchlist에 추가
 try {
-  const discovered = discoverFromArticles(broad, catalog, watchlist);
+  const discovered = await recentOnly(discoverFromArticles(broad, catalog, watchlist).map(d => ({ type: 'successor', title: d.keywords[0], ...d })))
+    .then(list => list.map(({ type, title, ...d }) => d));
   const known = officeTargets(catalog);
   for (const d of discovered) {
     const previousOfficeId = previousOffice(d.name, d.officeId, broad, known);
@@ -57,6 +65,7 @@ for (const entry of [...watchlist]) {
   try {
     const confirmed = confirmFromArticles(await articlesFor(entry), entry);
     if (!confirmed) { console.log(`${entry.name}: 미확정`); continue; }
+    if (!(await recentOnly([{ type: 'successor', title: entry.keywords[0], officeId: entry.officeId, name: entry.name, keywords: entry.keywords }])).length) continue;
     const photo = await commonsPhoto(entry);
     if (photo) {
       photo.sourceId = `auto-${entry.officeId}-photo`;
@@ -83,22 +92,22 @@ const extended = [];
 try {
   const targets = officeTargets(catalog);
   console.log(`스캔 대상 직책 ${targets.length}개, 기사 ${broad.length}건 (${fullScan ? '전 직위 심층' : '정기'})`);
-  for (const change of detectVacancies(broad, targets, review)) {
+  for (const change of await recentOnly(detectVacancies(broad, targets, review))) {
     if (applyVacancy(catalog, change)) extended.push(`${change.title} ${change.name} ${change.type}`);
   }
-  for (const change of detectSuccessors(broad, officeTargets(catalog), review)) {
+  for (const change of await recentOnly(detectSuccessors(broad, officeTargets(catalog), review))) {
     // 지명 때 확인해 둔 전 직책
     change.previousOfficeId ??= watchlist.find(w => w.officeId === change.officeId && w.name === change.name)?.previousOfficeId;
     applySuccessor(catalog, change);
     extended.push(`${change.title} ${change.name} 취임 ${change.startsOn}`);
   }
-  for (const change of detectActing(broad, officeTargets(catalog), review)) {
+  for (const change of await recentOnly(detectActing(broad, officeTargets(catalog), review))) {
     applyActing(catalog, change);
     extended.push(`${change.title} 권한대행 ${change.name}`);
   }
   const assembly = JSON.parse(await readFile('data/assembly-members.json', 'utf8'));
   let assemblyChanged = false;
-  for (const change of detectPartyLeadership(broad, assembly, review)) {
+  for (const change of await recentOnly(detectPartyLeadership(broad, assembly, review))) {
     if (applyPartyLeadership(assembly, change)) {
       assemblyChanged = true;
       extended.push(`${change.party} ${change.title} ${change.previousName}→${change.name}`);
@@ -110,6 +119,18 @@ try {
   }
   for (const line of extended) console.log(`확장 적용: ${line}`);
 } catch (e) { errors.push(`확장 단계: ${e.message}`); }
+
+// 사람에게 알릴 단서에서도 옛 기사를 뺀다. 검색이 많아지지 않게 열 건까지만 보고, 확인하지 못한 단서는 그대로 알린다.
+try {
+  const clues = review.filter(r => ['successor', 'acting', 'party-leadership'].includes(r.type) && r.reason !== '전에 이 직책을 맡았던 사람').slice(0, 10);
+  const targets = new Map(officeTargets(catalog).map(t => [t.title, t.keywords]));
+  for (const clue of clues.filter(c => targets.has(c.title))) {
+    const { old } = await findOldNews(clue, targets.get(clue.title), { search, stats, today });
+    if (!old) continue;
+    review.splice(review.indexOf(clue), 1);
+    console.log(`옛 기사로 보고 알리지 않음: ${clue.title} ${clue.name} (${old.date.toISOString().slice(0, 10)} '${old.title}')`);
+  }
+} catch (e) { errors.push(`옛 기사 확인: ${e.message}`); }
 
 // 이미 임명돼 현직이 된 사람은 후보 목록에서 뺀다.
 const holders = new Map(officeTargets(catalog).map(t => [t.officeId, t.holderName]));
