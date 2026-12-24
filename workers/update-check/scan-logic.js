@@ -36,3 +36,8 @@ export function runPhase(run) {
   if (run.status !== 'completed') return 'running';
   return run.conclusion === 'success' ? 'done' : 'failed';
 }
+
+// 실행의 작업 목록에서 시작한 단계만 추린다. 화면이 진행률을 계산하는 데 쓴다.
+export const stepsOf = ({ jobs } = {}) => (jobs ?? []).flatMap(job => job.steps ?? []).filter(step => step.started_at && step.status !== 'queued')
+  .map(step => ({ name: step.name, status: step.status, conclusion: step.conclusion, startedAt: Date.parse(step.started_at),
+    completedAt: step.completed_at ? Date.parse(step.completed_at) : null }));

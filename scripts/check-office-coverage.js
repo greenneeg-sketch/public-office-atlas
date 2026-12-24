@@ -2,12 +2,14 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
+import { automationMethods } from './automation-methods.js';
 import { coverageTargets, readFeed, reportRow, searchQuery } from './office-coverage.js';
 
 const { values } = parseArgs({ options: { report: { type: 'string' }, offline: { type: 'boolean' } } });
 if (!values.report) throw new Error('--report 경로가 필요합니다.');
 const now = Date.now();
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
+const data = async name => JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 const targets = coverageTargets(catalog, now);
 const batches = [];
 for (let i = 0; i < targets.length; i += 4) batches.push(targets.slice(i, i + 4));
@@ -85,7 +87,8 @@ const labels = { review: '인사 보도 검토', search_error: '뉴스 조회 �
   official_review: '공식 자료 추가 확인', no_signal: '관련 보도 없음 · 재임 미확인' };
 const counts = Object.fromEntries(Object.keys(labels).map(status => [status, rows.filter(row => row.status === status).length]));
 const summary = { runId: process.env.GITHUB_RUN_ID ?? null, checkedAt: new Date().toISOString(), total: targets.length,
-  searched: rows.filter(row => !row.feedError).length, counts };
+  searched: rows.filter(row => !row.feedError).length, counts,
+  automation: automationMethods(catalog, { rosters: await data('official-rosters'), foreign: await data('foreign-offices'), pages: await data('official-pages'), seen: await data('official-page-names') }) };
 
 function csv(values) {
   return values.map(value => {

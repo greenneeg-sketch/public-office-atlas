@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { dailyCheck, dailyWorkflow, hourlyCheck } from './hourly.js';
 import { currentLive, loadLivePage } from './live.js';
-import { holdersFromCatalog, diffHolders, pickRun, runPhase } from './scan-logic.js';
+import { holdersFromCatalog, diffHolders, pickRun, runPhase, stepsOf } from './scan-logic.js';
 import { initializeVisits, readVisits, recordVisit } from './visitor-counts.js';
 
 // '최신 정보 확인' 버튼: GitHub Actions 자동 반영 워크플로를 즉시 실행해
@@ -133,6 +133,13 @@ export class UpdateCheck extends DurableObject {
         if (res.ok) run = pickRun((await res.json()).workflow_runs, state.startedAt);
       }
       const phase = runPhase(run);
+      // 보는 사람이 많아도 단계는 4초에 한 번만 묻는다. 끝난 순간에는 마지막 모습을 남긴다.
+      let steps = state.steps ?? [];
+      if (run && (phase === 'failed' || (phase === 'running' && Date.now() - (this.stepsAt ?? 0) > 4000))) {
+        this.stepsAt = Date.now();
+        const res = await github(env, `/repos/${REPO}/actions/runs/${run.id}/jobs?per_page=20`).catch(() => null);
+        if (res?.ok) steps = stepsOf(await res.json());
+      }
       if (phase === 'done' || phase === 'failed') {
         let changes = null;
         if (phase === 'done' && state.before) {
@@ -143,10 +150,10 @@ export class UpdateCheck extends DurableObject {
         this.save({
           ...state, phase, finishedAt: Date.now(),
           runId: run?.id ?? state.runId, runUrl: run?.html_url ?? state.runUrl,
-          changes, error: phase === 'failed' ? 'workflow_failed' : null, before: null
+          steps, changes, error: phase === 'failed' ? 'workflow_failed' : null, before: null
         });
       } else if (run) {
-        this.save({ ...state, phase, runId: run.id, runUrl: run.html_url });
+        if (this.read().startedAt === state.startedAt) this.save({ ...state, phase, steps, runId: run.id, runUrl: run.html_url });
       }
     } catch (error) {
       console.error('Scan refresh failed', error);

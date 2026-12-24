@@ -98,6 +98,7 @@ const staticFiles = new Map([
   ['/src/atlas.css', { path: './atlas.css', type: 'text/css; charset=utf-8' }],
   ['/src/update-check.css', { path: './update-check.css', type: 'text/css; charset=utf-8' }],
   ['/src/update-check.js', { path: './update-check.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/update-progress.js', { path: './update-progress.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/visit-count.js', { path: './visit-count.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }],

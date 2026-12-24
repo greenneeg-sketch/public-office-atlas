@@ -22,3 +22,40 @@
 .atlas-update-changes { margin: 0 0 .85rem; padding-left: 1.2rem; max-height: 40dvh; overflow: auto; }
 .atlas-update-dialog button[data-reload] { background: #075f52; border-color: #075f52; color: white; }
 .atlas-update-dialog button:disabled { opacity: .5; cursor: default; }
+.atlas-update-dialog { width: min(34rem, calc(100% - 24px)); height: fit-content; inset: 0; margin: auto; }
+.atlas-update-dialog h3 { margin: 0 0 .4rem; font-size: .95rem; }
+.atlas-update-dialog section { margin: 0 0 1rem; }
+.atlas-update-dialog a { color: #075f52; }
+.atlas-progress { margin: 0 0 1rem; padding: .9rem 1rem; border-radius: .8rem; background: #e6f1ec; }
+.atlas-progress-head { display: flex; align-items: baseline; gap: .6rem; }
+.atlas-progress-head strong { font-size: 2.3rem; line-height: 1.1; color: #075f52; font-variant-numeric: tabular-nums; }
+.atlas-progress-track { height: 12px; margin: .5rem 0 .7rem; border-radius: 6px; background: #c4dbd1; overflow: hidden; }
+.atlas-progress-track i { display: block; width: 0; height: 100%; border-radius: 6px; background: #0a7a68; transition: width .9s linear; }
+.atlas-progress[data-phase="failed"] .atlas-progress-track i { background: #b3541e; }
+.atlas-progress ol { margin: 0; padding: 0; list-style: none; font-size: .88rem; }
+.atlas-progress li { display: flex; align-items: center; gap: .5rem; padding: .16rem 0; color: #4a625b; }
+.atlas-progress li::before { content: ''; flex: none; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid #8fb0a4; border-radius: 50%; }
+.atlas-progress li small { margin-left: auto; font-size: .8rem; }
+.atlas-progress li[data-state="done"]::before { border-color: #0a7a68; background: #0a7a68; }
+.atlas-progress li[data-state="running"] { color: #192d34; font-weight: 650; }
+.atlas-progress li[data-state="running"]::before { border-color: #0a7a68; border-right-color: transparent; animation: atlas-turn 1s linear infinite; }
+.atlas-progress li[data-state="failed"] { color: #8a3a0c; }
+.atlas-progress li[data-state="failed"]::before { border-color: #b3541e; background: #b3541e; }
+@keyframes atlas-turn { to { transform: rotate(1turn); } }
+.atlas-update-dialog section ul { margin: 0; padding: 0; list-style: none; font-size: .88rem; }
+.atlas-update-dialog section li { display: flex; flex-wrap: wrap; gap: .1rem .6rem; padding: .35rem 0; border-top: 1px solid #d5e4dd; }
+.atlas-update-dialog section li:first-child { border-top: 0; }
+.atlas-update-dialog section li small { margin-left: auto; color: #4a625b; }
+.atlas-update-dialog section p { margin: 0 0 .3rem; font-size: .88rem; }
+.atlas-update-dialog .atlas-update-changes { max-height: 13rem; }
+.atlas-methods-bar { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
+.atlas-methods-bar i { flex: 1 1 0; min-width: 4px; background: #0a7a68; }
+.atlas-methods-bar i:nth-child(2) { background: #7db8a4; }
+.atlas-methods-bar i:nth-child(3) { background: #b3541e; }
+.atlas-update-dialog .atlas-methods-key { display: flex; flex-wrap: wrap; gap: .1rem 1rem; padding: .4rem 0; }
+.atlas-update-dialog .atlas-methods-key li { display: block; padding: 0; border: 0; }
+.atlas-methods-key li::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: .35rem; border-radius: 3px; background: #0a7a68; }
+.atlas-methods-key li:nth-child(2)::before { background: #7db8a4; }
+.atlas-methods-key li:nth-child(3)::before { background: #b3541e; }
+.atlas-update-dialog summary { min-height: 32px; font-size: .88rem; color: #075f52; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .atlas-progress li::before { animation: none !important; } .atlas-progress-track i { transition: none; } }

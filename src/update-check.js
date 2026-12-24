@@ -1,5 +1,7 @@
 // '최신 정보 확인' 버튼: 전 직위 스캔(자동 반영 워크플로 즉시 실행)을 시작하고
 // 진행 상태와 반영 결과를 보여준다. 스캔은 몇 분 걸릴 수 있다.
+import { issueLines, progressOf, recentChanges } from './update-progress.js';
+
 const productionBase = 'https://public-office-atlas-update-check.greenneeg.workers.dev';
 const local = ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname);
 const base = local ? 'http://127.0.0.1:8787' : productionBase;
@@ -12,6 +14,8 @@ const time = new Intl.DateTimeFormat('ko-KR', {
 
 // GitHub도 Cloudflare도 멈추면 이슈로 알릴 수 없으므로, 화면이 마지막 자동 확인 시각을 직접 묻는다.
 const WATCH_RUNS = 'https://api.github.com/repos/greenneeg-sketch/public-office-atlas/actions/workflows/personnel-watch.yml/runs?branch=main&status=success&per_page=1';
+const ISSUES = 'https://api.github.com/repos/greenneeg-sketch/public-office-atlas/issues?state=open&per_page=30';
+const RECENT_DAYS = 30;
 export function watchText(lastSuccess, now) {
   const age = now - Date.parse(lastSuccess);
   if (!Number.isFinite(age)) return null;
@@ -26,6 +30,13 @@ function elapsedText(ms) {
   return minutes ? `${minutes}분 ${seconds % 60}초` : `${seconds}초`;
 }
 
+const make = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
+function outside(href, text) {
+  const link = make('a', text);
+  if (/^https:\/\//.test(href ?? '')) Object.assign(link, { href, target: '_blank', rel: 'noreferrer' });
+  return link;
+}
+
 function mountUpdateCheck(widget) {
   const trigger = widget.querySelector('button');
   const summary = widget.querySelector('[data-update-summary]');
@@ -35,7 +46,16 @@ function mountUpdateCheck(widget) {
   dialog.innerHTML = `
     <h2 id="atlas-update-title">최신 정보 확인</h2>
     <p class="atlas-update-message" role="status" aria-live="polite"></p>
-    <ul class="atlas-update-changes" data-changes hidden></ul>
+    <div class="atlas-progress" data-progress hidden>
+      <div class="atlas-progress-head"><strong data-percent></strong><span data-stage></span></div>
+      <div class="atlas-progress-track" role="progressbar" aria-label="점검 진행률" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <ol data-stages></ol>
+    </div>
+    <section data-changes-box hidden><h3>이번 점검에서 바뀐 사람</h3><ul class="atlas-update-changes" data-changes></ul></section>
+    <section data-recent hidden><h3>최근 ${RECENT_DAYS}일 자동으로 바뀐 사람</h3><ul class="atlas-update-changes"></ul></section>
+    <section data-trouble hidden><h3>확인이 더 필요한 것</h3><div></div></section>
+    <section data-methods hidden><h3>사람이 바뀌면 자동으로 고칠 수 있는 직위</h3>
+      <div class="atlas-methods-bar" role="img"><i></i><i></i><i></i></div><ul class="atlas-methods-key"></ul><details><summary></summary><ul></ul></details></section>
     <p data-watch hidden></p>
     <p data-coverage hidden></p>
     <p class="atlas-update-note">조직도의 모든 직위에 대해 최근 14일 보도를 조회합니다. 연결된 공식 명단도 함께 확인하며,
@@ -50,6 +70,9 @@ function mountUpdateCheck(widget) {
   widget.hidden = false;
   const message = dialog.querySelector('.atlas-update-message');
   const changesEl = dialog.querySelector('[data-changes]');
+  const changesBox = dialog.querySelector('[data-changes-box]');
+  const progressEl = dialog.querySelector('[data-progress]');
+  let shown = { run: null, percent: 0 };
   const coverageEl = dialog.querySelector('[data-coverage]');
   const confirm = dialog.querySelector('[data-confirm]');
   const reload = dialog.querySelector('[data-reload]');
@@ -64,10 +87,48 @@ function mountUpdateCheck(widget) {
 
   const running = () => state && (state.phase === 'queued' || state.phase === 'running');
 
+  // 도는 동안과 이 창에서 지켜본 점검이 끝난 뒤에 보여 준다. 숫자가 뒤로 가지 않게 한다.
+  function renderProgress(now) {
+    if (running()) shown.watched = state.startedAt;
+    const visible = state && (running() || (shown.watched === state.startedAt && ['done', 'failed'].includes(state.phase)));
+    const progress = visible ? progressOf(state, now) : null;
+    progressEl.hidden = !progress;
+    if (!progress) return null;
+    if (shown.run !== state.startedAt) shown = { ...shown, run: state.startedAt, percent: 0 };
+    shown.percent = Math.max(shown.percent, progress.percent);
+    progressEl.dataset.phase = state.phase;
+    progressEl.querySelector('[data-percent]').textContent = `${shown.percent}%`;
+    const current = progress.stages.find(s => ['running', 'failed'].includes(s.state));
+    progressEl.querySelector('[data-stage]').textContent = state.phase === 'done' ? '점검 완료' : current ? `${current.label}${current.state === 'failed' ? '에서 멈춤' : ' 중'}` : '';
+    const track = progressEl.querySelector('.atlas-progress-track');
+    track.setAttribute('aria-valuenow', shown.percent);
+    track.firstElementChild.style.width = `${shown.percent}%`;
+    const list = progressEl.querySelector('[data-stages]');
+    const words = { done: '끝남', running: '하는 중', waiting: '기다림', failed: '멈춤' };
+    if (list.children.length !== progress.stages.length) list.replaceChildren(...progress.stages.map(({ label }) => {
+      const li = make('li');
+      li.append(make('span', label), make('small'));
+      return li;
+    }));
+    progress.stages.forEach((stage, i) => {
+      list.children[i].dataset.state = stage.state;
+      list.children[i].lastElementChild.textContent = words[stage.state];
+    });
+    return shown.percent;
+  }
+
+  const changeLine = ({ title, before, after, on, url }) => {
+    const li = make('li');
+    li.append(make('b', title), make('span', `${before ?? '공석'} → ${after ?? '공석'}`));
+    if (on) { const small = make('small', `${Number(on.slice(5, 7))}월 ${Number(on.slice(8))}일 `); small.append(outside(url, '근거')); li.append(small); }
+    return li;
+  };
+
   function render() {
     const now = state ? state.now + performance.now() - syncedAt : 0;
     const wait = (state?.nextAllowedAt ?? 0) - now;
-    summary.textContent = running() ? '전 직위 스캔 중…'
+    const percent = renderProgress(now);
+    summary.textContent = running() ? `전 직위 스캔 중${percent == null ? '…' : ` ${percent}%`}`
       : watch?.stopped ? '자동 확인이 멈춰 있습니다'
       : watch ? watch.text
       : state?.finishedAt ? `마지막 스캔 ${time.format(state.finishedAt)}` : '';
@@ -95,14 +156,8 @@ function mountUpdateCheck(widget) {
     if (message.textContent !== text) message.textContent = text;
 
     const changes = state?.phase === 'done' ? state.changes ?? [] : [];
-    changesEl.hidden = !changes.length;
-    if (changes.length) {
-      changesEl.replaceChildren(...changes.map(change => {
-        const li = document.createElement('li');
-        li.textContent = `${change.title}: ${change.before ?? '공석'} → ${change.after ?? '공석'}`;
-        return li;
-      }));
-    }
+    changesBox.hidden = !changes.length;
+    if (changes.length) changesEl.replaceChildren(...changes.map(changeLine));
     reload.hidden = !(state?.phase === 'done' && changes.length);
     confirm.hidden = running() || state?.error === 'token_missing';
     confirm.disabled = busy || wait > 0;
@@ -140,7 +195,66 @@ function mountUpdateCheck(widget) {
       coverageEl.replaceChildren(`${summary} · `, link);
       coverageEl.hidden = false;
       lastCoverage = String(report.runId);
+      counted = report.counts ?? {};
+      showMethods(report);
     } catch { /* Keep the last available report visible on a connection error. */ }
+  }
+
+  function showMethods({ automation }) {
+    const box = dialog.querySelector('[data-methods]');
+    const { official, news, manual } = automation ?? {};
+    if (!Array.isArray(manual) || !(automation.total > 0)) return;
+    const parts = [[official, '공식 자료와 대조'], [news, '뉴스에 보도되면 고침'], [manual.length, '자동으로 못 고침']];
+    const bar = box.querySelector('.atlas-methods-bar');
+    parts.forEach(([n], i) => { bar.children[i].style.flexGrow = n; });
+    bar.setAttribute('aria-label', parts.map(([n, label]) => `${label} ${n}개`).join(', '));
+    box.querySelector('.atlas-methods-key').replaceChildren(...parts.map(([n, label]) => {
+      const li = make('li', `${label} `);
+      li.append(make('b', `${n}개`));
+      return li;
+    }));
+    const details = box.querySelector('details');
+    details.hidden = !manual.length;
+    details.querySelector('summary').textContent = `자동으로 못 고치는 ${manual.length}개 보기`;
+    details.querySelector('ul').replaceChildren(...manual.map(m => { const li = make('li'); li.append(make('b', m.title), make('span', m.reason)); return li; }));
+    box.hidden = false;
+  }
+
+  let counted = {};
+  async function showRecent() {
+    try {
+      const response = await fetch('./data/catalog.json', { cache: 'no-cache', signal: AbortSignal.timeout(20_000) });
+      if (!response.ok) return;
+      const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+      const list = recentChanges(await response.json(), today, RECENT_DAYS);
+      const box = dialog.querySelector('[data-recent]');
+      box.querySelector('ul').replaceChildren(...(list.length ? list.map(changeLine) : [make('li', '바뀐 사람이 없습니다.')]));
+      box.hidden = false;
+    } catch { /* 명단을 읽지 못하면 이 칸을 비워 둔다. */ }
+  }
+
+  // 자동으로 정하지 못한 항목은 GitHub 검토 이슈에 쌓인다.
+  async function showTrouble() {
+    const box = dialog.querySelector('[data-trouble]');
+    let groups = null;
+    try {
+      const response = await fetch(ISSUES, { signal: AbortSignal.timeout(6000) });
+      if (response.ok) groups = issueLines(await response.json());
+    } catch { /* 아래에서 알린다. */ }
+    const parts = [];
+    if (counted.search_error > 0) parts.push(make('p', `뉴스 조회에 실패한 직위 ${counted.search_error}개`));
+    if (counted.official_review > 0) parts.push(make('p', `연결된 공식 명단에서 이름을 확인하지 못한 직위 ${counted.official_review}개 (명단 접속 실패 포함, 아래 결과표에 표시)`));
+    for (const { title, url, items, more } of groups ?? []) {
+      const heading = make('p');
+      heading.append(make('b', title), ' ', outside(url, more ? `자세히 (추가 내용 ${more}건)` : '자세히'));
+      const list = make('ul');
+      list.append(...items.slice(0, 8).map(item => make('li', item)), ...(items.length > 8 ? [make('li', `그 밖에 ${items.length - 8}건`)] : []));
+      parts.push(heading, list);
+    }
+    if (!groups) parts.push(make('p', '확인할 항목을 불러오지 못했습니다.'));
+    else if (!groups.length) parts.push(make('p', '지금 열려 있는 검토 항목은 없습니다.'));
+    box.querySelector('div').replaceChildren(...parts);
+    box.hidden = false;
   }
 
   async function request(path, method = 'GET') {
@@ -159,7 +273,7 @@ function mountUpdateCheck(widget) {
       const previousPhase = state?.phase;
       state = { now: Date.now(), ...payload };
       if (dialog.open && previousPhase !== state.phase && ['done', 'failed'].includes(state.phase)
-        && lastCoverage !== String(state.runId)) void showCoverage();
+        && lastCoverage !== String(state.runId)) { void showCoverage().then(showTrouble); void showRecent(); }
       syncedAt = performance.now();
       failed = false;
     } catch {
@@ -175,12 +289,15 @@ function mountUpdateCheck(widget) {
     render();
     void request('/status');
     void showWatch();
-    void showCoverage();
+    void showCoverage().then(showTrouble);
+    void showRecent();
+    let ticks = 0;
+    clearInterval(interval);
     interval = setInterval(() => {
       if (document.hidden) return;
-      if (running() && !busy) void request('/status');
+      if (++ticks % 5 === 0 && running() && !busy) void request('/status');
       else render();
-    }, 5000);
+    }, 1000);
   });
   dialog.addEventListener('close', () => clearInterval(interval));
   confirm.addEventListener('click', () => void request('/scan', 'POST'));
