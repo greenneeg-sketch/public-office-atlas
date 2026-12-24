@@ -5,7 +5,8 @@
 // 직책(지역 포함)이 정확히 일치할 때만 반영하고, 애매하면 반영하지 않는다
 // (애매한 건은 인사 검토 이슈가 잡는다).
 import { actingOfficeId, closeTerm, leaveOffice, outletOf, resolvePerson, OFFICE_KEYWORDS } from './appointment-autoapply.js';
-import { actingIn, appointeeIn, movedFromIn, cleanTitle, compact, departureIn, isPersonName } from './headline-match.js';
+import { actingIn, appointeeIn, movedFromIn, cleanTitle, compact, departureIn } from './headline-match.js';
+import { HEADS, partyLeadersIn } from './party-headline.js';
 
 const NOT_YET = ['사의', '검토', '전망', '예정', '촉구', '요구', '요청', '후보', '출마', '경선', '가능성', '논란', '반대', '철회',
   '제청', '차기', '유력', '거론', '하마평', '인선'];
@@ -20,7 +21,6 @@ const shiftDay = (iso, days) => {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 };
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // 자동 반영 대상 직책: 기초자치단체장, 법원장(대법원장 제외), 시도교육감,
 // 시도의회 의장, 그리고 나머지 국내(KR) 직책 전부.
@@ -387,38 +387,35 @@ export function applyActing(catalog, change) {
   return person;
 }
 
-// 정당 지도부: assembly-members.json leadership.parties의 기존 직책만 교체한다.
-// "더불어민주당 당대표에 홍길동 선출"처럼 정당+직책+이름이 정확히 맞을 때만.
-export function detectPartyLeadership(articles, assembly) {
+// 정당 지도부: assembly-members.json leadership.parties에 있는 자리만 교체한다.
+// 원내대표는 그 당 현직 의원만 맡으므로, 명부에 없는 이름이면 지방의회 이야기로 보고 버린다.
+export function detectPartyLeadership(articles, assembly, review) {
+  const byRole = new Map();
+  for (const article of articles) for (const { party, role, name } of partyLeadersIn(cleanTitle(article.title))) {
+    const key = `${party}|${HEADS.includes(role) ? 'head' : role}`;
+    if (!byRole.has(key)) byRole.set(key, new Map());
+    const names = byRole.get(key);
+    if (!names.has(name)) names.set(name, []);
+    names.get(name).push({ article, role });
+  }
   const found = [];
-  const parties = assembly.leadership?.parties ?? {};
-  for (const [party, roles] of Object.entries(parties)) {
-    for (const role of roles) {
-      const byName = new Map();
-      for (const a of articles) {
-        const t = cleanTitle(a.title);
-        if (!t.includes(party) || !t.includes(role.title)) continue;
-        if (!/(선출|당선|취임)/.test(t)) continue;
-        if (undecided(t)) continue;
-        const e = esc(role.title);
-        const candidates = [
-          t.match(new RegExp(`${e}(?:에|으로|로)?\\s*([가-힣]{2,4})(?:이|가)?\\s*(?:선출|당선|취임)`))?.[1],
-          t.match(new RegExp(`([가-힣]{2,4})(?:이|가|,)?\\s*(?:신임\\s*)?(?:${esc(party)}\\s*)?${e}(?:에|으로|로)?\\s*(?:선출|당선|취임)`))?.[1]
-        ].filter(n => isPersonName(n) && n !== role.name);
-        if (!candidates.length) continue;
-        const name = candidates[0];
-        if (!byName.has(name)) byName.set(name, []);
-        byName.get(name).push(a);
-      }
-      const confirmed = [...byName.entries()].filter(([, hits]) => twoOutlets(hits));
-      if (confirmed.length !== 1) continue;
-      const [name, hits] = confirmed[0];
-      const latest = hits.reduce((a, b) => (a.date > b.date ? a : b));
-      found.push({
-        type: 'party-leadership', party, title: role.title, name,
-        previousName: role.name, startsOn: kstDate(latest.date), articles: hits.slice(0, 3)
-      });
+  for (const [party, roles] of Object.entries(assembly.leadership?.parties ?? {})) for (const role of roles) {
+    const names = byRole.get(`${party}|${HEADS.includes(role.title) ? 'head' : role.title}`) ?? new Map();
+    const isMember = name => (assembly.members ?? []).some(m => m.name === name && m.party === party);
+    const confirmed = [...names].filter(([name, hits]) => twoOutlets(hits.map(h => h.article))
+      && (isMember(name) || (role.title !== '원내대표' && name.length > 2)));
+    // 이름이 엇갈리면 어느 쪽도 반영하지 않는다. 현직자의 이름도 함께 센다.
+    if (confirmed.length !== 1 || confirmed[0][0] === role.name) continue;
+    const [name, hits] = confirmed[0];
+    const list = hits.map(h => h.article);
+    if (role.previous?.name === name) {
+      review?.push({ type: 'party-leadership', title: `${party} ${role.title}`, holderName: role.name, name, reason: '전에 이 자리를 맡았던 사람', articles: list.slice(0, 3) });
+      continue;
     }
+    const heads = hits.filter(h => h.role === '비상대책위원장').length;
+    const newTitle = !HEADS.includes(role.title) ? role.title : heads * 2 > hits.length ? '비상대책위원장' : '당대표';
+    found.push({ type: 'party-leadership', party, title: role.title, newTitle, name, previousName: role.name,
+      startsOn: kstDate(earliest(list).date), articles: list.slice(0, 3) });
   }
   return found;
 }
@@ -429,14 +426,15 @@ export function applyPartyLeadership(assembly, change) {
   if (!role || role.name === change.name) return false;
   // 같은 날 여러 자리가 바뀌어도 출처가 섞이지 않게 정당과 자리의 순서를 붙인다.
   const sourceId = `auto-party-${change.startsOn}-${Object.keys(assembly.leadership.parties).indexOf(change.party)}-${roles.indexOf(role)}`;
-  role.previous = { name: role.name, memberId: role.memberId, sourceId: role.sourceId };
+  role.previous = { title: role.title, name: role.name, memberId: role.memberId, sourceId: role.sourceId };
   delete role.recheck;
   assembly.leadership.sources[sourceId] = {
     datedOn: change.startsOn,
-    title: `${change.party} ${change.title} ${change.name} 선출 보도 (자동 반영)`,
+    title: `${change.party} ${change.newTitle ?? change.title} ${change.name} 선출 보도 (자동 반영)`,
     url: change.articles[0].link
   };
   const members = (assembly.members ?? []).filter(m => m.name === change.name && m.party === change.party);
+  role.title = change.newTitle ?? change.title;
   role.name = change.name;
   role.memberId = members.length === 1 ? members[0].id : null;
   role.sourceId = sourceId;

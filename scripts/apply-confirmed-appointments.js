@@ -98,7 +98,7 @@ try {
   }
   const assembly = JSON.parse(await readFile('data/assembly-members.json', 'utf8'));
   let assemblyChanged = false;
-  for (const change of detectPartyLeadership(broad, assembly)) {
+  for (const change of detectPartyLeadership(broad, assembly, review)) {
     if (applyPartyLeadership(assembly, change)) {
       assemblyChanged = true;
       extended.push(`${change.party} ${change.title} ${change.previousName}→${change.name}`);
