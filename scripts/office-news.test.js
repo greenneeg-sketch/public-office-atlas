@@ -42,3 +42,15 @@ test('북한 직책은 통일부 기구도의 같은 자리에 적힌 이름과 
   assert.notEqual(status({ seats: other, url: 'https://chart.example' }), 'official_names');
   assert.notEqual(status(null), 'official_names');
 });
+
+test('공식 사이트가 열리지 않으면 마지막 정식 대조 기록과 견주고, 이름이 다르면 확인 대상으로 남긴다', () => {
+  const nk = targets.find(t => t.chartKey && t.holders.length === 1), url = 'https://agency.example';
+  const court = { id: 'constitutional-justice', terms: ['헌법재판관'], rosters: [{ url }], holders: ['김하나', '박두리'].map(name => ({ name, term: { sources: [], verificationSources: [] } })) };
+  const row = (target, rosters, pages = new Map()) => reportRow(target, { articles: [] }, pages, null, rosters).status;
+  assert.equal(row(nk, { 'north-korea': { [nk.chartKey]: [`${nk.holders[0].name}:123`] } }), 'official_names');
+  assert.notEqual(row(nk, { 'north-korea': { [nk.chartKey]: ['다른이:123'] } }), 'official_names');
+  assert.equal(row(court, { shared: { 'constitutional-justice': ['김하나', '박두리'] } }), 'official_names');
+  assert.equal(row(court, { shared: { 'constitutional-justice': ['김하나'] } }), 'official_review');
+  // 사이트가 열렸는데 이름이 없으면 옛 기록으로 덮지 않는다.
+  assert.equal(row(court, { shared: { 'constitutional-justice': ['김하나', '박두리'] } }, new Map([[url, { text: '<p>김하나</p>' }]])), 'official_review');
+});

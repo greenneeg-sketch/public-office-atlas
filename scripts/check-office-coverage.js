@@ -59,7 +59,7 @@ const feedFor = batch => {
 };
 
 const rosterUrls = [...new Set(targets.flatMap(target => target.rosters.map(source => source.url)))];
-// 기구도를 못 읽으면 북한 직책을 '공식 자료 추가 확인'으로 남긴다.
+// 기구도를 못 읽으면 마지막 정식 대조 기록과 견준다.
 async function readChart() {
   if (values.offline) return null;
   try {
@@ -93,13 +93,14 @@ const [feeds, rosterPages, chart] = await Promise.all([
   readChart()
 ]);
 const pages = new Map(rosterPages);
-const rows = batches.flatMap((batch, i) => batch.map(target => reportRow(target, feeds[i], pages, chart)));
+const rosters = await data('official-rosters');
+const rows = batches.flatMap((batch, i) => batch.map(target => reportRow(target, feeds[i], pages, chart, rosters)));
 const labels = { review: '인사 보도 검토', search_error: '뉴스 조회 실패', official_names: '공식 자료에 등록 이름 있음',
   official_review: '공식 자료 추가 확인', no_signal: '관련 보도 없음 · 재임 미확인' };
 const counts = Object.fromEntries(Object.keys(labels).map(status => [status, rows.filter(row => row.status === status).length]));
 const summary = { runId: process.env.GITHUB_RUN_ID ?? null, checkedAt: new Date().toISOString(), total: targets.length,
   searched: rows.filter(row => !row.feedError).length, counts,
-  automation: automationMethods(catalog, { rosters: await data('official-rosters'), foreign: await data('foreign-offices'), pages: await data('official-pages'), seen: await data('official-page-names') }) };
+  automation: automationMethods(catalog, { rosters, foreign: await data('foreign-offices'), pages: await data('official-pages'), seen: await data('official-page-names') }) };
 
 function csv(values) {
   return values.map(value => {

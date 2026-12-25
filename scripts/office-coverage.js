@@ -76,7 +76,11 @@ export function chartNames(target, seats) {
   return target.holders.filter(holder => listed.has(plainName(holder.name))).map(holder => holder.name);
 }
 
-export function reportRow(target, feed, pages, chart = null) {
+// 사이트가 잠시 열리지 않으면 날마다 도는 정식 대조가 마지막으로 읽은 명단(data/official-rosters.json)과 견준다.
+export const lastSeen = (target, rosters) => (rosters?.['north-korea']?.[target.chartKey] ?? rosters?.shared?.[target.id] ?? [])
+  .map(entry => entry.split(':')[0]);
+
+export function reportRow(target, feed, pages, chart = null, rosters = null) {
   const news = (feed.articles ?? []).filter(article => {
     const headline = article.title.replace(/\s+-\s+[^-]+$/, '');
     const text = squash(headline);
@@ -96,6 +100,12 @@ export function reportRow(target, feed, pages, chart = null) {
   }
   const seat = target.chartKey ? chartNames(target, chart?.seats) : [];
   if (seat.length) rosterNames.set(chart.url, seat);
+  const closed = target.chartKey ? !chart : unavailable.length > 0;
+  if (closed) {
+    const seen = new Set(lastSeen(target, rosters));
+    const names = target.holders.map(holder => holder.name).filter(name => seen.has(plainName(name)));
+    if (names.length) rosterNames.set('(마지막 정식 대조 기록)', names);
+  }
   const known = new Set([...rosterNames.values()].flat());
   const official = target.holders.length > 0 && target.holders.every(holder => known.has(holder.name));
   const status = news.length ? 'review' : feed.error ? 'search_error'
