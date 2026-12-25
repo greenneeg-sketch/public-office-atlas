@@ -19,6 +19,7 @@ const JOBS = {
   'official-pages.yml north-korea': '북한',
   'official-pages.yml foreign': '해외 주요 인사',
   'official-pages.yml shared': '공식 자료와 비교합니다',
+  'official-pages.yml local-heads': '시장, 군수, 구청장은 매일 아침 협의회의 회원 명단과',
   'official-pages.yml recheck': '임명이 취소되면 되돌립니다',
   'official-pages.yml portraits': '공식 사진을 찾아 넣습니다',
   'secretariat-roster.yml compare': '청와대',

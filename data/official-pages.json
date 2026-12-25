@@ -138,6 +138,12 @@
   ]
  },
  {
+  "url": "https://council.gyeongnam.go.kr/chairman/pages/cmsGreeting.do",
+  "officeIds": [
+   "council-gyeongnam-chair"
+  ]
+ },
+ {
   "url": "https://council.sejong.go.kr/mnu/aoc/chairmanComposite.do",
   "officeIds": [
    "council-sejong-chair"
@@ -519,6 +525,18 @@
   ]
  },
  {
+  "url": "https://mayor.daegu.go.kr/index.do?menu_id=00938605",
+  "officeIds": [
+   "local-governor-daegu"
+  ]
+ },
+ {
+  "url": "https://mayor.seoul.go.kr/oh/intro/profile.do",
+  "officeIds": [
+   "local-governor-seoul"
+  ]
+ },
+ {
   "url": "https://mcee.go.kr/minister/web/index.do?menuId=364",
   "officeIds": [
    "climate-minister"
@@ -627,6 +645,18 @@
   ]
  },
  {
+  "url": "https://state.gwd.go.kr/governor-gs",
+  "officeIds": [
+   "local-governor-gangwon"
+  ]
+ },
+ {
+  "url": "https://state.gwd.go.kr/governor-gs/sh-story/profile",
+  "officeIds": [
+   "local-governor-gangwon"
+  ]
+ },
+ {
   "url": "https://suwon.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
   "officeIds": [
    "district-court-suwon-chief"
@@ -669,15 +699,57 @@
   ]
  },
  {
+  "url": "https://www.assembly.go.kr/portal/main/contents.do?menuNo=600262",
+  "officeIds": [
+   "speaker"
+  ]
+ },
+ {
+  "url": "https://www.busan.go.kr/mayor/profile",
+  "officeIds": [
+   "local-governor-busan"
+  ]
+ },
+ {
+  "url": "https://www.cbe.go.kr/intend/cm/cntnts/cntntsView.do?mi=10050&cntntsId=35339",
+  "officeIds": [
+   "edu-chungbuk-superintendent"
+  ]
+ },
+ {
   "url": "https://www.cbpolice.go.kr/intro/leader-msg.pol",
   "officeIds": [
    "regional-police-cbpolice-chief"
   ]
  },
  {
+  "url": "https://www.chungbuk.go.kr/governor/contents.do?key=720",
+  "officeIds": [
+   "local-governor-chungbuk"
+  ]
+ },
+ {
+  "url": "https://www.chungnam.go.kr/governor.do",
+  "officeIds": [
+   "local-governor-chungnam"
+  ]
+ },
+ {
   "url": "https://www.cio.go.kr/content/102",
   "officeIds": [
    "cio-chief"
+  ]
+ },
+ {
+  "url": "https://www.cne.go.kr/pwauthBoard/list.do?boardID=3205&m=0401&s=super",
+  "officeIds": [
+   "edu-chungnam-superintendent"
+  ]
+ },
+ {
+  "url": "https://www.cnpolice.go.kr/intro/leader-msg.pol",
+  "officeIds": [
+   "regional-police-cnpolice-chief"
   ]
  },
  {
@@ -693,6 +765,12 @@
   ]
  },
  {
+  "url": "https://www.dje.go.kr/sub/info.do?page=5030&s=dje&m=0501",
+  "officeIds": [
+   "edu-daejeon-superintendent"
+  ]
+ },
+ {
   "url": "https://www.djpolice.go.kr/intro/leader-msg.pol",
   "officeIds": [
    "regional-police-djpolice-chief"
@@ -702,6 +780,30 @@
   "url": "https://www.forest.go.kr/kfsweb/kfi/kfs/cms/cmsView.do?mn=NKFS_01_03_01&cmsId=FC_000099",
   "officeIds": [
    "forest-chief"
+  ]
+ },
+ {
+  "url": "https://www.fsc.go.kr/fsc020101",
+  "officeIds": [
+   "fsc-chair"
+  ]
+ },
+ {
+  "url": "https://www.ftc.go.kr/www/contents.do?key=409",
+  "officeIds": [
+   "ftc-chair"
+  ]
+ },
+ {
+  "url": "https://www.gb.go.kr/governor/page/10506/10208.do",
+  "officeIds": [
+   "local-governor-gyeongbuk"
+  ]
+ },
+ {
+  "url": "https://www.gg.go.kr/governor",
+  "officeIds": [
+   "local-governor-gyeonggi"
   ]
  },
  {
@@ -717,15 +819,69 @@
   ]
  },
  {
+  "url": "https://www.goe.go.kr/gyeonggiedu/cm/cntnts/cntntsView.do?mi=11351&cntntsId=1778",
+  "officeIds": [
+   "edu-gyeonggi-superintendent"
+  ]
+ },
+ {
+  "url": "https://www.gwe.go.kr/intendent/content.do?key=bTIzMDcyMDMzMDg3MDc=",
+  "officeIds": [
+   "edu-gangwon-superintendent"
+  ]
+ },
+ {
+  "url": "https://www.gyeongnam.go.kr/governor/index.gyeong?menuCd=DOM_000002817000000000",
+  "officeIds": [
+   "local-governor-gyeongnam"
+  ]
+ },
+ {
+  "url": "https://www.humanrights.go.kr/base/contents/view?contentsNo=7&menuLevel=3&menuNo=102",
+  "officeIds": [
+   "human-rights-chair"
+  ]
+ },
+ {
   "url": "https://www.icpolice.go.kr/intro/leader-msg.pol",
   "officeIds": [
    "regional-police-icpolice-chief"
   ]
  },
  {
+  "url": "https://www.incheon.go.kr/mayor_9",
+  "officeIds": [
+   "local-governor-incheon"
+  ]
+ },
+ {
+  "url": "https://www.jbe.go.kr/index.jbe?menuCd=DOM_000000501002000000",
+  "officeIds": [
+   "edu-jeonbuk-superintendent"
+  ]
+ },
+ {
   "url": "https://www.jbpolice.go.kr/index.police?menuCd=DOM_000000205001001000",
   "officeIds": [
    "regional-police-jbpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000201000000000",
+  "officeIds": [
+   "local-governor-jeonbuk"
+  ]
+ },
+ {
+  "url": "https://www.jge.go.kr/gov/cm/cntnts/cntntsView.do?mi=1525&cntntsId=519",
+  "officeIds": [
+   "edu-jeonnam-gwangju-superintendent"
+  ]
+ },
+ {
+  "url": "https://www.jje.go.kr/index.jje?menuCd=DOM_000001101000000000",
+  "officeIds": [
+   "edu-jeju-superintendent"
   ]
  },
  {
@@ -738,6 +894,36 @@
   "url": "https://www.kasa.go.kr/kor/sub06_02_02.do",
   "officeIds": [
    "kasa-chief"
+  ]
+ },
+ {
+  "url": "https://www.kdca.go.kr/kdca/2896/subview.do",
+  "officeIds": [
+   "kdca-chief"
+  ]
+ },
+ {
+  "url": "https://www.kdca.go.kr/kdca/2897/subview.do",
+  "officeIds": [
+   "kdca-chief"
+  ]
+ },
+ {
+  "url": "https://www.khs.go.kr/html/HtmlPage.do?pg=/introduce/director_01.jsp&mn=NS_05_04_01",
+  "officeIds": [
+   "heritage-chief"
+  ]
+ },
+ {
+  "url": "https://www.kma.go.kr/kma/org/chief/about_01.jsp",
+  "officeIds": [
+   "kma-chief"
+  ]
+ },
+ {
+  "url": "https://www.kma.go.kr/kma/org/chief/about_02.jsp",
+  "officeIds": [
+   "kma-chief"
   ]
  },
  {
@@ -762,6 +948,12 @@
   "url": "https://www.mcee.go.kr/minister/web/index.do?menuId=401",
   "officeIds": [
    "climate-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://www.mcst.go.kr/usr/minister/intro/minGreeting.jsp",
+  "officeIds": [
+   "culture-minister"
   ]
  },
  {
@@ -814,6 +1006,12 @@
   ]
  },
  {
+  "url": "https://www.moel.go.kr/cyber/intro/intro/list.do",
+  "officeIds": [
+   "labor-minister"
+  ]
+ },
+ {
   "url": "https://www.mof.go.kr/page/ko/selectPage.do?menuSeq=417&pageSeq=435",
   "officeIds": [
    "oceans-vice-minister"
@@ -823,6 +1021,30 @@
   "url": "https://www.mof.go.kr/page/ko/selectPage.do?menuSeq=468&pageSeq=441",
   "officeIds": [
    "oceans-minister"
+  ]
+ },
+ {
+  "url": "https://www.mofa.go.kr/www/wpge/m_4168/contents.do",
+  "officeIds": [
+   "foreign-affairs-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://www.mofa.go.kr/www/wpge/m_4169/contents.do",
+  "officeIds": [
+   "foreign-affairs-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://www.mogef.go.kr/am/mui/am_mui_f001.do",
+  "officeIds": [
+   "gender-minister"
+  ]
+ },
+ {
+  "url": "https://www.mogef.go.kr/am/mui/am_mui_f002.do",
+  "officeIds": [
+   "gender-minister"
   ]
  },
  {
@@ -868,15 +1090,63 @@
   ]
  },
  {
+  "url": "https://www.moj.go.kr/minister/2089/subview.do",
+  "officeIds": [
+   "justice-minister"
+  ]
+ },
+ {
+  "url": "https://www.moj.go.kr/moj/1795/subview.do",
+  "officeIds": [
+   "justice-vice-minister"
+  ]
+ },
+ {
   "url": "https://www.moleg.go.kr/menu.es?mid=a10704010000",
   "officeIds": [
    "legislation-chief"
   ]
  },
  {
+  "url": "https://www.molit.go.kr/USR/WPGE0201/m_36398/DTL.jsp",
+  "officeIds": [
+   "land-minister"
+  ]
+ },
+ {
+  "url": "https://www.molit.go.kr/USR/WPGE0201/m_36414/DTL.jsp",
+  "officeIds": [
+   "land-vice-minister-1"
+  ]
+ },
+ {
+  "url": "https://www.molit.go.kr/USR/WPGE0201/m_36415/DTL.jsp",
+  "officeIds": [
+   "land-vice-minister-2"
+  ]
+ },
+ {
+  "url": "https://www.motir.go.kr/kor/contents/70",
+  "officeIds": [
+   "industry-minister"
+  ]
+ },
+ {
   "url": "https://www.mpb.go.kr/content.do?key=2607150099",
   "officeIds": [
    "budget-minister"
+  ]
+ },
+ {
+  "url": "https://www.mpb.go.kr/content.do?key=2607150103",
+  "officeIds": [
+   "budget-vice-minister"
+  ]
+ },
+ {
+  "url": "https://www.mpb.go.kr/content.do?key=2607150104",
+  "officeIds": [
+   "budget-vice-minister"
   ]
  },
  {
@@ -934,6 +1204,12 @@
   ]
  },
  {
+  "url": "https://www.nis.go.kr/ID/1_1.do",
+  "officeIds": [
+   "nis-director"
+  ]
+ },
+ {
   "url": "https://www.nssc.go.kr/ko/cms/FR_CON/index.do?MENU_ID=990",
   "officeIds": [
    "nssc-chair"
@@ -943,6 +1219,36 @@
   "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6752&cntntsId=8151",
   "officeIds": [
    "nts-chief"
+  ]
+ },
+ {
+  "url": "https://www.opm.go.kr/opm/office/profile01.do",
+  "officeIds": [
+   "gov-coordination-chief"
+  ]
+ },
+ {
+  "url": "https://www.opm.go.kr/opm/prime/greetings.do",
+  "officeIds": [
+   "prime-minister"
+  ]
+ },
+ {
+  "url": "https://www.opm.go.kr/opm/prime/profile.do",
+  "officeIds": [
+   "prime-minister"
+  ]
+ },
+ {
+  "url": "https://www.pen.go.kr/superintendent/cm/cntnts/cntntsView.do?mi=31437&cntntsId=558",
+  "officeIds": [
+   "edu-busan-superintendent"
+  ]
+ },
+ {
+  "url": "https://www.pps.go.kr/dir/content.do?key=00523",
+  "officeIds": [
+   "pps-chief"
   ]
  },
  {
@@ -991,6 +1297,18 @@
   "url": "https://www.sci.go.kr/suwon/content.do?key=121011",
   "officeIds": [
    "sci-suwon-chief"
+  ]
+ },
+ {
+  "url": "https://www.sejong.go.kr/mayor.do",
+  "officeIds": [
+   "local-governor-sejong"
+  ]
+ },
+ {
+  "url": "https://www.sejong.go.kr/mayor/sub01_01.do",
+  "officeIds": [
+   "local-governor-sejong"
   ]
  },
  {
@@ -1162,9 +1480,21 @@
   ]
  },
  {
+  "url": "https://www.spo.go.kr/site/highseoul/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-highseoul-chief"
+  ]
+ },
+ {
   "url": "https://www.spo.go.kr/site/highsuwon/05/10501010000002018102506.jsp",
   "officeIds": [
    "regional-prosecution-highsuwon-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/hongseong/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-hongseong-chief"
   ]
  },
  {
@@ -1201,6 +1531,12 @@
   "url": "https://www.spo.go.kr/site/jeonju/ex/general/General_List.do",
   "officeIds": [
    "regional-prosecution-jeonju-chief"
+  ]
+ },
+ {
+  "url": "https://www.spo.go.kr/site/jinju/05/10501010000002018102506.jsp",
+  "officeIds": [
+   "regional-prosecution-jinju-chief"
   ]
  },
  {
@@ -1375,6 +1711,12 @@
   "url": "https://www.spo.go.kr/site/yeongwol/ex/general/General_List.do",
   "officeIds": [
    "regional-prosecution-yeongwol-chief"
+  ]
+ },
+ {
+  "url": "https://www.ulsan.go.kr/u/mayor",
+  "officeIds": [
+   "local-governor-ulsan"
   ]
  },
  {

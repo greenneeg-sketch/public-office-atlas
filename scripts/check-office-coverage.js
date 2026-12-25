@@ -4,7 +4,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { automationMethods } from './automation-methods.js';
 import { CHART_URLS, parseChart } from './north-korea-chart.js';
-import { PATIENT, download as officialDownload } from './official-download.js';
+import { PATIENT, download as officialDownload, fetchPage } from './official-download.js';
 import { coverageTargets, readFeed, reportRow, searchQuery } from './office-coverage.js';
 
 const { values } = parseArgs({ options: { report: { type: 'string' }, offline: { type: 'boolean' } } });
@@ -17,7 +17,7 @@ const batches = [];
 for (let i = 0; i < targets.length; i += 4) batches.push(targets.slice(i, i + 4));
 
 async function download(url, maxBytes = 2_000_000) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000),
+  const res = await fetchPage(url, { signal: AbortSignal.timeout(8000),
     headers: { 'User-Agent': 'PublicOfficeAtlas/1.0 (public personnel source monitoring)' } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const reader = res.body.getReader();

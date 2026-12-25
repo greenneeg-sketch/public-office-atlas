@@ -69,7 +69,11 @@ export const SHARED_SEATS = [
   { officeId: 'constitutional-justice', termYears: 6, url: `${COURT}kor/06/10602010000002020100509.jsp`, source: '헌법재판소 · 현직 재판관 소개', parse: parseConstitutional,
     startsUrl: `${COURT}history/02/10201000000002020101203.jsp`, parseStarts: parseInaugurations },
   { officeId: 'deputy-speaker', assembly: true, url: `${ASSEMBLY}main/contents.do?menuNo=600261`, source: '국회 · 국회부의장 소개', parse: parseDeputies },
-  { officeId: 'budget-accounts-chair', assembly: true, url: `${ASSEMBLY}cnts/cntsCont/dataA.do?cntsDivCd=CMMIT&menuNo=600238`, source: '국회 · 위원회 현황', parse: html => parseChair(html, '예산결산특별위원회') }
+  { officeId: 'budget-accounts-chair', assembly: true, url: `${ASSEMBLY}cnts/cntsCont/dataA.do?cntsDivCd=CMMIT&menuNo=600238`, source: '국회 · 위원회 현황', parse: html => parseChair(html, '예산결산특별위원회') },
+  // 위원회 이름은 공식 이름 그대로 적는다. 이름이 바뀌면 칸을 찾지 못해 작업이 실패로 알려진다.
+  ...Object.entries({ 'education-chair': '교육위원회', 'agriculture-oceans-chair': '농림축산식품해양수산위원회', 'trade-smes-chair': '산업통상자원중소벤처기업위원회',
+    'health-welfare-chair': '보건복지위원회', 'climate-labor-chair': '기후에너지환경노동위원회' }).map(([officeId, committee]) => ({ officeId, assembly: true,
+    url: `${ASSEMBLY}cnts/cntsCont/dataA.do?cntsDivCd=CMMIT&menuNo=600238`, source: '국회 · 위원회 현황', parse: html => parseChair(html, committee) }))
 ];
 const rule = id => SHARED_SEATS.find(s => s.officeId === id);
 const listed = seat => seat.people.map(p => p.name).sort();
@@ -149,7 +153,7 @@ export function renderShared(catalog, seats, { pending, held, applied }, failure
   return {
     summary: `## 여러 명이 함께 맡는 자리\n\n${seats.length}자리 확인, 자동 반영 ${applied.length}건, 확인 필요 ${lines.length}건, 읽지 못함 ${failures.length}건 (${today})\n`
       + [...applied.map(a => `\n- 반영: ${a.text}`), ...waiting.map(l => `\n${l}`), ...lines.map(l => `\n${l}`), ...failures.map(f => `\n- 읽지 못함: ${f}`)].join('') + '\n',
-    issue: lines.length ? `대법관, 헌법재판관, 국회부의장, 예산결산특별위원장의 공식 명단이 사이트와 다르지만 자동으로 정하지 못했습니다.\n\n${lines.join('\n')}\n\n`
+    issue: lines.length ? `대법관, 헌법재판관, 국회부의장, 국회 위원장의 공식 명단이 사이트와 다르지만 자동으로 정하지 못했습니다.\n\n${lines.join('\n')}\n\n`
       + `차이가 없어지면 자동으로 닫힙니다.\n\n<!-- shared-seats:${fingerprint} -->\n` : null
   };
 }

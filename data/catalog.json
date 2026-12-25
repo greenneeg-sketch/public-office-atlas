@@ -15805,22 +15805,30 @@
   {
    "id": "local-gyeongbuk-16-head",
    "organizationId": "local-gyeongbuk-16",
-   "title": "고령군수 권한대행",
+   "title": "고령군수",
    "country": "KR",
    "parentId": null,
    "aliases": [
-    "고령군수 권한대행",
+    "고령군수",
     "군수",
     "기초단체장",
-    "기초자치단체장",
-    "무소속"
+    "기초자치단체장"
    ],
    "asOf": "2026-12-18",
    "structureFrom": "2026-07-01",
    "structureSourceIds": [
     "basic-local-heads-2026",
     "local-government-term-law"
-   ]
+   ],
+   "vacant": true
+  },
+  {
+   "id": "local-gyeongbuk-16-head-acting",
+   "organizationId": "local-gyeongbuk-16",
+   "title": "고령군수 권한대행",
+   "country": "KR",
+   "parentId": "local-gyeongbuk-16-head",
+   "asOf": "2026-12-18"
   },
   {
    "id": "local-gyeongbuk-17-head",
@@ -56177,7 +56185,7 @@
    ]
   },
   {
-   "officeId": "local-gyeongbuk-16-head",
+   "officeId": "local-gyeongbuk-16-head-acting",
    "personId": "local-gyeongbuk-16-head-holder",
    "startsOn": "2026-09-01",
    "endsOn": null,

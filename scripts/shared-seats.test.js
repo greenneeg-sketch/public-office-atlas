@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { decideShared, parseChair, parseConstitutional, parseDeputies, parseInaugurations, parseSupreme, renderShared, settleShared } from '../src/shared-seats.js';
+import { SHARED_SEATS, decideShared, parseChair, parseConstitutional, parseDeputies, parseInaugurations, parseSupreme, renderShared, settleShared } from '../src/shared-seats.js';
 import { download } from './official-download.js';
 import { pageHtml } from './official-pages.js';
 import { officeholdersOn } from '../src/catalog.js';
@@ -166,9 +166,9 @@ test('처음 읽은 명단은 기억만 하고, 명단과 사이트가 어긋나
   assert.match(renderShared(catalog, [], { ...waiting, held: [] }, ['대법관: 시간 초과'], '2026-12-25').summary, /시간 초과/);
 });
 
-test('실제 자료의 네 자리는 기억한 공식 명단과 같다', () => {
+test('실제 자료의 여러 명 자리와 위원장 자리는 기억한 공식 명단과 같다', () => {
   const read = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
   const memory = read('official-rosters').shared;
-  assert.deepEqual(Object.keys(memory).sort(), ['budget-accounts-chair', 'constitutional-justice', 'deputy-speaker', 'supreme-justice']);
+  assert.deepEqual(Object.keys(memory).sort(), SHARED_SEATS.map(s => s.officeId).sort());
   assert.equal(read('catalog').terms.filter(t => t.officeId === 'budget-accounts-chair' && !t.endsOn).length, 1);
 });

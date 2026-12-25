@@ -77,7 +77,7 @@ export function chartNames(target, seats) {
 }
 
 // 사이트가 잠시 열리지 않으면 날마다 도는 정식 대조가 마지막으로 읽은 명단(data/official-rosters.json)과 견준다.
-export const lastSeen = (target, rosters) => (rosters?.['north-korea']?.[target.chartKey] ?? rosters?.shared?.[target.id] ?? [])
+export const lastSeen = (target, rosters) => (rosters?.['north-korea']?.[target.chartKey] ?? rosters?.shared?.[target.id] ?? rosters?.local?.[target.id] ?? [])
   .map(entry => entry.split(':')[0]);
 
 export function reportRow(target, feed, pages, chart = null, rosters = null) {

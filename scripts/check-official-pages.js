@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util';
 import { WIKI_PAGES, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, readCourts, renderReport, rotate } from './official-pages.js';
 import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
+import { fetchPage } from './official-download.js';
 import { SHARED_SEATS } from '../src/shared-seats.js';
 import { createSearch } from './personnel-search.js';
 
@@ -22,7 +23,7 @@ const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import
 
 const failures = new Map();
 async function load(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(12_000),
+  const response = await fetchPage(url, { signal: AbortSignal.timeout(12_000),
     headers: { 'User-Agent': 'PublicOfficeAtlas/1.0 (public personnel source monitoring)' } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return pageText(new Uint8Array(await response.arrayBuffer()), response.headers.get('content-type') ?? '');

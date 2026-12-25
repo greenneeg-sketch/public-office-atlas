@@ -15,7 +15,7 @@ export function automationMethods(catalog, { rosters, foreign, pages, seen }) {
   for (const office of catalog.offices.filter(o => !o.structureUntil)) {
     const org = orgs.get(office.organizationId);
     result.total++;
-    if (office.id.startsWith('nk-') ? chart.has(chartSeat(office)) : staff.has(office.title) && org?.id === 'executive' || abroad.has(office.id) || paged.has(office.id) || SHARED_SEATS.some(s => s.officeId === office.id)) result.official++;
+    if (office.id.startsWith('nk-') ? chart.has(chartSeat(office)) : staff.has(office.title) && org?.id === 'executive' || abroad.has(office.id) || paged.has(office.id) || SHARED_SEATS.some(s => s.officeId === office.id) || rosters.local?.[office.id]) result.official++;
     // 대행과 정당 대표는 뉴스의 대행·지도부 판정이 따로 맡는다.
     else if (news.has(office.id) || ACTING.test(office.title) || (org?.kind === 'party' && org.country !== 'KP' && office.title === '당대표')) result.news++;
     else {

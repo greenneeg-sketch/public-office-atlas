@@ -90,7 +90,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/foreign-holders" foreign-holders '[인사 검토] 해외 인사 대조' '자동으로 정하지 못한 해외 인사'
 
-  # 대법관, 헌법재판관, 국회부의장, 예결위원장. 공식 명단이 이틀 이어서 같을 때만 반영한다.
+  # 대법관, 헌법재판관, 국회부의장, 국회 위원장. 공식 명단이 이틀 이어서 같을 때만 반영한다.
   shared:
     permissions:
       contents: write
@@ -110,10 +110,32 @@ jobs:
       - name: Open, update or close the review issue
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/shared-seats" shared-seats '[명단 차이] 여러 명이 함께 맡는 자리' '대법관·재판관·부의장·예결위원장 명단 차이'
+        run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/shared-seats" shared-seats '[명단 차이] 여러 명이 함께 맡는 자리' '대법관·재판관·부의장·위원장 명단 차이'
       - name: Fail when an official list could not be read
         run: |
           if [ -s "$RUNNER_TEMP/shared-seats/unread.txt" ]; then cat "$RUNNER_TEMP/shared-seats/unread.txt"; exit 1; fi
+
+  # 시장·군수·구청장. 협의회 회원 명단이 다른 날에도 같을 때만 반영한다.
+  local-heads:
+    permissions:
+      contents: write
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Apply changes of mayors and county heads
+        shell: bash
+        run: scripts/publish-rosters.sh local "$RUNNER_TEMP/local-heads" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-secretariat-roster.sh "$RUNNER_TEMP/local-heads" local-heads '[명단 차이] 시장·군수·구청장 명단 대조' '시장·군수·구청장 명단 차이'
 
   # 보도로 자동 반영한 임명이 맞았는지 공식 페이지와 후속 보도로 다시 본다.
   recheck:

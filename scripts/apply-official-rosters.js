@@ -1,8 +1,9 @@
 // 통일부 권력기구도, 청와대 비서관급 명단, 해외 직책 문서, 여러 명이 함께 맡는 자리(shared)의 명단에서 바뀐 자리를 data/catalog.json에 반영한다.
-//   node scripts/apply-official-rosters.js north-korea|secretariat|foreign|shared [결과 폴더(shared만)]
+//   node scripts/apply-official-rosters.js north-korea|secretariat|foreign|shared|local [결과 폴더(shared, local만)]
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { applyRoster, confirmNominees, portalNumbers, snapshot } from '../src/roster-autoapply.js';
 import { SHARED_SEATS, renderShared, settleShared } from '../src/shared-seats.js';
+import { joinPages, listPage, localSeats, parseLocalHeads, renderLocalHeads, settleLocalHeads } from '../src/local-heads.js';
 import { settleStructure } from '../src/roster-structure.js';
 import { decide, settleActing } from '../src/foreign-holders.js';
 import { commonsPortrait, foreignRows } from './foreign-sources.js';
@@ -95,7 +96,8 @@ async function foreign() {
 // 대법관·헌법재판관·국회부의장·예결위원장. 한 곳이 막혀도 나머지는 반영하고, 막힌 곳은 결과 폴더의 unread.txt에 남겨 작업을 실패로 끝낸다.
 async function shared() {
   // 대법원 누리집은 EUC-KR이라 페이지에 적힌 글자 방식으로 읽는다.
-  const open = url => download(url, { read: async res => pageHtml(new Uint8Array(await res.arrayBuffer()), res.headers.get('content-type') ?? '') });
+  const pages = new Map(); // 국회 위원장들은 한 페이지에 함께 있다
+  const open = url => pages.get(url) ?? pages.set(url, download(url, { read: async res => pageHtml(new Uint8Array(await res.arrayBuffer()), res.headers.get('content-type') ?? '') })).get(url);
   const folder = process.argv[3], failures = [], unread = [];
   const { members } = await read('assembly-members');
   const seats = (await Promise.all(SHARED_SEATS.map(async ({ officeId, url, parse, startsUrl, parseStarts }) => {
@@ -120,6 +122,23 @@ async function shared() {
   console.log(report.summary);
 }
 
+// 시장·군수·구청장. 협의회 누리집은 한 쪽에 20곳씩 보여 준다.
+async function local() {
+  const first = parseLocalHeads(await download(listPage(1), { waits: PATIENT })), pages = [first];
+  for (let page = 2; page <= Math.ceil(first.total / Math.max(first.rows.length, 1)); page++) pages.push(parseLocalHeads(await download(listPage(page))));
+  const seats = localSeats(joinPages(pages), catalog);
+  const done = settleLocalHeads(catalog, seats, { memory: remembered.local ?? {}, pending: remembered['local-pending'] }, today);
+  const report = renderLocalHeads(catalog, seats, done, today), folder = process.argv[3];
+  if (folder) {
+    await mkdir(folder, { recursive: true });
+    await writeFile(`${folder}/summary.md`, report.summary);
+    if (report.issue) await writeFile(`${folder}/issue.md`, report.issue); else await rm(`${folder}/issue.md`, { force: true });
+  }
+  if (JSON.stringify(catalog) !== before) await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
+  await saveRosters({ ...remembered, local: done.memory, 'local-pending': done.pending });
+  console.log(report.summary);
+}
+
 async function saveRosters(next) {
   const lines = Object.entries(next).map(([name, list]) =>
     ` ${JSON.stringify(name)}: {\n${Object.entries(list).map(([key, people]) => `  ${JSON.stringify(key)}: ${JSON.stringify(people)}`).join(',\n')}\n }`);
@@ -127,8 +146,9 @@ async function saveRosters(next) {
 }
 
 if (roster === 'shared') { await shared(); process.exit(); }
+if (roster === 'local') { await local(); process.exit(); }
 const work = { 'north-korea': northKorea, secretariat, foreign }[roster];
-if (!work) throw new Error('north-korea, secretariat, foreign, shared 중 하나를 적어야 합니다.');
+if (!work) throw new Error('north-korea, secretariat, foreign, shared, local 중 하나를 적어야 합니다.');
 const { seats, result, sources } = await work();
 const text = JSON.stringify(catalog);
 for (const source of sources) {
