@@ -1,5 +1,8 @@
 import { officeholdersOn } from '../src/catalog.js';
 import { OFFICE_KEYWORDS } from '../src/appointment-autoapply.js';
+import { officeTargets } from '../src/extended-autoapply.js';
+import { chartSeat } from './north-korea-chart.js';
+import { needsReview } from './office-news.js';
 
 // Only maintained rosters, rather than dated appointment announcements or biographies.
 const liveRosters = new Set([
@@ -15,6 +18,10 @@ export function coverageTargets(catalog, now) {
   const orgs = new Map(catalog.organizations.map(org => [org.id, org]));
   const visible = new Map(officeholdersOn(catalog, catalog.asOf, true, now)
     .map(office => [office.id, office]));
+  const auto = new Map(officeTargets(catalog).map(target => [target.officeId, target]));
+  const suspended = new Set(catalog.terms.filter(t => !t.endsOn && t.status).map(t => t.officeId));
+  // 다른 자리의 현직자 이름이 나오면 그 사람의 소식이다. 대통령은 모든 인사 기사에 나오므로 뺀다.
+  const serving = new Set(catalog.offices.filter(o => o.title !== '대통령').flatMap(o => (visible.get(o.id)?.holders ?? []).map(h => h.name)).filter(name => name.length > 2));
   const candidates = catalog.offices.filter(o => !o.structureUntil).map(office => {
     const org = orgs.get(office.organizationId);
     const holders = visible.get(office.id)?.holders ?? [];
@@ -23,7 +30,8 @@ export function coverageTargets(catalog, now) {
     const rosters = [...new Map(holders.flatMap(holder => [...holder.term.sources, ...holder.term.verificationSources])
       .filter(source => liveRosters.has(source.id)).map(source => [source.url, source])).values()];
     return { id: office.id, title: office.title, organization: org.name, country: office.country ?? org.country ?? 'KR',
-      holders, phrases, rosters };
+      holders, phrases, rosters, auto: auto.get(office.id) ?? null, suspended: suspended.has(office.id), serving,
+      chartKey: office.id.startsWith('nk-') ? chartSeat(office) : null };
   });
   const owners = new Map();
   for (const target of candidates) {
@@ -61,11 +69,18 @@ function pageWords(page) {
     .replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').normalize('NFKC');
 }
 
-export function reportRow(target, feed, pages) {
+// 북한 직책은 통일부 기구도의 같은 자리에 적힌 이름과 견준다. 이름만 찾으면 다른 자리의 같은 이름과 섞인다.
+const plainName = name => name.normalize('NFKC').replace(/[^\p{L}\p{N}]/gu, '');
+export function chartNames(target, seats) {
+  const listed = new Set((seats?.get(target.chartKey)?.people ?? []).map(person => person.name));
+  return target.holders.filter(holder => listed.has(plainName(holder.name))).map(holder => holder.name);
+}
+
+export function reportRow(target, feed, pages, chart = null) {
   const news = (feed.articles ?? []).filter(article => {
     const headline = article.title.replace(/\s+-\s+[^-]+$/, '');
     const text = squash(headline);
-    return changeWords.test(headline) && target.terms.some(term => text.includes(squash(term)));
+    return changeWords.test(headline) && target.terms.some(term => text.includes(squash(term))) && needsReview(target, headline);
   }).sort((a, b) => b.date - a.date).slice(0, 3);
   const rosterNames = new Map();
   const unavailable = [];
@@ -79,6 +94,8 @@ export function reportRow(target, feed, pages) {
     }));
     if (names.length) rosterNames.set(roster.url, names.map(holder => holder.name));
   }
+  const seat = target.chartKey ? chartNames(target, chart?.seats) : [];
+  if (seat.length) rosterNames.set(chart.url, seat);
   const known = new Set([...rosterNames.values()].flat());
   const official = target.holders.length > 0 && target.holders.every(holder => known.has(holder.name));
   const status = news.length ? 'review' : feed.error ? 'search_error'

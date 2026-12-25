@@ -44,7 +44,7 @@ const NOT_ACTING = '(?!\\s*(?:직무|권한)?\\s*(?:대행|대리))';
 const START = '(?<![가-힣A-Za-z])';
 
 // 다른 지역·외국의 같은 직책이거나 전직이면 이 직책의 이야기가 아니다.
-function otherOffice(before, keyword) {
+export function otherOffice(before, keyword) {
   const previous = before.trimEnd();
   if (/(?:^|[^가-힣])(?:전|前|옛)$/.test(previous)) return true;
   if (COUNTRIES.some(country => previous.endsWith(country))) return true;
@@ -60,7 +60,7 @@ function mentioned(title, keywords) {
   const joined = compact(title);
   return keywords.filter(keyword => joined.includes(compact(keyword)));
 }
-const foreignHeadline = title => COUNTRIES.some(country => new RegExp(`^(?:\\[[^\\]]*\\]\\s*)?${country}(?:[,\\s]|$)`).test(title));
+export const foreignHeadline = title => COUNTRIES.some(country => new RegExp(`^(?:\\[[^\\]]*\\]\\s*)?${country}(?:[,\\s]|$)`).test(title));
 
 function firstName(title, keyword, patterns) {
   for (const { source, nameGroup = 1 } of patterns) {
@@ -78,8 +78,19 @@ function firstName(title, keyword, patterns) {
   return null;
 }
 
+// "비서관에 '해커 출신' 김휘강 교수 임명"의 따옴표 수식어와 "경남경찰청장 직무대리 취임"의 직무대리를 뺀다.
+// 시도경찰청장은 승진 절차가 끝날 때까지 직무대리로 취임하는 일이 있어 새 청장으로 본다. 본청장의 직무대리는 대행이다.
+export const tidy = title => title.replace(/(에|엔|은|는)\s*['‘’"“”][^'‘’"“”]{1,12}['‘’"“”]\s*(?=[가-힣]{2,4}(?![가-힣]))/g, '$1 ')
+  .replace(/국회\s+(?=[가-힣]{2,20}위원장)/g, '')
+  // "경기도의회 전반기 의장에 민주당 3선 홍길동 의원 선출"의 전반기·정당·선수
+  .replace(/(의회)\s*(?:제?\d+대\s*)?(?:전|후)반기\s*(?=의장)/g, '$1 ')
+  .replace(/((?:의장|위원장)(?:에|엔))\s*(?:(?:더불어민주당|민주당?|국민의힘|국힘|조국혁신당|\d선|초선|재선|신임)\s+)+(?=[가-힣]{2,4}(?![가-힣]))/g, '$1 ')
+  .replace(/([가-힣]{3})\s의원(?=,?\s[^,…]{0,16}(?:의장|위원장)\s*(?:에\s*)?(?:선출|당선|취임))/g, '$1')
+  .replace(/([가-힣]{2,}(?<!본)경찰청장)\s*직무대리(?=\s*(?:공식\s*)?취임)/g, '$1');
+
 // "국방부 차관에 홍길동 전 합참차장 임명", "홍길동 제53대 육군참모총장 취임", "신임 국방부 차관 홍길동" 등에서 이름을 읽는다.
-export function appointeeIn(title, keywords, verbs = ['당선', '취임', '보임', '선출', '임명']) {
+export function appointeeIn(original, keywords, verbs = ['당선', '취임', '보임', '선출', '임명']) {
+  const title = tidy(original);
   const present = mentioned(title, keywords);
   if (!present.length || foreignHeadline(title)) return null;
   // '취임 100일'은 새 인사가 아니고 '당선무효'는 당선이 아니다.
@@ -116,7 +127,7 @@ export function actingIn(title, keywords) {
 }
 
 const FAMILY = /부친|모친|장인상|장모|부인|배우자|남편|아들|딸|자녀|시부|시모|빙부|빙모|조모|조부|부고|부음/;
-const UNDECIDED = '(?!\\s*["\'”’]?\\s*(?:요구|촉구|압박|하라|하나|해야|안\\b|론|설|위기|여부|기로|반대|거부|일축|시사|검토|의사|임박|가능|전망|예정|공방|논란|철회|청원|건의|주장|선언|권고|추진|될|되나|시\\s|무효|취소|번복|반려|(?:보도[는가]?\\s*)?(?:오보|사실\\s*(?:아냐|아니|무근))))';
+const UNDECIDED = '(?!\\s*["\'”’]?\\s*(?:성명|회견|저지|막아|막자|요구|촉구|압박|하라|하나|해야|안\\b|론|설|위기|여부|기로|반대|거부|일축|시사|검토|의사|임박|가능|전망|예정|공방|논란|철회|청원|건의|주장|선언|권고|추진|될|되나|시\\s|무효|취소|번복|반려|(?:보도[는가]?\\s*)?(?:오보|사실\\s*(?:아냐|아니|무근))))';
 const LEAVING = [
   { type: 'suspension', source: `(?:직무\\s?정지)(?!\\s*(?:효력|가처분|취소|기간|무효|해제))${UNDECIDED}` },
   { type: 'death', source: '(?:숙환으로\\s*|지병으로\\s*)?(?:별세|타계|사망|숨져|숨진)(?!\\s*(?:설|보도|소식|은|는)?\\s*(?:오보|사실\\s*(?:아냐|아니|무근)|확산|부인)|설)' },
@@ -216,11 +227,13 @@ export function holdersIn(title, keywords) {
 const POST_AND_NAME = /^(?:(?:신임|초대|새)\s*)?([가-힣\d][가-힣\d\s]*?(?:장|장관|차관|수석|비서관|대변인|총리|대사|위원))\s+([가-힣]{2,4})$/;
 export function listedIn(title, keywords) {
   if (!mentioned(title, keywords).length) return null;
-  const body = title.replace(/^(?:\[(?:속보|단독|[1-9]보|종합\d?|인사)\]\s*)+/, '').replace(/\s*\((?:종합\d?보?|[1-9]보|속보)\)$/, '');
+  const body = tidy(title).replace(/^(?:\[(?:속보|단독|[1-9]보|종합\d?|인사)\]\s*)+/, '').replace(/\s*\((?:종합\d?보?|[1-9]보|속보)\)$/, '');
   const parts = body.split(/\s*(?:[·ㆍ,…]|\.{2,})+\s*/).filter(Boolean);
   const pairs = [];
   for (const [index, part] of parts.entries()) {
-    const pair = POST_AND_NAME.exec(part);
+    // "공소청 첫 인사…중대범죄부장 박진성·공공안전부장 최지석 임명"의 앞머리
+    if (index === 0 && parts.length > 2 && /^[가-힣\s]{2,14}\s(?:첫\s?|새\s)?인사(?:\s단행)?$/.test(part)) continue;
+    const pair = POST_AND_NAME.exec(part.replace(/\s임명$/, ''));
     if (pair && isPersonName(pair[2])) { pairs.push([compact(pair[1]), pair[2]]); continue; }
     const words = part.split(' ');
     const another = index > 0 && isPersonName(words.at(-1)) && (words.length === 1 || (words.length === 2 && REGIONS.includes(words[0])));
@@ -229,5 +242,18 @@ export function listedIn(title, keywords) {
   }
   if (new Set(pairs.map(([post]) => post)).size < 2) return null;
   const names = new Set(pairs.filter(([post]) => keywords.some(keyword => compact(keyword) === post)).map(([, name]) => name));
+  return names.size === 1 ? [...names][0] : null;
+}
+
+// "신임 법무장관에 이용철 지명…靑 정무수석 최인호"에서 청와대 참모를 적은 토막만 읽는다. 토막에 다른 말이 섞이면 읽지 않는다.
+export function staffIn(title, keywords) {
+  if (!mentioned(title, keywords).length || /[?？]|하마평|거론|물망|유력|검토|전망|\[Who|프로필/.test(title)) return null;
+  // 인사를 알리는 제목이 아니면 참모가 일하는 이야기다.
+  if (/내정/.test(title) || !/임명|발탁|지명|인선|신임|후임|단행|(?:수석|비서관)(?:에|엔)\s/.test(title)) return null;
+  const body = tidy(title).replace(/^\[[^\]]*\]\s*/, '').replace(/\s*\((?:종합\d?보?|[1-9]보|속보)\)$/, '');
+  const parts = body.split(/\s*(?:[·ㆍ,…]|\.{2,})+\s*/).filter(Boolean);
+  const names = new Set(parts.flatMap(part => keywords.map(keyword => new RegExp(
+    `^(?:(?:李|이)\\s?대통령\\s*|신임\\s*|새\\s*|후임\\s*|靑\\s*|청와대\\s*|대통령실\\s*)*${role(keyword)}(?:에|엔|에는|은|는)?\\s*(?:[가-힣]{2,8}\\s출신\\s|[가-힣]{2,8}\\s[가-힣]{2,8}\\s출신\\s)?([가-힣]{3,4})(?:\\s전\\s[가-힣\\s]{2,14}|\\s(?:[가-힣\\s]{2,14})?(?:장관|차관|교수|의원|위원|비서관|청장|대사|변호사|행정관))?(?:\\s*(?:전격\\s*)?(?:임명|발탁))?$`)
+    .exec(part)?.[1]).filter(name => name && isPersonName(name))));
   return names.size === 1 ? [...names][0] : null;
 }

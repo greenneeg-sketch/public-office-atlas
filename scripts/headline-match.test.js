@@ -53,7 +53,7 @@ test('실제 보도에 쓰이는 여러 제목 형식에서 후임을 읽는다'
   }
   assert.deepEqual(successors('홍길동 산업부 차관 임명'), [`${officeId('산업통상부', '차관')} 홍길동`]);
   assert.deepEqual(successors('홍길동 제53대 육군참모총장 취임'), ['army-chief 홍길동']);
-  assert.deepEqual(successors('李대통령, 국세청장에 홍길동·경찰청장에 김철수 임명').sort(), ['nts-chief 홍길동', 'police-chief 김철수']);
+  assert.deepEqual(successors('李대통령, 방위사업청장에 홍길동·소방청장에 김철수 임명').sort(), ['dapa-chief 홍길동', 'fire-chief 김철수']);
 });
 
 test('새 직책 뒤에 적힌 전 직책을 후임 인사로 읽지 않는다', () => {
@@ -88,7 +88,7 @@ test('광역단체장의 흔한 표기를 읽는다', () => {
 test('취임 100일이나 당선무효를 새 인사로 읽지 않는다', () => {
   for (const title of ['홍길동 경찰청장 취임 100일', '홍길동 경찰청장, 취임 1주년 간담회', '홍길동 서울시장 당선무효형 확정',
     '서울시의회 운영위원장에 홍길동 선출']) assert.deepEqual(successors(title), [], title);
-  assert.deepEqual(successors('경찰청장에 전주 출신 홍길동 임명'), ['police-chief 홍길동']);
+  assert.deepEqual(successors('소방청장에 전주 출신 홍길동 임명'), ['fire-chief 홍길동']);
 });
 
 test('장관급은 지명 단계에서 바꾸지 않고 임명안 재가나 취임 보도로 바꾼다', () => {
@@ -115,16 +115,16 @@ test('장관 면직과 직무대행을 차례로 반영한다', () => {
 test('예전 기사가 다시 올라와도 물러난 사람을 되돌리지 않고 사람이 확인하게 한다', () => {
   const catalog = structuredClone(c);
   catalog.people.push({ id: 'test-former', name: '김전임' });
-  catalog.terms.push({ officeId: 'police-chief', personId: 'test-former', startsOn: '2024-01-01', endsOn: '2025-09-11', sourceIds: [] });
+  catalog.terms.push({ officeId: 'fire-chief', personId: 'test-former', startsOn: '2024-01-01', endsOn: '2025-09-11', sourceIds: [] });
   const review = [];
-  assert.deepEqual(detectSuccessors(two('경찰청장에 김전임 임명'), officeTargets(catalog), review), []);
+  assert.deepEqual(detectSuccessors(two('소방청장에 김전임 임명'), officeTargets(catalog), review), []);
   assert.equal(review[0].reason, '전에 이 직책을 맡았던 사람');
 });
 
 test('매체가 한 곳이거나 이름이 두 글자면 반영하지 않고 단서로 남긴다', () => {
   const review = [];
-  assert.deepEqual(detectSuccessors(two('경찰청장에 홍길동 임명').slice(1), targets, review), []);
-  assert.deepEqual(detectSuccessors(two('경찰청장에 허준 임명'), targets, review), []);
+  assert.deepEqual(detectSuccessors(two('소방청장에 홍길동 임명').slice(1), targets, review), []);
+  assert.deepEqual(detectSuccessors(two('소방청장에 허준 임명'), targets, review), []);
   assert.deepEqual(review.map(r => r.reason), ['매체 한 곳', '두 글자 이름']);
 });
 

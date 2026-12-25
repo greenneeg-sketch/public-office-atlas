@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { automationMethods } from './automation-methods.js';
+import { CHART_URLS, parseChart } from './north-korea-chart.js';
+import { PATIENT, download as officialDownload } from './official-download.js';
 import { coverageTargets, readFeed, reportRow, searchQuery } from './office-coverage.js';
 
 const { values } = parseArgs({ options: { report: { type: 'string' }, offline: { type: 'boolean' } } });
@@ -57,7 +59,15 @@ const feedFor = batch => {
 };
 
 const rosterUrls = [...new Set(targets.flatMap(target => target.rosters.map(source => source.url)))];
-const [feeds, rosterPages] = await Promise.all([
+// 기구도를 못 읽으면 북한 직책을 '공식 자료 추가 확인'으로 남긴다.
+async function readChart() {
+  if (values.offline) return null;
+  try {
+    const pages = await Promise.all(Object.entries(CHART_URLS).map(async ([page, url]) => [page, await officialDownload(url, { waits: PATIENT })]));
+    return { seats: parseChart(Object.fromEntries(pages)), url: CHART_URLS.state };
+  } catch (error) { console.error(`통일부 기구도 확인 실패: ${error.message}`); return null; }
+}
+const [feeds, rosterPages, chart] = await Promise.all([
   limited(batches, 4, async batch => {
     if (values.offline) return { error: '오프라인 검증' };
     const url = feedFor(batch);
@@ -79,10 +89,11 @@ const [feeds, rosterPages] = await Promise.all([
   limited(rosterUrls, 3, async url => {
     try { return [url, values.offline ? null : { text: await download(url) }]; }
     catch { return [url, null]; }
-  })
+  }),
+  readChart()
 ]);
 const pages = new Map(rosterPages);
-const rows = batches.flatMap((batch, i) => batch.map(target => reportRow(target, feeds[i], pages)));
+const rows = batches.flatMap((batch, i) => batch.map(target => reportRow(target, feeds[i], pages, chart)));
 const labels = { review: '인사 보도 검토', search_error: '뉴스 조회 실패', official_names: '공식 자료에 등록 이름 있음',
   official_review: '공식 자료 추가 확인', no_signal: '관련 보도 없음 · 재임 미확인' };
 const counts = Object.fromEntries(Object.keys(labels).map(status => [status, rows.filter(row => row.status === status).length]));

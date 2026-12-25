@@ -11,19 +11,32 @@ export function outletOf(title) {
   return parts.length > 1 ? parts[parts.length - 1].trim() : '';
 }
 
+// 같은 계열 언론사는 기사를 그대로 옮겨 싣는 일이 많아 한 곳으로 센다. 연합뉴스의 오타 '김종청 경찰청장'이
+// 연합뉴스TV에도 실려 두 곳으로 세어진 일이 있다(2026-11 모의시험).
+const GROUPS = [[/^연합뉴스|^연합인포맥스|^네이트|^다음/, '연합뉴스'], [/^KBS/i, 'KBS'], [/^MBC/i, 'MBC'], [/^SBS|sbs\.co\.kr/i, 'SBS'],
+  [/^조선일보|^chosun|^조선비즈|^TV조선|^스포츠조선/i, '조선'], [/^중앙일보|^JTBC|^중앙SUNDAY|^미주중앙일보/i, '중앙'],
+  [/^동아일보|^채널A/i, '동아'], [/^매일경제|^MBN|^매경/i, '매경'], [/^한국경제/, '한경'], [/^뉴스1/, '뉴스1'], [/^뉴시스/, '뉴시스'], [/^경향신문|^주간경향/, '경향']];
+const groupOf = outlet => GROUPS.find(([name]) => name.test(outlet))?.[1] ?? outlet.replace(/\s+/g, '');
+export const independentOutlets = articles => new Set(articles.map(a => groupOf(outletOf(a.title))).filter(Boolean)).size;
+
+// 이미 지명을 확인한 장관 후보자는 "이형일·강신철·홍지선 장관 임명안 재가"처럼 부처 없이 이름만 늘어놓은 제목도 확정으로 본다.
+const inMinisterList = (title, { name, officeId }) => /-minister$/.test(officeId ?? '')
+  && [...title.matchAll(/((?:[가-힣]{2,4}\s*[·ㆍ,\-]\s*)+[가-힣]{2,4})\s*(?:등\s*)?(?:신임\s*)?장관\s*(?:\d+명\s*)?임명안?\s*(?:을\s*)?재가/g)]
+    .some(m => m[1].split(/\s*[·ㆍ,\-]\s*/).includes(name));
+
 export function confirmFromArticles(articles, entry) {
   const hits = articles.filter(a => {
     const t = a.title;
     if (!t.includes(entry.name)) return false;
-    if (!entry.keywords.some(k => t.includes(k))) return false;
+    if (!entry.keywords.some(k => t.includes(k)) && !inMinisterList(t, entry)) return false;
     if (!CONFIRM.some(k => t.includes(k))) return false;
     if (/취소|번복|오보/.test(t)) return false;
-    if (/(?:인사청문\s*(?:요청|요구)|인청\s*(?:요청|요구))안?서?\s*(?:를?\s*재가|승인)/.test(t)) return false;
+    // '청문요청안 재가'는 청문회를 열어 달라는 단계다. 임명안 재가와 함께 적힌 제목만 확정으로 본다.
+    if (/(?:청문|요청|요구)\s*안?서?\s*(?:를|을)?\s*(?:재가|승인)/.test(t) && !/임명안?\s*(?:을\s*)?재가/.test(t)) return false;
     if (!t.includes('재가') && NOT_YET.some(k => t.includes(k))) return false;
     return true;
   });
-  const outlets = new Set(hits.map(a => outletOf(a.title)).filter(Boolean));
-  if (hits.length < 2 || outlets.size < 2) return null;
+  if (hits.length < 2 || independentOutlets(hits) < 2) return null;
   const earliest = hits.reduce((a, b) => (a.date < b.date ? a : b));
   const approvalOn = new Date(earliest.date.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
   // 명시된 효력일만 임기 시작일로 기록한다.
