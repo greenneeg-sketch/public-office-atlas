@@ -57037,18 +57037,19 @@
    "personId": "auto-nis-director-holder",
    "appointmentAnnouncedOn": "2026-12-19",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-21",
+   "lastVerifiedOn": "2026-12-26",
    "sourceIds": [
     "dec19-minister-nis-approval",
     "auto-nis-director-2026-12-19"
    ],
    "verificationSourceIds": [
-    "recheck-nis-director-news-2026-12-24"
+    "recheck-nis-director-news-2026-12-24",
+    "recheck-nis-director-official-2026-12-26"
    ],
    "firstVerifiedOn": "2026-12-19",
    "recheck": {
-    "on": "2026-12-24",
-    "by": "news"
+    "on": "2026-12-26",
+    "by": "official"
    }
   },
   {
@@ -66423,6 +66424,13 @@
    "url": "https://www.segye.com/newsView/20260108517361",
    "kind": "article",
    "datedOn": "2026-01-09"
+  },
+  {
+   "id": "recheck-nis-director-official-2026-12-26",
+   "kind": "official",
+   "title": "국가정보원장 강금실 · 기관 공식 페이지 (2026-12-26 확인)",
+   "url": "https://www.nis.go.kr/ID/1_1.do",
+   "datedOn": "2026-12-26"
   }
  ]
 }
