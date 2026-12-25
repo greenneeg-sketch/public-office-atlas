@@ -1,13 +1,13 @@
 // 매일 기관 공식 페이지와 등록된 현직자를 대조한다.
 //   node scripts/check-official-pages.js --report <폴더>   대조 결과를 쓴다
 //     --apply 를 함께 주면, 바뀐 이름이 보도로도 확인된 직책을 data/catalog.json에 먼저 반영한다
-//     --courts 를 함께 주면, 이번 시간 차례인 법원 7곳만 읽는다. 일부만 본 결과라 이슈 글은 쓰지 않는다
+//     --courts 를 함께 주면, 이번 시간 차례인 법원만 읽는다. 일부만 본 결과라 이슈 글은 쓰지 않는다
 //   node scripts/check-official-pages.js --build           출처 가운데 지금 이름이 확인되는 페이지로 목록을 다시 만든다
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
-import { WIKI_PAGES, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, renderReport, rotate } from './official-pages.js';
+import { WIKI_PAGES, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, readCourts, renderReport, rotate } from './official-pages.js';
 import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
 import { SHARED_SEATS } from '../src/shared-seats.js';
@@ -21,25 +21,32 @@ const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).forma
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
 
 const failures = new Map();
+async function load(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(12_000),
+    headers: { 'User-Agent': 'PublicOfficeAtlas/1.0 (public personnel source monitoring)' } });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return pageText(new Uint8Array(await response.arrayBuffer()), response.headers.get('content-type') ?? '');
+}
 async function read(url) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(12_000),
-        headers: { 'User-Agent': 'PublicOfficeAtlas/1.0 (public personnel source monitoring)' } });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return pageText(new Uint8Array(await response.arrayBuffer()), response.headers.get('content-type') ?? '');
+      return await load(url);
     } catch (error) { failures.set(url, error.cause?.code ?? (error.message || error.name)); if (attempt === 1) await pause(3000); }
   }
   return null;
 }
 // 법원·공소청처럼 같은 기관의 페이지가 많으면 몰아서 요청할 때 거절될 수 있어, 기관마다 두 개씩만 읽는다.
 async function readAll(urls) {
+  if (values.courts) {
+    const result = await readCourts([...urls], load, pause);
+    for (const [url, reason] of result.failures) failures.set(url, reason);
+    return result.texts;
+  }
   const texts = new Map();
   const sites = Map.groupBy(urls, url => new URL(url).hostname.split('.').slice(-3).join('.'));
-  // 법원 39곳은 서버 하나를 함께 쓰고, GitHub에서는 처음 7곳쯤만 꾸준히 열린다. 천천히 읽어도 풀리지 않아(2026-12-24)
-  // 날마다 시작하는 곳을 바꾼다.
-  if (sites.has('scourt.go.kr') && !values.courts) sites.set('scourt.go.kr', rotate(sites.get('scourt.go.kr'), today));
-  await Promise.all([...sites.values()].flatMap(waiting => (values.courts ? [0] : [0, 1]).map(async () => {
+  // 법원 39곳은 서버 하나를 함께 쓰고 GitHub에서는 일부가 끊길 때가 많다. 날마다 시작하는 곳을 바꾸고, 못 읽은 곳은 매시간 차례(--courts)가 메운다.
+  if (sites.has('scourt.go.kr')) sites.set('scourt.go.kr', rotate(sites.get('scourt.go.kr'), today));
+  await Promise.all([...sites.values()].flatMap(waiting => [0, 1].map(async () => {
     while (waiting.length) { const url = waiting.shift(); const text = await read(url); if (text) texts.set(url, text); }
   })));
   return texts;

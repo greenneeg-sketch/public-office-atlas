@@ -89,9 +89,9 @@ export function renderReport({ checked, missing, unread }, pageCount) {
 }
 
 // 날마다 7곳씩 시작 위치를 옮긴다.
-// 법원 39곳은 서버 하나를 함께 쓰고, GitHub에서는 접속할 때마다 처음 7~8곳만 꾸준히 열린다(2026-12-24~25 기록).
-// 매시간 7곳씩 차례로 읽어 하루에 모든 법원을 네 번 본다. 돌아올 때마다 앞에서 읽는 곳을 바꾼다.
-export const COURT_TURN = 7;
+// 법원 39곳은 서버 하나를 함께 쓰고, GitHub에서는 4~7곳을 열어 준 뒤 1분 안팎 접속을 끊는다(2026-12-25 진단).
+// 배정된 컴퓨터에 따라 아예 연결되지 않는 때도 있다. 매시간 13곳씩 차례로 읽어 하루에 모든 법원을 여덟 번 시도한다.
+export const COURT_TURN = 13;
 export const isCourt = url => new URL(url).hostname.endsWith('.scourt.go.kr');
 export function courtTurn(pages, now) {
   const courts = pages.filter(p => isCourt(p.url));
@@ -100,6 +100,28 @@ export function courtTurn(pages, now) {
   const turn = courts.slice(hour % turns * COURT_TURN, (hour % turns + 1) * COURT_TURN);
   const start = turn.length ? Math.floor(hour / turns) % turn.length : 0;
   return [...turn.slice(start), ...turn.slice(0, start)];
+}
+// 끊기면 풀릴 때까지 20초씩 쉬며 다섯 번까지 읽는다. 쉬는 시간은 모두 5분까지.
+// 연달아 두 곳이 연결되지 않으면 서버를 더 두드리지 않고 다음 시간에 맡긴다.
+export async function readCourts(urls, load, wait) {
+  const texts = new Map(), failures = new Map();
+  let unreachable = 0, rests = 15;
+  for (const url of urls) {
+    if (unreachable === 2) { failures.set(url, '이번에는 연결되지 않아 읽지 않음'); continue; }
+    for (let attempt = 1; attempt <= 5; attempt++) {
+      try { texts.set(url, await load(url)); failures.delete(url); unreachable = 0; break; }
+      catch (error) {
+        const reason = error.cause?.code ?? (error.message || error.name);
+        failures.set(url, reason);
+        if (reason === 'UND_ERR_CONNECT_TIMEOUT') { unreachable++; break; }
+        unreachable = 0;
+        if (attempt === 5 || !rests) break;
+        rests--;
+        await wait(20_000);
+      }
+    }
+  }
+  return { texts, failures };
 }
 export function rotate(urls, today) {
   const start = urls.length ? (Date.parse(today) / 86_400_000 * 7) % urls.length : 0;

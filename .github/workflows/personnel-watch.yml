@@ -63,7 +63,7 @@ jobs:
         continue-on-error: true
         run: scripts/publish-press-headlines.sh "$RUNNER_TEMP/press-articles.json"
 
-  # 법원 홈페이지는 한 번에 7~8곳만 열어 주므로 매시간 7곳씩 나눠 읽는다. 다른 점검과 접속이 섞이지 않게 따로 돌린다.
+  # 법원 홈페이지는 잇달아 읽으면 1분 안팎 접속을 끊으므로 매시간 13곳씩 쉬어 가며 읽는다. 다른 점검과 접속이 섞이지 않게 따로 돌린다.
   courts:
     runs-on: ubuntu-latest
     timeout-minutes: 10
