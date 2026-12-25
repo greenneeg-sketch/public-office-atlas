@@ -58,6 +58,7 @@ function mountUpdateCheck(widget) {
       <div class="atlas-methods-bar" role="img"><i></i><i></i><i></i></div><ul class="atlas-methods-key"></ul><details><summary></summary><ul></ul></details></section>
     <p data-watch hidden></p>
     <p data-coverage hidden></p>
+    <p><a href="./updates/">자동 업데이트는 어떻게 되나요?</a></p>
     <p class="atlas-update-note">조직도의 모든 직위에 대해 최근 14일 보도를 조회합니다. 연결된 공식 명단도 함께 확인하며,
     재임을 확인할 자료가 부족하거나 조회에 실패한 직위는 결과표에 표시합니다.</p>
     <form method="dialog">

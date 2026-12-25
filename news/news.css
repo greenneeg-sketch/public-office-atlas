@@ -95,6 +95,7 @@ aside { display: grid; gap: 36px; align-content: start; }
 
 .none, .loading { padding-block: 32px; color: var(--soft); }
 footer { border-top: 1px solid var(--line); padding-block: 22px 40px; font-size: 14px; color: var(--soft); }
+footer a { color: var(--jade); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
   .lead, .columns { grid-template-columns: minmax(0, 1fr); }

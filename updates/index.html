@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동 업데이트 안내 - 공직 인물 지도</title>
+<meta name="description" content="공직 인물 지도가 바뀐 공직자를 스스로 찾아 고치는 방법을 설명합니다.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../news/news.css">
+<link rel="stylesheet" href="./updates.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-row">
+    <a class="name" href="../">공직 인물 지도</a>
+    <p class="checked"><span id="watch"></span></p>
+    <a class="to-map" href="../">지도 보기</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="intro">
+    <h1>공직자가 바뀌면 지도가 스스로 고칩니다</h1>
+    <p>장관, 법원장, 국회의원 같은 공직자가 바뀌면 자동으로 찾아서 명단을 고칩니다. AI가 판단하지 않고, 미리 정해 둔 규칙대로만 움직입니다.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <h2>찾기</h2>
+      <ul>
+        <li>매시간 인사 뉴스를 검색하고 국회의원 명단을 확인합니다.</li>
+        <li>법원장은 매시간 몇 곳씩 돌아가며 법원 홈페이지에서 확인합니다.</li>
+        <li>매일 아침 정부 기관, 청와대, 북한, 해외 주요 인사의 공식 자료와 비교합니다.</li>
+      </ul>
+    </li>
+    <li>
+      <h2>확인하기</h2>
+      <ul>
+        <li>공식 자료에서 확인되거나 여러 언론사가 똑같이 보도했을 때만 바꿉니다.</li>
+        <li>한 곳만 보도했거나 내용이 엇갈리면 바꾸지 않고 기다립니다.</li>
+        <li>내정이나 하마평, 다시 올라온 옛날 기사는 걸러냅니다.</li>
+      </ul>
+    </li>
+    <li>
+      <h2>바꾸기</h2>
+      <ul>
+        <li>전임자를 후임자로 바꾸고, 공식 사진을 찾아 넣습니다.</li>
+        <li>바꾼 내용은 보통 몇 분 안에 지도에 나타납니다.</li>
+      </ul>
+    </li>
+    <li>
+      <h2>다시 점검하기</h2>
+      <ul>
+        <li>바꾼 뒤에도 다시 확인해서, 임명이 취소되면 되돌립니다.</li>
+        <li>점검이 멈추거나 판단하기 어려운 일이 생기면 관리자에게 알림을 남깁니다.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <section class="reach" id="reach" hidden>
+    <h2>어디까지 자동인가요?</h2>
+    <p id="count"></p>
+    <div class="bar" aria-hidden="true"></div>
+    <ul class="key"></ul>
+    <p class="small">방법이 마련된 자리의 수이며, 정확도를 뜻하지 않습니다.</p>
+  </section>
+
+  <section class="limits">
+    <h2>이런 점은 감안해 주세요</h2>
+    <ul>
+      <li>뉴스에 거의 나오지 않는 인사는 늦게 반영될 수 있습니다.</li>
+      <li>확실하지 않으면 일부러 기다리기 때문에 속보보다 느릴 수 있습니다.</li>
+      <li>주요 기능을 2026년 12월에 만들어, 실제 인사로 더 검증하고 있습니다.</li>
+    </ul>
+    <p>최근에 바뀐 사람은 지도 위쪽의 ‘최신 정보 확인’이나 <a href="../news/">공직 인물 뉴스</a>에서 볼 수 있습니다.</p>
+  </section>
+</main>
+<footer><p>공개 자료와 언론 보도를 대조해 자동으로 정리한 정보입니다. 정부 기관의 공식 사이트가 아닙니다.</p></footer>
+<script type="module" src="./updates.js"></script>
+</body>
+</html>
