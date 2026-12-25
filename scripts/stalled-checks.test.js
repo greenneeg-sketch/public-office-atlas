@@ -53,8 +53,9 @@ test('하루 한 번 도는 대조가 실패하면 두 시간 뒤부터 실패�
     updated_at: new Date(now - hours * 3600_000).toISOString(), status: 'completed', conclusion });
   const pick = list => rerunnable({ 'official-pages.yml': list }, now).map(r => r.id);
   assert.deepEqual(pick([failed(2.1)]), [7]);
-  assert.deepEqual(pick([failed(1)]), [], '방금 실패했으면 기다린다');
-  assert.deepEqual(pick([failed(2.1, 4)]), [], '네 번째 실패 뒤에는 멈춘다');
+  assert.deepEqual(pick([failed(0.3, 7, 'timed_out')]), [7], '시간 초과도 다시 돌린다');
+  assert.deepEqual(pick([failed(0.1)]), [], '방금 실패했으면 기다린다');
+  assert.deepEqual(pick([failed(2.1, 8)]), [], '여덟 번째 실패 뒤에는 멈춘다');
   assert.deepEqual(pick([{ ...failed(3), status: 'in_progress', conclusion: null }]), []);
   assert.deepEqual(pick([run(1), failed(5)]), [], '뒤에 성공한 실행이 있으면 다시 돌리지 않는다');
   assert.deepEqual(pick([{ ...failed(3), created_at: new Date(now - 21 * 3600_000).toISOString() }]), [], '다음 날 점검이 가까우면 맡긴다');

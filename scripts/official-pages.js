@@ -123,6 +123,35 @@ export async function readCourts(urls, load, wait) {
   }
   return { texts, failures };
 }
+// 한꺼번에 많이 접속하면 정부 사이트들이 절반쯤 연결을 끊는다. GitHub에서 재 보니 동시에 16곳이면 207곳 중 199곳이 열렸고, 48곳이면 113곳만 열렸다(2026-12-26).
+// 배정된 컴퓨터에 따라 거의 모두 막히는 때도 있다. 그때는 바로 실패로 끝내 다른 컴퓨터에서 다시 돌게 한다. 한 기관만 막혔으면 그 기관의 나머지를 건너뛴다.
+export const AT_ONCE = 16;
+export async function readSites(urls, read, { today, least = 24, giveUp = 4, atOnce = AT_ONCE } = {}) {
+  const texts = new Map(), skipped = [];
+  const groups = Map.groupBy(urls, url => new URL(url).hostname.split('.').slice(-3).join('.'));
+  // 법원 39곳은 서버 하나를 함께 쓴다. 날마다 시작하는 곳을 바꾼다.
+  if (groups.has('scourt.go.kr')) groups.set('scourt.go.kr', rotate(groups.get('scourt.go.kr'), today));
+  const sites = [...groups.values()].map(list => ({ waiting: [...list], busy: 0, missed: 0 }));
+  let done = 0, blocked = null, wake = [];
+  await Promise.all(Array.from({ length: atOnce }, async () => {
+    while (!blocked && sites.some(site => site.waiting.length)) {
+      const site = sites.find(s => s.waiting.length && s.busy < 2);
+      if (!site) { await new Promise(resolve => wake.push(resolve)); continue; }
+      const url = site.waiting.shift();
+      site.busy++;
+      const text = await read(url);
+      site.busy--;
+      done++;
+      if (text) { texts.set(url, text); site.missed = 0; } else site.missed++;
+      if (site.missed >= giveUp) skipped.push(...site.waiting.splice(0));
+      if (done >= least && texts.size < done / 4) blocked = `기관 사이트에 연결되지 않는 컴퓨터입니다(${done}곳 중 ${done - texts.size}곳을 열지 못함). 다른 컴퓨터에서 다시 돌립니다.`;
+      for (const resolve of wake.splice(0)) resolve();
+    }
+    for (const resolve of wake.splice(0)) resolve();
+  }));
+  if (blocked) throw new Error(blocked);
+  return { texts, skipped };
+}
 export function rotate(urls, today) {
   const start = urls.length ? (Date.parse(today) / 86_400_000 * 7) % urls.length : 0;
   return [...urls.slice(start), ...urls.slice(0, start)];

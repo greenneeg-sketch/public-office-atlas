@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { comparePages, isOfficialPage, pageText, renderReport, rotate } from './official-pages.js';
+import { comparePages, isOfficialPage, pageText, readSites, renderReport, rotate } from './official-pages.js';
 import { PATIENT, download } from './official-download.js';
 
 const filler = ' 기관 소개와 연혁 안내'.repeat(20);
@@ -101,4 +101,17 @@ test('연결이 안 되면 정한 시간만큼 기다리며 다시 시도하고,
   assert.equal(await download('https://x', { waits: PATIENT, wait, fetcher }), '글');
   assert.deepEqual(waits, PATIENT.slice(0, 3));
   await assert.rejects(download('https://x', { waits: [1], wait, fetcher: async () => { throw new Error('timeout'); } }), /열기 실패/);
+});
+
+test('기관 사이트가 거의 모두 막힌 컴퓨터에서는 바로 멈추고, 한 기관만 막혔으면 그 기관만 건너뛴다', async () => {
+  const many = Array.from({ length: 60 }, (_, i) => `https://www.agency${i}.go.kr/chief`), one = Array.from({ length: 20 }, (_, i) => `https://s${i}.spo.go.kr/chief`);
+  let tried = 0;
+  await assert.rejects(readSites([...many, ...one], async url => { tried++; return url.includes('agency5.') ? '본문' : null; }, { today: '2026-12-26' }), /연결되지 않는 컴퓨터/);
+  assert.ok(tried < 80, String(tried));
+  const { texts, skipped } = await readSites([...many, ...one], async url => (url.includes('spo.go.kr') ? null : '본문'), { today: '2026-12-26' });
+  assert.equal(texts.size, 60);
+  assert.ok(skipped.length >= 15, String(skipped.length));
+  let now = 0, most = 0;
+  const all = await readSites([...many, ...one], async () => { most = Math.max(most, ++now); await new Promise(r => setTimeout(r, 1)); now--; return '본문'; }, { today: '2026-12-26' });
+  assert.deepEqual([all.texts.size, most <= 16], [80, true]);
 });

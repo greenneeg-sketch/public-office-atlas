@@ -22,13 +22,14 @@ export function stalled(runs, now) {
   });
 }
 
-// 하루 한 번 도는 대조가 실패하면 다음 날까지 기다리지 않고, 두 시간 뒤부터 실패한 작업만 다시 돌린다(합쳐서 네 번까지).
+// 하루 한 번 도는 대조가 실패하면 다음 날까지 기다리지 않고, 15분 뒤부터 실패한 작업만 다시 돌린다(합쳐서 여덟 번까지).
+// 다시 돌면 다른 컴퓨터가 배정되어 막혔던 사이트가 열리는 때가 많다.
 const DAILY = ['official-pages.yml', 'secretariat-roster.yml'];
 export function rerunnable(runs, now) {
   return DAILY.flatMap(file => {
     const last = runs[file]?.[0];
-    return last?.status === 'completed' && last.conclusion === 'failure' && last.run_attempt < 4
-      && now - Date.parse(last.updated_at) >= 2 * 3600_000 && now - Date.parse(last.created_at) < 20 * 3600_000 ? [{ file, id: last.id, attempt: last.run_attempt }] : [];
+    return last?.status === 'completed' && ['failure', 'timed_out'].includes(last.conclusion) && last.run_attempt < 8
+      && now - Date.parse(last.updated_at) >= 15 * 60_000 && now - Date.parse(last.created_at) < 20 * 3600_000 ? [{ file, id: last.id, attempt: last.run_attempt }] : [];
   });
 }
 

@@ -7,7 +7,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
-import { WIKI_PAGES, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, readCourts, renderReport, rotate } from './official-pages.js';
+import { WIKI_PAGES, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, readCourts, readSites, renderReport } from './official-pages.js';
 import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
 import { fetchPage } from './official-download.js';
@@ -36,20 +36,16 @@ async function read(url) {
   }
   return null;
 }
-// 법원·공소청처럼 같은 기관의 페이지가 많으면 몰아서 요청할 때 거절될 수 있어, 기관마다 두 개씩만 읽는다.
+// 몰아서 요청하면 거절되므로 기관마다 두 개씩, 모두 합쳐 16개까지만 함께 읽는다.
 async function readAll(urls) {
   if (values.courts) {
     const result = await readCourts([...urls], load, pause);
     for (const [url, reason] of result.failures) failures.set(url, reason);
     return result.texts;
   }
-  const texts = new Map();
-  const sites = Map.groupBy(urls, url => new URL(url).hostname.split('.').slice(-3).join('.'));
-  // 법원 39곳은 서버 하나를 함께 쓰고 GitHub에서는 일부가 끊길 때가 많다. 날마다 시작하는 곳을 바꾸고, 못 읽은 곳은 매시간 차례(--courts)가 메운다.
-  if (sites.has('scourt.go.kr')) sites.set('scourt.go.kr', rotate(sites.get('scourt.go.kr'), today));
-  await Promise.all([...sites.values()].flatMap(waiting => [0, 1].map(async () => {
-    while (waiting.length) { const url = waiting.shift(); const text = await read(url); if (text) texts.set(url, text); }
-  })));
+  // 못 읽은 법원은 매시간 차례(--courts)가 메운다.
+  const { texts, skipped } = await readSites([...urls], read, { today });
+  for (const url of skipped) failures.set(url, '같은 기관의 페이지가 이어서 열리지 않아 건너뜀');
   return texts;
 }
 
@@ -120,7 +116,7 @@ if (values.report) {
   const compared = comparePages(pages, texts, catalog, today);
   for (const m of compared.missing) m.reason = reasons.get(m.officeId);
   // 접속 자체가 막힌 날의 결과로 이슈를 고치거나 닫지 않는다.
-  if (!values.courts && compared.unread.length > pages.length / 3) throw new Error(`페이지 ${pages.length}개 중 ${compared.unread.length}개를 열지 못했습니다.`);
+  if (!values.courts && compared.unread.length > pages.length / 3) throw new Error(`페이지 ${pages.length}개 중 ${compared.unread.length}개를 열지 못했습니다. ${[...Map.groupBy(compared.unread, url => failures.get(url))].map(([why, list]) => `${why} ${list.length}개`).join(', ')}`);
   const report = renderReport(compared, pages.length);
   await mkdir(values.report, { recursive: true });
   await writeFile(join(values.report, 'summary.md'), report.summary);
