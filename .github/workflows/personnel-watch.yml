@@ -63,6 +63,23 @@ jobs:
         continue-on-error: true
         run: scripts/publish-press-headlines.sh "$RUNNER_TEMP/press-articles.json"
 
+  # 법원 홈페이지는 한 번에 7~8곳만 열어 주므로 매시간 7곳씩 나눠 읽는다. 다른 점검과 접속이 섞이지 않게 따로 돌린다.
+  courts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check this hour's courts and apply confirmed successors
+        shell: bash
+        run: scripts/publish-rosters.sh courts "$RUNNER_TEMP/courts" | tee -a "$GITHUB_STEP_SUMMARY"
+
   # 실패하지도 않고 아예 시작되지 않은 점검을 찾아 알린다. 위 작업이 실패해도 따로 돈다.
   stalled:
     runs-on: ubuntu-latest

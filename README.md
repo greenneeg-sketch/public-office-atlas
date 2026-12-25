@@ -133,4 +133,4 @@ const { data, meta } = atlas.search({ q: '박지원', date: '2026-11-14' });
 
 ### 기관 공식 페이지 대조
 
-`official-pages.yml`이 매일 한 번 `data/official-pages.json`에 적힌 기관 소개 페이지와 위키백과 단체장 명단을 읽고, 등록된 현직자 이름이 없으면 `official-pages` 이슈로 알립니다. 데이터는 자동으로 고치지 않습니다. 취임 14일 안의 직책과 공석은 건너뜁니다. 여러 명이 함께 맡는 대법관·헌법재판관·국회부의장과 예산결산특별위원장은 같은 작업이 공식 명단 전체를 견줘 이틀 이어서 같을 때 자동으로 바꿉니다(`src/shared-seats.js`). 출처를 추가했으면 `node scripts/check-official-pages.js --build`로 목록을 다시 만듭니다. 이때 지금 이름이 확인되는 페이지만 들어갑니다.
+`official-pages.yml`이 매일 한 번 `data/official-pages.json`에 적힌 기관 소개 페이지와 위키백과 단체장 명단을 읽고, 등록된 현직자 이름이 없으면 `official-pages` 이슈로 알립니다. 데이터는 자동으로 고치지 않습니다. 취임 14일 안의 직책과 공석은 건너뜁니다. 여러 명이 함께 맡는 대법관·헌법재판관·국회부의장과 예산결산특별위원장은 같은 작업이 공식 명단 전체를 견줘 이틀 이어서 같을 때 자동으로 바꿉니다(`src/shared-seats.js`). 출처를 추가했으면 `node scripts/check-official-pages.js --build`로 목록을 다시 만듭니다. 이때 지금 이름이 확인되는 페이지만 들어갑니다. 법원 39곳은 한 번에 일부만 열리므로 `personnel-watch.yml`이 매시간 7곳씩 따로 읽습니다.

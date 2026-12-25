@@ -89,6 +89,18 @@ export function renderReport({ checked, missing, unread }, pageCount) {
 }
 
 // 날마다 7곳씩 시작 위치를 옮긴다.
+// 법원 39곳은 서버 하나를 함께 쓰고, GitHub에서는 접속할 때마다 처음 7~8곳만 꾸준히 열린다(2026-12-24~25 기록).
+// 매시간 7곳씩 차례로 읽어 하루에 모든 법원을 네 번 본다. 돌아올 때마다 앞에서 읽는 곳을 바꾼다.
+export const COURT_TURN = 7;
+export const isCourt = url => new URL(url).hostname.endsWith('.scourt.go.kr');
+export function courtTurn(pages, now) {
+  const courts = pages.filter(p => isCourt(p.url));
+  const turns = Math.ceil(courts.length / COURT_TURN);
+  const hour = Math.floor(now / 3600_000);
+  const turn = courts.slice(hour % turns * COURT_TURN, (hour % turns + 1) * COURT_TURN);
+  const start = turn.length ? Math.floor(hour / turns) % turn.length : 0;
+  return [...turn.slice(start), ...turn.slice(0, start)];
+}
 export function rotate(urls, today) {
   const start = urls.length ? (Date.parse(today) / 86_400_000 * 7) % urls.length : 0;
   return [...urls.slice(start), ...urls.slice(0, start)];
