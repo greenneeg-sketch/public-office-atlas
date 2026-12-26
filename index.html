@@ -493,7 +493,7 @@ import { createPark } from './src/map-park.js?v=new-year';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=new-year';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=sky-now';
+import { createMapEnvironment } from './src/map-environment.js?v=real-sea';
 import { nextMoonrise } from './src/seoul-weather.js?v=sky-now';
 import { createSkyNow } from './src/sky-now.js';
 import { createMapSound } from './src/map-sound.js?v=sky-now';
@@ -513,7 +513,7 @@ import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js';
 import { createLiveBillboard } from './src/live-billboard.js?v=new-year';
 import { createPace } from './src/frame-pace.js';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=sky-now';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=real-sea';
 import { createIslandTurtle } from './src/island-turtle.js?v=new-year';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
@@ -2025,7 +2025,7 @@ function riverLampShell() {
 }
 const island = createIsland(islandStage,
   dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), .74), islandVoyage);
-const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock);
+const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock, sky.material.uniforms.top);
 // 한강
 const riverShape = new THREE.Shape();
 riverShape.moveTo(-29, -2.6);
@@ -5108,6 +5108,7 @@ const clock = new THREE.Clock();
   frameCount++;
   if (pace.tick(frameMs)) {
     pixelRatio = pace.ratio;
+    if (pixelRatio <= 1) ocean.light.fine.value = 0;   // 화소를 다 낮춰도 느린 기기는 물결을 한 겹만 그린다
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(sceneW, sceneH);
   }
@@ -5208,6 +5209,7 @@ const clock = new THREE.Clock();
   if (frameCount % pace.shadowEvery === 0) renderer.shadowMap.needsUpdate = true;
   const renderCamera = dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera;
   ocean.followCamera(renderCamera);
+  ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
   if (filmMode.on) filmMode.render();
   else renderer.render(scene, renderCamera);
   if (dronePiloted && dronePhotoPending) saveDronePhoto();

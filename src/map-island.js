@@ -82,7 +82,7 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
   const clock = { value: 0 };
   const foam = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { clock, tint: { value: new THREE.Color(0xc9e7e8) } },
+    uniforms: { clock, waves, tint: { value: new THREE.Color(0xc9e7e8) } },
     vertexShader: `varying vec2 bandUv, shorePoint;
       void main() {
         bandUv = uv;
@@ -93,12 +93,17 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
       ${estuaryCut}
       uniform float clock;
       uniform vec3 tint;
+      uniform sampler2D waves;
       void main() {
         float ripple = sin(bandUv.x * 138.23 + clock * .9) * .11
                      + sin(bandUv.x * 50.265 - clock * .7) * .09;
-        float crest = 1.0 - smoothstep(.025, .13, abs(bandUv.y - .43 - ripple));
+        // 물결 무늬로 띠를 흩트려 매끈한 줄이 아니라 부서지는 거품으로 보이게 한다
+        vec3 broad = texture2D(waves, shorePoint / 13.0 + clock * vec2(.012, -.009)).xyz;
+        vec3 fine = texture2D(waves, shorePoint.yx / 4.1 + clock * vec2(-.021, .017)).xyz;
+        float crest = 1.0 - smoothstep(.02, .26, abs(bandUv.y - .43 - ripple - (broad.x - .5) * .5));
+        float lace = smoothstep(.30, .75, fine.x * .6 + fine.z * .7 + broad.z * .4);
         float edge = sin(bandUv.y * 3.14159);
-        gl_FragColor = vec4(tint, edge * (.10 + .58 * crest) * (1.0 - estuaryGap(shorePoint)));
+        gl_FragColor = vec4(tint, edge * (.05 + .85 * crest * (.18 + .82 * lace)) * (1.0 - estuaryGap(shorePoint)));
         #include <colorspace_fragment>
       }`
   });
@@ -106,12 +111,35 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
   return { clock, foamTint: foam.uniforms.tint.value, buildShoreShell, dressShore };
 }
 
-export function createOcean(scene, horizon, clock) {
+// 물결 무늬가 오기 전에는 잔잔한 물로 보인다. scripts/blender/sea.py가 만든 한 장을 크기와 방향을 달리해 겹쳐 쓴다.
+const calm = new THREE.DataTexture(new Uint8Array([128, 128, 0, 255]), 1, 1);
+calm.needsUpdate = true;
+const waves = { value: calm };
+let wavesAsked = false;
+function loadWaves() {
+  if (wavesAsked) return;
+  wavesAsked = true;
+  new THREE.TextureLoader().load('./assets/sea-waves.webp', texture => {
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.anisotropy = 8;
+    waves.value = texture;
+  }, undefined, () => console.warn('물결 무늬를 불러오지 못해 잔잔한 바다를 보여줍니다.'));
+}
+
+export function createOcean(scene, horizon, clock, zenith) {
+  loadWaves();
+  const light = {
+    zenith, waves,
+    sunward: { value: new THREE.Vector3(0, 1, 0) }, sunGlow: { value: new THREE.Color(0) },      // 해가 보이는 쪽과 물에 비치는 빛
+    moonward: { value: new THREE.Vector3(0, 1, 0) }, moonGlow: { value: new THREE.Color(0) },
+    fine: { value: 1 },                                    // 0이면 느린 기기용으로 물결을 한 겹만 그린다
+    rough: { value: .5 },                                  // 0 잔잔함 ~ 1 거센 바람
+    shoreAt: { value: new THREE.Vector2() }                // 거북이가 섬을 옮기면 얕은 바다도 따라간다
+  };
   const uniforms = {
-    clock, horizon, mist: { value: 0 },
+    clock, horizon, mist: { value: 0 }, ...light,
     seaColor: { value: new THREE.Color(0x328ba6) },
-    glint: { value: new THREE.Color(0x96d0d5) },
-    sunPath: { value: new THREE.Vector3(0, 1, 0) }      // 해가 있는 쪽 x, z와 물결에 부서지는 햇빛의 세기
+    glint: { value: new THREE.Color(0x96d0d5) }
   };
   const vertexShader = `varying vec3 worldPosition;
     varying vec2 waterUv;
@@ -122,25 +150,64 @@ export function createOcean(scene, horizon, clock) {
     }`;
   // Both waterways use the same world-space wave field at their junction.
   const waterShading = `varying vec3 worldPosition;
-    uniform float clock, mist;
-    uniform vec3 horizon, seaColor, glint, sunPath;
-    vec3 waterColor() {
+    uniform sampler2D waves;
+    uniform float clock, mist, rough, fine;
+    uniform vec2 shoreAt;
+    uniform vec3 horizon, zenith, seaColor, glint, sunward, sunGlow, moonward, moonGlow;
+    ${estuaryCut}
+    // 물에 비친 해와 달. 멀수록 잔물결이 뭉개지므로 위아래로 길게 늘여 빛길을 만든다.
+    float glitter(vec3 mirrored, vec3 toward, float far) {
+      vec3 off = mirrored - toward;
+      off.y *= mix(.75, .22, far);
+      return exp(-dot(off, off) * mix(75.0, 150.0, far));
+    }
+    // calmness 0은 바다, 1은 강
+    vec3 waterColor(float calmness) {
       vec2 p = worldPosition.xz;
-      float distanceToCamera = length(cameraPosition - worldPosition);
-      float wave = sin(dot(p, vec2(.19, .83)) - clock * 1.3 + sin(p.x * .21 + clock * .3));
-      float crossWave = sin(dot(p, vec2(-.32, .39)) + clock * .76);
-      float bands = wave * .5 + crossWave * .5;
-      float crests = smoothstep(.70, .98, bands) * (1.0 - smoothstep(40.0, 140.0, distanceToCamera));
-      vec3 water = mix(seaColor * .78, seaColor * 1.14, .5 + .5 * bands);
-      water = mix(water, glint, .40 * crests);
-      water = mix(water, horizon * .91, smoothstep(65.0, 340.0, distanceToCamera));
-      if (sunPath.z > .01) {
-        vec2 away = normalize(p - cameraPosition.xz);
-        float toward = dot(away, normalize(sunPath.xy)), ripple = sin(p.y * 1.9 + clock * 2.1 + sin(p.x * .8 + clock) * 1.6) * .5 + sin(p.y * .47 - clock * 1.2 + p.x * .13) * .5;
-        float path = smoothstep(.978 - .016 * ripple, .9995, toward), sparkle = smoothstep(.05, .75, ripple + .35 * smoothstep(120.0, 300.0, distanceToCamera));
-        water += vec3(1.0, .60, .30) * path * (.25 + .75 * sparkle) * sunPath.z * .9 * smoothstep(50.0, 110.0, distanceToCamera);
+      vec3 toCamera = cameraPosition - worldPosition;
+      float away = length(toCamera);
+      vec3 view = toCamera / away;
+      float far = smoothstep(30.0, 230.0, away);
+      // 큰 너울, 파도, 잔물결. 방향을 조금씩 틀어 같은 무늬가 되풀이되어 보이지 않게 한다.
+      vec3 wave = texture2D(waves, mat2(.92, -.39, .39, .92) * p / 27.0 + clock * vec2(-.0105, .0135)).xyz;
+      vec3 swell = vec3(.5, .5, .2), ripple = swell;
+      if (fine > .5) {
+        swell = texture2D(waves, p / 83.0 + clock * vec2(.0050, .0032)).xyz;
+        ripple = texture2D(waves, mat2(.54, .84, -.84, .54) * p / 8.3 + clock * vec2(.031, -.019)).xyz;
       }
-      return water;
+      vec2 slope = (swell.xy - .5) * .7 + mat2(.92, .39, -.39, .92) * (wave.xy - .5)
+        + mat2(.54, -.84, .84, .54) * (ripple.xy - .5) * mix(.8, .25, far);
+      slope *= mix(.30 + .42 * rough, .16, calmness) * mix(1.0, .55, far);
+      vec3 normal = normalize(vec3(-slope.x, 1.0, -slope.y));
+
+      // 섬에서 멀어질수록 깊어진다
+      vec2 q = (p - shoreAt) / vec2(25.7, 25.5);
+      float angle = atan(q.y, q.x);
+      float reach = length(q) / (1.0 + .045 * sin(angle * 3.0 + .5) + .025 * sin(angle * 7.0 - .8));
+      float shallow = (1.0 - smoothstep(1.04, 1.34, reach + (swell.z - .3) * .05)) * (1.0 - calmness);
+      vec3 body = mix(seaColor * vec3(.46, .60, .72), seaColor * vec3(.92, 1.24, 1.12) + glint * .10, shallow);
+      float lift = clamp(dot(slope, -normalize(view.xz + 1e-4)) * 1.7, -.5, 1.0);
+      body *= 1.0 + .55 * lift;
+      body += seaColor * vec3(.10, .34, .26) * wave.z * (1.0 - far);
+
+      float facing = max(dot(normal, view), 0.0);
+      float fresnel = .03 + .72 * pow(1.0 - facing, 4.0);
+      vec3 mirrored = reflect(-view, normal);
+      mirrored.y = abs(mirrored.y);
+      vec3 skyLight = mix(horizon, zenith, smoothstep(.0, .55, mirrored.y));
+      vec3 water = mix(body, skyLight * .94, fresnel);
+
+      float spark = .30 + 1.5 * smoothstep(.12, .75, ripple.z + wave.z * .6);
+      water += sunGlow * glitter(mirrored, sunward, far) * spark;
+      water += moonGlow * glitter(mirrored, moonward, far) * spark;
+
+      // 바람이 세면 물마루가 하얗게 부서지고, 바닷가에는 밀려드는 거품이 인다
+      float caps = smoothstep(1.28 - .62 * rough, 1.62 - .5 * rough, wave.z + ripple.z * .55 + swell.z * .35) * (1.0 - smoothstep(60.0, 170.0, away));
+      float surge = sin((reach - 1.04) * 105.0 + clock * .75 + wave.z * 3.0 + sin(angle * 9.0) * 1.2);
+      float wash = smoothstep(.45, 1.0, surge) * smoothstep(1.17, 1.05, reach) * smoothstep(.08, .62, ripple.z + wave.z * .5);
+      float foam = max(caps * .55, wash * .62) * (1.0 - calmness) * (1.0 - estuaryGap(p - shoreAt));
+      water = mix(water, mix(glint, vec3(1.0), .45) * (.35 + .65 * max(horizon.g, .25)), foam);
+      return mix(water, horizon * .97, smoothstep(170.0, 440.0, away) * .8);
     }
     vec3 misty(vec3 water) {
       float thick = length(cameraPosition - worldPosition) * mist;
@@ -150,7 +217,7 @@ export function createOcean(scene, horizon, clock) {
     uniforms, vertexShader, side: THREE.DoubleSide,
     fragmentShader: `${waterShading}
       void main() {
-        gl_FragColor = vec4(misty(waterColor()), 1.0);
+        gl_FragColor = vec4(misty(waterColor(0.0)), 1.0);
         #include <colorspace_fragment>
       }`
   });
@@ -162,11 +229,8 @@ export function createOcean(scene, horizon, clock) {
         float reach = abs(waterUv.x * 58.0 - 29.0);
         float mixIntoSea = smoothstep(19.0, 26.4, reach);
         float edge = smoothstep(0.0, .17, waterUv.y) * (1.0 - smoothstep(.83, 1.0, waterUv.y));
-        vec3 sea = waterColor();
-        vec3 channel = mix(seaColor * vec3(.68, .76, .9), seaColor * vec3(.82, .98, 1.20), edge);
-        float shallows = (1.0 - edge) * smoothstep(18.0, 23.0, reach) * (1.0 - mixIntoSea);
-        vec3 color = mix(channel, sea, mixIntoSea);
-        color = mix(color, glint, .22 * shallows);
+        vec3 color = waterColor(1.0 - mixIntoSea);
+        color = mix(color, glint, .22 * (1.0 - edge) * (1.0 - mixIntoSea));
         float downstream = 1.0 - smoothstep(26.65, 28.85, reach);
         float softBanks = mix(1.0, smoothstep(0.0, .18, edge), smoothstep(25.85, 27.2, reach));
         gl_FragColor = vec4(misty(color), downstream * softBanks);
@@ -178,7 +242,7 @@ export function createOcean(scene, horizon, clock) {
   ocean.position.y = seaLevel;
   scene.add(ocean);
   return {
-    fog: uniforms.mist, seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, sunPath: uniforms.sunPath.value, riverMaterial,
+    fog: uniforms.mist, seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, light, riverMaterial,
     followCamera(camera) {
       // Center only the mesh. The shader still uses world coordinates for a continuous wave field.
       ocean.position.x = camera.position.x;

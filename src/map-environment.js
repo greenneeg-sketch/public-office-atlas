@@ -228,7 +228,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const lowSun = color(0xff9a4d);          // sunrise / sunset warmth
   const skyDay = color(0xffffff), skyDusk = color(0xffd9b0), skyNight = color(0xa9c0e4);
   const groundDay = color(0x9fc6ba), groundNight = color(0x46626e);
-  const glintDusk = color(0xffc98a);
+  const glintDusk = color(0xffc98a), sunShine = color(0xfff3da), sunEmber = color(0xffa55c), moonShine = color(0xbfd2ff);
   const sunDirection = new THREE.Vector3(0, 1, 0);
   // moonStage는 산타가 가로지르는 보름달의 자리다. 평소의 달은 서울 하늘의 실제 자리를 따르고,
   // 달빛은 읽기 쉬운 그림자를 위해 더 높은 곳에서 온다.
@@ -380,7 +380,12 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     sunDisc.scale.setScalar((17 + 8 * k) * farther);
     sunHalo.scale.setScalar((62 + 42 * k) * farther);
     sun.color.lerpColors(daylight, lowSun, twilight * .85).lerp(moon, night);
-    ocean.sunPath?.set(visualSun.x, visualSun.z, sunVisible * k);
+    const { sunward: sunAt, sunGlow, moonward, moonGlow, rough } = ocean.light;
+    sunAt.value.copy(visualSun);
+    sunGlow.value.lerpColors(sunShine, sunEmber, Math.max(twilight, k * .8)).multiplyScalar(sunVisible * (1 - fog));
+    moonward.value.copy(onShow ? moonStage : moonPlace).normalize();
+    moonGlow.value.copy(moonShine).multiplyScalar(moonHalo.material.opacity * (1 - fog));
+    rough.value = blend(rough.value, .28 + Math.min(target.wind.speed, 50) / 50 * .72, rate * .2);
     const sunHeight = solar || k ? THREE.MathUtils.clamp(Math.max(visualSun.y, 0) * 2.4, .18, 1) : 1;
     sun.intensity = blend(2.15 * sunHeight, .95, night) * (1 - .56 * haze);
     ambient.color.lerpColors(skyDay, skyDusk, twilight * .6).lerp(skyNight, night);
