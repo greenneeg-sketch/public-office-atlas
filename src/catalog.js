@@ -11,8 +11,10 @@ export function isDate(value) {
 
 const koreaDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
 
+export const koreaToday = (now = Date.now()) => koreaDate.format(now);
+
 function appointmentDates(catalog, now) {
-  const today = koreaDate.format(now);
+  const today = koreaToday(now);
   const dates = new Map();
   for (const { officeId, appointmentAnnouncedOn, startsOn } of catalog.terms) {
     if (appointmentAnnouncedOn && startsOn <= today && startsOn > (dates.get(officeId) ?? '')) {
@@ -41,13 +43,18 @@ export function officeholdersOn(catalog, date, latest = false, now = Date.now())
 
   const sources = new Map(catalog.sources.map(source => [source.id, source]));
   const people = new Map(catalog.people.map(person => [person.id, person]));
+  const termsByOffice = new Map();
+  for (const term of catalog.terms) {
+    if (termsByOffice.has(term.officeId)) termsByOffice.get(term.officeId).push(term);
+    else termsByOffice.set(term.officeId, [term]);
+  }
   const resolveSources = ids => ids.map(id => sources.get(id)).filter(Boolean);
   const appointments = latest ? appointmentDates(catalog, now) : new Map();
   const dateFor = office => latest ? officeDate(office, date, appointments) : date;
   return catalog.offices.filter(office => (!office.structureFrom || office.structureFrom <= dateFor(office))
     && (!office.structureUntil || dateFor(office) <= office.structureUntil)).map(office => {
     const lookupDate = dateFor(office);
-    const terms = catalog.terms.filter(term => term.officeId === office.id);
+    const terms = termsByOffice.get(office.id) ?? [];
     const records = terms.filter(term => (term.startsOn ?? term.firstVerifiedOn) <= lookupDate
       && lookupDate <= (term.electionOnly ? catalog.asOf : term.endsOn ?? term.lastVerifiedOn))
       .map(term => {

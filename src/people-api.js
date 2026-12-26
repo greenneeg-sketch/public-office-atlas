@@ -1,4 +1,4 @@
-import { isDate, latestOfficeDate, officeholdersOn } from './catalog.js?v=structure-until';
+import { isDate, koreaToday, latestOfficeDate, officeholdersOn } from './catalog.js?v=one-roster';
 import { assemblyOn, assemblyPeople, datedMembership, districtSearchText, historySources } from './assembly-members.js';
 
 const root = new URL('../', import.meta.url);
@@ -73,19 +73,20 @@ export function assemblyPhoto(member, roster, baseUrl) {
   };
 }
 
-function rank(person, q) {
-  if (!q) return 0;
-  const query = compact(q);
-  const tokens = normalize(q).trim().split(/\s+/u).map(compact).filter(Boolean);
+// 검색에 견줄 글자를 사람마다 한 번만 다듬어 둔다.
+function searchFields(person) {
   const membership = person.membership;
-  const names = [person.name, person.nativeName, ...(person.aliases ?? [])];
-  const personFields = [...names, membership?.title, membership?.party, membership?.committee,
-    ...(membership ? [districtSearchText(membership.district)] : [])];
-  const roleFields = role => [role.title, role.organization, role.country, ...(role.aliases ?? []), role.status?.label];
-  if (names.some(name => compact(name) === query)) return 3;
-  if (person.roles.some(role => roleFields(role).some(field => compact(field) === query))) return 2;
-  const groups = [personFields, ...person.roles.map(role => [...personFields, ...roleFields(role)])];
-  return groups.some(fields => tokens.every(token => fields.some(field => compact(field).includes(token)))) ? 1 : 0;
+  const names = [person.name, person.nativeName, ...(person.aliases ?? [])].map(compact);
+  const personFields = [...names, ...[membership?.title, membership?.party, membership?.committee,
+    ...(membership ? [districtSearchText(membership.district)] : [])].map(compact)];
+  const roles = person.roles.map(role => [role.title, role.organization, role.country, ...(role.aliases ?? []), role.status?.label].map(compact));
+  return { names, roles, groups: [personFields, ...roles.map(fields => [...personFields, ...fields])] };
+}
+
+function rank({ names, roles, groups }, query, tokens) {
+  if (names.includes(query)) return 3;
+  if (roles.some(fields => fields.includes(query))) return 2;
+  return groups.some(fields => tokens.every(token => fields.some(field => field.includes(token)))) ? 1 : 0;
 }
 
 export function createPeopleApi(catalog, roster, baseUrl) {
@@ -93,6 +94,95 @@ export function createPeopleApi(catalog, roster, baseUrl) {
   const assemblyMembers = assemblyPeople(roster);
   const officeAsOf = latestOfficeDate(catalog);
   const maxDate = roster?.asOf > officeAsOf ? roster.asOf : officeAsOf;
+
+  // 조직도 하나를 그리는 데 수백 번 조회하므로, 마지막으로 만든 날짜의 명단을 기억해 다시 쓴다.
+  // 임명일이 되면 명단이 바뀌므로 한국 날짜가 바뀌면 새로 만든다. 돌려준 인물은 고치지 않는다.
+  let remembered = null;
+  function rosterOn(date) {
+    const key = date + '|' + koreaToday();
+    if (remembered?.key !== key) remembered = { key, ...buildRoster(date) };
+    return remembered;
+  }
+
+  function buildRoster(date) {
+    const officeDate = date || catalog.asOf;
+    const assembly = assemblyOn(roster, date, !date);
+    const people = new Map();
+
+    function getPerson(id, name) {
+      if (!people.has(id)) {
+        const portrait = assemblyMembers.get(id);
+        people.set(id, {
+          id, name, catalogId: null, assemblyMemberId: portrait?.id ?? null,
+          profileUrl: portrait?.profileUrl ?? null,
+          membership: null, roles: [],
+          photo: assemblyPhoto(portrait, roster, baseUrl), relatedSources: []
+        });
+      }
+      return people.get(id);
+    }
+
+    for (const member of assembly.members) {
+      const person = getPerson(member.id, member.name);
+      person.assemblyMemberId = member.id;
+      const { record, sources } = datedMembership(roster, assembly, member);
+      person.membership = {
+        title: '국회의원', country: 'KR', assembly: roster.assembly, date: assembly.date,
+        party: member.party, district: member.district, committee: member.committee ?? null,
+        committeeRole: member.committeeRole ?? null,
+        term: record ? termDates(record) : null, sources,
+        ...(record?.label ? { termNote: record.label } : {})
+      };
+    }
+
+    for (const office of officeholdersOn(catalog, officeDate, !date)) {
+      const organization = organizations.get(office.organizationId);
+      for (const entry of [...office.holders, ...office.electionRecords]) {
+        const person = getPerson(entry.assemblyMemberId ?? entry.id, entry.name);
+        person.catalogId = entry.id;
+        person.assemblyMemberId ??= entry.assemblyMemberId;
+        if (entry.nativeName) person.nativeName = entry.nativeName;
+        if (entry.aliases) person.aliases = entry.aliases;
+        if (entry.profileUrl) person.profileUrl = entry.profileUrl;
+        if (entry.bio) person.bio = entry.bio;
+        person.photo = catalogPhoto(entry, baseUrl) ?? person.photo;
+        person.relatedSources = entry.relatedSources;
+        person.roles.push({
+          id: office.id, kind: organization.kind === 'party' ? 'party' : 'office',
+          title: office.title, organization: organization.name, country: organization.country, aliases: office.aliases ?? [],
+          date: office.date, verification: entry.term.electionOnly ? 'election_only' : 'verified',
+          term: termDates(entry.term), status: entry.term.status,
+          sources: uniqueSources([...entry.term.sources, ...entry.term.verificationSources])
+        });
+      }
+    }
+
+    for (const role of assembly.roles) {
+      const person = getPerson(role.memberId ?? `party:${role.party}:${role.name}`, role.name);
+      person.assemblyMemberId ??= role.memberId ?? null;
+      const sources = role.sourceIds ? historySources(roster, role.sourceIds) : [roster.leadership.sources[role.sourceId]];
+      const existing = person.roles.find(item => item.kind === 'party'
+        && item.title === role.title && item.organization === role.party);
+      if (existing && existing.verification === 'verified') {
+        existing.sources = uniqueSources([...existing.sources, ...sources]);
+        if (existing.date < assembly.date) {
+          existing.date = assembly.date;
+          if (!existing.term.endsOn && !existing.term.endsBefore) existing.term.lastVerifiedOn = assembly.date;
+        }
+        continue;
+      }
+      person.roles.push({
+        id: null, kind: 'party', title: role.title, organization: role.party, country: 'KR', aliases: [],
+        date: assembly.date, verification: 'verified', term: termDates(role), status: null,
+        sources: uniqueSources(sources)
+      });
+    }
+
+    const entries = [...people.values()]
+      .sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.id.localeCompare(b.id))
+      .map(person => ({ person, fields: null }));
+    return { officeDate, assembly, entries };
+  }
 
   return {
     search({ q = '', id = '', date = '', page, limit } = {}) {
@@ -104,85 +194,15 @@ export function createPeopleApi(catalog, roster, baseUrl) {
       page = pageValue(page, 'page', 1, 10000);
       limit = pageValue(limit, 'limit', 20, 100);
 
-      const officeDate = date || catalog.asOf;
-      const assembly = assemblyOn(roster, date, !date);
-      const people = new Map();
-
-      function getPerson(id, name) {
-        if (!people.has(id)) {
-          const portrait = assemblyMembers.get(id);
-          people.set(id, {
-            id, name, catalogId: null, assemblyMemberId: portrait?.id ?? null,
-            profileUrl: portrait?.profileUrl ?? null,
-            membership: null, roles: [],
-            photo: assemblyPhoto(portrait, roster, baseUrl), relatedSources: []
-          });
-        }
-        return people.get(id);
-      }
-
-      for (const member of assembly.members) {
-        const person = getPerson(member.id, member.name);
-        person.assemblyMemberId = member.id;
-        const { record, sources } = datedMembership(roster, assembly, member);
-        person.membership = {
-          title: '국회의원', country: 'KR', assembly: roster.assembly, date: assembly.date,
-          party: member.party, district: member.district, committee: member.committee ?? null,
-          committeeRole: member.committeeRole ?? null,
-          term: record ? termDates(record) : null, sources,
-          ...(record?.label ? { termNote: record.label } : {})
-        };
-      }
-
-      for (const office of officeholdersOn(catalog, officeDate, !date)) {
-        const organization = organizations.get(office.organizationId);
-        for (const entry of [...office.holders, ...office.electionRecords]) {
-          const person = getPerson(entry.assemblyMemberId ?? entry.id, entry.name);
-          person.catalogId = entry.id;
-          person.assemblyMemberId ??= entry.assemblyMemberId;
-          if (entry.nativeName) person.nativeName = entry.nativeName;
-          if (entry.aliases) person.aliases = entry.aliases;
-          if (entry.profileUrl) person.profileUrl = entry.profileUrl;
-          if (entry.bio) person.bio = entry.bio;
-          person.photo = catalogPhoto(entry, baseUrl) ?? person.photo;
-          person.relatedSources = entry.relatedSources;
-          person.roles.push({
-            id: office.id, kind: organization.kind === 'party' ? 'party' : 'office',
-            title: office.title, organization: organization.name, country: organization.country, aliases: office.aliases ?? [],
-            date: office.date, verification: entry.term.electionOnly ? 'election_only' : 'verified',
-            term: termDates(entry.term), status: entry.term.status,
-            sources: uniqueSources([...entry.term.sources, ...entry.term.verificationSources])
-          });
-        }
-      }
-
-      for (const role of assembly.roles) {
-        const person = getPerson(role.memberId ?? `party:${role.party}:${role.name}`, role.name);
-        person.assemblyMemberId ??= role.memberId ?? null;
-        const sources = role.sourceIds ? historySources(roster, role.sourceIds) : [roster.leadership.sources[role.sourceId]];
-        const existing = person.roles.find(item => item.kind === 'party'
-          && item.title === role.title && item.organization === role.party);
-        if (existing && existing.verification === 'verified') {
-          existing.sources = uniqueSources([...existing.sources, ...sources]);
-          if (existing.date < assembly.date) {
-            existing.date = assembly.date;
-            if (!existing.term.endsOn && !existing.term.endsBefore) existing.term.lastVerifiedOn = assembly.date;
-          }
-          continue;
-        }
-        person.roles.push({
-          id: null, kind: 'party', title: role.title, organization: role.party, country: 'KR', aliases: [],
-          date: assembly.date, verification: 'verified', term: termDates(role), status: null,
-          sources: uniqueSources(sources)
-        });
-      }
-
-      const results = [...people.values()]
-        .filter(person => !id || [person.id, person.catalogId, person.assemblyMemberId].includes(id))
-        .map(person => ({ person, score: rank(person, q) }))
+      const { officeDate, assembly, entries } = rosterOn(date);
+      const query = compact(q);
+      const tokens = normalize(q).trim().split(/\s+/u).map(compact).filter(Boolean);
+      // entries는 이름순이고 정렬은 순서를 지키므로 점수만 견주면 된다.
+      const results = entries
+        .filter(({ person }) => !id || [person.id, person.catalogId, person.assemblyMemberId].includes(id))
+        .map(entry => ({ person: entry.person, score: q ? rank(entry.fields ??= searchFields(entry.person), query, tokens) : 0 }))
         .filter(result => !q || result.score > 0)
-        .sort((a, b) => b.score - a.score || a.person.name.localeCompare(b.person.name, 'ko')
-          || a.person.id.localeCompare(b.person.id));
+        .sort((a, b) => b.score - a.score);
       const offset = (page - 1) * limit;
       const assemblyVacancies = id ? [] : assembly.vacancies.filter(record => normalize(q).split(/\s+/u)
         .every(token => compact(`국회 국회의원 공석 ${districtSearchText(record.district)}`).includes(compact(token))))
