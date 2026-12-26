@@ -7,7 +7,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
-import { WIKI_PAGES, chairText, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, readCourts, readSites, renderReport } from './official-pages.js';
+import { WIKI_PAGES, chairText, comparePages, courtTurn, currentHolders, isOfficialPage, isPostPage, names, pageText, readCourts, readSites, renderReport } from './official-pages.js';
 import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
 import { fetchPage } from './official-download.js';
@@ -80,12 +80,23 @@ if (values.report) {
   const pages = values.courts ? courtTurn(all, Date.now()) : all;
   const chairs = new Map(pages.flatMap(({ url, officeIds }) => officeIds.filter(id => /^council-/.test(id)).map(id => [url, id])));
   const holding = currentHolders(catalog);
-  const readPages = async urls => new Map([...await readAll(urls)].map(([url, text]) =>
-    [url, chairs.has(url) ? chairText(text, holding.get(chairs.get(url))?.names ?? [], holding.get(chairs.get(url))) : text]));
+  const postsOf = new Map(pages.map(page => [page.url, page.officeIds]));
+  const readPages = async urls => {
+    const read = new Map();
+    for (const [url, text] of await readAll(urls)) {
+      if (text.length >= 150 && !isPostPage(text, postsOf.get(url), holding)) { failures.set(url, `다른 화면이 열림: ${text.replace(/\s+/g, ' ').trim().slice(0, 80)}`); continue; }
+      read.set(url, chairs.has(url) ? chairText(text, holding.get(chairs.get(url))?.names ?? [], holding.get(chairs.get(url))) : text);
+    }
+    return read;
+  };
   const texts = await readPages(pages.map(page => page.url));
   // 이름이 없는 페이지는 잠깐의 오류일 수 있어 한 번 더 읽는다.
   const doubtful = new Set(comparePages(pages, texts, catalog, today).missing.map(m => m.url));
-  if (doubtful.size) { await pause(5000); for (const [url, text] of await readPages(doubtful)) texts.set(url, text); }
+  if (doubtful.size) {
+    await pause(5000);
+    const again = await readPages(doubtful);
+    for (const url of doubtful) if (again.has(url)) texts.set(url, again.get(url)); else texts.delete(url);
+  }
   const reasons = new Map();
   const applied = [];
   if (values.apply) {

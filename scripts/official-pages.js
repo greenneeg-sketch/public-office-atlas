@@ -59,6 +59,13 @@ export function currentHolders(catalog) {
 }
 
 // pages: [{ url, officeIds }], texts: url → 글(읽지 못했으면 없음)
+// 해외에서 접속하면 안내문이나 차단 화면을 주는 기관이 있다. 현직자 이름도 직책 이름도 없으면 소개 페이지가 아니므로 읽지 못한 것으로 친다.
+export function isPostPage(text, officeIds, holders) {
+  return officeIds.some(id => {
+    const holder = holders.get(id);
+    return !holder || names(text, holder.title.replace(/\s/g, '').slice(-2)) || holder.names.some(name => names(text, name));
+  });
+}
 export function comparePages(pages, texts, catalog, today) {
   const recent = new Date(Date.parse(today) - GRACE_DAYS * 86_400_000).toISOString().slice(0, 10);
   const holders = currentHolders(catalog);

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { chairText, comparePages, isOfficialPage, pageText, readSites, renderReport, rotate } from './official-pages.js';
+import { chairText, comparePages, isOfficialPage, isPostPage, pageText, readSites, renderReport, rotate } from './official-pages.js';
 import { PATIENT, download } from './official-download.js';
 
 const filler = ' 기관 소개와 연혁 안내'.repeat(20);
@@ -124,4 +124,11 @@ test('기관 사이트가 거의 모두 막힌 컴퓨터에서는 바로 멈추�
   let now = 0, most = 0;
   const all = await readSites([...many, ...one], async () => { most = Math.max(most, ++now); await new Promise(r => setTimeout(r, 1)); now--; return '본문'; }, { today: '2026-12-26' });
   assert.deepEqual([all.texts.size, most <= 16], [80, true]);
+});
+
+test('차단 안내처럼 직책과 상관없는 화면은 교체로 보지 않는다', () => {
+  const holders = new Map([['x', { title: '제주특별자치도의회 의장', names: ['송영훈'] }]]);
+  assert.equal(isPostPage('접속이 제한된 지역입니다. 관리자에게 문의하세요.', ['x'], holders), false);
+  assert.equal(isPostPage('제주특별자치도의회 의장 홍길동입니다', ['x'], holders), true, '이름이 바뀐 페이지는 그대로 견준다');
+  assert.equal(isPostPage('송영훈 인사말', ['x'], holders), true);
 });
