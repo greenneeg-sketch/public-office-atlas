@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { dailyCheck, dailyWorkflow, hourlyCheck } from './hourly.js';
-import { currentLive, loadLivePage } from './live.js';
+import { currentLive, loadLiveList, loadLivePage } from './live.js';
 import { holdersFromCatalog, diffHolders, pickRun, runPhase, stepsOf } from './scan-logic.js';
 import { initializeVisits, readVisits, recordVisit } from './visitor-counts.js';
 
@@ -77,13 +77,14 @@ export class UpdateCheck extends DurableObject {
     return outcome;
   }
 
-  // 전광판을 누른 사람이 많아도 유튜브에는 3분에 한 번만 묻는다.
-  async live() {
-    this.lookup ??= currentLive(this.ctx.storage.kv.get(LIVE_KEY), Date.now(), loadLivePage)
-      .then(found => { this.ctx.storage.kv.put(LIVE_KEY, found); return found; })
-      .finally(() => { this.lookup = null; });
-    const { id, title, checkedAt } = await this.lookup;
-    return { id, title, checkedAt };
+  // 전광판 방송 주소는 여기에 기억만 한다. 유튜브는 저장 서버가 있는 곳의 접속을 로그인 확인으로 막아서,
+  // 조회는 방문자와 가까운 서버(fetch)가 한다. 사람이 많아도 약 3분에 한 번만 묻는다.
+  readLive() {
+    return this.ctx.storage.kv.get(LIVE_KEY);
+  }
+
+  keepLive(found) {
+    this.ctx.storage.kv.put(LIVE_KEY, found);
   }
 
   async start() {
@@ -191,7 +192,12 @@ export default {
 
     if (readingLive) {
       try {
-        return reply(await env.UPDATE_CHECK.getByName('public-office-atlas-live').live());
+        const memory = env.UPDATE_CHECK.getByName('public-office-atlas-live');
+        const saved = await memory.readLive();
+        const found = await currentLive(saved, Date.now(), loadLivePage, loadLiveList);
+        if (found !== saved) await memory.keepLive(found);
+        const { id, title, checkedAt } = found;
+        return reply({ id, title, checkedAt });
       } catch (error) {
         console.error('SBS live unavailable', error);
         return reply({ error: 'unavailable' }, 503);
