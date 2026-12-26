@@ -24,6 +24,20 @@ export function watchText(lastSuccess, now) {
   return { stopped: false, text: `자동 확인 ${hours ? `${hours}시간` : `${Math.max(0, Math.floor(age / 60_000))}분`} 전` };
 }
 
+// 되살린 탭에서는 브라우저가 몇 시간 전 답을 다시 쓸 수 있으므로 늘 새로 묻는다(no-store).
+// 그래도 멈춘 것으로 보이면 다른 방식으로 한 번 더 묻고, 그 답까지 같을 때만 멈췄다고 한다.
+export async function lastWatchRun(ask, now) {
+  const newest = async url => {
+    const response = await ask(url, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+    if (!response.ok) return null;
+    return (await response.json()).workflow_runs.filter(r => r.conclusion === 'success').map(r => r.created_at).sort().pop() ?? null;
+  };
+  const first = await newest(WATCH_RUNS);
+  if (first && !watchText(first, now).stopped) return first;
+  const second = await newest(WATCH_RUNS.replace('&status=success&per_page=1', '&per_page=20'));
+  return [first, second].filter(Boolean).sort().pop() ?? null;
+}
+
 function elapsedText(ms) {
   const seconds = Math.max(0, Math.floor(ms / 1000));
   const minutes = Math.floor(seconds / 60);
@@ -85,6 +99,7 @@ function mountUpdateCheck(widget) {
   let lastCoverage = null;
   let coverageRequest = 0;
   let watch = null;
+  let watchAsked = 0;
 
   const running = () => state && (state.phase === 'queued' || state.phase === 'running');
 
@@ -167,13 +182,14 @@ function mountUpdateCheck(widget) {
 
   async function showWatch() {
     try {
-      const response = await fetch(WATCH_RUNS, { signal: AbortSignal.timeout(6000) });
-      const found = response.ok ? watchText((await response.json()).workflow_runs[0]?.created_at, Date.now()) : null;
+      const last = await lastWatchRun(fetch, Date.now());
+      const found = watchText(last, Date.now());
       if (!found) return;
       const line = dialog.querySelector('[data-watch]');
       line.textContent = found.text;
       line.hidden = false;
       watch = found;
+      watchAsked = Date.now();
       render();
     } catch { /* 물어보지 못했으면 아무 말도 하지 않는다. */ }
   }
@@ -239,7 +255,7 @@ function mountUpdateCheck(widget) {
     const box = dialog.querySelector('[data-trouble]');
     let groups = null;
     try {
-      const response = await fetch(ISSUES, { signal: AbortSignal.timeout(6000) });
+      const response = await fetch(ISSUES, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
       if (response.ok) groups = issueLines(await response.json());
     } catch { /* 아래에서 알린다. */ }
     const parts = [];
@@ -313,6 +329,10 @@ function mountUpdateCheck(widget) {
   note.append(' ', link);
   void request('/status');
   void showWatch();
+  // 켜 둔 화면에서도, 다른 창에 갔다 돌아와도 그사이 돈 확인을 다시 묻는다.
+  const refreshWatch = () => { if (!document.hidden && Date.now() - watchAsked > 5 * 60_000) void showWatch(); };
+  document.addEventListener('visibilitychange', refreshWatch);
+  setInterval(refreshWatch, 10 * 60_000);
 }
 
 if (typeof document !== 'undefined') document.querySelectorAll('[data-atlas-update]').forEach(mountUpdateCheck);

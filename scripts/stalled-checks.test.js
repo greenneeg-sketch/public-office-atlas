@@ -48,6 +48,26 @@ test('화면은 여섯 시간 넘게 성공한 확인이 없으면 멈췄다고 
   assert.equal(watchText(undefined, now), null);
 });
 
+test('화면은 브라우저가 보관한 옛 답을 쓰지 않고, 멈춘 것으로 보이면 한 번 더 확인한다', async () => {
+  const { lastWatchRun, watchText } = await import('../src/update-check.js');
+  const at = hours => new Date(now - hours * 3600_000).toISOString();
+  const answers = (...lists) => {
+    const asked = [];
+    return { asked, ask: async (url, options) => { asked.push([url, options.cache]); return { ok: true, json: async () => ({ workflow_runs: lists[asked.length - 1] }) }; } };
+  };
+  const fine = answers([run(0.5)]);
+  assert.equal(await lastWatchRun(fine.ask, now), at(0.5));
+  assert.deepEqual(fine.asked.map(a => a[1]), ['no-store']);
+
+  const old = answers([run(7)], [run(0.1, 'failure'), run(0.4), run(1.4)]);
+  assert.equal(await lastWatchRun(old.ask, now), at(0.4), '두 번째 답이 최근이면 멈춘 것이 아니다');
+  assert.notEqual(old.asked[0][0], old.asked[1][0]);
+  assert.equal(old.asked[1][1], 'no-store');
+
+  const really = answers([run(7)], [run(1, 'failure'), run(7)]);
+  assert.equal(watchText(await lastWatchRun(really.ask, now), now).stopped, true, '정말 멈췄으면 그대로 알린다');
+});
+
 test('하루 한 번 도는 대조가 실패하면 두 시간 뒤부터 실패한 작업만 세 번까지 다시 돌린다', () => {
   const failed = (hours, attempt = 1, conclusion = 'failure') => ({ id: 7, run_attempt: attempt, created_at: new Date(now - 9 * 3600_000).toISOString(),
     updated_at: new Date(now - hours * 3600_000).toISOString(), status: 'completed', conclusion });
