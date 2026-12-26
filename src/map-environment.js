@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { christmas } from './christmas.js?v=order';
-import { connectSeoulWeather } from './seoul-weather.js?v=sun-arc-1221';
+import { christmas } from './christmas.js?v=new-year';
+import { connectSeoulWeather, sunlightAt } from './seoul-weather.js?v=new-year';
 
 const blend = THREE.MathUtils.lerp;
 const wrap = THREE.MathUtils.euclideanModulo;
@@ -232,32 +232,39 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   let cover = reading.weather.cover, haze = reading.weather.haze;
   let rainOpacity = 0, snowOpacity = 0;
 
+  const deepTop = color(0x030816), deepBottom = color(0x14213d), deepSea = color(0x0b2233);
+  const stagedSun = new THREE.Vector3(), visualSun = new THREE.Vector3();
   // nightfall(0~1)은 실제 시각과 상관없이 하늘을 밤으로 끌어당긴다(산타가 달 앞을 지날 때).
-  return Object.assign((time, nightfall = 0) => {
+  // staged는 새해 행사가 정한 해의 자리 { k 세기, altitude 도, azimuth 라디안 }이다.
+  return Object.assign((time, nightfall = 0, staged = null) => {
     const now = Date.now();
     if (now >= nextReading) {
       reading = seoulWeather(now);
       nextReading = now + 1000;
     }
     const reduce = reducedMotion.matches;
-    const target = reading.weather;
+    const target = reading.weather, k = staged?.k ?? 0, light = k ? sunlightAt(staged.altitude) : null;
+    const mixed = (real, wanted) => k ? blend(real, wanted, k) : real;
     const delta = THREE.MathUtils.clamp(time - previous, 0, .1);
     const rate = reduce ? 1 : 1 - Math.exp(-delta * 2.1);
     previous = time;
     // Continuous daylight from the sun's altitude: dawn and dusk now
     // fade through twilight instead of flipping day/night at once.
-    night = blend(night, Math.max(nightfall, 1 - (reading.sun?.daylight ?? Number(!reading.night))), rate);
-    twilight = blend(twilight, (reading.sun?.twilight ?? 0) * (1 - nightfall), rate);
-    cover = blend(cover, target.cover, rate);
-    haze = blend(haze, target.haze, rate);
-    rainOpacity = blend(rainOpacity, target.rain, rate);
+    night = blend(night, Math.max(nightfall, 1 - mixed(reading.sun?.daylight ?? Number(!reading.night), light?.daylight)), rate);
+    twilight = blend(twilight, mixed(reading.sun?.twilight ?? 0, light?.twilight) * (1 - nightfall), rate);
+    cover = blend(cover, mixed(target.cover, Math.min(target.cover, .3)), rate);   // 흐린 날에도 불꽃과 해돋이는 보이게 걷는다
+    haze = blend(haze, target.haze * (1 - k), rate);
+    rainOpacity = blend(rainOpacity, target.rain * (1 - k), rate);
     // 12월에는 비가 오지 않는 한 눈발이 날린다. 실제 눈 소식이 있으면 그 세기를 따른다.
     snowOpacity = blend(snowOpacity, Math.max(target.snow, christmas && target.rain < .05 ? .85 : 0), rate);
 
     blendSky(sky.material.uniforms.top.value, palette.top, night, haze);
     blendSky(sky.material.uniforms.bottom.value, palette.bottom, night, haze);
-    sky.material.uniforms.cloudCover.value = cover;
+    const dim = (staged?.dim ?? 0) * k;
+    sky.material.uniforms.top.value.lerp(deepTop, dim * .92); sky.material.uniforms.bottom.value.lerp(deepBottom, dim * .88);
+    sky.material.uniforms.cloudCover.value = cover * (1 - dim);
     blendSky(ocean.seaColor, palette.sea, night, haze);
+    ocean.seaColor.lerp(deepSea, dim * .6);
     ocean.glint.lerpColors(glintDay, glintNight, night).lerp(glintDusk, twilight * .55);
     island.foamTint.lerpColors(foamDay, foamNight, night);
     island.clock.value = reduce ? 0 : time;
@@ -276,10 +283,13 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
         -Math.cos(solar.azimuth) * Math.cos(altitude)
       ).normalize();
     }
+    const place = (target, altitude) => target.set(Math.sin(staged.azimuth) * Math.cos(altitude), Math.sin(altitude), -Math.cos(staged.azimuth) * Math.cos(altitude));
+    const stagedAltitude = k ? staged.altitude * Math.PI / 180 : 0;
+    visualSun.copy(sunDirection);
+    if (k) sunDirection.lerp(place(stagedSun, Math.max(stagedAltitude, .12)), k).normalize();
     sun.position.copy(sunDirection).lerp(moonLightDirection, night).normalize().multiplyScalar(34);
     // The visible sun follows the true altitude (below the horizon at
     // night), while the shadow light above keeps its floored altitude.
-    const visualSun = sunDirection.clone();
     if (solar) {
       const altitude = Math.max(solar.altitude, -.14);
       visualSun.set(
@@ -288,6 +298,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
         -Math.cos(solar.azimuth) * Math.cos(altitude)
       ).normalize();
     }
+    if (k) visualSun.lerp(place(stagedSun, stagedAltitude), k).normalize();
     if (sky.material.uniforms.sunDirection) {
       sky.material.uniforms.sunDirection.value.copy(visualSun);
       sky.material.uniforms.twilight.value = twilight * (1 - haze * .7);
@@ -305,19 +316,28 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     moonDisc.position.copy(moonDirection).multiplyScalar(190);
     moonHalo.position.copy(moonDisc.position);
     // 낮에도 눌러 볼 수 있게 희미한 낮달을 남긴다.
-    moonDisc.material.opacity = Math.max(moonlight, .3) * (1 - haze * .22);
-    moonHalo.material.opacity = moonlight * .8 * (1 - haze * .45);
+    moonDisc.material.opacity = Math.max(moonlight, .3 * (1 - k)) * (1 - haze * .22) * (1 - dim * .72);
+    moonHalo.material.opacity = moonlight * .8 * (1 - haze * .45) * (1 - dim * .9);
     // Sun disc + halo carry the sunrise/sunset moment; they sink with the
     // true sun and are gone once it is well below the horizon.
-    const sunVisible = solar
-      ? THREE.MathUtils.smoothstep(solar.altitude, -.1, -.015) * (1 - haze * .55) * (1 - nightfall)
+    const shownAltitude = Math.asin(visualSun.y);
+    const sunVisible = solar || k
+      ? THREE.MathUtils.smoothstep(shownAltitude, -.1, -.015) * (1 - haze * .55) * (1 - nightfall)
       : 0;
-    sunDisc.position.copy(visualSun).multiplyScalar(190);
+    // 첫 해돋이 때는 수평선 너머에 두어, 떠오르기 전에는 바다에 가려진다
+    const farther = k > .5 ? 420 / 190 : 1;
+    sunDisc.position.copy(visualSun).multiplyScalar(190 * farther);
     sunHalo.position.copy(sunDisc.position);
     sunDisc.material.opacity = sunVisible * (.35 + twilight * .65);
-    sunHalo.material.opacity = sunVisible * twilight * .9;
+    sunHalo.material.opacity = sunVisible * twilight * (.9 - .35 * k);
+    // 첫 해돋이는 하얗게 번지지 않고 둥근 해가 또렷이 보이게 한다
+    sunDisc.material.blending = k > .5 ? THREE.NormalBlending : THREE.AdditiveBlending;
+    if (k > .5) sunDisc.material.opacity = sunVisible;
+    sunDisc.scale.setScalar((34 - 9 * k) * farther);
+    sunHalo.scale.setScalar(104 * farther);
     sun.color.lerpColors(daylight, lowSun, twilight * .85).lerp(moon, night);
-    const sunHeight = solar ? THREE.MathUtils.clamp(Math.sin(Math.max(solar.altitude, 0)) * 2.4, .18, 1) : 1;
+    ocean.sunPath?.set(visualSun.x, visualSun.z, sunVisible * k);
+    const sunHeight = solar || k ? THREE.MathUtils.clamp(Math.max(visualSun.y, 0) * 2.4, .18, 1) : 1;
     sun.intensity = blend(2.15 * sunHeight, .95, night) * (1 - .56 * haze);
     ambient.color.lerpColors(skyDay, skyDusk, twilight * .6).lerp(skyNight, night);
     ambient.groundColor.lerpColors(groundDay, groundNight, night);

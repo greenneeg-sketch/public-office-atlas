@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { dressSurface } from './christmas.js?v=order';
+import { dressSurface } from './christmas.js?v=new-year';
 import { liveAddress, nearestView, quadTransform, screenSize, viewDistance } from './live-view.js';
 
 const lookup = 'https://public-office-atlas-update-check.greenneeg.workers.dev/sbs-live';

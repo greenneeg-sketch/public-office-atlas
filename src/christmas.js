@@ -8,9 +8,9 @@ export const christmas = isChristmasSeason(Date.now());
 // 눈이 쌓이는 정도(0~1). 표에 없는 모형에는 쌓이지 않는다.
 const snowCover = {
   'mountains.glb': .95, 'trees.glb': .62, 'riverside.glb': .8, 'street.glb': .72, 'shore.glb': .55, 'bridges.glb': .3,
-  'props.glb': .8, 'park.glb': .45, 'ground.glb': .10, 'ground-extras.glb': .5, 'entrances.glb': .6, 'christmas.glb': .34, 'rushmore.glb': .85, building: .7
+  'props.glb': .8, 'park.glb': .45, 'ground.glb': .10, 'ground-extras.glb': .5, 'entrances.glb': .6, 'christmas.glb': .34, 'bosingak.glb': .6, 'rushmore.glb': .85, building: .7
 };
-const noSnow = /water|jet|glow|pane|^lake|^fall|snowman|^star/;
+const noSnow = /water|jet|glow|pane|^lake|^fall|snowman|^star|^hall$|^bell$|^log$|^ringer$|^lantern$/;
 export const snowOrigin = { value: new THREE.Vector3() };
 // 흐린 낮에도 눈이 잿빛으로 보이지 않게 낮에만 밝힌다. 밤에는 1이다.
 const snowShine = { value: 1 };

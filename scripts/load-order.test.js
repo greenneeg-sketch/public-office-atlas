@@ -28,5 +28,5 @@ test('한 번에 정한 개수만 받고, 하나가 실패해도 나머지를 �
 test('순서표의 모형 파일이 모두 있다', async () => {
   const files = await readdir(new URL('../assets/models/', import.meta.url));
   const ranked = files.filter(file => file.endsWith('.glb') && loadRank(file) < 4);
-  assert.equal(ranked.length, 23);
+  assert.equal(ranked.length, 24);
 });

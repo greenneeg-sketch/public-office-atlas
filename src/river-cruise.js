@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=order';
+import { loadFigure, wearFigure } from './figures.js?v=new-year';
 import { boatSpeed } from './boat-motion.js';
 import { createBoatSpray } from './boat-spray.js';
 

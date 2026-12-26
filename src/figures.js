@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { dressModel } from './christmas.js?v=order';
-import { createQueue, loadRank } from './load-order.js?v=order';
+import { dressModel } from './christmas.js?v=new-year';
+import { createQueue, loadRank } from './load-order.js?v=new-year';
 
 // 모형을 새로 만들면 바꾼다. 브라우저에 남은 옛 모형과 새 코드가 섞이지 않는다.
 const modelVersion = 'order';

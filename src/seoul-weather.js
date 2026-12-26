@@ -90,9 +90,11 @@ export function seoulSunPosition(now) {
     Math.sin(hourAngle),
     Math.cos(hourAngle) * Math.sin(lat) - Math.tan(declination) * Math.cos(lat)
   ) + Math.PI;
-  const altitudeDegrees = altitude / degrees;
+  return { altitude, azimuth, ...sunlightAt(altitude / degrees) };
+}
+
+export function sunlightAt(altitudeDegrees) {
   return {
-    altitude, azimuth,
     // 0 below the horizon, 1 once the sun is well up.
     daylight: smoothstep(altitudeDegrees, -1.5, 11),
     // Peaks around sunrise/sunset for warm sky and long shadows.

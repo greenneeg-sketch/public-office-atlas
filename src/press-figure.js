@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { loadFigure } from './figures.js?v=order';
+import { loadFigure } from './figures.js?v=new-year';
 import { joints } from './crew-pose.js?v=grip';
 
 // 기자단 한 사람을 뼈대 하나에 묶어 한 번에 그린다. 피부·머리카락·눈의 윤기는 점마다 담는다.

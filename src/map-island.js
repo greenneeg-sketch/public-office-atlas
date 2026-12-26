@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { dressSurface } from './christmas.js?v=order';
+import { dressSurface } from './christmas.js?v=new-year';
 
 export const seaLevel = -.38;
 
@@ -110,7 +110,8 @@ export function createOcean(scene, horizon, clock) {
   const uniforms = {
     clock, horizon,
     seaColor: { value: new THREE.Color(0x328ba6) },
-    glint: { value: new THREE.Color(0x96d0d5) }
+    glint: { value: new THREE.Color(0x96d0d5) },
+    sunPath: { value: new THREE.Vector3(0, 1, 0) }      // 해가 있는 쪽 x, z와 물결에 부서지는 햇빛의 세기
   };
   const vertexShader = `varying vec3 worldPosition;
     varying vec2 waterUv;
@@ -122,7 +123,7 @@ export function createOcean(scene, horizon, clock) {
   // Both waterways use the same world-space wave field at their junction.
   const waterShading = `varying vec3 worldPosition;
     uniform float clock;
-    uniform vec3 horizon, seaColor, glint;
+    uniform vec3 horizon, seaColor, glint, sunPath;
     vec3 waterColor() {
       vec2 p = worldPosition.xz;
       float distanceToCamera = length(cameraPosition - worldPosition);
@@ -132,7 +133,14 @@ export function createOcean(scene, horizon, clock) {
       float crests = smoothstep(.70, .98, bands) * (1.0 - smoothstep(40.0, 140.0, distanceToCamera));
       vec3 water = mix(seaColor * .78, seaColor * 1.14, .5 + .5 * bands);
       water = mix(water, glint, .40 * crests);
-      return mix(water, horizon * .91, smoothstep(65.0, 340.0, distanceToCamera));
+      water = mix(water, horizon * .91, smoothstep(65.0, 340.0, distanceToCamera));
+      if (sunPath.z > .01) {
+        vec2 away = normalize(p - cameraPosition.xz);
+        float toward = dot(away, normalize(sunPath.xy)), ripple = sin(p.y * 1.9 + clock * 2.1 + sin(p.x * .8 + clock) * 1.6) * .5 + sin(p.y * .47 - clock * 1.2 + p.x * .13) * .5;
+        float path = smoothstep(.978 - .016 * ripple, .9995, toward), sparkle = smoothstep(.05, .75, ripple + .35 * smoothstep(120.0, 300.0, distanceToCamera));
+        water += vec3(1.0, .60, .30) * path * (.25 + .75 * sparkle) * sunPath.z * .9 * smoothstep(50.0, 110.0, distanceToCamera);
+      }
+      return water;
     }`;
   const surface = new THREE.ShaderMaterial({
     uniforms, vertexShader, side: THREE.DoubleSide,
@@ -166,7 +174,7 @@ export function createOcean(scene, horizon, clock) {
   ocean.position.y = seaLevel;
   scene.add(ocean);
   return {
-    seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, riverMaterial,
+    seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, sunPath: uniforms.sunPath.value, riverMaterial,
     followCamera(camera) {
       // Center only the mesh. The shader still uses world coordinates for a continuous wave field.
       ocean.position.x = camera.position.x;

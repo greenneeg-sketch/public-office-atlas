@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { seoulMonth } from './christmas.js?v=order';
+import { seoulMonth } from './christmas.js?v=new-year';
 
 // 계절마다 놓이는 것. 월은 서울 시간이다. 적지 않은 것은 늘 있다.
 const seasons = [

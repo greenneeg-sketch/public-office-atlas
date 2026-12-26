@@ -137,6 +137,14 @@ export function createEngine(ctx) {
     hit(out, t) { hiss(out, t, { type: 'lowpass', from: 1800, to: 240, glide: .3, decay: .5, gain: .55 }); tone(out, t, { from: 160, to: 60, glide: .15, decay: .3, gain: .4 }); for (let i = 0; i < 4; i++) hiss(out, t + Math.random() * .3, { from: 900 + Math.random() * 1200, q: 4, decay: .06, gain: .3 }); },
     drum(out, t) { tone(out, t, { from: 128, to: 72, glide: .10, decay: .45, gain: .6 }); hiss(out, t, { from: 420, decay: .06, gain: .25 }); },
     win(out, t) { [60, 64, 67, 72].forEach((p, i) => tone(out, t + i * .13, { type: 'triangle', from: hz(p), decay: i === 3 ? 1.2 : .3, gain: .22 })); },
+    // 큰 종: 낮은 울림 둘이 조금 어긋나 맥놀이를 만든다
+    toll(out, t) {
+      for (const [f, g, d] of [[82, .42, 7], [82.9, .34, 7], [164.5, .20, 5], [246, .14, 3.6], [331, .10, 2.6], [447, .06, 1.6], [612, .04, .9]]) tone(out, t, { from: f, attack: .012, decay: d, gain: g });
+      hiss(out, t, { type: 'lowpass', from: 700, to: 200, glide: .1, attack: .002, decay: .12, gain: .35 });
+    },
+    launch(out, t) { tone(out, t, { from: 520, to: 1500, glide: 1, attack: .08, hold: .4, decay: .6, gain: .035 }); hiss(out, t, { from: 900, to: 2600, glide: 1, attack: .06, hold: .3, decay: .7, gain: .08 }); },
+    burst(out, t) { tone(out, t, { from: 96, to: 34, glide: .3, decay: .8, gain: .7 }); hiss(out, t, { type: 'lowpass', from: 2600, to: 180, glide: .8, attack: .003, decay: 1.3, gain: .5 }); },
+    crackle(out, t) { sounds.burst(out, t); for (let i = 0; i < 26; i++) hiss(out, t + .5 + Math.random() * 1.1, { type: 'highpass', from: 3200 + Math.random() * 2500, attack: .001, decay: .03 + Math.random() * .03, gain: .10 + Math.random() * .12 }); },
     drop(out, t) { [84, 88, 91, 96].forEach((p, i) => tone(out, t + i * .06, { from: hz(p), attack: .002, decay: .5, gain: .10 })); hiss(out, t, { from: 700, to: 1400, attack: .08, decay: .3, gain: .10 }); },
     land(out, t) { tone(out, t, { from: 190, to: 95, glide: .08, decay: .16, gain: .30 }); hiss(out, t, { type: 'lowpass', from: 1100, decay: .10, gain: .16 }); tone(out, t + .05, { from: hz(91), attack: .002, decay: .4, gain: .05 }); },
     open(out, t) { for (let i = 0; i < 7; i++) tone(out, t + i * .045, { from: hz(79 + [0, 4, 7, 12, 16, 19, 24][i]), attack: .002, decay: .5, gain: .06 }); },
@@ -159,7 +167,7 @@ export function createEngine(ctx) {
     cricket(out, t) { for (let i = 0; i < 3; i++) tone(out, t + i * .052, { from: 4350, attack: .008, hold: .012, decay: .022, gain: .022 }); }
   };
   // 짧게 끊기는 소리는 귀에 작게 들려 크기를 맞춘다
-  const trim = { step: 4, tap: 1.4, stomp: 2.2, clank: 3, clash: 4.5, cannon: 1.8, splash: 3, hit: 2.4, drum: 2.2, collapse: 1.5, land: 2.2, cricket: 2, bird: 1.5, drop: 1.4, open: 1.4, win: 1.3 };
+  const trim = { step: 4, tap: 1.4, stomp: 2.2, clank: 3, clash: 4.5, cannon: 1.8, splash: 3, hit: 2.4, drum: 2.2, collapse: 1.5, land: 2.2, cricket: 2, bird: 1.5, toll: 1.5, drop: 1.4, open: 1.4, win: 1.3 };
   function play(name, { when = ctx.currentTime, pan = 0, gain = 1 } = {}) {
     if (sounds[name] && gain > .02) sounds[name](placed(pan, gain * (trim[name] ?? 1)), Math.max(when, ctx.currentTime) + .005);
   }
@@ -232,7 +240,7 @@ export function createMapSound({ button, musicButton, christmas }) {
   const recall = key => { try { return localStorage.getItem(key); } catch { return null; } };
   let on = recall('atlas-sound') === 'on', musicOn = recall('atlas-music') !== 'off';
   let engine = null, quiet = false, lastBells = 0;
-  let nextSong = 0, songAt = 0, wanderStep, wasSanta = false;
+  let nextSong = 0, songAt = 0, wanderStep, wasSanta = false, wasNewYear = false;
   let nextBird = 0, nextCricket = 0, nextOwl = 0, nextDrum = 0;
   const cues = createCues();
 
@@ -277,10 +285,14 @@ export function createMapSound({ button, musicButton, christmas }) {
       engine.hush(); songAt = now + .5;
     }
     wasSanta = santa;
+    // 새해 행사 동안은 종과 불꽃 소리만 듣고, 해가 뜨면 가야금을 뜯는다
+    if (state.newYear && !wasNewYear) engine.hush();
+    if (state.newYear && !state.newYear.dawn) songAt = now + 1.5;
+    wasNewYear = Boolean(state.newYear);
     if (now < songAt - .4) return;
     const at = Math.max(songAt, now + .05);
     if (santa) songAt = engine.sing('jingle', at, 1.1) + .01;
-    else if (christmas) { songAt = engine.sing(programme[nextSong++ % programme.length], at) + 9; }
+    else if (christmas && !state.newYear) { songAt = engine.sing(programme[nextSong++ % programme.length], at) + 9; }
     else {
       const { phrase, step, rest } = wander(Math.random, wanderStep);
       wanderStep = step;

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=order';
+import { loadFigure, wearFigure } from './figures.js?v=new-year';
 import { createRoute, dropPoints, pace } from './santa-route.js';
 
 // 루돌프가 끄는 산타 썰매. 모형은 scripts/blender/santa.py, 길은 santa-route.js에 있다.
