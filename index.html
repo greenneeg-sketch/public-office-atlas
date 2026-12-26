@@ -503,7 +503,7 @@ import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js';
 import { createLiveBillboard } from './src/live-billboard.js?v=new-year';
-import { createIncenseBurner } from './src/incense-burner.js';
+import { createPace } from './src/frame-pace.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=new-year';
 import { createIslandTurtle } from './src/island-turtle.js?v=new-year';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
@@ -579,13 +579,14 @@ const smallScreen = Math.min(innerWidth, innerHeight) < 600;
 const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const pixelRatioCap = Math.min(devicePixelRatio || 1, smallScreen || coarsePointer ? 1.75 : 2);
 let pixelRatio = pixelRatioCap;
+const pace = createPace(pixelRatioCap);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(pixelRatio);
 renderer.setClearColor(0x183954);
 renderer.shadowMap.enabled = true;
-// 작은 화면에서는 그림자 맵을 두 프레임에 한 번만 다시 그린다.
+// 그림자 맵은 두 프레임에 한 번(느린 기기는 네 번에 한 번)만 다시 그린다.
 // 태양·건물 움직임이 느려 30Hz 그림자로도 체감 차이가 없다.
-if (smallScreen) renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
@@ -3004,7 +3005,6 @@ const updateChristmas = createChristmas({
   trees: kaijuTrees.map(({ x, z, group }, i) => ({ x, z, scale: group.scale.x, kind: species[i % species.length] }))
 });
 const liveBillboard = createLiveBillboard({ parent: islandStage, loadScenery, lampMaterial, x: -12.6, z: 16.2, yaw: .24 });
-const incenseBurner = createIncenseBurner({ parent: islandStage, loadScenery, lampMaterial, lampGlow, x: 12.9, z: 15.6, yaw: -.12, size: .66 });
 const newYear = createNewYear({ parent: islandStage, loadScenery, lampGlow, ambient, ocean, small: matchMedia('(max-width: 700px)').matches, x: -5, z: 18.2, yaw: .1 });
 let sceneW = innerWidth, sceneH = innerHeight;
 let labelTop = 78, labelBottom = innerHeight - 60;
@@ -5080,36 +5080,28 @@ function updateSound(time, renderCamera) {
 }
 let turtleReserved = false;
 let updateDialog = null;
-let frameCount = 0, frameTimeEma = 16.7, lastFrameAt = performance.now();
+let frameCount = 0, lastFrameAt = performance.now();
 const labelVector = new THREE.Vector3();
 const visibleLabels = [];
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
-  // 동적 해상도: 프레임 시간이 길면 픽셀 비율을 단계적으로 낮추고,
-  // 여유가 생기면 상한까지 되돌린다. 평가 간격을 둬 진동을 막는다.
+  // 동적 해상도: 느리면 픽셀 비율을 낮추고 여유가 생기면 되돌린다(src/frame-pace.js).
   const frameNow = performance.now();
   const frameMs = frameNow - lastFrameAt;
   lastFrameAt = frameNow;
-  if (frameMs > 0 && frameMs < 250) frameTimeEma += (frameMs - frameTimeEma) * .05;
   frameCount++;
-  if (frameCount % 120 === 0) {
-    const next = frameTimeEma > 19.5 && pixelRatio > 1 ? Math.max(1, pixelRatio - .25)
-      : frameTimeEma < 15 && pixelRatio < pixelRatioCap ? Math.min(pixelRatioCap, pixelRatio + .25)
-      : pixelRatio;
-    if (next !== pixelRatio) {
-      pixelRatio = next;
-      renderer.setPixelRatio(pixelRatio);
-      renderer.setSize(sceneW, sceneH);
-    }
+  if (pace.tick(frameMs)) {
+    pixelRatio = pace.ratio;
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(sceneW, sceneH);
   }
   // 휴대폰을 돌릴 때 resize 신호가 크기가 바뀌기 전에 오거나 빠져도 실제 크기를 따라간다.
   if (sceneEl.clientWidth !== sceneW || sceneEl.clientHeight !== sceneH) resize();
   updateMapEnvironment(t, santa.nightfall, newYear.playing ? newYear.sky : null);
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
-  incenseBurner.update(t, lampMaterial.emissiveIntensity / 1.9, sceneH * pixelRatio, reducedMotion.matches);
   snowOrigin.value.copy(islandVoyage.position).add(islandStage.position);
   if (frameCount % 2 === 0) updateBuildingFlags(t, reducedMotion.matches);
   rippleMaterial.opacity = reducedMotion.matches ? .3 : .29 + Math.sin(t * .72) * .1;
@@ -5198,7 +5190,7 @@ const clock = new THREE.Clock();
   } catch (error) { console.error(error); newYear.cancel(t); }
   try { updateSound(t, dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera); } catch (error) { console.error(error); }
   santa.events.length = newYear.events.length = 0;
-  if (smallScreen && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
+  if (frameCount % pace.shadowEvery === 0) renderer.shadowMap.needsUpdate = true;
   const renderCamera = dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera;
   ocean.followCamera(renderCamera);
   if (filmMode.on) filmMode.render();
