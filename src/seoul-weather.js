@@ -125,10 +125,15 @@ export function seoulMoon(now) {
   const azimuth = Math.atan2(Math.sin(hourAngle), Math.cos(hourAngle) * Math.sin(lat) - Math.tan(declination) * Math.cos(lat)) + Math.PI;
   const sun = seoulSunPosition(now), turn = 2 * Math.PI;
   const elongation = (((longitudeOf - sunLongitude) * degrees) % turn + turn) % turn;
+  // 달의 북쪽은 거의 황도의 북극을 향한다. 화면에서 위쪽을 0으로 한 기울기.
+  const poleHour = siderealAngle - 1.5 * Math.PI, poleHeight = Math.asin(Math.sin(lat) * cos(tilt) + Math.cos(lat) * sin(tilt) * Math.cos(poleHour));
+  const poleAzimuth = Math.atan2(Math.sin(poleHour), Math.cos(poleHour) * Math.sin(lat) - Math.cos(lat) / Math.tan(tilt * degrees)) + Math.PI;
+  const bearing = (high, toward) => Math.atan2(Math.cos(high) * Math.sin(toward - azimuth),
+    Math.sin(high) * Math.cos(altitude) - Math.cos(high) * Math.sin(altitude) * Math.cos(toward - azimuth));
   return {
+    axis: bearing(poleHeight, poleAzimuth),
     altitude, azimuth, elongation, lit: (1 - Math.cos(elongation) * cos(latitudeOf)) / 2,
-    limb: Math.atan2(Math.cos(sun.altitude) * Math.sin(sun.azimuth - azimuth),
-      Math.sin(sun.altitude) * Math.cos(altitude) - Math.cos(sun.altitude) * Math.sin(altitude) * Math.cos(sun.azimuth - azimuth))
+    limb: bearing(sun.altitude, sun.azimuth)
   };
 }
 

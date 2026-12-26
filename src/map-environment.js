@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { connectSeoulWeather, onStage, sunlightAt } from './seoul-weather.js?v=sky-now';
+import { connectSeoulWeather, onStage, sunlightAt } from './seoul-weather.js?v=moon-tilt';
 
 const blend = THREE.MathUtils.lerp;
 const wrap = THREE.MathUtils.euclideanModulo;
@@ -84,65 +84,61 @@ function radialTexture(size, stops) {
   return texture;
 }
 
-// The whole moon: pale disc with maria/craters and a soft halo, drawn on
-// canvas so it needs no external asset. phaseMoon() lights only today's part.
-function moonTexture() {
-  const size = 256, random = seededRandom(20261221);
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const context = canvas.getContext('2d');
-  const disc = context.createRadialGradient(size * .42, size * .4, size * .05, size / 2, size / 2, size * .48);
-  disc.addColorStop(0, '#fffdf2');
-  disc.addColorStop(.72, '#f3ecd4');
-  disc.addColorStop(.94, '#ddd2ae');
-  disc.addColorStop(1, 'rgba(221,210,174,0)');
-  context.fillStyle = disc;
-  context.beginPath();
-  context.arc(size / 2, size / 2, size * .48, 0, Math.PI * 2);
-  context.fill();
-  context.save();
-  context.beginPath();
-  context.arc(size / 2, size / 2, size * .465, 0, Math.PI * 2);
-  context.clip();
-  // Maria: large soft grey patches.
-  for (let i = 0; i < 9; i++) {
-    const x = size * (.3 + random() * .42), y = size * (.26 + random() * .46);
-    const r = size * (.07 + random() * .13);
-    const patch = context.createRadialGradient(x, y, 0, x, y, r);
-    patch.addColorStop(0, 'rgba(148,150,142,.34)');
-    patch.addColorStop(1, 'rgba(148,150,142,0)');
-    context.fillStyle = patch;
-    context.beginPath(); context.arc(x, y, r, 0, Math.PI * 2); context.fill();
-  }
-  // Craters: small rimmed dots.
-  for (let i = 0; i < 46; i++) {
-    const angle = random() * Math.PI * 2, distance = Math.sqrt(random()) * size * .42;
-    const x = size / 2 + Math.cos(angle) * distance, y = size / 2 + Math.sin(angle) * distance;
-    const r = 1.6 + random() * 5.2;
-    context.fillStyle = 'rgba(150,148,138,.30)';
-    context.beginPath(); context.arc(x, y, r, 0, Math.PI * 2); context.fill();
-    context.strokeStyle = 'rgba(255,255,246,.35)';
-    context.lineWidth = 1;
-    context.beginPath(); context.arc(x - r * .22, y - r * .22, r * .82, Math.PI * .9, Math.PI * 1.75); context.stroke();
-  }
-  context.restore();
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+// NASA의 달 관측 자료로 구운 앞면 한 장(scripts/blender/moon.py). 초록은 표면 밝기, 빨강·파랑은 표면이 기운 방향이다.
+function moonTexture(use) {
+  const plain = new THREE.DataTexture(new Uint8Array([128, 170, 128, 255]), 1, 1);
+  plain.needsUpdate = true;
+  new THREE.TextureLoader().load('./assets/moon.webp', texture => {
+    texture.anisotropy = 4;
+    use(texture);
+  }, undefined, () => console.warn('달 그림을 불러오지 못해 무늬 없는 달을 보여줍니다.'));
+  return plain;
 }
 
-// 오늘의 달 모양: 해가 비추는 쪽만 밝히고 나머지는 하늘에 묻는다. full이 1이면 보름달로 보인다.
-function phaseMoon(sprite) {
-  const phase = { sunward: { value: new THREE.Vector3(0, 0, 1) }, full: { value: 0 }, earthshine: { value: .08 } };
+// 오늘의 달: 해가 비추는 쪽만 밝히고 나머지는 하늘에 묻는다. full이 1이면 보름달로 보인다.
+function litMoon() {
+  const phase = { sunward: { value: new THREE.Vector3(0, 0, 1) }, full: { value: 0 }, earthshine: { value: .08 },
+    axis: { value: 0 }, day: { value: 0 }, low: { value: 0 } };
+  const sprite = skySprite(moonTexture(texture => { sprite.material.map = texture; }), 30);
   sprite.material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, phase);
-    shader.fragmentShader = 'uniform vec3 sunward; uniform float full, earthshine;\n' + shader.fragmentShader.replace('#include <map_fragment>',
-      `#include <map_fragment>
-      vec2 face = (vMapUv - .5) / .48;
-      vec3 ground = vec3(face, sqrt(max(0.0, 1.0 - dot(face, face))));
-      diffuseColor.a *= mix(earthshine, 1.0, max(full, smoothstep(-.05, .16, dot(ground, sunward))));`);
+    shader.fragmentShader = 'uniform vec3 sunward; uniform float full, earthshine, axis, day, low;\n' + shader.fragmentShader.replace('#include <map_fragment>',
+      `vec2 face = (vMapUv - .5) / .48;
+      float rim = length(face);
+      vec2 north = vec2(sin(axis), cos(axis)), east = vec2(north.y, -north.x);
+      vec3 rock = texture2D(map, .5 + .478 * vec2(dot(face, east), dot(face, north))).rgb;
+      vec2 lean = (rock.rb * 2.0 - 1.0);
+      vec3 ground = vec3(east * lean.x + north * lean.y, 0.0);
+      ground.z = sqrt(max(.0025, 1.0 - dot(ground.xy, ground.xy)));
+      vec3 sunlight = normalize(mix(sunward, vec3(0.0, 0.0, 1.0), full));
+      float up = max(dot(ground, sunlight), 0.0);
+      // 달 표면은 가루라서 가장자리까지 고르게 밝고, 밝고 어두운 경계에서만 분화구 그림자가 진다
+      float shine = clamp(2.0 * up / (up + ground.z + .02), 0.0, 1.25);
+      float pale = smoothstep(.26, .92, rock.g);
+      vec3 dust = mix(vec3(.30, .32, .36), vec3(1.0, .97, .90), pale);
+      diffuseColor.rgb = mix(dust, dust * vec3(1.0, .74, .48), low) * mix(.55, 1.0, min(shine, 1.0));
+      diffuseColor.a *= (1.0 - smoothstep(.965, 1.0, rim)) * mix(earthshine, 1.0, smoothstep(.0, .55, shine)) * mix(1.0, .35 + .65 * pale, day);`);
   };
-  return phase;
+  return { sprite, phase };
+}
+
+// 눈부신 해: 한낮에는 가장자리가 빛에 번지고, 낮게 뜨면 둥근 테두리가 또렷해지며 아래쪽부터 붉어진다.
+function brightSun() {
+  const glare = { low: { value: 0 }, veil: { value: 0 } };
+  const sprite = skySprite(radialTexture(4, [[0, '#fff'], [1, '#fff']]), 34);
+  sprite.material.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, glare);
+    shader.fragmentShader = 'uniform float low, veil;\n' + shader.fragmentShader.replace('#include <map_fragment>',
+      `vec2 face = (vMapUv - .5) * 2.0;
+      float rim = length(face);
+      float soft = max(mix(.42, .07, low), veil * .7);
+      float limb = sqrt(max(0.0, 1.0 - rim * rim));
+      vec3 noon = mix(vec3(1.0, .95, .80), vec3(1.0), smoothstep(.0, .7, limb));
+      vec3 dusk = mix(vec3(1.0, .74, .30), vec3(1.0, .99, .86), clamp(.45 + .60 * limb + .35 * face.y, 0.0, 1.0));
+      diffuseColor.rgb = mix(noon, dusk, low);
+      diffuseColor.a *= 1.0 - smoothstep(1.0 - soft, 1.0, rim);`);
+  };
+  return { sprite, glare };
 }
 
 function skySprite(texture, scale, blending = THREE.NormalBlending) {
@@ -191,7 +187,7 @@ function starLayer(scene, count, seed, size) {
 }
 
 // 해와 달을 보는 사람에게서 이만큼 떨어뜨린다. 바다 끝(460)에 가까워 뜨고 질 때 수평선에 가려진다.
-const FAR = 400;
+const FAR = 440;
 
 export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer, camera, clouds = [] }) {
   const seoulWeather = connectSeoulWeather();
@@ -204,14 +200,12 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const moonHalo = skySprite(radialTexture(256, [
     [0, 'rgba(226,235,255,.85)'], [.32, 'rgba(196,212,248,.34)'], [1, 'rgba(180,200,245,0)']
   ]), 86, THREE.AdditiveBlending);
-  const moonDisc = skySprite(moonTexture(), 30), moonPhase = phaseMoon(moonDisc);
+  const { sprite: moonDisc, phase: moonPhase } = litMoon();
   const sunHalo = skySprite(radialTexture(256, [
-    [0, 'rgba(255,214,150,.95)'], [.3, 'rgba(255,150,70,.42)'], [1, 'rgba(255,110,50,0)']
+    [0, 'rgba(255,255,255,.95)'], [.12, 'rgba(255,255,255,.72)'], [.26, 'rgba(255,255,255,.36)'],
+    [.48, 'rgba(255,255,255,.13)'], [.74, 'rgba(255,255,255,.035)'], [1, 'rgba(255,255,255,0)']
   ]), 104, THREE.AdditiveBlending);
-  const sunDisc = skySprite(radialTexture(256, [
-    [0, 'rgba(255,246,220,1)'], [.62, 'rgba(255,205,130,.98)'],
-    [.86, 'rgba(255,150,70,.85)'], [1, 'rgba(255,120,55,0)']
-  ]), 34, THREE.AdditiveBlending);
+  const { sprite: sunDisc, glare: sunGlare } = brightSun();
   for (const sprite of [moonHalo, moonDisc, sunHalo, sunDisc]) scene.add(sprite);
   const starsA = starLayer(scene, 650, 1123, 1.7);
   const starsB = starLayer(scene, 420, 9877, 2.6);
@@ -228,7 +222,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const lowSun = color(0xff9a4d);          // sunrise / sunset warmth
   const skyDay = color(0xffffff), skyDusk = color(0xffd9b0), skyNight = color(0xa9c0e4);
   const groundDay = color(0x9fc6ba), groundNight = color(0x46626e);
-  const glintDusk = color(0xffc98a), sunShine = color(0xfff3da), sunEmber = color(0xffa55c), moonShine = color(0xbfd2ff);
+  const glintDusk = color(0xffc98a), sunShine = color(0xfff3da), haloNoon = color(0xfff1cf), haloDusk = color(0xff7a30), sunEmber = color(0xffa55c), moonShine = color(0xbfd2ff);
   const sunDirection = new THREE.Vector3(0, 1, 0);
   // moonStage는 산타가 가로지르는 보름달의 자리다. 평소의 달은 서울 하늘의 실제 자리를 따르고,
   // 달빛은 읽기 쉬운 그림자를 위해 더 높은 곳에서 온다.
@@ -353,11 +347,14 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     moonHalo.position.copy(moonDisc.position);
     moonDisc.scale.setScalar(onShow ? 30 : 17 * FAR / 190);
     moonHalo.scale.setScalar(onShow ? 86 : 48 * FAR / 190);
-    const { sunward, full, earthshine } = moonPhase;
+    const { sunward, full, earthshine, axis, day, low } = moonPhase;
     const sideways = Math.abs(Math.sin(lunar.elongation));
     sunward.value.set(Math.sin(lunar.limb) * sideways, Math.cos(lunar.limb) * sideways, -Math.cos(lunar.elongation));
     full.value = Number(onShow);
-    earthshine.value = .09 * night;
+    earthshine.value = .10 * night;
+    axis.value = onShow ? 0 : lunar.axis;
+    day.value = 1 - moonlight;
+    low.value = onShow ? 0 : (1 - THREE.MathUtils.smoothstep(lunar.altitude, .02, .22)) * .75;   // 뜨고 질 때는 누르스름하다
     // 낮에 떠 있는 달은 희미한 낮달로 보인다.
     moonDisc.material.opacity = Math.max(moonlight, .55 * (1 - k)) * veil * swap * (1 - dim * .72);
     moonHalo.material.opacity = moonlight * .8 * veil * swap * (onShow ? 1 : lunar.lit * lunar.lit) * (1 - dim * .9);
@@ -372,12 +369,14 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     sunDisc.position.copy(visualSun).multiplyScalar(190 * farther);
     if (k <= .5) sunDisc.position.add(viewer);
     sunHalo.position.copy(sunDisc.position);
-    sunDisc.material.opacity = sunVisible * (.8 + twilight * .2);
-    sunHalo.material.opacity = sunVisible * Math.max(twilight, .4) * (.9 - .35 * k);
-    // 첫 해돋이는 하얗게 번지지 않고 둥근 해가 또렷이 보이게 한다
-    sunDisc.material.blending = k > .5 ? THREE.NormalBlending : THREE.AdditiveBlending;
-    if (k > .5) sunDisc.material.opacity = sunVisible;
-    sunDisc.scale.setScalar((17 + 8 * k) * farther);
+    const ember = Math.max(k, 1 - THREE.MathUtils.smoothstep(solar ? reading.sun.altitude * 180 / Math.PI : 90, .5, 9));
+    sunGlare.low.value = ember;
+    sunGlare.veil.value = Math.min(1, cover ** 3 + haze) * (1 - k);
+    sunDisc.material.opacity = sunVisible;
+    sunHalo.material.color.lerpColors(haloNoon, haloDusk, ember);
+    sunHalo.material.opacity = sunVisible * (.8 - .52 * ember);
+    const breadth = (17 + 8 * k) * farther;
+    sunDisc.scale.set(breadth, breadth * (1 - .1 * ember), 1);   // 수평선 가까이에서는 살짝 납작해 보인다
     sunHalo.scale.setScalar((62 + 42 * k) * farther);
     sun.color.lerpColors(daylight, lowSun, twilight * .85).lerp(moon, night);
     const { sunward: sunAt, sunGlow, moonward, moonGlow, rough } = ocean.light;

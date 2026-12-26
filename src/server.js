@@ -22,6 +22,7 @@ const staticFiles = new Map([
   ['/data/district-map.json', { path: '../data/district-map.json', type: json }],
   ['/data/catalog.json', { path: '../data/catalog.json', type: json }],
   ['/assets/favicon.png', { path: '../assets/favicon.png', type: 'image/png' }],
+  ['/assets/moon.webp', { path: '../assets/moon.webp', type: 'image/webp' }],
   ['/assets/sea-waves.webp', { path: '../assets/sea-waves.webp', type: 'image/webp' }],
   ['/assets/icon.svg', { path: '../assets/icon.svg', type: 'image/svg+xml' }],
   ['/assets/flags/national-assembly.svg', { path: '../assets/flags/national-assembly.svg', type: 'image/svg+xml' }],

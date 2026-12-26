@@ -61,3 +61,21 @@ test('지금 서울 하늘 문구', () => {
   assert.equal(moonLine({ altitude: .5, azimuth: 4.65, elongation: 3.9 }), '기우는 달 · 서쪽 하늘');
   assert.equal(moonLine({ altitude: -.5, azimuth: 1, elongation: 3.9 }, 21), '기우는 달 · 21시쯤 떠요');
 });
+
+test('달의 기울기: 밝은 쪽은 달의 남북축과 거의 직각이고, 뜰 때는 왼쪽 질 때는 오른쪽으로 기운다', async () => {
+  const { seoulMoon: moonAt } = await import('../src/seoul-weather.js');
+  for (const time of ['2026-12-28T03:30', '2026-12-31T05:00', '2027-01-12T18:00', '2027-01-15T19:00']) {
+    const { axis, limb } = moonAt(Date.parse(`${time}:00+09:00`));
+    const apart = Math.abs(Math.sin(limb - axis));
+    assert.ok(apart > .97, `${time} ${apart}`);
+  }
+  assert.ok(moonAt(Date.parse('2026-12-27T21:30:00+09:00')).axis < -.6);
+  assert.ok(moonAt(Date.parse('2026-12-28T09:00:00+09:00')).axis > .4);
+});
+
+test('달 그림은 작고 로컬 서버에서도 열린다', async () => {
+  const { stat, readFile } = await import('node:fs/promises');
+  const { size } = await stat(new URL('../assets/moon.webp', import.meta.url));
+  assert.ok(size > 20_000 && size < 150_000, `${size}바이트`);
+  assert.match(await readFile(new URL('../src/server.js', import.meta.url), 'utf8'), /'\/assets\/moon\.webp'/);
+});
