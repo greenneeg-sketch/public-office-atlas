@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { comparePages, isOfficialPage, pageText, readSites, renderReport, rotate } from './official-pages.js';
+import { chairText, comparePages, isOfficialPage, pageText, readSites, renderReport, rotate } from './official-pages.js';
 import { PATIENT, download } from './official-download.js';
 
 const filler = ' 기관 소개와 연혁 안내'.repeat(20);
@@ -41,7 +41,17 @@ test('날짜가 박힌 글, 회의록, 개인 페이지, 첫 화면은 쓰지 �
     'https://mofe.go.kr/mi/mh/mhhis.do', 'https://council.gyeongnam.go.kr/member/1/main.do', 'https://www.motir.go.kr/', 'https://news.example.com/a',
     'https://www.president.go.kr/information-disclosure/proactive']) assert.equal(isOfficialPage(url), false, url);
   for (const url of ['https://seoul.scourt.go.kr/jibubmgr/intro/ChiefCourt.work', 'https://www.spo.go.kr/site/seoul/ex/general/General_List.do',
-    'https://mcee.go.kr/minister/web/index.do?menuId=364']) assert.equal(isOfficialPage(url), true, url);
+    'https://mcee.go.kr/minister/web/index.do?menuId=364', 'https://www.army.mil.kr/army/6/subview.do', 'https://council.gangwon.kr/kr/chairman/greetingsCnts.do',
+    'https://www.scourt.go.kr/supreme/composition/chief/profile/index.html', 'https://www.mofe.go.kr/mi/mh/mhhis.do?menuNo=9020100']) assert.equal(isOfficialPage(url), true, url);
+  for (const url of ['https://blog.gangwon.kr/kr/chairman/greetingsCnts.do', 'https://army-mil.kr/army/6/subview.do', 'https://www.mofe.go.kr/mi/vcmnstr/his.do']) assert.equal(isOfficialPage(url), false, url);
+});
+test('의장이 바뀌고 전임자가 의원 명단에 남아 있으면 현직으로 치지 않는다', () => {
+  const office = { title: '강원특별자치도의회 의장' }, roster = '의원 김가나 박길선 부의장 이다라 부의장 박길선 ';
+  assert.match(chairText(`${roster}도의회 의장 박길선 입니다`, ['박길선'], office), /박길선/);
+  const after = chairText(`${roster}도의회 의장 최마바 입니다`, ['박길선'], office);
+  assert.doesNotMatch(after, /박길선/);
+  assert.match(after, /최마바/);
+  assert.match(chairText('홍길동 인사말', ['홍길동'], { title: '강원특별자치도지사' }), /홍길동/, '의장이 아닌 자리는 그대로 둔다');
 });
 test('EUC-KR 문서와 그림 설명 속 이름을 읽는다', () => {
   const euc = Uint8Array.from([...Buffer.from('<meta charset="euc-kr"><p>'), 0xc8, 0xab, 0xb1, 0xe6, 0xb5, 0xbf, ...Buffer.from('</p>')]);

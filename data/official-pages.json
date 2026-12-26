@@ -120,6 +120,18 @@
   ]
  },
  {
+  "url": "https://council.chungbuk.kr/kr/chairman/chairmanCnts.do",
+  "officeIds": [
+   "council-chungbuk-chair"
+  ]
+ },
+ {
+  "url": "https://council.chungnam.go.kr/kr/greetingsCnts.do",
+  "officeIds": [
+   "council-chungnam-chair"
+  ]
+ },
+ {
   "url": "https://council.daegu.go.kr/kr/cms/greeting",
   "officeIds": [
    "council-daegu-chair"
@@ -129,6 +141,12 @@
   "url": "https://council.daejeon.go.kr/svc/cmp/ChairmanGreeting.do",
   "officeIds": [
    "council-daejeon-chair"
+  ]
+ },
+ {
+  "url": "https://council.gangwon.kr/kr/chairman/greetingsCnts.do",
+  "officeIds": [
+   "council-gangwon-chair"
   ]
  },
  {
@@ -585,9 +603,21 @@
   ]
  },
  {
+  "url": "https://rokaf.airforce.mil.kr/airforce/398/subview.do",
+  "officeIds": [
+   "airforce-chief"
+  ]
+ },
+ {
   "url": "https://seoul.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
   "officeIds": [
    "district-court-seoul-central-chief"
+  ]
+ },
+ {
+  "url": "https://seouleducation.sen.go.kr/kr/contents/profile1/view.do",
+  "officeIds": [
+   "edu-seoul-superintendent"
   ]
  },
  {
@@ -687,6 +717,12 @@
   ]
  },
  {
+  "url": "https://use.go.kr/soe/user/schdul/BD_selectSchdulCal.do",
+  "officeIds": [
+   "edu-ulsan-superintendent"
+  ]
+ },
+ {
   "url": "https://usfamily.scourt.go.kr/jibubmgr/intro/ChiefCourt.work",
   "officeIds": [
    "family-court-ulsan-chief"
@@ -696,6 +732,18 @@
   "url": "https://www.acrc.go.kr/menu.es?mid=a10601010000",
   "officeIds": [
    "acrc-chair"
+  ]
+ },
+ {
+  "url": "https://www.army.mil.kr/army/5/subview.do",
+  "officeIds": [
+   "army-chief"
+  ]
+ },
+ {
+  "url": "https://www.army.mil.kr/army/6/subview.do",
+  "officeIds": [
+   "army-chief"
   ]
  },
  {
@@ -720,6 +768,12 @@
   "url": "https://www.cbpolice.go.kr/intro/leader-msg.pol",
   "officeIds": [
    "regional-police-cbpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.ccourt.go.kr/site/kor/06/10601020000002020100509.jsp",
+  "officeIds": [
+   "constitutional-president"
   ]
  },
  {
@@ -753,9 +807,27 @@
   ]
  },
  {
+  "url": "https://www.council.jeju.kr/council/chair.do",
+  "officeIds": [
+   "council-jeju-chair"
+  ]
+ },
+ {
+  "url": "https://www.council.ulsan.kr/kor/chairman/greetings.do",
+  "officeIds": [
+   "council-ulsan-chair"
+  ]
+ },
+ {
   "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=3154&cntntsId=915",
   "officeIds": [
    "customs-chief"
+  ]
+ },
+ {
+  "url": "https://www.daejeon.go.kr/mayor/mayorContentsHtmlView.do?menuSeq=6943",
+  "officeIds": [
+   "local-governor-daejeon"
   ]
  },
  {
@@ -801,6 +873,12 @@
   ]
  },
  {
+  "url": "https://www.gbe.kr/opengbe/cm/cntnts/cntntsView.do?mi=12845&cntntsId=5126",
+  "officeIds": [
+   "edu-gyeongbuk-superintendent"
+  ]
+ },
+ {
   "url": "https://www.gg.go.kr/governor",
   "officeIds": [
    "local-governor-gyeonggi"
@@ -816,6 +894,12 @@
   "url": "https://www.gjpolice.go.kr/sub.do?r=gjpolice&mid=7020043",
   "officeIds": [
    "regional-police-gjpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.gne.go.kr/www/office/organization.jsp",
+  "officeIds": [
+   "edu-gyeongnam-superintendent"
   ]
  },
  {
@@ -867,9 +951,27 @@
   ]
  },
  {
+  "url": "https://www.jbstatecouncil.jeonbuk.kr/jbassem/contents/councilHello",
+  "officeIds": [
+   "council-jeonbuk-chair"
+  ]
+ },
+ {
+  "url": "https://www.jeju.go.kr/dojisa/info/profile.htm",
+  "officeIds": [
+   "local-governor-jeju"
+  ]
+ },
+ {
   "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000201000000000",
   "officeIds": [
    "local-governor-jeonbuk"
+  ]
+ },
+ {
+  "url": "https://www.jeonnam-gwangju.go.kr/mayor/",
+  "officeIds": [
+   "local-governor-jeonnam-gwangju"
   ]
  },
  {
@@ -1036,6 +1138,19 @@
   ]
  },
  {
+  "url": "https://www.mofe.go.kr/mi/mh/mhhis.do?menuNo=9020100",
+  "officeIds": [
+   "finance-minister"
+  ]
+ },
+ {
+  "url": "https://www.mofe.go.kr/mi/vcmnstr/his.do?menuNo=9030000",
+  "officeIds": [
+   "finance-vice-minister-1",
+   "finance-vice-minister-2"
+  ]
+ },
+ {
   "url": "https://www.mogef.go.kr/am/mui/am_mui_f001.do",
   "officeIds": [
    "gender-minister"
@@ -1198,6 +1313,18 @@
   ]
  },
  {
+  "url": "https://www.navy.mil.kr/mbshome/mbs/navy/subview.jsp?id=navy_010101000000",
+  "officeIds": [
+   "navy-chief"
+  ]
+ },
+ {
+  "url": "https://www.navy.mil.kr/mbshome/mbs/navy/subview.jsp?id=navy_010102000000",
+  "officeIds": [
+   "navy-chief"
+  ]
+ },
+ {
   "url": "https://www.ne.go.kr/user/contents/BD_selectContents.do?q_userMenuEngNm=010201",
   "officeIds": [
    "national-education-chair"
@@ -1252,6 +1379,12 @@
   ]
  },
  {
+  "url": "https://www.rda.go.kr/board/board.do?mode=html&prgId=idu_drctgrtgQuery",
+  "officeIds": [
+   "rda-chief"
+  ]
+ },
+ {
   "url": "https://www.saemangeum.go.kr/sda/content.do?key=2010083635260",
   "officeIds": [
    "saemangeum-chief"
@@ -1300,6 +1433,18 @@
   ]
  },
  {
+  "url": "https://www.scourt.go.kr/supreme/composition/chief/message/index.html",
+  "officeIds": [
+   "chief-justice"
+  ]
+ },
+ {
+  "url": "https://www.scourt.go.kr/supreme/composition/chief/profile/index.html",
+  "officeIds": [
+   "chief-justice"
+  ]
+ },
+ {
   "url": "https://www.sejong.go.kr/mayor.do",
   "officeIds": [
    "local-governor-sejong"
@@ -1312,9 +1457,21 @@
   ]
  },
  {
+  "url": "https://www.sje.go.kr/openedu/cm/cntnts/cntntsView.do?mi=50510&cntntsId=35797",
+  "officeIds": [
+   "edu-sejong-superintendent"
+  ]
+ },
+ {
   "url": "https://www.sjpolice.go.kr/intro/leader-msg.pol",
   "officeIds": [
    "regional-police-sjpolice-chief"
+  ]
+ },
+ {
+  "url": "https://www.smc.seoul.kr/publish/view.do?menuId=001003014001",
+  "officeIds": [
+   "council-seoul-chair"
   ]
  },
  {

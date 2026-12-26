@@ -7,7 +7,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
-import { WIKI_PAGES, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, readCourts, readSites, renderReport } from './official-pages.js';
+import { WIKI_PAGES, chairText, comparePages, courtTurn, currentHolders, isOfficialPage, names, pageText, readCourts, readSites, renderReport } from './official-pages.js';
 import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
 import { fetchPage } from './official-download.js';
@@ -78,10 +78,14 @@ if (values.build) {
 if (values.report) {
   const all = JSON.parse(await readFile(LIST, 'utf8'));
   const pages = values.courts ? courtTurn(all, Date.now()) : all;
-  const texts = await readAll(pages.map(page => page.url));
+  const chairs = new Map(pages.flatMap(({ url, officeIds }) => officeIds.filter(id => /^council-/.test(id)).map(id => [url, id])));
+  const holding = currentHolders(catalog);
+  const readPages = async urls => new Map([...await readAll(urls)].map(([url, text]) =>
+    [url, chairs.has(url) ? chairText(text, holding.get(chairs.get(url))?.names ?? [], holding.get(chairs.get(url))) : text]));
+  const texts = await readPages(pages.map(page => page.url));
   // 이름이 없는 페이지는 잠깐의 오류일 수 있어 한 번 더 읽는다.
   const doubtful = new Set(comparePages(pages, texts, catalog, today).missing.map(m => m.url));
-  if (doubtful.size) { await pause(5000); for (const [url, text] of await readAll(doubtful)) texts.set(url, text); }
+  if (doubtful.size) { await pause(5000); for (const [url, text] of await readPages(doubtful)) texts.set(url, text); }
   const reasons = new Map();
   const applied = [];
   if (values.apply) {

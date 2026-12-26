@@ -12,8 +12,21 @@ export const WIKI_PAGES = [
   { url: 'https://ko.wikipedia.org/w/index.php?title=광역지방자치단체장&action=raw', covers: o => ['시장', '도지사'].includes(o.title) },
   { url: 'https://ko.wikipedia.org/w/index.php?title=대한민국의 교육감&action=raw', covers: o => /교육감$/.test(o.title) }
 ];
-export const isOfficialPage = url => /^https?:\/\/[^/]+\.(?:go|or)\.kr(?:\/|$)/.test(url)
-  && !/korea\.kr|law\.go\.kr|data\.go\.kr/.test(url) && !DATED.test(url) && !NOT_POST.test(url);
+// go.kr이 아닌 지역 도메인(gangwon.kr 등)은 누구나 쓸 수 있어 의회·교육청 주소를 하나씩 적는다. mil.kr은 군만 쓴다.
+const REGIONAL = new Set(['council.gangwon.kr', 'council.chungbuk.kr', 'www.council.jeju.kr', 'www.council.ulsan.kr', 'www.jbstatecouncil.jeonbuk.kr', 'www.smc.seoul.kr', 'www.gbe.kr']);
+// 역대 명단이나 첫 화면처럼 보이는 주소지만, 열어 보니 현직자 한 사람의 약력·인사말만 있는 곳
+const PROFILE = /^https:\/\/www\.(?:mofe\.go\.kr\/mi\/(?:mh\/mhhis|vcmnstr\/his)\.do\?menuNo=\d+|scourt\.go\.kr\/supreme\/composition\/chief\/(?:message|profile)\/index\.html|rda\.go\.kr\/board\/board\.do\?mode=html&prgId=idu_drctgrtgQuery)$/;
+export const isOfficialPage = url => PROFILE.test(url) || ((/^https?:\/\/[^/]+\.(?:go|or|mil)\.kr(?:\/|$)/.test(url) || REGIONAL.has(URL.parse(url)?.hostname))
+  && !/korea\.kr|law\.go\.kr|data\.go\.kr/.test(url) && !DATED.test(url) && !NOT_POST.test(url));
+
+// 의회 페이지는 메뉴에 의원 전체 명단이 있어, 의장이 바뀌어도 전임자 이름이 의원으로 남는다. '의장' 바로 뒤에 없으면 그 이름을 지우고 읽는다.
+export function chairText(text, holders, office) {
+  if (!/의회 의장$/.test(office?.title ?? '')) return text;
+  return holders.reduce((rest, name) => {
+    const spaced = [...name].join('\\s*');
+    return new RegExp(`(?<!부\\s*)의\\s*장[\\s:·]*${spaced}`).test(rest) ? rest : rest.replace(new RegExp(spaced, 'g'), ' ');
+  }, text);
+}
 
 export function pageHtml(bytes, contentType = '') {
   const head = new TextDecoder('latin1').decode(bytes.slice(0, 3000));
@@ -92,7 +105,7 @@ export function renderReport({ checked, missing, unread }, pageCount) {
 // 법원 39곳은 서버 하나를 함께 쓰고, GitHub에서는 4~7곳을 열어 준 뒤 1분 안팎 접속을 끊는다(2026-12-25 진단).
 // 배정된 컴퓨터에 따라 아예 연결되지 않는 때도 있다. 매시간 13곳씩 차례로 읽어 하루에 모든 법원을 여덟 번 시도한다.
 export const COURT_TURN = 13;
-export const isCourt = url => new URL(url).hostname.endsWith('.scourt.go.kr');
+export const isCourt = url => /^(?!www\.).+\.scourt\.go\.kr$/.test(new URL(url).hostname); // 대법원 누리집(www)은 서버가 다르다
 export function courtTurn(pages, now) {
   const courts = pages.filter(p => isCourt(p.url));
   const turns = Math.ceil(courts.length / COURT_TURN);
@@ -128,7 +141,7 @@ export async function readCourts(urls, load, wait) {
 export const AT_ONCE = 16;
 export async function readSites(urls, read, { today, least = 24, giveUp = 4, atOnce = AT_ONCE } = {}) {
   const texts = new Map(), skipped = [];
-  const groups = Map.groupBy(urls, url => new URL(url).hostname.split('.').slice(-3).join('.'));
+  const groups = Map.groupBy(urls, url => { const host = new URL(url).hostname; return host === 'www.scourt.go.kr' ? host : host.split('.').slice(-3).join('.'); });
   // 법원 39곳은 서버 하나를 함께 쓴다. 날마다 시작하는 곳을 바꾼다.
   if (groups.has('scourt.go.kr')) groups.set('scourt.go.kr', rotate(groups.get('scourt.go.kr'), today));
   const sites = [...groups.values()].map(list => ({ waiting: [...list], busy: 0, missed: 0 }));
