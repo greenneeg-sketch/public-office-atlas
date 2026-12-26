@@ -108,7 +108,7 @@ export function createIsland(scene, groundMaterial, waterline = scene) {
 
 export function createOcean(scene, horizon, clock) {
   const uniforms = {
-    clock, horizon,
+    clock, horizon, mist: { value: 0 },
     seaColor: { value: new THREE.Color(0x328ba6) },
     glint: { value: new THREE.Color(0x96d0d5) },
     sunPath: { value: new THREE.Vector3(0, 1, 0) }      // 해가 있는 쪽 x, z와 물결에 부서지는 햇빛의 세기
@@ -122,7 +122,7 @@ export function createOcean(scene, horizon, clock) {
     }`;
   // Both waterways use the same world-space wave field at their junction.
   const waterShading = `varying vec3 worldPosition;
-    uniform float clock;
+    uniform float clock, mist;
     uniform vec3 horizon, seaColor, glint, sunPath;
     vec3 waterColor() {
       vec2 p = worldPosition.xz;
@@ -141,12 +141,16 @@ export function createOcean(scene, horizon, clock) {
         water += vec3(1.0, .60, .30) * path * (.25 + .75 * sparkle) * sunPath.z * .9 * smoothstep(50.0, 110.0, distanceToCamera);
       }
       return water;
+    }
+    vec3 misty(vec3 water) {
+      float thick = length(cameraPosition - worldPosition) * mist;
+      return mix(horizon, water, exp(-thick * thick));
     }`;
   const surface = new THREE.ShaderMaterial({
     uniforms, vertexShader, side: THREE.DoubleSide,
     fragmentShader: `${waterShading}
       void main() {
-        gl_FragColor = vec4(waterColor(), 1.0);
+        gl_FragColor = vec4(misty(waterColor()), 1.0);
         #include <colorspace_fragment>
       }`
   });
@@ -165,7 +169,7 @@ export function createOcean(scene, horizon, clock) {
         color = mix(color, glint, .22 * shallows);
         float downstream = 1.0 - smoothstep(26.65, 28.85, reach);
         float softBanks = mix(1.0, smoothstep(0.0, .18, edge), smoothstep(25.85, 27.2, reach));
-        gl_FragColor = vec4(color, downstream * softBanks);
+        gl_FragColor = vec4(misty(color), downstream * softBanks);
         #include <colorspace_fragment>
       }`
   });
@@ -174,7 +178,7 @@ export function createOcean(scene, horizon, clock) {
   ocean.position.y = seaLevel;
   scene.add(ocean);
   return {
-    seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, sunPath: uniforms.sunPath.value, riverMaterial,
+    fog: uniforms.mist, seaColor: uniforms.seaColor.value, glint: uniforms.glint.value, sunPath: uniforms.sunPath.value, riverMaterial,
     followCamera(camera) {
       // Center only the mesh. The shader still uses world coordinates for a continuous wave field.
       ocean.position.x = camera.position.x;

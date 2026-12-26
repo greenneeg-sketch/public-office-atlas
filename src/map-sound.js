@@ -1,5 +1,5 @@
 // 지도의 소리. 음원 파일 없이 웹 오디오로 그때그때 만들어 낸다. 무엇을 언제 울릴지는 sound-score.js가 정한다.
-import { songs, notesOf, chordOf, wander, ambienceFor, createCues } from './sound-score.js?v=santa';
+import { songs, notesOf, chordOf, wander, ambienceFor, createCues } from './sound-score.js?v=sky-now';
 
 const hz = pitch => 440 * 2 ** ((pitch - 69) / 12);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));

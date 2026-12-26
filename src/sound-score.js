@@ -102,6 +102,7 @@ export function createCues() {
         if (!before.dragon) cue('dragon', dragon.at, .8);
         if (dragon.strikes > (before.dragon?.strikes ?? 0)) cue('thunder', dragon.at);
       }
+      if (now.storm > (before.storm ?? 0)) cue('thunder');
       if (now.duel && !before.duel) cue('gong', now.duel.at);
       if (now.duel && now.duel.blows > (before.duel?.blows ?? 0)) cue('clash', now.duel.at);
       if (now.turtle > .02 && !(before.turtle > .02)) cue('surge');

@@ -121,6 +121,7 @@ const staticFiles = new Map([
   ['/src/update-check.js', { path: './update-check.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/update-progress.js', { path: './update-progress.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/visit-count.js', { path: './visit-count.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/sky-now.js', { path: './sky-now.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/assembly-members.js', { path: './assembly-members.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/catalog.js', { path: './catalog.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/agency-guides.js', { path: './agency-guides.js', type: 'text/javascript; charset=utf-8' }],

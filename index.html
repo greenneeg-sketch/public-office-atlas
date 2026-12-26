@@ -33,6 +33,12 @@
   #visit-count { position: fixed; top: var(--toolbar-height, 62px); left: 12px; z-index: 19; margin: 2px 0 0;
     color: #f4fbfa; text-shadow: 0 1px 2px #132e36, 0 0 4px #132e36; font-size: 12px;
     font-variant-numeric: tabular-nums; pointer-events: none; }
+  #sky-now { position: fixed; top: calc(var(--toolbar-height, 62px) + 20px); left: 8px; z-index: 18; display: flex; align-items: center; gap: 4px;
+    margin: 0; padding-left: 10px; border-radius: 999px; background: #132e36b8; color: #f4fbfa; font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
+  #sky-now[hidden] { display: none; }
+  #sky-now button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px 0 4px; border: 0; border-radius: 999px;
+    background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; }
+  #sky-now canvas { width: 18px; height: 18px; }
   #sound-box { position: fixed; top: calc(var(--toolbar-height, 62px) + 8px); right: 12px; z-index: 18; display: flex; gap: 6px; }
   #sound-box button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px 0 10px; border: 1px solid #ffffff52;
     border-radius: 999px; background: #132e36d9; color: #f4fbfa; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -138,7 +144,7 @@
     background: #102a34eb; color: #f6fafb; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none; }
   body.street-inside #character-controls { display: none; }
   /* 촬영 기자의 카메라 화면 */
-  body.filming :is(header, #visit-count, #sound-box, .press-speech, #hint) { visibility: hidden; }
+  body.filming :is(header, #visit-count, #sky-now, #sound-box, .press-speech, #hint) { visibility: hidden; }
   body.filming .character-actions > button { display: none; }
   body.filming #street-tip { display: none; }
   #film[hidden], #film-trigger[hidden], #film-stop-row[hidden], #film-frame[hidden], #film-share[hidden] { display: none; }
@@ -403,6 +409,7 @@
   <button type="button" id="sound-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="sound-waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="sound-cross" d="m15.4 9.6 5 5m0-5-5 5"/></svg><span>소리 켜기</span></button>
 </div>
 <p id="visit-count" data-visit-count aria-live="polite">오늘 방문 — · 누적 방문 —</p>
+<div id="sky-now" hidden><span data-weather></span><button type="button"><canvas width="54" height="54"></canvas><span></span></button></div>
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint"><span id="character-prompt" hidden></span>드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다
   <a href="https://open-meteo.com/" target="_blank" rel="noopener">기상 데이터 Open-Meteo</a>
@@ -486,8 +493,10 @@ import { createPark } from './src/map-park.js?v=new-year';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=new-year';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=new-year';
-import { createMapSound } from './src/map-sound.js?v=new-year';
+import { createMapEnvironment } from './src/map-environment.js?v=sky-now';
+import { nextMoonrise } from './src/seoul-weather.js?v=sky-now';
+import { createSkyNow } from './src/sky-now.js';
+import { createMapSound } from './src/map-sound.js?v=sky-now';
 import { createNewYear } from './src/new-year.js?v=hanja';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
@@ -504,7 +513,7 @@ import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js';
 import { createLiveBillboard } from './src/live-billboard.js?v=new-year';
 import { createPace } from './src/frame-pace.js';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=new-year';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=sky-now';
 import { createIslandTurtle } from './src/island-turtle.js?v=new-year';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
@@ -1938,9 +1947,12 @@ cloudMaterial.onBeforeCompile = shader => {
     #include <opaque_fragment>`);
 };
 const cloudDepth = new THREE.MeshBasicMaterial({ colorWrite: false });   // 겹친 안쪽 면이 비치지 않게 한다
-const cloudSpots = [[-13,12.4,-10,1.15],[-2,13.6,-12,1.5],[7,12.7,-11,1.25],[15,13.2,-9,1]];
+// 구름양이 적을 때 앞의 것부터 나타나므로 서로 떨어진 차례로 적는다.
+const cloudSpots = [[-13,12.4,-10,1.15],[7,12.7,-11,1.25],[-2,13.6,-12,1.5],[17,13.2,-9,1],[-22,13.4,-13,1.3],[12,14.6,-15,1.6],[-8,15,-16,1.5],[24,14.2,-14,1.4]];
+const skyClouds = [];
+const placeCloud = (cloud, i) => { const [x, y, z, size] = cloudSpots[i]; cloud.userData = { x, size }; cloud.position.set(x, y, z); cloud.scale.setScalar(size); skyClouds[i] = cloud; scene.add(cloud); };
 loadScenery('clouds.glb', pieces => {
-  for (const [i, [x, y, z, s]] of cloudSpots.entries()) {
+  for (const i of cloudSpots.keys()) {
     const { geometry } = pieces[`cloud${i % 3 + 1}-mist-soft`];
     const cloud = new THREE.Group();
     for (const [order, material] of [cloudDepth, cloudMaterial].entries()) {
@@ -1948,17 +1960,17 @@ loadScenery('clouds.glb', pieces => {
       mesh.renderOrder = order + 1;
       cloud.add(mesh);
     }
-    cloud.position.set(x, y, z); cloud.scale.setScalar(s); cloud.rotation.y = i === 3 ? Math.PI : 0;
-    scene.add(cloud);
+    cloud.rotation.y = i > 2 ? Math.PI : 0;
+    placeCloud(cloud, i);
   }
-}, () => cloudSpots.map(([x, y, z, s]) => {
+}, () => cloudSpots.map((_, i) => {
   const cloud = new THREE.Group();
   const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .4, depthWrite: false });
   for (const [dx, dy, r] of [[0,0,.7],[.7,-.08,.52],[-.7,-.1,.5],[.25,.28,.48]]) {
     const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), white);
     puff.position.set(dx, dy, 0); puff.scale.y = .62; cloud.add(puff);
   }
-  cloud.position.set(x, y, z); cloud.scale.setScalar(s); scene.add(cloud);
+  placeCloud(cloud, i);
   return cloud;
 }));
 
@@ -3009,7 +3021,7 @@ const newYear = createNewYear({ parent: islandStage, loadScenery, lampGlow, ambi
 let sceneW = innerWidth, sceneH = innerHeight;
 let labelTop = 78, labelBottom = innerHeight - 60;
 function measureLabelArea() {
-  labelTop = document.querySelector('header').getBoundingClientRect().bottom + 21;
+  labelTop = document.querySelector('header').getBoundingClientRect().bottom + 56;
   const hint = document.querySelector('#hint').getBoundingClientRect();
   labelBottom = hint.height ? hint.top - 6 : sceneH - 6;
 }
@@ -5008,11 +5020,11 @@ function followBoat(time) {
   if (streetTip.textContent !== message) streetTip.textContent = message;
 }
 const updateMapEnvironment = createMapEnvironment({
-  scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer
+  scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer, camera, clouds: skyClouds
 });
-// 산타 썰매: 12월에는 저절로 되풀이되고, 달을 누르면 언제든 온다. 달은 하늘에 붙어 있어 섬과 함께 움직이지 않는다.
+// 산타 썰매: 12월에는 저절로 되풀이되고, 달을 누르면 언제든 온다. 달이 진 때에는 왼쪽 위 '지금 서울 하늘'의 달 그림을 누른다.
 const santa = createSantaSleigh({
-  parent: scene, island: islandStage, moon: () => updateMapEnvironment.moon.position,
+  parent: scene, island: islandStage, moon: () => updateMapEnvironment.moonStage,
   landing: (x, z) => robotSurface(x, z, false)
 });
 // 보신각을 누르면 종 가까이 다가갔다가, 불꽃이 오르기 전에 원래 보던 곳으로 물러난다. 도중에 화면을 돌리면 그대로 둔다.
@@ -5028,9 +5040,11 @@ function leaveBell() {
   if (!characterView && newYear.playing) fly = { fromT: controls.target.clone(), toT: bellVisit.target, fromP: camera.position.clone(), toP: bellVisit.position, t: 0, slow: true };
   bellVisit = null;
 }
+const updateSkyNow = createSkyNow({ box: document.querySelector('#sky-now'), read: () => updateMapEnvironment.sky.reading, moonrise: nextMoonrise,
+  callSanta: () => santa.call(clock.getElapsedTime()) });
 function moonUnder(x, y, width, height) {
   const { moon } = updateMapEnvironment, middle = moon.position.clone().project(camera);
-  if (middle.z > 1) return false;
+  if (middle.z > 1 || moon.material.opacity < .05) return false;
   const edge = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(moon.scale.x * .48).add(moon.position).project(camera);
   const reach = Math.max(24, Math.abs(edge.x - middle.x) * width / 2);
   return Math.hypot((middle.x - x) * width, (middle.y - y) * height) / 2 < reach;
@@ -5060,7 +5074,7 @@ function updateSound(time, renderCamera) {
   if (walking && walking !== wasStep) mapSound.play('step', null, hearing, streetPlay.body.speed > 2 ? 1 : .6);
   wasStep = walking;
   mapSound.update({
-    ...hearing, month: Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'numeric' }).format()), night: sky.night, rain: sky.rain, snow: sky.snow,
+    ...hearing, month: Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'numeric' }).format()), night: sky.night, rain: sky.rain, snow: sky.snow, storm: sky.strikes,
     sea: kind === 'boat' ? 1 : kind === 'street' ? .25 : .5, broadcast: kind === 'screen' && liveSoundButton.getAttribute('aria-pressed') === 'true',
     ufo: flight && { phase: flight.phase === 'controlled' ? beaming ? 'beam' : 'controlled' : flight.phase, at: spotOf(ufo) },
     kaiju: monster && { phase: monster.phase, step: monster.phase === 'controlled' ? monster.step : time * 1.55, at: spotOf(kaiju), breathing, roaring: monster.phase !== 'sink' && Math.sin(time * .55) > .96 },
@@ -5100,6 +5114,7 @@ const clock = new THREE.Clock();
   // 휴대폰을 돌릴 때 resize 신호가 크기가 바뀌기 전에 오거나 빠져도 실제 크기를 따라간다.
   if (sceneEl.clientWidth !== sceneW || sceneEl.clientHeight !== sceneH) resize();
   updateMapEnvironment(t, santa.nightfall, newYear.playing ? newYear.sky : null);
+  updateSkyNow(Date.now());
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
   snowOrigin.value.copy(islandVoyage.position).add(islandStage.position);
