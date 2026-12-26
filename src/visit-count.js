@@ -3,12 +3,14 @@ const number = new Intl.NumberFormat('ko-KR');
 const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
 const idKey = 'public-office-atlas-browser';
 const dayKey = 'public-office-atlas-visited-on';
+// Browsers driven by a checking script read the count but are not visitors.
+const checking = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent);
 const counters = document.querySelectorAll('[data-visit-count]');
 
 async function refreshVisits() {
   let browser = null;
   try {
-    if (location.origin === 'https://greenneeg-sketch.github.io' && localStorage.getItem(dayKey) !== day.format(new Date())) {
+    if (!checking && location.origin === 'https://greenneeg-sketch.github.io' && localStorage.getItem(dayKey) !== day.format(new Date())) {
       browser = localStorage.getItem(idKey) ?? crypto.randomUUID();
       localStorage.setItem(idKey, browser);
     }
