@@ -14,14 +14,17 @@ export function swing(t) {
   return .12 * Math.exp(-2.2 * t) * Math.cos(t * 4.4);
 }
 
+// 실제 현판처럼 검은 바탕에 금색 한자이고, 오른쪽부터 普信閣으로 읽는다.
 function plaque() {
   const canvas = document.createElement('canvas');
-  canvas.width = 384; canvas.height = 144;
+  canvas.width = 512; canvas.height = 192;
   const g = canvas.getContext('2d');
-  g.fillStyle = '#b9893c'; g.fillRect(0, 0, 384, 144);
-  g.fillStyle = '#16181b'; g.fillRect(12, 12, 360, 120);
-  g.fillStyle = '#f2e6c4'; g.font = '700 92px "Apple SD Gothic Neo", "AppleMyungjo", "Batang", serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('보신각', 192, 78);
+  g.fillStyle = '#2b211b'; g.fillRect(0, 0, 512, 192);
+  g.fillStyle = '#121212'; g.fillRect(14, 14, 484, 164);
+  g.fillStyle = g.strokeStyle = '#e9b83f'; g.lineWidth = 4; g.lineJoin = 'round';
+  g.font = '700 132px "Kaiti TC", "BiauKai", "STKaiti", "KaiTi", "Gungsuh", "AppleMyungjo", "Batang", "Noto Serif CJK KR", serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  [...'閣信普'].forEach((letter, i) => { g.strokeText(letter, 103 + i * 153, 101); g.fillText(letter, 103 + i * 153, 101); });
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
