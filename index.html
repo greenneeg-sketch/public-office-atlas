@@ -74,6 +74,7 @@
   .drone-tag { width: 50px; height: 32px; padding: 0; font-size: 12px;
     background: #204958; border: 1px solid #86b9c7; }
   .bell-tag { width: 72px; background: #7a5312; border-color: #f0cd84; }
+  .sky-tag { width: 88px; background: #0c4d96; border-color: #a9d2ff; }
   .live-tag { width: 84px; background: #a51d27; border-color: #f0a3a8; }
   .press-speech {
     position: absolute; top: 0; left: 0; width: 126px; height: 27px; padding: 0 6px;
@@ -261,6 +262,7 @@
     .label small { display: none; }
     .label::after { content: ''; position: absolute; inset: -9px -3px; }   /* 작아도 누르기 쉽게 */
     .drone-tag { width: 38px; height: 24px; font-size: 11px; }
+    .sky-tag { width: 74px; }
     .live-tag { width: 66px; }
     .bell-tag { width: 58px; }
     .card { background: rgba(255,255,255,.97); }
@@ -508,14 +510,16 @@ import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
 import { createPressRotation } from './src/press-crew.js?v=deep';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=boat';
-import { createStreetPlay } from './src/street-play.js?v=deep';
+import { createStreetPlay } from './src/street-play.js?v=sky';
 import { createVanWorld } from './src/van-world.js?v=deep';
+import { createSkyIsland } from './src/sky-island.js?v=sky';
+import { addSky, skyAt, toPlan } from './src/sky-plan.js?v=sky';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=deep';
 import { createVanSub } from './src/van-sub.js?v=deep';
 import { createUndersea } from './src/undersea.js?v=deep';
 import { createDeep } from './src/deep-sea.js?v=deep';
-import { vanSpeed } from './src/van-motion.js?v=deep';
+import { vanSpeed } from './src/van-motion.js?v=sky';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -3039,6 +3043,7 @@ const updateChristmas = createChristmas({
   }, buildShell),
   trees: kaijuTrees.map(({ x, z, group }, i) => ({ x, z, scale: group.scale.x, kind: species[i % species.length] }))
 });
+const skyIsland = createSkyIsland({ parent: islandStage, sky, reducedMotion });
 const liveBillboard = createLiveBillboard({ parent: islandStage, loadScenery, lampMaterial, x: -12.6, z: 16.2, yaw: .24 });
 const newYear = createNewYear({ parent: islandStage, loadScenery, lampGlow, ambient, ocean, small: matchMedia('(max-width: 700px)').matches, x: -5, z: 18.2, yaw: .1 });
 let sceneW = innerWidth, sceneH = innerHeight;
@@ -3130,6 +3135,7 @@ addEventListener('pointerup', e => {
     }
   }
   if (hits.length) selectBuilding(hits[0].object.userData.building);
+  else if (skyIsland.ready && ray.intersectObject(skyIsland.touch).length) startSkyVisit();
   else if (moonUnder(pointer.x, pointer.y, r.width, r.height)) santa.call(t);
 });
 
@@ -4622,6 +4628,15 @@ bellTag.hidden = true;
 bellTag.addEventListener('click', ringNewYear);
 sceneEl.append(bellTag);
 const bellLabel = { el: bellTag, width: 72, height: 32 };
+const skyTag = document.createElement('button');
+skyTag.type = 'button';
+skyTag.className = 'label drone-tag sky-tag';
+skyTag.textContent = 'SBS 하늘섬';
+skyTag.setAttribute('aria-label', '하늘섬의 SBS 건물로 가서 걸어 다니기');
+skyTag.hidden = true;
+skyTag.addEventListener('click', () => { if (!characterView) startSkyVisit(); });
+sceneEl.append(skyTag);
+const skyLabel = { el: skyTag, width: 88, height: 32 };
 const droneBearing = document.querySelector('#drone-bearing');
 const droneArrow = document.querySelector('#drone-arrow');
 const dronePhotoStatus = document.querySelector('#drone-photo-status');
@@ -4779,7 +4794,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound)/;
+const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -4828,12 +4843,13 @@ const vanWorld = createVanWorld({
 });
 const scanVan = vanWorld.rebuild;
 vanWorld.rebuild = () => withWholeBuildings(scanVan);
+addSky(streetGround, vanWorld, skyIsland.body);
 const vanWreck = createVanWreck(islandStage, islandStage), vanJet = createVanJet(updatePressCrew.van.model, islandStage);
 const undersea = createUndersea({ scene, stage: islandStage, voyage: islandVoyage, sky, ocean, ambient, sun, environment: { get sky() { return updateMapEnvironment.sky; }, hideSky: () => updateMapEnvironment.hideSky() },
   turtle: islandTurtle, deep, renderer, keep: part => part === updatePressCrew.van.model || part === islandTurtle.shell || /^(cruise-|van-|island-shore)/.test(part.name) });
 const vanSub = createVanSub(updatePressCrew.van.model, undersea.root);
 const streetPlay = createStreetPlay({
-  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea,
+  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland,
   doors: BUILDINGS.map(building => {
     const [x, height, z] = entranceFixtures[building.id] ?? [0, .33, .95];
     const center = forecourtPoint(building, x, 0), inner = forecourtPoint(building, x, z - .55);
@@ -4847,12 +4863,14 @@ const streetOffset = new THREE.Spherical(), streetShift = { x: 0, z: 0 };
 let streetTilt = NaN, streetHeight = NaN;
 // 움직이는 것(차의 날개나 잠수함 부품 등)은 땅과 상관없으니 세지 않는다. 세면 부품을 받을 때마다 땅을 다시 읽느라 멈칫한다.
 const stageSize = () => { let count = 0; for (const part of islandStage.children) if (!movingOnStage.test(part.name)) part.traverse(() => count++); return count; };
-function startStreetPlay(member) {
+const startSkyVisit = () => { skyIsland.prepare(); startStreetPlay(null, true); };
+function startStreetPlay(member, inSky = false) {
   if (!beginCharacterControl('street')) return;
   const time = clock.getElapsedTime();
   islandTurtle.cancel(time);
-  streetPlay.begin(member, !member);
+  streetPlay.begin(member, !member && !inSky, inSky);
   characterOrbit.yaw = streetPlay.body.yaw + Math.PI;
+  skySeen = false;
   Object.assign(controls, { minDistance: .2, minPolarAngle: .05, maxPolarAngle: Math.PI * .6 });
   document.body.classList.add('street-playing');
   streetShift.x = streetShift.z = 0; streetTilt = streetHeight = NaN;
@@ -4888,7 +4906,9 @@ function endStreetPlay() {
   streetStage.clear();
   restoreCharacterView();
 }
+let skySeen = false;
 function useVan() {
+  if (streetPlay.floor) { streetPlay.ride(); return; }
   if (streetPlay.driving) {
     if (!streetPlay.leaveVan()) streetNote = { text: streetPlay.car.mode === 'land' ? '속도를 줄이고 옆이 트인 곳에서 내려 주세요' : streetPlay.car.mode === 'dive' ? '바닷속에서는 내릴 수 없어요' : '땅에 내려앉은 뒤에 내려 주세요', until: clock.getElapsedTime() + 2.4 };
   } else if (streetPlay.canBoard()) {
@@ -4942,9 +4962,23 @@ function hearVan(events, car) {
     mapSound.play(type === 'smash' ? 'hit' : type === 'thud' ? 'land' : ['tree', 'hedge', 'planter', 'bench', 'post'].includes(item.kind) ? 'hit' : 'clank', null, hearing, .25 + power * .6);
   }
 }
+function skyMessage(time) {
+  if (streetPlay.riding) return '';
+  const { floor, driving, body } = streetPlay, press = coarsePointer ? '타기 단추를' : 'F를';
+  if (floor) return `승강기 · ${press} 누르면 ${floor.name}로 갑니다`;
+  if (streetPlay.canBoard()) return `취재차량 · ${press} 누르면 타고 날아갈 수 있어요`;
+  if (driving) return body.mode === 'air' ? 'SBS 하늘섬 · 광장이나 옥상 헬리포트에 내려앉아 보세요' : vanMessage(time);
+  if (body.y - skyAt.y > 30) return time - streetStart < 60 ? '옥상 헬리포트 · 계단을 오르면 본섬이 내려다보입니다' : '';
+  if (body.y - skyAt.y > 6) return '7층 · 기둥 없는 사무 공간과 유리 구름다리가 이어집니다';
+  const [u, w] = toPlan(body.x, body.z), home = u > -14.4 && u < 1 && w > -1.6 && w < 6.6;
+  if (home && !skySeen) { skySeen = true; streetStart = time; }
+  if (time - streetStart > 9) return '';
+  return home ? '공개 자료로 재구성한 로비예요 · 왼쪽 게이트 너머 유리 승강기를 타 보세요' : 'SBS 하늘섬 · 회전문 옆 유리문으로 들어가 보세요';
+}
 function streetMessage(time) {
   if (streetPlay.busy) return '';
   if (streetNote && time < streetNote.until) return streetNote.text;
+  if (skyIsland.near(streetPlay.body)) return skyMessage(time);
   const door = streetPlay.nearDoor(streetPlay.driving ? 3 : 2.4);
   if (door) return `${door.building.name} · ${streetPlay.driving ? '차에서 내려 현관으로 들어가세요' : '현관으로 들어가면 조직도가 열립니다'}`;
   if (streetPlay.canBoard()) return coarsePointer ? '취재차량 · 타기 단추를 누르세요' : '취재차량 · F를 누르면 탑니다';
@@ -4991,6 +5025,21 @@ function diveCamera(car, polar, distance, dt) {
   streetReach = THREE.MathUtils.damp(streetReach, reach, reach < streetReach ? 10 : 3, dt);
   camera.position.copy(controls.target).addScaledVector(characterCamera, streetReach);
   camera.position.y = Math.min(camera.position.y, THREE.MathUtils.lerp(seaLevel + 2.2, seaLevel - .5, THREE.MathUtils.smoothstep(car.sub, .05, .4)));
+}
+// 하늘섬에서는 유리벽과 바닥, 천장을 지나지 않게 따라간다. 승강기를 타면 옆에서 함께 오르며 유리 너머 바깥을 보여 준다.
+function skyCamera(polar, distance, dt) {
+  const { riding } = streetPlay, view = skyAt.yaw + 1.95 - characterOrbit.yaw;
+  if (riding) characterOrbit.yaw += Math.atan2(Math.sin(view), Math.cos(view)) * (1 - Math.exp(-3 * dt));
+  streetOffset.set(1, polar, characterOrbit.yaw);
+  characterCamera.setFromSpherical(streetOffset);
+  const x = controls.target.x - islandVoyage.position.x, y = controls.target.y - islandVoyage.position.y - skyAt.y, z = controls.target.z - islandVoyage.position.z;
+  let reach = riding ? 3.4 : distance;
+  for (let far = .3; !riding && far <= distance; far += .08) {
+    const [u, w] = toPlan(x + characterCamera.x * far, z + characterCamera.z * far);
+    if (skyIsland.wallAt(u, y + characterCamera.y * far, w)) { reach = Math.max(.5, far - .12); break; }
+  }
+  streetReach = THREE.MathUtils.damp(streetReach, reach, reach < streetReach ? 14 : 3.5, dt);
+  camera.position.copy(controls.target).addScaledVector(characterCamera, streetReach);
 }
 function trailBehind(body, time, dt) {
   if (time - streetViewAt <= 1.1 || Math.abs(body.speed) <= .25) return;
@@ -5051,10 +5100,10 @@ function updateStreet(time, panelOpen) {
   const lookY = (door ? streetGround.heightAt(door.step.x, door.step.z) : body.y) + (driving ? .72 : .82 + body.lift * .6);
   streetHeight = Number.isFinite(streetHeight) ? THREE.MathUtils.damp(streetHeight, lookY, 14, dt) : lookY;
   controls.target.set(lookX, streetHeight, lookZ).add(islandVoyage.position);
-  if (diving) diveCamera(body, polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
-  const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : streetPlay.canBoard();
+  if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
+  const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : Boolean(streetPlay.floor) || streetPlay.canBoard();
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
-  const label = driving ? '내리기' : '타기';
+  const label = driving ? '내리기' : streetPlay.floor ? '승강기' : '타기';
   if (characterActionLabel.textContent !== label) characterActionLabel.textContent = label;
   const filmable = streetPlay.member.camera && !driving && !busy;
   if (filmOpenButton.hidden === filmable) filmOpenButton.hidden = !filmable;
@@ -5242,6 +5291,9 @@ const clock = new THREE.Clock();
   // 휴대폰을 돌릴 때 resize 신호가 크기가 바뀌기 전에 오거나 빠져도 실제 크기를 따라간다.
   if (sceneEl.clientWidth !== sceneW || sceneEl.clientHeight !== sceneH) resize();
   updateMapEnvironment(t, santa.nightfall, newYear.playing ? newYear.sky : null);
+  const skyGuest = characterView?.kind === 'street' ? streetPlay.body : null;
+  skyIsland.shade(sun, Boolean(skyGuest && skyIsland.near(skyGuest)));
+  skyIsland.update(t, Math.min(.05, frameMs / 1000), camera, lampMaterial.emissiveIntensity / 1.9, skyGuest);
   updateSkyNow(Date.now());
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
@@ -5345,12 +5397,13 @@ const clock = new THREE.Clock();
   updateIslandBearing(dronePiloted ? drone.camera : onBoat || vanAtWheel() ? camera : null);
   updateDroneFrame(dronePiloted);
   visibleLabels.length = 0;
+  const inSky = Boolean(skyGuest && skyIsland.near(skyGuest));      // 하늘섬에서는 본섬 이름표가 건물 안까지 겹쳐 보여 감춘다
   for (const label of labels) {
     const { el, b } = label;
     // 백악관 이름표는 러시모어 얼굴 아래에 두고, 옥상 결투 때만 인물 위로 올린다.
     const labelY = b === whiteHouseBuilding && rooftopDuel.active ? 4.6 : b.labelHeight ?? 4.6;
     const v = labelVector.set(b.x, labelY, b.z).applyMatrix4(islandStage.matrixWorld).project(camera);
-    const hidden = Boolean(characterView && (filmMode.on || undersea.under || (!onStreet && !onBoat))) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
+    const hidden = Boolean(characterView && (filmMode.on || inSky || undersea.under || (!onStreet && !onBoat))) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
     if (hidden !== el.hidden) el.hidden = hidden;
     if (hidden) continue;
     const size = labelSizes.get(el);
@@ -5385,6 +5438,17 @@ const clock = new THREE.Clock();
     }
   }
   bellTag.hidden = !showBell;
+  let showSky = false;
+  if (skyIsland.ready && !panelOpen && (!characterView || vanAtWheel() && !undersea.under && !skyIsland.near(streetPlay.car))) {
+    const v = skyIsland.root.localToWorld(labelVector.set(-4, skyIsland.labelHeight, 0)).project(camera);
+    showSky = v.z >= -1 && v.z <= 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1.1;
+    if (showSky) {
+      skyLabel.anchorX = (v.x * .5 + .5) * sceneW;
+      skyLabel.anchorY = (-v.y * .5 + .5) * sceneH;
+      visibleLabels.push(skyLabel);
+    }
+  }
+  skyTag.hidden = !showSky;
   let showDrone = false;
   if (!characterView && !panelOpen) {
     const v = drone.model.getWorldPosition(labelVector);
@@ -5399,7 +5463,7 @@ const clock = new THREE.Clock();
   }
   droneTag.hidden = !showDrone;
   let showSpeech = false;
-  if (pressSpeech.position && pressSpeech.opacity > 0 && !undersea.under && characterView?.kind !== 'screen') {
+  if (pressSpeech.position && pressSpeech.opacity > 0 && !inSky && !undersea.under && characterView?.kind !== 'screen') {
     const v = labelVector.copy(pressSpeech.position);
     v.y += 1.07;
     v.applyMatrix4(islandStage.matrixWorld).project(renderCamera);

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js';
-import { createVan, driveVan } from './van-motion.js?v=deep';
+import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=sky';
+import { createVan, driveVan } from './van-motion.js?v=sky';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
@@ -8,8 +9,8 @@ const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
 // 기자단 한 사람이 되어 걷고, 취재차량을 몰고, 건물에 들어간다.
 // doors: [{ building, x, z, yaw, inner, height }] 건물 정면 가운데. yaw는 바깥쪽을 본다.
 // world·wreck·jet은 취재차량이 달리는 세계, 치면 날아가는 물건, 물과 하늘에서 나오는 부품이다.
-// sub는 잠수함 부품, sea는 바닷속(undersea.js)이다.
-export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea }) {
+// sub는 잠수함 부품, sea는 바닷속(undersea.js), sky는 하늘섬(sky-island.js)이다.
+export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea, sky }) {
   let events = [];
   let member = null, walker = null, car = null, driving = false, passage = null, inside = null, leftDoor = null;
 
@@ -27,7 +28,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
   }
   const vanGap = () => {
     const { position } = crew.van.model;
-    return Math.hypot(position.x - walker.x, position.z - walker.z);
+    return Math.hypot(position.x - walker.x, position.z - walker.z) + Math.max(0, Math.abs(position.y - walker.y) - 1);
   };
   // 문 앞에 있는지, 안쪽으로 가고 있는지 본다.
   function doorNear(reach) {
@@ -77,10 +78,14 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     get inside() { return inside; },
     get member() { return member; },
     get busy() { return Boolean(passage || inside); },
+    get riding() { return sky.elevator.riding; },
+    // 승강기 안에 서 있으면 다음에 갈 층, 아니면 null
+    get floor() { return member && !driving && !passage && !inside ? sky.elevator.next(walker) : null; },
+    ride: () => sky.elevator.go(walker),
     // 드나드는 동안과 안에 있는 동안 카메라가 바라볼 현관
     get doorway() { return passage?.door ?? inside; },
     get body() { return driving ? car : walker; },
-    begin(chosen, byVan = false) {
+    begin(chosen, byVan = false, inSky = false) {
       ground.rebuild();
       findDoors();
       jet.load();
@@ -91,6 +96,13 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       walker = createWalker(position.x, position.z, rotation.y);
       walker.y = position.y;
       if (member.tally) member.tally.visible = false;
+      if (inSky) {                                       // 하늘섬 광장에 취재차량과 함께 선다
+        takeVan();
+        const [x, z] = toStage(plaza.u, plaza.w), [carX, carZ] = toStage(parking.u, parking.w);
+        Object.assign(walker, { x, z, y: skyAt.y, yaw: skyAt.yaw + plaza.yaw });
+        Object.assign(car, { x: carX, z: carZ, y: skyAt.y, yaw: skyAt.yaw + parking.yaw });
+      }
+      sky.body.y = walker.y; sky.body.cabin = 0;
       if (byVan) this.board();
     },
     refresh() { ground.rebuild(); findDoors(); if (car) world.rebuild(); },
@@ -102,7 +114,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       jet.clear(); sub.clear(); sea.end();
       crew.release();
     },
-    canBoard() { return !driving && !passage && !inside && vanGap() < 1.35; },
+    canBoard() { return !driving && !passage && !inside && !sky.elevator.riding && vanGap() < 1.35; },
     board() {
       takeVan();
       driving = true;
@@ -111,6 +123,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     leaveVan() {
       if (car.mode !== 'land' || Math.abs(car.speed) > 1.5) return false;
       if (wreck.dirty) ground.rebuild();                 // 넘어진 나무가 누운 자리로 땅을 다시 만든다
+      sky.body.y = car.y;
       const spot = besideCar(car, ground);
       if (!spot) return false;
       car.speed = 0; car.braking = false;
@@ -147,6 +160,8 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
         }
       } else if (!inside && driving) {
         // 차는 아래에서 움직인다
+      } else if (!inside && sky.elevator.move(walker, dt)) {
+        walker.speed = 0; walker.vx = walker.vz = 0; walker.lift = 0;
       } else if (!inside) {
         walk(walker, ground, input, dt);
         const door = doorNear(.8);

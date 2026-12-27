@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { addSky, bumps, floorAt, landingAt, levels, lift, nearSky, plaza, parking, shut, skyAt, toPlan, toStage, wallAt } from '../src/sky-plan.js';
+import { createWalker, walk } from '../src/street-motion.js';
+import { createVan, driveVan } from '../src/van-motion.js';
+
+const make = () => {
+  const ground = { heightAt: () => 0, blocked: () => false }, world = { surface: () => ({ ground: -9, water: -.38 }), hits: () => false };
+  const body = { y: skyAt.y, cabin: 0 };
+  addSky(ground, world, body);
+  return { ground, world, body };
+};
+// 안쪽 좌표의 점들을 차례로 걸어간다
+function hike(route, v = 0, cabin = 0) {
+  const { ground, body } = make(), [x, z] = toStage(...route[0]), person = createWalker(x, z);
+  person.y = skyAt.y + v; body.cabin = cabin;
+  for (const [u, w] of route.slice(1)) {
+    const [tx, tz] = toStage(u, w);
+    for (let i = 0; i < 60 * 14; i++) {
+      const dx = tx - person.x, dz = tz - person.z, far = Math.hypot(dx, dz);
+      if (far < .12) break;
+      body.y = person.y;
+      walk(person, ground, { x: dx / far, z: dz / far }, 1 / 60);
+    }
+  }
+  return { at: toPlan(person.x, person.z), v: person.y - skyAt.y };
+}
+const reached = ({ at }, [u, w]) => Math.hypot(at[0] - u, at[1] - w) < .3;
+
+test('안쪽 좌표와 지도 좌표를 오가도 같은 자리다', () => {
+  const [u, w] = toPlan(...toStage(-3.2, 7.7));
+  assert.ok(Math.abs(u + 3.2) < 1e-9 && Math.abs(w - 7.7) < 1e-9);
+});
+
+test('광장에서 옆문으로 로비에 들어가 승강기까지 걸어간다', () => {
+  for (const door of [-4.275, -1.125]) assert.ok(reached(hike([[plaza.u, plaza.w], [door, 8.2], [door, 5.2]]), [door, 5.2]), `문 ${door}`);
+  const end = [lift.u, lift.w];
+  assert.ok(reached(hike([[plaza.u, plaza.w], [-4.275, 8.2], [-4.275, 3.3], [-8.6, 3.6], [-10.35, 4.6], end]), end));
+});
+
+test('로비에서 카페로 드나들고, 유리벽과 회전문은 막힌다', () => {
+  assert.ok(reached(hike([[-3, 3.2], [-7.4, 3.2], [-7.4, 1.4]]), [-7.4, 1.4]));
+  assert.ok(!reached(hike([[-5.6, 5], [-5.6, 9]]), [-5.6, 9]));
+  assert.ok(shut(-2.7, 0, 6.5));
+});
+
+test('7층에서는 구름다리를 건너고 난간 밖으로 떨어지지 않는다', () => {
+  const v = levels[1].v;
+  assert.ok(reached(hike([[lift.u, lift.w], [-10.35, 2.4], [.5, 2.4]], v, v), [.5, 2.4]));
+  const edge = hike([[-2, 2.4], [-2, 5]], v, v);
+  assert.ok(Math.abs(edge.v - v) < .05 && edge.at[1] < 2.87);
+});
+
+test('옥상에서 계단으로 헬리포트에 오르고 끝에서 멈춘다', () => {
+  const up = hike([[lift.u, lift.w], [-10.35, 7.4], [-7.7, 6.6], [-7.7, -4], [-10.35, -4.2], [-10.35, -10]], 34, 34);
+  assert.ok(reached(up, [-10.35, -10]) && Math.abs(up.v - 35.5) < .05, JSON.stringify(up));
+  const edge = hike([[-10.35, -11.4], [-10.35, -22]], 35.5, 34);
+  assert.ok(edge.at[1] > -15.45 && Math.abs(edge.v - 35.5) < .05);
+});
+
+test('섬 어느 쪽으로 달려도 밖으로 떨어지지 않는다', () => {
+  for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI / 12, { at, v } = hike([[plaza.u, plaza.w], [60 * Math.cos(a), 3 + 60 * Math.sin(a)]]);
+    assert.ok(Number.isFinite(floorAt(at[0], v, at[1])) && Math.abs(v) < .05);
+  }
+});
+
+test('승강기가 없는 층에서는 통로로 들어가지 못한다', () => {
+  assert.ok(shut(lift.u, levels[1].v, lift.w, 0));
+  assert.ok(!shut(lift.u, levels[1].v, lift.w, levels[1].v));
+});
+
+const fly = (van, world, seconds, input) => { for (let i = 0; i < seconds * 60; i++) driveVan(van, world, { throttle: 0, turn: 0, ...input }, 1 / 60); return van; };
+const vanAt = (u, v, w, mode = 'air') => { const [x, z] = toStage(u, w); return Object.assign(createVan(x, z, skyAt.yaw), { y: skyAt.y + v, mode, wings: 1 }); };
+
+test('취재차량은 광장과 헬리포트에 내려앉는다', () => {
+  const { world } = make();
+  const plazaVan = fly(vanAt(parking.u, 6, parking.w), world, 5, { lift: -1 });
+  assert.equal(plazaVan.mode, 'land'); assert.ok(Math.abs(plazaVan.y - skyAt.y) < .1);
+  const padVan = fly(vanAt(-10.35, 42, -11.4), world, 6, { lift: -1 });
+  assert.equal(padVan.mode, 'land'); assert.ok(Math.abs(padVan.y - skyAt.y - 35.5) < .1, String(padVan.y - skyAt.y));
+});
+
+test('섬 끝을 넘어 달리면 떨어지지 않고 날개를 편다', () => {
+  const { world } = make(), van = vanAt(2.6, 0, 20, 'land');
+  van.wings = 0;
+  fly(van, world, 4, { throttle: 1, boost: true });
+  assert.equal(van.mode, 'air');
+  assert.ok(van.y > skyAt.y - 4, String(van.y - skyAt.y));
+});
+
+test('건물과 바위는 막고, 섬 밑의 바다는 그대로다', () => {
+  const { world } = make();
+  assert.ok(bumps(-10, 0, 10, 10.6) && bumps(0, 3, -10, -9.4) && !bumps(0, 3, -25, -24.4));
+  const [x, z] = toStage(0, 3);
+  assert.equal(world.surface(x, z, 0).water, -.38);
+  assert.equal(landingAt(-10, 34.2, 0), 34);
+  assert.ok(!nearSky(0, 0) && world.ceiling(0, 0) === 26 && world.ceiling(x, z) === 78);
+});
+
+test('카메라는 유리벽과 바닥을 뚫지 않는다', () => {
+  assert.ok(wallAt(-2, 1, 6.5) === false || wallAt(-5.6, 1, 6.5));
+  assert.ok(wallAt(-3, .05, 2) && !wallAt(-3, 1.2, 3) && wallAt(-10, 15, 0));
+});

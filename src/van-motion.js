@@ -9,6 +9,7 @@ const damp = (from, to, rate, dt) => to + (from - to) * Math.exp(-rate * dt);
 
 export const vanSpeed = { land: 6.4, landBoost: 10, water: 8, waterBoost: 15, air: 11, airBoost: 20, reverse: 3, climb: 4.6, ceiling: 26, dive: 6.5, diveBoost: 13, sink: 3.2 };
 const step = .30, tall = .72;        // 이보다 낮은 것은 밟고 넘고, 지붕까지 걸리는 것은 막힌다
+const cliff = 1.3;                    // 이보다 깊게 꺼진 곳은 낭떠러지다
 const draft = .17;                   // 물에 잠기는 깊이
 const cruise = .95, hull = .8;          // 물속에서 머무는 가장 얕은 깊이와, 벽에서 떨어지는 거리
 const unfold = 1.15, linger = .7, reshape = 1.3;    // 날개를 펴는 시간과, 뭍에 오른 뒤 접기 시작할 때까지의 시간
@@ -96,13 +97,17 @@ function dive(van, deep, throttle, turn, lift, boost, dt) {
 
 function rollOn(van, world, throttle, turn, boost, dt) {
   const ground = {
-    heightAt: (x, z) => world.surface(x, z, van.y).ground,
+    heightAt: (x, z) => Math.max(world.surface(x, z, van.y).ground, van.y - cliff),
     blocked: (x, z) => world.hits(x, z, van.y + step, van.y + tall)
   };
   drive(van, ground, { throttle: boost ? vanSpeed.landBoost / vanSpeed.land : throttle, turn }, dt);
   van.roll = damp(van.roll, van.speed * van.steer * .045, 10, dt);
   van.vy = 0;
   const here = world.surface(van.x, van.z, van.y);
+  if (Math.max(here.ground, here.water) < van.y - cliff) {      // 하늘섬 끝에서 달려 나가면 그대로 난다
+    van.mode = 'air'; van.vy = -.4;
+    return;
+  }
   if (!wetAt(here)) return;
   van.mode = 'water';
   van.splashed = Math.min(1, .25 + Math.abs(van.speed) / 8);
@@ -148,7 +153,7 @@ function glide(van, world, throttle, turn, lift, boost, dt) {
   const float = afloat(here.water, van);
   if (flying) {
     van.vy = damp(van.vy, lift * vanSpeed.climb * (1 + .6 * van.boosting) * (.3 + .7 * van.wings), 5, dt);
-    if (van.y > vanSpeed.ceiling && van.vy > 0) van.vy = 0;
+    if (van.y > (world.ceiling?.(van.x, van.z) ?? vanSpeed.ceiling) && van.vy > 0) van.vy = 0;
     const floor = Math.max(here.ground, ...ends, float), before = van.y;
     let y = van.y + van.vy * dt;
     // 앞이 산비탈이면 저절로 떠올라 넘어간다.
