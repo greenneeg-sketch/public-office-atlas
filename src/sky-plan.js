@@ -12,6 +12,9 @@ export const levels = [
 ];
 export const lift = { u: -10.35, w: 10.72, half: .48 };
 export const plaza = { u: -2.7, w: 18.4, yaw: Math.PI }, parking = { u: 2.6, w: 18.6, yaw: Math.PI };
+// 1층 뉴스 스튜디오: 부메랑형 테이블의 중심과 방 [u0, u1, w0, w1], 휘어진 LED 벽
+export const studio = { u: 5.8, w: 1.6, room: [.95, 10.6, -3.9, 6.2], high: 2.9 };
+export const screenWall = { u: 5.8, w: 1.2, r: 4.4, from: 205 * Math.PI / 180, to: 335 * Math.PI / 180, low: .1, high: 2.05 };
 export const sideDoors = [-4.275, -1.125], doorLine = 6.5;
 const pad = { u: -10.35, w: -11.4, r: 4, v: 35.5 };
 
@@ -35,7 +38,8 @@ const walls = [
   // 아트리움 앞뒤 유리와 문 위
   [-6.3, -4.76, 0, 16, 6.44, 6.56], [-.64, .9, 0, 16, 6.44, 6.56], [-4.76, -.64, 2.0, 16, 6.44, 6.56], [-6.3, .9, 0, 16, -1.66, -1.54],
   // 스튜디오동, 대나무 화단과 긴 의자, 안내대, 게이트
-  [.78, 13.1, 0, 12.4, -13.4, 12.6], [-.06, .9, 0, .9, -1.4, 4.9], [-.74, -.06, 0, .5, -1.2, .4], [-.74, -.06, 0, .5, .7, 4.5],
+  [.78, .95, 0, 12.4, -13.4, 5.2], [.78, .95, 0, 12.4, 6.1, 12.6], [.78, .95, 1.5, 12.4, 5.2, 6.1], [.95, 10.6, 2.9, 12.4, -3.9, 6.2],
+  [.95, 10.6, 0, 12.4, -13.4, -3.9], [.95, 10.6, 0, 12.4, 6.2, 12.6], [10.6, 13.1, 0, 12.4, -13.4, 12.6], [-.06, .9, 0, .9, -1.4, 4.9], [-.74, -.06, 0, .5, -1.2, .4], [-.74, -.06, 0, .5, .7, 4.5],
   [-4.2, -1.2, 0, .6, .2, .95], ...[-12.4, -11.08, -9.62, -8.3].map(u => [u - .06, u + .06, 0, .5, 5.5, 6.3]),
   // 구름다리 난간
   [-6.3, .9, seven - .1, seven + .6, 1.93, 1.99], [-6.3, .9, seven - .1, seven + .6, 2.81, 2.87],
@@ -49,6 +53,7 @@ const pines = [[9.6, 15.6], [13.2, 14.8], [16.6, 9], [8.4, 19.4], [12.2, 18.4], 
 export const cafeTables = [[-11.4, 2], [-11.6, 4.4], [-7.9, 4.8], [-9.4, 2.9]];
 const posts = [
   [-2.7, 6.5, 1, 0, 2.1], ...[-5, -3.47, -1.93, -.4].map(u => [u, 7.25, .09, 0, 4]), ...[2.2, 4.3].map(w => [-6.36, w, .18, 0, 3.1]),
+  [4.1, 3, .24, 0, .9], [5.8, 3.5, .24, 0, .9], [7.5, 3, .24, 0, .9], [3, 2.1, .4, 0, .7], [8.6, 2.1, .4, 0, .7],       // 스튜디오 카메라와 모니터
   ...cafeTables.map(([u, w]) => [u, w, .4, 0, .6]),
   ...[-5.6, .2].flatMap(u => [9.4, 12, 14.6, 17.2].map(w => [u, w, .18, 0, 1.7])),
   [3.5, -18.4, 2.4, -3, 20], ...pines.map(([u, w]) => [u, w, .24, 0, 3]),
@@ -65,6 +70,17 @@ const inside = ([u0, u1, , , w0, w1], u, w, more = 0) => u > u0 - more && u < u1
 const inShaft = (u, w) => u > -11 && u < -9.7 && w < 11.25;                            // 승강기 앞 통로와 승강기
 const onRoof = (u, w) => u > -14.4 && u < -6.3 && w > -9.9 && w < 9 || inShaft(u, w) && w > 8.8;
 const onSeven = (u, w) => u > -14.3 && u < -6.2 && w > -1 && w < 6.5 || inShaft(u, w) && w > 6.4 || u > -6.5 && u < .9 && w > 1.95 && w < 2.85;
+
+// 스튜디오의 휘어진 것들: LED 벽과 그 뒤, 앵커 테이블
+const inStudio = (u, v, w) => v < studio.high && u > studio.room[0] && u < studio.room[1] && w > studio.room[2] && w < studio.room[3];
+const onSet = (u, v, w, more = 0) => {
+  if (!inStudio(u, v, w)) return false;
+  if (w < -.6 + more && Math.hypot(u - screenWall.u, w - screenWall.w) > screenWall.r - .06 - more) return true;
+  const r = Math.hypot(u - studio.u, w - studio.w);
+  return v < .35 + more && r > 2.03 - more && r < 2.72 + more && studio.w - w > (Math.abs(u - studio.u) - more) * .966;
+};
+// 앵커가 서는 자리: 테이블과 LED 벽 사이
+export const onAir = (u, w, v) => inStudio(u, v, w) && v > -.5 && Math.abs(u - studio.u) < 1.7 && w < studio.w - 2.4 && Math.hypot(u - studio.u, w - studio.w) > 2.7;
 
 // 높이 v에 선 사람의 발밑 바닥. 없으면 -Infinity
 export function floorAt(u, v, w) {
@@ -87,6 +103,7 @@ export function shut(u, v, w, cabin = 0) {
     if (r > rimAt(a) * .985 || inPond(u, w)) return true;
   }
   if (Math.abs(u - lift.u) < .58 && Math.abs(w - lift.w) < .5 && Math.abs(cabin - v) > .3) return true;   // 승강기가 없는 통로
+  if (onSet(u, v, w)) return true;
   const low = v + .3, high = v + .82;
   return walls.some(wall => wall[2] < high && wall[3] > low && inside(wall, u, w))
     || posts.some(([pu, pw, r, v0, v1]) => v0 < high && v1 > low && Math.hypot(u - pu, w - pw) < r);
@@ -99,6 +116,7 @@ const inAtrium = (u, w) => u > -6.3 && u < .9 && w > -1.6 && w < 6.5;
 // 카메라가 들어가면 안 되는 곳. 둘레 room만큼 떨어진다.
 export function wallAt(u, v, w, room = .14) {
   if (inAtrium(u, w) && Math.abs(v - glassRoof(u)) < room + .1) return true;
+  if (onSet(u, v, w, room)) return true;
   for (const wall of walls) if (v > wall[2] - room && v < wall[3] + room && inside(wall, u, w, room)) return true;
   for (const wall of slabs) if (v > wall[2] - room && v < wall[3] + room && inside(wall, u, w, room)) return true;
   for (const [pu, pw, r, v0, v1] of posts) if (r > .3 && v > v0 && v < v1 + room && Math.hypot(u - pu, w - pw) < r + room) return true;

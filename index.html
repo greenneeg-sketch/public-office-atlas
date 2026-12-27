@@ -512,8 +512,8 @@ import { createPressRotation } from './src/press-crew.js?v=deep';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=boat';
 import { createStreetPlay } from './src/street-play.js?v=sky';
 import { createVanWorld } from './src/van-world.js?v=deep';
-import { createSkyIsland } from './src/sky-island.js?v=sky';
-import { addSky, skyAt, toPlan } from './src/sky-plan.js?v=sky';
+import { createSkyIsland } from './src/sky-island.js?v=studio';
+import { addSky, onAir, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=studio';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=deep';
 import { createVanSub } from './src/van-sub.js?v=deep';
@@ -4870,7 +4870,7 @@ function startStreetPlay(member, inSky = false) {
   islandTurtle.cancel(time);
   streetPlay.begin(member, !member && !inSky, inSky);
   characterOrbit.yaw = streetPlay.body.yaw + Math.PI;
-  skySeen = false;
+  skySeen = studioSeen = false;
   Object.assign(controls, { minDistance: .2, minPolarAngle: .05, maxPolarAngle: Math.PI * .6 });
   document.body.classList.add('street-playing');
   streetShift.x = streetShift.z = 0; streetTilt = streetHeight = NaN;
@@ -4906,9 +4906,31 @@ function endStreetPlay() {
   streetStage.clear();
   restoreCharacterView();
 }
-let skySeen = false;
+let skySeen = false, studioSeen = false;
+// 스튜디오의 앵커 자리에 서면 방송 카메라의 화면으로 바꿔 볼 수 있다. 자리를 뜨면 끝난다.
+function atAnchorDesk() {
+  if (!streetPlay.active || streetPlay.driving || streetPlay.busy || !skyIsland.near(streetPlay.body)) return false;
+  const { x, y, z } = streetPlay.body;
+  return onAir(...toPlan(x, z), y - skyAt.y);
+}
+function goOnAir(on) {
+  skyIsland.studio.air = on;
+  if (on) { streetPlay.body.yaw = skyAt.yaw; airAt = { x: streetPlay.body.x, z: streetPlay.body.z }; airAim.copy(controls.target); }
+  else { characterOrbit.yaw = skyAt.yaw; streetViewAt = -Infinity; }
+}
+let airAt = null;
+const airSpot = new THREE.Vector3(), airLook = new THREE.Vector3(), airAim = new THREE.Vector3();
+function airCamera(dt) {
+  const [seat] = toPlan(streetPlay.body.x, streetPlay.body.z), narrow = camera.aspect < .75;
+  const [x, z] = toStage(studio.u + (seat - studio.u) * .35, narrow ? .95 : .15), [lookX, lookZ] = toStage(seat + (narrow ? 0 : (studio.u - seat) * .45), -1.6);
+  const ease = 1 - Math.exp(-4 * dt);
+  airSpot.set(x, skyAt.y + .74, z).add(islandVoyage.position);
+  airLook.set(lookX, skyAt.y + (narrow ? .56 : .62), lookZ).add(islandVoyage.position);
+  camera.position.lerp(airSpot, ease); controls.target.copy(airAim.lerp(airLook, ease));
+}
 function useVan() {
   if (streetPlay.floor) { streetPlay.ride(); return; }
+  if (atAnchorDesk()) { goOnAir(!skyIsland.studio.air); return; }
   if (streetPlay.driving) {
     if (!streetPlay.leaveVan()) streetNote = { text: streetPlay.car.mode === 'land' ? '속도를 줄이고 옆이 트인 곳에서 내려 주세요' : streetPlay.car.mode === 'dive' ? '바닷속에서는 내릴 수 없어요' : '땅에 내려앉은 뒤에 내려 주세요', until: clock.getElapsedTime() + 2.4 };
   } else if (streetPlay.canBoard()) {
@@ -4965,15 +4987,22 @@ function hearVan(events, car) {
 function skyMessage(time) {
   if (streetPlay.riding) return '';
   const { floor, driving, body } = streetPlay, press = coarsePointer ? '타기 단추를' : 'F를';
+  if (skyIsland.studio.air) return coarsePointer ? 'ON AIR · 움직이거나 방송 끝을 누르면 돌아갑니다' : 'ON AIR · 움직이거나 F를 누르면 돌아갑니다';
+  if (atAnchorDesk()) return coarsePointer ? '앵커 자리 · 방송 단추를 누르면 방송 화면으로 봅니다' : '앵커 자리 · F를 누르면 방송 화면으로 봅니다';
   if (floor) return `승강기 · ${press} 누르면 ${floor.name}로 갑니다`;
   if (streetPlay.canBoard()) return `취재차량 · ${press} 누르면 타고 날아갈 수 있어요`;
   if (driving) return body.mode === 'air' ? 'SBS 하늘섬 · 광장이나 옥상 헬리포트에 내려앉아 보세요' : vanMessage(time);
   if (body.y - skyAt.y > 30) return time - streetStart < 60 ? '옥상 헬리포트 · 계단을 오르면 본섬이 내려다보입니다' : '';
   if (body.y - skyAt.y > 6) return '7층 · 기둥 없는 사무 공간과 유리 구름다리가 이어집니다';
-  const [u, w] = toPlan(body.x, body.z), home = u > -14.4 && u < 1 && w > -1.6 && w < 6.6;
+  const [u, w] = toPlan(body.x, body.z);
+  if (u > 1.1 && u < 10.6 && w > -3.9 && w < 6.2) {                                         // 뉴스 스튜디오 안
+    if (!studioSeen) { studioSeen = true; streetStart = time; }
+    return time - streetStart < 10 ? '방송 화면을 참고해 재구성한 스튜디오예요 · 테이블 뒤 앵커 자리에 서 보세요' : '';
+  }
+  const home = u > -14.4 && u < 1 && w > -1.6 && w < 6.6;
   if (home && !skySeen) { skySeen = true; streetStart = time; }
   if (time - streetStart > 9) return '';
-  return home ? '공개 자료로 재구성한 로비예요 · 왼쪽 게이트 너머 유리 승강기를 타 보세요' : 'SBS 하늘섬 · 회전문 옆 유리문으로 들어가 보세요';
+  return home ? '공개 자료로 재구성한 로비예요 · 왼쪽 유리 승강기를 타거나 오른쪽 뉴스 스튜디오에 들어가 보세요' : 'SBS 하늘섬 · 회전문 옆 유리문으로 들어가 보세요';
 }
 function streetMessage(time) {
   if (streetPlay.busy) return '';
@@ -5064,6 +5093,7 @@ function updateStreet(time, panelOpen) {
     lift: steering.lift || (time < vanLift.until ? vanLift.way : 0), boost: steering.boost || time < vanBurstUntil,
     steady: reducedMotion.matches, night: lampMaterial.emissiveIntensity / 1.9, crewMoving: !reducedMotion.matches && !panelOpen });
   streetJump = false;
+  if (skyIsland.studio.air && (!atAnchorDesk() || Math.hypot(streetPlay.body.x - airAt.x, streetPlay.body.z - airAt.z) > .12)) goOnAir(false);
   if (entered) {
     clearCharacterInput();
     streetPanelSeen = false;
@@ -5100,10 +5130,10 @@ function updateStreet(time, panelOpen) {
   const lookY = (door ? streetGround.heightAt(door.step.x, door.step.z) : body.y) + (driving ? .72 : .82 + body.lift * .6);
   streetHeight = Number.isFinite(streetHeight) ? THREE.MathUtils.damp(streetHeight, lookY, 14, dt) : lookY;
   controls.target.set(lookX, streetHeight, lookZ).add(islandVoyage.position);
-  if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
-  const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : Boolean(streetPlay.floor) || streetPlay.canBoard();
+  if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.studio.air) airCamera(dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
+  const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : Boolean(streetPlay.floor) || atAnchorDesk() || streetPlay.canBoard();
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
-  const label = driving ? '내리기' : streetPlay.floor ? '승강기' : '타기';
+  const label = driving ? '내리기' : streetPlay.floor ? '승강기' : skyIsland.studio.air ? '방송 끝' : atAnchorDesk() ? '방송' : '타기';
   if (characterActionLabel.textContent !== label) characterActionLabel.textContent = label;
   const filmable = streetPlay.member.camera && !driving && !busy;
   if (filmOpenButton.hidden === filmable) filmOpenButton.hidden = !filmable;
@@ -5292,7 +5322,8 @@ const clock = new THREE.Clock();
   if (sceneEl.clientWidth !== sceneW || sceneEl.clientHeight !== sceneH) resize();
   updateMapEnvironment(t, santa.nightfall, newYear.playing ? newYear.sky : null);
   const skyGuest = characterView?.kind === 'street' ? streetPlay.body : null;
-  skyIsland.shade(sun, Boolean(skyGuest && skyIsland.near(skyGuest)));
+  if (!skyGuest && skyIsland.studio.air) skyIsland.studio.air = false;
+  skyIsland.shade(sun, skyGuest);
   skyIsland.update(t, Math.min(.05, frameMs / 1000), camera, lampMaterial.emissiveIntensity / 1.9, skyGuest);
   updateSkyNow(Date.now());
   updatePark(t);

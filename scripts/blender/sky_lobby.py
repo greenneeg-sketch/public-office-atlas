@@ -43,7 +43,7 @@ b.emit('hall', 'floor')
 
 # ---- 아트리움 양옆: 사무동은 유리 커튼월(겉모형), 스튜디오동은 층마다 흰 띠와 유리
 b, m, c, w, g, pane = Batch(), Batch(), Batch(), Batch(), Batch(), Batch()
-wall(b, '#dadeda', .8, .9, 0, F + .5, -1.6, 6.5)
+for y0, y1, z0, z1 in ((0, 1.5, -1.6, 5.2), (0, 1.5, 6.1, 6.5), (1.5, F + .5, -1.6, 6.5)): wall(b, '#dadeda', .8, .9, y0, y1, z0, z1)   # 스튜디오 문을 비운다
 for k in range(1, 8):
     wall(b, WHITE, .74, .9, k * F + .02, k * F + .5, -1.6, 6.5)
     wall(pane, '#5f9c98', .80, .84, k * F + .5, (k + 1) * F + .02, -1.6, 6.5)

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js';
-import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=sky';
+import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=studio';
 import { createVan, driveVan } from './van-motion.js?v=sky';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { doorLine, fallAngle, levels, lift, nearSky, pond, rimAt, sideDoors, skyAt, terraceAt, toPlan, wallAt } from './sky-plan.js?v=sky';
+import { doorLine, fallAngle, levels, lift, nearSky, pond, rimAt, sideDoors, skyAt, studio, terraceAt, toPlan, wallAt } from './sky-plan.js?v=studio';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=studio';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
@@ -17,7 +18,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   const material = ({ lit = false, ...settings }, kind) => {
     const made = new THREE.MeshStandardMaterial({ vertexColors: true, ...settings });
     made.onBeforeCompile = shader => {
-      Object.assign(shader.uniforms, shared);
+      Object.assign(shader.uniforms, shared, kind === 'stage' ? stageUniforms : {});
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 toPlan; varying vec3 planAt, planTurn;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nplanAt = (toPlan * modelMatrix * vec4(position, 1.0)).xyz; planTurn = mat3(toPlan) * mat3(modelMatrix) * normal;');
       const light = { glass: `
@@ -44,9 +45,10 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
         vec3 facing = normalize(vViewPosition);
         float rim = pow(1.0 - clamp(dot(facing, normal), 0.0, 1.0), 2.5);
         outgoingLight = mix(outgoingLight, mix(horizon, vec3(1.0, .86, .62), night * .8) * .8, .10 + .45 * rim);`,
+      stage: stageLight,
       glow: 'outgoingLight = diffuseColor.rgb * mix(.95, 1.5, night);' }[kind] ?? '';
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
-        uniform vec3 haze, zenith, horizon; uniform float night, clock; varying vec3 planAt, planTurn;
+        uniform vec3 haze, zenith, horizon; uniform float night, clock; varying vec3 planAt, planTurn; ${kind === 'stage' ? stageDeclare : ''}
         float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         float drift(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
           return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -58,10 +60,10 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
           return mix(seen, horizon * vec3(.42, .55, .56), smoothstep(.0, -.35, ray.y));
         }`).replace('#include <opaque_fragment>', `${light}\n#include <opaque_fragment>`)
         // 로비 안은 유리로 든 빛과 실내등으로 밝다
-        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${lit ? 'totalEmissiveRadiance += diffuseColor.rgb * mix(vec3(.20), vec3(.62, .52, .38), night);' : ''}`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${lit === 'studio' ? 'totalEmissiveRadiance += diffuseColor.rgb * mix(.35, .75, night);' : lit ? 'totalEmissiveRadiance += diffuseColor.rgb * mix(vec3(.20), vec3(.62, .52, .38), night);' : ''}`)
         .replace('#include <fog_fragment>', '#include <fog_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, haze, .42 * smoothstep(70.0, 300.0, length(vViewPosition)));');
     };
-    made.customProgramCacheKey = () => `sky-${kind}-${lit ? 1 : 0}`;
+    made.customProgramCacheKey = () => `sky-${kind}-${lit || 0}`;
     return made;
   };
   const wardrobe = lit => {
@@ -136,6 +138,10 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   signs.addEventListener('load', () => faces.forEach(paint => paint()), { once: true });
   signs.src = signature;
 
+  const newsroom = createSkyStudio({ sheet, plate });
+  newsroom.group.visible = false;
+  root.add(newsroom.group);
+
   // ---- 연못과 폭포, 섬 둘레의 구름
   const flow = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...shared, drop: { value: 1 } },
     vertexShader: 'varying vec2 at; varying float far; void main() { at = uv; vec4 p = modelViewMatrix * vec4(position, 1.0); far = length(p.xyz); gl_Position = projectionMatrix * p; }',
@@ -191,10 +197,15 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   root.add(touch);
 
   // ---- 모형: 섬은 지도의 다른 모형을 다 받은 뒤, 로비는 처음 다가갈 때 받는다
+  let set = null;
   let joints = {}, lobby = null, asked = false, ready = false;
   const inner = () => {
     if (asked) return;
     asked = true;
+    loadModel('sky-studio.glb').then(scene => {
+      const paint = material({ roughness: .7, lit: 'studio', side: THREE.DoubleSide }), metal = material({ roughness: .42, metalness: .2, lit: 'studio' });
+      set = settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false).studio;
+    }).catch(error => console.warn('하늘섬 스튜디오 모형을 불러오지 못했습니다.', error));
     loadModel('sky-lobby.glb').then(scene => {
       lobby = settle(scene, wardrobe(true), false);
       const other = lobby.door.clone();
@@ -247,26 +258,36 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   };
 
   const tint = new THREE.Color(), looking = new THREE.Vector3(), sun0 = new THREE.Vector3();
-  let shaded = false, slide = [0, 0];
+  let shaded = 'home', slide = [0, 0];
   return {
-    root, touch, elevator, body, labelHeight: -9,
+    root, touch, elevator, body, studio: newsroom, labelHeight: -9,
     get ready() { return ready; },
     near: at => nearSky(at.x, at.z),
     wallAt,
     prepare: inner,
-    // 하늘섬에 있는 동안에는 그림자를 만드는 빛도 하늘섬을 비춘다.
-    shade(sun, on) {
-      const { camera } = sun.shadow;
-      if (on !== shaded) {
-        shaded = on;
-        Object.assign(camera, on ? { top: 40, bottom: -24, far: 150 } : { top: 18, bottom: -16, far: 80 });
+    // 하늘섬에 있는 동안에는 그림자를 만드는 빛도 하늘섬을 비춘다. 스튜디오 안에서는 그 빛이 앞쪽 조명이 된다.
+    // 조명을 더하거나 빼면 지도 전체 재질을 다시 만들어 멈칫하므로 하나를 옮겨 쓴다. 빛의 자리와 세기는 매번 새로 정해진다.
+    shade(sun, person) {
+      const on = Boolean(person && nearSky(person.x, person.z)), { u, v, w } = on ? here(person) : {};
+      const stage = on && set && v > -.5 && v < 2 && u > studio.room[0] && u < studio.room[1] && w > studio.room[2] && w < studio.room[3];
+      const mode = stage ? 'stage' : on ? 'sky' : 'home', { camera } = sun.shadow;
+      if (mode !== shaded) {
+        shaded = mode;
+        Object.assign(camera, { home: { left: -28, right: 28, top: 18, bottom: -16, near: 4, far: 80 }, sky: { left: -28, right: 28, top: 40, bottom: -24, near: 4, far: 150 },
+          stage: { left: -7, right: 7, top: 7, bottom: -7, near: .05, far: 14 } }[mode]);
         camera.updateProjectionMatrix();
         if (!on) sun.target.position.set(0, 0, 0);
         sun.target.updateMatrixWorld();
       }
       if (!on) return;
-      root.getWorldPosition(sun0);
-      sun.position.normalize().multiplyScalar(74).add(sun0);
+      if (stage) {
+        root.localToWorld(sun0.set(studio.u, .6, -1.2));
+        root.localToWorld(sun.position.set(studio.u + .9, 2.5, 1.5));
+        sun.color.set(0xfff3e4); sun.intensity = 2.3;
+      } else {
+        root.getWorldPosition(sun0);
+        sun.position.normalize().multiplyScalar(74).add(sun0);
+      }
       sun.target.position.copy(sun0);
       sun.target.updateMatrixWorld();
     },
@@ -292,6 +313,10 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       root.worldToLocal(looking);
       const close = Math.hypot(looking.x, looking.z) < 75;
       if (close) inner();
+      // 스튜디오는 1층 가까이에 있을 때만 그린다
+      newsroom.group.visible = Boolean(set) && close && looking.y < 6 && Math.hypot(looking.x - 3, looking.z - 3) < 24;
+      if (set) set.visible = newsroom.group.visible;
+      if (newsroom.group.visible) newsroom.update(time, dt, reducedMotion.matches);
       if (!lobby) return;
       for (const name of ['hall', 'cab', 'revolve']) lobby[name].visible = close;
       lobby.cab.position.set(lift.u, body.cabin, lift.w);

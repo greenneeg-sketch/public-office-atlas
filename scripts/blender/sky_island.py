@@ -258,8 +258,10 @@ b.emit('tower', 'paint'); g.emit('tower', 'glass'); d.emit('tower', 'metal'); s.
 # ---- 스튜디오동
 A0, A1, C0, C1 = .9, 12.15, -12.6, 11.7
 b, g, d = Batch(), Batch(), Batch()
-wall(b, '#d9dcd7', A0, A1, 0, SH - .1, C0 + .3, C1 - .3)
-wall(b, '#c9ccc6', A0 - .02, A1 + .02, 0, 1.75, C0 + .25, C1 - .25)
+wall(b, '#d9dcd7', A0, A1, 0, SH - .1, C0 + .3, C1 - .3, skip=(0,))
+for y0, y1, z0, z1 in ((0, SH - .1, C0 + .3, 5.2), (1.5, SH - .1, 5.2, 6.1), (0, SH - .1, 6.1, C1 - .3)):       # 로비에서 스튜디오로 드는 문
+    b.add([(A0, y0, z0), (A0, y0, z1), (A0, y1, z1), (A0, y1, z0)], [(0, 1, 2, 3)], '#d9dcd7', core=(6, 5, 0))
+wall(b, '#c9ccc6', A0 - .02, A1 + .02, 0, 1.75, C0 + .25, C1 - .25, skip=(0, 3))
 for z, face in ((C1, 1), (C0, -1)):                                                  # 바닥에서 들린 유리 막과 둥근 환기구
     x0, x1 = A0 + 1.75, A1 - .55
     wall(g, TEAL, x0, x1, 1.75, SH + .25, min(z + face * .20, z + face * .28), max(z + face * .20, z + face * .28))

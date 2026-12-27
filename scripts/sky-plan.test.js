@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addSky, bumps, floorAt, landingAt, levels, lift, nearSky, plaza, parking, shut, skyAt, toPlan, toStage, wallAt } from '../src/sky-plan.js';
+import { addSky, bumps, floorAt, landingAt, levels, lift, nearSky, onAir, plaza, parking, shut, skyAt, studio, toPlan, toStage, wallAt } from '../src/sky-plan.js';
 import { createWalker, walk } from '../src/street-motion.js';
 import { createVan, driveVan } from '../src/van-motion.js';
 
@@ -101,4 +101,19 @@ test('건물과 바위는 막고, 섬 밑의 바다는 그대로다', () => {
 test('카메라는 유리벽과 바닥을 뚫지 않는다', () => {
   assert.ok(wallAt(-2, 1, 6.5) === false || wallAt(-5.6, 1, 6.5));
   assert.ok(wallAt(-3, .05, 2) && !wallAt(-3, 1.2, 3) && wallAt(-10, 15, 0));
+});
+
+test('로비에서 스튜디오로 들어가 카메라 사이를 지나 앵커석에 선다', () => {
+  const seat = [studio.u - .55, studio.w - 3.05];
+  const end = hike([[-1.1, 5.7], [1.6, 5.65], [2.2, 3.6], [2.6, .4], [3.2, -1.1], seat]);
+  assert.ok(reached(end, seat), JSON.stringify(end));
+  assert.ok(onAir(...seat, 0) && !onAir(studio.u, studio.w + 1, 0) && !onAir(...seat, levels[1].v));
+});
+
+test('스튜디오의 LED 벽과 앵커 테이블, 방 밖 벽은 막힌다', () => {
+  assert.ok(shut(studio.u, 0, 1.2 - 4.4));
+  assert.ok(shut(studio.u, 0, studio.w - 2.4));
+  for (const [u, w] of [[.86, 3], [11, 1], [5, 6.5], [5, -4.2]]) assert.ok(shut(u, 0, w), `${u},${w}`);
+  assert.ok(!shut(.86, 0, 5.65) && !shut(6.8, 0, 1.6));
+  assert.ok(wallAt(5, 3, 2) && !wallAt(5, 1.5, 2) && wallAt(studio.u, 1, -3.2));
 });
