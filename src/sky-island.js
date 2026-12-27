@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
 import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=fine';
-import { createSkySuites } from './sky-suites.js?v=fine';
+import { createDeskScreens, createSkySuites } from './sky-suites.js?v=desk';
 import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=fine';
 
 const { damp, lerp } = THREE.MathUtils;
@@ -301,6 +301,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
     }).catch(error => console.warn('하늘섬 스튜디오 모형을 불러오지 못했습니다.', error));
     loadModel('sky-lobby.glb').then(scene => {
       lobby = settle(scene, wardrobe(true), false);
+      lobby.hall.add(createDeskScreens());
       const other = lobby.door.clone();
       root.add(other);
       lobby.doors = [lobby.door, other];

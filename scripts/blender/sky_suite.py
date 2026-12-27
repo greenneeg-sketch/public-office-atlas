@@ -58,7 +58,7 @@ wall(m, DARK, -1.12, 1.12, TOP - .075, TOP - .03, D0 + .05, D0 + .08); wall(b, I
 wall(g, '#7db4ff', -1.18, 1.18, TOP - .028, TOP - .016, D0 - .012, D0 - .002)                        # 벽으로 번지는 뒷빛
 block('room', 'paint', '#24292d', (1.0, .006, .26), (0, TOP + .003, -.80), bevel=.003)                 # 긴 받침판
 # 49인치 와이드: 살짝 휜 화면
-WX, WZ, WW, WH, WY = -.42, -1.0, .62, .176, TOP + .175
+WX, WZ, WW, WH, WY = 0, -1.0, .62, .176, TOP + .175
 n = 16
 for i in range(n):
     x0, x1 = -WW / 2 - .008 + (WW + .016) * i / n, -WW / 2 - .008 + (WW + .016) * (i + 1) / n
@@ -82,21 +82,21 @@ def lit(batch, shape):
 
 
 # 27인치 방송용 모니터: 두툼한 몸통, 앞쪽 아래 단추 줄, 손잡이
-lit(g, screen('room', .10, TOP + .175, -.98, .29, .163, .055, .016, tone='#22272a'))
-block('room', 'paint', '#2d3337', (.322, .034, .050), (.10, TOP + .062, -1.007), bevel=.004)
-for i in range(7): lathe('room', 'metal', ['#59636a', '#c98f3d'][i == 6], [(.0055, 0), (.0055, .006), (0, .006)], (-.015 + i * .038, TOP + .062, -.982), axis='z', n=8)
-wall(g, '#57d98b', .235, .243, TOP + .058, TOP + .066, -.982, -.980)
-for q in (-.12, .12): wall(m, DARK, .10 + q - .012, .10 + q + .012, TOP, TOP + .05, -1.05, -.95)
+lit(g, screen('room', -.52, TOP + .175, -.96, .29, .163, .055, .016, tone='#22272a'))
+block('room', 'paint', '#2d3337', (.322, .034, .050), (-.52, TOP + .062, -.987), bevel=.004)
+for i in range(7): lathe('room', 'metal', ['#59636a', '#c98f3d'][i == 6], [(.0055, 0), (.0055, .006), (0, .006)], (-.635 + i * .038, TOP + .062, -.962), axis='z', n=8)
+wall(g, '#57d98b', -.385, -.377, TOP + .058, TOP + .066, -.962, -.960)
+for q in (-.12, .12): wall(m, DARK, -.52 + q - .012, -.52 + q + .012, TOP, TOP + .05, -1.03, -.93)
 # 암에 단 27인치 TV: 책상 뒤에 물린 기둥에서 두 마디로 뻗어 공중에 뜬다
-TX, TY, TZ, TA = .50, TOP + .30, -.94, -.22
+TX, TY, TZ, TA = .53, TOP + .26, -.93, -.22
 lit(g, screen('room', TX, TY, TZ, .30, .169, .016, .006, TA))
-px, pz = .62, D0 + .06
+px, pz = .60, D0 + .06
 tube('room', 'metal', SILVER, [(px, TOP - .05, pz), (px, TOP + .34, pz)], .014, 10); block('room', 'metal', SILVER, (.07, .03, .08), (px, TOP + .012, pz + .01), bevel=.006)
 tube('room', 'metal', SILVER, [(px, TOP + .30, pz), (px + .10, TOP + .30, pz + .16)], .016, 8); tube('room', 'metal', SILVER, [(px + .10, TOP + .315, pz + .16), (TX + .012, TY, TZ - .045)], .014, 8)
 for at in ((px, TOP + .30, pz), (px + .10, TOP + .307, pz + .16)): lathe('room', 'metal', DARK, [(0, -.028), (.021, -.028), (.021, .028), (0, .028)], at, n=12)
 block('room', 'metal', DARK, (.07, .07, .012), (TX + .006, TY, TZ - .026), bevel=.004, rot=(0, TA, 0))
 # 워크스테이션: 모니터들 뒤에 선 큰 몸통. 벌집 앞면과 손잡이, 표시등
-cx, cz, cw, ch, cd = -.085, -1.20, .20, .41, .27
+cx, cz, cw, ch, cd = 0, -1.20, .20, .41, .27
 block('room', 'metal', '#3b4348', (cw, ch, cd), (cx, TOP + ch / 2 + .012, cz), bevel=.012)
 for i in range(9):
     for j in range(17):
@@ -153,7 +153,7 @@ def chair(x, z, a, tone):
         tube('room', 'metal', '#30373a', [at(q * .8, .23, .02), at(q, .25, .02), at(q, .355, .03)], .011, 6); block('room', 'paint', INK, (.045, .018, .17), at(q, .365, .0), bevel=.007, rot=(0, a, 0))
 
 
-chair(-.36, -.36, .10, '#2c343a'); chair(.44, -.34, -.16, '#2c343a')
+chair(-.50, -.33, -.20, '#2c343a'); chair(.50, -.33, .20, '#2c343a')
 # 뒷벽의 장비장: 저장장치와 잭 패널
 wall(b, INK, .92, 1.56, 0, .92, 1.10, 1.52)
 for j in range(9):
@@ -193,7 +193,7 @@ for z in (-1, 1):
 gg, gb, gm = Batch(), Batch(), Batch()
 lit(gg, screen('room', 0, 1.115, -Z + .05, 1.04, .585, .034, .007, light='#6f6a62'))
 wall(gm, DARK, -.2, .2, .95, 1.2, -Z, -Z + .02); wall(gg, '#8a7f70', -.51, .51, .792, .798, -Z + .004, -Z + .012)
-px, pz, tilt = -.46, -.80, .16
+px, pz, tilt = -.42, -.80, .16
 block('room', 'metal', '#2f363a', (.40, .035, .20), (px, TOP + .028, pz), bevel=.008, rot=(tilt, 0, 0))
 surface = lambda x, z: (px + x, TOP + .046 - z * math.sin(tilt), pz + z * math.cos(tilt))
 for i in range(3):                                                  # 공 셋과 둘레 고리

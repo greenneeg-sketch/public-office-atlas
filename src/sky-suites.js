@@ -115,6 +115,29 @@ const pane = (map, w, h, [x, y, z], yaw = 0, bend = 0) => {
   return made;
 };
 
+// 7층 사무 공간의 모니터 스무 대. 모형에 화면을 함께 넣으면 저장할 때 몸통과 같은 자리로 뭉쳐 깜박이므로 여기서 띄워 붙인다.
+export function createDeskScreens() {
+  const ways = 4, map = paint(1024, 144, (ink, w, h) => {
+    const roll = dice(31), wide = w / ways;
+    for (let k = 0; k < ways; k++) {
+      const x = k * wide;
+      box(ink, ['#dfe9ef', '#eef2f0', '#22303a', '#dfe9ef'][k], x, 0, wide, h); box(ink, ['#2f6ea8', '#3f8a72', '#111a20', '#8a5a3f'][k], x, 0, wide, 13);
+      if (k === 2) { shot(ink, x + 10, 22, 150, 84, 1); for (let i = 0; i < 4; i++) box(ink, ['#3f74b0', '#2f7a5c', '#c98f3d', '#2f7a5c'][i], x + 10, 112 + i * 7, 90 + roll() * 140, 5); for (let i = 0; i < 5; i++) box(ink, '#4d606c', x + 170, 26 + i * 16, 40 + roll() * 34, 5); continue; }
+      box(ink, '#c3d0d6', x, 13, 46, h); for (let i = 0; i < 6; i++) box(ink, '#8fa2ac', x + 7, 24 + i * 18, 30, 6);
+      for (let i = 0; i < 7; i++) box(ink, i ? '#5d7280' : '#22323c', x + 58, 26 + i * 16, 60 + roll() * 125, i ? 5 : 9);
+    }
+  });
+  const at = [], uv = [], index = [], v = seven + .456, high = .095, half = .172;
+  for (let row = 0; row < 2; row++) for (let desk = 0; desk < 5; desk++) for (const side of [-.25, .25]) {
+    const way = row ? -1 : 1, x = -13.35 + row * .72 + .16 * way - way * .0225, z = -.2 + desk * 1.25 + side, n = at.length / 3, k = (row * 3 + desk * 2 + (side > 0)) % ways;
+    for (const [s, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { at.push(x, v + (t * 2 - 1) * high, z + (s * 2 - 1) * half * way); uv.push((k + .004 + s * .992) / ways, t); }
+    index.push(n, n + 1, n + 2, n, n + 2, n + 3);
+  }
+  const shape = new THREE.BufferGeometry();
+  shape.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); shape.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); shape.setIndex(index);
+  return new THREE.Mesh(shape, new THREE.MeshBasicMaterial({ map, toneMapped: false, side: THREE.DoubleSide }));
+}
+
 // 구름다리 건너편의 편집실 여섯 칸. 모형 하나를 여섯 번 놓고, 문이 닫힌 방은 그리지 않는다.
 export function createSkySuites(joints) {
   const group = new THREE.Group();
@@ -128,7 +151,7 @@ export function createSkySuites(joints) {
   const rooms = suites.map((suite, i) => {
     const place = new THREE.Group(), inner = joints.room.clone(), door = joints.door.clone();
     place.position.set(suite.u, seven, suite.w); place.rotation.y = suite.turn;
-    inner.add(pane(maps.wall, 1.04, .585, [0, 1.115, -1.5235]), pane(i % 2 ? maps.color : maps.edit, .62, .176, [-.42, .52, -.9985], 0, 1.7), pane(maps.check, .29, .163, [.10, .52, -.978]), pane(maps.air, .30, .169, [.4995, .645, -.9375], -.22));
+    inner.add(pane(maps.wall, 1.04, .585, [0, 1.115, -1.5235]), pane(i % 2 ? maps.color : maps.edit, .62, .176, [0, .52, -.9985], 0, 1.7), pane(maps.check, .29, .163, [-.52, .52, -.958]), pane(maps.air, .30, .169, [.5295, .605, -.9275], -.22));
     const lamp = pane(maps.warn, .52, .145, [-.95, 1.29, 1.747]), plate = pane(paint(256, 204, sign(`${i + 1}`, '#eef0ec', '#2a3034', .7)), .19, .15, [-.46, .82, 1.6885]);
     place.add(inner, joints.front.clone(), door, lamp, plate);
     group.add(place);
