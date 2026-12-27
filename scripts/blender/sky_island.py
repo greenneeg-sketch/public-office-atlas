@@ -337,7 +337,11 @@ for i in range(8):                                                              
 for k in range(1, 20):                                                                # 유리를 잡는 가는 줄
     y = k * F / 2
     right = min(R1, L + (15.8 - y) / 1.6 * 7.2)
-    for z in (G0, G1): wall(frame, '#b4bfbf', L, right, y - .008, y + .008, z - .01, z + .01)
+    for z in (G0, G1):
+        spans = [(L, DOORS[0]), (DOORS[1], right)] if z == G1 and y < 2.05 else [(L, right)]     # 정문 앞에서는 끊는다
+        for a, c in spans: wall(frame, '#b4bfbf', a, c, y - .008, y + .008, z - .01, z + .01)
+for x in DOORS: wall(frame, SILVER, x - .025, x + .025, 0, 2.05, G1 - .03, G1 + .03)     # 문틀
+wall(frame, SILVER, *DOORS, 2.02, 2.08, G1 - .03, G1 + .03)
 for y in (3.4, 6.47, 9.53, 12.7):
     bow = lambda x, y=y: (x, y, G1 - .2 - .62 * (1 - ((x + 2.7) / 3.6) ** 2))
     xs = np.linspace(L, R1, 15)
@@ -423,6 +427,11 @@ for i in range(44):                                                             
     if abs(a - math.atan2(12.8 / 2.75, -10 / 4.15)) < .3: continue                      # 물길이 나가는 자리
     stones.box(['#a39a88', '#b9b09d', '#8f8776'][rng.integers(3)], (s, .26, s * .8), (-10 + 4.15 * math.cos(a), .05, 15.8 + 2.75 * math.sin(a)), rng.uniform(0, 3))
 stones.emit('garden', 'stone')
+
+# 사옥 앞의 붉은 고리: 네모난 단면의 띠를 둥글게 말아 세웠다(정문 왼쪽, 길가 쪽)
+rx, ry, rz, R, B, D, e = -8, 1.65, 20, 1.55, .36, .15, .018
+lathe('garden', 'paint', '#e4695c', [(R, -D + e), (R, D - e), (R - e, D), (R - B + e, D), (R - B, D - e), (R - B, -D + e), (R - B + e, -D), (R - e, -D), (R, -D + e)], (rx, ry, rz), axis='z', n=96)
+hard('garden', 'stone', '#a9a59b', [(rx + x, y, rz + z) for y in (-.05, .13) for x, z in ((-.75, -.34), (.75, -.34), (.75, .34), (-.75, .34))], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], bevel=.015)
 
 # ---- 섬을 품은 큰 나무: 스튜디오동 뒤에 서서 뿌리가 바위를 감고 내려간다
 tx, tz = 3.5, -18.4

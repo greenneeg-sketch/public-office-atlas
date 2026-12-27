@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { doorLine, fallAngle, levels, lift, nearSky, pond, rimAt, sideDoors, skyAt, studio, terraceAt, toPlan, wallAt } from './sky-plan.js?v=heli';
-import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=heli';
+import { doorLine, fallAngle, levels, lift, nearSky, pond, rimAt, sideDoors, skyAt, studio, terraceAt, toPlan, turnDrum, usher, wallAt } from './sky-plan.js?v=ring';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=ring';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
@@ -249,6 +249,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
         return true;
       }
       if (!nearSky(person.x, person.z)) return false;
+      usher(person, dt);
       const { u, v, w } = here(person), at = levelOf(v);
       if (at < 0 || Math.hypot(u - lift.u, w - lift.w) > 5) return false;
       const gap = levels[at].v - body.cabin;                     // 기다리는 층으로 온다
@@ -320,12 +321,12 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       if (!lobby) return;
       for (const name of ['hall', 'cab', 'revolve']) lobby[name].visible = close;
       lobby.cab.position.set(lift.u, body.cabin, lift.w);
-      if (!reducedMotion.matches) lobby.revolve.rotation.y = -time * .5;
+      const guest = person && nearSky(person.x, person.z) ? here(person) : null;
+      if (!reducedMotion.matches || guest) lobby.revolve.rotation.y = turnDrum(lobby.revolve.rotation.y, guest, dt);
       sideDoors.forEach((at, i) => {
-        const guest = person && nearSky(person.x, person.z) ? here(person) : null;
         const open = guest && guest.v < 1 && Math.hypot(guest.u - at, guest.w - doorLine) < 1.7 ? 1 : 0;
         slide[i] = damp(slide[i], open, 7, dt);
-        lobby.doors[i].position.set(at + (i ? 1 : -1) * .9 * slide[i], 0, doorLine);
+        lobby.doors[i].position.set(at + (i ? 1 : -1) * .9 * slide[i], 0, doorLine + .05);
         lobby.doors[i].visible = close;
       });
     }

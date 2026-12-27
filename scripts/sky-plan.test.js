@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addSky, bumps, floorAt, landingAt, levels, lift, nearSky, onAir, plaza, parking, shut, skyAt, studio, toPlan, toStage, wallAt } from '../src/sky-plan.js';
+import { addSky, bumps, drum, floorAt, landingAt, levels, lift, nearSky, onAir, plaza, parking, redRing, shut, skyAt, studio, toPlan, toStage, turnDrum, usher, wallAt } from '../src/sky-plan.js';
 import { createWalker, walk } from '../src/street-motion.js';
 import { createVan, driveVan } from '../src/van-motion.js';
 
@@ -11,7 +11,7 @@ const make = () => {
   return { ground, world, body };
 };
 // 안쪽 좌표의 점들을 차례로 걸어간다
-function hike(route, v = 0, cabin = 0) {
+function hike(route, v = 0, cabin = 0, run = false) {
   const { ground, body } = make(), [x, z] = toStage(...route[0]), person = createWalker(x, z);
   person.y = skyAt.y + v; body.cabin = cabin;
   for (const [u, w] of route.slice(1)) {
@@ -20,7 +20,8 @@ function hike(route, v = 0, cabin = 0) {
       const dx = tx - person.x, dz = tz - person.z, far = Math.hypot(dx, dz);
       if (far < .12) break;
       body.y = person.y;
-      walk(person, ground, { x: dx / far, z: dz / far }, 1 / 60);
+      usher(person, 1 / 60);
+      walk(person, ground, { x: dx / far, z: dz / far, run }, 1 / 60);
     }
   }
   return { at: toPlan(person.x, person.z), v: person.y - skyAt.y };
@@ -38,10 +39,45 @@ test('광장에서 옆문으로 로비에 들어가 승강기까지 걸어간다
   assert.ok(reached(hike([[plaza.u, plaza.w], [-4.275, 8.2], [-4.275, 3.3], [-8.6, 3.6], [-10.35, 4.6], end]), end));
 });
 
-test('로비에서 카페로 드나들고, 유리벽과 회전문은 막힌다', () => {
+test('로비에서 카페로 드나들고, 유리벽은 막힌다', () => {
   assert.ok(reached(hike([[-3, 3.2], [-7.4, 3.2], [-7.4, 1.4]]), [-7.4, 1.4]));
   assert.ok(!reached(hike([[-5.6, 5], [-5.6, 9]]), [-5.6, 9]));
-  assert.ok(shut(-2.7, 0, 6.5));
+});
+
+test('회전문으로 똑바로 걸어도 가운데 기둥에 걸리지 않고 드나든다', () => {
+  for (const off of [-.35, 0, .2, .45]) for (const run of [false, true]) {
+    const into = hike([[drum.u + off, 8.6], [drum.u + off, 4.6]], 0, 0, run), out = hike([[drum.u + off, 4.6], [drum.u + off, 8.6]], 0, 0, run);
+    assert.ok(into.at[1] < 5, `들어가기 ${off} ${run} ${into.at}`);
+    assert.ok(out.at[1] > 8, `나오기 ${off} ${run} ${out.at}`);
+  }
+});
+
+test('회전문의 둥근 옆유리는 막히고, 차는 회전문으로 지나가지 못한다', () => {
+  for (const side of [-1, 1]) assert.ok(shut(drum.u + side * .96, 0, drum.w));
+  assert.ok(shut(drum.u, 0, drum.w));
+  assert.ok(!shut(drum.u + .45, 0, drum.w));
+  assert.ok(bumps(drum.u + .45, drum.w + .4, .2, .9));
+});
+
+test('회전문 안에 선 사람은 늘 날개 사이에 있다', () => {
+  let angle = 1.3;
+  for (let i = 0; i <= 200; i++) {
+    const g = Math.PI / 2 - i / 200 * Math.PI, u = drum.u + .45 * Math.cos(g), w = drum.w + .45 * Math.sin(g);
+    angle = turnDrum(angle, { u, v: 0, w }, 1 / 60);
+    if (i < 40) continue;
+    const blade = Math.abs(Math.atan2(Math.sin(4 * (g + angle)), Math.cos(4 * (g + angle)))) / 4;   // 날개 사이 가운데에서 벗어난 각
+    assert.ok(blade < .35, `${i} ${blade}`);
+  }
+  assert.ok(turnDrum(1, null, .1) > 1);
+});
+
+test('붉은 고리는 테두리만 막히고 가운데는 비어 있다', () => {
+  const { u, w, v, r, band } = redRing;
+  assert.ok(shut(u, 0, w) && shut(u - .9, 0, w) && shut(u + .9, 0, w));
+  assert.ok(!shut(u, 0, w + .6) && !shut(u, 0, w - .6) && !shut(u + r + .3, 0, w));
+  assert.ok(bumps(u + r - band / 2, w, v - .2, v + .2) && bumps(u, w, v + r - band, v + r));
+  assert.ok(!bumps(u, w, v - .4, v + .4));
+  assert.ok(wallAt(u + r - band / 2, v, w) && !wallAt(u, v, w));
 });
 
 test('7층에서는 구름다리를 건너고 난간 밖으로 떨어지지 않는다', () => {

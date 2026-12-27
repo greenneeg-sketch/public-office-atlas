@@ -16,6 +16,10 @@ export const plaza = { u: -2.7, w: 18.4, yaw: Math.PI }, parking = { u: 2.6, w: 
 export const studio = { u: 5.8, w: 1.6, room: [.95, 10.6, -3.9, 6.2], high: 2.9 };
 export const screenWall = { u: 5.8, w: 1.2, r: 4.4, from: 205 * Math.PI / 180, to: 335 * Math.PI / 180, low: .1, high: 2.05 };
 export const sideDoors = [-4.275, -1.125], doorLine = 6.5;
+// 회전문: 양옆은 둥근 유리(가로축에서 bend 라디안까지), 앞뒤로 열려 있다
+export const drum = { u: -2.7, w: 6.5, r: .96, high: 2.1, bend: .75 };
+// 사옥 앞의 붉은 고리: 네모난 단면의 띠를 둥글게 말아 세운 조형물. 띠 너비 band, 두께 deep
+export const redRing = { u: -8, w: 20, v: 1.65, r: 1.55, band: .36, deep: .3 };
 // 옥상 헬리포트. 취재헬기는 계단 쪽에 문을 두고 옆으로 선다.
 export const helipad = { u: -10.35, w: -11.7, r: 4, v: 35.5, yaw: Math.PI / 2 };
 const pad = { u: -10.35, w: -11.4, r: 4, v: 35.5 };
@@ -48,13 +52,20 @@ const walls = [
   // 옥상: 난간, 기계실, 철탑, 계단 난간
   [-14.5, -14.2, 34, 34.5, -9.9, 9], [-6.5, -6.2, 34, 34.5, -9.9, 9], [-14.4, -11, 34, 34.5, 8.8, 9.1], [-9.7, -6.3, 34, 34.5, 8.8, 9.1],
   [-14.4, -11.21, 34, 34.5, -10, -9.7], [-9.49, -6.3, 34, 34.5, -10, -9.7],
-  [-12, -8.7, 34, 35.5, -1.45, 2.05], [-11.05, -9.65, 34, 47.5, 3.95, 5.35], [-11.27, -11.17, 34, 35.9, -7.45, -5.2], [-9.53, -9.43, 34, 35.9, -7.45, -5.2]
+  [-12, -8.7, 34, 35.5, -1.45, 2.05], [-11.05, -9.65, 34, 47.5, 3.95, 5.35], [-11.27, -11.17, 34, 35.9, -7.45, -5.2], [-9.53, -9.43, 34, 35.9, -7.45, -5.2],
+  // 붉은 고리를 세로로 잘게 나눈 위아래 토막
+  ...Array.from({ length: 17 }, (_, i) => {
+    const { u, w, v, r, band, deep } = redRing, wide = 2 * r / 17, u0 = u - r + i * wide;
+    const far = Math.min(Math.abs(u0 - u), Math.abs(u0 + wide - u)), outer = Math.sqrt(r * r - far * far), inner = Math.sqrt(Math.max(0, (r - band) ** 2 - (far + wide) ** 2));
+    return [[u0, u0 + wide, v - outer, v - inner, w - deep / 2, w + deep / 2], [u0, u0 + wide, v + inner, v + outer, w - deep / 2, w + deep / 2]];
+  }).flat()
 ];
+const ringWalls = walls.slice(-34);
 // 기둥: [u, w, 반지름, v0, v1]
 const pines = [[9.6, 15.6], [13.2, 14.8], [16.6, 9], [8.4, 19.4], [12.2, 18.4], [-17.6, 5.4], [-17.4, 12], [17.4, 1.6], [-18.6, -3.6]];
 export const cafeTables = [[-11.4, 2], [-11.6, 4.4], [-7.9, 4.8], [-9.4, 2.9]];
 const posts = [
-  [-2.7, 6.5, 1, 0, 2.1], ...[-5, -3.47, -1.93, -.4].map(u => [u, 7.25, .09, 0, 4]), ...[2.2, 4.3].map(w => [-6.36, w, .18, 0, 3.1]),
+  ...[-5, -3.47, -1.93, -.4].map(u => [u, 7.25, .09, 0, 4]), ...[2.2, 4.3].map(w => [-6.36, w, .18, 0, 3.1]),
   [4.1, 3, .24, 0, .9], [5.8, 3.5, .24, 0, .9], [7.5, 3, .24, 0, .9], [3, 2.1, .4, 0, .7], [8.6, 2.1, .4, 0, .7],       // 스튜디오 카메라와 모니터
   ...cafeTables.map(([u, w]) => [u, w, .4, 0, .6]),
   ...[-5.6, .2].flatMap(u => [9.4, 12, 14.6, 17.2].map(w => [u, w, .18, 0, 1.7])),
@@ -81,6 +92,26 @@ const onSet = (u, v, w, more = 0) => {
   const r = Math.hypot(u - studio.u, w - studio.w);
   return v < .35 + more && r > 2.03 - more && r < 2.72 + more && studio.w - w > (Math.abs(u - studio.u) - more) * .966;
 };
+// 회전문의 옆유리와 가운데 기둥
+const onDrum = (u, v, w, more = 0) => {
+  const du = Math.abs(u - drum.u), dw = Math.abs(w - drum.w), r = Math.hypot(du, dw);
+  return v > -.5 && v < drum.high && (r < .06 + more || Math.abs(r - drum.r) < .05 + more && Math.atan2(dw, du) < drum.bend);
+};
+// 회전문에 들어선 사람을 가운데 기둥 옆으로 비켜 보낸다. 들어갈 때와 나올 때 모두 오른쪽으로 돈다.
+export function usher(person, dt) {
+  if (!nearSky(person.x, person.z)) return;
+  const [u, w] = toPlan(person.x, person.z), du = u - drum.u, dw = w - drum.w, r = Math.hypot(du, dw);
+  if (Math.abs(person.y - skyAt.y) > 1 || r > 1.25 || Math.abs(du) > .8) return;
+  const side = Math.abs(du) > .12 ? Math.sign(du) : dw > 0 ? 1 : -1, gap = side * .45 - du;
+  [person.x, person.z] = toStage(u + Math.sign(gap) * Math.min(Math.abs(gap), 3 * dt), w);
+}
+// 회전문 날개의 각도. 비었을 때는 천천히 돌고, 사람이 들어서면 그 사람을 날개 사이에 두고 함께 돈다.
+export function turnDrum(angle, guest, dt) {
+  const du = guest ? guest.u - drum.u : 9, dw = guest ? guest.w - drum.w : 9;
+  if (!guest || guest.v > 1 || Math.hypot(du, dw) > 1.25) return angle + .5 * dt;
+  const off = angle + Math.atan2(dw, du), gap = off - Math.round(off / (Math.PI / 2)) * Math.PI / 2;
+  return angle - gap * (1 - Math.exp(-16 * dt));
+}
 // 앵커가 서는 자리: 테이블과 LED 벽 사이
 export const onAir = (u, w, v) => inStudio(u, v, w) && v > -.5 && Math.abs(u - studio.u) < 1.7 && w < studio.w - 2.4 && Math.hypot(u - studio.u, w - studio.w) > 2.7;
 
@@ -105,7 +136,7 @@ export function shut(u, v, w, cabin = 0) {
     if (r > rimAt(a) * .985 || inPond(u, w)) return true;
   }
   if (Math.abs(u - lift.u) < .58 && Math.abs(w - lift.w) < .5 && Math.abs(cabin - v) > .3) return true;   // 승강기가 없는 통로
-  if (onSet(u, v, w)) return true;
+  if (onSet(u, v, w) || onDrum(u, v, w)) return true;
   const low = v + .3, high = v + .82;
   return walls.some(wall => wall[2] < high && wall[3] > low && inside(wall, u, w))
     || posts.some(([pu, pw, r, v0, v1]) => v0 < high && v1 > low && Math.hypot(u - pu, w - pw) < r);
@@ -118,7 +149,8 @@ const inAtrium = (u, w) => u > -6.3 && u < .9 && w > -1.6 && w < 6.5;
 // 카메라가 들어가면 안 되는 곳. 둘레 room만큼 떨어진다.
 export function wallAt(u, v, w, room = .14) {
   if (inAtrium(u, w) && Math.abs(v - glassRoof(u)) < room + .1) return true;
-  if (onSet(u, v, w, room)) return true;
+  if (onSet(u, v, w, room) || onDrum(u, v, w, room)) return true;
+  if (Math.abs(v - drum.high) < room + .06 && Math.hypot(u - drum.u, w - drum.w) < 1 + room) return true;
   for (const wall of walls) if (v > wall[2] - room && v < wall[3] + room && inside(wall, u, w, room)) return true;
   for (const wall of slabs) if (v > wall[2] - room && v < wall[3] + room && inside(wall, u, w, room)) return true;
   for (const [pu, pw, r, v0, v1] of posts) if (r > .3 && v > v0 && v < v1 + room && Math.hypot(u - pu, w - pw) < r + room) return true;
@@ -145,7 +177,9 @@ export function bumps(u, w, low, high) {
   if (Math.abs(r - rimAt(a) * .995) < .16 && low < .1 && high > -.35) return true;         // 난간은 치지 않고 턱만 막는다
   if (inAtrium(u, w) && low < glassRoof(u) - .35 && high > 0) return true;
   if (Math.hypot(u - pad.u, w - pad.w) < pad.r + .9 && low < pad.v - .35 && high > pad.v - .5) return true;
+  if (low < drum.high && high > 0 && Math.hypot(u - drum.u, w - drum.w) < 1) return true;
   return hulls.some(hull => low < hull[3] - .35 && high > hull[2] && inside(hull, u, w))
+    || ringWalls.some(part => low < part[3] && high > part[2] && inside(part, u, w))
     || posts.some(([pu, pw, pr, v0, v1]) => pr > .15 && low < v1 && high > v0 && Math.hypot(u - pu, w - pw) < pr)
     || low < 47.5 && high > 34 && Math.abs(u + 10.35) < .7 && Math.abs(w - 4.65) < .7;
 }

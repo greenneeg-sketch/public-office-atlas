@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=new-year';
-import { helipad, skyAt, toStage } from './sky-plan.js?v=heli';
+import { helipad, skyAt, toStage } from './sky-plan.js?v=ring';
 import { createHeli } from './heli-motion.js?v=heli';
 
 const { damp, lerp, smoothstep } = THREE.MathUtils;

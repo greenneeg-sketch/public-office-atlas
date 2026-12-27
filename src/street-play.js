@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js';
-import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=heli';
+import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=ring';
 import { createVan, driveVan } from './van-motion.js?v=sky';
 import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=heli';
 
