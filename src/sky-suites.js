@@ -138,6 +138,41 @@ export function createDeskScreens() {
   return new THREE.Mesh(shape, new THREE.MeshBasicMaterial({ map, toneMapped: false, side: THREE.DoubleSide }));
 }
 
+// 7층 보도국의 영상 벽: 서울과 다른 도시의 시각, 들어오는 화면들. 실제 방송 화면이 아니다.
+export function createNewsWall() {
+  const canvas = document.createElement('canvas'); canvas.width = 1024; canvas.height = 304;
+  const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+  const ink = canvas.getContext('2d'), cities = [['서울', 'Asia/Seoul'], ['워싱턴', 'America/New_York'], ['런던', 'Europe/London'], ['베이징', 'Asia/Shanghai']];
+  box(ink, '#0a1016', 0, 0, 1024, 304);
+  shot(ink, 262, 50, 500, 248, 1); box(ink, 'rgba(8,20,44,.82)', 262, 246, 500, 38); box(ink, '#d3382f', 262, 246, 84, 38);
+  ink.textBaseline = 'middle'; ink.fillStyle = '#fff'; ink.font = `700 21px ${font}`; ink.fillText('보도국', 273, 266); ink.font = `600 19px ${font}`; ink.fillText('하늘섬 상공 맑음, 구름은 섬 아래로', 360, 266);
+  for (let i = 0; i < 8; i++) {
+    const x = i < 4 ? 4 + (i % 2) * 128 : 768 + (i % 2) * 128, y = 50 + (Math.floor(i / 2) % 2) * 125;
+    if (i === 3) scope(ink, x, y, 124, 104, 21);
+    else if (i === 4) { box(ink, '#123a63', x, y, 124, 104); ink.strokeStyle = '#8fd0ff'; ink.lineWidth = 2; for (let k = 1; k < 5; k++) { ink.beginPath(); ink.ellipse(x + 70, y + 50, k * 18, k * 12, -.4, 0, 7); ink.stroke(); } }
+    else if (i === 6) { box(ink, '#eef2f0', x, y, 124, 104); [38, 62, 50, 78, 58].forEach((tall, k) => box(ink, k === 3 ? '#d9603f' : '#2f6ea8', x + 14 + k * 20, y + 92 - tall, 13, tall)); }
+    else shot(ink, x, y, 124, 104, i % 3 !== 1);
+    box(ink, '#1d262d', x, y + 104, 124, 18); ink.fillStyle = '#b9c7cf'; ink.font = `600 13px ${font}`; ink.fillText(`수신 ${i + 1}`, x + 6, y + 114);
+  }
+  let shown = '';
+  const tick = () => {
+    const now = new Date(), minute = now.toISOString().slice(0, 16);
+    if (minute === shown) return;
+    shown = minute;
+    box(ink, '#0a1016', 0, 0, 1024, 48);
+    cities.forEach(([name, timeZone], i) => {
+      const x = 16 + i * 256;
+      ink.fillStyle = '#9fb2bd'; ink.font = `600 20px ${font}`; ink.fillText(name, x, 25);
+      ink.fillStyle = i ? '#eaf3f7' : '#ffd27a'; ink.font = `700 29px ${font}`; ink.fillText(now.toLocaleTimeString('ko-KR', { timeZone, hour: '2-digit', minute: '2-digit', hour12: false }), x + 84, 25);
+    });
+    map.needsUpdate = true;
+  };
+  tick();
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2.26, .67), new THREE.MeshBasicMaterial({ map, toneMapped: false }));
+  wall.position.set(-7.77, seven + 1.01, -.936);
+  return { wall, tick };
+}
+
 // 구름다리 건너편의 편집실 여섯 칸. 모형 하나를 여섯 번 놓고, 문이 닫힌 방은 그리지 않는다.
 export function createSkySuites(joints) {
   const group = new THREE.Group();

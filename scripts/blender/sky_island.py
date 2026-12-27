@@ -12,11 +12,11 @@ import os
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from figure import Batch, _object, ball, begin, curve, export, hard, lathe, mix, rgb, smooth, soften, tube
+from figure import block, Batch, _object, ball, begin, curve, export, hard, lathe, mix, rgb, smooth, soften, tube
 from texture import noise
 
 begin({n: (0, 0, 0) for n in ('land', 'tower', 'studio', 'atrium', 'garden', 'tree', 'islet0', 'islet1', 'islet2', 'dish', 'fine')},
-      {'stone': (.92, 0, 0), 'panel': (.5, .1, 0), 'concrete': (.9, 0, 0), 'paint': (.55, 0, 0), 'metal': (.36, .45, 0), 'leaf': (.85, 0, 0), 'glass': (.1, 0, 1), 'clear': (.05, 0, 1), 'glow': (.5, 0, 1)})
+      {'stone': (.92, 0, 0), 'panel': (.5, .1, 0), 'concrete': (.9, 0, 0), 'paint': (.55, 0, 0), 'wood': (.6, 0, 0), 'metal': (.36, .45, 0), 'leaf': (.85, 0, 0), 'glass': (.1, 0, 1), 'clear': (.05, 0, 1), 'glow': (.5, 0, 1)})
 rng = np.random.default_rng(22)
 F, H, SH = 1.545, 34.0, 12.3                                   # 층 높이, 사무동 높이, 스튜디오동 높이
 WHITE, SILVER, STEEL, DARK, TEAL = '#e9edeb', '#c9d0d0', '#a9b4b7', '#3a4347', '#5f9c98'
@@ -596,5 +596,16 @@ for i in range(3):
     tube('dish', 'metal', STEEL, [(3.4 * math.cos(a), -16.7, 3 + 3.4 * math.sin(a)), (0, -19.1, 3)], .06, 6)
 tube('dish', 'metal', STEEL, [(0, -12.5, 3), (0, -15.3, 3)], .5, 12)
 ball('dish', 'glow', '#ff5a4a', (0, -19.3, 3), .32, 8, 12)
+# 진입로: 등기둥 사이의 돌 벤치와 바닥에 묻은 띠조명, 화분
+for u in (-5.6, .2):
+    for z in (10.7, 13.3, 15.9):
+        block('fine', 'stone', '#b9b6ad', (.36, .20, 1.30), (u, .24, z), bevel=.02); block('fine', 'metal', '#3a4347', (.26, .16, 1.10), (u, .08, z), bevel=.01)
+        for k in range(4): block('fine', 'wood', '#a9825a', (.075, .028, 1.22), (u - .129 + k * .086, .354, z), bevel=.006)
+        for q in (-.13, .13): tube('fine', 'glow', '#ffe3b0', [(u + q, .125, z - .55), (u + q, .125, z + .55)], .008, 5)
+for u in (-4.75, -.65):
+    for k in range(7): block('fine', 'glow', '#fff0cf', (.05, .05, 1.1), (u, .012, 8.6 + k * 1.55), bevel=.006)
+for u, z in ((-5.72, 7.55), (.32, 7.55)):
+    lathe('fine', 'stone', '#8f9694', [(0, 0), (.20, 0), (.27, .34), (.27, .38), (.235, .38), (.225, .33), (0, .33)], (u, .01, z), n=24)
+    shrub = Batch(); leaf_ball(shrub, (u, .60, z), .30, ('#3f6d35', '#558a43', '#6b9c4e'), leaves=90, flat=.95, size=.10); shrub.emit('fine', 'leaf')
 fp.emit('fine', 'panel'); fd.emit('fine', 'metal')
 export('sky-island.glb', reach=1.3, dark=.58, samples=24, apart=False, compress=True, apiece={'sky-fine.glb': ['fine']})

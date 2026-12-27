@@ -66,6 +66,13 @@ test('가구 속에 파묻혀도 밀면 빠져나온다', () => {
   }
 });
 
+test('새로 놓은 가구 사이로 층마다 오가는 길이 트여 있다', () => {
+  const end = [-3, 2.4];
+  assert.ok(reached(hike([[lift.u, 7], [lift.u, 2.6], end], seven, seven), end), '승강기에서 구름다리');
+  assert.ok(reached(hike([[lift.u, 7], [lift.u, 2.6], [-10.4, .2], [-7.4, -.2], [-7.4, 2.4]], seven, seven), [-7.4, 2.4]), '보도국 데스크 한 바퀴');
+  assert.ok(reached(hike([[plaza.u, plaza.w], [-4.275, 8.2], [-4.275, 3.6], [-4.8, .6], [-4.8, 3.6], [-7.2, 3.2]]), [-7.2, 3.2]), '안내대 옆 의자와 카페');
+});
+
 test('벽을 똑바로 밀면 옆으로 흐르지 않고 선다', () => {
   const { at } = hike([[-10, 1.5], [-10, -3]]);
   assert.ok(Math.abs(at[0] + 10) < .1 && at[1] > .1, `${at}`);
@@ -203,6 +210,7 @@ test('건물과 바위는 막고, 섬 밑의 바다는 그대로다', () => {
 });
 
 test('카메라는 유리벽과 바닥을 뚫지 않는다', () => {
+  for (const w of [2.2, 4.3]) assert.ok(wallAt(-6.36, 1, w), '로비 기둥');
   assert.ok(wallAt(-2, 1, 6.5) === false || wallAt(-5.6, 1, 6.5));
   assert.ok(wallAt(-3, .05, 2) && !wallAt(-3, 1.2, 3) && wallAt(-10, 15, 0));
 });

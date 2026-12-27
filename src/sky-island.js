@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
 import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=round';
-import { createDeskScreens, createSkySuites } from './sky-suites.js?v=round';
+import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=round';
 import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=round';
 
 const { damp, lerp } = THREE.MathUtils;
@@ -61,7 +61,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
         }
         float wave = drift(at * vec2(1.7, 1.1)) - .5;                // 판마다 조금씩 휜 유리
         seen = mirrored(normalize(bounce + vec3(.05, .09, .03) * wave + .035 * (hash(floor(cell)) - .5)));
-        outgoingLight = deep * mix(vec3(.30, .60, .59), vec3(.85, .88, .80), lamp) * (1.0 - rim) + reflectedLight.directSpecular * .5 + seen * mix(vec3(.50, .70, .67), vec3(1.0), rim) * (.30 + .6 * rim);
+        outgoingLight = deep * mix(vec3(.34, .53, .55), vec3(.90, .88, .80), lamp) * (1.0 - rim) + reflectedLight.directSpecular * .5 + seen * mix(vec3(.62, .74, .75), vec3(1.0), rim) * (.42 + .5 * rim);
         outgoingLight = mix(outgoingLight, vec3(.55, .62, .62) * (1.0 - .72 * night), line * .55);`,
       clear: `
         vec3 facing = normalize(vViewPosition), bounce = inverseTransformDirection(reflect(-facing, normal), viewMatrix);
@@ -79,8 +79,8 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
         bool suite = planAt.x > .96 && planAt.y > 9.0;
         bool open = planAt.y < 9.0 && planAt.x > -6.3 || planAt.x > -6.2 && !suite;
         float slope = pow(1.0 - clamp(abs(dot(facing, normal)), 0.0, 1.0), 4.0);
-        vec3 lampTone = suite ? vec3(1.06, .99, .90) : planAt.y > 8.0 ? vec3(1.0, 1.0, .98) : open ? vec3(1.0) : vec3(1.05, .98, .88);
-        outgoingLight = reflectedLight.directDiffuse * (suite ? 0.0 : open ? .5 : .28) + reflectedLight.directSpecular * (suite ? 0.0 : .5) + diffuseColor.rgb * lampTone * (suite ? .15 + shine * 1.9 : .10 + shine * 1.5) * (open ? mix(1.0, .34, night) : mix(1.0, .9, night));
+        vec3 lampTone = suite ? vec3(1.06, .99, .90) : planAt.y > 8.0 ? vec3(1.0, 1.0, .98) : open ? mix(vec3(1.0), vec3(1.12, .98, .80), night) : vec3(1.05, .98, .88);
+        outgoingLight = reflectedLight.directDiffuse * (suite ? 0.0 : open ? .5 : .28) + reflectedLight.directSpecular * (suite ? 0.0 : .5) + diffuseColor.rgb * lampTone * (suite ? .15 + shine * 1.9 : .10 + shine * 1.5) * (open ? mix(1.0, .74 - .30 * smoothstep(2.5, 11.0, planAt.y), night) : mix(1.0, .9, night));
         ${skin.gloss ? `outgoingLight = mix(outgoingLight, around(ray, ${skin.blur.toFixed(1)}) * mix(vec3(1.0), diffuseColor.rgb * 1.3, ${(skin.tinted ?? 0).toFixed(2)}), ${skin.gloss.toFixed(3)} + ${(skin.rim ?? .4).toFixed(2)} * slope);` : ''}` : skin?.gloss ? `
         vec3 facing = normalize(vViewPosition), bounce = inverseTransformDirection(reflect(-facing, normal), viewMatrix);
         outgoingLight += (mirrored(bounce) * mix(vec3(1.0), diffuseColor.rgb, .5) - outgoingLight * .5) * (${skin.gloss.toFixed(3)} + .35 * pow(1.0 - clamp(abs(dot(facing, normal)), 0.0, 1.0), 4.0));` : '');
@@ -106,7 +106,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
           vec3 seen = mix(horizon, zenith, smoothstep(-.02, .55, ray.y));
           vec2 p = ray.xz / max(.12, ray.y + .1) * .9 + clock * .012;
           float cloud = smoothstep(.45, .85, drift(p) * .65 + drift(p * 2.3) * .35) * smoothstep(.0, .2, ray.y);
-          seen = mix(seen, horizon * 1.18, cloud * .7);
+          seen = mix(seen, horizon * 1.22 + .10 * (1.0 - night), cloud * .85);
           return mix(seen, horizon * vec3(.42, .55, .56), smoothstep(.0, -.35, ray.y));
         }
         // 방의 벽까지 뻗은 빛줄기를 구해, 방 한가운데서 그려 둔 둘레 그림에서 읽는다(sky_light.py의 EYES와 같은 자리)
@@ -204,6 +204,22 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       ink.fillStyle = '#f3efe4'; ink.font = '500 32px "Apple SD Gothic Neo","Noto Sans KR",sans-serif'; items.forEach((item, k) => ink.fillText(item, x, 108 + k * 50));
     });
   });
+  // 로비 바닥의 로고와 층 안내판
+  const inlay = sheet(512, 512, (ink, w, h) => {
+    ink.clearRect(0, 0, w, h); ink.strokeStyle = 'rgba(70,80,84,.75)'; ink.lineWidth = 5; ink.beginPath(); ink.arc(w / 2, h / 2, 246, 0, 7); ink.stroke(); ink.lineWidth = 2; ink.beginPath(); ink.arc(w / 2, h / 2, 230, 0, 7); ink.stroke();
+    ink.globalAlpha = .92; letters(ink, 76, 180, 360, false); ink.globalAlpha = 1;
+  });
+  const guide = sheet(384, 832, (ink, w, h) => {
+    ink.fillStyle = '#14212a'; ink.fillRect(0, 0, w, h); letters(ink, 28, 30, 210, true);
+    const font = '"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    [['옥상', '헬리포트', 'SBS 취재헬기'], ['7층', '보도국', '구름다리 · 편집실 1–6'], ['1층', '로비', '카페 · 뉴스 스튜디오']].forEach(([floor, name, more], i) => {
+      const y = 190 + i * 200;
+      ink.fillStyle = i === 2 ? '#0f63ad' : '#1e2f3a'; ink.fillRect(20, y, w - 40, 176);
+      ink.fillStyle = '#ffd27a'; ink.font = `700 50px ${font}`; ink.fillText(floor, 38, y + 68);
+      ink.fillStyle = '#fff'; ink.font = `700 40px ${font}`; ink.fillText(name, 160, y + 66);
+      ink.fillStyle = '#c3d4de'; ink.font = `500 27px ${font}`; ink.fillText(more, 38, y + 134);
+    });
+  });
   signs.addEventListener('load', () => faces.forEach(paint => paint()), { once: true });
   signs.src = signature;
 
@@ -269,7 +285,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   let set = null;
   const outside = wardrobe(false);
   let fine = null, rooms = null;
-  let joints = {}, lobby = null, asked = false, ready = false;
+  let joints = {}, lobby = null, board = null, emblem = null, asked = false, ready = false;
   const inner = () => {
     if (asked) return;
     asked = true;
@@ -301,12 +317,15 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
     }).catch(error => console.warn('하늘섬 스튜디오 모형을 불러오지 못했습니다.', error));
     loadModel('sky-lobby.glb').then(scene => {
       lobby = settle(scene, wardrobe(true), false);
-      lobby.hall.add(createDeskScreens());
+      board = createNewsWall();
+      lobby.hall.add(createDeskScreens(), board.wall);
       const other = lobby.door.clone();
       root.add(other);
       lobby.doors = [lobby.door, other];
       // 승강기 문 네 짝은 승강기에 붙어 다니고, 네 짝은 사람이 있는 층의 문이다
       lobby.panels = Array.from({ length: 8 }, (_, i) => { const panel = i ? lobby.panel.clone() : lobby.panel; root.add(panel); return panel; });
+      emblem = plate(inlay, 1.9, 1.9, -2.7, .036, 2.9, 0, true); emblem.rotation.x = -Math.PI / 2; emblem.renderOrder = 1;
+      for (const [side, yaw] of [[-5.532, Math.PI / 2], [-5.628, -Math.PI / 2]]) plate(guide, .5, 1.083, side, .655, 1.8, yaw);
       plate(menu, 3.6, .9, -14.17, 1.75, 3.1, Math.PI / 2);
       plate(wallScreen, 5.3, 2.82, .66, 4.0, 2.4, -Math.PI / 2);
       faces.forEach(paint => signs.complete && paint());
@@ -367,6 +386,12 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
     root, touch, elevator, body, studio: newsroom, labelHeight: -9,
     get ready() { return ready; },
     near: at => nearSky(at.x, at.z),
+    // 지붕 아래에 있으면 1. 실내등이 사람도 비춘다.
+    roofed(person) {
+      if (!nearSky(person.x, person.z)) return 0;
+      const { u, v, w } = here(person);
+      return v > -1 && v < 11 && u > -14.4 && u < 11.4 && w > -4 && w < (u < -9.6 && u > -11.1 ? 11.3 : 6.5) ? 1 : 0;
+    },
     wallAt,
     prepare: inner,
     // 하늘섬에 있는 동안에는 그림자를 만드는 빛도 하늘섬을 비춘다. 스튜디오 안에서는 그 빛이 앞쪽 조명이 된다.
@@ -424,6 +449,8 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       if (newsroom.group.visible) newsroom.update(time, dt, reducedMotion.matches);
       rooms?.update(time, body.doors, { u: looking.x, v: looking.y, w: looking.z }, reducedMotion.matches);
       if (!lobby) return;
+      if (close) board.tick();
+      emblem.material.color.setScalar(1 - .45 * night);
       for (const name of ['hall', 'cab', 'revolve']) lobby[name].visible = close;
       lobby.cab.position.set(lift.u, body.cabin, lift.w);
       const stop = levels.reduce((best, level) => Math.abs(level.v - looking.y) < Math.abs(best - looking.y) ? level.v : best, 0);

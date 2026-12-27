@@ -68,15 +68,19 @@ def plant(x, y, z, tall, green=('#3f6d35', '#558a43', '#6b9c4e')):
 
 def shell(x, y, z, a, color, wide=.15, joint='hall'):
     """등받이까지 한 장으로 휜 의자 앉음판. a는 등이 향한 쪽."""
-    side = [(.17, .008), (.13, -.004), (.05, -.012), (-.04, -.010), (-.105, .012), (-.145, .07), (-.165, .15), (-.18, .24), (-.19, .30)]
-    v = []
-    for i, (d, h) in enumerate(side):
-        for q in np.linspace(-1, 1, 7):
-            w_, curl = wide * (1 - .10 * (i in (0, 8))) * q, .028 * q * q
-            back = -(d - (curl if i > 4 else 0)); up = h + (curl if i <= 4 else 0)
+    side = curve([(.17, .004, 0), (.13, -.006, 0), (.04, -.014, 0), (-.05, -.010, 0), (-.115, .02, 0), (-.15, .09, 0), (-.172, .18, 0), (-.186, .26, 0), (-.192, .31, 0)], 2)
+    v, rows, across = [], len(side), 11
+    for i, (d, h, _) in enumerate(side):
+        t = i / (rows - 1)
+        half = wide * min(1, .80 + 1.6 * t) * (1 if t < .55 else 1 - .42 * ((t - .55) / .45) ** 2.4)      # 앞은 조금 좁고 어깨는 둥글다
+        for q in np.linspace(-1, 1, across):
+            curl, lift = .034 * abs(q) ** 2.2, max(0, min(1, (t - .38) / .25))
+            back, up, w_ = -(d + curl * lift), h + curl * (1 - lift), half * q
             v.append((x + back * math.cos(a) - w_ * math.sin(a), y + up, z + back * math.sin(a) + w_ * math.cos(a)))
-    f = [(i * 7 + j, i * 7 + j + 1, i * 7 + j + 8, i * 7 + j + 7) for i in range(8) for j in range(6)]
+    f = [(i * across + j, i * across + j + 1, (i + 1) * across + j + 1, (i + 1) * across + j) for i in range(rows - 1) for j in range(across - 1)]
     hard(joint, 'paint', color, v, f, sharp=80)
+    rim = [v[j] for j in range(across)] + [v[i * across + across - 1] for i in range(1, rows)] + [v[(rows - 1) * across + j] for j in range(across - 2, -1, -1)] + [v[i * across] for i in range(rows - 2, -1, -1)]
+    tube(joint, 'paint', color, rim, .009, 5)
 
 
 def cup(x, y, z, tone='#f6f4ee', r_=.032):
@@ -186,7 +190,7 @@ for k in range(9):
 wall(mb, '#cfd5d4', -11.2, -9.2, Y + .72, Y + 1.32, -1.0, -.98); wall(b, '#fbfcfa', -11.17, -9.23, Y + .75, Y + 1.29, -.98, -.96)
 for k in range(14):
     x0, y0 = -11.05 + (k % 5) * .37, Y + 1.2 - (k // 5) * .15
-    wall(b, ['#2b5d8c', '#c0562f', '#3a4347'][k % 3], x0, x0 + rng.uniform(.12, .3), y0, y0 + .012, -.976, -.974)
+    wall(b, ['#2b5d8c', '#c0562f', '#3a4347'][k % 3], x0, x0 + rng.uniform(.12, .3), y0, y0 + .014, -.962, -.944)
 lathe('hall', 'paint', '#f6f6f2', [(0, .02), (.13, .02), (.145, .03), (.15, 0)], (-12.6, Y + 1.1, -1.0), axis='z', n=28)
 for a, q in ((.9, .10), (2.4, .07)): wall(m, DARK, -12.604, -12.596, Y + 1.1, Y + 1.1 + q, -.975, -.972); wall(m, DARK, -12.6, -12.6 + q * .7, Y + 1.096, Y + 1.104, -.975, -.972)
 # ---- 승강기 앞 통로: 1층과 7층은 열려 있고 나머지 층은 벽이 보인다
@@ -314,17 +318,18 @@ for i in range(9):
     lathe('hall', 'paint', ['#f3d9c2', '#e88aa0', '#6b4a2c'][i % 3], [(.032, .010), (.030, .05), (0, .056)], (-13.36, .811, z), n=12); ball('hall', 'paint', '#c0392e', (-13.36, .872, z), .009, 4, 6)
 for i, tone in enumerate(('#c98f3d', '#7a4526', '#e2d9c0', '#a83a3a', '#5a7f4b')):        # 시럽 병
     lathe('hall', 'paint', tone, [(.0, 0), (.028, .0), (.028, .11), (.012, .15), (.012, .19), (0, .19)], (-13.72, .60, 4.12 + i * .075), n=12); lathe('hall', 'metal', '#20272a', [(.014, .19), (.014, .215), (0, .22)], (-13.72, .60, 4.12 + i * .075), n=8)
-block('hall', 'metal', '#23292b', (.02, .20, .28), (-13.35, .74, 4.72), bevel=.008, rot=(0, 0, .3)); wall(m, STEEL, -13.42, -13.30, .60, .612, 4.66, 4.78)   # 계산대
+wall(mb, '#2a3134', -13.39, -13.36, .66, .87, 4.57, 4.87); wall(g, '#bfe3ff', -13.342, -13.336, .68, .85, 4.59, 4.85); wall(m, STEEL, -13.41, -13.38, .60, .68, 4.69, 4.75); wall(m, STEEL, -13.46, -13.30, .60, .612, 4.62, 4.82)   # 계산대
+for z in (1.6, 4.6): tube('hall', 'metal', DARK, [(-14.24, 3.02, z), (-14.24, 2.3, z)], .012, 7); lathe('hall', 'metal', DARK, [(.04, 3.0), (.04, 3.02)], (-14.24, 0, z), n=12)
 for z in (2, 3.1, 4.2):
     tube('hall', 'metal', DARK, [(-13.55, 3.02, z), (-13.55, 2.2, z)], .006, 5)
     lathe('hall', 'metal', DARK, [(.05, 3.0), (.05, 3.02)], (-13.55, 0, z), n=12)
     lathe('hall', 'metal', '#c98f3d', [(.018, .19), (.03, .165), (.08, .12), (.15, .03), (.165, 0), (.158, 0), (.14, .03), (.07, .11), (.01, .14)], (-13.55, 2.05, z), n=24)
     ball('hall', 'glow', '#fff0c8', (-13.55, 2.09, z), .045, 7, 10)
 for n_, (x, z) in enumerate(((-11.4, 2.0), (-11.6, 4.4), (-7.9, 4.8), (-9.4, 2.9))):
-    lathe('hall', 'wood', '#b58e64', [(0, .462), (.335, .462), (.345, .47), (.345, .482), (.335, .49), (.22, .49), (.11, .49), (.0, .49)], (x, 0, z), n=36)
-    lathe('hall', 'metal', '#3f4a4d', [(.19, .022), (.19, .032), (.05, .05), (.022, .07), (.022, .44), (.09, .462)], (x, 0, z), n=20)
-    cup(x + .13, .49, z + .06); cup(x - .12, .49, z - .10)
-    lathe('hall', 'paint', '#fbfaf6', [(0, .0), (.05, .004), (.058, .010), (0, .008)], (x + .13, .486, z + .06), n=16)
+    slab('hall', 'wood', '#b58e64', [(x + .345 * math.cos(q * math.tau / 40), z + .345 * math.sin(q * math.tau / 40)) for q in range(40)], .458, .49, 'y', bevel=.008)
+    lathe('hall', 'metal', '#3f4a4d', [(.19, .022), (.19, .032), (.05, .05), (.022, .07), (.022, .44), (.09, .462)], (x, 0, z), n=36)
+    cup(x + .13, .50, z + .06); cup(x - .12, .50, z - .10)
+    lathe('hall', 'paint', '#fbfaf6', [(0, 0), (.045, 0), (.064, .020), (.060, .024), (.040, .012), (0, .012)], (x + .13, .488, z + .06), n=20)
     lathe('hall', 'clear', '#bfe0dc', [(.02, 0), (.026, .05), (.012, .075)], (x - .02, .49, z + .15), n=10); leaf_blade(leaves2 := Batch(), '#558a43', (x - .02, .50, z + .15), (x + .02, .65, z + .17), .018, .02); leaves2.emit('hall', 'leaf')
     for a in (.4, 2.5, 4.6):
         q = (x + .54 * math.cos(a), z + .54 * math.sin(a))
@@ -334,8 +339,81 @@ for n_, (x, z) in enumerate(((-11.4, 2.0), (-11.6, 4.4), (-7.9, 4.8), (-9.4, 2.9
             t = a + math.pi / 4 + k * math.pi / 2
             tube('hall', 'wood', '#a9825a', [(q[0] + .07 * math.cos(t), .262, q[1] + .07 * math.sin(t)), (q[0] + .15 * math.cos(t), .022, q[1] + .15 * math.sin(t))], lambda u: .013 - .004 * u, 7)
         tube('hall', 'metal', '#3f4a4d', [(q[0] + .07 * math.cos(a + math.pi / 4 + k * math.pi / 2), .255, q[1] + .07 * math.sin(a + math.pi / 4 + k * math.pi / 2)) for k in range(5)], .008, 5)
+# ---- 로비와 카페의 쉼터
+def sofa(x0, x1, z0, z1, y, tone, way, cushions=('#e2b23c', '#2f6ea8')):
+    """벽을 등진 긴 소파. way는 앉은 사람이 보는 쪽(±z)."""
+    n = max(1, round((x1 - x0) / .62)); back = z0 if way > 0 else z1
+    for x in (x0 + .06, x1 - .06):
+        for z in (z0 + .06, z1 - .06): tube('hall', 'metal', DARK, [(x, y, z), (x, y + .10, z)], .014, 7)
+    block('hall', 'carpet', tone, (x1 - x0, .10, z1 - z0), ((x0 + x1) / 2, y + .14, (z0 + z1) / 2), bevel=.03)
+    for i in range(n):
+        w_ = (x1 - x0 - .2) / n; x = x0 + .1 + w_ * (i + .5)
+        block('hall', 'carpet', tone, (w_ - .012, .10, z1 - z0 - .13), (x, y + .235, (z0 + z1) / 2 + way * .05), bevel=.035, segments=3)
+        block('hall', 'carpet', tone, (w_ - .012, .26, .11), (x, y + .39, back + way * .085), bevel=.04, segments=3, rot=(way * -.14, 0, 0))
+    for x in (x0 + .05, x1 - .05): block('hall', 'carpet', tone, (.10, .26, z1 - z0), (x, y + .26, (z0 + z1) / 2), bevel=.035, segments=3)
+    for i, c_ in enumerate(cushions): block('hall', 'carpet', c_, (.19, .19, .07), ((x0 + .22, x1 - .22)[i % 2], y + .375, back + way * .19), bevel=.03, segments=3, rot=(way * -.3, 0, .25 - .5 * (i % 2)))
+def round_table(x, z, y, r_, h, tone='#e9e8e2', look='floor'):
+    slab('hall', look, tone, [(x + r_ * math.cos(q * math.tau / 32), z + r_ * math.sin(q * math.tau / 32)) for q in range(32)], y + h - .028, y + h, 'y', bevel=.007)
+    lathe('hall', 'metal', DARK, [(r_ * .55, .022), (r_ * .55, .032), (.03, .05), (.018, .07), (.018, h - .05), (.07, h - .028)], (x, y, z), n=20)
+def armchair(x, z, a, tone):
+    c_, s_ = math.cos(a), math.sin(a); at = lambda f, q: (x + f * c_ - q * s_, z + f * s_ + q * c_)              # f는 앞쪽, a는 보는 쪽
+    for f, q in ((.15, .15), (.15, -.15), (-.13, .15), (-.13, -.15)): p = at(f, q); tube('hall', 'wood', WOOD, [(p[0], .02, p[1]), (p[0], .14, p[1])], .014, 7)
+    p = at(.02, 0); block('hall', 'carpet', tone, (.38, .13, .40), (p[0], .205, p[1]), bevel=.045, segments=3, rot=(0, -a, 0))
+    pts = [(*at(-.17 + .30 * max(0, abs(q) - .55) / .45, .215 * min(1, abs(q) / .55) * (1 if q > 0 else -1)), .50 - .13 * max(0, abs(q) - .55) / .45) for q in np.linspace(-1, 1, 17)]
+    for h0 in (.23, .262, .294, .326, .358, .39, .422, .454): tube('hall', 'carpet', tone, [(px, min(top, h0), pz) for px, pz, top in pts], .045, 8)
+sofa(-10.7, -7.7, .09, .66, 0, '#5b6f78', 1)
+round_table(-9.2, 1.12, 0, .26, .26); cup(-9.12, .262, 1.16); wall(mb, '#f3efe2', -9.36, -9.18, .262, .272, 1.03, 1.15); wall(mb, '#2f6ea8', -9.34, -9.19, .274, .284, 1.04, 1.14)
+for i, x in enumerate((-10.45, -9.55, -8.65, -7.75)):                                    # 나무 벽의 액자: 하늘섬의 네 때
+    wall(mb, '#2f3638', x - .27, x + .27, 1.22, 1.98, .055, .080)
+    wall(b, ['#f0b27a', '#8fc4de', '#e07a5f', '#1f3556'][i], x - .235, x + .235, 1.255, 1.945, .080, .098)
+    sx = x + [.08, .10, -.07, .09][i]; slab('hall', 'paint', ['#fff1c9', '#fdf6d8', '#ffd98a', '#f1efe2'][i], [(sx + .075 * math.cos(q * math.tau / 28), 1.74 + .075 * math.sin(q * math.tau / 28)) for q in range(28)], .096, .116, 'z', bevel=0)
+    b.add([(x + px, 1.52 + py, .118) for px, py in ((-.17, 0), (.17, 0), (.09, -.08), (.02, -.17), (-.05, -.09))], [(0, 4, 3, 2, 1)], ['#7a4a3a', '#3f6d5a', '#4a2a3a', '#0c1626'][i])
+    for q, h in ((-.07, .17), (.05, .09)): wall(b, ['#8a5644', '#e9efec', '#5a3444', '#2f4a72'][i], x + q - .035, x + q + .035, 1.52, 1.52 + h, .108, .122)
+    tube('hall', 'metal', DARK, [(x, 2.06, .05), (x, 2.12, .10), (x, 2.12, .17)], .008, 6); wall(g, '#fff0cf', x - .12, x + .12, 2.09, 2.105, .15, .18)
+# 로비 왼쪽 안의 안락의자 둘과 탁자, 층 안내판
+for z, a in ((-1.0, .35), (-.05, -.35)): armchair(-5.75, z, a, '#c0562f')
+round_table(-5.2, -.52, 0, .2, .3); wall(mb, '#ffffff', -5.29, -5.13, .302, .312, -.60, -.48)
+slab('hall', 'metal', '#2a3134', [(-5.62, 1.52), (-5.62, 2.08), (-5.54, 2.08), (-5.54, 1.52)], .0, 1.22, 'y', bevel=.008); wall(m, STEEL, -5.70, -5.46, .02, .036, 1.46, 2.14)
+# 안내대 위에 매단 유리 구슬 조형물: 별자리처럼 높낮이가 다르다
+for i in range(17):
+    a = i * 2.4; q = .16 + .075 * i ** .82 * 1.35
+    x, z = -2.7 + q * math.cos(a) * 1.45, .25 + q * math.sin(a) * .62; y = 2.75 + (i * 7 % 17) * .23
+    top = 15.8 - (x + 6.3) / 4.5 - .12
+    r_ = .10 + .045 * (i % 3)
+    tube('hall', 'metal', '#c9d0cd', [(x, y + r_, z), (x, top, z)], .004, 4)
+    lathe('hall', 'metal', '#d8b46a', [(.022, r_ - .012), (.022, r_ + .03), (0, r_ + .034)], (x, y, z), n=10)
+    ball('hall', 'clear', '#cfe6e2', (x, y, z), r_, 9, 14); ball('hall', 'glow', '#fff0cf', (x, y, z), r_ * .48, 7, 10)
+
+# ---- 7층 한가운데의 보도국 데스크: 타원 탁자, 여섯 자리, 매단 등과 영상 벽 틀
+NX, NZ = -8.95, 1.05
+oval = lambda rx, rz, n=48: [(NX + rx * math.cos(q * math.tau / n), NZ + rz * math.sin(q * math.tau / n)) for q in range(n)]
+slab('hall', 'floor', '#eceae3', oval(1.05, .62), Y + .335, Y + .37, 'y', bevel=.010)
+slab('hall', 'wood', WOOD, oval(.74, .36), Y + .03, Y + .33, 'y', bevel=.012); slab('hall', 'metal', DARK, oval(.70, .32), Y + .0, Y + .04, 'y', bevel=.004)
+ring = [(px, Y + .315, pz) for px, pz in oval(1.0, .57)]; tube('hall', 'glow', '#fff0cf', ring + ring[:1], .010, 5)
+for k in range(6):
+    t = (k + .5) * math.tau / 6; px, pz = NX + .60 * math.cos(t), NZ + .30 * math.sin(t); way = math.atan2(math.sin(t) * 1.2, math.cos(t))
+    turn = (0, -way, 0)
+    block('hall', 'metal', '#23292b', (.020, .19, .32), (px, Y + .53, pz), bevel=.006, rot=turn); tube('hall', 'metal', STEEL, [(px - .03 * math.cos(way), Y + .37, pz - .03 * math.sin(way)), (px - .03 * math.cos(way), Y + .50, pz - .03 * math.sin(way))], .014, 7)
+    c_, s_ = math.cos(way), math.sin(way); f = .030
+    g.add([(px + f * c_ - q * s_, Y + .53 + h, pz + f * s_ + q * c_) for q, h in ((-.145, -.08), (.145, -.08), (.145, .08), (-.145, .08))], [(0, 1, 2, 3), (3, 2, 1, 0)], ['#9fd0f2', '#e9f0f2', '#f2c98f'][k % 3])
+    kx, kz = NX + .86 * math.cos(t), NZ + .47 * math.sin(t)
+    block('hall', 'paint', '#2f3638', (.09, .014, .26), (kx, Y + .380, kz), bevel=.004, rot=turn)
+    task_chair(NX + 1.36 * math.cos(t), NZ + .98 * math.sin(t), way, ['#2b5d8c', '#c0562f', '#3b4a50'][k % 3])
+cup(NX + .05, Y + .372, NZ - .02, '#d9603f'); cup(NX - .2, Y + .372, NZ + .06)
+hoop = [(px, Y + 1.19, pz) for px, pz in oval(.80, .44)]                                 # 매단 타원 등
+tube('hall', 'metal', '#dfe3e0', hoop + hoop[:1], .030, 8); low = [(px, Y + 1.155, pz) for px, _, pz in hoop]; tube('hall', 'glow', '#fff6e0', low + low[:1], .014, 5)
+for q in range(4): t = q * math.tau / 4 + .6; tube('hall', 'metal', STEEL, [(NX + .8 * math.cos(t), Y + 1.2, NZ + .44 * math.sin(t)), (NX + .8 * math.cos(t), Y + 1.46, NZ + .44 * math.sin(t))], .006, 5)
+wall(mb, '#1f2528', -8.92, -6.62, Y + .66, Y + 1.36, -1.0, -.955)                        # 영상 벽(그림은 src/sky-suites.js)
+for x in (-8.35, -7.77, -7.19): wall(m, '#3a4347', x - .004, x + .004, Y + .67, Y + 1.35, -.956, -.944)
+# 복사기와 정수기, 분리수거함
+block('hall', 'paint', '#e6e8e5', (.42, .40, .40), (-9.15, Y + .22, 6.2), bevel=.02); block('hall', 'paint', '#3a4347', (.44, .09, .42), (-9.15, Y + .47, 6.2), bevel=.02); block('hall', 'paint', '#e6e8e5', (.40, .05, .36), (-9.15, Y + .54, 6.22), bevel=.015)
+for q in (.10, .22): wall(mb, '#c9cdca', -9.33, -8.97, Y + q, Y + q + .10, 5.985, 6.0)
+wall(g, '#9fd0f2', -9.05, -8.96, Y + .485, Y + .515, 5.972, 5.982); wall(mb, '#ffffff', -9.28, -9.06, Y + .56, Y + .572, 6.1, 6.3)
+block('hall', 'paint', '#f1f2ef', (.22, .62, .22), (-8.5, Y + .33, 6.28), bevel=.02); lathe('hall', 'clear', '#8fc4e8', [(.03, .64), (.085, .69), (.085, .90), (.07, .93), (0, .93)], (-8.5, Y, 6.28), n=18)
+for q, c_ in ((-.04, '#2f6ea8'), (.04, '#d9603f')): wall(mb, c_, -8.5 + q - .012, -8.5 + q + .012, Y + .47, Y + .50, 6.14, 6.165)
+for i, c_ in enumerate(('#5a7f6b', '#2f6ea8', '#8a8f8c')): lathe('hall', 'paint', c_, [(0, 0), (.075, 0), (.085, .30), (.078, .30), (.07, .05), (0, .05)], (-8.12 + i * .2, Y + .01, 6.3), n=18)
 leaves = Batch()
-for x, y, z, tall in ((-6.75, 0, .35, 1.0), (-14.0, 0, 5.75, .9), (-6.75, Y, 6.1, .9), (-14.0, Y, 6.1, 1.0), (-7.0, Y, -.45, .8)): plant(x, y, z, tall)
+for x, y, z, tall in ((-6.75, 0, .35, 1.0), (-14.0, 0, 5.75, .9), (-6.65, Y, 6.2, .9), (-14.0, Y, 6.1, 1.0)): plant(x, y, z, tall)
 leaves.emit('hall', 'leaf')
 # 전광판 틀(그림은 src/sky-island.js가 띄운다)과 스튜디오 문
 wall(b, '#20272a', .68, .8, 2.55, 5.45, -.3, 5.1)

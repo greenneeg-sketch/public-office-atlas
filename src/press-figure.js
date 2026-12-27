@@ -9,15 +9,18 @@ const roughness = { skin: .58, hair: .5, eye: .1, gloss: .32 };
 const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86 });
 /** 촬영 카메라 위의 조명. 밤에 렌즈 앞에 선 사람만 밝힌다. 지도 전체의 조명 수가 늘지 않아 다른 재질은 그대로다. */
 export const cameraLamp = { value: 0 };
+/** 건물 안의 실내등. 하늘섬 안을 걷는 동안에만 켠다. */
+export const roomLamp = { value: 0 };
 cloth.onBeforeCompile = shader => {
   shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float sheen;\nvarying float vSheen;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSheen = sheen;');
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSheen;')
     .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSheen;');
-  shader.uniforms.cameraLamp = cameraLamp;
+  shader.uniforms.cameraLamp = cameraLamp; shader.uniforms.roomLamp = roomLamp;
   shader.fragmentShader = shader.fragmentShader
-    .replace('#include <common>', '#include <common>\nuniform float cameraLamp;')
+    .replace('#include <common>', '#include <common>\nuniform float cameraLamp, roomLamp;')
     .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+      reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(1., .96, .89) * roomLamp * (.62 + .38 * inverseTransformDirection(normal, viewMatrix).y);
       reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1., .93, .82) * cameraLamp
         * saturate(dot(normal, normalize(vViewPosition))) / (1. + .22 * dot(vViewPosition, vViewPosition));`);
 };
