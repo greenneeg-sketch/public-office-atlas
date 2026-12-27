@@ -49,6 +49,7 @@
   #sound-box button:focus-visible { outline: 3px solid #ffd877; outline-offset: 2px; }
   #sound-box svg { width: 20px; height: 20px; fill: currentColor; }
   #sound-box :is(.sound-waves, .sound-cross) { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  @media (max-width: 640px) { #sound-box { right: 8px; gap: 4px; } #sound-box #sound-music { padding: 0 10px; } #sound-toggle[aria-pressed="true"] { padding: 0 10px; } #sound-toggle[aria-pressed="true"] span { display: none; } }   /* '음악' 단추와 함께 놓여도 날씨를 가리지 않게 */
   #sound-toggle[aria-pressed="true"] .sound-cross, #sound-toggle[aria-pressed="false"] .sound-waves { display: none; }
   body.panel-open #sound-box { visibility: hidden; }
   #building-buttons, #search { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }

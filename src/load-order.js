@@ -29,3 +29,14 @@ export function createQueue(limit) {
     if (!planned) { planned = true; setTimeout(next, 0); }
   });
 }
+
+// 휴대폰에서는 받다가 한 번쯤 끊긴다. 세 번까지 다시 받는다. work에는 몇 번째 다시 받기인지(처음은 0) 알려 준다.
+const pauses = [600, 2000, 5000];
+export async function persist(work, wait = ms => new Promise(resolve => setTimeout(resolve, ms))) {
+  for (let again = 0; ; again++) {
+    try { return await work(again); } catch (error) {
+      if (again >= pauses.length) throw error;
+      await wait(pauses[again]);
+    }
+  }
+}
