@@ -1,3 +1,4 @@
+import { createSkyClouds } from './sky-clouds.js?v=air';
 import * as THREE from 'three';
 import { connectSeoulWeather, onStage, sunlightAt } from './seoul-weather.js?v=moon-tilt';
 
@@ -189,7 +190,7 @@ function starLayer(scene, count, seed, size) {
 // 해와 달을 보는 사람에게서 이만큼 떨어뜨린다. 바다 끝(460)에 가까워 뜨고 질 때 수평선에 가려진다.
 const FAR = 440;
 
-export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, cloudMaterial, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer, camera, clouds = [] }) {
+export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer, camera }) {
   const seoulWeather = connectSeoulWeather();
   const rain = precipitation(scene, 720, false);
   const snow = precipitation(scene, 900, true);
@@ -207,6 +208,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   ]), 104, THREE.AdditiveBlending);
   const { sprite: sunDisc, glare: sunGlare } = brightSun();
   for (const sprite of [moonHalo, moonDisc, sunHalo, sunDisc]) scene.add(sprite);
+  const skyClouds = createSkyClouds(scene, sky);
   const starsA = starLayer(scene, 650, 1123, 1.7);
   const starsB = starLayer(scene, 420, 9877, 2.6);
   const color = value => new THREE.Color(value);
@@ -229,9 +231,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const moonDirection = new THREE.Vector3(-.42, .155, -.87).normalize();   // 위 도구 막대에 가리지 않는 높이
   const moonStage = new THREE.Vector3(), moonPlace = new THREE.Vector3(), viewer = new THREE.Vector3(), frame = { half: .5, top: .115 };
   const moonLightDirection = new THREE.Vector3(-.42, .52, -.74).normalize();
-  const cloudDay = color(0xffffff), cloudNight = color(0x7284a6);
   const offBulb = color(0xa7b4ad), onBulb = color(0xffe7b1);
-  const overcast = color(0xd9e0e5);
   const cloudyColor = new THREE.Color();
   const blendSky = (output, choices, night, haze) => {
     cloudyColor.lerpColors(choices[2], choices[3], night);
@@ -289,7 +289,6 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     scene.fog.color.copy(sky.material.uniforms.bottom.value);
     scene.fog.density = fog * .017;
     if (ocean.fog) ocean.fog.value = scene.fog.density;
-    sky.material.uniforms.cloudCover.value = cover * (1 - dim);
     blendSky(ocean.seaColor, palette.sea, night, haze);
     ocean.seaColor.lerp(deepSea, dim * .6);
     ocean.glint.lerpColors(glintDay, glintNight, night).lerp(glintDusk, twilight * .55);
@@ -385,22 +384,13 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     moonward.value.copy(onShow ? moonStage : moonPlace).normalize();
     moonGlow.value.copy(moonShine).multiplyScalar(moonHalo.material.opacity * (1 - fog));
     rough.value = blend(rough.value, .28 + Math.min(target.wind.speed, 50) / 50 * .72, rate * .2);
+    skyClouds.update(delta, { cover: cover * (1 - dim) * (1 - nightfall * .8), haze, night, twilight, drift: drift * .0022, flash, sun: visualSun, moon: onShow ? moonStage : moonPlace, moonUp: onShow ? 1 : moonUp });
     const sunHeight = solar || k ? THREE.MathUtils.clamp(Math.max(visualSun.y, 0) * 2.4, .18, 1) : 1;
     sun.intensity = blend(2.15 * sunHeight, .95, night) * (1 - .56 * haze);
     ambient.color.lerpColors(skyDay, skyDusk, twilight * .6).lerp(skyNight, night);
     ambient.groundColor.lerpColors(groundDay, groundNight, night);
     ambient.intensity = blend(.78, .7, night) + .1 * twilight + .08 * haze + flash * .9;
     if (renderer) renderer.toneMappingExposure = blend(1.08, 1.13, night) + .05 * twilight;
-    cloudMaterial.color.lerpColors(cloudDay, cloudNight, night).lerp(overcast, haze * .23);
-    // 구름양이 늘수록 구름이 하나씩 피어나고, 바람을 따라 흐르다 가장자리에서 옅어진다.
-    cloudMaterial.opacity = THREE.MathUtils.smoothstep(cover, 0, .5) * .9;
-    clouds.forEach((cloud, i) => {
-      const { x, size } = cloud.userData, at = wrap(x + drift + 28, 56) - 28;
-      const grown = THREE.MathUtils.smoothstep(cover, i / clouds.length * .85, i / clouds.length * .85 + .15) * THREE.MathUtils.smoothstep(28 - Math.abs(at), 0, 6);
-      cloud.visible = grown > .02;
-      cloud.position.x = at;
-      cloud.scale.setScalar(size * Math.max(grown, .02));
-    });
     const power = THREE.MathUtils.smoothstep(night, .22, .78);
     lampMaterial.color.lerpColors(offBulb, onBulb, power);
     lampMaterial.emissiveIntensity = power * 1.9;
@@ -414,5 +404,6 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     hideSky() {
       for (const { material } of [moonHalo, moonDisc, sunHalo, sunDisc]) material.opacity = 0;
       starsA.opacity = starsB.opacity = 0;
+      skyClouds.hide();
     }, moon: moonDisc, moonStage, sky: { get reading() { return reading; }, get strikes() { return strikes; }, get night() { return night; }, get rain() { return rainOpacity; }, get snow() { return snowOpacity; } } });
 }
