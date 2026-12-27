@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { seven, suites } from './sky-plan.js?v=fine';
+import { seven, suites } from './sky-plan.js?v=round';
 
 const font = '"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 const paint = (w, h, draw) => {

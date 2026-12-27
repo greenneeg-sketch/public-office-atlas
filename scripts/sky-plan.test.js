@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addSky, bumps, drum, floorAt, landingAt, levels, lift, liftGate, liftWays, nearSky, onAir, plaza, parking, pond, redRing, seven, shut, skyAt, studio, suites, swingDoors, toPlan, toStage, turnDrum, usher, wallAt } from '../src/sky-plan.js';
-import { createWalker, walk } from '../src/street-motion.js';
+import { addSky, bumps, cafeTables, drum, floorAt, landingAt, levels, lift, liftGate, liftWays, nearSky, onAir, plaza, parking, pond, redRing, seven, shut, skyAt, studio, suites, swingDoors, toPlan, toStage, turnDrum, usher, wallAt } from '../src/sky-plan.js';
+import { createWalker, personHits, walk } from '../src/street-motion.js';
 import { createVan, driveVan } from '../src/van-motion.js';
 
 const make = () => {
@@ -41,7 +41,34 @@ test('광장에서 옆문으로 로비에 들어가 승강기까지 걸어간다
 
 test('로비에서 카페로 드나들고, 유리벽은 막힌다', () => {
   assert.ok(reached(hike([[-3, 3.2], [-7.4, 3.2], [-7.4, 1.4]]), [-7.4, 1.4]));
-  assert.ok(!reached(hike([[-5.6, 5], [-5.6, 9]]), [-5.6, 9]));
+  for (let u = -6.2; u < -4.8; u += .1) assert.ok(shut(u, 0, 6.5), `앞 유리 ${u}`);        // 유리를 밀면 옆의 열린 문으로는 비켜 나갈 수 있다
+  assert.ok(!reached(hike([[-2.7, 0], [-2.7, -4]]), [-2.7, -4]));
+});
+
+test('카페 탁자는 어느 쪽에서 밀어도 비켜 돌아간다', () => {
+  for (const [u, w] of cafeTables) for (let k = 0; k < 16; k++) {
+    const a = k * Math.PI / 8, from = [u + Math.sin(a) * .7, w + Math.cos(a) * .7], { ground, body } = make(), [x, z] = toStage(...from), person = createWalker(x, z);
+    person.y = body.y = skyAt.y;
+    if (personHits(ground, x, z)) continue;
+    const [tx, tz] = toStage(u - Math.sin(a) * .7, w - Math.cos(a) * .7), far = Math.hypot(tx - x, tz - z);
+    if (personHits(ground, tx, tz)) continue;
+    for (let i = 0; i < 150; i++) walk(person, ground, { x: (tx - x) / far, z: (tz - z) / far }, 1 / 60);
+    assert.ok(Math.hypot(person.x - x, person.z - z) > .75, `탁자 ${u},${w} 방향 ${k}`);
+  }
+});
+
+test('가구 속에 파묻혀도 밀면 빠져나온다', () => {
+  for (const [u, w] of [...cafeTables, [-13.5, 3]]) for (let k = 0; k < 4; k++) {
+    const { ground, body } = make(), [x, z] = toStage(u, w), person = createWalker(x, z), a = k * Math.PI / 2;
+    person.y = body.y = skyAt.y;
+    for (let i = 0; i < 90; i++) walk(person, ground, { x: Math.sin(a), z: Math.cos(a) }, 1 / 60);
+    assert.equal(personHits(ground, person.x, person.z), 0, `${u},${w} ${k}`);
+  }
+});
+
+test('벽을 똑바로 밀면 옆으로 흐르지 않고 선다', () => {
+  const { at } = hike([[-10, 1.5], [-10, -3]]);
+  assert.ok(Math.abs(at[0] + 10) < .1 && at[1] > .1, `${at}`);
 });
 
 test('회전문으로 똑바로 걸어도 가운데 기둥에 걸리지 않고 드나든다', () => {

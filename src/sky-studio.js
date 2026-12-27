@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { screenWall, studio } from './sky-plan.js?v=fine';
+import { screenWall, studio } from './sky-plan.js?v=round';
 
 // 하늘섬 사옥 1층의 뉴스 스튜디오. 모형은 scripts/blender/sky_studio.py, 벽 계산은 sky-plan.js.
 // 휘어진 LED 벽의 그림은 여기서 직접 그린다. 바닥과 테이블은 거울 카메라 없이 LED 벽을 계산으로 비춘다.

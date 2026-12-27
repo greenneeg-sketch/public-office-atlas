@@ -25,6 +25,38 @@ const tooSteep = (ground, x, z, dx, dz, reach, rise) => {
 
 export const createWalker = (x, z, yaw = 0) => ({ x, z, y: 0, yaw, vx: 0, vz: 0, lift: 0, rising: 0, step: 0, speed: 0 });
 
+// 막히면 벽을 따라 미끄러진다. 건물이 비스듬히 서 있어도 되도록 가려던 방향에서 조금씩 틀어 본다.
+// 정면이 탁자나 기둥처럼 작은 것이면 옆으로 돌아간다. 넓은 벽 앞에서는 선다.
+const bends = [.3, .6, .9, 1.2];
+const turned = (dx, dz, angle, scale = Math.cos(angle)) => {
+  const cos = Math.cos(angle) * scale, sin = Math.sin(angle) * scale;
+  return [dx * cos + dz * sin, dz * cos - dx * sin];
+};
+const passing = (person, dx, dz, open) => [1.2, 1.57, 1.9].map(bend => turned(dx, dz, bend * person.side, .7)).find(way => open(...way));
+function sidestep(person, ground, dx, dz, length, open) {
+  const first = person.side || 1, turn = (angle, scale) => turned(dx, dz, angle, scale);
+  for (const bend of bends) for (const side of [first, -first]) {
+    const way = turn(bend * side);
+    if (open(...way)) { person.side = side; return way; }
+  }
+  const fx = dx / length, fz = dz / length;
+  for (const side of [first, -first]) for (const bend of [1.57, 1.9]) {
+    const way = turn(bend * side, .7);
+    if (open(...way) && personHits(ground, person.x + (fx * .4 + fz * side * .66), person.z + (fz * .4 - fx * side * .66)) === 0) { person.side = side; person.rounding = .3; return way; }
+  }
+  return null;
+}
+// 어쩌다 가구 속에 서게 되면 가장 가까운 빈자리로 나온다.
+function climbOut(person, ground, distance) {
+  for (let far = .1; far <= 1; far += .1) for (let k = 0; k < 16; k++) {
+    const x = Math.sin(k * Math.PI / 8), z = Math.cos(k * Math.PI / 8);
+    if (personHits(ground, person.x + x * far, person.z + z * far) || Math.abs(ground.heightAt(person.x + x * far, person.z + z * far) - person.y) > .3) continue;
+    const step = Math.min(distance, far);
+    person.x += x * step; person.z += z * step;
+    return;
+  }
+}
+
 export function walk(person, ground, { x, z, run = false, jump = false }, dt) {
   const pace = run ? 3.5 : 1.65;
   person.vx = damp(person.vx, x * pace, 11, dt);
@@ -32,16 +64,17 @@ export function walk(person, ground, { x, z, run = false, jump = false }, dt) {
   const now = personHits(ground, person.x, person.z);
   const fromX = person.x, fromZ = person.z;
   const steps = Math.max(1, Math.ceil(Math.hypot(person.vx, person.vz) * dt / .06));
+  person.rounding = Math.max(0, (person.rounding ?? 0) - dt);
+  const open = (dx, dz) => clears(personHits(ground, person.x + dx, person.z + dz), now) && !tooSteep(ground, person.x, person.z, dx, dz, .2, .27);
   for (let i = 0; i < steps; i++) {
-    const dx = person.vx * dt / steps, dz = person.vz * dt / steps;
-    // 벽에 비스듬히 부딪히면 벽을 따라 미끄러진다.
-    for (const [mx, mz] of [[dx, dz], [dx, 0], [0, dz]]) {
-      if (!mx && !mz) continue;
-      if (!clears(personHits(ground, person.x + mx, person.z + mz), now) || tooSteep(ground, person.x, person.z, mx, mz, .2, .27)) continue;
-      person.x += mx; person.z += mz;
-      break;
-    }
+    const dx = person.vx * dt / steps, dz = person.vz * dt / steps, length = Math.hypot(dx, dz);
+    if (length < 1e-7) break;
+    // 돌아가기로 한 동안에는 그쪽으로 마저 비켜선다. 바로 앞으로 되돌아오면 제자리에서 떤다.
+    const way = person.rounding > 0 ? passing(person, dx, dz, open) ?? sidestep(person, ground, dx, dz, length, open) : open(dx, dz) ? [dx, dz] : sidestep(person, ground, dx, dz, length, open);
+    if (!way) break;
+    person.x += way[0]; person.z += way[1];
   }
+  if (now && Math.hypot(x, z) > .05 && Math.hypot(person.x - fromX, person.z - fromZ) < .1 * dt) climbOut(person, ground, pace * dt);
   const moved = Math.hypot(person.x - fromX, person.z - fromZ);
   person.speed = dt > 0 ? moved / dt : 0;
   person.step += moved;

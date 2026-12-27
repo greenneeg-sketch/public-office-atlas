@@ -1,4 +1,4 @@
-import { personHits } from './street-motion.js';
+import { personHits } from './street-motion.js?v=round';
 
 // 취재헬기가 뜨고, 기울여 날고, 내려앉는 계산. 화면과 떼어 두어 따로 시험한다.
 // world는 취재차량과 같은 { surface(x, z, y), hits(x, z, low, high), ceiling(x, z) }이다. y는 스키드 바닥의 높이다.

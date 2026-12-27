@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mapDirection, stickVector } from '../src/joystick.js';
+import { createJoystick, mapDirection, stickVector } from '../src/joystick.js';
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≠ ${expected}`);
 
@@ -33,4 +33,16 @@ test('pushing up always moves away from the camera', () => {
 test('keyboard and stick together never exceed full speed', () => {
   const { x, z } = mapDirection(1.8, -1.6, .4);
   near(Math.hypot(x, z), 1);
+});
+
+test('손을 뗀 신호를 놓쳐도 다시 짚으면 스틱이 풀린다', () => {
+  const on = {}, base = { querySelector: () => ({ style: {}, offsetWidth: 40 }), classList: { add() {}, remove() {} }, hasPointerCapture: () => false, setPointerCapture() {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 120, height: 120 }), addEventListener: (type, run) => { on[type] = run; } };
+  const stick = createJoystick(base), touch = (pointerId, clientX, clientY) => ({ pointerId, clientX, clientY, button: 0, preventDefault() {} });
+  on.pointerdown(touch(1, 110, 60));
+  assert.equal(stick.x, 1);
+  on.pointerdown(touch(2, 10, 60));
+  assert.equal(stick.x, -1);
+  on.pointerup(touch(2, 10, 60));
+  assert.equal(stick.x, 0);
 });

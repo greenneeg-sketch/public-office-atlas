@@ -38,8 +38,9 @@ export function createJoystick(base) {
     knob.style.transform = `translate(${dx * shown}px, ${dy * shown}px)`;
   }
   base.addEventListener('pointerdown', event => {
-    if (pointerId !== null || event.button !== 0) return;
+    if (event.button !== 0) return;
     event.preventDefault();
+    if (pointerId !== null) reset();          // 손을 뗀 신호를 놓쳤어도 새로 짚으면 다시 잡는다
     pointerId = event.pointerId;
     base.setPointerCapture(pointerId);
     base.classList.add('held');
