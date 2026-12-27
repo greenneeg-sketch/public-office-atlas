@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=new-year';
 import { crewPose } from './crew-pose.js?v=grip';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=portal';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=wing';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -547,7 +547,7 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
   vanTouch.scale.set(.95, 1.0, 1.7);
   updateVan.model.add(vanTouch);
   return Object.assign(updatePressRotation, {
-    people, van: updateVan, vanTouch,
+    people, squads: teams.map(team => team.members), van: updateVan, vanTouch,
     light(amount) { cameraLamp.value = amount; },
     indoor(amount) { roomLamp.value = amount; },
     release() {

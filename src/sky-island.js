@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=portal';
-import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=portal';
-import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=portal';
+import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=wing';
+import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=wing';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=wing';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;

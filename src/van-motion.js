@@ -1,4 +1,4 @@
-import { createCar, drive } from './street-motion.js?v=portal';
+import { createCar, drive } from './street-motion.js?v=wing';
 import { keepClear } from './deep-sea.js?v=deep';
 
 // 취재차량이 땅을 달리고, 물에 뜨고, 하늘을 날고, 바닷속으로 잠수하는 계산. 화면과 떼어 두어 따로 시험한다.

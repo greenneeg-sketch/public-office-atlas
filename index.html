@@ -412,7 +412,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"1a260886","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"d93b640c","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"a70675f7","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"cf6e63a2","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"dd0c4484","press-van.glb":"2d3ea327","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"d7fe1b3d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-fine.glb":"047bc3ce","sky-heli.glb":"be5ee372","sky-island.glb":"640f50b1","sky-lobby.glb":"6e99f841","sky-studio.glb":"c6b7169a","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"1a260886","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"d93b640c","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"a70675f7","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"cf6e63a2","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"dd0c4484","press-van.glb":"2d3ea327","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"d7fe1b3d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-fine.glb":"047bc3ce","sky-heli.glb":"be5ee372","sky-island.glb":"640f50b1","sky-lobby.glb":"6e99f841","sky-studio.glb":"c6b7169a","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -534,29 +534,30 @@ import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { createSkyNow } from './src/sky-now.js';
-import { createMapSound } from './src/map-sound.js?v=portal';
+import { createMapSound } from './src/map-sound.js?v=wing';
 import { createNewYear } from './src/new-year.js?v=hanja';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
-import { createJoystick, mapDirection } from './src/joystick.js?v=portal';
+import { createJoystick, mapDirection } from './src/joystick.js?v=wing';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
-import { createPressRotation } from './src/press-crew.js?v=portal';
+import { createPressDrones } from './src/press-drones.js?v=wing';
+import { createPressRotation } from './src/press-crew.js?v=wing';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=portal';
+import { createStreetPlay } from './src/street-play.js?v=wing';
 import { createVanWorld } from './src/van-world.js?v=survey';
-import { createSkyIsland } from './src/sky-island.js?v=portal';
-import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=portal';
-import { createMagicPortal } from './src/magic-portal.js?v=portal';
-import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=portal';
-import { createSkyHeli } from './src/sky-heli.js?v=portal';
-import { heliSpeed } from './src/heli-motion.js?v=portal';
+import { createSkyIsland } from './src/sky-island.js?v=wing';
+import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=wing';
+import { createMagicPortal } from './src/magic-portal.js?v=wing';
+import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=wing';
+import { createSkyHeli } from './src/sky-heli.js?v=wing';
+import { heliSpeed } from './src/heli-motion.js?v=wing';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=deep';
 import { createVanSub } from './src/van-sub.js?v=deep';
 import { createUndersea } from './src/undersea.js?v=deep';
 import { createDeep } from './src/deep-sea.js?v=deep';
-import { vanSpeed } from './src/van-motion.js?v=portal';
+import { vanSpeed } from './src/van-motion.js?v=wing';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -4799,7 +4800,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal)/;
+const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -4852,6 +4853,9 @@ const vanWorld = createVanWorld({
   }, withWholeBuildings)
 });
 addSky(streetGround, vanWorld, skyIsland.body);
+const pressDrones = createPressDrones(islandStage, updatePressCrew);
+// 드론이 뜰 수 있는 빈자리인가: 하늘섬에서는 벽을, 본섬에서는 건물과 나무의 높이를 본다
+const droneRoom = (x, y, z) => skyIsland.near({ x, z }) && y > skyAt.y - 3 ? (([u, w]) => !skyIsland.wallAt(u, y - skyAt.y, w))(toPlan(x, z)) : streetGround.topAt(x, z) < y - .1;
 const vanWreck = createVanWreck(islandStage, islandStage), vanJet = createVanJet(updatePressCrew.van.model, islandStage);
 const undersea = createUndersea({ scene, stage: islandStage, voyage: islandVoyage, sky, ocean, ambient, sun, environment: { get sky() { return updateMapEnvironment.sky; }, hideSky: () => updateMapEnvironment.hideSky() },
   turtle: islandTurtle, deep, renderer, keep: part => part === updatePressCrew.van.model || part === islandTurtle.shell || /^(cruise-|van-|island-shore)/.test(part.name) });
@@ -5494,6 +5498,9 @@ const clock = new THREE.Clock();
   updatePressCrew(t, !panelOpen && !document.hidden, reducedMotion.matches);
   if (onStreet) updateStreet(t, panelOpen);
   if (onBoat) { fightAtSea(t); followBoat(t); }
+  { const walker = characterView?.kind === 'street' ? streetPlay.body : null;
+    pressDrones.update(t, { running: !panelOpen && !document.hidden, steady: reducedMotion.matches, clear: droneRoom,
+      guest: walker && { member: streetPlay.member, x: walker.x, y: walker.y, z: walker.z, yaw: walker.yaw, shown: streetPlay.member.person.visible && !streetPlay.driving && !streetPlay.busy && !filmMode.on } }); }
   const cameraPullback = islandTurtle.operating ? (camera.aspect < .75 ? .53 : .44)
     : (camera.aspect < .75 ? .45 : .40);
   const turtleZoom = 1 - islandTurtle.framing * cameraPullback;
