@@ -156,14 +156,14 @@ function skySprite(texture, scale, blending = THREE.NormalBlending) {
 
 // Two star layers on a far dome so they can twinkle against each other.
 // One draw call each; sizes are in pixels (no attenuation) for phones.
-function starLayer(scene, count, seed, size) {
+function starLayer(scene, count, seed, size, dot) {
   const random = seededRandom(seed);
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
   const tint = new THREE.Color();
   let placed = 0;
   while (placed < count) {
-    const y = random() * 1.04 - .04;              // keep stars above the sea
+    const y = Math.abs(random() * 1.04 - .04);     // 수평선 위에만 둔다
     const angle = random() * Math.PI * 2;
     const ring = Math.sqrt(Math.max(0, 1 - y * y));
     positions.set([Math.cos(angle) * ring * 190, y * 190, Math.sin(angle) * ring * 190], placed * 3);
@@ -177,14 +177,14 @@ function starLayer(scene, count, seed, size) {
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   const material = new THREE.PointsMaterial({
-    size, sizeAttenuation: false, vertexColors: true, transparent: true,
+    size: size * 1.35, map: dot, sizeAttenuation: false, vertexColors: true, transparent: true,
     opacity: 0, depthWrite: false, toneMapped: false, fog: false
   });
   const points = new THREE.Points(geometry, material);
   points.renderOrder = -95;
   points.frustumCulled = false;
   scene.add(points);
-  return material;
+  return points;
 }
 
 // 해와 달을 보는 사람에게서 이만큼 떨어뜨린다. 바다 끝(460)에 가까워 뜨고 질 때 수평선에 가려진다.
@@ -209,8 +209,9 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const { sprite: sunDisc, glare: sunGlare } = brightSun();
   for (const sprite of [moonHalo, moonDisc, sunHalo, sunDisc]) scene.add(sprite);
   const skyClouds = createSkyClouds(scene, sky);
-  const starsA = starLayer(scene, 650, 1123, 1.7);
-  const starsB = starLayer(scene, 420, 9877, 2.6);
+  const dot = radialTexture(32, [[0, 'rgba(255,255,255,1)'], [.45, 'rgba(255,255,255,.95)'], [1, 'rgba(255,255,255,0)']]);
+  const starLayers = [starLayer(scene, 650, 1123, 1.7, dot), starLayer(scene, 420, 9877, 2.6, dot)];
+  const [starsA, starsB] = starLayers.map(points => points.material);
   const color = value => new THREE.Color(value);
   const palette = {
     top: [color(0x69b0dc), color(0x1d3862), color(0x829faf), color(0x192c49)],
@@ -334,6 +335,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     // the night is never murky.
     const starlight = THREE.MathUtils.smoothstep(night, .35, .92)
       * (1 - cover * .85) * (1 - haze * .75);
+    for (const points of starLayers) points.position.copy(camera.position);   // 멀리 날아가도 별 사이로 들어가지 않는다
     const twinkle = reduce ? .92 : .86 + Math.sin(time * 1.7) * .14;
     starsA.opacity = starlight * twinkle;
     starsB.opacity = starlight * (reduce ? .92 : .86 + Math.sin(time * 1.7 + Math.PI) * .14);

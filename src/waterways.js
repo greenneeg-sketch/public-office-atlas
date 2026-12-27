@@ -1,3 +1,5 @@
+import { createSurvey } from './street-survey.js?v=survey';
+
 // 배가 다닐 수 있는 물. 섬 밖은 어디든 열려 있고, 섬에는 한강만 지나간다.
 // 물 위로 나온 교각·선착장·바위는 섬에 놓인 모형을 훑어 찾으므로 옮겨도 따로 고칠 것이 없다.
 const cell = .1, half = 32, size = Math.round(half * 2 / cell);
@@ -18,8 +20,9 @@ export function insideOutline(outline, x, z) {
 
 // scan은 street-ground.js의 createStageScan이 돌려준 것이다.
 export function createWaterways({ scan, shore, riverBanks, waterHeight }) {
-  const solid = new Uint8Array(size * size), land = new Uint8Array(size * size), water = new Float32Array(size * size);
-  const { a, b, c, eachTriangle } = scan;
+  let solid = new Uint8Array(size * size);
+  const land = new Uint8Array(size * size), water = new Float32Array(size * size);
+  const { a, b, c, gather, walk } = scan;
 
   function onLand(x, z) {
     if (!insideOutline(shore, x, z)) return false;
@@ -29,20 +32,21 @@ export function createWaterways({ scan, shore, riverBanks, waterHeight }) {
   }
   // 해안선과 강은 바뀌지 않으므로 처음 한 번만 잰다.
   let measured = false;
-  function measure() {
-    measured = true;
-    for (let row = 0; row < size; row++) for (let column = 0; column < size; column++) {
+  function* measure() {
+    for (let row = 0; row < size; row++) { for (let column = 0; column < size; column++) {
       const x = (column + .5) * cell - half, z = (row + .5) * cell - half, at = row * size + column;
       land[at] = onLand(x, z) ? 1 : 0;
       water[at] = land[at] ? 0 : waterHeight(x, z, 0);
-    }
+    } yield; }
+    measured = true;
   }
   const inland = ({ x, z }) => { const at = index(x, z); return at >= 0 && land[at] === 1; };
 
-  function rebuild() {
-    if (!measured) measure();
-    solid.fill(0);
-    eachTriangle(['prop', 'building'], .3, () => {
+  const survey = createSurvey(() => { const { parts, mark } = gather(); return { mark, steps: plot(parts) }; });
+  function* plot(parts) {
+    if (!measured) yield* measure();
+    const next = new Uint8Array(size * size);
+    yield* walk(parts, ['prop', 'building'], .3, () => {
       const low = Math.min(a.y, b.y, c.y), high = Math.max(a.y, b.y, c.y);
       if (low > .27 || high < -.4) return;
       const longest = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a));
@@ -52,16 +56,17 @@ export function createWaterways({ scan, shore, riverBanks, waterHeight }) {
         const u = i / rows, v = j / rows, w = 1 - u - v;
         const x = a.x * w + b.x * u + c.x * v, y = a.y * w + b.y * u + c.y * v, z = a.z * w + b.z * u + c.z * v;
         const at = index(x, z);
-        if (at < 0 || solid[at] || land[at]) continue;
+        if (at < 0 || next[at] || land[at]) continue;
         const clearance = y - water[at];
-        if (clearance > -.03 && clearance < (water[at] < -.1 ? atSea : underBridge)) solid[at] = 1;
+        if (clearance > -.03 && clearance < (water[at] < -.1 ? atSea : underBridge)) next[at] = 1;
       }
     });
+    solid = next;
   }
 
   function blocked(x, z) {
     const at = index(x, z);
     return at >= 0 && (solid[at] === 1 || land[at] === 1);
   }
-  return { rebuild, blocked };
+  return { survey, rebuild: survey.finish, blocked };
 }

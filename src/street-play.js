@@ -28,10 +28,10 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
   function findDoors() {
     for (const door of doors) door.step = doorstep(ground, door);
   }
-  function takeVan() {
+  function takeVan(later = false) {
     if (car) return;
     const { position, rotation } = crew.van.model;
-    world.rebuild();
+    if (!later) world.rebuild();
     wreck.gather();
     car = createVan(position.x, position.z, rotation.y);
     car.y = position.y;
@@ -105,7 +105,8 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     get doorway() { return passage?.door ?? inside; },
     get body() { return driving ? flying ? copter.state : car : walker; },
     begin(chosen, byVan = false, inSky = false) {
-      ground.rebuild();
+      // 하늘섬에서는 섬의 땅이 바로 필요하지 않다. 덜 쟀으면 걷는 동안 마저 잰다.
+      if (inSky) { ground.survey.check(); world.survey.check(); } else ground.rebuild();
       findDoors();
       jet.load();
       member = chosen ?? [...crew.people].filter(({ person }) => person.visible)
@@ -116,7 +117,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       walker.y = position.y;
       if (member.tally) member.tally.visible = false;
       if (inSky) {                                       // 하늘섬 광장에 취재차량과 함께 선다
-        takeVan();
+        takeVan(true);
         const [x, z] = toStage(plaza.u, plaza.w), [carX, carZ] = toStage(parking.u, parking.w);
         Object.assign(walker, { x, z, y: skyAt.y, yaw: skyAt.yaw + plaza.yaw });
         Object.assign(car, { x: carX, z: carZ, y: skyAt.y, yaw: skyAt.yaw + parking.yaw });
@@ -124,7 +125,9 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       sky.body.y = walker.y; sky.body.cabin = 0;
       if (byVan) this.board();
     },
-    refresh() { ground.rebuild(); findDoors(); if (car) world.rebuild(); },
+    findDoors,
+    // 모형이 뒤늦게 더해지면 걷는 동안 조금씩 다시 잰다
+    refresh() { ground.survey.check(); if (car) world.survey.check(); },
     end() {
       member = walker = car = passage = inside = leftDoor = null;
       driving = flying = false;

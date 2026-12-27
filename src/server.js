@@ -105,6 +105,7 @@ const staticFiles = new Map([
   ['/src/film-mode.js', { path: './film-mode.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/drone-photo.js', { path: './drone-photo.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/map-drone.js', { path: './map-drone.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/street-survey.js', { path: './street-survey.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/street-ground.js', { path: './street-ground.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/street-motion.js', { path: './street-motion.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/street-play.js', { path: './street-play.js', type: 'text/javascript; charset=utf-8' }],

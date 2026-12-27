@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createWaterways } from '../src/waterways.js';
+import { createWaterways } from '../src/waterways.js?v=survey';
 
 const shore = Array.from({ length: 80 }, (_, i) => ({ x: 27 * Math.cos(i / 40 * Math.PI), y: 27 * Math.sin(i / 40 * Math.PI) }));
 const point = () => ({ x: 0, y: 0, z: 0, distanceTo(o) { return Math.hypot(this.x - o.x, this.y - o.y, this.z - o.z); } });
 // 상자마다 윗면 한 장과 네 옆면을 삼각형으로 돌려주는 가짜 섬: [너비, 높이, 길이, x, y, z]
 function build(...boxes) {
   const a = point(), b = point(), c = point();
-  const eachTriangle = (kinds, highest, visit) => {
+  const walk = function* (parts, kinds, highest, visit) {
     for (const [w, h, d, x, y, z] of boxes) {
       const [x0, x1, y0, y1, z0, z1] = [x - w / 2, x + w / 2, y - h / 2, y + h / 2, z - d / 2, z + d / 2];
       for (const [p, q, r, s] of [[[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]],
@@ -19,7 +19,7 @@ function build(...boxes) {
         }
     }
   };
-  const ways = createWaterways({ scan: { a, b, c, eachTriangle }, shore, riverBanks: () => [-2, 2],
+  const ways = createWaterways({ scan: { a, b, c, walk, gather: () => ({ parts: [], mark: [boxes.length] }) }, shore, riverBanks: () => [-2, 2],
     waterHeight: (x, z) => Math.hypot(x, z) > 27 ? -.38 : .015 });
   ways.rebuild();
   return ways;

@@ -3,8 +3,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { dressModel } from './christmas.js?v=new-year';
 import { createQueue, loadRank, persist } from './load-order.js?v=again';
 
-// 모형을 새로 만들면 바꾼다. 브라우저에 남은 옛 모형과 새 코드가 섞이지 않는다.
-const modelVersion = 'order';
+// 모형마다 내용으로 만든 표(scripts/model-versions.js가 index.html에 적는다). 브라우저에 남은 옛 모형과 새 코드가 섞이지 않는다.
+const versions = JSON.parse(globalThis.document?.getElementById('model-versions')?.textContent || '{}');
 
 // 모형 파일은 모두 이 줄을 거쳐, 첫 화면에 크게 보이는 것부터 받는다. onStart는 차례가 되어 받기 시작할 때 부른다.
 const queue = createQueue(5);
@@ -12,7 +12,7 @@ export function loadModel(file, onStart) {
   return queue(loadRank(file), () => persist(async again => {
     if (!again) onStart?.();
     const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
-    const url = new URL(`../assets/models/${file}?v=${modelVersion}${again ? `-${again}` : ''}`, import.meta.url).href;
+    const url = new URL(`../assets/models/${file}?v=${versions[file] ?? 'order'}${again ? `-${again}` : ''}`, import.meta.url).href;
     return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url)).scene;
   }));
 }

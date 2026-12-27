@@ -9,6 +9,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { WIKI_PAGES, chairText, comparePages, courtTurn, currentHolders, isOfficialPage, isPostPage, names, pageText, readCourts, readSites, renderReport } from './official-pages.js';
 import { applyPageSuccessor, pageSuccessor, rememberPage, successorOffices, twoDays } from './official-successor.js';
+import { confirmHolders } from '../src/roster-autoapply.js';
 import { withoutReversed } from '../src/appointment-recheck.js';
 import { fetchPage } from './official-download.js';
 import { SHARED_SEATS } from '../src/shared-seats.js';
@@ -121,7 +122,10 @@ if (values.report) {
       if (result.name) { applyPageSuccessor(catalog, result, today, news); applied.push(`${target.title}: ${target.previous} → ${result.name}`); }
       else reasons.set(target.officeId, result.reason);
     }
-    if (applied.length) await writeFile(new URL('../data/catalog.json', import.meta.url), JSON.stringify(catalog, null, 1) + '\n');
+    // 매시간 도는 법원 차례는, 아침에 못 읽어 밀린 곳만 맡는다.
+    const confirmed = confirmHolders(catalog, comparePages(pages, texts, catalog, today).confirmed, today, values.courts ? 10 : 7);
+    console.log(`확인일을 올린 현직자 ${confirmed}명`);
+    if (applied.length || confirmed) await writeFile(new URL('../data/catalog.json', import.meta.url), JSON.stringify(catalog, null, 1) + '\n');
     const listed = new Set(all.map(p => p.url));
     const kept = Object.entries(seen).filter(([url]) => listed.has(url)).sort(([a], [b]) => a.localeCompare(b));
     await writeFile(SEEN, `{\n${kept.map(([url, memory]) => ` ${JSON.stringify(url)}: ${JSON.stringify(memory)}`).join(',\n')}\n}\n`);

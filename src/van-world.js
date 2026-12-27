@@ -1,3 +1,5 @@
+import { createSurvey } from './street-survey.js?v=survey';
+
 // 취재차량이 달리고 뜨고 나는 세계. 건물과 산과 다리만 단단하고, 치면 날아가는 물건(looseOf)은 빼고 잰다.
 const cell = .1, half = 32, size = Math.round(half * 2 / cell);
 const layer = .125, bottom = -.6, layers = 64;      // 칸마다 높이를 .125씩 나눠 막힌 층을 적는다
@@ -10,14 +12,14 @@ const bits = (from, to) => from > to ? 0 : (to - from === 31 ? 0xffffffff : ((1 
 
 // scan은 createStageScan이 돌려준 것이고, 종류는 land·bank·prop·building·bridge·shore다. bank는 밟고 오르내리기만 하는 강둑이다.
 export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLevel, bridges, deep }) {
-  const bed = new Float32Array(size * size);
-  const solid = [new Uint32Array(size * size), new Uint32Array(size * size)], span = [new Uint32Array(size * size), new Uint32Array(size * size)];
+  const masks = () => [new Uint32Array(size * size), new Uint32Array(size * size)];
+  let bed = new Float32Array(size * size), solid = masks(), span = masks();
+  let bedNext, solidNext, spanNext;                  // 재고 있는 새 판. 다 재면 위의 것과 바꾼다
   const inland = new Uint8Array(size * size);        // 1 섬 안, 2 강
-  const { a, b, c, eachTriangle } = scan;
+  const { a, b, c, gather, walk } = scan;
   let measured = false;
 
-  function measure() {
-    measured = true;
+  function* measure() {
     const reach = outline.reduce((far, { x, y }) => Math.max(far, Math.abs(x), Math.abs(y)), 0);
     for (let column = 0; column < size; column++) {
       const x = (column + .5) * cell - half, banks = Math.abs(x) < 29 ? riverBanks(x) : null;
@@ -32,7 +34,9 @@ export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLeve
         const z = (row + .5) * cell - half;
         inland[row * size + column] = banks && z > banks[0] && z < banks[1] ? 2 : cuts.filter(cut => cut > z).length % 2;
       }
+      yield;
     }
+    measured = true;
   }
   // 위에서 내려다본 삼각형 안의 칸에 가장 높은 바닥을 적는다.
   function pave(kind) {
@@ -50,7 +54,7 @@ export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLeve
         if (u < -.001 || v < -.001 || u + v > 1.001) continue;
         const at = row * size + column, y = a.y + u * (b.y - a.y) + v * (c.y - a.y);
         if (kind === 'shore' && inland[at] === 2) continue;   // 해안 모래는 강어귀에서 그리지 않는다
-        if (y > bed[at]) bed[at] = y;
+        if (y > bedNext[at]) bedNext[at] = y;
       }
     }
   }
@@ -63,7 +67,7 @@ export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLeve
       const at = index(a.x * w + b.x * u + c.x * v, a.z * w + b.z * u + c.z * v);
       if (at < 0) continue;
       const y = a.y * w + b.y * u + c.y * v, deep = layerAt(y);
-      (kind === 'bridge' && y > .3 ? span : solid)[deep >> 5][at] |= 1 << (deep & 31);
+      (kind === 'bridge' && y > .3 ? spanNext : solidNext)[deep >> 5][at] |= 1 << (deep & 31);
     }
   }
 
@@ -76,17 +80,20 @@ export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLeve
     const fx = column - c0, fz = row - r0, at = r0 * size + c0;
     return (bed[at] * (1 - fx) + bed[at + 1] * fx) * (1 - fz) + (bed[at + size] * (1 - fx) + bed[at + size + 1] * fx) * fz;
   }
+  function* plot(parts) {
+    if (!measured) yield* measure();
+    bedNext = new Float32Array(size * size); solidNext = masks(); spanNext = masks();
+    for (let i = 0; i < bedNext.length; i++) bedNext[i] = inland[i] === 1 ? -.02 : -1;
+    yield* walk(parts, ['land', 'bank', 'prop', 'shore', 'building', 'bridge'], bottom + layer * layers, kind => {
+      if (kind !== 'building' && kind !== 'bridge') pave(kind);
+      if (kind === 'prop' || kind === 'building' || kind === 'bridge') build(kind);
+    });
+    [bed, solid, span] = [bedNext, solidNext, spanNext];
+  }
+  const survey = createSurvey(() => { const { parts, mark } = gather(); return { mark, steps: plot(parts) }; });
   return {
     deep,
-    rebuild() {
-      if (!measured) measure();
-      for (let i = 0; i < bed.length; i++) bed[i] = inland[i] === 1 ? -.02 : -1;
-      for (const mask of [...solid, ...span]) mask.fill(0);
-      eachTriangle(['land', 'bank', 'prop', 'shore', 'building', 'bridge'], bottom + layer * layers, kind => {
-        if (kind !== 'building' && kind !== 'bridge') pave(kind);
-        if (kind === 'prop' || kind === 'building' || kind === 'bridge') build(kind);
-      });
-    },
+    survey, rebuild: survey.finish,
     // y는 차의 높이다. 다리 위에 있는지 밑에 있는지 가린다.
     surface(x, z, y) {
       const at = index(x, z), where = at < 0 ? 0 : inland[at];

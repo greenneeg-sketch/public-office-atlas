@@ -90,6 +90,24 @@ export function applyRoster(catalog, seats, previous, { today, belongs = () => t
   return result;
 }
 
+// 공식 자료에 지금도 그대로 있는 현직자의 확인일을 오늘로 올린다. 날마다 고치지 않도록 확인한 지 every일이 지난 자리만 고친다.
+// seats: 이번에 실제로 읽은 자리 [{ officeId, people: [{ name, no }] }]
+export function confirmHolders(catalog, seats, today, every = 7) {
+  const old = new Date(Date.parse(today) - every * 86_400_000).toISOString().slice(0, 10);
+  const people = new Map(catalog.people.map(p => [p.id, p])), numbers = portalNumbers(catalog);
+  const listed = Map.groupBy(seats, seat => seat.officeId);
+  let count = 0;
+  for (const term of catalog.terms) {
+    if (term.endsOn || term.endsBefore || term.electionOnly || !(term.lastVerifiedOn <= old)) continue;
+    const person = people.get(term.personId), no = numbers.get(term.personId);
+    const same = p => (p.no && no ? p.no === no : spaceless(p.name) === spaceless(person.name));
+    if (!listed.get(term.officeId)?.some(seat => seat.people.some(same))) continue;
+    term.lastVerifiedOn = today;
+    count++;
+  }
+  return count;
+}
+
 // 사진이 없어 번호를 모르는 현직자에게 명단의 번호를 적어 둔다. 자리를 옮겨도 같은 사람임을 안다.
 function rememberNumbers(catalog, seats) {
   const numbers = portalNumbers(catalog);

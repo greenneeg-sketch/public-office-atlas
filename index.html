@@ -389,6 +389,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"1a260886","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"d93b640c","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"a70675f7","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"cf6e63a2","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"dd0c4484","press-van.glb":"2d3ea327","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"d7fe1b3d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-fine.glb":"d67f2742","sky-heli.glb":"be5ee372","sky-island.glb":"d1424282","sky-lobby.glb":"6e99f841","sky-studio.glb":"c6b7169a","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -501,7 +502,7 @@ import { createPark } from './src/map-park.js?v=new-year';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=new-year';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=air';
+import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { createSkyNow } from './src/sky-now.js';
 import { createMapSound } from './src/map-sound.js?v=heli';
@@ -512,9 +513,9 @@ import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
 import { createPressRotation } from './src/press-crew.js?v=round';
-import { createStageScan, createStreetGround } from './src/street-ground.js?v=boat';
-import { createStreetPlay } from './src/street-play.js?v=round';
-import { createVanWorld } from './src/van-world.js?v=deep';
+import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
+import { createStreetPlay } from './src/street-play.js?v=survey';
+import { createVanWorld } from './src/van-world.js?v=survey';
 import { createSkyIsland } from './src/sky-island.js?v=round';
 import { addSky, onAir, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=round';
 import { createSkyHeli } from './src/sky-heli.js?v=round';
@@ -529,7 +530,7 @@ import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js?v=new-year';
-import { createWaterways } from './src/waterways.js';
+import { createWaterways } from './src/waterways.js?v=survey';
 import { createLiveBillboard } from './src/live-billboard.js?v=new-year';
 import { createPace } from './src/frame-pace.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
@@ -4161,6 +4162,7 @@ robot.name = 'assembly-robot';
   robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
 const assemblyHangar = new THREE.Group();
+assemblyHangar.name = 'assembly-hangar';
 assemblyHangar.position.copy(assemblyBuilding.group.position);
 assemblyHangar.quaternion.copy(assemblyBuilding.group.quaternion);
 const assemblyDock = box(1.82, .28, 4.25, 0x657f7b, 0, .16, .74);
@@ -4765,7 +4767,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island)/;
+const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -4782,19 +4784,24 @@ function streetKind(mesh) {
   return /water$/.test(mesh.name) ? 'water' : kind;
 }
 const streetGround = createStreetGround({
-  stage: islandStage, outline: shoreline.map(point => point.clone().multiplyScalar(1.005)), riverBanks, bridges, classify: streetKind,
+  stage: islandStage, outline: shoreline.map(point => point.clone().multiplyScalar(1.005)), riverBanks, bridges, classify: streetKind, whole: withWholeBuildings,
   decks: [{ x: deckAnchor.x, z: deckAnchor.y, angle: overlook.rotation.y, height: .18, parts: [
     { halfWidth: 1.5, from: .3, to: 3.75 }, { halfWidth: .68, from: 3.6, to: 6 }, { halfWidth: 2.2, from: 5.9, to: 7.05 }] }]
 });
 // 의사당이 열리거나 청사가 사라지는 연출 중에도 온전한 건물을 기준으로 땅을 만든다.
-const scanStreet = streetGround.rebuild;
-streetGround.rebuild = () => withWholeBuildings(scanStreet);
 function withWholeBuildings(scan) {
   const groups = BUILDINGS.flatMap(({ group, halves = [] }) => [group, ...halves.map(half => half.group)]);
   const shown = groups.map(group => group.visible), shellShown = islandTurtle.shell.visible;
   islandTurtle.shell.visible = false;
   for (const group of groups) group.visible = BUILDINGS.some(building => building.group === group);
+  // 건물은 살짝 떠다니고, UFO나 괴수 연출 때 기울거나 찌그러진다. 언제 재도 같도록 제자리에 세워 놓고 잰다.
+  const poses = BUILDINGS.map(({ group }) => [group.position.clone(), group.rotation.clone(), group.scale.clone()]);
+  for (const building of BUILDINGS) {
+    const { group } = building;
+    group.position.set(building.x, 0, building.z); group.rotation.set(0, buildingFacing(building), 0); group.scale.setScalar(1);
+  }
   scan();
+  BUILDINGS.forEach(({ group }, i) => { group.position.copy(poses[i][0]); group.rotation.copy(poses[i][1]); group.scale.copy(poses[i][2]); });
   groups.forEach((group, i) => { group.visible = shown[i]; });
   islandTurtle.shell.visible = shellShown;
 }
@@ -4810,10 +4817,8 @@ const vanWorld = createVanWorld({
     if (mesh.userData.bank) return 'bank';
     for (let part = mesh.parent; part && part !== islandStage; part = part.parent) if (bridgeGroups.has(part)) return 'bridge';
     return streetKind(mesh);
-  })
+  }, withWholeBuildings)
 });
-const scanVan = vanWorld.rebuild;
-vanWorld.rebuild = () => withWholeBuildings(scanVan);
 addSky(streetGround, vanWorld, skyIsland.body);
 const vanWreck = createVanWreck(islandStage, islandStage), vanJet = createVanJet(updatePressCrew.van.model, islandStage);
 const undersea = createUndersea({ scene, stage: islandStage, voyage: islandVoyage, sky, ocean, ambient, sun, environment: { get sky() { return updateMapEnvironment.sky; }, hideSky: () => updateMapEnvironment.hideSky() },
@@ -4833,6 +4838,18 @@ const streetTip = document.querySelector('#street-tip');
 let streetViewAt = -Infinity, streetJump = false, streetReach = 3, streetStart = 0, streetPanelSeen = false, streetSize = 0;
 const streetOffset = new THREE.Spherical(), streetShift = { x: 0, z: 0 };
 let streetTilt = NaN, streetHeight = NaN;
+// 땅은 한가할 때 조금씩 미리 재 둔다. 하늘섬에 있을 때는 화면을 멈추지 않고 재다가, 내려오면 남은 만큼 마저 잰다.
+const surveys = [streetGround.survey, vanWorld.survey];
+function tendSurveys() {
+  const playing = characterView?.kind === 'street';
+  if (!surveys.includes(waterways.survey)) surveys.push(waterways.survey);
+  if (!characterView && frameCount % 40 === 0 && skyIsland.ready) { streetStage.clear(); surveys[frameCount / 40 % surveys.length].check(true); }
+  const due = surveys.find(survey => survey.pending);
+  if (!due || characterView && !playing) return;
+  if (playing && !skyIsland.near(streetPlay.body)) surveys.slice(0, 2).forEach(survey => survey.pending && survey.finish());
+  else if (!due.work(playing ? 6 : 4)) return;
+  if (playing) streetPlay.findDoors();
+}
 // 움직이는 것(차의 날개나 잠수함 부품 등)은 땅과 상관없으니 세지 않는다. 세면 부품을 받을 때마다 땅을 다시 읽느라 멈칫한다.
 const stageSize = () => { let count = 0; for (const part of islandStage.children) if (!movingOnStage.test(part.name)) part.traverse(() => count++); return count; };
 const startSkyVisit = () => { skyIsland.prepare(); startStreetPlay(null, true); };
@@ -5077,7 +5094,7 @@ function skyCamera(polar, distance, dt) {
   if (riding) characterOrbit.yaw += Math.atan2(Math.sin(view), Math.cos(view)) * (1 - Math.exp(-3 * dt));
   const x = controls.target.x - islandVoyage.position.x, y = controls.target.y - islandVoyage.position.y - skyAt.y, z = controls.target.z - islandVoyage.position.z;
   // 편집실 쪽은 좁아 뒤에서 보면 사람이 화면을 다 가린다. 그 사람의 눈으로 본다.
-  const close = !riding && y > 8.5 && y < 11 && toPlan(x, z)[0] > 1.05;
+  const close = !riding && !streetPlay.driving && y > 8.5 && y < 11 && toPlan(x, z)[0] > 1.05;
   streetOffset.set(1, polar + (close ? .22 : 0), characterOrbit.yaw);
   characterCamera.setFromSpherical(streetOffset);
   let reach = riding ? 3.4 : close ? .2 : distance;
@@ -5086,7 +5103,7 @@ function skyCamera(polar, distance, dt) {
     if (skyIsland.wallAt(u, y + characterCamera.y * far, w)) { reach = Math.max(.5, far - .12); break; }
   }
   streetReach = THREE.MathUtils.damp(streetReach, reach, reach < streetReach ? 14 : 3.5, dt);
-  streetPlay.member.person.visible = !close || streetReach > .7;
+  streetPlay.member.person.visible = !streetPlay.driving && (!close || streetReach > .7);   // 헬기나 차에 탔으면 보이지 않는다
   camera.position.copy(controls.target).addScaledVector(characterCamera, streetReach);
 }
 function trailBehind(body, time, dt) {
@@ -5166,7 +5183,7 @@ function updateStreet(time, panelOpen) {
 const waterways = createWaterways({
   shore: shoreline.map(point => point.clone().multiplyScalar(1.05)), riverBanks, waterHeight: updateCruise.waterHeight,
   // 해안 모래는 강어귀에서 그리지 않는 부분이 있어 윤곽선으로 따로 막는다.
-  scan: createStageScan(islandStage, mesh => mesh.name === 'island-shore' ? 'skip' : streetKind(mesh))
+  scan: createStageScan(islandStage, mesh => mesh.name === 'island-shore' ? 'skip' : streetKind(mesh), withWholeBuildings)
 });
 const boatGauge = document.querySelector('#boat-gauge');
 const boatGaugeText = boatGauge.querySelector('b');
@@ -5345,8 +5362,9 @@ const clock = new THREE.Clock();
   updateMapEnvironment(t, santa.nightfall, newYear.playing ? newYear.sky : null);
   const skyGuest = characterView?.kind === 'street' ? streetPlay.body : null;
   if (!skyGuest && skyIsland.studio.air) skyIsland.studio.air = false;
+  tendSurveys();
   skyIsland.shade(sun, skyGuest);
-  { const roofed = skyGuest ? skyIsland.roofed(skyGuest) : 0, night = lampMaterial.emissiveIntensity / 1.9; indoorLight += (roofed * (.22 + .5 * night) - indoorLight) * .08; updatePressCrew.indoor(indoorLight); }
+  { const roofed = skyGuest ? skyIsland.roofed(skyGuest) : 0, night = lampMaterial.emissiveIntensity / 1.9; indoorLight += (roofed * (.22 + .5 * night) + (1 - roofed) * .3 * night - indoorLight) * .08; updatePressCrew.indoor(indoorLight); }
   skyIsland.update(t, Math.min(.05, frameMs / 1000), camera, lampMaterial.emissiveIntensity / 1.9, skyGuest);
   skyHeli.update(Math.min(.05, frameMs / 1000), t, { turn: steering.strafe }, streetPlay.flying, reducedMotion.matches, skyEye.copy(camera.position).sub(islandVoyage.position).distanceToSquared(skyHeli.state) < 90 * 90);
   updateSkyNow(Date.now());

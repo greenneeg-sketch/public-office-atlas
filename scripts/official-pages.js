@@ -87,6 +87,8 @@ export function comparePages(pages, texts, catalog, today) {
     const text = texts.get(url);
     return text ? officeIds.flatMap(id => (holders.get(id)?.names ?? []).filter(name => names(text, name)).map(name => `${id} ${name}`)) : [];
   }));
+  // 이름이 실제로 적혀 있던 현직자(확인일을 올릴 때 쓴다)
+  result.confirmed = [...holders].map(([officeId, { names: held }]) => ({ officeId, people: held.filter(name => seen.has(`${officeId} ${name}`)).map(name => ({ name })) })).filter(seat => seat.people.length);
   result.missing = result.missing.filter(m => !seen.has(`${m.officeId} ${m.name}`));
   return result;
 }

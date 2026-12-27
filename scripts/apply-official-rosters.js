@@ -1,7 +1,7 @@
 // 통일부 권력기구도, 청와대 비서관급 명단, 해외 직책 문서, 여러 명이 함께 맡는 자리(shared)의 명단에서 바뀐 자리를 data/catalog.json에 반영한다.
 //   node scripts/apply-official-rosters.js north-korea|secretariat|foreign|shared|local [결과 폴더(shared, local만)]
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { applyRoster, confirmNominees, portalNumbers, snapshot } from '../src/roster-autoapply.js';
+import { applyRoster, confirmHolders, confirmNominees, portalNumbers, snapshot } from '../src/roster-autoapply.js';
 import { SHARED_SEATS, renderShared, settleShared } from '../src/shared-seats.js';
 import { joinPages, listPage, localSeats, parseLocalHeads, renderLocalHeads, settleLocalHeads } from '../src/local-heads.js';
 import { settleStructure } from '../src/roster-structure.js';
@@ -90,7 +90,8 @@ async function foreign() {
     person.photo = { ...shown, sourceId: `${person.id}-photo` };
     sources.push({ id: `${person.id}-photo`, title: '위키미디어 공용 · 사진 원문과 이용 조건', url: page });
   }
-  return { seats, result, sources };
+  // 읽지 못한 문서는 지난 기억으로 대신하므로 확인한 것으로 치지 않는다.
+  return { seats, result, sources, read: rows.filter(row => !row.unread && row.person).map(row => ({ officeId: row.officeId, people: [row.person] })) };
 }
 
 // 대법관·헌법재판관·국회부의장·예결위원장. 한 곳이 막혀도 나머지는 반영하고, 막힌 곳은 결과 폴더의 unread.txt에 남겨 작업을 실패로 끝낸다.
@@ -110,6 +111,7 @@ async function shared() {
     } catch (error) { failures.push(`${title}: ${error.message}`); unread.push(url); return null; }
   }))).filter(Boolean);
   const done = settleShared(catalog, seats, { memory: remembered.shared ?? {}, pending: remembered['shared-pending'] }, { today, members });
+  const confirmed = confirmHolders(catalog, seats, today);
   const report = renderShared(catalog, seats, done, failures, today);
   if (folder) {
     await mkdir(folder, { recursive: true });
@@ -119,6 +121,7 @@ async function shared() {
   }
   if (JSON.stringify(catalog) !== before) await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
   await saveRosters({ ...remembered, shared: done.memory, 'shared-pending': done.pending });
+  console.log(`확인일을 올린 현직자 ${confirmed}명`);
   console.log(report.summary);
 }
 
@@ -128,6 +131,7 @@ async function local() {
   for (let page = 2; page <= Math.ceil(first.total / Math.max(first.rows.length, 1)); page++) pages.push(parseLocalHeads(await download(listPage(page))));
   const seats = localSeats(joinPages(pages), catalog);
   const done = settleLocalHeads(catalog, seats, { memory: remembered.local ?? {}, pending: remembered['local-pending'] }, today);
+  const confirmed = confirmHolders(catalog, seats, today);
   const report = renderLocalHeads(catalog, seats, done, today), folder = process.argv[3];
   if (folder) {
     await mkdir(folder, { recursive: true });
@@ -136,6 +140,7 @@ async function local() {
   }
   if (JSON.stringify(catalog) !== before) await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
   await saveRosters({ ...remembered, local: done.memory, 'local-pending': done.pending });
+  console.log(`확인일을 올린 현직자 ${confirmed}명`);
   console.log(report.summary);
 }
 
@@ -149,7 +154,8 @@ if (roster === 'shared') { await shared(); process.exit(); }
 if (roster === 'local') { await local(); process.exit(); }
 const work = { 'north-korea': northKorea, secretariat, foreign }[roster];
 if (!work) throw new Error('north-korea, secretariat, foreign, shared, local 중 하나를 적어야 합니다.');
-const { seats, result, sources } = await work();
+const { seats, result, sources, read: readSeats = seats } = await work();
+const confirmed = confirmHolders(catalog, readSeats, today);
 const text = JSON.stringify(catalog);
 for (const source of sources) {
   if (text.includes(`"${source.id}"`) && !catalog.sources.some(s => s.id === source.id)) catalog.sources.push(source);
@@ -161,4 +167,4 @@ const structure = result.structure ?? { applied: [], held: [] };
 for (const { text: line } of [...structure.applied, ...result.applied]) console.log(`반영: ${line}`);
 for (const seat of result.skipped) console.log(`보류(같은 이름이 여럿): ${seat.key}`);
 for (const [reason, list] of Map.groupBy(structure.held, h => h.reason)) console.log(`직책 보류(${reason}): ${list.map(h => h.title).join(', ')}`);
-console.log(`공식 명단 ${seats.length}자리 확인, 자동 반영 ${structure.applied.length + result.applied.length}건, 새 인물 ${result.added.length}명`);
+console.log(`공식 명단 ${seats.length}자리 확인, 자동 반영 ${structure.applied.length + result.applied.length}건, 새 인물 ${result.added.length}명, 확인일을 올린 현직자 ${confirmed}명`);
