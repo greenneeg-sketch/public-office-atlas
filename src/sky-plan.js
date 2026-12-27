@@ -1,6 +1,6 @@
 // 하늘섬의 자리와, 그 위 SBS 사옥의 벽·바닥·승강기. 화면과 떼어 두어 따로 시험한다.
 // 안쪽 좌표(u, v, w)는 scripts/blender/sky_island.py와 같다: 윗면이 v=0, 정문이 +w, 사무동이 -u, 스튜디오동이 +u.
-import { makeWay } from './hologram-plan.js';
+import { makeWay } from './hologram-plan.js?v=room';
 export const skyAt = { x: 92, y: 23, z: -262, yaw: -.62, reach: 50 };
 const cos = Math.cos(skyAt.yaw), sin = Math.sin(skyAt.yaw);
 export const toPlan = (x, z) => { const dx = x - skyAt.x, dz = z - skyAt.z; return [dx * cos - dz * sin, dx * sin + dz * cos]; };

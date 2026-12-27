@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { coast, hologramState, apart, isles, makeWay, onMap, round, seoul, stages, table, weatherLine } from '../src/hologram-plan.js';
+import { coast, hologramState, inRoom, apart, isles, makeWay, onMap, round, seoul, stages, table, weatherLine } from '../src/hologram-plan.js';
 import { guests, shut, skyAt, studio, toPlan, toStage, usher } from '../src/sky-plan.js';
 
 test('의사당, 현장 연결, 날씨가 차례로 나오고 대사는 겹치지 않는다', () => {
@@ -56,4 +56,10 @@ test('서울은 한반도 안에, 섬들은 바다에 있다', () => {
   const inside = ([x, y]) => coast.reduce((hit, [ax, ay], i) => { const [bx, by] = coast.at(i - 1); return ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax ? !hit : hit; }, false);
   assert.ok(inside(seoul) && isles.every(isle => !inside(isle)));
   for (const point of [...coast, ...isles]) { const [x, y] = onMap(point); assert.ok(Math.abs(x) < .5 && y >= 0 && y < 1.35); }
+});
+
+test('자막은 스튜디오 안에서만 보인다', () => {
+  const [u0, u1, w0, w1] = studio.room;
+  assert.ok(inRoom({ u: u0 + .1, v: 1, w: w1 - .1 }) && inRoom({ u: u1 - .1, v: 1, w: w0 + .1 }));
+  assert.ok(!inRoom({ u: u0 - .1, v: 1, w: 2 }) && !inRoom({ u: 5, v: 1, w: w1 + .1 }) && !inRoom({ u: 5, v: studio.high + .1, w: 2 }));
 });

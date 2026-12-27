@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=new-year';
 import { crewPose } from './crew-pose.js?v=grip';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=holo';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=room';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);

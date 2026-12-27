@@ -1,6 +1,7 @@
 // 하늘섬 뉴스 스튜디오의 홀로그램 방송 차례. 화면과 떼어 두어 따로 시험한다.
 // 좌표는 건물 기준(u, w)이고, yaw가 0이면 카메라(+w) 쪽을 본다.
 export const table = { u: 5.8, w: 1.15, r: .82 };
+export const inRoom = ({ u, v = 0, w }) => v < 2.9 && u > .95 && u < 10.6 && w > -3.9 && w < 6.2;       // sky-plan.js의 studio.room과 같다
 export const apart = .32;
 const walkR = 1.22;
 
