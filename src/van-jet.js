@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=new-year';
+import { loadFigure, wearFigure } from './figures.js?v=year';
 import { createBoatSpray } from './boat-spray.js?v=van';
 
 const { clamp, damp, lerp, smoothstep } = THREE.MathUtils;

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure } from './figures.js?v=new-year';
+import { loadFigure } from './figures.js?v=year';
 import { waterTint } from './map-island.js?v=deep';
 import { besideWhale, companionCenter, companions, createShark, hash, schoolCenter, schools, seabedAt, seabedShape, shoreRatio, swimFish, swimShark, whaleAt } from './deep-sea.js?v=deep';
 

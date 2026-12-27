@@ -47,8 +47,9 @@ export function createDroneRelay({ parent, sites, station, island }) {
     },
     get name() { return sites[relay.state.site].name; },
     goal: (i, time, still) => relayGoal(i, relay.state, sites[relay.state.site], station, time, still),
-    update(time, still) {
-      const state = relay.state = relayState(time, sites.length);
+    // hold면 새해 행사에 하늘을 내주고 쉰다
+    update(time, still, hold) {
+      const state = relay.state = relayState(hold ? 0 : time, sites.length);
       if (state.phase !== 'rest' && !asked) {
         asked = true;
         const file = new Image();

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadModel } from './figures.js?v=new-year';
+import { loadModel } from './figures.js?v=year';
 import { doorLine, fallAngle, guests, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=relay';
 import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=relay';
 import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=relay';
@@ -310,7 +310,8 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       for (const joint of Object.values(joints)) if (joint.parent === root) root.remove(joint);
       root.add(rooms.group);
     }).catch(error => console.warn('하늘섬 편집실 모형을 불러오지 못했습니다.', error));
-    loadModel('sky-fine.glb').then(scene => { const parts = settle(scene, outside, false); fine = parts.fine; fine.add(parts.topfine); }).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
+    loadModel('sky-fine.glb').then(scene => { const parts = settle(scene, outside, false); fine = parts.fine; fine.add(parts.topfine);
+      parts.garden.traverse(mesh => { if (mesh.isMesh) mesh.castShadow = mesh.material !== outside.glow; }); fine.add(parts.garden); }).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
     loadModel('sky-studio.glb').then(scene => {
       const paint = material({ roughness: .7, lit: 'studio', side: THREE.DoubleSide }), metal = material({ roughness: .42, metalness: .2, lit: 'studio' });
       set = settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false);
@@ -443,8 +444,8 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       }
       camera.getWorldPosition(looking);
       root.worldToLocal(looking);
-      const close = Math.hypot(looking.x, looking.z) < 75;
-      if (close) inner();
+      const away = Math.hypot(looking.x, looking.z), close = away < 75;
+      if (away < 120) inner();                              // 보이기 전에 미리 받는다
       if (fine) fine.visible = close;
       // 스튜디오는 1층 가까이에 있을 때만 그린다
       newsroom.group.visible = Boolean(set) && close && looking.y < 6 && Math.hypot(looking.x - 3, looking.z - 3) < 24;

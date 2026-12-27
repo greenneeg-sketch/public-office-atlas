@@ -1,6 +1,7 @@
 """하늘섬 옥상 헬리포트의 SBS 취재헬기(sky-heli.glb).
 
 실행: Blender -b --factory-startup --python-exit-code 1 -P scripts/blender/sky_heli.py
+다음: npx @gltf-transform/cli@4.2.1 meshopt --level high --quantize-position 16 assets/models/sky-heli.glb assets/models/sky-heli.glb
 실제 SBS 헬기의 기종과 도색은 공개 자료로 확인하지 못해, 꼬리날개를 테로 감싼 경쌍발 헬기에 SBS 로고 색을 입혀 새로 그렸다.
 바닥(스키드 밑)이 y=0, 앞이 +z. 날개와 꼬리날개를 돌리고 기체를 기울이는 일은 src/sky-heli.js가 한다.
 """

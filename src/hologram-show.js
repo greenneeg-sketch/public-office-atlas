@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadModel } from './figures.js?v=new-year';
+import { loadModel } from './figures.js?v=year';
 import { crewPose, signPose } from './crew-pose.js?v=relay';
 import { createFigure } from './press-figure.js?v=relay';
 import { coast, hologramState, inRoom, isles, onMap, seoul, table, weatherLine } from './hologram-plan.js?v=relay';

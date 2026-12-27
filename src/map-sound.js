@@ -272,7 +272,7 @@ export function createEngine(ctx) {
 
 const programme = ['silent', 'wish', 'halls', 'jingle'];
 
-// button은 소리 켜기, musicButton은 배경음악만 끄기. 브라우저가 소리를 막으므로 누르기 전에는 아무 소리도 나지 않는다.
+// christmas()는 지금 캐럴을 틀 철인지. button은 소리 켜기, musicButton은 배경음악만 끄기. 브라우저가 소리를 막으므로 누르기 전에는 아무 소리도 나지 않는다.
 export function createMapSound({ button, musicButton, christmas }) {
   const remember = (key, value) => { try { localStorage.setItem(key, value); } catch { /* 저장이 막힌 브라우저에서는 이번 방문에만 기억한다 */ } };
   const recall = key => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -331,7 +331,7 @@ export function createMapSound({ button, musicButton, christmas }) {
     if (now < songAt - .4) return;
     const at = Math.max(songAt, now + .05);
     if (santa) songAt = engine.sing('jingle', at, 1.1) + .01;
-    else if (christmas && !state.newYear) { songAt = engine.sing(programme[nextSong++ % programme.length], at) + 9; }
+    else if (christmas() && !state.newYear) { songAt = engine.sing(programme[nextSong++ % programme.length], at) + 9; }
     else {
       const { phrase, step, rest } = wander(Math.random, wanderStep);
       wanderStep = step;

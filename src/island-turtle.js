@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=new-year';
+import { loadFigure, wearFigure } from './figures.js?v=year';
 
 const smooth = THREE.MathUtils.smoothstep;
 const turn = Math.PI * 2;
@@ -227,7 +227,7 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
   const headPickables = [];
   head.traverse(mesh => { if (mesh.isMesh) headPickables.push(mesh); });
   // 코드로 만든 거북이를 먼저 세우고, 블렌더 모델이 오면 같은 관절에서 바꿔 입힌다.
-  loadFigure('island_turtle.glb').then(joints => {
+  loadFigure('island_turtle.glb', 10).then(joints => {
     const undress = group => group.remove(...group.children.filter(child => child !== headTouchArea));
     undress(shell);
     wearFigure(shell, joints.get('shell'));

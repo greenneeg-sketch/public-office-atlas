@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countdown, isNewYearSeason, midnightStart, show, stageAt, untilMidnight, newYearOf } from '../src/new-year-show.js';
+import { countdown, isNewYearSeason, midnightStart, nearMidnight, show, stageAt, untilMidnight, newYearOf } from '../src/new-year-show.js?v=year';
 
 const seoul = text => Date.parse(`${text}+09:00`);
 
@@ -44,4 +44,12 @@ test('하늘은 밤에서 해돋이로 갔다가 실제 시각으로 돌아온�
   assert.equal(stageAt(show.length).k, 0);
   let last = -90;
   for (let s = show.dawn; s < show.length; s += .5) { const { altitude } = stageAt(s); assert.ok(altitude >= last); last = altitude; }
+});
+
+test('자정을 앞둔 4분 동안만 다른 사건을 막는다', () => {
+  assert.equal(nearMidnight(seoul('2026-12-31T23:55:00')), false);
+  assert.equal(nearMidnight(seoul('2026-12-31T23:56:30')), true);
+  assert.equal(nearMidnight(seoul('2026-12-31T23:59:59')), true);
+  assert.equal(nearMidnight(seoul('2027-01-01T00:00:01')), false);
+  assert.equal(nearMidnight(seoul('2026-12-28T23:59:00')), false);
 });

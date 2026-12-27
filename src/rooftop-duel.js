@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=new-year';
+import { loadFigure, wearFigure } from './figures.js?v=year';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const ROOF_Y = 2.38;
@@ -344,7 +344,7 @@ export function createRooftopDuel(building) {
   stage.visible = false;
   building.add(stage);
   const actors = [fighter(stage, false), fighter(stage, true)];
-  loadFigure('duel.glb')
+  loadFigure('duel.glb', 20)
     .then(joints => actors.forEach((actor, index) => dressFighter(actor, joints, index === 1)))
     .catch(error => console.warn('옥상 대결 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
   const burst = new THREE.Group();

@@ -15,6 +15,12 @@ export function untilMidnight(now) {
   return left >= 0 && left <= 60 ? left : null;
 }
 
+// 정각을 앞둔 4분 동안은 거북이 섬이나 산타 같은 다른 사건을 새로 시작하지 않는다.
+export function nearMidnight(now) {
+  const left = (Date.UTC(newYearOf(now), 0, 1) - 9 * hour - now) / second;
+  return left > 0 && left <= 240;
+}
+
 // 제야의 종은 서른세 번이지만 여기서는 열한 번으로 줄인다.
 const tolls = Array.from({ length: 11 }, (_, i) => 4 + i * 4);
 const dawn = 49, length = 78;

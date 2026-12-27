@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure } from './figures.js?v=new-year';
+import { loadFigure } from './figures.js?v=year';
 import { createDrone, escort, flyDrone, makeRoom, sortie, wingSize } from './wing-motion.js?v=relay';
 
 // 기자단이 취재하는 동안 초소형 촬영 드론 세 대가 떠서 함께 찍는다. 모형은 scripts/blender/press_drone.py, 움직임은 wing-motion.js.

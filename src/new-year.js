@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createFireworks } from './fireworks.js';
-import { countdown, isNewYearSeason, midnightStart, newYearOf, show, stageAt, untilMidnight } from './new-year-show.js';
+import { countdown, isNewYearSeason, midnightStart, nearMidnight, newYearOf, show, stageAt, untilMidnight } from './new-year-show.js?v=year';
 
 const size = .80, FLOOR = 1.04, BEAM = 2.06;          // scripts/blender/bosingak.py의 마루와 보 높이
 const pull = -.889, strikeAt = 1.36, rise = 1.15;     // 당목의 자리, 당좌 높이, 불씨가 오르는 시간
@@ -119,7 +119,8 @@ export function createNewYear({ parent, loadScenery, lampGlow, ambient, ocean, x
 
   return {
     hall, touch, events, sky, labelHeight: 3.75,
-    get active() { return playing || waiting; },
+    // 자정 4분 전부터는 자리를 비워 둔다. 다른 사건이 종소리와 겹치지 않는다.
+    get active() { return playing || waiting || nearMidnight(Date.now()); },
     get playing() { return playing; },
     get stage() { return playing ? { at: s, ...stageAt(s) } : null; },
     get season() { return isNewYearSeason(Date.now()); },
@@ -130,15 +131,15 @@ export function createNewYear({ parent, loadScenery, lampGlow, ambient, ocean, x
     update(time, { may, free }, camera, steady, night) {
       const dt = THREE.MathUtils.clamp(time - (last ?? time), 0, .1), before = s;
       last = time;
-      if (!playing) {
-        // 새해 0시에는 다른 사건이 있어도 정각에 첫 종을 친다
-        const left = may ? untilMidnight(Date.now()) : null, lead = show.tolls[0] - midnightStart;
-        if (left !== null && left <= lead && left > 0) start(show.tolls[0] - left);
-        else {
-          waiting = may && (left !== null || isNewYearSeason(Date.now()) && time > nextAt);
-          if (waiting && free && left === null) start(0);
-        }
-      } else s += dt;
+      // 새해 0시에는 다른 사건이 있어도, 눌러서 부른 행사가 이어지고 있어도 정각에 첫 종을 친다
+      const left = may ? untilMidnight(Date.now()) : null, lead = show.tolls[0] - midnightStart;
+      if (left !== null && left <= lead && left > 0 && !(playing && s <= show.tolls[0])) { fireworks.clear(); start(show.tolls[0] - left); }
+      else if (playing) s += dt;
+      else {
+        // 자정 4분 전부터는 저절로 시작하지 않고 정각을 기다린다
+        waiting = may && (left !== null || isNewYearSeason(Date.now()) && time > nextAt && !nearMidnight(Date.now()));
+        if (waiting && free && left === null) start(0);
+      }
       lit.value = night; signLook.emissiveIntensity = night * .6;
       ringers.visible = playing || isNewYearSeason(Date.now());
       let blow = 0, since = 99;

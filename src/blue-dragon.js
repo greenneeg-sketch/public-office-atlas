@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=new-year';
+import { loadFigure, wearFigure } from './figures.js?v=year';
 
 const SECTION_COUNT = 34;
 const SIDES = 9;
@@ -145,7 +145,7 @@ export function createBlueDragon(island, building, summit, flightFloor) {
     return { mesh, section };
   }));
   let scaled = null;
-  loadFigure('dragon.glb').then(joints => {
+  loadFigure('dragon.glb', 12).then(joints => {
     scaled = joints.get('body').map(skinBody);
     root.remove(body, ...spines);
     root.add(...scaled.map(({ mesh }) => mesh));

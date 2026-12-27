@@ -8,7 +8,9 @@ const versions = JSON.parse(globalThis.document?.getElementById('model-versions'
 
 // 모형 파일은 모두 이 줄을 거쳐, 첫 화면에 크게 보이는 것부터 받는다. onStart는 차례가 되어 받기 시작할 때 부른다.
 const queue = createQueue(5);
-export function loadModel(file, onStart) {
+// 사건이 벌어질 때에야 보이는 모형은 after(초) 뒤에 줄을 선다. 첫 화면에 보이는 것이 먼저 온다.
+export async function loadModel(file, onStart, after = 0) {
+  if (after) await new Promise(resolve => setTimeout(resolve, after * 1000));
   return queue(loadRank(file), () => persist(async again => {
     if (!again) onStart?.();
     const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
@@ -47,13 +49,13 @@ export function loadScenery(file, place, buildShell) {
 // scripts/blender/figure.py가 만든 모델을 읽는다. 관절 이름마다 { look, geometry, material } 목록을 돌려준다.
 // 같은 파일은 한 번만 받는다. 좌표는 관절 기준이며, 압축된 정수 좌표를 실수로 풀어 두므로 합치거나 뼈대에 묶을 수 있다.
 const figures = new Map();
-export function loadFigure(file) {
-  if (!figures.has(file)) figures.set(file, readFigure(file));
+export function loadFigure(file, after) {
+  if (!figures.has(file)) figures.set(file, readFigure(file, after));
   return figures.get(file);
 }
 
-async function readFigure(file) {
-  const scene = await loadModel(file);
+async function readFigure(file, after) {
+  const scene = await loadModel(file, undefined, after);
   const joints = new Map();
   for (const joint of scene.children) {
     const parts = [];

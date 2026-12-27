@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadFigure, wearFigure } from './figures.js?v=new-year';
+import { loadFigure, wearFigure } from './figures.js?v=year';
 import { helipad, skyAt, toStage } from './sky-plan.js?v=relay';
 import { createHeli } from './heli-motion.js?v=relay';
 

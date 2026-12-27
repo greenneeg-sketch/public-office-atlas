@@ -627,4 +627,4 @@ for u, z in ((-5.72, 7.55), (.32, 7.55)):
     lathe('fine', 'stone', '#8f9694', [(0, 0), (.20, 0), (.27, .34), (.27, .38), (.235, .38), (.225, .33), (0, .33)], (u, .01, z), n=24)
     shrub = Batch(); leaf_ball(shrub, (u, .60, z), .30, ('#3f6d35', '#558a43', '#6b9c4e'), leaves=90, flat=.95, size=.10); shrub.emit('fine', 'leaf')
 fp.emit('fine', 'panel'); fd.emit('fine', 'metal')
-export('sky-island.glb', reach=1.3, dark=.58, samples=24, apart=False, compress=True, apiece={'sky-fine.glb': ['fine', 'topfine']})
+export('sky-island.glb', reach=1.3, dark=.58, samples=24, apart=False, compress=True, apiece={'sky-fine.glb': ['fine', 'topfine', 'garden']})

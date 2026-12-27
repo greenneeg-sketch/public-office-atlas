@@ -1,6 +1,7 @@
 """기자단·브리핑 발언자와 그 장비. 실제 인물을 닮지 않은 가상의 얼굴이다.
 
 실행: Blender --background --python scripts/blender/press.py
+다음: npx @gltf-transform/cli@4.2.1 meshopt --level high --quantize-position 16 assets/models/reporters.glb assets/models/reporters.glb
 사람은 똑바로 서서 팔을 내린 자세로 만든다(x+가 그 사람의 왼쪽, z+가 앞, 발바닥이 y=0).
 src/press-figure.js가 사람마다 필요한 조각을 골라 뼈대에 묶고, 재질 이름(jacket, sleeve, skin, hair …)마다 색을 입힌다.
 fixed, eye, gloss는 여기서 정한 색을 그대로 쓴다. 관절 자리는 src/crew-pose.js의 rest와 같아야 한다.
