@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { doorLine, fallAngle, levels, lift, nearSky, pond, rimAt, sideDoors, skyAt, studio, terraceAt, toPlan, turnDrum, usher, wallAt } from './sky-plan.js?v=ring';
-import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=ring';
+import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, nearSky, pond, rimAt, sideDoors, skyAt, studio, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=lift';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=lift';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
@@ -211,6 +211,8 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       const other = lobby.door.clone();
       root.add(other);
       lobby.doors = [lobby.door, other];
+      // 승강기 문 네 짝은 승강기에 붙어 다니고, 네 짝은 사람이 있는 층의 문이다
+      lobby.panels = Array.from({ length: 8 }, (_, i) => { const panel = i ? lobby.panel.clone() : lobby.panel; root.add(panel); return panel; });
       plate(menu, 3.6, .9, -14.17, 1.75, 3.1, Math.PI / 2);
       plate(wallScreen, 5.3, 2.82, .66, 4.0, 2.4, -Math.PI / 2);
       faces.forEach(paint => signs.complete && paint());
@@ -221,7 +223,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   setTimeout(load, 2500);
 
   // ---- 승강기: 부르면 오고, 타면 다음 층으로 간다
-  const body = { y: skyAt.y, cabin: 0 };
+  const body = { y: skyAt.y, cabin: 0, gate: 0 };
   let ride = null;
   const here = person => { const [u, w] = toPlan(person.x, person.z); return { u, v: person.y - skyAt.y, w }; };
   const levelOf = v => levels.findIndex(level => Math.abs(level.v - v) < .6);
@@ -241,7 +243,12 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
     },
     move(person, dt) {
       body.y = person.y;
+      if (nearSky(person.x, person.z)) body.gate = liftGate(body.gate, here(person), body.cabin, Boolean(ride), dt);
       if (ride) {
+        // 문에서 떨어져 서고, 문이 다 닫힌 다음 떠난다
+        const { u, w } = here(person);
+        [person.x, person.z] = toStage(u, Math.max(w, damp(w, lift.w, 8, dt)));
+        if (body.gate > 0) return true;
         ride.at = Math.min(1, ride.at + dt / ride.long);
         body.cabin = lerp(ride.from, ride.to, ride.at * ride.at * (3 - 2 * ride.at));
         person.y = body.y = skyAt.y + body.cabin;
@@ -321,6 +328,14 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       if (!lobby) return;
       for (const name of ['hall', 'cab', 'revolve']) lobby[name].visible = close;
       lobby.cab.position.set(lift.u, body.cabin, lift.w);
+      const stop = levels.reduce((best, level) => Math.abs(level.v - looking.y) < Math.abs(best - looking.y) ? level.v : best, 0);
+      const open = body.gate * body.gate * (3 - 2 * body.gate);
+      lobby.panels.forEach((panel, i) => {
+        const side = i % 2 ? 1 : -1, outer = i % 4 > 1, hall = i > 3, here = !hall || Math.abs(stop - body.cabin) < .1;
+        const shutAt = outer ? .37 : .125, at = shutAt + (.52 - shutAt) * (here ? open : 0);
+        panel.position.set(lift.u + side * at, hall ? stop : body.cabin, (hall ? liftDoor - .03 : liftDoor + .05) + (outer ? .012 : -.012));
+        panel.visible = close;
+      });
       const guest = person && nearSky(person.x, person.z) ? here(person) : null;
       if (!reducedMotion.matches || guest) lobby.revolve.rotation.y = turnDrum(lobby.revolve.rotation.y, guest, dt);
       sideDoors.forEach((at, i) => {

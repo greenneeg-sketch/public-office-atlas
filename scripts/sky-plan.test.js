@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addSky, bumps, drum, floorAt, landingAt, levels, lift, nearSky, onAir, plaza, parking, redRing, shut, skyAt, studio, toPlan, toStage, turnDrum, usher, wallAt } from '../src/sky-plan.js';
+import { addSky, bumps, drum, floorAt, landingAt, levels, lift, liftGate, nearSky, onAir, plaza, parking, pond, redRing, shut, skyAt, studio, toPlan, toStage, turnDrum, usher, wallAt } from '../src/sky-plan.js';
 import { createWalker, walk } from '../src/street-motion.js';
 import { createVan, driveVan } from '../src/van-motion.js';
 
@@ -74,7 +74,7 @@ test('회전문 안에 선 사람은 늘 날개 사이에 있다', () => {
 test('붉은 고리는 테두리만 막히고 가운데는 비어 있다', () => {
   const { u, w, v, r, band } = redRing;
   assert.ok(shut(u, 0, w) && shut(u - .9, 0, w) && shut(u + .9, 0, w));
-  assert.ok(!shut(u, 0, w + .6) && !shut(u, 0, w - .6) && !shut(u + r + .3, 0, w));
+  assert.ok(!bumps(u, w + .6, .1, .8) && !bumps(u, w - .6, .1, .8) && !bumps(u + r + .3, w, .1, .8) && Math.hypot(u - pond.u, w - pond.w) < .1);
   assert.ok(bumps(u + r - band / 2, w, v - .2, v + .2) && bumps(u, w, v + r - band, v + r));
   assert.ok(!bumps(u, w, v - .4, v + .4));
   assert.ok(wallAt(u + r - band / 2, v, w) && !wallAt(u, v, w));
@@ -104,6 +104,16 @@ test('섬 어느 쪽으로 달려도 밖으로 떨어지지 않는다', () => {
 test('승강기가 없는 층에서는 통로로 들어가지 못한다', () => {
   assert.ok(shut(lift.u, levels[1].v, lift.w, 0));
   assert.ok(!shut(lift.u, levels[1].v, lift.w, levels[1].v));
+});
+
+test('승강기 문은 승강기가 온 층에서 다가가면 열리고, 닫혀 있으면 막힌다', () => {
+  const v = levels[1].v, near = { u: lift.u, v, w: 8.8 }, run = (gate, guest, cabin, riding) => { for (let i = 0; i < 60; i++) gate = liftGate(gate, guest, cabin, riding, 1 / 60); return gate; };
+  assert.equal(run(0, near, v, false), 1);
+  assert.equal(run(0, near, 0, false), 0);                       // 승강기가 다른 층에 있다
+  assert.equal(run(1, { ...near, w: 5 }, v, false), 0);          // 멀어지면 닫힌다
+  assert.equal(run(1, { u: lift.u, v, w: lift.w }, v, true), 0); // 떠나기 전에 닫힌다
+  assert.equal(run(1, { u: lift.u, v, w: 10.2 }, v, false), 1);  // 문턱에 선 사람은 끼지 않는다
+  assert.ok(shut(lift.u, v, 10.18, v, 0) && !shut(lift.u, v, 10.18, v, 1) && !shut(lift.u, v, lift.w, v, 0));
 });
 
 const fly = (van, world, seconds, input) => { for (let i = 0; i < seconds * 60; i++) driveVan(van, world, { throttle: 0, turn: 0, ...input }, 1 / 60); return van; };

@@ -428,8 +428,8 @@ for i in range(44):                                                             
     stones.box(['#a39a88', '#b9b09d', '#8f8776'][rng.integers(3)], (s, .26, s * .8), (-10 + 4.15 * math.cos(a), .05, 15.8 + 2.75 * math.sin(a)), rng.uniform(0, 3))
 stones.emit('garden', 'stone')
 
-# 사옥 앞의 붉은 고리: 네모난 단면의 띠를 둥글게 말아 세웠다(정문 왼쪽, 길가 쪽)
-rx, ry, rz, R, B, D, e = -8, 1.65, 20, 1.55, .36, .15, .018
+# 사옥 앞의 붉은 고리: 네모난 단면의 띠를 둥글게 말아 세웠다(연못 가운데)
+rx, ry, rz, R, B, D, e = -10, 1.65, 15.8, 1.55, .36, .15, .018
 lathe('garden', 'paint', '#e4695c', [(R, -D + e), (R, D - e), (R - e, D), (R - B + e, D), (R - B, D - e), (R - B, -D + e), (R - B + e, -D), (R - e, -D), (R, -D + e)], (rx, ry, rz), axis='z', n=96)
 hard('garden', 'stone', '#a9a59b', [(rx + x, y, rz + z) for y in (-.05, .13) for x, z in ((-.75, -.34), (.75, -.34), (.75, .34), (-.75, .34))], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], bevel=.015)
 

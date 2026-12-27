@@ -11,6 +11,12 @@ export const levels = [
   { name: '1층 로비', v: 0 }, { name: '7층 구름다리', v: 6 * F }, { name: '옥상 헬리포트', v: 34 }
 ];
 export const lift = { u: -10.35, w: 10.72, half: .48 };
+// 승강기 앞문: 유리 네 짝이 둘씩 양옆으로 겹쳐 열린다. gate는 0이면 닫힘, 1이면 다 열림
+export const liftDoor = lift.w - .54;
+export function liftGate(gate, guest, cabin, riding, dt) {
+  const open = !riding && guest && Math.abs(guest.v - cabin) < .1 && Math.abs(guest.u - lift.u) < 1 && guest.w > lift.w - 2.6;
+  return Math.min(1, Math.max(0, gate + (open ? dt : -dt) / .5));
+}
 export const plaza = { u: -2.7, w: 18.4, yaw: Math.PI }, parking = { u: 2.6, w: 18.6, yaw: Math.PI };
 // 1층 뉴스 스튜디오: 부메랑형 테이블의 중심과 방 [u0, u1, w0, w1], 휘어진 LED 벽
 export const studio = { u: 5.8, w: 1.6, room: [.95, 10.6, -3.9, 6.2], high: 2.9 };
@@ -18,8 +24,8 @@ export const screenWall = { u: 5.8, w: 1.2, r: 4.4, from: 205 * Math.PI / 180, t
 export const sideDoors = [-4.275, -1.125], doorLine = 6.5;
 // 회전문: 양옆은 둥근 유리(가로축에서 bend 라디안까지), 앞뒤로 열려 있다
 export const drum = { u: -2.7, w: 6.5, r: .96, high: 2.1, bend: .75 };
-// 사옥 앞의 붉은 고리: 네모난 단면의 띠를 둥글게 말아 세운 조형물. 띠 너비 band, 두께 deep
-export const redRing = { u: -8, w: 20, v: 1.65, r: 1.55, band: .36, deep: .3 };
+// 연못 가운데의 붉은 고리: 네모난 단면의 띠를 둥글게 말아 세운 조형물. 띠 너비 band, 두께 deep
+export const redRing = { u: -10, w: 15.8, v: 1.65, r: 1.55, band: .36, deep: .3 };
 // 옥상 헬리포트. 취재헬기는 계단 쪽에 문을 두고 옆으로 선다.
 export const helipad = { u: -10.35, w: -11.7, r: 4, v: 35.5, yaw: Math.PI / 2 };
 const pad = { u: -10.35, w: -11.4, r: 4, v: 35.5 };
@@ -128,7 +134,7 @@ export function floorAt(u, v, w) {
   return r < rimAt(a) ? 0 : -Infinity;
 }
 // 사람이 설 수 없는 곳. cabin은 승강기가 멈춘 높이다.
-export function shut(u, v, w, cabin = 0) {
+export function shut(u, v, w, cabin = 0, gate = 1) {
   const floor = floorAt(u, v, w);
   if (floor < v - .7 || floor > v + .7) return true;
   if (v < 3) {
@@ -136,6 +142,7 @@ export function shut(u, v, w, cabin = 0) {
     if (r > rimAt(a) * .985 || inPond(u, w)) return true;
   }
   if (Math.abs(u - lift.u) < .58 && Math.abs(w - lift.w) < .5 && Math.abs(cabin - v) > .3) return true;   // 승강기가 없는 통로
+  if (gate < .75 && Math.abs(w - liftDoor) < .06 && Math.abs(u - lift.u) < .65) return true;
   if (onSet(u, v, w) || onDrum(u, v, w)) return true;
   const low = v + .3, high = v + .82;
   return walls.some(wall => wall[2] < high && wall[3] > low && inside(wall, u, w))
@@ -195,7 +202,7 @@ export function addSky(ground, world, body) {
   ground.blocked = (x, z) => {
     if (!nearSky(x, z)) return blocked(x, z);
     const [u, w] = toPlan(x, z);
-    return shut(u, body.y - skyAt.y, w, body.cabin);
+    return shut(u, body.y - skyAt.y, w, body.cabin, body.gate);
   };
   world.surface = (x, z, y) => {
     const sea = surface(x, z, y);

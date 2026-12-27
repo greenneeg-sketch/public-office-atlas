@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figure import Batch, ball, begin, block, curve, export, hard, lathe, slab, tube
 
 CAB = (-10.35, 0, 10.72)
-begin({'hall': (0, 0, 0), 'cab': CAB, 'door': (0, 0, 0), 'revolve': (-2.7, 0, 6.5)},
+begin({'hall': (0, 0, 0), 'cab': CAB, 'door': (0, 0, 0), 'revolve': (-2.7, 0, 6.5), 'panel': (0, 0, 0)},
       {'floor': (.16, .05, 0), 'paint': (.55, 0, 0), 'metal': (.32, .5, 0), 'wood': (.6, 0, 0), 'glass': (.1, 0, 1), 'leaf': (.8, 0, 0), 'clear': (.05, 0, 1), 'glow': (.5, 0, 1)})
 rng = np.random.default_rng(5)
 F = 1.545
@@ -96,7 +96,7 @@ for x, z in ((-9.0, 4.2), (-8.0, 4.2), (-9.0, 5.5), (-8.0, 5.5)):
 for y, h in ((0, 3.0), (Y, 1.46)):
     for x0, x1 in ((-11.06, -11.0), (-9.7, -9.64)): wall(b, '#d5cdbf', x0, x1, y, y + h, 6.4, 9.0)
     for x0, x1 in ((-14.3, -11.0), (-9.7, -6.3)): wall(b, '#d5cdbf', x0, x1, y, y + h, 6.45, 6.52)
-    wall(g, '#fff2d2', -10.45, -10.25, y + min(h, 1.46) - .02, y + min(h, 1.46), 6.8, 9.8)
+    wall(g, '#fff2d2', -10.45, -10.25, y + h - .08, y + h - .06, 6.8, 8.9 if y == 0 else 9.8)
 for k in range(1, 22):
     if k == 6: continue
     wall(b, '#dfe3e0', -11, -9.7, k * F, k * F + .07, 9.0, 10.12)
@@ -176,16 +176,22 @@ x, _, z = CAB
 wall(b, '#e8ebe8', x - .50, x + .50, -.09, .015, z - .50, z + .50); wall(b, '#e8ebe8', x - .50, x + .50, 1.40, 1.50, z - .50, z + .50)
 wall(g, '#fff6dc', x - .38, x + .38, 1.385, 1.40, z - .38, z + .38)
 for q in (-.49, .49):
-    wall(c, '#b6dcd6', x - .5, x + .5, .02, 1.4, z + q - .008, z + q + .008)
-    wall(m, SILVER, x - .48, x + .48, .48, .51, z + q * .94 - .012, z + q * .94 + .012)
+    if q > 0:                                                                         # 앞은 열리는 문(panel)이 막는다
+        wall(c, '#b6dcd6', x - .5, x + .5, .02, 1.4, z + q - .008, z + q + .008)
+        wall(m, SILVER, x - .48, x + .48, .48, .51, z + q * .94 - .012, z + q * .94 + .012)
     for u in (-.49, .49): wall(m, STEEL, x + u - .02, x + u + .02, 0, 1.42, z + q - .02, z + q + .02)
-wall(m, DARK, x + .2, x + .32, .6, .86, z - .48, z - .465); wall(g, '#ffd27a', x + .235, x + .285, .66, .80, z - .465, z - .46)
+wall(m, STEEL, x + .46, x + .49, .02, .92, z - .42, z - .28); wall(m, DARK, x + .452, x + .46, .58, .88, z - .41, z - .29); wall(g, '#ffd27a', x + .447, x + .452, .66, .80, z - .375, z - .325)
 b.emit('cab', 'paint'); m.emit('cab', 'metal'); c.emit('cab', 'clear'); g.emit('cab', 'glow')
 c, m = Batch(), Batch()
 wall(c, '#a9d2cc', -.46, .46, .05, 1.95, -.012, .012)
 for y in (.03, 1.96): wall(m, SILVER, -.475, .475, y - .03, y + .03, -.02, .02)
 for u in (-.46, .46): wall(m, SILVER, u - .018, u + .018, 0, 1.98, -.02, .02)
 c.emit('door', 'clear'); m.emit('door', 'metal')
+c, m = Batch(), Batch()                                                               # 승강기 문 한 짝(x=0 가운데)
+wall(c, '#a9d2cc', -.115, .115, .03, 1.39, -.005, .005)
+for y in (.03, 1.385): wall(m, SILVER, -.125, .125, y - .02, y + .015, -.009, .009)
+for u in (-.118, .118): wall(m, SILVER, u - .008, u + .008, .01, 1.4, -.009, .009)
+c.emit('panel', 'clear'); m.emit('panel', 'metal')
 x, _, z = (-2.7, 0, 6.5)
 c, m = Batch(), Batch()
 for a in range(4):
