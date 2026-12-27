@@ -49875,7 +49875,7 @@
    "appointmentAnnouncedOn": "2026-10-14",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-chief-of-staff-appointment-source"
@@ -49888,7 +49888,7 @@
    "appointmentAnnouncedOn": "2025-09-29",
    "firstVerifiedOn": "2026-12-13",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-secretary-1-appointment-source"
@@ -49900,7 +49900,7 @@
    "personId": "oh-sang-ho-secretariat",
    "startsOn": "2025-11-11",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-secretary-2-start-source"
@@ -50025,7 +50025,7 @@
    "personId": "kr-person",
    "appointmentAnnouncedOn": "2026-10-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-policy-chief-appointment-source"
@@ -50040,7 +50040,7 @@
    "personId": "kr-person-2",
    "appointmentAnnouncedOn": "2026-11-06",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-political-senior-appointment-source"
@@ -50055,7 +50055,7 @@
    "personId": "kr-person-3",
    "appointmentAnnouncedOn": "2026-06-21",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-communications-senior-appointment-source"
@@ -50070,7 +50070,7 @@
    "personId": "kr-person-4",
    "appointmentAnnouncedOn": "2025-06-29",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-listening-senior-appointment-source"
@@ -50085,7 +50085,7 @@
    "personId": "kr-person-5",
    "appointmentAnnouncedOn": "2026-06-21",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-civil-affairs-senior-appointment-source"
@@ -50100,7 +50100,7 @@
    "personId": "kr-person-6",
    "appointmentAnnouncedOn": "2025-09-09",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-hr-senior-appointment-source"
@@ -50115,7 +50115,7 @@
    "personId": "kr-person-7",
    "appointmentAnnouncedOn": "2025-06-06",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-finance-advisor-appointment-source"
@@ -50130,7 +50130,7 @@
    "personId": "kr-person-8",
    "appointmentAnnouncedOn": "2026-10-01",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-economy-senior-appointment-source"
@@ -50145,7 +50145,7 @@
    "personId": "kr-person-9",
    "appointmentAnnouncedOn": "2026-06-21",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-social-senior-appointment-source"
@@ -50160,7 +50160,7 @@
    "personId": "kr-person-10",
    "appointmentAnnouncedOn": "2026-08-30",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "presidential-ai-senior-appointment-source"
@@ -50175,7 +50175,7 @@
    "personId": "kr-person-11",
    "appointmentAnnouncedOn": "2025-09-29",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-general-affairs-appointment-source"
@@ -50189,7 +50189,7 @@
    "officeId": "secretary-protocol",
    "personId": "kr-person-12",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster"
    ],
@@ -50203,7 +50203,7 @@
    "personId": "kr-person-13",
    "appointmentAnnouncedOn": "2025-10-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-speech-appointment-source"
@@ -50218,7 +50218,7 @@
    "personId": "kr-person-14",
    "startsOn": "2026-11-08",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-situation-start-source"
@@ -50248,7 +50248,7 @@
    "personId": "kr-person-16",
    "appointmentAnnouncedOn": "2026-07-16",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-youth-appointment-source"
@@ -50263,7 +50263,7 @@
    "personId": "kr-person-17",
    "appointmentAnnouncedOn": "2026-03-03",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-political-appointment-source"
@@ -50277,7 +50277,7 @@
    "officeId": "secretary-political-planning",
    "personId": "kr-person-18",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster"
    ],
@@ -50291,7 +50291,7 @@
    "personId": "kr-person-19",
    "appointmentAnnouncedOn": "2025-07-07",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-publicity-planning-appointment-source"
@@ -50305,7 +50305,7 @@
    "officeId": "secretary-national-publicity",
    "personId": "kr-person-20",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster"
    ],
@@ -50319,7 +50319,7 @@
    "personId": "kr-person-21",
    "startsOn": "2026-09-21",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-spokesperson-start-source"
@@ -50333,7 +50333,7 @@
    "personId": "kr-person-22",
    "appointmentAnnouncedOn": "2026-07-30",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-overseas-press-appointment-source"
@@ -50348,7 +50348,7 @@
    "personId": "kr-person-23",
    "appointmentAnnouncedOn": "2026-08-20",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-press-center-appointment-source"
@@ -50363,7 +50363,7 @@
    "personId": "kr-person-24",
    "appointmentAnnouncedOn": "2025-07-09",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-public-listening-appointment-source"
@@ -50378,7 +50378,7 @@
    "personId": "kr-person-25",
    "appointmentAnnouncedOn": "2025-10-27",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-public-conflict-appointment-source"
@@ -50393,7 +50393,7 @@
    "personId": "kr-person-26",
    "startsOn": "2026-04-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-civil-affairs-start-source"
@@ -50407,7 +50407,7 @@
    "personId": "kr-person-27",
    "startsOn": "2026-04-24",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-civil-affairs-start-source"
@@ -50420,7 +50420,7 @@
    "officeId": "secretary-legal",
    "personId": "kr-person-28",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster"
    ],
@@ -50434,7 +50434,7 @@
    "personId": "kr-person-29",
    "startsOn": "2026-06-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-judicial-reform-start-source"
@@ -50448,7 +50448,7 @@
    "personId": "kr-person-30",
    "appointmentAnnouncedOn": "2025-06-05",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-human-resources-appointment-source"
@@ -50463,7 +50463,7 @@
    "personId": "kr-person-31",
    "appointmentAnnouncedOn": "2025-09-28",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-balanced-hr-appointment-source"
@@ -50478,7 +50478,7 @@
    "personId": "kr-person-32",
    "appointmentAnnouncedOn": "2026-07-30",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-national-agenda-appointment-source"
@@ -50493,7 +50493,7 @@
    "personId": "kr-person-33",
    "appointmentAnnouncedOn": "2026-01-23",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-economic-growth-appointment-source"
@@ -50508,7 +50508,7 @@
    "personId": "kr-person-34",
    "appointmentAnnouncedOn": "2025-06-11",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-industry-policy-appointment-source"
@@ -50523,7 +50523,7 @@
    "personId": "kr-person-35",
    "startsOn": "2025-06-06",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-agriculture-start-source"
@@ -50537,7 +50537,7 @@
    "personId": "kr-person-36",
    "appointmentAnnouncedOn": "2025-09-09",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "kr-person-36-photo"
@@ -50552,7 +50552,7 @@
    "personId": "kr-person-37",
    "appointmentAnnouncedOn": "2026-01-26",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-marine-appointment-source"
@@ -50567,7 +50567,7 @@
    "personId": "kr-person-38",
    "startsOn": "2026-12-04",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-health-start-source"
@@ -50581,7 +50581,7 @@
    "personId": "kr-person-39",
    "startsOn": "2025-07-22",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-labor-start-source"
@@ -50595,7 +50595,7 @@
    "personId": "kr-person-40",
    "startsOn": "2025-09-25",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "education-secretary-resignation-edpl",
@@ -50611,7 +50611,7 @@
    "personId": "kr-person-41",
    "startsOn": "2026-12-04",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-health-start-source"
@@ -50625,7 +50625,7 @@
    "personId": "kr-person-42",
    "appointmentAnnouncedOn": "2026-11-02",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-ai-policy-appointment-source"
@@ -50640,7 +50640,7 @@
    "personId": "kr-person-43",
    "appointmentAnnouncedOn": "2026-02-23",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-population-appointment-source"
@@ -50655,7 +50655,7 @@
    "personId": "kr-person-44",
    "appointmentAnnouncedOn": "2025-06-26",
    "endsOn": null,
-   "lastVerifiedOn": "2026-12-13",
+   "lastVerifiedOn": "2026-12-28",
    "sourceIds": [
     "president-secretariat-roster",
     "secretary-climate-appointment-source"
