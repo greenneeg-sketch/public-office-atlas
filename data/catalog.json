@@ -20539,7 +20539,8 @@
    "profileUrl": "https://www.assembly.go.kr/members/22nd/HANJUNHO/",
    "relatedSourceIds": [
     "han-jun-ho-interior-approval",
-    "han-jun-ho-interior-start"
+    "han-jun-ho-interior-start",
+    "interior-minister-profile-bio"
    ],
    "photo": {
     "capturedOn": "2026-12-17",
@@ -20553,6 +20554,56 @@
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "sourceId": "han-jun-ho-photo",
     "url": "https://img1.newsis.com/2026/12/17/NISI20261217_0021571392_web.jpg"
+   },
+   "bio": {
+    "bornOn": "1974",
+    "birthPlace": "전북 전주",
+    "education": [
+     "원광보건전문대학",
+     "연세대학교",
+     "가톨릭대학교 대학원 석사"
+    ],
+    "career": [
+     {
+      "title": "MBC 문화방송 아나운서 등",
+      "from": "2003.12",
+      "to": "2018.03"
+     },
+     {
+      "title": "대통령비서실 국민소통수석비서관실 행정관",
+      "from": "2018.09",
+      "to": "2019.02"
+     },
+     {
+      "title": "제21대 국회의원(경기 고양시을)",
+      "from": "2020.05",
+      "to": "2024.05"
+     },
+     {
+      "title": "더불어민주당 원내대변인",
+      "from": "2021.04",
+      "to": "2022.03"
+     },
+     {
+      "title": "더불어민주당 홍보위원장",
+      "from": "2022.09",
+      "to": "2023.12"
+     },
+     {
+      "title": "제22대 국회의원(경기 고양시을)",
+      "from": "2024.05"
+     },
+     {
+      "title": "더불어민주당 최고위원",
+      "from": "2024.08",
+      "to": "2025.12"
+     },
+     {
+      "title": "행정안전부 장관",
+      "from": "2026.12"
+     }
+    ],
+    "source": "interior-minister-profile-bio"
    }
   },
   {
@@ -23027,7 +23078,8 @@
    "name": "조용범",
    "profileUrl": "https://www.mpb.go.kr/web/main/contents/M006-002-001",
    "relatedSourceIds": [
-    "budget-vice-minister-record"
+    "budget-vice-minister-record",
+    "budget-vice-minister-profile-bio"
    ],
    "photo": {
     "url": "https://image.newdaily.co.kr/site/data/img/2026/07/20/2026072000249_0.jpg",
@@ -23040,6 +23092,52 @@
      0,
      0
     ]
+   },
+   "bio": {
+    "education": [
+     "제주대학교 사범대학 부설고등학교",
+     "서울대학교 법학 학사",
+     "미국 위스콘신대학교 법학 석사"
+    ],
+    "career": [
+     {
+      "title": "기획재정부 예산총괄과장",
+      "on": "2017.02"
+     },
+     {
+      "title": "일본 아시아개발은행연구소(ADBI) 수석전문관",
+      "on": "2018.09"
+     },
+     {
+      "title": "대통령비서실 경제정책비서관실 선임행정관",
+      "on": "2021.04"
+     },
+     {
+      "title": "기획재정부 대변인",
+      "on": "2022.06"
+     },
+     {
+      "title": "기획재정부 사회예산심의관",
+      "on": "2023.08"
+     },
+     {
+      "title": "기획재정부 예산총괄심의관",
+      "on": "2025.04"
+     },
+     {
+      "title": "기획재정부 예산실장",
+      "on": "2025.12"
+     },
+     {
+      "title": "기획예산처 예산실장",
+      "on": "2026.01"
+     },
+     {
+      "title": "기획예산처 차관",
+      "from": "2026.07"
+     }
+    ],
+    "source": "budget-vice-minister-profile-bio"
    }
   },
   {
@@ -23139,13 +23237,28 @@
    "profileUrl": "https://www.korea.kr/briefing/presidentView.do?newsId=148973652",
    "relatedSourceIds": [
     "industry-vice-appointed",
-    "industry-vice-verified"
+    "industry-vice-verified",
+    "industry-vice-minister-profile-bio"
    ],
    "photo": {
     "url": "https://image.ajunews.com/content/image/2026/10/16/20261016141451636123.jpg",
     "sourceId": "park-dong-il-industry-photo",
     "credit": "아주경제",
     "rights": "출처 표시 · 언론/기관 제공 사진"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "산업통상부 제조산업정책관"
+     },
+     {
+      "title": "산업통상부 산업정책실장"
+     },
+     {
+      "title": "산업통상부 차관"
+     }
+    ],
+    "source": "industry-vice-minister-profile-bio"
    }
   },
   {
@@ -23280,13 +23393,25 @@
    "name": "김창섭",
    "profileUrl": "https://www.yna.co.kr/amp/view/AKR20261029156451001",
    "relatedSourceIds": [
-    "nis-audit-20261029"
+    "nis-audit-20261029",
+    "nis-3-profile-bio"
    ],
    "photo": {
     "url": "https://image.news1.kr/system/photos/2026/9/3/8086153/high.jpg",
     "sourceId": "kim-chang-seop-nis-photo",
     "credit": "뉴스1",
     "rights": "출처 표시 · 언론/기관 제공 사진"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "국가정보원 과학기술부서장"
+     },
+     {
+      "title": "국가정보원 제3차장"
+     }
+    ],
+    "source": "nis-3-profile-bio"
    }
   },
   {
@@ -25770,13 +25895,27 @@
    "id": "kp-person-8",
    "name": "신영일",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-8-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049950.png",
     "sourceId": "kp-person-8-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 정치국 위원, 당 비서, 당 부장, 당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-8-photo"
    }
   },
   {
@@ -25784,13 +25923,51 @@
    "name": "리히용",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-9-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049822.png",
     "sourceId": "kp-person-9-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 정치국 후보위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "당 중앙검사위원회 부위원장",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 정치국 후보위원 임명",
+      "on": "2023.01"
+     },
+     {
+      "title": "평안북도 당위원회 책임비서",
+      "on": "2024.07"
+     },
+     {
+      "title": "당 중앙검사위원장, 당 간부부장, 당 비서, 당 정치국 위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 부장, 당 비서, 당중앙검사위원장, 당 정치국 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 법제위원장, 국무위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-9-photo"
    }
   },
   {
@@ -25798,13 +25975,43 @@
    "name": "주창일",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-10-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000013559.png",
     "sourceId": "kp-person-10-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 선전선동부 부장 임명",
+      "on": "2023.01"
+     },
+     {
+      "title": "당 정치국 후보위원 임명",
+      "on": "2023.01"
+     },
+     {
+      "title": "당 선전선동부 부장",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 부장, 당 비서, 당 정치국 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "국무위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "당 정치국 상무위원, 최고인민회의 상임위원장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-10-photo"
    }
   },
   {
@@ -25842,13 +26049,47 @@
    "id": "kp-person-12",
    "name": "안금철",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-12-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000020536.jpg",
     "sourceId": "kp-person-12-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제13기 대의원",
+      "on": "2014.09"
+     },
+     {
+      "title": "평안남도 당위원회 책임비서",
+      "on": "2021.01"
+     },
+     {
+      "title": "최고인민회의 법제위원회위원 임명",
+      "on": "2021.09"
+     },
+     {
+      "title": "금속공업상 임명",
+      "on": "2023.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.03"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 부장, 당 비서, 당 정치국 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 예산위원장, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-12-photo"
    }
   },
   {
@@ -25939,13 +26180,39 @@
    "name": "김성기",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-15-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049951.png",
     "sourceId": "kp-person-15-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "군 중장",
+      "on": "2022.04"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙군사위원회 위원, 당 정치국 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 총정치국장",
+      "on": "2026.03"
+     },
+     {
+      "title": "국방상",
+      "on": "2026.08"
+     }
+    ],
+    "source": "kp-person-15-photo"
    }
   },
   {
@@ -25999,13 +26266,43 @@
    "name": "박정근",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-17-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000002905.jpg",
     "sourceId": "kp-person-17-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 정치국 후보위원, 내각부총리 겸 국가계획위원회 위원장, 당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 정치국 위원",
+      "on": "2022.01"
+     },
+     {
+      "title": "당 정치국 위원, 내각 부총리",
+      "on": "2022.06"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 정치국 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "내각 부총리 겸 국가계획위원장, 최고인민회의 예산위원회 부위원장, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-17-photo"
    }
   },
   {
@@ -26103,26 +26400,82 @@
    "id": "kp-person-21",
    "name": "박광웅",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-21-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049857.png",
     "sourceId": "kp-person-21-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원, 당 중앙검사위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 부장, 당중앙검사위원회 부위원장, 당 정치국 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 상임위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-21-photo"
    }
   },
   {
    "id": "kp-person-22",
    "name": "주철규",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-22-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000024148.jpg",
     "sourceId": "kp-person-22-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "농업상",
+      "on": "2021.01"
+     },
+     {
+      "title": "내각 부총리",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "내각부총리, 당 정치국 후보위원",
+      "on": "2022.06"
+     },
+     {
+      "title": "당 농업부장",
+      "on": "2023.12"
+     },
+     {
+      "title": "내각 부총리 겸 농업위원장 해임",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 부장, 당 정치국 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-22-photo"
    }
   },
   {
@@ -26130,13 +26483,51 @@
    "name": "전현철",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-23-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000023951.jpg",
     "sourceId": "kp-person-23-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 비서 해임",
+      "on": "2023.06"
+     },
+     {
+      "title": "정치국 위원 소환",
+      "on": "2023.06"
+     },
+     {
+      "title": "당 중앙위 비서국 비서",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 경제부장",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위 정치국 위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 정치국 위원, 당 비서, 당 부장 해임",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 정치국 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "내각 부총리, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-23-photo"
    }
   },
   {
@@ -26144,13 +26535,51 @@
    "name": "박훈",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-24-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049808.jpg",
     "sourceId": "kp-person-24-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "건설건재공업상(유임)",
+      "on": "2019.04"
+     },
+     {
+      "title": "내각 부총리",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "내각 부총리 유임",
+      "on": "2022.06"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 정치국 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "내각 부총리, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-24-photo"
    }
   },
   {
@@ -26238,13 +26667,31 @@
    "name": "리창대",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-27-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049885.jpg",
     "sourceId": "kp-person-27-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 정치국 후보위원",
+      "on": "2022.06"
+     },
+     {
+      "title": "국가보위성",
+      "on": "2022.06"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 정치국 후보위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-27-photo"
    }
   },
   {
@@ -26252,13 +26699,43 @@
    "name": "방두섭",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-28-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000043250.png",
     "sourceId": "kp-person-28-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "사회안전성 상",
+      "on": "2024.07"
+     },
+     {
+      "title": "최고인민회의 법제위원장",
+      "on": "2024.10"
+     },
+     {
+      "title": "당 중앙위원회 정치국 후보위원, 당중앙군사위원회 위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙군사위원회 위원, 당 정치국 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "국무위원회 위원, 사회안전상(내각 소속), 최고인민회의 법제위원회 부위원장, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원선거를 위한 중앙선거위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-28-photo"
    }
   },
   {
@@ -26266,13 +26743,51 @@
    "name": "김철원",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-29-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049909.png",
     "sourceId": "kp-person-29-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "중앙검찰소 소장",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위 정치국 후보위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "최고인민회의 법제위원회 위원",
+      "on": "2025.01"
+     },
+     {
+      "title": "최고검찰소 소장",
+      "on": "2025.01"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 정치국 후보위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "국무위원회 위원, 최고검찰소 소장, 최고인민회의 법제위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-29-photo"
    }
   },
   {
@@ -26331,13 +26846,43 @@
    "id": "kp-person-extra-1",
    "name": "김형식",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-1-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000040927.png",
     "sourceId": "kp-person-extra-1-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 법무부 부장, 당 정치국 후보위원, 당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위 정치국 후보위원",
+      "on": "2022.06"
+     },
+     {
+      "title": "당중앙검사위원회 부위원장",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 부의장, 최고인민회의 상임위원회 부위원장, 최고인민회의 외교위원회 위원, 최고인민회의 제15기대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원을 위한 중앙선거위원장",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-1-photo"
    }
   },
   {
@@ -26404,39 +26949,109 @@
    "id": "kp-person-extra-4",
    "name": "리경일",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-4-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049939.png",
     "sourceId": "kp-person-extra-4-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2022.12"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 내각 부총리",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-4-photo"
    }
   },
   {
    "id": "kp-person-extra-5",
    "name": "김창석",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-5-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049893.jpg",
     "sourceId": "kp-person-extra-5-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "경공업성 상 임명, 당 중앙위원회 후보위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 내각 부총리",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-5-photo"
    }
   },
   {
    "id": "kp-person-extra-6",
    "name": "전승국",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-6-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000001799.png",
     "sourceId": "kp-person-extra-6-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "내각 부총리, 당 중앙위원회 후보위원",
+      "on": "2022.06"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "당중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 내각 부총리",
+      "on": "2026.03"
+     },
+     {
+      "title": "당 정치국 위원, 내각 부총리, 국가계획위원장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-extra-6-photo"
    }
   },
   {
@@ -26444,26 +27059,82 @@
    "name": "김금철",
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
-    "kp-person-extra-7-portrait-reference"
+    "kp-person-extra-7-portrait-reference",
+    "kp-person-extra-7-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049869.jpg",
     "sourceId": "kp-person-extra-7-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "내각 사무장",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "국가체육지도위원회 위원",
+      "on": "2024.08"
+     },
+     {
+      "title": "당중앙위원회",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 내각 사무장",
+      "on": "2026.03"
+     },
+     {
+      "title": "국가체육지도위원회 위원",
+      "on": "2026.08"
+     }
+    ],
+    "source": "kp-person-extra-7-photo"
    }
   },
   {
    "id": "kp-person-extra-8",
    "name": "김광남",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-8-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049938.png",
     "sourceId": "kp-person-extra-8-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 금속공업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-8-photo"
    }
   },
   {
@@ -26471,52 +27142,128 @@
    "name": "김선명",
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
-    "kp-person-extra-9-portrait-reference"
+    "kp-person-extra-9-portrait-reference",
+    "kp-person-extra-9-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000020357.png",
     "sourceId": "kp-person-extra-9-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "화학공업상",
+      "on": "2026.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 화학공업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-9-photo"
    }
   },
   {
    "id": "kp-person-extra-10",
    "name": "김유일",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-10-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000004828.jpg",
     "sourceId": "kp-person-extra-10-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "전력공업성 상",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 전력공업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-10-photo"
    }
   },
   {
    "id": "kp-person-extra-11",
    "name": "리영철",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-11-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049979.png",
     "sourceId": "kp-person-extra-11-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "석탄공업성 부상",
+      "on": "2026.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "석탄공업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-11-photo"
    }
   },
   {
    "id": "kp-person-extra-12",
    "name": "김하규",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-12-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000984.png",
     "sourceId": "kp-person-extra-12-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 철도상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-12-photo"
    }
   },
   {
@@ -26536,52 +27283,136 @@
    "id": "kp-person-extra-14",
    "name": "리상도",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-14-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000015558.png",
     "sourceId": "kp-person-extra-14-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "채취공업상",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 채취공업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-14-photo"
    }
   },
   {
    "id": "kp-person-extra-15",
    "name": "권성환",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-15-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049930.png",
     "sourceId": "kp-person-extra-15-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "자원개발상, 당 중앙위원회 후보위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 자원개발상",
+      "on": "2026.03"
+     },
+     {
+      "title": "당중앙위원회 위원",
+      "on": "2026.06"
+     }
+    ],
+    "source": "kp-person-extra-15-photo"
    }
   },
   {
    "id": "kp-person-extra-16",
    "name": "한영호",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-16-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049981.png",
     "sourceId": "kp-person-extra-16-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 임업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-16-photo"
    }
   },
   {
    "id": "kp-person-extra-17",
    "name": "리광남",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-17-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049982.png",
     "sourceId": "kp-person-extra-17-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "대안중기계연합기업소 지배인",
+      "on": "2022.06"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 기계공업상",
+      "on": "2026.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-extra-17-photo"
    }
   },
   {
@@ -26611,13 +27442,31 @@
    "id": "kp-person-extra-19",
    "name": "김광일",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-19-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049966.png",
     "sourceId": "kp-person-extra-19-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "제2경제위원회 선박공업상",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-19-photo"
    }
   },
   {
@@ -26651,13 +27500,43 @@
    "id": "kp-person-extra-21",
    "name": "서종진",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-21-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049871.jpg",
     "sourceId": "kp-person-extra-21-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "건설건재공업성 상",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2022.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 건설건재공업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-21-photo"
    }
   },
   {
@@ -26665,104 +27544,296 @@
    "name": "양기성",
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
-    "kp-person-extra-22-portrait-reference"
+    "kp-person-extra-22-portrait-reference",
+    "kp-person-extra-22-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049983.png",
     "sourceId": "kp-person-extra-22-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 국가건설감독상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-22-photo"
    }
   },
   {
    "id": "kp-person-extra-23",
    "name": "리용근",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-23-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049984.png",
     "sourceId": "kp-person-extra-23-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "김정숙평양방직공장 지배인",
+      "on": "2023.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 경공업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-23-photo"
    }
   },
   {
    "id": "kp-person-extra-24",
    "name": "김철범",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-24-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049918.jpg",
     "sourceId": "kp-person-extra-24-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 지방공업상, 최고인민회의 예산위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-24-photo"
    }
   },
   {
    "id": "kp-person-extra-25",
    "name": "윤성철",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-25-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049985.png",
     "sourceId": "kp-person-extra-25-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 수산상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-25-photo"
    }
   },
   {
    "id": "kp-person-extra-26",
    "name": "리명국",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-26-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049917.png",
     "sourceId": "kp-person-extra-26-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "재정상",
+      "on": "2024.07"
+     },
+     {
+      "title": "빙상협회 위원장",
+      "on": "2025.08"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 재정상, 최고인민회의 예산위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-26-photo"
    }
   },
   {
    "id": "kp-person-extra-27",
    "name": "진금송",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-27-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049876.jpg",
     "sourceId": "kp-person-extra-27-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "노동상",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2022.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 노동상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-27-photo"
    }
   },
   {
    "id": "kp-person-extra-28",
    "name": "윤정호",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-28-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000009608.jpg",
     "sourceId": "kp-person-extra-28-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "대외경제상",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "최고인민회의 외교위원회 위원",
+      "on": "2025.01"
+     },
+     {
+      "title": "축구협회 위원장 해임",
+      "on": "2025.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 대외경제상, 최고인민회의 외교위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-28-photo"
    }
   },
   {
    "id": "kp-person-extra-29",
    "name": "김성빈",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-29-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049924.png",
     "sourceId": "kp-person-extra-29-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "조선과학기술총연맹 중앙위원장",
+      "on": "2024"
+     },
+     {
+      "title": "국가과학기술위원장",
+      "on": "2024.10"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "조선과학기술총연맹 중앙위원장",
+      "on": "2025.01"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 국가과학기술위원장",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-29-photo"
    }
   },
   {
@@ -26796,13 +27867,27 @@
    "id": "kp-person-extra-31",
    "name": "양영진",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-31-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049986.png",
     "sourceId": "kp-person-extra-31-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 국토환경보호상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-31-photo"
    }
   },
   {
@@ -26810,13 +27895,43 @@
    "name": "김선일",
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
-    "kp-person-extra-32-portrait-reference"
+    "kp-person-extra-32-portrait-reference",
+    "kp-person-extra-32-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000037413.jpg",
     "sourceId": "kp-person-extra-32-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "평양시 중국역 인민위원회 위원장",
+      "on": "2021"
+     },
+     {
+      "title": "황해북도 인민위원회 위원장",
+      "on": "2023"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 도시경영상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-32-photo"
    }
   },
   {
@@ -26824,26 +27939,78 @@
    "name": "김철남",
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
-    "kp-person-extra-33-portrait-reference"
+    "kp-person-extra-33-portrait-reference",
+    "kp-person-extra-33-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000025058.png",
     "sourceId": "kp-person-extra-33-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "양강도 인민위원회 위원장",
+      "on": "2023"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "재해방지상, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-33-photo"
    }
   },
   {
    "id": "kp-person-extra-34",
    "name": "김광진",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-34-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000909.jpg",
     "sourceId": "kp-person-extra-34-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "수매양정성 상 임명",
+      "on": "2023.09"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "양곡관리상",
+      "on": "2025.02"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 양곡관리상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-34-photo"
    }
   },
   {
@@ -26851,104 +28018,300 @@
    "name": "김영식",
    "relatedSourceIds": [
     "north-korea-government-chart-2026",
-    "kp-person-extra-35-portrait-reference"
+    "kp-person-extra-35-portrait-reference",
+    "kp-person-extra-35-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000007769.png",
     "sourceId": "kp-person-extra-35-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "함경남도인민위원장",
+      "on": "2021"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "상업상",
+      "on": "2024.12"
+     },
+     {
+      "title": "조선요리협회 중앙위원장",
+      "on": "2025.04"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 상업상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-35-photo"
    }
   },
   {
    "id": "kp-person-extra-36",
    "name": "김두원",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-36-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000006624.png",
     "sourceId": "kp-person-extra-36-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 보건상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-36-photo"
    }
   },
   {
    "id": "kp-person-extra-37",
    "name": "현은철",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-37-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049968.png",
     "sourceId": "kp-person-extra-37-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "문화상",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-37-photo"
    }
   },
   {
    "id": "kp-person-extra-38",
    "name": "김일국",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-38-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000043693.jpg",
     "sourceId": "kp-person-extra-38-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "조선올림픽위원회 위원장",
+      "on": "2017.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2018.04"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "체육상(유임)",
+      "on": "2019.04"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "축구협회 위원장",
+      "on": "2025.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 체육상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-38-photo"
    }
   },
   {
    "id": "kp-person-extra-39",
    "name": "백민광",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-39-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049903.jpg",
     "sourceId": "kp-person-extra-39-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "중앙은행 총재 임명",
+      "on": "2023.09"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 중앙은행 총재",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-39-photo"
    }
   },
   {
    "id": "kp-person-extra-40",
    "name": "리철산",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-40-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000013091.jpg",
     "sourceId": "kp-person-extra-40-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원, 중앙통계국 국장",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2022.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 중앙통계국 국장",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-40-photo"
    }
   },
   {
    "id": "kp-person-extra-41",
    "name": "최근영",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-41-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049900.jpg",
     "sourceId": "kp-person-extra-41-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.03"
+     },
+     {
+      "title": "중앙재판소장 임명",
+      "on": "2023.03"
+     },
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2023.06"
+     },
+     {
+      "title": "최고인민회의 법제위원회 위원 임명",
+      "on": "2023.09"
+     },
+     {
+      "title": "최고재판소 소장",
+      "on": "2025.01"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 중앙검사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고재판소 소장, 최고인민회의 법제위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-41-photo"
    }
   },
   {
    "id": "kp-person-extra-42",
    "name": "리영철",
    "relatedSourceIds": [
-    "north-korea-government-chart-2026"
+    "north-korea-government-chart-2026",
+    "kp-person-extra-42-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049987.png",
     "sourceId": "kp-person-extra-42-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 교육상",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-extra-42-photo"
    }
   },
   {
@@ -29231,578 +30594,1789 @@
    "id": "kp-person-x1001",
    "name": "최춘길",
    "relatedSourceIds": [
-    "kp-person-x1001-portrait-reference"
+    "kp-person-x1001-portrait-reference",
+    "kp-person-x1001-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049952.png",
     "sourceId": "kp-person-x1001-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2020.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2022.01"
+     },
+     {
+      "title": "당 민방위부장",
+      "on": "2026.02"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 부장, 당중앙군사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1001-photo"
    }
   },
   {
    "id": "kp-person-x1002",
    "name": "김성철",
    "relatedSourceIds": [
-    "kp-person-x1002-portrait-reference"
+    "kp-person-x1002-portrait-reference",
+    "kp-person-x1002-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000006968.png",
     "sourceId": "kp-person-x1002-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당 부장",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1002-photo"
    }
   },
   {
    "id": "kp-person-x1003",
    "name": "김정식",
    "relatedSourceIds": [
-    "kp-person-x1003-portrait-reference"
+    "kp-person-x1003-portrait-reference",
+    "kp-person-x1003-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000181.png",
     "sourceId": "kp-person-x1003-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "군 대장",
+      "on": "2022.11"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 제1부부장",
+      "on": "2024"
+     },
+     {
+      "title": "당 중앙군사위원회 위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙군사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙군사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "당 중앙군사위원회 군사위원",
+      "on": "2026.09"
+     }
+    ],
+    "source": "kp-person-x1003-photo"
    }
   },
   {
    "id": "kp-person-x1004",
    "name": "리창호",
    "relatedSourceIds": [
-    "kp-person-x1004-portrait-reference"
+    "kp-person-x1004-portrait-reference",
+    "kp-person-x1004-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000002307.jpg",
     "sourceId": "kp-person-x1004-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙군사위원회 위원",
+      "on": "2022.06"
+     },
+     {
+      "title": "군 총참모부 정찰총국장",
+      "on": "2022.06"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙군사위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1004-photo"
    }
   },
   {
    "id": "kp-person-x1005",
    "name": "김철삼",
    "relatedSourceIds": [
-    "kp-person-x1005-portrait-reference"
+    "kp-person-x1005-portrait-reference",
+    "kp-person-x1005-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000012332.png",
     "sourceId": "kp-person-x1005-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위 정치국 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "함경북도 당 위원회 책임비서 해임",
+      "on": "2023.12"
+     },
+     {
+      "title": "평안북도 당위원회 책임비서",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 정치국 후보위원, 당 중앙검사위원회 부위원장 해임",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 규율조사부장 해임",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 부위원장",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "평안북도 당 책임비서 해임 식별",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1005-photo"
    }
   },
   {
    "id": "kp-person-x1006",
    "name": "최준호",
    "relatedSourceIds": [
-    "kp-person-x1006-portrait-reference"
+    "kp-person-x1006-portrait-reference",
+    "kp-person-x1006-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049908.png",
     "sourceId": "kp-person-x1006-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 조직지도부 부부장",
+      "on": "2023.12"
+     },
+     {
+      "title": "당중앙검사위원회 위원, 당중앙위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1006-photo"
    }
   },
   {
    "id": "kp-person-x1007",
    "name": "박광식",
    "relatedSourceIds": [
-    "kp-person-x1007-portrait-reference"
+    "kp-person-x1007-portrait-reference",
+    "kp-person-x1007-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000007138.jpg",
     "sourceId": "kp-person-x1007-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1007-photo"
    }
   },
   {
    "id": "kp-person-x1008",
    "name": "전태수",
    "relatedSourceIds": [
-    "kp-person-x1008-portrait-reference"
+    "kp-person-x1008-portrait-reference",
+    "kp-person-x1008-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049862.jpg",
     "sourceId": "kp-person-x1008-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 법무부 부부장",
+      "on": "2021.06"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1008-photo"
    }
   },
   {
    "id": "kp-person-x1009",
    "name": "정인철",
    "relatedSourceIds": [
-    "kp-person-x1009-portrait-reference"
+    "kp-person-x1009-portrait-reference",
+    "kp-person-x1009-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000003367.png",
     "sourceId": "kp-person-x1009-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원. 당중앙검사위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1009-photo"
    }
   },
   {
    "id": "kp-person-x1010",
    "name": "리성철",
    "relatedSourceIds": [
-    "kp-person-x1010-portrait-reference"
+    "kp-person-x1010-portrait-reference",
+    "kp-person-x1010-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049954.jpg",
     "sourceId": "kp-person-x1010-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "사회안전성 부상",
+      "on": "2024.06"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1010-photo"
    }
   },
   {
    "id": "kp-person-x1011",
    "name": "조정철",
-   "relatedSourceIds": [],
-   "portalId": "49973"
+   "relatedSourceIds": [
+    "kp-person-x1011-profile-bio"
+   ],
+   "portalId": "49973",
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1011-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1012",
    "name": "박진명",
-   "relatedSourceIds": [],
-   "portalId": "49955"
+   "relatedSourceIds": [
+    "kp-person-x1012-profile-bio"
+   ],
+   "portalId": "49955",
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1012-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1013",
    "name": "배성철",
-   "relatedSourceIds": [],
-   "portalId": "49974"
+   "relatedSourceIds": [
+    "kp-person-x1013-profile-bio"
+   ],
+   "portalId": "49974",
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1013-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1014",
    "name": "강명철",
-   "relatedSourceIds": [],
+   "relatedSourceIds": [
+    "kp-person-x1014-photo"
+   ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000043498.jpg",
     "sourceId": "kp-person-x1014-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제13기 대의원",
+      "on": "2014.03"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2014.04"
+     },
+     {
+      "title": "조선그리스도교연맹 중앙위원회 위원장",
+      "on": "2016.09"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2022.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1014-photo"
    }
   },
   {
    "id": "kp-person-x1015",
    "name": "오동일",
    "relatedSourceIds": [
-    "kp-person-x1015-portrait-reference"
+    "kp-person-x1015-portrait-reference",
+    "kp-person-x1015-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049858.jpg",
     "sourceId": "kp-person-x1015-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙검사위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     }
+    ],
+    "source": "kp-person-x1015-photo"
    }
   },
   {
    "id": "kp-person-x1016",
    "name": "김수길",
    "relatedSourceIds": [
-    "kp-person-x1016-portrait-reference"
+    "kp-person-x1016-portrait-reference",
+    "kp-person-x1016-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000127.JPG",
     "sourceId": "kp-person-x1016-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "bornOn": "1950-01-01",
+    "career": [
+     {
+      "title": "당 정치국 위원, 국무위원회 위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "강원도 당 위원회 책임비서 소환",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "평양직할시 당 위원회 책임비서 임명",
+      "on": "2023.01"
+     },
+     {
+      "title": "당 정치국 후보위원 임명",
+      "on": "2023.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1016-photo"
    }
   },
   {
    "id": "kp-person-x1017",
    "name": "서창렬",
    "relatedSourceIds": [
-    "kp-person-x1017-portrait-reference"
+    "kp-person-x1017-portrait-reference",
+    "kp-person-x1017-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049975.png",
     "sourceId": "kp-person-x1017-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "남포시 당 책임비서, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1017-photo"
    }
   },
   {
    "id": "kp-person-x1018",
    "name": "박성철",
-   "relatedSourceIds": [],
+   "relatedSourceIds": [
+    "kp-person-x1018-photo"
+   ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049927.png",
     "sourceId": "kp-person-x1018-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "황해남도 당 책임비서",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "황해남도당 책임비서에서 소환",
+      "on": "2023.01"
+     },
+     {
+      "title": "당 간부",
+      "on": "2024.11"
+     },
+     {
+      "title": "조선노동당 중앙위원회 부부장",
+      "on": "2025.08"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "개성시 당 책임비서, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1018-photo"
    }
   },
   {
    "id": "kp-person-x1019",
    "name": "신영철",
    "relatedSourceIds": [
-    "kp-person-x1019-portrait-reference"
+    "kp-person-x1019-portrait-reference",
+    "kp-person-x1019-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000003472.jpg",
     "sourceId": "kp-person-x1019-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "bornOn": "1959",
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2017.10"
+     },
+     {
+      "title": "나선시 당 위원회 위원장",
+      "on": "2018.02"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2018.04"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "나선특별시 당위원회 책임비서",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1019-photo"
    }
   },
   {
    "id": "kp-person-x1020",
    "name": "리경철",
    "relatedSourceIds": [
-    "kp-person-x1020-portrait-reference"
+    "kp-person-x1020-portrait-reference",
+    "kp-person-x1020-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000013353.png",
     "sourceId": "kp-person-x1020-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2022.01"
+     },
+     {
+      "title": "평안남도 당 위원회 책임비서",
+      "on": "2023.09"
+     },
+     {
+      "title": "당 중앙검사위원회 위원 해임",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "당 정치국 위원, 당 비서, 규율조사부장, 당 중앙검사위원장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1020-photo"
    }
   },
   {
    "id": "kp-person-x1021",
    "name": "양명철",
    "relatedSourceIds": [
-    "kp-person-x1021-portrait-reference"
+    "kp-person-x1021-portrait-reference",
+    "kp-person-x1021-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049965.png",
     "sourceId": "kp-person-x1021-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "평안북도 당 책임비서",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1021-photo"
    }
   },
   {
    "id": "kp-person-x1022",
    "name": "길봉찬",
    "relatedSourceIds": [
-    "kp-person-x1022-portrait-reference"
+    "kp-person-x1022-portrait-reference",
+    "kp-person-x1022-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049976.png",
     "sourceId": "kp-person-x1022-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회",
+      "on": "2026.02"
+     },
+     {
+      "title": "황해남도 당 책임비서, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1022-photo"
    }
   },
   {
    "id": "kp-person-x1023",
    "name": "박창호",
    "relatedSourceIds": [
-    "kp-person-x1023-portrait-reference"
+    "kp-person-x1023-portrait-reference",
+    "kp-person-x1023-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000019079.jpg",
     "sourceId": "kp-person-x1023-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "황해북도 당 위원회 위원장",
+      "on": "2019.04"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "황해북도 당 위원회 책임비서",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "최고인민회의 법제위원회 위원 임명",
+      "on": "2023.09"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 법제위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1023-photo"
    }
   },
   {
    "id": "kp-person-x1024",
    "name": "리정남",
    "relatedSourceIds": [
-    "kp-person-x1024-portrait-reference"
+    "kp-person-x1024-portrait-reference",
+    "kp-person-x1024-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000039800.jpg",
     "sourceId": "kp-person-x1024-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "함경남도 당 위원회 위원장",
+      "on": "2020.09"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "함경남도 당 위원회 책임비서(명칭 변경)",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1024-photo"
    }
   },
   {
    "id": "kp-person-x1025",
    "name": "김두일",
    "relatedSourceIds": [
-    "kp-person-x1025-portrait-reference"
+    "kp-person-x1025-portrait-reference",
+    "kp-person-x1025-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049820.jpg",
     "sourceId": "kp-person-x1025-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "내각정치국 국장 겸 당위원회 책임비서",
+      "on": "2022.06"
+     },
+     {
+      "title": "내각정치국 국장 겸 당위원회 책임비서 해임",
+      "on": "2022.09"
+     },
+     {
+      "title": "평안남도 당 위원회 책임비서",
+      "on": "2022.09"
+     },
+     {
+      "title": "최고인민회의 법제위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "평안남도 당 위원회 책임비서 해임",
+      "on": "2023.09"
+     },
+     {
+      "title": "최고인민회의 법제위원회 위원 해임",
+      "on": "2023.09"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "함경북도 당 책임비서, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1025-photo"
    }
   },
   {
    "id": "kp-person-x1026",
    "name": "백성국",
    "relatedSourceIds": [
-    "kp-person-x1026-portrait-reference"
+    "kp-person-x1026-portrait-reference",
+    "kp-person-x1026-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000022598.png",
     "sourceId": "kp-person-x1026-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "강원도 당위원회 책임비서, 당 중앙위원회 위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "당중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 예산위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1026-photo"
    }
   },
   {
    "id": "kp-person-x1027",
    "name": "김룡일",
    "relatedSourceIds": [
-    "kp-person-x1027-portrait-reference"
+    "kp-person-x1027-portrait-reference",
+    "kp-person-x1027-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049977.png",
     "sourceId": "kp-person-x1027-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "양강도 당 책임비서, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1027-photo"
    }
   },
   {
    "id": "kp-person-x1028",
    "name": "리주명",
-   "relatedSourceIds": [],
-   "portalId": "49978"
+   "relatedSourceIds": [
+    "kp-person-x1028-profile-bio"
+   ],
+   "portalId": "49978",
+   "bio": {
+    "career": [
+     {
+      "title": "당 부부장",
+      "on": "2024.01"
+     },
+     {
+      "title": "국가체육지도위원회 부위원장",
+      "on": "2025.08"
+     }
+    ],
+    "source": "kp-person-x1028-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1029",
    "name": "리영식",
    "relatedSourceIds": [
-    "kp-person-x1029-portrait-reference"
+    "kp-person-x1029-portrait-reference",
+    "kp-person-x1029-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049915.png",
     "sourceId": "kp-person-x1029-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙간부학교 교장",
+      "on": "2024.05"
+     },
+     {
+      "title": "당 중앙위 위원",
+      "on": "2024.07"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1029-photo"
    }
   },
   {
    "id": "kp-person-x1030",
    "name": "서광웅",
-   "relatedSourceIds": [],
-   "portalId": "22643"
+   "relatedSourceIds": [
+    "kp-person-x1030-profile-bio"
+   ],
+   "portalId": "22643",
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 상임위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1030-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1031",
    "name": "문철",
    "relatedSourceIds": [
-    "kp-person-x1031-portrait-reference"
+    "kp-person-x1031-portrait-reference",
+    "kp-person-x1031-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000022432.jpg",
     "sourceId": "kp-person-x1031-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.06"
+     },
+     {
+      "title": "최고인민회의 제14기 5차회의 2일 회의에서 최고인민회의 상임위원회 위원으로 보선",
+      "on": "2021.09"
+     },
+     {
+      "title": "도시군 인민회의 대의원 선거를 위한 중앙선거지도위원회 위원",
+      "on": "2023.10"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원선거를 위한 중앙선거위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "청년동맹중앙위원장 해임",
+      "on": "2026.05"
+     }
+    ],
+    "source": "kp-person-x1031-photo"
    }
   },
   {
    "id": "kp-person-x1032",
    "name": "리원종",
    "relatedSourceIds": [
-    "kp-person-x1032-portrait-reference"
+    "kp-person-x1032-portrait-reference",
+    "kp-person-x1032-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049956.png",
     "sourceId": "kp-person-x1032-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "조선직업총동맹 중앙위원장",
+      "on": "2026.03"
+     },
+     {
+      "title": "조선직업총동맹 중앙위원장",
+      "on": "2026.05"
+     }
+    ],
+    "source": "kp-person-x1032-photo"
    }
   },
   {
    "id": "kp-person-x1033",
    "name": "한종혁",
    "relatedSourceIds": [
-    "kp-person-x1033-portrait-reference"
+    "kp-person-x1033-portrait-reference",
+    "kp-person-x1033-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049878.jpg",
     "sourceId": "kp-person-x1033-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "조선농업근로자동맹 중앙위원회 위원장",
+      "on": "2021.02"
+     },
+     {
+      "title": "최고인민회의 제14기 5차회의 2일 회의에서 최고인민회의 상임위원회 위원으로 보선",
+      "on": "2021.09"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2021.09"
+     },
+     {
+      "title": "도시군 인민회의 대의원 선거를 위한 중앙선거지도위원회 위원",
+      "on": "2023.10"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원 선거를 위한 중앙선거위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "조선농업근로자동맹 중앙위원장",
+      "on": "2026.11"
+     }
+    ],
+    "source": "kp-person-x1033-photo"
    }
   },
   {
    "id": "kp-person-x1034",
    "name": "전향순",
    "relatedSourceIds": [
-    "kp-person-x1034-portrait-reference"
+    "kp-person-x1034-portrait-reference",
+    "kp-person-x1034-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049945.png",
     "sourceId": "kp-person-x1034-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "조선사회주의여성동맹 중앙위원장",
+      "on": "2024.07"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2024.07"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2025.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2026.03"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원선거를 위한 중앙선거위원회 위원, 최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "조선사회주의여성동맹 중앙위원장",
+      "on": "2026.07"
+     }
+    ],
+    "source": "kp-person-x1034-photo"
    }
   },
   {
    "id": "kp-person-x1035",
    "name": "리명철",
    "relatedSourceIds": [
-    "kp-person-x1035-portrait-reference"
+    "kp-person-x1035-portrait-reference",
+    "kp-person-x1035-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000997.jpg",
     "sourceId": "kp-person-x1035-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "천도교청우당 중앙위원회 부위원장",
+      "on": "2019.02"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원, 최고인민회의 상임위원회 위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "천도교청우당 중앙위원장",
+      "on": "2021.01"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 상임위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1035-photo"
    }
   },
   {
    "id": "kp-person-x1036",
    "name": "리혁철",
    "relatedSourceIds": [
-    "kp-person-x1036-portrait-reference"
+    "kp-person-x1036-portrait-reference",
+    "kp-person-x1036-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049896.jpg",
     "sourceId": "kp-person-x1036-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원, 최고인민회의 상임위원회 위원",
+      "on": "2023.01"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 상임위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1036-photo"
    }
   },
   {
    "id": "kp-person-x1037",
    "name": "강지영",
    "relatedSourceIds": [
-    "kp-person-x1037-portrait-reference"
+    "kp-person-x1037-portrait-reference",
+    "kp-person-x1037-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000003736.jpg",
     "sourceId": "kp-person-x1037-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "bornOn": "1956",
+    "career": [
+     {
+      "title": "해외동포사업국 국장 해임",
+      "on": "2012.03"
+     },
+     {
+      "title": "최고인민회의 제13기 대의원",
+      "on": "2014.03"
+     },
+     {
+      "title": "조선종교인협의회 회장 겸 조선카톨릭협회 중앙위원회 위원장",
+      "on": "2015"
+     },
+     {
+      "title": "조선반도의 평화와 자주통일을 위한 북, 남, 해외 제정당, 단체, 개별인사들의 연석회의 북측 준비위원회 부위원장",
+      "on": "2016.07"
+     },
+     {
+      "title": "조선적십자회 중앙위원회 위원장",
+      "on": "2016.10"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "최고인민회의 상임위원회 위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 상임위원회 위원, 최고인민회의 외교위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1037-photo"
    }
   },
   {
    "id": "kp-person-x1038",
    "name": "최영만",
    "relatedSourceIds": [
-    "kp-person-x1038-portrait-reference"
+    "kp-person-x1038-portrait-reference",
+    "kp-person-x1038-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049925.jpg",
     "sourceId": "kp-person-x1038-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "평안북도 인민위원장",
+      "on": "2024"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 예산위원회 위원",
+      "on": "2026.03"
+     },
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1038-photo"
    }
   },
   {
    "id": "kp-person-x1039",
    "name": "리건성",
    "relatedSourceIds": [
-    "kp-person-x1039-portrait-reference"
+    "kp-person-x1039-portrait-reference",
+    "kp-person-x1039-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049988.png",
     "sourceId": "kp-person-x1039-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "천리마제강연합기업소 지배인, 금속공업성 부상",
+      "on": "2024"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 예산위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1039-photo"
    }
   },
   {
    "id": "kp-person-x1040",
    "name": "박지민",
    "relatedSourceIds": [
-    "kp-person-x1040-portrait-reference"
+    "kp-person-x1040-portrait-reference",
+    "kp-person-x1040-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000012447.jpg",
     "sourceId": "kp-person-x1040-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 5차회의 2일 회의에서 최고인민회의 법제위원회 위원으로 보선",
+      "on": "2021.09"
+     },
+     {
+      "title": "당중앙위원회 위원",
+      "on": "2022.06"
+     },
+     {
+      "title": "김책공업종합대학 총장",
+      "on": "2022.07"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 예산위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1040-photo"
    }
   },
   {
    "id": "kp-person-x1041",
    "name": "최희태",
    "relatedSourceIds": [
-    "kp-person-x1041-portrait-reference"
+    "kp-person-x1041-portrait-reference",
+    "kp-person-x1041-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000024359.jpg",
     "sourceId": "kp-person-x1041-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "평양시 인민위원장",
+      "on": "2020.09"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.06"
+     },
+     {
+      "title": "조선라오스친선협회 위원장",
+      "on": "2023.11"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 법제위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1041-photo"
    }
   },
   {
    "id": "kp-person-x1042",
    "name": "김승찬",
    "relatedSourceIds": [
-    "kp-person-x1042-portrait-reference"
+    "kp-person-x1042-portrait-reference",
+    "kp-person-x1042-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000013469.jpg",
     "sourceId": "kp-person-x1042-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "김일성종합대학 총장 겸 고등교육상",
+      "on": "2021.06"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.06"
+     },
+     {
+      "title": "최고인민회의 제14기 5차회의 2일 회의에서 최고인민회의 법제위원회 위원으로 보선",
+      "on": "2021.09"
+     },
+     {
+      "title": "고등교육국 국장(조직 개편)",
+      "on": "2023.11"
+     },
+     {
+      "title": "조중친선의원단 위원장",
+      "on": "2024.07"
+     },
+     {
+      "title": "최고인민회의 조선베트남친선의원단 위원장, 김일성종합대학 총장",
+      "on": "2025.12"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 법제위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1042-photo"
    }
   },
   {
    "id": "kp-person-x1043",
    "name": "김정수",
-   "relatedSourceIds": [],
-   "portalId": "49946"
+   "relatedSourceIds": [
+    "kp-person-x1043-profile-bio"
+   ],
+   "portalId": "49946",
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "최고인민회의 법제위원회 위원",
+      "on": "2025.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 법제위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1043-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1044",
    "name": "리경훈",
    "relatedSourceIds": [
-    "kp-person-x1044-portrait-reference"
+    "kp-person-x1044-portrait-reference",
+    "kp-person-x1044-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000031798.png",
     "sourceId": "kp-person-x1044-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 상임위원회 부장",
+      "on": "2022.12"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1044-photo"
    }
   },
   {
    "id": "kp-person-x1045",
    "name": "김선경",
    "relatedSourceIds": [
-    "kp-person-x1045-portrait-reference"
+    "kp-person-x1045-portrait-reference",
+    "kp-person-x1045-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000038653.png",
     "sourceId": "kp-person-x1045-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "외무성 부상",
+      "on": "2020"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 외교위원회 위원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1045-photo"
    }
   },
   {
    "id": "kp-person-x1046",
    "name": "김성일",
    "relatedSourceIds": [
-    "kp-person-x1046-portrait-reference"
+    "kp-person-x1046-portrait-reference",
+    "kp-person-x1046-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000121.jpg",
     "sourceId": "kp-person-x1046-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "최고인민회의 외교위원회 위원",
+      "on": "2019.04"
+     },
+     {
+      "title": "사회주의애국청년동맹 중앙위원회 부위원장",
+      "on": "2021.04"
+     },
+     {
+      "title": "조선러시아친선의원단 부위원장",
+      "on": "2025.10"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 외교위원회 위원",
+      "on": "2026.03"
+     },
+     {
+      "title": "청년동맹중앙위원회 부위원장",
+      "on": "2026.05"
+     }
+    ],
+    "source": "kp-person-x1046-photo"
    }
   },
   {
    "id": "kp-person-x1047",
    "name": "김성호",
    "relatedSourceIds": [
-    "kp-person-x1047-portrait-reference"
+    "kp-person-x1047-portrait-reference",
+    "kp-person-x1047-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000004254.png",
     "sourceId": "kp-person-x1047-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "조선직업총동맹 중앙위원회 부위원장",
+      "on": "2021.05"
+     },
+     {
+      "title": "최고인민회의 제14기 5차회의 2일 회의에서 최고인민회의 외교위원회 위원으로 보선",
+      "on": "2021.09"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 외교위원회 위원",
+      "on": "2026.03"
+     },
+     {
+      "title": "조선직업총동맹 중앙위원회 부위원장",
+      "on": "2026.05"
+     }
+    ],
+    "source": "kp-person-x1047-photo"
    }
   },
   {
    "id": "kp-person-x1048",
    "name": "리해임",
    "relatedSourceIds": [
-    "kp-person-x1048-portrait-reference"
+    "kp-person-x1048-portrait-reference",
+    "kp-person-x1048-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000009015.png",
     "sourceId": "kp-person-x1048-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "조선사회주의여성동맹 중앙위원회 부위원장",
+      "on": "2019.09"
+     },
+     {
+      "title": "조선사회주의여성동맹 중앙위원회 부위원장",
+      "on": "2021.06"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원, 최고인민회의 외교위원회 위원",
+      "on": "2026.03"
+     },
+     {
+      "title": "조선사회주의여성동맹 중앙위원회 부위원장",
+      "on": "2026.07"
+     }
+    ],
+    "source": "kp-person-x1048-photo"
    }
   },
   {
@@ -29822,26 +32396,74 @@
    "id": "kp-person-x1050",
    "name": "최경남",
    "relatedSourceIds": [
-    "kp-person-x1050-portrait-reference"
+    "kp-person-x1050-portrait-reference",
+    "kp-person-x1050-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000009594.JPG",
     "sourceId": "kp-person-x1050-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "개성시인민위원장",
+      "on": "2022.12"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1050-photo"
    }
   },
   {
    "id": "kp-person-x1051",
    "name": "신창일",
    "relatedSourceIds": [
-    "kp-person-x1051-portrait-reference"
+    "kp-person-x1051-portrait-reference",
+    "kp-person-x1051-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049866.jpg",
     "sourceId": "kp-person-x1051-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2020.04"
+     },
+     {
+      "title": "나선특별시 인민위원회 위원장",
+      "on": "2020.11"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1051-photo"
    }
   },
   {
@@ -29861,86 +32483,238 @@
    "id": "kp-person-x1053",
    "name": "안명준",
    "relatedSourceIds": [
-    "kp-person-x1053-portrait-reference"
+    "kp-person-x1053-portrait-reference",
+    "kp-person-x1053-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049989.png",
     "sourceId": "kp-person-x1053-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "황해남도인민위원회 부위원장",
+      "on": "2020.05"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "황해남도인민위원장",
+      "on": "2026.05"
+     }
+    ],
+    "source": "kp-person-x1053-photo"
    }
   },
   {
    "id": "kp-person-x1054",
    "name": "김동칠",
-   "relatedSourceIds": [],
-   "portalId": "49990"
+   "relatedSourceIds": [
+    "kp-person-x1054-profile-bio"
+   ],
+   "portalId": "49990",
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "황해북도인민위원장",
+      "on": "2026.10"
+     }
+    ],
+    "source": "kp-person-x1054-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1055",
    "name": "박현철",
    "relatedSourceIds": [
-    "kp-person-x1055-portrait-reference"
+    "kp-person-x1055-portrait-reference",
+    "kp-person-x1055-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049947.png",
     "sourceId": "kp-person-x1055-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1055-photo"
    }
   },
   {
    "id": "kp-person-x1056",
    "name": "박명호",
    "relatedSourceIds": [
-    "kp-person-x1056-portrait-reference"
+    "kp-person-x1056-portrait-reference",
+    "kp-person-x1056-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000042576.jpg",
     "sourceId": "kp-person-x1056-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "함경북도 인민위원회 위원장",
+      "on": "2023"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2025.09"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1056-photo"
    }
   },
   {
    "id": "kp-person-x1057",
    "name": "신창길",
    "relatedSourceIds": [
-    "kp-person-x1057-portrait-reference"
+    "kp-person-x1057-portrait-reference",
+    "kp-person-x1057-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049934.png",
     "sourceId": "kp-person-x1057-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "자강도인민위원장",
+      "on": "2024"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1057-photo"
    }
   },
   {
    "id": "kp-person-x1058",
    "name": "황만복",
-   "relatedSourceIds": [],
+   "relatedSourceIds": [
+    "kp-person-x1058-photo"
+   ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049889.png",
     "sourceId": "kp-person-x1058-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "최고인민회의 예산위원회 위원",
+      "on": "2022.09"
+     },
+     {
+      "title": "강원도 인민위원장",
+      "on": "2026.08"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1058-photo"
    }
   },
   {
    "id": "kp-person-x1059",
    "name": "지형록",
-   "relatedSourceIds": [],
-   "portalId": "49991"
+   "relatedSourceIds": [
+    "kp-person-x1059-profile-bio"
+   ],
+   "portalId": "49991",
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "양강도인민위원장",
+      "on": "2026.06"
+     }
+    ],
+    "source": "kp-person-x1059-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1060",
    "name": "백은철",
-   "relatedSourceIds": [],
+   "relatedSourceIds": [
+    "kp-person-x1060-photo"
+   ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049993.png",
     "sourceId": "kp-person-x1060-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "청년동맹중앙위원장",
+      "on": "2026.05"
+     },
+     {
+      "title": "당중앙위원회 후보위원",
+      "on": "2026.06"
+     }
+    ],
+    "source": "kp-person-x1060-photo"
    }
   },
   {
@@ -29962,12 +32736,52 @@
   {
    "id": "kp-person-x1063",
    "name": "박명국",
-   "relatedSourceIds": [],
+   "relatedSourceIds": [
+    "kp-person-x1063-photo"
+   ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000000281.jpg",
     "sourceId": "kp-person-x1063-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "bornOn": "1956-06-01",
+    "career": [
+     {
+      "title": "나이지리아 주재 北대사관 2등 서기관",
+      "on": "1989.02"
+     },
+     {
+      "title": "외무성 미국국 과장",
+      "on": "1997.03"
+     },
+     {
+      "title": "호주 주재 대사관 공사",
+      "on": "2006"
+     },
+     {
+      "title": "외무성 국장",
+      "on": "2008"
+     },
+     {
+      "title": "외무성 부상",
+      "on": "2012.11"
+     },
+     {
+      "title": "최고인민회의 제13기 대의원",
+      "on": "2014.03"
+     },
+     {
+      "title": "최고인민회의 법제위원회 위원",
+      "on": "2014.04"
+     },
+     {
+      "title": "북중국경공동위원회 북측 수석대표",
+      "on": "2016.10"
+     }
+    ],
+    "source": "kp-person-x1063-photo"
    }
   },
   {
@@ -29978,12 +32792,35 @@
   {
    "id": "kp-person-x1065",
    "name": "김성준",
-   "relatedSourceIds": [],
+   "relatedSourceIds": [
+    "kp-person-x1065-photo"
+   ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000010647.jpg",
     "sourceId": "kp-person-x1065-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "국토환경보호상",
+      "on": "2021"
+     },
+     {
+      "title": "조선자연보호연맹 중앙위원회 위원장",
+      "on": "2022.11"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.03"
+     },
+     {
+      "title": "국토환경보호성 상 해임",
+      "on": "2023.09"
+     }
+    ],
+    "source": "kp-person-x1065-photo"
    }
   },
   {
@@ -32931,7 +35768,8 @@
    "id": "gang-yu-jeong",
    "name": "강유정",
    "relatedSourceIds": [
-    "gang-yu-jeong-culture-approval"
+    "gang-yu-jeong-culture-approval",
+    "culture-minister-profile-bio"
    ],
    "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/%EA%B0%95%EC%9C%A0%EC%A0%95_20250306.png",
@@ -32940,6 +35778,31 @@
     "capturedOn": "2025-03-06",
     "rights": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "bio": {
+    "bornOn": "1975",
+    "education": [
+     "고려대학교 국어교육학 학사",
+     "고려대학교 대학원 국어국문학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "고려대학교 한국어문교육연구소 연구교수"
+     },
+     {
+      "title": "강남대학교 한영문화콘텐츠학과 조교수·부교수"
+     },
+     {
+      "title": "제22대 국회의원"
+     },
+     {
+      "title": "대통령비서실 대변인·수석대변인"
+     },
+     {
+      "title": "문화체육관광부 장관"
+     }
+    ],
+    "source": "culture-minister-profile-bio"
    }
   },
   {
@@ -43639,20 +46502,70 @@
    "id": "auto-unification-minister-holder",
    "name": "홍익표",
    "relatedSourceIds": [
-    "auto-unification-minister-2026-12-19"
+    "auto-unification-minister-2026-12-19",
+    "unification-minister-profile-bio"
    ],
    "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/%ED%99%8D%EC%9D%B5%ED%91%9C.png",
     "sourceId": "auto-unification-minister-photo",
     "credit": "Wikimedia Commons",
     "rights": "CC BY-SA 3.0"
+   },
+   "bio": {
+    "education": [
+     "한양대학교 정치외교학과",
+     "한양대학교 대학원 정치학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "대외경제정책연구원 전문연구원",
+      "from": "1995.11",
+      "to": "2012.03"
+     },
+     {
+      "title": "통일부 장관 정책보좌관",
+      "from": "2007.02",
+      "to": "2008.01"
+     },
+     {
+      "title": "제19·20·21대 국회의원",
+      "from": "2012.05",
+      "to": "2024.05"
+     },
+     {
+      "title": "국회 문화체육관광위원회 위원장",
+      "from": "2022.07",
+      "to": "2023.10"
+     },
+     {
+      "title": "더불어민주당 원내대표",
+      "from": "2023.09",
+      "to": "2024.05"
+     },
+     {
+      "title": "동국대학교 행정대학원 특임교수",
+      "from": "2024.07",
+      "to": "2026.01"
+     },
+     {
+      "title": "대통령비서실 정무수석비서관",
+      "from": "2026.01",
+      "to": "2026.11"
+     },
+     {
+      "title": "통일부 장관",
+      "from": "2026.12"
+     }
+    ],
+    "source": "unification-minister-profile-bio"
    }
   },
   {
    "id": "auto-nis-director-holder",
    "name": "강금실",
    "relatedSourceIds": [
-    "auto-nis-director-2026-12-19"
+    "auto-nis-director-2026-12-19",
+    "nis-director-profile-bio"
    ],
    "photo": {
     "capturedOn": "2026-12-11",
@@ -43666,13 +46579,31 @@
     "rights": "출처 표시 · 언론/기관 제공 사진",
     "sourceId": "gang-geum-sil-photo",
     "url": "https://img1.newsis.com/2026/12/11/NISI20261211_0021564913_web.jpg"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "판사"
+     },
+     {
+      "title": "법무부 장관"
+     },
+     {
+      "title": "외교부 여성인권대사"
+     },
+     {
+      "title": "국가정보원장"
+     }
+    ],
+    "source": "nis-director-profile-bio"
    }
   },
   {
    "id": "auto-jcs-chair-holder",
    "name": "김규하",
    "relatedSourceIds": [
-    "auto-jcs-chair-2026-12-21"
+    "auto-jcs-chair-2026-12-21",
+    "jcs-chair-profile-bio"
    ],
    "photo": {
     "url": "https://menu.sidae.com/cdn-cgi/image/fit=cover,f=auto,g=face,width=1200,height=821,dpr=1,quality=90/moneyweek/thumb/2026/12/17/05/2026121715513546040_1.jpg",
@@ -43686,6 +46617,28 @@
      42
     ],
     "capturedOn": "2026-12-17"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "합동참모본부 전략기획부장"
+     },
+     {
+      "title": "수도방위사령관"
+     },
+     {
+      "title": "미사일전략사령관"
+     },
+     {
+      "title": "제52대 육군참모총장",
+      "on": "2025.09"
+     },
+     {
+      "title": "합동참모의장",
+      "from": "2026.12"
+     }
+    ],
+    "source": "jcs-chair-profile-bio"
    }
   },
   {
@@ -43693,13 +46646,25 @@
    "name": "이원주",
    "relatedSourceIds": [
     "strategic-investment-advisor-appointment",
-    "president-secretariat-roster-2026-12-22"
+    "president-secretariat-roster-2026-12-22",
+    "presidential-strategic-investment-advisor-profile-bio"
    ],
    "photo": {
     "url": "https://image.news1.kr/system/photos/2026/8/30/8078612/high.jpg",
     "sourceId": "lee-won-ju-strategic-investment-photo-source",
     "credit": "뉴스1 · 청와대 제공",
     "rights": "출처 표시 · 언론/기관 제공 사진"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "기후에너지환경부 에너지전환정책실장"
+     },
+     {
+      "title": "대통령비서실 국가전략투자보좌관"
+     }
+    ],
+    "source": "presidential-strategic-investment-advisor-profile-bio"
    }
   },
   {
@@ -43725,26 +46690,74 @@
    "id": "kp-person-x1075",
    "name": "박성철",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-x1075-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000012641.png",
     "sourceId": "kp-person-x1075-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "평안북도 당위원회 책임비서",
+      "on": "2023.12"
+     },
+     {
+      "title": "자강도 당위원회 책임비서",
+      "on": "2024.07"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1075-photo"
    }
   },
   {
    "id": "kp-person-x1076",
    "name": "강명철",
    "relatedSourceIds": [
-    "north-korea-org-chart-2026"
+    "north-korea-org-chart-2026",
+    "kp-person-x1076-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049929.png",
     "sourceId": "kp-person-x1076-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 위원, 당 중앙검사위원회 위원",
+      "on": "2024.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 당중앙검사위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     }
+    ],
+    "source": "kp-person-x1076-photo"
    }
   },
   {
@@ -43752,13 +46765,35 @@
    "name": "최창학",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1077-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049972.png",
     "sourceId": "kp-person-x1077-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당중앙위원회 위원",
+      "on": "2026.02"
+     },
+     {
+      "title": "최고인민회의 제15기 대의원",
+      "on": "2026.03"
+     },
+     {
+      "title": "당 선전선동부 제1부부장",
+      "on": "2026.09"
+     },
+     {
+      "title": "당 정치국 위원, 당 비서, 당 선전선동부장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1077-photo"
    }
   },
   {
@@ -43766,13 +46801,23 @@
    "name": "민승철",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1078-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000028932.png",
     "sourceId": "kp-person-x1078-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당중앙위원회 위원, 당 비서, 당 부장, 당 정치국 위원",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1078-photo"
    }
   },
   {
@@ -43780,13 +46825,52 @@
    "name": "림광일",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1079-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000023769.png",
     "sourceId": "kp-person-x1079-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "bornOn": "1965",
+    "career": [
+     {
+      "title": "군 총참모부 정찰총국 제1부총국장",
+      "on": "2017"
+     },
+     {
+      "title": "육군 중장",
+      "on": "2017.04"
+     },
+     {
+      "title": "군 상장",
+      "on": "2019.12"
+     },
+     {
+      "title": "군 총참모부 정찰총국장",
+      "on": "2019.12"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2019.12"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 정치국 후보위원",
+      "on": "2021.09"
+     },
+     {
+      "title": "당중앙위원회 위원, 군 총참모장, 당중앙군사위원회 위원, 당 정치국 후보위원",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1079-photo"
    }
   },
   {
@@ -43794,13 +46878,31 @@
    "name": "엄주호",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1080-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000049992.png",
     "sourceId": "kp-person-x1080-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "공군 정치위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당중앙위원회 위원, 군 보위국장",
+      "on": "2026.08"
+     },
+     {
+      "title": "당중앙군사위원회 위원",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1080-photo"
    }
   },
   {
@@ -43808,13 +46910,23 @@
    "name": "강호국",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1081-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000050001.png",
     "sourceId": "kp-person-x1081-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당중앙위원회 위원, 당 부장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1081-photo"
    }
   },
   {
@@ -43822,13 +46934,23 @@
    "name": "리일배",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1082-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000043480.png",
     "sourceId": "kp-person-x1082-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당중앙위원회 위원, 평안남도 당 책임비서",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1082-photo"
    }
   },
   {
@@ -43836,13 +46958,23 @@
    "name": "천태길",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1083-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000010510.png",
     "sourceId": "kp-person-x1083-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "강원도당 책임비서, 당중앙위원회 위원",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1083-photo"
    }
   },
   {
@@ -43850,31 +46982,77 @@
    "name": "박충성",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1084-profile-bio"
    ],
-   "portalId": "50000"
+   "portalId": "50000",
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.12"
+     },
+     {
+      "title": "남포시인민위원장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1084-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1085",
    "name": "최성수",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1085-profile-bio"
    ],
-   "portalId": "49999"
+   "portalId": "49999",
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2026.12"
+     },
+     {
+      "title": "평안남도인민위원장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1085-profile-bio"
+   }
   },
   {
    "id": "kp-person-x1086",
    "name": "리두일",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1086-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000029453.png",
     "sourceId": "kp-person-x1086-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "국가기술위원회 위원장",
+      "on": "2022.06"
+     },
+     {
+      "title": "국가과학기술위원장 해임",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 위원, 내각 부총리",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1086-photo"
    }
   },
   {
@@ -43882,13 +47060,23 @@
    "name": "박영조",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1087-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000050004.png",
     "sourceId": "kp-person-x1087-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원, 육해운상",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1087-photo"
    }
   },
   {
@@ -43896,13 +47084,52 @@
    "name": "조영철",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1088-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000025305.png",
     "sourceId": "kp-person-x1088-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "bornOn": "1962",
+    "career": [
+     {
+      "title": "당 중앙위원회 후보위원(유임)",
+      "on": "2016.05"
+     },
+     {
+      "title": "지방공업상",
+      "on": "2018.07"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원",
+      "on": "2019.03"
+     },
+     {
+      "title": "최고인민회의 제14기 대의원(제419호 장풍선거구)",
+      "on": "2019.03"
+     },
+     {
+      "title": "지방공업상(유임)",
+      "on": "2019.04"
+     },
+     {
+      "title": "당 중앙위원회 위원",
+      "on": "2021.01"
+     },
+     {
+      "title": "당 중앙위원회 후보위원",
+      "on": "2023.12"
+     },
+     {
+      "title": "당 중앙위원회 후보위원, 지방공업상",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1088-photo"
    }
   },
   {
@@ -43910,13 +47137,23 @@
    "name": "안성권",
    "relatedSourceIds": [
     "north-korea-org-chart-2026",
-    "nk-plenum-9-3-personnel"
+    "nk-plenum-9-3-personnel",
+    "kp-person-x1089-photo"
    ],
    "photo": {
     "url": "https://nkinfo.unikorea.go.kr/nkp/attach/person_photo/000000022838.png",
     "sourceId": "kp-person-x1089-photo",
     "credit": "북한정보포털(통일부)",
     "rights": "비영리 이용·출처표시 (상업적 이용은 통일부와 사전 협의)"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "당중앙위원회 후보위원, 국가과학기술위원장",
+      "on": "2026.12"
+     }
+    ],
+    "source": "kp-person-x1089-photo"
    }
   },
   {
@@ -44057,7 +47294,8 @@
    "name": "최동석",
    "relatedSourceIds": [
     "mpm-chief-history",
-    "mpm-chief-profile"
+    "mpm-chief-profile",
+    "mpm-chief-profile-bio"
    ],
    "photo": {
     "url": "https://www.mpm.go.kr/openminister/common/images/content/profile_img.jpg",
@@ -44070,6 +47308,36 @@
      22,
      14
     ]
+   },
+   "bio": {
+    "education": [
+     "춘천고등학교",
+     "성균관대학교 경영학과",
+     "독일 유스투스 리비히 기센대학교 경영학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "한국은행 인사조직개혁팀장",
+      "on": "1998"
+     },
+     {
+      "title": "중앙인사위원회 정부직무분석 정책자문관",
+      "on": "1999"
+     },
+     {
+      "title": "교보생명보험 인사조직담당 부사장",
+      "on": "2003"
+     },
+     {
+      "title": "최동석인사조직연구소 소장",
+      "on": "2022"
+     },
+     {
+      "title": "인사혁신처장",
+      "from": "2025.07"
+     }
+    ],
+    "source": "mpm-chief-profile-bio"
    }
   },
   {
@@ -44077,7 +47345,8 @@
    "name": "최원호",
    "relatedSourceIds": [
     "nssc-chair-career",
-    "nssc-chair-profile"
+    "nssc-chair-profile",
+    "nssc-chair-profile-bio"
    ],
    "photo": {
     "url": "https://www.nssc.go.kr/attach/202412/1735524514725_0.jpg",
@@ -44090,6 +47359,63 @@
      40,
      24
     ]
+   },
+   "bio": {
+    "education": [
+     "성균관대학교 기계설계학과",
+     "영국 버밍엄대학교 기계공학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "기술고시 28회",
+      "on": "1992"
+     },
+     {
+      "title": "주러시아연방대사관",
+      "from": "2006",
+      "to": "2009"
+     },
+     {
+      "title": "국가과학기술위원회 과학기술정책과장·연구조정총괄과장",
+      "from": "2011",
+      "to": "2013"
+     },
+     {
+      "title": "미래창조과학부 평가혁신국장·연구성과혁신정책관",
+      "from": "2013",
+      "to": "2015"
+     },
+     {
+      "title": "대통령비서실 과학기술비서관실 선임행정관",
+      "from": "2015",
+      "to": "2016"
+     },
+     {
+      "title": "과학기술정보통신부 국제협력관·거대공공연구정책관",
+      "from": "2016",
+      "to": "2020"
+     },
+     {
+      "title": "국제원자력기구(IAEA)",
+      "from": "2020",
+      "to": "2022"
+     },
+     {
+      "title": "과학기술정보통신부 우주항공청설립추진단장",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "대통령비서실 과학기술비서관·연구개발혁신비서관",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "원자력안전위원회 위원장",
+      "from": "2024.12"
+     }
+    ],
+    "source": "nssc-chair-profile-bio"
    }
   },
   {
@@ -44097,7 +47423,8 @@
    "name": "강주엽",
    "relatedSourceIds": [
     "naacc-chief-start",
-    "naacc-chief-profile"
+    "naacc-chief-profile",
+    "naacc-chief-profile-bio"
    ],
    "photo": {
     "url": "https://naacc.go.kr/afile/fileDownload/LYwmn",
@@ -44110,6 +47437,50 @@
      25,
      12
     ]
+   },
+   "bio": {
+    "bornOn": "1970",
+    "education": [
+     "명석고등학교",
+     "서울대학교 토목공학과",
+     "영국 킹스 칼리지 교통공학 석사"
+    ],
+    "career": [
+     {
+      "title": "국토교통부 교통정책조정과장",
+      "from": "2019",
+      "to": "2020"
+     },
+     {
+      "title": "국토교통부 정책기획관",
+      "from": "2020",
+      "to": "2021"
+     },
+     {
+      "title": "국토교통부 국토정보정책관",
+      "from": "2022",
+      "to": "2023"
+     },
+     {
+      "title": "국토교통부 물류정책관",
+      "on": "2023"
+     },
+     {
+      "title": "국토교통부 대변인",
+      "from": "2023",
+      "to": "2024"
+     },
+     {
+      "title": "행정중심복합도시건설청 차장",
+      "from": "2024",
+      "to": "2025"
+     },
+     {
+      "title": "행정중심복합도시건설청장",
+      "from": "2025"
+     }
+    ],
+    "source": "naacc-chief-profile-bio"
    }
   },
   {
@@ -44117,20 +47488,55 @@
    "name": "문성요",
    "relatedSourceIds": [
     "saemangeum-chief-start",
-    "saemangeum-chief-profile"
+    "saemangeum-chief-profile",
+    "saemangeum-chief-profile-bio"
    ],
    "photo": {
     "url": "https://www.saemangeum.go.kr/resources/images/introduce/profile16.png",
     "sourceId": "saemangeum-chief-profile",
     "credit": "새만금개발청",
     "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "career": [
+     {
+      "title": "국토교통부 정책기획관",
+      "on": "2019.03"
+     },
+     {
+      "title": "국토교통부 도시재생사업기획단장",
+      "on": "2020.10"
+     },
+     {
+      "title": "행정중심복합도시건설청 차장",
+      "on": "2021.07"
+     },
+     {
+      "title": "국토교통부 국토도시실장",
+      "on": "2022.07"
+     },
+     {
+      "title": "국토교통부 기획조정실장",
+      "on": "2023.07"
+     },
+     {
+      "title": "전문건설공제조합 전무",
+      "on": "2026.03"
+     },
+     {
+      "title": "새만금개발청장",
+      "from": "2026.05"
+     }
+    ],
+    "source": "saemangeum-chief-profile-bio"
    }
   },
   {
    "id": "oh-dong-woon",
    "name": "오동운",
    "relatedSourceIds": [
-    "cio-chief-profile"
+    "cio-chief-profile",
+    "cio-chief-profile-bio"
    ],
    "photo": {
     "url": "https://img1.newsis.com/2026/06/15/NISI20260615_0021320816_web.jpg",
@@ -44144,6 +47550,58 @@
      18
     ],
     "capturedOn": "2026-06-15"
+   },
+   "bio": {
+    "education": [
+     "서울대학교 독어독문학과",
+     "서울대학교 법학 석사"
+    ],
+    "career": [
+     {
+      "title": "제37회 사법시험 합격",
+      "on": "1995"
+     },
+     {
+      "title": "부산지방법원 예비판사·판사",
+      "from": "1998.02",
+      "to": "2002.02"
+     },
+     {
+      "title": "울산·인천·서울남부·서울중앙지방법원 판사",
+      "from": "2002.02",
+      "to": "2009.02"
+     },
+     {
+      "title": "서울고등법원 판사",
+      "from": "2009.02",
+      "to": "2010.02"
+     },
+     {
+      "title": "헌법재판소 파견",
+      "from": "2010.02",
+      "to": "2012.02"
+     },
+     {
+      "title": "울산지방법원 부장판사",
+      "from": "2013.02",
+      "to": "2016.02"
+     },
+     {
+      "title": "수원지방법원 성남지원 부장판사",
+      "from": "2016.02",
+      "to": "2017"
+     },
+     {
+      "title": "법무법인(유한) 금성 변호사",
+      "from": "2017.02",
+      "to": "2024.05"
+     },
+     {
+      "title": "고위공직자범죄수사처장",
+      "from": "2024.05"
+     }
+    ],
+    "source": "cio-chief-profile-bio"
    }
   },
   {
@@ -44151,7 +47609,8 @@
    "name": "차정인",
    "relatedSourceIds": [
     "ne-chair-start",
-    "ne-chair-profile"
+    "ne-chair-profile",
+    "national-education-chair-profile-bio"
    ],
    "photo": {
     "url": "https://www.segye.com/content/image/2026/01/08/20260108518432.jpg",
@@ -44165,6 +47624,50 @@
      31
     ],
     "capturedOn": "2026-01-08"
+   },
+   "bio": {
+    "bornOn": "1961",
+    "education": [
+     "마산고등학교",
+     "부산대학교 법과대학",
+     "부산대학교 법학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "제28회 사법시험 합격",
+      "on": "1986.10"
+     },
+     {
+      "title": "검사(서울남부지검 등)",
+      "from": "1989.03",
+      "to": "1993.03"
+     },
+     {
+      "title": "변호사(경남지방변호사회)",
+      "from": "1993.03",
+      "to": "2006.02"
+     },
+     {
+      "title": "부산대학교 법과대학·법학전문대학원 교수",
+      "from": "2006.03",
+      "to": "2026.05"
+     },
+     {
+      "title": "부산대학교 법학전문대학원장",
+      "from": "2016.03",
+      "to": "2018.02"
+     },
+     {
+      "title": "제21대 부산대학교 총장",
+      "from": "2020.05",
+      "to": "2024.05"
+     },
+     {
+      "title": "국가교육위원회 위원장",
+      "from": "2025.09"
+     }
+    ],
+    "source": "national-education-chair-profile-bio"
    }
   }
  ],
@@ -45756,11 +49259,12 @@
   {
    "officeId": "smes-minister",
    "personId": "lee-so-young-minister",
-   "firstVerifiedOn": "2026-10-19",
+   "startsOn": "2026-09-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "smes-profile"
+    "smes-profile",
+    "smes-minister-start-date"
    ],
    "verificationSourceIds": [
     "smes-profile",
@@ -45771,16 +49275,17 @@
   {
    "officeId": "budget-minister",
    "personId": "park-hong-geun",
+   "startsOn": "2026-03-25",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-11",
    "sourceIds": [
-    "budget-start"
+    "budget-start",
+    "budget-minister-start-date"
    ],
    "verificationSourceIds": [
     "budget-profile",
     "ministry-cabinet-crosscheck"
-   ],
-   "firstVerifiedOn": "2026-03-25"
+   ]
   },
   {
    "officeId": "ar-president",
@@ -46055,13 +49560,13 @@
   {
    "officeId": "science-vice-minister-1",
    "personId": "koo-hyuk-chae",
-   "appointmentAnnouncedOn": "2025-07-13",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-07-15",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "science-vice-minister-1-record",
-    "science-vice-minister-1-appointment-source"
+    "science-vice-minister-1-appointment-source",
+    "science-vice-minister-1-start-date"
    ],
    "verificationSourceIds": []
   },
@@ -46166,39 +49671,39 @@
   {
    "officeId": "veterans-vice-minister",
    "personId": "kang-yoon-jin",
-   "appointmentAnnouncedOn": "2025-07-13",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-07-14",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "veterans-vice-minister-record",
-    "veterans-vice-minister-appointment-source"
+    "veterans-vice-minister-appointment-source",
+    "veterans-vice-minister-start-date"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "culture-vice-minister-1",
    "personId": "kim-young-su-mcst",
-   "appointmentAnnouncedOn": "2025-08-13",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-08-14",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "culture-vice-minister-1-record",
-    "culture-vice-minister-1-appointment-source"
+    "culture-vice-minister-1-appointment-source",
+    "culture-vice-minister-1-start-date"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "culture-vice-minister-2",
    "personId": "kim-dae-hyun",
-   "appointmentAnnouncedOn": "2025-08-13",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-08-14",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "culture-vice-minister-2-record",
-    "culture-vice-minister-2-appointment-source"
+    "culture-vice-minister-2-appointment-source",
+    "culture-vice-minister-2-start-date"
    ],
    "verificationSourceIds": []
   },
@@ -46230,13 +49735,13 @@
   {
    "officeId": "health-vice-minister-2",
    "personId": "lee-hyung-hoon",
-   "appointmentAnnouncedOn": "2025-06-29",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-30",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "health-vice-minister-2-record",
-    "health-vice-minister-2-appointment-source"
+    "health-vice-minister-2-appointment-source",
+    "health-vice-minister-2-start-date"
    ],
    "verificationSourceIds": []
   },
@@ -46255,26 +49760,26 @@
   {
    "officeId": "climate-vice-minister-2",
    "personId": "lee-ho-hyeon",
-   "appointmentAnnouncedOn": "2025-06-29",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-10-01",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "climate-vice-minister-2-record",
-    "climate-vice-minister-2-appointment-source"
+    "climate-vice-minister-2-appointment-source",
+    "climate-vice-minister-2-start-date"
    ],
    "verificationSourceIds": []
   },
   {
    "officeId": "labor-vice-minister",
    "personId": "kwon-chang-jun",
-   "appointmentAnnouncedOn": "2025-06-26",
-   "firstVerifiedOn": "2026-12-13",
+   "startsOn": "2025-06-27",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-13",
    "sourceIds": [
     "labor-vice-minister-record",
-    "labor-vice-minister-appointment-source"
+    "labor-vice-minister-appointment-source",
+    "labor-vice-minister-start-date"
    ],
    "verificationSourceIds": []
   },
@@ -57015,18 +60520,19 @@
   {
    "officeId": "unification-minister",
    "personId": "auto-unification-minister-holder",
+   "startsOn": "2026-12-21",
    "appointmentAnnouncedOn": "2026-12-19",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-24",
    "sourceIds": [
     "dec19-minister-nis-approval",
-    "auto-unification-minister-2026-12-19"
+    "auto-unification-minister-2026-12-19",
+    "unification-minister-start-date"
    ],
    "verificationSourceIds": [
     "recheck-unification-minister-news-2026-12-24",
     "recheck-unification-minister-official-2026-12-24"
    ],
-   "firstVerifiedOn": "2026-12-19",
    "recheck": {
     "on": "2026-12-24",
     "by": "official"
@@ -57035,18 +60541,19 @@
   {
    "officeId": "nis-director",
    "personId": "auto-nis-director-holder",
+   "startsOn": "2026-12-21",
    "appointmentAnnouncedOn": "2026-12-19",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-26",
    "sourceIds": [
     "dec19-minister-nis-approval",
-    "auto-nis-director-2026-12-19"
+    "auto-nis-director-2026-12-19",
+    "nis-director-start-date"
    ],
    "verificationSourceIds": [
     "recheck-nis-director-news-2026-12-24",
     "recheck-nis-director-official-2026-12-26"
    ],
-   "firstVerifiedOn": "2026-12-19",
    "recheck": {
     "on": "2026-12-26",
     "by": "official"
@@ -57055,12 +60562,13 @@
   {
    "officeId": "jcs-chair",
    "personId": "auto-jcs-chair-holder",
+   "startsOn": "2026-12-22",
    "appointmentAnnouncedOn": "2026-12-21",
-   "firstVerifiedOn": "2026-12-21",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-22",
    "sourceIds": [
-    "auto-jcs-chair-2026-12-21"
+    "auto-jcs-chair-2026-12-21",
+    "jcs-chair-start-date"
    ],
    "verificationSourceIds": [
     "recheck-jcs-chair-news-2026-12-24"
@@ -57100,13 +60608,13 @@
   {
    "officeId": "education-minister-acting",
    "personId": "choi-eun-ok",
-   "appointmentAnnouncedOn": "2026-11-22",
-   "firstVerifiedOn": "2026-12-21",
+   "startsOn": "2026-11-23",
    "endsOn": null,
    "lastVerifiedOn": "2026-12-21",
    "sourceIds": [
     "education-acting-minister-20261221",
-    "education-minister-acting-appointment-source"
+    "education-minister-acting-appointment-source",
+    "education-minister-acting-start-date"
    ],
    "verificationSourceIds": [
     "education-minister-dismissal"
@@ -66431,6 +69939,272 @@
    "title": "국가정보원장 강금실 · 기관 공식 페이지 (2026-12-26 확인)",
    "url": "https://www.nis.go.kr/ID/1_1.do",
    "datedOn": "2026-12-26"
+  },
+  {
+   "id": "culture-minister-profile-bio",
+   "kind": "official",
+   "title": "문화체육관광부 · 장관 약력",
+   "url": "https://www.mcst.go.kr/usr/minister/intro/minGreeting.jsp",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "unification-minister-profile-bio",
+   "kind": "official",
+   "title": "통일부 · 장관 소개",
+   "url": "https://www.unikorea.go.kr/web/minister/contents/introduce_minister",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "cio-chief-profile-bio",
+   "kind": "official",
+   "title": "고위공직자범죄수사처 · 처장 약력",
+   "url": "https://www.cio.go.kr/content/102",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "budget-vice-minister-profile-bio",
+   "kind": "official",
+   "title": "기획예산처 · 차관 주요약력",
+   "url": "https://www.mpb.go.kr/content.do?key=2607150104",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "national-education-chair-profile-bio",
+   "kind": "official",
+   "title": "국가교육위원회 · 위원장 약력",
+   "url": "https://www.ne.go.kr/user/contents/BD_selectContents.do?q_userMenuEngNm=010204",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "mpm-chief-profile-bio",
+   "kind": "official",
+   "title": "인사혁신처 · 처장 약력",
+   "url": "https://www.mpm.go.kr/openminister/minister/briefHistory/",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "nssc-chair-profile-bio",
+   "kind": "official",
+   "title": "원자력안전위원회 · 위원장 약력",
+   "url": "https://www.nssc.go.kr/ko/cms/FR_CON/index.do?MENU_ID=1000",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "naacc-chief-profile-bio",
+   "kind": "official",
+   "title": "행정중심복합도시건설청 · 청장 약력",
+   "url": "https://naacc.go.kr/WEB/contents/N6030200000.do",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "saemangeum-chief-profile-bio",
+   "kind": "official",
+   "title": "새만금개발청 · 청장 소개",
+   "url": "https://www.saemangeum.go.kr/sda/content.do?key=2010083635260",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "interior-minister-profile-bio",
+   "kind": "official",
+   "title": "행정안전부 · 장관 약력",
+   "url": "https://www.mois.go.kr/mns/sub/a02/profile/screen.do",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "industry-vice-minister-profile-bio",
+   "kind": "official",
+   "title": "청와대 · 차관(급) 인사 관련 서면 브리핑",
+   "url": "https://www.korea.kr/briefing/presidentView.do?newsId=148973652",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "nis-director-profile-bio",
+   "kind": "official",
+   "title": "청와대 · 국가정보원장 등 인선 관련 브리핑",
+   "url": "https://www.president.go.kr/briefings/75ubFMZH",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "jcs-chair-profile-bio",
+   "kind": "official",
+   "title": "국방부 · 제52대 육군참모총장 취임식 훈시문",
+   "url": "https://www.korea.kr/briefing/speechView.do?newsId=132037809",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "presidential-strategic-investment-advisor-profile-bio",
+   "kind": "official",
+   "title": "청와대 · 인사 발표 관련 비서실장 브리핑",
+   "url": "https://www.president.go.kr/briefings/qGTHgnQ8",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "nis-3-profile-bio",
+   "kind": "official",
+   "title": "대통령실 · 차관급 인사 관련 브리핑",
+   "url": "https://www.korea.kr/briefing/presidentView.do?newsId=148950517",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "labor-vice-minister-start-date",
+   "kind": "official",
+   "title": "고용노동부 · 차관 소개",
+   "url": "https://www.moel.go.kr/agency/overview/vice/intro.do",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "culture-vice-minister-1-start-date",
+   "kind": "official",
+   "title": "문화체육관광부 · 제1차관 약력",
+   "url": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "culture-vice-minister-2-start-date",
+   "kind": "official",
+   "title": "문화체육관광부 · 제2차관 약력",
+   "url": "https://www.mcst.go.kr/usr/minister/intro/viceGreeting.jsp?pTab=03",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "veterans-vice-minister-start-date",
+   "kind": "official",
+   "title": "국가보훈부 · 차관 약력",
+   "url": "https://sinam.mpva.go.kr/mpva/contents.do?key=240",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "climate-vice-minister-2-start-date",
+   "kind": "official",
+   "title": "산업통상부 · 역대 2차관(산업부 재임 2025년 9월 30일까지)",
+   "url": "https://www.motir.go.kr/kor/30/history/viceministerTwo",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "education-minister-acting-start-date",
+   "kind": "official",
+   "title": "교육부 · 차관 약력(장관 직무대행 2026년 11월 23일부터)",
+   "url": "https://www.moe.go.kr/sub/infoRenew.do?m=060301&page=060301&s=moe",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "science-vice-minister-1-start-date",
+   "kind": "article",
+   "title": "뉴시스 · 구혁채 과기정통부 1차관 취임",
+   "url": "https://mobile.newsis.com/view/NISX20250715_0003252847",
+   "datedOn": "2025-07-15"
+  },
+  {
+   "id": "health-vice-minister-2-start-date",
+   "kind": "article",
+   "title": "뉴스더보이스 · 이형훈 복지부 2차관 취임식(6월 30일)",
+   "url": "https://newsthevoice.com/news/articleView.html?idxno=42786",
+   "datedOn": "2025-07-08"
+  },
+  {
+   "id": "unification-minister-start-date",
+   "kind": "article",
+   "title": "연합뉴스(한민족센터) · 제45대 통일부 장관 취임식",
+   "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1457201",
+   "datedOn": "2026-12-21"
+  },
+  {
+   "id": "nis-director-start-date",
+   "kind": "article",
+   "title": "YTN · 강금실 국가정보원장 취임식",
+   "url": "https://www.ytn.co.kr/_ln/0101_202612211523213630",
+   "datedOn": "2026-12-21"
+  },
+  {
+   "id": "smes-minister-start-date",
+   "kind": "article",
+   "title": "MTN · 이소영 중기부 장관 23일 공식 취임",
+   "url": "https://news.mtn.co.kr/news-detail/2026092310074596142",
+   "datedOn": "2026-09-23"
+  },
+  {
+   "id": "budget-minister-start-date",
+   "kind": "article",
+   "title": "뉴시스 · 박홍근 기획예산처 장관 취임",
+   "url": "https://www.newsis.com/view/NISX20260325_0003563156",
+   "datedOn": "2026-03-25"
+  },
+  {
+   "id": "jcs-chair-start-date",
+   "kind": "article",
+   "title": "뉴시스 · 김규하 제46대 합참의장 취임",
+   "url": "https://www.newsis.com/view/NISX20261222_0003919430",
+   "datedOn": "2026-12-22"
+  },
+  {
+   "id": "kp-person-x1011-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 조정철 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49973",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1012-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 박진명 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49955",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1013-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 배성철 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49974",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1028-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 리주명 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49978",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1030-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 서광웅 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=22643",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1043-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김정수 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49946",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1054-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 김동칠 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49990",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1059-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 지형록 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49991",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1084-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 박충성 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=50000",
+   "datedOn": "2026-12-27"
+  },
+  {
+   "id": "kp-person-x1085-profile-bio",
+   "kind": "official",
+   "title": "통일부 북한정보포털 · 최성수 인물 정보",
+   "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49999",
+   "datedOn": "2026-12-27"
   }
  ]
 }

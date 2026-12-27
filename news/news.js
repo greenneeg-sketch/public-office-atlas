@@ -66,7 +66,7 @@ function frontView() {
 
 function storyView(a) {
   const mapLink = `../classic.html?${new URLSearchParams({ q: a.person.name })}`, career = a.members ? [] : (a.person.bio?.career ?? []).slice(-5).reverse();
-  const years = c => (c.from || c.to ? ` (${[c.from, c.to].filter(Boolean).filter((y, i, l) => l.indexOf(y) === i).join('~')}${c.from && !c.to ? '~' : ''})` : '');
+  const years = c => (c.from || c.to ? ` (${[c.from, c.to].filter(Boolean).filter((y, i, l) => l.indexOf(y) === i).join('~')}${c.from && !c.to ? '~' : ''})` : c.on ? ` (${c.on})` : '');
   const [year] = a.date.split('-');
   main.innerHTML = `<article class="story${a.members ? ' many' : ''}"><a class="back" href="#">목록으로</a>
     ${a.members ? '' : `<figure style="margin:0">${face(a.person, 'face', true)}${a.person.photo?.credit ? `<figcaption class="credit">사진 ${esc(a.person.photo.credit)}</figcaption>` : ''}</figure>`}
