@@ -16,6 +16,8 @@ export const plaza = { u: -2.7, w: 18.4, yaw: Math.PI }, parking = { u: 2.6, w: 
 export const studio = { u: 5.8, w: 1.6, room: [.95, 10.6, -3.9, 6.2], high: 2.9 };
 export const screenWall = { u: 5.8, w: 1.2, r: 4.4, from: 205 * Math.PI / 180, to: 335 * Math.PI / 180, low: .1, high: 2.05 };
 export const sideDoors = [-4.275, -1.125], doorLine = 6.5;
+// 옥상 헬리포트. 취재헬기는 계단 쪽에 문을 두고 옆으로 선다.
+export const helipad = { u: -10.35, w: -11.7, r: 4, v: 35.5, yaw: Math.PI / 2 };
 const pad = { u: -10.35, w: -11.4, r: 4, v: 35.5 };
 
 // 섬 가장자리(sky_island.py의 rim)와 아래 테라스, 거꾸로 선 바위

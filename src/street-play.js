@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js';
-import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=studio';
+import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=heli';
 import { createVan, driveVan } from './van-motion.js?v=sky';
+import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=heli';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
@@ -9,10 +10,20 @@ const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
 // 기자단 한 사람이 되어 걷고, 취재차량을 몰고, 건물에 들어간다.
 // doors: [{ building, x, z, yaw, inner, height }] 건물 정면 가운데. yaw는 바깥쪽을 본다.
 // world·wreck·jet은 취재차량이 달리는 세계, 치면 날아가는 물건, 물과 하늘에서 나오는 부품이다.
-// sub는 잠수함 부품, sea는 바닷속(undersea.js), sky는 하늘섬(sky-island.js)이다.
-export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea, sky }) {
+// sub는 잠수함 부품, sea는 바닷속(undersea.js), sky는 하늘섬(sky-island.js), copter는 옥상의 취재헬기(sky-heli.js)다.
+export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea, sky, copter }) {
   let events = [];
-  let member = null, walker = null, car = null, driving = false, passage = null, inside = null, leftDoor = null;
+  let member = null, walker = null, car = null, driving = false, flying = false, passage = null, inside = null, leftDoor = null;
+  // 세워 둔 헬기는 걷는 사람과 차를 막고, 세워 둔 차는 헬기를 막는다.
+  const { blocked } = ground, { hits } = world;
+  const parked = (x, z, low, high) => Boolean(member) && !flying && heliBlocks(copter.state, x, z, low, high);
+  const vanThere = (x, z, low, high) => {
+    if (!flying || !car || high < car.y || low > car.y + .9) return false;
+    const dx = x - car.x, dz = z - car.z, cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);
+    return Math.abs(dx * cos - dz * sin) < .4 && Math.abs(dx * sin + dz * cos) < .85;
+  };
+  ground.blocked = (x, z) => blocked(x, z) || !driving && Boolean(walker) && parked(x, z, walker.y + .3, walker.y + .8);
+  world.hits = (x, z, low, high) => hits(x, z, low, high) || parked(x, z, low, high) || vanThere(x, z, low, high);
 
   function findDoors() {
     for (const door of doors) door.step = doorstep(ground, door);
@@ -30,6 +41,11 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     const { position } = crew.van.model;
     return Math.hypot(position.x - walker.x, position.z - walker.z) + Math.max(0, Math.abs(position.y - walker.y) - 1);
   };
+  const heliNear = () => {
+    const { x, y, z, yaw } = copter.state, dx = walker.x - x, dz = walker.z - z;
+    return copter.ready && Math.abs(walker.y - y) < .6 && Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) < 1.5 && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw) - .2) < 1.7;
+  };
+  const freeToBoard = () => Boolean(member) && !driving && !passage && !inside && !sky.elevator.riding;
   // 문 앞에 있는지, 안쪽으로 가고 있는지 본다.
   function doorNear(reach) {
     return doors.find(({ step, building }) => step && (building.group.visible || building.halves)   // 갈라져 열린 의사당에도 들어간다
@@ -53,7 +69,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       if (other === member || !other.person.visible) continue;
       other.dodge ??= { x: 0, z: 0 };
       let x = 0, z = 0;
-      if (driving && car.y < 1) {
+      if (driving && !flying && car.y < 1) {
         const dx = other.person.position.x - car.x, dz = other.person.position.z - car.z;
         const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);
         const across = dx * cos - dz * sin, along = dx * sin + dz * cos;
@@ -73,6 +89,9 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     get active() { return Boolean(member); },
     get driving() { return driving; },
     get car() { return car; },
+    get flying() { return flying; },
+    // 지금 몰고 있는 차나 헬기
+    get vehicle() { return driving ? flying ? copter.state : car : null; },
     // 이번 화면에서 차가 치거나 물에 떨어진 일
     get events() { return events; },
     get inside() { return inside; },
@@ -84,7 +103,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     ride: () => sky.elevator.go(walker),
     // 드나드는 동안과 안에 있는 동안 카메라가 바라볼 현관
     get doorway() { return passage?.door ?? inside; },
-    get body() { return driving ? car : walker; },
+    get body() { return driving ? flying ? copter.state : car : walker; },
     begin(chosen, byVan = false, inSky = false) {
       ground.rebuild();
       findDoors();
@@ -108,19 +127,37 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     refresh() { ground.rebuild(); findDoors(); if (car) world.rebuild(); },
     end() {
       member = walker = car = passage = inside = leftDoor = null;
-      driving = false;
+      driving = flying = false;
+      copter.reset();
       events = [];
       wreck.restore();
       jet.clear(); sub.clear(); sea.end();
       crew.release();
     },
-    canBoard() { return !driving && !passage && !inside && !sky.elevator.riding && vanGap() < 1.35; },
+    canBoard() { return freeToBoard() && vanGap() < 1.35; },
+    canFly() { return freeToBoard() && heliNear(); },
+    fly() {
+      driving = flying = true;
+      member.person.visible = false;
+    },
     board() {
       takeVan();
       driving = true;
       member.person.visible = false;
     },
-    leaveVan() {
+    leave() {
+      if (flying) {
+        const heli = copter.state;
+        if (heli.mode !== 'land') return false;
+        if (wreck.dirty) ground.rebuild();
+        sky.body.y = walker.y = heli.y;
+        flying = driving = false;                        // 헬기 몸통도 막힌 곳으로 보고 자리를 찾는다
+        const spot = besideHeli(heli, ground);
+        if (!spot) { flying = driving = true; return false; }
+        Object.assign(walker, { ...spot, yaw: heli.yaw, y: ground.heightAt(spot.x, spot.z), vx: 0, vz: 0, lift: 0, rising: 0 });
+        member.person.visible = true;
+        return true;
+      }
       if (car.mode !== 'land' || Math.abs(car.speed) > 1.5) return false;
       if (wreck.dirty) ground.rebuild();                 // 넘어진 나무가 누운 자리로 땅을 다시 만든다
       sky.body.y = car.y;
@@ -132,7 +169,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       member.person.visible = true;
       return true;
     },
-    nearDoor: reach => (driving ? doors.find(({ step }) => step && Math.hypot(step.x - car.x, step.z - car.z) < reach) : doorNear(reach)) ?? null,
+    nearDoor(reach) { return (driving ? doors.find(({ step }) => step && Math.hypot(step.x - this.body.x, step.z - this.body.z) < reach) : doorNear(reach)) ?? null; },
     // 조직도 창을 닫으면 들어간 문으로 다시 나온다.
     comeOut() {
       passage = { door: inside, out: true, at: 0 };
@@ -171,12 +208,14 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
         if (door && !input.outside && inward > .35 && walker.lift === 0) { passage = { door, out: false, at: 0 }; leftDoor = null; }
       }
       if (!driving) pose(dt, time);
+      flyHeli(copter.state, world, flying ? input : { manned: false }, dt);
+      if (flying) { const { x, y, z } = copter.state; Object.assign(walker, { x, y, z }); }
       if (car) {
-        const order = driving ? input : { throttle: 0, turn: 0, lift: 0, boost: false };
+        const order = driving && !flying ? input : { throttle: 0, turn: 0, lift: 0, boost: false };
         driveVan(car, world, order, dt);
         sea.swim(car, time, dt, input.steady);
-        events = wreck.update(car, world, dt, driving);
-        if (driving) { walker.x = car.x; walker.z = car.z; }
+        events = wreck.update(car, world, dt, driving && !flying);
+        if (driving && !flying) { walker.x = car.x; walker.z = car.z; }
         crew.van.pose(car, dt);
         const near = world.surface(car.x, car.z, car.y), wet = car.mode !== 'dive' && near.water > near.ground && car.y - near.water < .7;
         jet.update(car, order, wet ? (x, z) => { const here = world.surface(x, z, -1); return Math.max(here.ground, here.water); } : null, dt, time, input.steady, input.night);

@@ -178,14 +178,15 @@ def slab(joint, look, color, outline, a, b, axis='z', bevel=.03, inset=1, **kw):
 
 
 def lathe(joint, look, color, profile, at, axis='y', n=20, bevel=0, **kw):
-    """profile은 (반지름, 축 방향 거리) 목록."""
+    """profile은 (반지름, 축 방향 거리) 목록. 처음과 끝이 같으면 속이 빈 고리다."""
+    ring = tuple(profile[0]) == tuple(profile[-1])
     put = {'y': lambda a, b, h: (a, h, b), 'x': lambda a, b, h: (h, a, b), 'z': lambda a, b, h: (a, b, h)}[axis]
     v = [np.add(at, put(r * math.cos(i / n * math.tau), r * math.sin(i / n * math.tau), h)) for r, h in profile for i in range(n)]
     faces = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i)
              for k in range(len(profile) - 1) for i in range(n)]
-    if profile[0][0] > 1e-6:
+    if profile[0][0] > 1e-6 and not ring:
         faces.append(tuple(range(n)))
-    if profile[-1][0] > 1e-6:
+    if profile[-1][0] > 1e-6 and not ring:
         faces.append(tuple((len(profile) - 1) * n + i for i in range(n)))
     obj = hard(joint, look, color, v, faces, bevel, **kw)
     return obj

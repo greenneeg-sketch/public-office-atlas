@@ -201,6 +201,12 @@ export function createEngine(ctx) {
       for (const f of [146, 148.6, 293]) drone(f, 'triangle', throb, wobbleBy(.33, 9));
     },
     engine: out => { const pipe = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 380 }), amp = new GainNode(ctx, { gain: .10 }); pipe.connect(amp).connect(out); motors.engine = [drone(46, 'sawtooth', pipe), drone(69.4, 'square', pipe)]; },
+    chopper: out => {                                   // 날개가 공기를 치는 소리와 터빈 소리
+      const beat = new GainNode(ctx, { gain: .55 }); wobble(beat.gain, 13.5, .5); beat.connect(out);
+      loop(brown, { type: 'lowpass', frequency: 330 }).connect(new GainNode(ctx, { gain: 1.1 })).connect(beat);
+      loop(white, { type: 'bandpass', frequency: 850, Q: .7 }).connect(new GainNode(ctx, { gain: .10 })).connect(beat);
+      const whine = new GainNode(ctx, { gain: .006 }); whine.connect(out); for (const f of [1180, 1786]) drone(f, 'triangle', whine);
+    },
     rotor: out => { const pipe = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 1500 }), amp = new GainNode(ctx, { gain: .035 }); pipe.connect(amp).connect(out); for (const f of [182, 187, 193.5, 199]) drone(f, 'sawtooth', pipe); }
   };
   const motors = {};
