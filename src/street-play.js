@@ -1,12 +1,15 @@
 import * as THREE from 'three';
-import { besideCar, createCar, createWalker, doorstep, drive, turnBetween, walk } from './street-motion.js';
+import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js';
+import { createVan, driveVan } from './van-motion.js?v=van';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
 
 // 기자단 한 사람이 되어 걷고, 취재차량을 몰고, 건물에 들어간다.
 // doors: [{ building, x, z, yaw, inner, height }] 건물 정면 가운데. yaw는 바깥쪽을 본다.
-export function createStreetPlay({ crew, ground, doors }) {
+// world·wreck·jet은 취재차량이 달리는 세계, 치면 날아가는 물건, 물과 하늘에서 나오는 부품이다.
+export function createStreetPlay({ crew, ground, doors, world, wreck, jet }) {
+  let events = [];
   let member = null, walker = null, car = null, driving = false, passage = null, inside = null, leftDoor = null;
 
   function findDoors() {
@@ -15,7 +18,9 @@ export function createStreetPlay({ crew, ground, doors }) {
   function takeVan() {
     if (car) return;
     const { position, rotation } = crew.van.model;
-    car = createCar(position.x, position.z, rotation.y);
+    world.rebuild();
+    wreck.gather();
+    car = createVan(position.x, position.z, rotation.y);
     car.y = position.y;
     crew.van.hold();
   }
@@ -46,7 +51,7 @@ export function createStreetPlay({ crew, ground, doors }) {
       if (other === member || !other.person.visible) continue;
       other.dodge ??= { x: 0, z: 0 };
       let x = 0, z = 0;
-      if (driving) {
+      if (driving && car.y < 1) {
         const dx = other.person.position.x - car.x, dz = other.person.position.z - car.z;
         const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);
         const across = dx * cos - dz * sin, along = dx * sin + dz * cos;
@@ -65,6 +70,9 @@ export function createStreetPlay({ crew, ground, doors }) {
   return {
     get active() { return Boolean(member); },
     get driving() { return driving; },
+    get car() { return car; },
+    // 이번 화면에서 차가 치거나 물에 떨어진 일
+    get events() { return events; },
     get inside() { return inside; },
     get member() { return member; },
     get busy() { return Boolean(passage || inside); },
@@ -74,6 +82,7 @@ export function createStreetPlay({ crew, ground, doors }) {
     begin(chosen, byVan = false) {
       ground.rebuild();
       findDoors();
+      jet.load();
       member = chosen ?? [...crew.people].filter(({ person }) => person.visible)
         .sort((a, b) => a.person.position.distanceToSquared(crew.van.model.position) - b.person.position.distanceToSquared(crew.van.model.position))[0];
       const { position, rotation } = member.person;
@@ -83,10 +92,13 @@ export function createStreetPlay({ crew, ground, doors }) {
       if (member.tally) member.tally.visible = false;
       if (byVan) this.board();
     },
-    refresh() { ground.rebuild(); findDoors(); },
+    refresh() { ground.rebuild(); findDoors(); if (car) world.rebuild(); },
     end() {
       member = walker = car = passage = inside = leftDoor = null;
       driving = false;
+      events = [];
+      wreck.restore();
+      jet.clear();
       crew.release();
     },
     canBoard() { return !driving && !passage && !inside && vanGap() < 1.35; },
@@ -96,7 +108,8 @@ export function createStreetPlay({ crew, ground, doors }) {
       member.person.visible = false;
     },
     leaveVan() {
-      if (Math.abs(car.speed) > 1.5) return false;
+      if (car.mode !== 'land' || Math.abs(car.speed) > 1.5) return false;
+      if (wreck.dirty) ground.rebuild();                 // 넘어진 나무가 누운 자리로 땅을 다시 만든다
       const spot = besideCar(car, ground);
       if (!spot) return false;
       car.speed = 0; car.braking = false;
@@ -132,8 +145,7 @@ export function createStreetPlay({ crew, ground, doors }) {
           else { inside = door; member.person.visible = false; entered = door.building; }
         }
       } else if (!inside && driving) {
-        drive(car, ground, input, dt);
-        walker.x = car.x; walker.z = car.z;
+        // 차는 아래에서 움직인다
       } else if (!inside) {
         walk(walker, ground, input, dt);
         const door = doorNear(.8);
@@ -143,7 +155,15 @@ export function createStreetPlay({ crew, ground, doors }) {
         if (door && !input.outside && inward > .35 && walker.lift === 0) { passage = { door, out: false, at: 0 }; leftDoor = null; }
       }
       if (!driving) pose(dt, time);
-      if (car) crew.van.pose(car, dt);
+      if (car) {
+        const order = driving ? input : { throttle: 0, turn: 0, lift: 0, boost: false };
+        driveVan(car, world, order, dt);
+        events = wreck.update(car, world, dt, driving);
+        if (driving) { walker.x = car.x; walker.z = car.z; }
+        crew.van.pose(car, dt);
+        const near = world.surface(car.x, car.z, car.y), wet = near.water > near.ground && car.y - near.water < .7;
+        jet.update(car, order, wet ? (x, z) => { const here = world.surface(x, z, -1); return Math.max(here.ground, here.water); } : null, dt, time, input.steady, input.night);
+      }
       if (dt > 0 && !inside && input.crewMoving) clearTheWay(dt);
       return entered;
     }

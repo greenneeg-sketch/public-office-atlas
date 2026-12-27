@@ -15,7 +15,8 @@ function softDot() {
 }
 
 // 직접 몰 때만 보이는 효과: 지나온 자리에 남는 물거품 띠, 튀는 물방울, 부스터 불꽃
-export function createBoatSpray(voyage, craft) {
+// nozzles는 부스터 불꽃이 나오는 [x, y, z]
+export function createBoatSpray(voyage, craft, nozzles = [[-.19, .10, -.84], [.19, .10, -.84]]) {
   const rows = 40, across = 5, tail = 2.1;
   const points = new Float32Array(rows * across * 3), colors = new Float32Array(rows * across * 4), order = [];
   for (let row = 0; row < rows - 1; row++) for (let lane = 0; lane < across - 1; lane++) {
@@ -43,9 +44,9 @@ export function createBoatSpray(voyage, craft) {
   for (const effect of [foam, mist]) { effect.frustumCulled = false; effect.visible = false; voyage.add(effect); }
 
   const cone = new THREE.ConeGeometry(1, 1, 14, 1, true).rotateX(-Math.PI / 2).translate(0, 0, -.5);
-  const jets = [-.19, .19].map(x => {
+  const jets = nozzles.map(spot => {
     const jet = new THREE.Group();
-    jet.position.set(x, .10, -.84);
+    jet.position.set(...spot);
     for (const [color, opacity, width] of [[0x4fc3ff, .55, 1], [0xf4fdff, .9, .5]]) {
       const flame = new THREE.Mesh(cone, new THREE.MeshBasicMaterial({
         color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false
@@ -117,7 +118,7 @@ export function createBoatSpray(voyage, craft) {
       foam.geometry.attributes.position.needsUpdate = foam.geometry.attributes.color.needsUpdate = true;
 
       const height = waterHeight(body.x, body.z);
-      owed = Math.min(12, owed + dt * smoothstep(body.speed, 1.5, 14) * 190);
+      owed = Math.min(12, owed + dt * smoothstep(body.speed, 1.5, 14) * 190) + (body.splashed ?? 0) * 70;
       while (owed >= 1) { splash(body, height, Math.random() < .5 ? -1 : 1); owed--; }
       for (const [i, drop] of drops.entries()) {
         if (drop.left > 0) {

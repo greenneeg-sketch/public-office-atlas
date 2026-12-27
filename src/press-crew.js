@@ -240,11 +240,21 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   return Object.assign(update, {
     model: van,
     hold() { held = true; },
-    release() { held = false; },
-    pose({ x, y, z, yaw, pitch, travel, steer, speed, braking }, dt) {
-      van.position.set(x, y, z);
-      van.rotation.set(pitch, yaw, speed * steer * .045, 'YXZ');
-      for (const wheel of wheels) wheel.rotation.set(travel / .125, wheel.position.z > 0 ? -steer : 0, 0, 'YXZ');
+    release() {
+      held = false;
+      for (const wheel of wheels) wheel.position.set(Math.sign(wheel.position.x) * .32, .128, wheel.position.z);
+    },
+    pose({ x, y, z, yaw, pitch, roll = 0, travel, steer, braking, wings = 0, rise = 0, nod = 0, lean = 0 }, dt) {
+      van.position.set(x, y + rise, z);
+      van.rotation.set(pitch + nod, yaw, roll + lean, 'YXZ');
+      // 물과 하늘에서는 바퀴가 바깥쪽 위로 반 바퀴 접혀 옆구리에 눕는다.
+      const tuck = smoothstep(wings, 0, .6);
+      for (const wheel of wheels) {
+        const side = Math.sign(wheel.position.x);
+        wheel.position.x = side * lerp(.32, .405, tuck);
+        wheel.position.y = lerp(.128, .215, tuck);
+        wheel.rotation.set(travel / .125 * (1 - tuck), wheel.position.z > 0 ? -steer * (1 - tuck) : 0, side * tuck * Math.PI / 2, 'ZYX');
+      }
       for (const light of rearLights) light.material = brake[braking ? 0 : 1];
       const fold = 1 - Math.exp(-6 * dt);
       mast.position.y = lerp(mast.position.y, mastRest, fold);
