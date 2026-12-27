@@ -107,6 +107,16 @@ export function createEngine(ctx) {
     beam(out, t) {
       for (const [f, d] of [[180, 1], [272, .7], [363, .5]]) tone(out, t, { type: 'sawtooth', from: f * .5, to: f * 2.2, glide: 4, attack: .5, hold: 2.6, decay: 1.1, gain: .07 * d, filter: { type: 'bandpass', frequency: 900, Q: 1.4 } });
     },
+    // 포탈을 그려 나가는 지글거림과, 빨려 들어가는 바람
+    spell(out, t) {
+      hiss(out, t, { type: 'highpass', from: 2600, to: 5200, glide: 1.5, attack: .25, hold: 1.0, decay: .7, gain: .10 });
+      for (let i = 0; i < 26; i++) hiss(out, t + i * .06 + Math.random() * .05, { from: 3200 + Math.random() * 4200, q: 3, attack: .001, decay: .03 + Math.random() * .05, gain: .10 + Math.random() * .16 });
+      for (const [f, late] of [[196, 0], [294, .35], [392, .7], [587, 1.15]]) tone(out, t + late, { type: 'triangle', from: f, to: f * 1.01, attack: .12, hold: .3, decay: 1.5, gain: .07 });
+    },
+    warp(out, t) {
+      hiss(out, t, { from: 260, to: 2400, glide: .55, q: 1.1, attack: .30, decay: .75, gain: .42, source: brown }); hiss(out, t, { from: 900, to: 5200, glide: .5, q: .8, attack: .28, decay: .5, gain: .16 });
+      tone(out, t, { from: 92, to: 210, glide: .6, attack: .15, decay: .8, gain: .20 });
+    },
     collapse(out, t) {
       tone(out, t, { from: 92, to: 30, glide: .7, decay: 1.2, gain: .8 });
       hiss(out, t, { type: 'lowpass', from: 2400, to: 160, glide: 1.4, decay: 1.9, gain: .6 });
@@ -194,6 +204,7 @@ export function createEngine(ctx) {
     rain: out => { loop(white, { type: 'highpass', frequency: 2600 }).connect(new GainNode(ctx, { gain: .07 })).connect(out); loop(brown, { type: 'bandpass', frequency: 700, Q: .4 }).connect(new GainNode(ctx, { gain: .35 })).connect(out); },
     jet: out => { loop(brown, { type: 'lowpass', frequency: 900 }).connect(new GainNode(ctx, { gain: .8 })).connect(out); loop(white, { type: 'bandpass', frequency: 1300, Q: .6 }).connect(new GainNode(ctx, { gain: .10 })).connect(out); },
     fire: out => { loop(brown, { type: 'lowpass', frequency: 1400 }).connect(new GainNode(ctx, { gain: .7 })).connect(out); loop(white, { type: 'bandpass', frequency: 2600, Q: .5 }).connect(new GainNode(ctx, { gain: .05 })).connect(out); },
+    sparks: out => { swell(out, loop(white, { type: 'highpass', frequency: 4200 }), 9, .05, .035); swell(out, loop(white, { type: 'bandpass', frequency: 2300, Q: 3 }), 13, .05, .045); },
     wake: out => { swell(out, loop(white, { type: 'bandpass', frequency: 1000, Q: .4 }), .7, .16, .05); },
     deep: out => { swell(out, loop(brown, { type: 'lowpass', frequency: 190 }), .09, .9, .3); swell(out, loop(white, { type: 'bandpass', frequency: 640, Q: 2.4 }), .31, .012, .01); },
     hum: out => {

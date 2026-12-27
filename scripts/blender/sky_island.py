@@ -536,6 +536,7 @@ for i in range(44):                                                             
     a = i / 44 * math.tau
     s = rng.uniform(.22, .42)
     if abs(a - math.atan2(12.8 / 2.75, -10 / 4.15)) < .3: continue                      # 물길이 나가는 자리
+    if abs(a - math.pi / 2) < .2: continue                                              # 디딤돌이 들어가는 자리
     stones.box(['#a39a88', '#b9b09d', '#8f8776'][rng.integers(3)], (s, .26, s * .8), (-10 + 4.15 * math.cos(a), .05, 15.8 + 2.75 * math.sin(a)), rng.uniform(0, 3))
 stones.emit('garden', 'stone')
 
@@ -543,6 +544,12 @@ stones.emit('garden', 'stone')
 rx, ry, rz, R, B, D, e = -10, 1.65, 15.8, 1.55, .36, .15, .018
 lathe('garden', 'paint', '#e4695c', [(R, -D + e), (R, D - e), (R - e, D), (R - B + e, D), (R - B, D - e), (R - B, -D + e), (R - B + e, -D), (R - e, -D), (R, -D + e)], (rx, ry, rz), axis='z', n=96)
 hard('garden', 'stone', '#a9a59b', [(rx + x, y, rz + z) for y in (-.05, .13) for x, z in ((-.75, -.34), (.75, -.34), (.75, .34), (-.75, .34))], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], bevel=.015)
+# 앞쪽 물가에서 고리까지 놓은 디딤돌과 둥근 돌단(sky-plan.js의 ringDeck과 같은 자리)
+lathe('garden', 'stone', '#b4afa3', [(0, -.05), (1.10, -.05), (1.10, .20), (1.17, .215), (1.17, .285), (1.155, .30), (0, .30)], (rx, 0, rz), n=64)
+lathe('garden', 'stone', '#8d877b', [(.96, .301), (1.0, .301), (1.0, .305), (.96, .305), (.96, .301)], (rx, 0, rz), n=64)
+for i, tone in enumerate(('#aaa496', '#b7b1a4', '#a29c8f')):
+    z0 = rz + 1.27 + i * .64; z1 = z0 + .52
+    hard('garden', 'stone', tone, [(rx + x, y, z) for y in (-.05, .16) for x, z in ((-.62, z0), (.62, z0), (.62, z1), (-.62, z1))], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], bevel=.022)
 
 # ---- 섬을 품은 큰 나무: 스튜디오동 뒤에 서서 뿌리가 바위를 감고 내려간다
 tx, tz = 3.5, -18.4

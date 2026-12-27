@@ -31,6 +31,14 @@ export const sideDoors = [-4.275, -1.125], doorLine = 6.5;
 export const drum = { u: -2.7, w: 6.5, r: .96, high: 2.1, bend: .75 };
 // 연못 가운데의 붉은 고리: 네모난 단면의 띠를 둥글게 말아 세운 조형물. 띠 너비 band, 두께 deep
 export const redRing = { u: -10, w: 15.8, v: 1.65, r: 1.55, band: .36, deep: .3 };
+// 연못 앞쪽에서 고리까지 놓은 디딤돌과 둥근 돌단, 고리의 아래 테두리. 밟는 높이이고 돌이 없으면 0이다.
+export const ringDeck = { steps: { half: .62, from: 1, to: 3.2, high: .16 }, dais: { u: 1.15, w: 1.15, high: .3 } };
+export function deckAt(u, w) {
+  const du = Math.abs(u - redRing.u), dw = w - redRing.w, { steps, dais } = ringDeck;
+  if (du < 1 && Math.abs(dw) < redRing.deep / 2) return redRing.v - redRing.r + redRing.band;
+  if ((du / dais.u) ** 2 + (dw / dais.w) ** 2 < 1) return dais.high;
+  return du < steps.half && dw > steps.from && dw < steps.to ? steps.high : 0;
+}
 // 옥상 헬리포트. 취재헬기는 계단 쪽에 문을 두고 옆으로 선다.
 export const helipad = { u: -10.35, w: -11.7, r: 4, v: 35.5, yaw: Math.PI / 2 };
 const pad = { u: -10.35, w: -11.4, r: 4, v: 35.5 };
@@ -167,7 +175,7 @@ export function floorAt(u, v, w) {
   }
   if (v > 6 * F - .6 && v < 6 * F + 2.4) return onSeven(u, w) ? 6 * F : -Infinity;
   const [a, r] = around(u, w);
-  return r < rimAt(a) ? 0 : -Infinity;
+  return r < rimAt(a) ? deckAt(u, w) : -Infinity;
 }
 // 사람이 설 수 없는 곳. cabin은 승강기가 멈춘 높이다.
 export function shut(u, v, w, cabin = 0, gate = 1, doors = null) {
@@ -175,7 +183,7 @@ export function shut(u, v, w, cabin = 0, gate = 1, doors = null) {
   if (floor < v - .7 || floor > v + .7) return true;
   if (v < 3) {
     const [a, r] = around(u, w);
-    if (r > rimAt(a) * .985 || inPond(u, w)) return true;
+    if (r > rimAt(a) * .985 || inPond(u, w) && !deckAt(u, w)) return true;
   }
   if (Math.abs(u - lift.u) < .58 && Math.abs(w - lift.w) < .5 && Math.abs(cabin - v) > .3) return true;   // 승강기가 없는 통로
   if (gate < .75 && Math.abs(w - liftDoor) < .06 && Math.abs(u - lift.u) < .65) return true;
@@ -209,7 +217,7 @@ export function landingAt(u, v, w) {
   let floor = -Infinity;
   const [a, r] = around(u, w), rim = rimAt(a), edge = terraceAt(a);
   const rest = top => { if (v > top - .7 && top > floor) floor = top; };
-  if (r < rim) rest(0); else if (r < edge) rest(-3.1);
+  if (r < rim) rest(deckAt(u, w)); else if (r < edge) rest(-3.1);
   for (const hull of hulls) if (inside(hull, u, w)) rest(hull[3]);
   if (inAtrium(u, w)) rest(glassRoof(u));
   if (Math.hypot(u - pad.u, w - pad.w) < pad.r) rest(pad.v);

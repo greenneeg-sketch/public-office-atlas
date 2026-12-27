@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js?v=round';
-import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=round';
-import { createVan, driveVan } from './van-motion.js?v=round';
-import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=round';
+import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js?v=portal';
+import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=portal';
+import { createVan, driveVan } from './van-motion.js?v=portal';
+import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=portal';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
@@ -11,7 +11,7 @@ const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
 // doors: [{ building, x, z, yaw, inner, height }] 건물 정면 가운데. yaw는 바깥쪽을 본다.
 // world·wreck·jet은 취재차량이 달리는 세계, 치면 날아가는 물건, 물과 하늘에서 나오는 부품이다.
 // sub는 잠수함 부품, sea는 바닷속(undersea.js), sky는 하늘섬(sky-island.js), copter는 옥상의 취재헬기(sky-heli.js)다.
-export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea, sky, copter }) {
+export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea, sky, copter, spell }) {
   let events = [];
   let member = null, walker = null, car = null, driving = false, flying = false, passage = null, inside = null, leftDoor = null;
   // 세워 둔 헬기는 걷는 사람과 차를 막고, 세워 둔 차는 헬기를 막는다.
@@ -45,7 +45,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     const { x, y, z, yaw } = copter.state, dx = walker.x - x, dz = walker.z - z;
     return copter.ready && Math.abs(walker.y - y) < .6 && Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) < 1.5 && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw) - .2) < 1.7;
   };
-  const freeToBoard = () => Boolean(member) && !driving && !passage && !inside && !sky.elevator.riding;
+  const freeToBoard = () => Boolean(member) && !driving && !passage && !inside && !spell.moving && !sky.elevator.riding;
   // 문 앞에 있는지, 안쪽으로 가고 있는지 본다.
   function doorNear(reach) {
     return doors.find(({ step, building }) => step && (building.group.visible || building.halves)   // 갈라져 열린 의사당에도 들어간다
@@ -96,7 +96,10 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     get events() { return events; },
     get inside() { return inside; },
     get member() { return member; },
-    get busy() { return Boolean(passage || inside); },
+    get busy() { return Boolean(passage || inside || spell.moving); },
+    // 붉은 고리 앞에 서서 포탈을 열 수 있는가
+    get canCast() { return freeToBoard() && spell.ready(walker); },
+    cast: () => spell.cast(walker),
     get riding() { return sky.elevator.riding; },
     // 승강기 안에 서 있으면 갈 수 있는 층 { up, down }, 아니면 null
     get floors() { return member && !driving && !passage && !inside ? sky.elevator.ways(walker) : null; },
@@ -131,7 +134,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     end() {
       member = walker = car = passage = inside = leftDoor = null;
       driving = flying = false;
-      copter.reset();
+      copter.reset(); spell.reset();
       events = [];
       wreck.restore();
       jet.clear(); sub.clear(); sea.end();
@@ -198,6 +201,9 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
           if (out) { leftDoor = door; walker.vx = walker.vz = walker.speed = 0; }
           else { inside = door; member.person.visible = false; entered = door.building; }
         }
+      } else if (spell.step(walker, dt, { afoot: !driving && !inside && !input.outside && !sky.elevator.riding, heightAt: ground.heightAt })) {
+        sky.body.y = walker.y;
+        member.person.visible = !spell.hides(walker);
       } else if (!inside && driving) {
         // 차는 아래에서 움직인다
       } else if (!inside && sky.elevator.move(walker, dt)) {

@@ -147,6 +147,29 @@
     width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box; margin: 0; padding: 7px 14px; border-radius: 12px;
     background: #102a34eb; color: #f6fafb; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none; }
   body.street-inside #character-controls { display: none; }
+  /* 붉은 고리 앞에 서면 뜨는 마법 주문 창 */
+  #spell[hidden] { display: none; }
+  #spell { position: fixed; z-index: 17; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 150px); transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box; padding: 12px 14px;
+    border: 1px solid #ffb84a; border-radius: 16px; background: #2a1406f0; color: #ffedcf; box-shadow: 0 0 26px #ff8a1f73;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #spell svg { flex: none; width: 54px; height: 54px; color: #ffb233; animation: spell-turn 14s linear infinite; }
+  #spell h2 { margin: 0 0 2px; color: #ffd27a; font-size: 16px; line-height: 1.3; }
+  #spell p { margin: 0; font-size: 13px; line-height: 1.4; word-break: keep-all; }
+  #spell button { flex: none; min-height: 46px; padding: 0 16px; border: 0; border-radius: 11px; background: #ffb233; color: #2a1406;
+    font: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; touch-action: none; }
+  #spell button:hover { background: #ffc661; }
+  #spell button:active { background: #ff9d14; }
+  #spell button:focus-visible { outline: 3px solid #fff3d6; outline-offset: 2px; }
+  #spell kbd { margin-left: .4em; font: inherit; opacity: .65; }
+  @media (pointer: coarse) { #spell kbd { display: none; } }
+  @media (max-width: 599px) { #spell { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 200px); gap: 10px; padding: 10px; } #spell svg { width: 40px; height: 40px; } #spell button { padding: 0 12px; } }
+  @media (max-height: 480px) { #spell { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 56px); } }
+  @keyframes spell-turn { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { #spell svg { animation: none; } }
+  #spell-flash { position: fixed; inset: 0; z-index: 15; pointer-events: none; opacity: 0; transition: opacity .45s ease-out;
+    background: radial-gradient(circle, #fff4d2 0, #ffc04a 38%, #ff8a1fd9 72%, #a63c00c7 100%); }
+  #spell-flash.on { opacity: 1; transition: opacity .28s ease-in .3s; }
   /* 촬영 기자의 카메라 화면 */
   body.filming :is(header, #visit-count, #sky-now, #sound-box, .press-speech, #hint) { visibility: hidden; }
   body.filming .character-actions > button { display: none; }
@@ -389,7 +412,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"1a260886","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"d93b640c","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"a70675f7","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"cf6e63a2","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"dd0c4484","press-van.glb":"2d3ea327","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"d7fe1b3d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-fine.glb":"d67f2742","sky-heli.glb":"be5ee372","sky-island.glb":"d1424282","sky-lobby.glb":"6e99f841","sky-studio.glb":"c6b7169a","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"1a260886","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"d93b640c","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"a70675f7","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"cf6e63a2","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"dd0c4484","press-van.glb":"2d3ea327","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"d7fe1b3d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-fine.glb":"047bc3ce","sky-heli.glb":"be5ee372","sky-island.glb":"640f50b1","sky-lobby.glb":"6e99f841","sky-studio.glb":"c6b7169a","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -426,6 +449,12 @@
 <div id="drone-bearing" hidden><span id="drone-arrow" aria-hidden="true">▲</span>섬 방향</div>
 <p id="drone-photo-status" role="status"></p>
 <p id="street-tip" role="status"></p>
+<div id="spell-flash" aria-hidden="true"></div>
+<section id="spell" hidden aria-labelledby="spell-title">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><circle r="46" stroke-width="2.4"/><circle r="40" stroke-width="1" stroke-dasharray="3 4"/><path stroke-width="1.6" d="M0-38 33 19H-33ZM0 38-33-19H33Z"/><circle r="19" stroke-width="1.6"/><path stroke-width="1.6" d="M-13.4-13.4H13.4V13.4H-13.4ZM0-19 19 0 0 19-19 0Z"/><circle r="5" stroke-width="2.4"/></g></svg>
+  <div><h2 id="spell-title">마법 주문</h2><p>고리 안에 국회로 가는 포탈을 엽니다</p></div>
+  <button type="button" id="spell-cast">주문 외우기<kbd>F</kbd></button>
+</section>
 <div id="boat-gauge" hidden><b></b><i></i></div>
 <section id="live-screen" hidden aria-label="SBS 뉴스 라이브 전광판">
   <div class="live-frame" hidden></div>
@@ -505,27 +534,29 @@ import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { createSkyNow } from './src/sky-now.js';
-import { createMapSound } from './src/map-sound.js?v=heli';
+import { createMapSound } from './src/map-sound.js?v=portal';
 import { createNewYear } from './src/new-year.js?v=hanja';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
-import { createJoystick, mapDirection } from './src/joystick.js?v=round';
+import { createJoystick, mapDirection } from './src/joystick.js?v=portal';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
-import { createPressRotation } from './src/press-crew.js?v=round';
+import { createPressRotation } from './src/press-crew.js?v=portal';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=survey';
+import { createStreetPlay } from './src/street-play.js?v=portal';
 import { createVanWorld } from './src/van-world.js?v=survey';
-import { createSkyIsland } from './src/sky-island.js?v=round';
-import { addSky, onAir, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=round';
-import { createSkyHeli } from './src/sky-heli.js?v=round';
-import { heliSpeed } from './src/heli-motion.js?v=round';
+import { createSkyIsland } from './src/sky-island.js?v=portal';
+import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=portal';
+import { createMagicPortal } from './src/magic-portal.js?v=portal';
+import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=portal';
+import { createSkyHeli } from './src/sky-heli.js?v=portal';
+import { heliSpeed } from './src/heli-motion.js?v=portal';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=deep';
 import { createVanSub } from './src/van-sub.js?v=deep';
 import { createUndersea } from './src/undersea.js?v=deep';
 import { createDeep } from './src/deep-sea.js?v=deep';
-import { vanSpeed } from './src/van-motion.js?v=round';
+import { vanSpeed } from './src/van-motion.js?v=portal';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -3803,6 +3834,7 @@ for (const [button, run, lift] of [
   [vanBoostButton, () => { vanBurstUntil = clock.getElapsedTime() + 2; }],
   [droneShapeButton, switchPhotoShape],
   [filmOpenButton, openFilm],
+  [document.querySelector('#spell-cast'), () => castSpell()],
   [document.querySelector('#lift-up'), () => streetPlay.ride('up')],
   [document.querySelector('#lift-down'), () => streetPlay.ride('down')],
   [characterStopButton, () => stopCharacter(clock.getElapsedTime())]
@@ -4767,7 +4799,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar)/;
+const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -4825,8 +4857,13 @@ const undersea = createUndersea({ scene, stage: islandStage, voyage: islandVoyag
   turtle: islandTurtle, deep, renderer, keep: part => part === updatePressCrew.van.model || part === islandTurtle.shell || /^(cruise-|van-|island-shore)/.test(part.name) });
 const vanSub = createVanSub(updatePressCrew.van.model, undersea.root);
 const skyHeli = createSkyHeli(islandStage), skyEye = new THREE.Vector3();
+// 붉은 고리에서 주문을 외우면 열리는 포탈과, 의사당 앞에서 나오는 포탈
+const portalAt = forecourtPoint(assemblyBuilding, -1.75, 3.0);
+const spell = createSpell({ x: portalAt.x, z: portalAt.y, yaw: assemblyRotation });
+const portalRoom = { near: createMagicPortal({ parent: islandStage, radius: 1.16, deep: redRing.deep / 2 + .01, count: coarsePointer ? 700 : 1200 }), far: createMagicPortal({ parent: islandStage, radius: 1.02, count: coarsePointer ? 700 : 1200 }) };
+portalRoom.near.set({ ...gate, y: skyAt.y + redRing.v });
 const streetPlay = createStreetPlay({
-  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli,
+  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli, spell,
   doors: BUILDINGS.map(building => {
     const [x, height, z] = entranceFixtures[building.id] ?? [0, .33, .95];
     const center = forecourtPoint(building, x, 0), inner = forecourtPoint(building, x, z - .55);
@@ -4837,7 +4874,7 @@ let vanControls = '', vanLift = { way: 0, until: 0 }, vanBurstUntil = 0, vanDist
 const streetTip = document.querySelector('#street-tip');
 let streetViewAt = -Infinity, streetJump = false, streetReach = 3, streetStart = 0, streetPanelSeen = false, streetSize = 0;
 const streetOffset = new THREE.Spherical(), streetShift = { x: 0, z: 0 };
-let streetTilt = NaN, streetHeight = NaN;
+let streetTilt = NaN, streetHeight = NaN, portalDistance = 2.5;
 // 땅은 한가할 때 조금씩 미리 재 둔다. 하늘섬에 있을 때는 화면을 멈추지 않고 재다가, 내려오면 남은 만큼 마저 잰다.
 const surveys = [streetGround.survey, vanWorld.survey];
 function tendSurveys() {
@@ -4884,6 +4921,7 @@ function closeFilm() {
   renderer.domElement.focus({ preventScroll: true });
 }
 function endStreetPlay() {
+  portalViews.length = 0;
   filmMode.close();
   updatePressCrew.light(0);
   streetPlay.end();
@@ -4918,6 +4956,7 @@ function airCamera(dt) {
   camera.position.lerp(airSpot, ease); controls.target.copy(airAim.lerp(airLook, ease));
 }
 function useVan() {
+  if (streetPlay.canCast) { castSpell(); return; }
   if (streetPlay.floors) { streetPlay.ride(); return; }
   if (atAnchorDesk()) { goOnAir(!skyIsland.studio.air); return; }
   if (streetPlay.flying) {
@@ -4933,6 +4972,54 @@ function useVan() {
   }
 }
 let streetNote = null;
+const spellCard = document.querySelector('#spell'), spellFlash = document.querySelector('#spell-flash'), spellButton = document.querySelector('#spell-cast');
+function castSpell() {
+  if (!streetPlay.cast()) return;
+  portalViews.length = 0;
+  portalViews.push('far', 'near');
+  mapSound.play('spell', null, hearing);
+}
+// 포탈 너머의 풍경은 주문을 외울 때 한 장씩 그려 둔다. 화면에 그린 것을 베껴 재질을 새로 만들지 않는다.
+const portalViews = [], portalEye = new THREE.PerspectiveCamera(60, 1, .1, 900), portalAim = new THREE.Vector3(), portalCorner = new THREE.Vector2();
+function drawPortalView() {
+  const side = portalViews.shift();
+  if (!side) return;
+  if (side === 'far') {          // 붉은 고리 안에 비칠 의사당
+    const spot = forecourtPoint(assemblyBuilding, -2.6, 9.6);
+    portalEye.position.set(spot.x, 2.3, spot.y); portalAim.set(assemblyBuilding.x, 2.1, assemblyBuilding.z);
+  } else {                       // 의사당 앞 포탈 안에 비칠 SBS 사옥
+    const [x, z] = toStage(-6.2, 25), [toX, toZ] = toStage(-5, 4);
+    portalEye.position.set(x, skyAt.y + 1.5, z); portalAim.set(toX, skyAt.y + 4.6, toZ);
+  }
+  portalEye.position.add(islandVoyage.position);
+  portalEye.lookAt(portalAim.add(islandVoyage.position));
+  const { width, height } = renderer.domElement;
+  portalEye.aspect = width / height;
+  portalEye.fov = width < height ? 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(30)) * height / width)) : 60;
+  portalEye.updateProjectionMatrix();
+  const picture = new THREE.FramebufferTexture(width, height);
+  picture.minFilter = picture.magFilter = THREE.LinearFilter;
+  ocean.followCamera(portalEye);
+  renderer.render(scene, portalEye);
+  renderer.copyFramebufferToTexture(portalCorner, picture);
+  const room = portalRoom[side === 'far' ? 'near' : 'far'];
+  room.picture?.dispose(); room.picture = picture;
+  room.show(picture);
+}
+let portalOpen = '';
+function updatePortals(time) {
+  const closing = spell.phase === 'close', look = { closing, steady: reducedMotion.matches, width: renderer.domElement.width, height: renderer.domElement.height };
+  portalRoom.near.update(time, spell.near, look);
+  portalRoom.far.update(time, spell.far, { ...look, grow: true });
+  const ready = characterView?.kind === 'street' && streetPlay.canCast && !filmMode.on;
+  if (spellCard.hidden === ready) spellCard.hidden = !ready;
+  if (portalOpen !== spell.phase) {
+    if (spell.phase === 'enter') { mapSound.play('warp', null, hearing); spellFlash.classList.add('on'); }
+    else if (spell.phase === 'arrive') { mapSound.play('spell', null, hearing, .7); setTimeout(() => spellFlash.classList.remove('on'), 60); }
+    else if (spell.phase === 'idle') spellFlash.classList.remove('on');
+    portalOpen = spell.phase;
+  }
+}
 // 처음 몇 초와, 물이나 하늘로 처음 나갔을 때만 알려 준다.
 function heliMessage(time) {
   const { mode, refused } = streetPlay.vehicle, key = `heli-${mode}`;
@@ -5015,6 +5102,8 @@ function skyMessage(time) {
     const { up, down } = floors, key = (name, floor) => floor && (coarsePointer ? floor.name : `${name} ${floor.name}`);
     return `승강기 · ${[key('E ↑', up), key('Q ↓', down)].filter(Boolean).join(' · ')}`;
   }
+  if (spell.phase === 'open') return spell.near < 1 ? '' : '포탈이 열렸어요 · 고리 안으로 걸어 들어가 보세요';
+  if (streetPlay.canCast) return '';
   if (streetPlay.canFly()) return `SBS 헬기 · ${press} 누르면 타고 날 수 있어요`;
   if (streetPlay.canBoard()) return `취재차량 · ${press} 누르면 타고 날아갈 수 있어요`;
   if (streetPlay.flying) return heliMessage(time);
@@ -5031,6 +5120,7 @@ function skyMessage(time) {
     return time - streetStart < 10 ? '방송 화면을 참고해 재구성한 스튜디오예요 · 테이블 뒤 앵커 자리에 서 보세요' : '';
   }
   const home = u > -14.4 && u < 1 && w > -1.6 && w < 6.6;
+  if (!driving && Math.hypot(u - redRing.u, w - redRing.w) < 5.5 && !home) return '붉은 고리 · 앞쪽 디딤돌을 밟고 올라가 보세요';
   if (home && !skySeen) { skySeen = true; streetStart = time; }
   if (time - streetStart > 9) return '';
   return home ? '공개 자료로 재구성한 로비예요 · 왼쪽 유리 승강기를 타거나 오른쪽 뉴스 스튜디오에 들어가 보세요' : 'SBS 하늘섬 · 유리문으로 들어가 승강기를 타면 옥상에 SBS 헬기가 있어요';
@@ -5129,6 +5219,15 @@ function updateStreet(time, panelOpen) {
     lift: steering.lift || (time < vanLift.until ? vanLift.way : 0), boost: steering.boost || time < vanBurstUntil,
     steady: reducedMotion.matches, night: lampMaterial.emissiveIntensity / 1.9, crewMoving: !reducedMotion.matches && !panelOpen });
   streetJump = false;
+  if (spell.jumped) {            // 의사당 앞에 내려섰다. 땅을 마저 재고, 포탈을 마주 보는 자리에서 기다린다
+    for (const survey of surveys.slice(0, 2)) { survey.check(); survey.finish(); }
+    streetPlay.findDoors();
+    const { exit } = spell;
+    streetPlay.body.y = streetGround.heightAt(exit.x, exit.z);
+    portalRoom.far.set({ ...exit, y: streetPlay.body.y + .98 });
+    Object.assign(characterOrbit, { yaw: exit.yaw + .32, pitch: 0 });
+    streetTilt = streetHeight = NaN; streetReach = portalDistance = 4.6; streetStart = time;
+  }
   if (skyIsland.studio.air && (!atAnchorDesk() || Math.hypot(streetPlay.body.x - airAt.x, streetPlay.body.z - airAt.z) > .12)) goOnAir(false);
   if (entered) {
     clearCharacterInput();
@@ -5162,7 +5261,9 @@ function updateStreet(time, panelOpen) {
   characterOrbit.pitch = polar - base;
   // 날개를 펴고 빨라질수록 물러나 넓게 본다.
   vanDistance = THREE.MathUtils.damp(vanDistance, aboard ? 6 + body.boosting * 1.8 : driving ? 3.9 + body.wings * 1.1 + body.boosting * 1.7 + (body.sub ?? 0) * .5 : 3.9, 2.5, dt);
-  const distance = (driving ? vanDistance : 2.5) * (camera.aspect < .75 ? .92 : 1);
+  const wideView = spell.phase === 'arrive' || spell.phase === 'out' ? 4.6 : streetPlay.canCast || spell.phase === 'open' && Math.hypot(body.x - gate.x, body.z - gate.z) < 3 ? 3.7 : 2.5;
+  portalDistance = THREE.MathUtils.damp(portalDistance, wideView, 2, dt);
+  const distance = (driving ? vanDistance : portalDistance) * (camera.aspect < .75 ? .92 : 1);
   const lookX = body.x + streetShift.x, lookZ = body.z + streetShift.z;
   const lookY = (door ? streetGround.heightAt(door.step.x, door.step.z) : body.y) + (aboard ? 1.05 : driving ? .72 : .82 + body.lift * .6);
   streetHeight = Number.isFinite(streetHeight) ? THREE.MathUtils.damp(streetHeight, lookY, 14, dt) : lookY;
@@ -5331,7 +5432,7 @@ function updateSound(time, renderCamera) {
       hum: { level: flight ? .9 : 0, at: flight && spotOf(ufo) }, deep: { level: undersea.under ? .8 : 0 }, jet: van?.wings > .5 ? { level: van.mode === 'dive' ? .10 + .25 * van.boosting : .16 + .2 * Math.min(1, Math.abs(van.speed) / 10) + .5 * van.boosting } : { level: jet * .8, at: machine && spotOf(robot) },
       chopper: { level: skyHeli.root.visible && skyHeli.state.rotor > .05 ? skyHeli.state.rotor * (kind === 'street' && streetPlay.flying ? .55 + .2 * Math.min(1, Math.abs(skyHeli.state.speed) / heliSpeed.cruise) : .4) : 0, at: kind === 'street' && streetPlay.flying ? null : skyHeli.root.position, pace: 1 },
       engine: { level: van ? .7 - .45 * streetPlay.car.wings : 0, pace: 1 + Math.abs(kind === 'street' ? streetPlay.body.speed : 0) * .22 },
-      rotor: { level: kind === 'drone' ? .8 : 0 }, fire: { level: battle?.breathing ? .9 : 0 },
+      rotor: { level: kind === 'drone' ? .8 : 0 }, sparks: { level: Math.max(spell.near, spell.far) * .8 }, fire: { level: battle?.breathing ? .9 : 0 },
       wake: { level: van?.mode === 'water' ? Math.min(1, Math.abs(van.speed) / 8) * .7 : kind === 'boat' ? Math.min(1, Math.abs(boat.speed) / boatSpeed.top) * .8 : 0 }
     }
   });
@@ -5459,6 +5560,8 @@ const clock = new THREE.Clock();
   try { updateSound(t, dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera); } catch (error) { console.error(error); }
   santa.events.length = newYear.events.length = 0;
   const renderCamera = dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera;
+  updatePortals(t);
+  drawPortalView();
   ocean.followCamera(renderCamera);
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
   undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying ? streetPlay.car : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
