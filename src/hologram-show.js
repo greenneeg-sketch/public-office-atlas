@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { crewPose } from './crew-pose.js?v=grip';
-import { createFigure } from './press-figure.js?v=sortie';
-import { coast, hologramState, inRoom, isles, onMap, seoul, table, weatherLine } from './hologram-plan.js?v=sortie';
+import { crewPose, signPose } from './crew-pose.js?v=relay';
+import { createFigure } from './press-figure.js?v=relay';
+import { coast, hologramState, inRoom, isles, onMap, seoul, table, weatherLine } from './hologram-plan.js?v=relay';
+
+import { checkState, interpret } from './interpret-plan.js';
 
 // 뉴스 스튜디오의 홀로그램: 떠오르는 국회의사당, 국회 앞에서 연결된 기자, 한반도 날씨. 차례는 hologram-plan.js.
 // 의사당은 지도에서 쓰는 모형 그대로다. 앵커와 기자는 지어낸 사람이다.
@@ -72,9 +74,13 @@ export function createHologramShow({ toPlan }) {
   const anchor = createFigure({ role: 'speaker', name: 'studio-anchor', wear: ['body-suit', 'tie', 'head-b', 'hair-part', 'shoe'], jacket: 0x27395c, lapel: 0x1f2d4a, pants: 0x232b3a, skin: 0xd8a688, hair: 0x2a2320 });
   const reporter = createFigure({ role: 'microphone', name: 'hologram-reporter', wear: ['body-slim', 'scarf', 'badge-slim', 'head-w', 'hair-bob', 'shoe'], jacket: 0x9d464b, lapel: 0x7c3a3e, pants: 0x252b31, skin: 0xe2ad90, hair: 0x302b29 });
   group.add(anchor.person, reporter.person);
-  const beam = holo(0, .98), veiled = new WeakSet(), veils = new Map();
-  const veil = source => {
-    if (veils.has(source)) return veils.get(source);
+  // 수어 통역 아바타. 손놀림은 시늉이며 실제 수어가 아니라고 안내판에 적는다.
+  const signer = createFigure({ role: 'speaker', name: 'sign-avatar', wear: ['body-suit', 'tie', 'head-w', 'hair-bob', 'shoe'], jacket: 0x24303a, lapel: 0x1b252d, pants: 0x20282f, skin: 0xe6b496, hair: 0x241f1e });
+  group.add(signer.person);
+  const beam = holo(0, .98), signBeam = holo(0, .98, 0x7de0c8), veiled = new WeakSet(), veils = new Map([[beam, new Map()], [signBeam, new Map()]]);
+  const veil = (source, beam) => {
+    const known = veils.get(beam);
+    if (known.has(source)) return known.get(source);
     const made = source.clone();
     Object.assign(made, { transparent: true, customProgramCacheKey: () => 'hologram-reporter' });
     made.onBeforeCompile = (shader, renderer) => {
@@ -90,21 +96,23 @@ export function createHologramShow({ toPlan }) {
           gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(dot(gl_FragColor.rgb, vec3(.3, .6, .1))) * tint * 1.7, .42) * 1.12 * line + tint * (.07 + .60 * rim) + glow;
           gl_FragColor.a = min(1.0, show * 6.0) * (.84 + .16 * rim);`);
     };
-    veils.set(source, made);
+    known.set(source, made);
     return made;
   };
 
   // 말하는 사람 위에 뜨는 자막
-  const canvas = document.createElement('canvas'); canvas.width = 1100; canvas.height = 190;
+  const canvas = document.createElement('canvas'); canvas.width = 1100; canvas.height = 390;
   const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
-  const caption = new THREE.Mesh(new THREE.PlaneGeometry(1.16, .2), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
+  const caption = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 1.16 * 390 / 1100).translate(0, .1 - 1.16 * 195 / 1100, 0), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
   caption.renderOrder = 14; caption.visible = false; group.add(caption);
   let written = '';
-  const write = (who, words) => {
-    if (written === who + words) return;
-    written = who + words;
+  // more: [영어, 일본어, 확인 자료]. 옆 안내판이 보이지 않는 화면에서는 한국어 아래에 함께 적는다.
+  const write = (who, words, more) => {
+    const key = who + words + (more ?? '');
+    if (written === key) return;
+    written = key;
     const ink = canvas.getContext('2d'), { width: w } = canvas;
-    ink.clearRect(0, 0, w, 190); ink.textAlign = 'center'; ink.textBaseline = 'middle';
+    ink.clearRect(0, 0, w, 390); ink.textAlign = 'center'; ink.textBaseline = 'middle';
     let size = 50;
     do ink.font = `700 ${size}px ${font}`; while (ink.measureText(words).width > w - 60 && (size -= 2) > 24);
     const wide = Math.min(w, ink.measureText(words).width + 60);
@@ -113,11 +121,22 @@ export function createHologramShow({ toPlan }) {
     ink.font = `700 32px ${font}`; const tag = ink.measureText(who).width + 34;
     ink.fillStyle = who === '앵커' ? '#0f63ad' : '#b2333a'; ink.beginPath(); ink.roundRect((w - wide) / 2 + 14, 16, tag, 50, 12); ink.fill();
     ink.fillStyle = '#fff'; ink.textAlign = 'left'; ink.fillText(who, (w - wide) / 2 + 31, 42);
+    more?.forEach((line, i) => {
+      let small = 36;
+      do ink.font = `600 ${small}px ${font}`; while (ink.measureText(line).width > w - 50 && (small -= 2) > 20);
+      const wide = ink.measureText(line).width + 40, y = 164 + i * 56;
+      ink.fillStyle = 'rgba(6,20,40,.78)'; ink.beginPath(); ink.roundRect((w - wide) / 2, y, wide, 50, 12); ink.fill();
+      ink.fillStyle = ['#bfe6ff', '#ffe2a8', line.startsWith('자료와 다름') ? '#ffc06a' : '#6fe0a4'][i]; ink.textAlign = 'center'; ink.fillText(line, w / 2, y + 27);
+    });
     map.needsUpdate = true;
   };
 
+  const noted = (text, now) => {
+    const check = checkState(now, show.weather), lines = interpret(text, show.weather) ?? [];
+    return check && check.verdict !== 'seek' && lines.length ? [...lines, `${check.verdict === 'fix' ? '자료와 다름' : '자료 확인'}: ${check.truth} (${check.source})`] : lines;
+  };
   let stepped = 0, last = null, name = '', since = null, seat = null;
-  return {
+  const show = {
     group, weather: null, cue: null,
     host: null,                                             // 앵커가 서 있는 자리. 겹친 사람을 옆으로 비켜 보낸다.
     // eye: 카메라의 건물 좌표, guest: 직접 조종하는 사람의 건물 좌표, air: 앵커석에서 방송 중, narrow: 세로 화면, span: 거리 1에서 보이는 폭
@@ -146,7 +165,7 @@ export function createHologramShow({ toPlan }) {
       light.opacity = .30 + .5 * power; beamPaint.uniforms.power.value = power;
 
       // 기자
-      reporter.person.traverse(mesh => { if (mesh.isMesh && !veiled.has(mesh)) { mesh.material = veil(mesh.material); mesh.castShadow = mesh.receiveShadow = false; mesh.renderOrder = 11; veiled.add(mesh); } });
+      for (const [who, light] of [[reporter, beam], [signer, signBeam]]) who.person.traverse(mesh => { if (mesh.isMesh && !veiled.has(mesh)) { mesh.material = veil(mesh.material, light); mesh.castShadow = mesh.receiveShadow = false; mesh.renderOrder = 11; veiled.add(mesh); } });
       const telling = now.say?.who === 1 ? now.say.level : 0, asked = now.say?.who === 0 ? now.say.level : 0;
       reporter.person.position.set(stand.u, .03, stand.w);
       reporter.person.rotation.y = lerp(reporter.person.rotation.y, side * (air ? -1 : 1) * (.18 + .5 * asked), still ? 1 : damp(4, dt));
@@ -167,13 +186,22 @@ export function createHologramShow({ toPlan }) {
       anchor.apply(crewPose('speaker', { swing, emphasis: speaking * (.6 + .4 * Math.sin(time * 5.2)) * !still, gesture: speaking * .8, time }));
       anchor.head.rotation.x = still ? 0 : speaking * .05 * Math.sin(time * 4.1);
 
+      // 수어 아바타: 보통은 통역 안내판 옆에, 방송 중에는 테이블 위에 작게 선다
+      { const talking = now.say?.level ?? 0, tiny = air ? .25 : narrow ? .66 : .92;
+        const u = air ? seat.u + side * (narrow ? .27 : .40) : narrow ? 4.72 : 9.62, w = air ? 1.6 - Math.sqrt(2.38 ** 2 - (u - 5.8) ** 2) : narrow ? -.10 : -.12;
+        signer.person.position.set(u, air ? .346 : .03, w); signer.person.scale.setScalar(tiny);
+        signer.person.rotation.y = air ? 0 : Math.atan2(5.8 - u, 4.4) * .8;
+        signBeam.low.value = signer.person.position.y; signBeam.high.value = signBeam.low.value + .98 * tiny; signBeam.show.value = 1;
+        signer.apply(signPose(still ? 0 : time, still ? talking && 1 : talking));
+        signer.head.rotation.x = still ? 0 : talking * .05 * Math.sin(time * 3.1); }
+
       // 자막은 벽에 가리지 않으므로 보는 눈이 스튜디오 안에 있을 때만 띄운다
       caption.visible = Boolean(now.say) && now.say.level > .02 && inRoom(eye);
       if (caption.visible) {
         const from = now.say.who ? stand : air ? seat : { u, w }, text = now.say.text === 'weather' ? weatherLine(this.weather) : now.say.text;
-        write(now.say.who ? '국회 앞 기자' : '앵커', text);
+        write(now.say.who ? '국회 앞 기자' : '앵커', text, air || narrow ? noted(text, now) : null);
         caption.material.opacity = now.say.level;
-        caption.position.set(air && narrow ? eye.u : from.u, air ? (narrow ? 1.34 : 1.06) : 1.08 + .1 * caption.scale.x, from.w + .02);
+        caption.position.set(narrow ? air ? eye.u : table.u : from.u, air ? (narrow ? 1.40 : 1.13) : 1.08 + .1 * caption.scale.x, from.w + .02);
         caption.rotation.y = Math.atan2(eye.u - caption.position.x, eye.w - from.w);
         // 가까이서도 화면 밖으로 넘치지 않게 거리에 맞춘다
         caption.scale.setScalar(Math.min(air && !narrow ? 1.05 : 2.1, (narrow ? .72 : .42) * span * Math.hypot(eye.u - caption.position.x, eye.w - from.w) / 1.16));
@@ -181,4 +209,5 @@ export function createHologramShow({ toPlan }) {
       return now;
     }
   };
+  return show;
 }

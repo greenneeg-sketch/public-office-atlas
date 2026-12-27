@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { doorLine, fallAngle, guests, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=sortie';
-import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=sortie';
-import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=sortie';
+import { doorLine, fallAngle, guests, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=relay';
+import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=relay';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=relay';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
@@ -313,7 +313,9 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
     loadModel('sky-fine.glb').then(scene => { const parts = settle(scene, outside, false); fine = parts.fine; fine.add(parts.topfine); }).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
     loadModel('sky-studio.glb').then(scene => {
       const paint = material({ roughness: .7, lit: 'studio', side: THREE.DoubleSide }), metal = material({ roughness: .42, metalness: .2, lit: 'studio' });
-      set = settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false).studio;
+      set = settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false);
+      newsroom.control.settle(set.robot, set.robothead);                 // 로봇 카메라 세 대
+      set = set.studio;
     }).catch(error => console.warn('하늘섬 스튜디오 모형을 불러오지 못했습니다.', error));
     loadModel('sky-lobby.glb').then(scene => {
       lobby = settle(scene, wardrobe(true), false);
@@ -384,6 +386,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   let shaded = 'home', slide = [0, 0];
   return {
     root, touch, elevator, body, studio: newsroom, labelHeight: -9,
+    relay: null,                                            // 드론 중계망(drone-relay.js). 스튜디오와 편집실이 이 화면을 받는다.
     get ready() { return ready; },
     near: at => nearSky(at.x, at.z),
     // 지붕 아래에 있으면 1. 실내등이 사람도 비춘다.
@@ -446,9 +449,9 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       // 스튜디오는 1층 가까이에 있을 때만 그린다
       newsroom.group.visible = Boolean(set) && close && looking.y < 6 && Math.hypot(looking.x - 3, looking.z - 3) < 24;
       if (set) set.visible = newsroom.group.visible;
-      if (newsroom.group.visible) newsroom.update(time, dt, reducedMotion.matches, { eye: { u: looking.x, v: looking.y, w: looking.z }, guest: person && nearSky(person.x, person.z) ? here(person) : null, narrow: camera.aspect < .75, span: 2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect / camera.zoom });
-      else guests.host = null;
-      rooms?.update(time, body.doors, { u: looking.x, v: looking.y, w: looking.z }, reducedMotion.matches);
+      if (newsroom.group.visible) newsroom.update(time, dt, reducedMotion.matches, { eye: { u: looking.x, v: looking.y, w: looking.z }, guest: person && nearSky(person.x, person.z) ? here(person) : null, narrow: camera.aspect < .75, span: 2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect / camera.zoom, relay: this.relay });
+      else { guests.host = null; guests.robots = []; }
+      rooms?.update(time, body.doors, { u: looking.x, v: looking.y, w: looking.z }, reducedMotion.matches, this.relay);
       if (!lobby) return;
       if (close) board.tick();
       emblem.material.color.setScalar(1 - .45 * night);

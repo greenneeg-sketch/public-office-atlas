@@ -130,9 +130,17 @@ export function createSuiteShow() {
     ink.restore();
   }
   const drawWork = (edit, look, time) => { box(work.ink, '#050607', 0, 0, work.w, work.h); drawEdit(work.ink, edit); drawGrade(work.ink, look, time); };
-  function drawWall({ ink, w, h }, edit) { frame(ink, edit.shot, 0, 0, w, h, 1, slideAt(edit.play)); caption(ink, edit, w, h); }
+  // 드론 중계가 들어오면 100인치와 방송용 모니터가 그 화면으로 바뀐다
+  const receive = (ink, i, w, h) => {
+    if (!relay?.paint(ink, i, 0, 0, w, h)) return false;
+    box(ink, 'rgba(8,20,44,.85)', 0, h * .86, w, h * .14); box(ink, '#d3382f', 0, h * .86, w * .20, h * .14);
+    text(ink, '속보 훈련', w * .10, h * .945, h * .058, '#fff', 800, 'center'); text(ink, `드론 ${i + 1} 수신 중 · ${relay.name}`, w * .225, h * .945, h * .056, '#fff', 700);
+    return true;
+  };
+  function drawWall({ ink, w, h }, edit) { if (receive(ink, relay?.state.lead ?? 0, w, h)) return; frame(ink, edit.shot, 0, 0, w, h, 1, slideAt(edit.play)); caption(ink, edit, w, h); }
   function drawCheck(edit) {
     const { ink, w, h } = check;
+    if (receive(ink, ((relay?.state.lead ?? 0) + 1) % 3, w, h)) return;
     frame(ink, edit.shot, 0, 0, w, h, 1, slideAt(edit.play)); caption(ink, edit, w, h);
     ink.strokeStyle = 'rgba(255,255,255,.55)'; ink.lineWidth = 1.5; ink.strokeRect(w * .05, h * .05, w * .9, h * .9); ink.strokeRect(w * .1, h * .1, w * .8, h * .8);
     box(ink, 'rgba(0,0,0,.6)', 10, 8, 118, 24); text(ink, stamp(edit.play), 18, 25, 15);
@@ -143,7 +151,7 @@ export function createSuiteShow() {
     box(ink, 'rgba(0,0,0,.6)', 0, h - 34, w, 34); text(ink, look.amount < 1 ? '색 맞추는 중' : '색 맞춤 끝', 14, h - 11, 18, look.amount < 1 ? '#ffc070' : '#8fe0b4', 700); bar(ink, 150, h - 21, w - 166, 8, look.amount, look.amount < 1 ? amber : green);
   }
 
-  let beat = -1, drawn = null;
+  let beat = -1, drawn = null, relay = null;
   const draw = (turn, time) => {
     const edit = editState(time), look = gradeState(time);
     if (turn === 0) { drawWork(edit, look, time); work.map.needsUpdate = true; }
@@ -154,7 +162,8 @@ export function createSuiteShow() {
   return {
     maps: { work: work.map, check: check.map, air: air.map, wall: wall.map },
     // index는 들여다보는 방(없으면 -1). 방마다 다른 대목을 편집하고 있다.
-    update(time, index, still) {
+    update(time, index, still, feed = null) {
+      relay = feed;
       if (!asked) {
         asked = true;
         const picture = new Image();
@@ -164,7 +173,7 @@ export function createSuiteShow() {
       }
       if (index < 0) return;
       // 한 번에 한 장씩 돌아가며 그린다: 큰 화면 둘은 1초에 8번쯤, 작은 화면 둘은 4번쯤
-      const now = still ? 34 + index * 7 : time + index * 13.7, key = `${index}${still}${Boolean(sheet)}`;
+      const now = still ? 34 + index * 7 : time + index * 13.7, key = `${index}${still}${Boolean(sheet)}${still && relay ? `${relay.state.phase}${relay.state.lead}` : ''}`;
       if (key !== drawn) { drawn = key; for (let turn = 0; turn < 4; turn++) draw(turn, now); return; }
       const next = Math.floor(time * 24);
       if (still || next === beat) return;

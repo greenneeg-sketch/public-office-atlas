@@ -2,12 +2,12 @@
 // 좌표는 건물 기준(u, w)이고, yaw가 0이면 카메라(+w) 쪽을 본다.
 export const table = { u: 5.8, w: 1.15, r: .82 };
 export const inRoom = ({ u, v = 0, w }) => v < 2.9 && u > .95 && u < 10.6 && w > -3.9 && w < 6.2;       // sky-plan.js의 studio.room과 같다
-export const apart = .32;
+export const apart = .32;                                 // makeWay의 기본 거리와 같다
 const walkR = 1.22;
 
 // who: 0 앵커, 1 현장 기자. 가상의 대화이며 실제 인물의 말이 아니다.
 export const stages = [
-  { name: 'building', long: 18, lines: [[1.6, 3.6, 0, '국회의사당을 홀로그램으로 띄웠습니다.'], [6.2, 4.2, 0, '기둥 스물네 개가 지붕을 받치고 있고요,'], [11, 4.4, 0, '둥근 지붕의 지름은 64미터입니다.']] },
+  { name: 'building', long: 22, lines: [[1.6, 3.6, 0, '국회의사당을 홀로그램으로 띄웠습니다.'], [6.2, 4.2, 0, '기둥 스물네 개가 지붕을 받치고 있고요,'], [11, 3.8, 0, '둥근 지붕의 지름은 46미터입니다.'], [16.4, 4.4, 0, '바로잡습니다. 지름은 64미터입니다.']] },
   { name: 'link', long: 25, lines: [[.8, 3, 0, '국회 앞 기자를 연결합니다.'], [4.8, 3.6, 1, '네, 저는 국회 앞에 나와 있습니다.'], [9.2, 3.2, 0, '현장은 어떻게 취재하고 있습니까?'], [13, 4.4, 1, '드론 세 대가 저희와 함께 찍고 있습니다.'], [18.4, 3.4, 1, '새 소식이 들어오면 다시 전하겠습니다.']] },
   { name: 'weather', long: 14, lines: [[1.4, 3.4, 0, '한반도를 띄워 보겠습니다.'], [5.6, 5, 0, 'weather']] }
 ];
@@ -48,7 +48,7 @@ function facing(u, w, index, say, pace, back) {
   return mix(front, (back ? -1 : 1) * 1.15, Math.min(1, pace));
 }
 // 앵커와 몸이 겹친 사람이 비켜설 자리. 막아 세우면 앵커가 걸어올 때 갇히므로 옆으로 밀어낸다.
-export function makeWay(host, u, w, dt) {
+export function makeWay(host, u, w, dt, apart = .32) {
   if (!host) return null;
   const du = u - host.u, dw = w - host.w, r = Math.hypot(du, dw);
   if (r >= apart) return null;

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
-import { createHologramShow } from './hologram-show.js?v=sortie';
-import { guests, screenWall, studio } from './sky-plan.js?v=sortie';
+import { createHologramShow } from './hologram-show.js?v=relay';
+import { createControlRoom } from './control-room.js';
+import { createLivePanels } from './live-panels.js';
+import { guests, screenWall, studio } from './sky-plan.js?v=relay';
 
 // 하늘섬 사옥 1층의 뉴스 스튜디오. 모형은 scripts/blender/sky_studio.py, 벽 계산은 sky-plan.js.
 // 휘어진 LED 벽의 그림은 여기서 직접 그린다. 바닥과 테이블은 거울 카메라 없이 LED 벽을 계산으로 비춘다.
@@ -147,16 +149,20 @@ export function createSkyStudio({ sheet, plate, toPlan }) {
   }), .28, .24, .676, 1.8, 6.01, -Math.PI / 2, false);
 
   const lamp = new THREE.MeshBasicMaterial({ color: 0x4a1512 }), red = new THREE.Color(0xff2b1f), off = new THREE.Color(0x4a1512);
+  const control = createControlRoom({ lampOn: red, lampOff: new THREE.MeshBasicMaterial({ color: 0x4a1512 }) }), panels = createLivePanels();
+  group.add(control.group, panels.group);
   let air = false;
   return {
-    group, lamp, show,
+    group, lamp, show, control,
     get air() { return air; },
     set air(on) { air = on; lamp.color.copy(on ? red : off); },
     // 두 그림을 14초마다 천천히 바꾼다. 방송 중에는 노을 진 도심에, 현장을 연결하면 국회 앞 화면에 머문다.
     update(time, dt, still, scene) {
       film();
       const now = show.update(time, dt, { still, air, ...scene });
-      guests.host = show.host;
+      guests.host = show.host; guests.robots = control.robots;
+      const more = { ...scene, still, air, weather: show.weather };
+      panels.update(now, more); control.update(time, dt, now, more);
       const goal = scenes[now.name === 'link' && now.reporter > .02 ? 2 : air ? 1 : still || now.land > .02 ? 0 : Math.floor(time / 14) % 2], { ledFrom, ledTo, ledMix } = stageUniforms;
       if (ledMix.value === 0 && goal !== ledFrom.value) ledTo.value = goal;
       if (ledTo.value === ledFrom.value) return;

@@ -1,6 +1,6 @@
 // 하늘섬의 자리와, 그 위 SBS 사옥의 벽·바닥·승강기. 화면과 떼어 두어 따로 시험한다.
 // 안쪽 좌표(u, v, w)는 scripts/blender/sky_island.py와 같다: 윗면이 v=0, 정문이 +w, 사무동이 -u, 스튜디오동이 +u.
-import { makeWay } from './hologram-plan.js?v=sortie';
+import { makeWay } from './hologram-plan.js?v=relay';
 export const skyAt = { x: 92, y: 23, z: -262, yaw: -.62, reach: 50 };
 const cos = Math.cos(skyAt.yaw), sin = Math.sin(skyAt.yaw);
 export const toPlan = (x, z) => { const dx = x - skyAt.x, dz = z - skyAt.z; return [dx * cos - dz * sin, dx * sin + dz * cos]; };
@@ -85,6 +85,7 @@ const walls = [
   // 진입로의 돌 벤치
   ...[-5.6, .2].flatMap(u => [10.7, 13.3, 15.9].map(w => [u - .18, u + .18, 0, .36, w - .65, w + .65])),
   // 승강기 통로의 유리
+  [4, 7.6, 0, .62, 5.2, 6.2],                                  // 스튜디오 뒤쪽 무인 부조정실의 조종대
   [-11.08, -10.97, 0, 36, 9, 11.45], [-9.73, -9.62, 0, 36, 9, 11.45], [-11, -9.7, 0, 36, 11.24, 11.45],
   // 아트리움 앞뒤 유리와 문 위
   [-6.3, -4.76, 0, 16, 6.44, 6.56], [-.64, .9, 0, 16, 6.44, 6.56], [-4.76, -.64, 2.0, 16, 6.44, 6.56], [-6.3, .9, 0, 16, -1.66, -1.54],
@@ -114,7 +115,7 @@ const pines = [[9.6, 15.6], [13.2, 14.8], [16.6, 9], [8.4, 19.4], [12.2, 18.4], 
 export const cafeTables = [[-11.4, 2], [-11.6, 4.4], [-7.9, 4.8], [-9.4, 2.9]];
 const posts = [
   ...[-5, -3.47, -1.93, -.4].map(u => [u, 7.25, .09, 0, 4]), ...[2.2, 4.3].map(w => [-6.36, w, .18, 0, 3.1]),
-  [4.1, 3, .24, 0, .9], [5.8, 3.5, .24, 0, .9], [7.5, 3, .24, 0, .9], [3, 2.1, .4, 0, .7], [8.6, 2.1, .4, 0, .7],       // 스튜디오 카메라와 모니터
+  [3, 2.1, .4, 0, .7], [8.6, 2.1, .4, 0, .7],       // 스튜디오 모니터
   [-9.2, 1.12, .24, 0, .4], [-5.75, -1, .24, 0, .5], [-5.75, -.05, .24, 0, .5], [-5.2, -.52, .2, 0, .4], [-5.58, 1.8, .3, 0, 1.3], [-5.72, 7.55, .27, 0, .8], [.32, 7.55, .27, 0, .8],      // 로비 탁자·안락의자·안내판, 현관 화분
   ...cafeTables.map(([u, w]) => [u, w, .4, 0, .6]),
   ...[[-6.75, 0, .35], [-14, 0, 5.75], [-6.65, seven, 6.2], [-14, seven, 6.1]].map(([u, v, w]) => [u, w, .2, v, v + .9]),      // 화분
@@ -148,10 +149,10 @@ const onDrum = (u, v, w, more = 0) => {
   const du = Math.abs(u - drum.u), dw = Math.abs(w - drum.w), r = Math.hypot(du, dw);
   return v > -.5 && v < drum.high && (r < .06 + more || Math.abs(r - drum.r) < .05 + more && Math.atan2(dw, du) < drum.bend);
 };
-// 스튜디오에서 앵커와 겹친 사람을 옆으로, 회전문에 들어선 사람을 가운데 기둥 옆으로 비켜 보낸다. 들어갈 때와 나올 때 모두 오른쪽으로 돈다.
+// 스튜디오에서 앵커나 로봇 카메라와 겹친 사람을 옆으로, 회전문에 들어선 사람을 가운데 기둥 옆으로 비켜 보낸다. 들어갈 때와 나올 때 모두 오른쪽으로 돈다.
 export function usher(person, dt) {
   if (!nearSky(person.x, person.z)) return;
-  const [u, w] = toPlan(person.x, person.z), v = person.y - skyAt.y, aside = Math.abs(v) < 1 && makeWay(guests.host, u, w, dt);
+  const [u, w] = toPlan(person.x, person.z), v = person.y - skyAt.y, aside = Math.abs(v) < 1 && (makeWay(guests.host, u, w, dt) ?? guests.robots.map(robot => makeWay(robot, u, w, dt, .36)).find(Boolean));
   if (aside) { if (!shut(aside[0], v, aside[1])) [person.x, person.z] = toStage(...aside); return; }
   const du = u - drum.u, dw = w - drum.w, r = Math.hypot(du, dw);
   if (Math.abs(person.y - skyAt.y) > 1 || r > 1.25 || Math.abs(du) > .8) return;
@@ -166,7 +167,7 @@ export function turnDrum(angle, guest, dt) {
   return angle - gap * (1 - Math.exp(-16 * dt));
 }
 // 홀로그램 앞을 걷는 앵커의 지금 자리(hologram-show.js가 적는다)
-export const guests = { host: null };
+export const guests = { host: null, robots: [] };
 // 앵커가 서는 자리: 테이블과 LED 벽 사이
 export const onAir = (u, w, v) => inStudio(u, v, w) && v > -.5 && Math.abs(u - studio.u) < 1.7 && w < studio.w - 2.4 && Math.hypot(u - studio.u, w - studio.w) > 2.7;
 

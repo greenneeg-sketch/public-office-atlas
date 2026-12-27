@@ -109,8 +109,10 @@ export function createLiveBillboard({ parent, loadScenery, lampMaterial, x, z, y
       layer.hidden = true;
       poster.show();
     },
+    // 드론 중계망(drone-relay.js)의 화면이 들어오면 라이브 안내 대신 보여준다
+    relay: null,
     update(night, still) {
-      poster.update(still);
+      poster.update(still, visit ? null : this.relay);
       screen.material.color.setScalar(1 - .14 * night);
     },
     // 전광판 앞까지 다가간다. 전광판이 섬과 함께 움직여도 따라간다.
@@ -170,10 +172,32 @@ function createPoster() {
     pen.fillStyle = '#0b2f63'; pen.font = font(56); pen.fillText(message, 512, 519);
     texture.needsUpdate = true;
   }
+  // 속보 훈련: 큰 화면 하나와 작은 화면 둘이 5초마다 자리를 바꾼다. 진짜 속보로 오해하지 않게 늘 훈련이라고 적는다.
+  function drawRelay(relay, lit, clock) {
+    const { state, name } = relay, live = state.live !== null;
+    pen.fillStyle = '#071a38'; pen.fillRect(0, 0, 1024, 576); pen.textBaseline = 'middle'; pen.textAlign = 'left';
+    pen.fillStyle = '#d3202c'; pen.fillRect(0, 0, 1024, 92);
+    pen.fillStyle = '#fff'; pen.font = font(54); pen.fillText('속보 훈련', 36, 49); pen.font = font(42); pen.fillText(`${name}, 드론 ${live ? '중계' : '출동'}`, 312, 50);
+    pen.textAlign = 'right'; pen.font = font(44); pen.fillText(clock, 992, 50); pen.textAlign = 'left';
+    const { lead } = state;
+    [[lead, 16, 106, 688, 387], [(lead + 1) % 3, 720, 106, 288, 187], [(lead + 2) % 3, 720, 306, 288, 187]].forEach(([i, x, y, w, h], k) => {
+      pen.fillStyle = '#12305a'; pen.fillRect(x, y, w, h);
+      if (!relay.paint(pen, i, x, y, w, h)) { pen.fillStyle = '#7fb4e6'; pen.textAlign = 'center'; pen.font = font(k ? 26 : 44); pen.fillText(live ? '화면을 받는 중' : '날아가는 중', x + w / 2, y + h / 2); pen.textAlign = 'left'; }
+      pen.fillStyle = '#04122acc'; pen.fillRect(x, y, k ? 98 : 150, k ? 36 : 54); pen.fillStyle = lit ? '#ff4136' : '#7a2420'; pen.beginPath(); pen.arc(x + (k ? 16 : 24), y + (k ? 18 : 27), k ? 6 : 9, 0, 7); pen.fill();
+      pen.fillStyle = '#fff'; pen.font = font(k ? 22 : 32); pen.fillText(`드론 ${i + 1}`, x + (k ? 28 : 42), y + (k ? 19 : 28));
+    });
+    pen.fillStyle = '#f4f8fc'; pen.fillRect(0, 506, 1024, 70); pen.fillStyle = '#0b2f63'; pen.textAlign = 'center'; pen.font = font(34); pen.fillText('드론 중계 연출 · 누르면 실시간 방송이 나옵니다', 512, 542);
+    texture.needsUpdate = true;
+  }
   return {
     texture,
     show(text = idle, live = true) { message = text; onAir = live; },
-    update(still) {
+    update(still, relay) {
+      if (relay && message === idle && !['rest', 'back'].includes(relay.state.phase)) {
+        const now = Date.now(), lit = still || now % 2000 < 1000, clock = clockFormat.format(now), { state } = relay, key = `relay${lit}${clock}${state.turn}${state.phase}${state.lead}`;
+        if (key !== drawn) { drawn = key; drawRelay(relay, lit, clock); }
+        return;
+      }
       const now = Date.now(), lit = still || now % 2000 < 1000, clock = clockFormat.format(now), key = `${lit}${clock}${message}${onAir}`;
       if (key !== drawn) { drawn = key; draw(lit, clock); }
     }

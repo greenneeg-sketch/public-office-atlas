@@ -112,3 +112,16 @@ export function crewPose(role, { swing = 0, run = 0, air = 0, record = 0, gestur
   }
   return { arms, legs, gear };
 }
+
+// 수어 통역 아바타의 손놀림. 두 손이 정해진 자리를 옮겨 다니는 시늉이며 실제 한국수어의 낱말이 아니다.
+const signs = [
+  [[.060, .600, .190], [-.35, .75, .55], [-.060, .560, .180], [.35, .45, .80]], [[.130, .690, .150], [-.10, .95, .25], [-.050, .580, .190], [.80, .20, .55]],
+  [[.040, .640, .200], [-.85, .20, .45], [-.040, .620, .170], [.85, .25, .45]], [[.150, .580, .170], [.35, .35, .85], [-.150, .580, .170], [-.35, .35, .85]],
+  [[.050, .720, .160], [-.45, .85, .25], [-.120, .600, .170], [-.10, .60, .75]], [[.090, .560, .200], [-.60, .10, .80], [-.090, .660, .180], [.55, .70, .45]]
+];
+export function signPose(time, level) {
+  const at = time * 2.1, now = Math.floor(at), part = Math.min(1, (at - now) * 1.6), k = part * part * (3 - 2 * part);
+  const from = signs[(now * 5) % signs.length], to = signs[((now + 1) * 5) % signs.length], rest = [[.030, .470, .150], [-.80, -.15, .55], [-.030, .455, .160], [.80, -.15, .55]];
+  const arm = (side, i) => makeArm(side, { at: mix(rest[i], mix(from[i], to[i], k), level), fingers: mix(rest[i + 1], mix(from[i + 1], to[i + 1], k), level), palm: mix([0, .1, -1], [-side * .7, .1, -.6], level), pole: [side * .7, -1, -.3] }, grips.open);
+  return { arms: [arm(-1, 2), arm(1, 0)], legs: [{ hip: 0, knee: .05 }, { hip: 0, knee: .05 }], gear: null };
+}

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { box, dice, font, paint, scope, shot } from './screen-paint.js';
-import { seven, suites } from './sky-plan.js?v=sortie';
-import { createSuiteShow } from './suite-show.js';
+import { seven, suites } from './sky-plan.js?v=relay';
+import { createSuiteShow } from './suite-show.js?v=relay';
 
 const sign = (text, back, tone = '#fff', size = .5) => (ink, w, h) => { box(ink, back, 0, 0, w, h); ink.fillStyle = tone; ink.textAlign = 'center'; ink.textBaseline = 'middle'; ink.font = `800 ${h * size}px ${font}`; ink.fillText(text, w / 2, h * .53); };
 
@@ -94,7 +94,7 @@ export function createSkySuites(joints) {
   return {
     group,
     // open은 문마다 열린 정도(0~1), guest는 사람, eye는 카메라의 건물 좌표
-    update(time, open, eye, still) {
+    update(time, open, eye, still, relay) {
       group.visible = eye.v > 6 && eye.v < 14 && Math.abs(eye.u) < 22 && Math.abs(eye.w) < 20;
       if (!group.visible) return;
       let near = -1, close = Infinity;
@@ -106,7 +106,7 @@ export function createSkySuites(joints) {
         if (inner.visible && far < close) { near = i; close = far; }
         lamp.material.color.copy(faint).lerp(bright, still ? 1 : THREE.MathUtils.smoothstep(Math.sin(time * 4.2 + i * .7), -.25, .25));
       });
-      show.update(time, near, still);
+      show.update(time, near, still, relay);
     }
   };
 }
