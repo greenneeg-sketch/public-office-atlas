@@ -310,7 +310,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       for (const joint of Object.values(joints)) if (joint.parent === root) root.remove(joint);
       root.add(rooms.group);
     }).catch(error => console.warn('하늘섬 편집실 모형을 불러오지 못했습니다.', error));
-    loadModel('sky-fine.glb').then(scene => { fine = settle(scene, outside, false).fine; }).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
+    loadModel('sky-fine.glb').then(scene => { const parts = settle(scene, outside, false); fine = parts.fine; fine.add(parts.topfine); }).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
     loadModel('sky-studio.glb').then(scene => {
       const paint = material({ roughness: .7, lit: 'studio', side: THREE.DoubleSide }), metal = material({ roughness: .42, metalness: .2, lit: 'studio' });
       set = settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false).studio;
