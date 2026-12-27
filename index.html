@@ -496,23 +496,26 @@ import { createPark } from './src/map-park.js?v=new-year';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=new-year';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=real-moon';
+import { createMapEnvironment } from './src/map-environment.js?v=deep';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { createSkyNow } from './src/sky-now.js';
-import { createMapSound } from './src/map-sound.js?v=sky-now';
+import { createMapSound } from './src/map-sound.js?v=deep';
 import { createNewYear } from './src/new-year.js?v=hanja';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
 import { createJoystick, mapDirection } from './src/joystick.js?v=joystick';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
-import { createPressRotation } from './src/press-crew.js?v=van';
+import { createPressRotation } from './src/press-crew.js?v=deep';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=boat';
-import { createStreetPlay } from './src/street-play.js?v=van';
-import { createVanWorld } from './src/van-world.js?v=van';
+import { createStreetPlay } from './src/street-play.js?v=deep';
+import { createVanWorld } from './src/van-world.js?v=deep';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
-import { createVanJet } from './src/van-jet.js?v=van';
-import { vanSpeed } from './src/van-motion.js?v=van';
+import { createVanJet } from './src/van-jet.js?v=deep';
+import { createVanSub } from './src/van-sub.js?v=deep';
+import { createUndersea } from './src/undersea.js?v=deep';
+import { createDeep } from './src/deep-sea.js?v=deep';
+import { vanSpeed } from './src/van-motion.js?v=deep';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -520,8 +523,8 @@ import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js';
 import { createLiveBillboard } from './src/live-billboard.js?v=new-year';
 import { createPace } from './src/frame-pace.js';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=real-sea';
-import { createIslandTurtle } from './src/island-turtle.js?v=new-year';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
+import { createIslandTurtle } from './src/island-turtle.js?v=deep';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
@@ -4802,14 +4805,18 @@ const scanStreet = streetGround.rebuild;
 streetGround.rebuild = () => withWholeBuildings(scanStreet);
 function withWholeBuildings(scan) {
   const groups = BUILDINGS.flatMap(({ group, halves = [] }) => [group, ...halves.map(half => half.group)]);
-  const shown = groups.map(group => group.visible);
+  const shown = groups.map(group => group.visible), shellShown = islandTurtle.shell.visible;
+  islandTurtle.shell.visible = false;
   for (const group of groups) group.visible = BUILDINGS.some(building => building.group === group);
   scan();
   groups.forEach((group, i) => { group.visible = shown[i]; });
+  islandTurtle.shell.visible = shellShown;
 }
 // 취재차량은 섬 밖 바다와 하늘까지 다닌다. 작은 물건은 막지 않고 치면 날아간다.
 const bridgeGroups = new Set(bridges.map(({ group }) => group));
+const deep = createDeep(seaLevel);
 const vanWorld = createVanWorld({
+  deep,
   outline: shoreline.map(point => point.clone().multiplyScalar(1.005)), riverBanks, riverHeight, seaLevel, bridges,
   scan: createStageScan(islandStage, mesh => {
     if (looseOf(mesh)) return 'skip';
@@ -4822,8 +4829,11 @@ const vanWorld = createVanWorld({
 const scanVan = vanWorld.rebuild;
 vanWorld.rebuild = () => withWholeBuildings(scanVan);
 const vanWreck = createVanWreck(islandStage, islandStage), vanJet = createVanJet(updatePressCrew.van.model, islandStage);
+const undersea = createUndersea({ scene, stage: islandStage, voyage: islandVoyage, sky, ocean, ambient, sun, environment: { get sky() { return updateMapEnvironment.sky; }, hideSky: () => updateMapEnvironment.hideSky() },
+  turtle: islandTurtle, deep, renderer, keep: part => part === updatePressCrew.van.model || part === islandTurtle.shell || /^(cruise-|van-|island-shore)/.test(part.name) });
+const vanSub = createVanSub(updatePressCrew.van.model, undersea.root);
 const streetPlay = createStreetPlay({
-  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet,
+  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea,
   doors: BUILDINGS.map(building => {
     const [x, height, z] = entranceFixtures[building.id] ?? [0, .33, .95];
     const center = forecourtPoint(building, x, 0), inner = forecourtPoint(building, x, z - .55);
@@ -4835,7 +4845,8 @@ const streetTip = document.querySelector('#street-tip');
 let streetViewAt = -Infinity, streetJump = false, streetReach = 3, streetStart = 0, streetPanelSeen = false, streetSize = 0;
 const streetOffset = new THREE.Spherical(), streetShift = { x: 0, z: 0 };
 let streetTilt = NaN, streetHeight = NaN;
-const stageSize = () => { let count = 0; islandStage.traverse(() => count++); return count; };
+// 움직이는 것(차의 날개나 잠수함 부품 등)은 땅과 상관없으니 세지 않는다. 세면 부품을 받을 때마다 땅을 다시 읽느라 멈칫한다.
+const stageSize = () => { let count = 0; for (const part of islandStage.children) if (!movingOnStage.test(part.name)) part.traverse(() => count++); return count; };
 function startStreetPlay(member) {
   if (!beginCharacterControl('street')) return;
   const time = clock.getElapsedTime();
@@ -4879,7 +4890,7 @@ function endStreetPlay() {
 }
 function useVan() {
   if (streetPlay.driving) {
-    if (!streetPlay.leaveVan()) streetNote = { text: streetPlay.car.mode === 'land' ? '속도를 줄이고 옆이 트인 곳에서 내려 주세요' : '땅에 내려앉은 뒤에 내려 주세요', until: clock.getElapsedTime() + 2.4 };
+    if (!streetPlay.leaveVan()) streetNote = { text: streetPlay.car.mode === 'land' ? '속도를 줄이고 옆이 트인 곳에서 내려 주세요' : streetPlay.car.mode === 'dive' ? '바닷속에서는 내릴 수 없어요' : '땅에 내려앉은 뒤에 내려 주세요', until: clock.getElapsedTime() + 2.4 };
   } else if (streetPlay.canBoard()) {
     streetPlay.board();
     streetViewAt = -Infinity;
@@ -4892,7 +4903,8 @@ function vanMessage(time) {
   if (!vanSeen.has(mode)) { vanSeen.add(mode); vanStart = time; }
   if (time - vanStart > 8) return '';
   if (mode === 'land') return coarsePointer ? '왼쪽 스틱으로 운전 · 바다로 들어가거나 상승을 눌러 보세요' : 'WASD 운전 · Shift 부스터 · E 상승 · 바다로도 들어가 보세요 · F 내리기';
-  if (mode === 'water') return coarsePointer ? '부스터로 물 위를 스치고, 상승으로 날아올라요' : 'WASD 운전 · Shift 부스터 · E나 Space로 날아오르기';
+  if (mode === 'water') return coarsePointer ? '잠수를 누르면 바닷속으로, 상승을 누르면 하늘로 가요' : 'WASD 운전 · Q 잠수 · E 상승 · Shift 부스터';
+  if (mode === 'dive') return coarsePointer ? '상승·하강으로 깊이 조절 · 섬을 등에 진 거북이를 찾아보세요' : 'E 상승 · Q 하강 · Shift 부스터 · 섬을 등에 진 거북이를 찾아보세요';
   return coarsePointer ? '상승·하강으로 높이 조절 · 끝까지 하강하면 내려앉습니다' : 'E 상승 · Q 하강 · Shift 부스터 · 끝까지 하강하면 내려앉습니다';
 }
 const vanSeen = new Set();
@@ -4902,25 +4914,28 @@ function showVanControls(driving) {
   vanControls = mode;
   const jumpKey = characterJumpButton.querySelector('kbd');
   characterRiseButton.hidden = vanBoostButton.hidden = !driving;
-  characterJumpButton.hidden = driving && mode !== 'air';
-  characterJumpLabel.textContent = driving ? '하강' : '점프';
+  characterJumpButton.hidden = mode === 'land';
+  characterJumpLabel.textContent = mode === 'water' ? '잠수' : driving ? '하강' : '점프';
   jumpKey.hidden = !driving; jumpKey.textContent = 'Q';
   document.body.classList.toggle('van-driving', driving);
   boatGauge.hidden = !driving;
 }
 function showVanGauge(car) {
   const high = Math.round(car.altitude * 10), speed = Math.round(Math.abs(car.speed) * 12);
-  const text = `${{ land: '도로', water: '수상', air: '비행' }[car.mode]} · 시속 ${speed}km${car.mode === 'air' ? ` · 고도 ${high}m` : ''}`;
+  const text = `${{ land: '도로', water: '수상', air: '비행', dive: '잠수' }[car.mode]} · 시속 ${speed}km${car.mode === 'air' ? ` · 고도 ${high}m` : car.mode === 'dive' ? ` · 수심 ${Math.round(car.depth * 10)}m` : ''}`;
   if (boatGaugeText.textContent !== text) {
     boatGaugeText.textContent = text;
     boatGauge.style.setProperty('--pace', Math.min(1, Math.abs(car.speed) / vanSpeed.airBoost).toFixed(3));
   }
   boatGauge.classList.toggle('boosting', car.boosting > .3);
 }
+let wasRushing = false;
 function hearVan(events, car) {
   if (car.splashed > .2) mapSound.play('splash', null, hearing, .4 + car.splashed * .6);
   if (car.bumped > 1.2) mapSound.play('land', null, hearing, Math.min(1, car.bumped / 8));
   car.bumped = 0;
+  if (car.shallow) streetNote = { text: '여기는 얕아요 · 섬에서 조금 떨어진 바다에서 잠수할 수 있어요', until: clock.getElapsedTime() + 2.4 };
+  if (car.mode === 'dive' && car.boosting > .3 !== wasRushing) { wasRushing = car.boosting > .3; if (wasRushing) mapSound.play('bubble', null, hearing, .9); }
   let loud = 0;
   for (const { type, item, power } of events) {
     if (type === 'splash' || loud++ > 2) { if (type === 'splash') mapSound.play('splash', null, hearing, .4); continue; }
@@ -4964,6 +4979,19 @@ function chaseCamera(lookX, lookZ, polar, distance, dt) {
   camera.position.y = Math.max(camera.position.y, streetGround.heightAt(camera.position.x, camera.position.z) + .16);
 }
 // 따로 시점을 돌리지 않으면 차나 배 뒤로 돌아온다.
+// 물속에서는 벽과 바닥에서 떨어지고 수면 아래에 머물며 따라간다. 잠기는 동안 카메라도 함께 내려간다.
+function diveCamera(car, polar, distance, dt) {
+  streetOffset.set(1, polar, characterOrbit.yaw);
+  characterCamera.setFromSpherical(streetOffset);
+  const { x, y, z } = controls.target;
+  let reach = distance;
+  for (let far = .8; far <= distance; far += .2) {
+    if (deep.gap(x + characterCamera.x * far, y + characterCamera.y * far, z + characterCamera.z * far) < .45) { reach = Math.max(1.6, far - .2); break; }
+  }
+  streetReach = THREE.MathUtils.damp(streetReach, reach, reach < streetReach ? 10 : 3, dt);
+  camera.position.copy(controls.target).addScaledVector(characterCamera, streetReach);
+  camera.position.y = Math.min(camera.position.y, THREE.MathUtils.lerp(seaLevel + 2.2, seaLevel - .5, THREE.MathUtils.smoothstep(car.sub, .05, .4)));
+}
 function trailBehind(body, time, dt) {
   if (time - streetViewAt <= 1.1 || Math.abs(body.speed) <= .25) return;
   const behind = body.yaw + (body.speed < -.4 ? 0 : Math.PI);
@@ -5012,17 +5040,18 @@ function updateStreet(time, panelOpen) {
   }
   streetShift.x += ((door ? door.step.x - body.x : 0) - streetShift.x) * (streetPlay.inside ? 1 : follow);
   streetShift.z += ((door ? door.step.z - body.z : 0) - streetShift.z) * (streetPlay.inside ? 1 : follow);
-  const base = driving ? 1.24 : 1.3;
-  const polar = THREE.MathUtils.clamp(base + characterOrbit.pitch, .3, 1.62);
+  const diving = driving && body.mode === 'dive', base = driving ? 1.24 : 1.3;
+  const polar = THREE.MathUtils.clamp(base + characterOrbit.pitch, .3, diving ? 2.45 : 1.62);
+  controls.maxPolarAngle = Math.PI * (diving ? .85 : .6);
   characterOrbit.pitch = polar - base;
   // 날개를 펴고 빨라질수록 물러나 넓게 본다.
-  vanDistance = THREE.MathUtils.damp(vanDistance, driving ? 3.9 + body.wings * 1.1 + body.boosting * 1.7 : 3.9, 2.5, dt);
+  vanDistance = THREE.MathUtils.damp(vanDistance, driving ? 3.9 + body.wings * 1.1 + body.boosting * 1.7 + (body.sub ?? 0) * .5 : 3.9, 2.5, dt);
   const distance = (driving ? vanDistance : 2.5) * (camera.aspect < .75 ? .92 : 1);
   const lookX = body.x + streetShift.x, lookZ = body.z + streetShift.z;
   const lookY = (door ? streetGround.heightAt(door.step.x, door.step.z) : body.y) + (driving ? .72 : .82 + body.lift * .6);
   streetHeight = Number.isFinite(streetHeight) ? THREE.MathUtils.damp(streetHeight, lookY, 14, dt) : lookY;
   controls.target.set(lookX, streetHeight, lookZ).add(islandVoyage.position);
-  chaseCamera(lookX, lookZ, polar, distance, dt);
+  if (diving) diveCamera(body, polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
   const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : streetPlay.canBoard();
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
   const label = driving ? '내리기' : '타기';
@@ -5172,6 +5201,7 @@ function updateSound(time, renderCamera) {
   wasStep = walking;
   mapSound.update({
     ...hearing, month: Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'numeric' }).format()), night: sky.night, rain: sky.rain, snow: sky.snow, storm: sky.strikes,
+    under: undersea.under && { whale: undersea.whale ?? camera.position },
     sea: kind === 'boat' || van?.mode === 'water' ? 1 : kind === 'street' ? .25 : .5, broadcast: kind === 'screen' && liveSoundButton.getAttribute('aria-pressed') === 'true',
     ufo: flight && { phase: flight.phase === 'controlled' ? beaming ? 'beam' : 'controlled' : flight.phase, at: spotOf(ufo) },
     kaiju: monster && { phase: monster.phase, step: monster.phase === 'controlled' ? monster.step : time * 1.55, at: spotOf(kaiju), breathing, roaring: monster.phase !== 'sink' && Math.sin(time * .55) > .96 },
@@ -5181,7 +5211,7 @@ function updateSound(time, renderCamera) {
     turtle: islandTurtle.framing, bridges: bridges.filter(({ hitAt }) => hitAt !== null).length,
     santa: santa.position && { at: santa.position, onMoon: santa.onMoon }, newYear: newYear.stage, fighting: kind === 'boat' && battle?.left > 0,
     loops: {
-      hum: { level: flight ? .9 : 0, at: flight && spotOf(ufo) }, jet: van?.wings > .5 ? { level: .16 + .2 * Math.min(1, Math.abs(van.speed) / 10) + .5 * van.boosting } : { level: jet * .8, at: machine && spotOf(robot) },
+      hum: { level: flight ? .9 : 0, at: flight && spotOf(ufo) }, deep: { level: undersea.under ? .8 : 0 }, jet: van?.wings > .5 ? { level: van.mode === 'dive' ? .10 + .25 * van.boosting : .16 + .2 * Math.min(1, Math.abs(van.speed) / 10) + .5 * van.boosting } : { level: jet * .8, at: machine && spotOf(robot) },
       engine: { level: kind === 'street' && streetPlay.driving ? .7 - .45 * streetPlay.car.wings : 0, pace: 1 + Math.abs(kind === 'street' ? streetPlay.body.speed : 0) * .22 },
       rotor: { level: kind === 'drone' ? .8 : 0 }, fire: { level: battle?.breathing ? .9 : 0 },
       wake: { level: van?.mode === 'water' ? Math.min(1, Math.abs(van.speed) / 8) * .7 : kind === 'boat' ? Math.min(1, Math.abs(boat.speed) / boatSpeed.top) * .8 : 0 }
@@ -5303,12 +5333,14 @@ const clock = new THREE.Clock();
   } catch (error) { console.error(error); newYear.cancel(t); }
   try { updateSound(t, dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera); } catch (error) { console.error(error); }
   santa.events.length = newYear.events.length = 0;
-  if (frameCount % pace.shadowEvery === 0) renderer.shadowMap.needsUpdate = true;
   const renderCamera = dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera;
   ocean.followCamera(renderCamera);
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
+  undersea.look(renderCamera, onStreet && streetPlay.driving ? streetPlay.car : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
+  if (frameCount % pace.shadowEvery === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
   if (filmMode.on) filmMode.render();
   else renderer.render(scene, renderCamera);
+  undersea.after();
   if (dronePiloted && dronePhotoPending) saveDronePhoto();
   updateIslandBearing(dronePiloted ? drone.camera : onBoat || vanAtWheel() ? camera : null);
   updateDroneFrame(dronePiloted);
@@ -5318,7 +5350,7 @@ const clock = new THREE.Clock();
     // 백악관 이름표는 러시모어 얼굴 아래에 두고, 옥상 결투 때만 인물 위로 올린다.
     const labelY = b === whiteHouseBuilding && rooftopDuel.active ? 4.6 : b.labelHeight ?? 4.6;
     const v = labelVector.set(b.x, labelY, b.z).applyMatrix4(islandStage.matrixWorld).project(camera);
-    const hidden = Boolean(characterView && (filmMode.on || (!onStreet && !onBoat))) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
+    const hidden = Boolean(characterView && (filmMode.on || undersea.under || (!onStreet && !onBoat))) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
     if (hidden !== el.hidden) el.hidden = hidden;
     if (hidden) continue;
     const size = labelSizes.get(el);
@@ -5367,7 +5399,7 @@ const clock = new THREE.Clock();
   }
   droneTag.hidden = !showDrone;
   let showSpeech = false;
-  if (pressSpeech.position && pressSpeech.opacity > 0 && characterView?.kind !== 'screen') {
+  if (pressSpeech.position && pressSpeech.opacity > 0 && !undersea.under && characterView?.kind !== 'screen') {
     const v = labelVector.copy(pressSpeech.position);
     v.y += 1.07;
     v.applyMatrix4(islandStage.matrixWorld).project(renderCamera);

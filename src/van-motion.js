@@ -1,20 +1,23 @@
 import { createCar, drive } from './street-motion.js';
+import { keepClear } from './deep-sea.js?v=deep';
 
-// 취재차량이 땅을 달리고, 물에 뜨고, 하늘을 나는 계산. 화면과 떼어 두어 따로 시험한다.
+// 취재차량이 땅을 달리고, 물에 뜨고, 하늘을 날고, 바닷속으로 잠수하는 계산. 화면과 떼어 두어 따로 시험한다.
 // world는 { surface(x, z, y) → { ground, water }, hits(x, z, low, high) }이다. 물이 없는 곳의 water는 -Infinity다.
+// 잠수할 바다가 있으면 world.deep(deep-sea.js의 createDeep)을 둔다.
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const damp = (from, to, rate, dt) => to + (from - to) * Math.exp(-rate * dt);
 
-export const vanSpeed = { land: 6.4, landBoost: 10, water: 8, waterBoost: 15, air: 11, airBoost: 20, reverse: 3, climb: 4.6, ceiling: 26 };
+export const vanSpeed = { land: 6.4, landBoost: 10, water: 8, waterBoost: 15, air: 11, airBoost: 20, reverse: 3, climb: 4.6, ceiling: 26, dive: 6.5, diveBoost: 13, sink: 3.2 };
 const step = .30, tall = .72;        // 이보다 낮은 것은 밟고 넘고, 지붕까지 걸리는 것은 막힌다
 const draft = .17;                   // 물에 잠기는 깊이
-const unfold = 1.15, linger = .7;    // 날개를 펴는 시간과, 뭍에 오른 뒤 접기 시작할 때까지의 시간
+const cruise = .95, hull = .8;          // 물속에서 머무는 가장 얕은 깊이와, 벽에서 떨어지는 거리
+const unfold = 1.15, linger = .7, reshape = 1.3;    // 날개를 펴는 시간과, 뭍에 오른 뒤 접기 시작할 때까지의 시간
 
 const body = [];
 for (const z of [-.76, -.4, 0, .36, .63]) for (const x of [-.32, .32]) body.push([x, z]);
 body.push([0, -.76], [0, .63]);
 
-export const createVan = (x, z, yaw = 0) => ({ ...createCar(x, z, yaw), mode: 'land', vy: 0, roll: 0, wings: 0, dry: 0, boosting: 0, rise: 0, nod: 0, lean: 0, splashed: 0, altitude: 0 });
+export const createVan = (x, z, yaw = 0) => ({ ...createCar(x, z, yaw), mode: 'land', vy: 0, roll: 0, wings: 0, dry: 0, boosting: 0, rise: 0, nod: 0, lean: 0, splashed: 0, altitude: 0, depth: 0, sub: 0, latch: 0, shallow: false });
 
 export function vanTouches(world, x, y, z, yaw, low = .12) {
   const cos = Math.cos(yaw), sin = Math.sin(yaw);
@@ -30,13 +33,23 @@ export function driveVan(van, world, { throttle, turn, lift = 0, boost = false }
   if (dt <= 0) return van;
   van.boosting = damp(van.boosting, boost ? 1 : 0, boost ? 5 : 3, dt);
   van.splashed = 0;
-  if (lift > 0 && van.mode !== 'air') { van.mode = 'air'; van.vy = Math.max(van.vy, .6); van.y += van.rise; van.rise = 0; }
+  van.shallow = false;
+  // 떠오르거나 내려앉는 동안 누르고 있던 단추는, 한 번 뗄 때까지 다음 변신으로 이어지지 않는다. 부스터를 켜면 그대로 솟구친다.
+  if (Math.sign(lift) !== van.latch) van.latch = 0;
+  if (lift < 0 && van.mode === 'water' && !van.latch) {
+    if (world.deep?.open(van.x, van.z)) { van.mode = 'dive'; van.vy = Math.min(van.vy, -1.2); van.splashed = .5; }
+    else van.shallow = true;
+  }
+  if (lift > 0 && van.mode !== 'air' && van.mode !== 'dive' && !van.latch) { van.mode = 'air'; van.vy = Math.max(van.vy, .6); van.y += van.rise; van.rise = 0; }
   if (van.mode === 'land') rollOn(van, world, throttle, turn, boost, dt);
+  else if (van.mode === 'dive') dive(van, world.deep, throttle, turn, lift, boost, dt);
   else glide(van, world, throttle, turn, lift, boost, dt);
 
   van.dry = van.mode === 'land' ? van.dry + dt : 0;
   const open = van.mode !== 'land' || van.dry < linger && van.wings > 0;
   van.wings = clamp(van.wings + (open ? dt : -dt) / unfold, 0, 1);
+  van.sub = clamp(van.sub + (van.mode === 'dive' ? dt : -dt) / reshape, 0, 1);
+  van.depth = van.mode === 'dive' ? world.deep.seaLevel - van.y : 0;
   const { ground, water } = world.surface(van.x, van.z, van.y);
   van.altitude = Math.max(0, van.y - Math.max(ground, water - draft));
   return van;
@@ -52,6 +65,32 @@ function slipAside(van, world, y, before, dt) {
     if (vanTouches(world, nextX, before, nextZ, van.yaw) > now) continue;
     van.x = nextX; van.z = nextZ;
     return;
+  }
+}
+
+function dive(van, deep, throttle, turn, lift, boost, dt) {
+  const goal = boost ? vanSpeed.diveBoost : throttle * (throttle < 0 ? vanSpeed.reverse : vanSpeed.dive);
+  const rate = boost ? 8 : throttle < 0 && van.speed > 0 ? 6 : throttle > 0 && van.speed < goal ? 4 : 2.6;
+  van.speed += clamp(goal - van.speed, -rate * dt, rate * dt);
+  van.braking = throttle < 0 && van.speed > .1;
+  van.steer = damp(van.steer, turn * .5, 5, dt);
+  const pace = Math.min(1, Math.abs(van.speed) / 5);
+  van.yaw -= van.steer * 2 * (.75 + .55 * pace) * (van.speed < -.3 ? -1 : 1) * dt;
+  van.vy = damp(van.vy, lift * vanSpeed.sink * (1 + .8 * van.boosting), 3.4, dt);
+  // 떠오르는 중이 아니면 물 밖으로 지붕이 나오지 않는 깊이를 지킨다.
+  if (lift <= 0 && van.y > deep.seaLevel - cruise) van.vy = Math.min(van.vy, -1.1);
+  const along = van.speed * dt;
+  van.x += Math.sin(van.yaw) * along; van.z += Math.cos(van.yaw) * along; van.y += van.vy * dt;
+  van.travel += along;
+  const before = van.y, hit = keepClear(deep, van, hull);
+  if (hit > .35) { van.bumped = Math.abs(van.speed) * hit; van.speed *= Math.exp(-7 * hit * dt); }
+  if (before !== van.y) van.vy = damp(van.vy, 0, 8, dt);
+  van.pitch = damp(van.pitch, clamp(-van.vy * .13, -.5, .5), 3.4, dt);
+  van.roll = damp(van.roll, van.steer * .55 * pace, 3, dt);
+  if (lift > 0 && van.y > deep.seaLevel - .32) {
+    van.mode = 'water'; van.latch = boost ? 0 : 1;
+    van.splashed = Math.min(1, .35 + van.vy * .1);
+    van.y = Math.min(van.y, deep.seaLevel);
   }
 }
 
@@ -127,6 +166,7 @@ function glide(van, world, throttle, turn, lift, boost, dt) {
     if (lift < 0 && y <= floor + .02) {
       van.splashed = wet ? Math.min(1, .3 - van.vy * .15 + Math.abs(van.speed) / 14) : 0;
       van.mode = wet ? 'water' : 'land';
+      van.latch = boost ? 0 : -1;                       // 부스터를 켜고 내리꽂으면 그대로 잠수한다
       van.vy = 0;
     }
     return;

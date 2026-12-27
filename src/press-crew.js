@@ -243,8 +243,9 @@ function makePressVan(stage, { approach, departure, turnaround }) {
     release() {
       held = false;
       for (const wheel of wheels) wheel.position.set(Math.sign(wheel.position.x) * .32, .128, wheel.position.z);
+      antenna.position.y = .62;
     },
-    pose({ x, y, z, yaw, pitch, roll = 0, travel, steer, braking, wings = 0, rise = 0, nod = 0, lean = 0 }, dt) {
+    pose({ x, y, z, yaw, pitch, roll = 0, travel, steer, braking, wings = 0, rise = 0, nod = 0, lean = 0, sub = 0 }, dt) {
       van.position.set(x, y + rise, z);
       van.rotation.set(pitch + nod, yaw, roll + lean, 'YXZ');
       // 물과 하늘에서는 바퀴가 바깥쪽 위로 반 바퀴 접혀 옆구리에 눕는다.
@@ -256,6 +257,7 @@ function makePressVan(stage, { approach, departure, turnaround }) {
         wheel.rotation.set(travel / .125 * (1 - tuck), wheel.position.z > 0 ? -steer * (1 - tuck) : 0, side * tuck * Math.PI / 2, 'ZYX');
       }
       for (const light of rearLights) light.material = brake[braking ? 0 : 1];
+      antenna.position.y = .62 - .44 * smoothstep(sub, 0, .45);        // 잠수하면 접시를 차 안으로 들인다
       const fold = 1 - Math.exp(-6 * dt);
       mast.position.y = lerp(mast.position.y, mastRest, fold);
       dish.rotation.x = lerp(dish.rotation.x, 0, fold);

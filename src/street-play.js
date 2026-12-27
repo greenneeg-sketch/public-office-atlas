@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js';
-import { createVan, driveVan } from './van-motion.js?v=van';
+import { createVan, driveVan } from './van-motion.js?v=deep';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
@@ -8,7 +8,8 @@ const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
 // 기자단 한 사람이 되어 걷고, 취재차량을 몰고, 건물에 들어간다.
 // doors: [{ building, x, z, yaw, inner, height }] 건물 정면 가운데. yaw는 바깥쪽을 본다.
 // world·wreck·jet은 취재차량이 달리는 세계, 치면 날아가는 물건, 물과 하늘에서 나오는 부품이다.
-export function createStreetPlay({ crew, ground, doors, world, wreck, jet }) {
+// sub는 잠수함 부품, sea는 바닷속(undersea.js)이다.
+export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea }) {
   let events = [];
   let member = null, walker = null, car = null, driving = false, passage = null, inside = null, leftDoor = null;
 
@@ -98,7 +99,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet }) {
       driving = false;
       events = [];
       wreck.restore();
-      jet.clear();
+      jet.clear(); sub.clear(); sea.end();
       crew.release();
     },
     canBoard() { return !driving && !passage && !inside && vanGap() < 1.35; },
@@ -158,11 +159,13 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet }) {
       if (car) {
         const order = driving ? input : { throttle: 0, turn: 0, lift: 0, boost: false };
         driveVan(car, world, order, dt);
+        sea.swim(car, time, dt, input.steady);
         events = wreck.update(car, world, dt, driving);
         if (driving) { walker.x = car.x; walker.z = car.z; }
         crew.van.pose(car, dt);
-        const near = world.surface(car.x, car.z, car.y), wet = near.water > near.ground && car.y - near.water < .7;
+        const near = world.surface(car.x, car.z, car.y), wet = car.mode !== 'dive' && near.water > near.ground && car.y - near.water < .7;
         jet.update(car, order, wet ? (x, z) => { const here = world.surface(x, z, -1); return Math.max(here.ground, here.water); } : null, dt, time, input.steady, input.night);
+        sub.update(car, order, world.deep.seaLevel, dt, time, input.steady, Math.min(1, input.night * .8 + car.depth / 26));
       }
       if (dt > 0 && !inside && input.crewMoving) clearTheWay(dt);
       return entered;

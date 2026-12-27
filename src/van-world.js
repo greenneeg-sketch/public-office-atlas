@@ -9,7 +9,7 @@ const layerAt = y => Math.min(layers - 1, Math.max(0, Math.floor((y - bottom) / 
 const bits = (from, to) => from > to ? 0 : (to - from === 31 ? 0xffffffff : ((1 << (to - from + 1)) - 1) << from) >>> 0;
 
 // scan은 createStageScan이 돌려준 것이고, 종류는 land·bank·prop·building·bridge·shore다. bank는 밟고 오르내리기만 하는 강둑이다.
-export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLevel, bridges }) {
+export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLevel, bridges, deep }) {
   const bed = new Float32Array(size * size);
   const solid = [new Uint32Array(size * size), new Uint32Array(size * size)], span = [new Uint32Array(size * size), new Uint32Array(size * size)];
   const inland = new Uint8Array(size * size);        // 1 섬 안, 2 강
@@ -77,6 +77,7 @@ export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLeve
     return (bed[at] * (1 - fx) + bed[at + 1] * fx) * (1 - fz) + (bed[at + size] * (1 - fx) + bed[at + size + 1] * fx) * fz;
   }
   return {
+    deep,
     rebuild() {
       if (!measured) measure();
       for (let i = 0; i < bed.length; i++) bed[i] = inland[i] === 1 ? -.02 : -1;

@@ -11,7 +11,14 @@ export function createEngine(ctx) {
   const limiter = new DynamicsCompressorNode(ctx, { threshold: -14, knee: 10, ratio: 6, attack: .004, release: .22 });
   master.connect(limiter).connect(ctx.destination);
   const bus = gain => { const node = new GainNode(ctx, { gain }); node.connect(master); return node; };
-  const music = bus(.34), ambience = bus(.5), effects = bus(.75);
+  const music = bus(.34);
+  // 물속에서는 배경음악을 뺀 모든 소리가 먹먹해진다
+  const veil = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 20000, Q: .4 });
+  veil.connect(master);
+  const through = gain => { const node = new GainNode(ctx, { gain }); node.connect(veil); return node; };
+  const ambience = through(.5), effects = through(.75);
+  let sunk = false;
+  function submerge(on) { if (sunk !== on) { sunk = on; veil.frequency.setTargetAtTime(on ? 1100 : 20000, ctx.currentTime, .12); } }
 
   const buffer = (seconds, fill) => {
     const made = new AudioBuffer({ length: Math.round(seconds * rate), sampleRate: rate }), data = made.getChannelData(0);
@@ -132,6 +139,14 @@ export function createEngine(ctx) {
     clash(out, t) { for (const f of [1870, 2790, 3920, 5150]) tone(out, t, { from: f * (.97 + Math.random() * .06), attack: .001, decay: .16 + Math.random() * .25, gain: .07 }); hiss(out, t, { type: 'highpass', from: 3500, attack: .001, decay: .05, gain: .25 }); },
     gong(out, t) { for (const [f, g, d] of [[98, .3, 3.2], [147.5, .16, 2.6], [221, .10, 2], [311, .06, 1.4]]) tone(out, t, { from: f * 1.02, to: f, glide: .5, attack: .01, decay: d, gain: g }); },
     whale(out, t) { tone(out, t, { from: 110, to: 176, glide: 1.4, attack: .5, hold: .8, decay: 1.6, gain: .26 }); tone(out, t + .1, { type: 'triangle', from: 221, to: 340, glide: 1.4, attack: .6, hold: .5, decay: 1.4, gain: .07 }); },
+    // 고래의 노래, 물방울, 음파 탐지기
+    song(out, t) {
+      const rises = [[196, 311, 1.7], [294, 165, 2.1], [147, 262, 1.4]], [from, to, long] = rises[Math.floor(Math.random() * rises.length)];
+      for (const [k, g] of [[1, .20], [2.01, .06], [3.02, .025]]) tone(out, t, { from: from * k, to: to * k, glide: long, attack: .5, hold: long * .6, decay: 1.8, gain: g });
+      tone(out, t + long + 1.1, { from: to * .75, to: to * .5, glide: 1.2, attack: .3, hold: .5, decay: 1.6, gain: .14 });
+    },
+    bubble(out, t) { for (let i = 0; i < 9; i++) { const f = 260 + Math.random() * 520; tone(out, t + i * .06 + Math.random() * .06, { from: f, to: f * 2.1, glide: .08, attack: .006, decay: .09, gain: .10 }); } },
+    sonar(out, t) { for (const [after, g] of [[0, .10], [.55, .035], [1.1, .012]]) tone(out, t + after, { from: 1046, to: 1020, glide: .5, attack: .006, decay: .85, gain: g }); },
     cannon(out, t) { tone(out, t, { from: 130, to: 34, glide: .25, decay: .7, gain: .8 }); hiss(out, t, { type: 'lowpass', from: 3200, to: 200, glide: .5, decay: .8, gain: .6 }); },
     splash(out, t) { hiss(out, t, { from: 1500, to: 600, glide: .4, attack: .01, decay: .55, gain: .4 }); },
     hit(out, t) { hiss(out, t, { type: 'lowpass', from: 1800, to: 240, glide: .3, decay: .5, gain: .55 }); tone(out, t, { from: 160, to: 60, glide: .15, decay: .3, gain: .4 }); for (let i = 0; i < 4; i++) hiss(out, t + Math.random() * .3, { from: 900 + Math.random() * 1200, q: 4, decay: .06, gain: .3 }); },
@@ -180,6 +195,7 @@ export function createEngine(ctx) {
     jet: out => { loop(brown, { type: 'lowpass', frequency: 900 }).connect(new GainNode(ctx, { gain: .8 })).connect(out); loop(white, { type: 'bandpass', frequency: 1300, Q: .6 }).connect(new GainNode(ctx, { gain: .10 })).connect(out); },
     fire: out => { loop(brown, { type: 'lowpass', frequency: 1400 }).connect(new GainNode(ctx, { gain: .7 })).connect(out); loop(white, { type: 'bandpass', frequency: 2600, Q: .5 }).connect(new GainNode(ctx, { gain: .05 })).connect(out); },
     wake: out => { swell(out, loop(white, { type: 'bandpass', frequency: 1000, Q: .4 }), .7, .16, .05); },
+    deep: out => { swell(out, loop(brown, { type: 'lowpass', frequency: 190 }), .09, .9, .3); swell(out, loop(white, { type: 'bandpass', frequency: 640, Q: 2.4 }), .31, .012, .01); },
     hum: out => {
       const throb = new GainNode(ctx, { gain: .12 }); wobble(throb.gain, 5.2, .07); throb.connect(out);
       for (const f of [146, 148.6, 293]) drone(f, 'triangle', throb, wobbleBy(.33, 9));
@@ -229,7 +245,7 @@ export function createEngine(ctx) {
     });
     return when + total * beat;
   }
-  return { ctx, master, music, ambience, effects, play, hold, sing, hush, gayageum, sleighBells, sounds };
+  return { ctx, master, music, ambience, effects, submerge, play, hold, sing, hush, gayageum, sleighBells, sounds };
 }
 
 const programme = ['silent', 'wish', 'halls', 'jingle'];
@@ -241,6 +257,7 @@ export function createMapSound({ button, musicButton, christmas }) {
   let on = recall('atlas-sound') === 'on', musicOn = recall('atlas-music') !== 'off';
   let engine = null, quiet = false, lastBells = 0;
   let nextSong = 0, songAt = 0, wanderStep, wasSanta = false, wasNewYear = false;
+  let nextSonar = 0, nextWhale = 0;
   let nextBird = 0, nextCricket = 0, nextOwl = 0, nextDrum = 0;
   const cues = createCues();
 
@@ -313,7 +330,8 @@ export function createMapSound({ button, musicButton, christmas }) {
       if (!on || engine?.ctx.state !== 'running') return;
       const now = engine.ctx.currentTime;
       if (quiet !== state.broadcast) { quiet = state.broadcast; engine.master.gain.setTargetAtTime(quiet ? 0 : .85, now, .2); }
-      const around = ambienceFor(state);
+      engine.submerge(Boolean(state.under));
+      const around = state.under ? { sea: 0, wind: 0, rain: 0 } : ambienceFor(state);
       for (const name of ['sea', 'wind', 'rain']) engine.hold(name, around[name]);
       if (now > nextBird) { if (around.birds) engine.play('bird', { pan: Math.random() * 1.6 - .8, gain: around.birds * (.4 + Math.random() * .6) }); nextBird = now + 1.5 + Math.random() * 5; }
       if (now > nextCricket) { if (around.crickets) engine.play('cricket', { pan: Math.random() * 1.6 - .8, gain: around.crickets * (.5 + Math.random() * .5) }); nextCricket = now + .3 + Math.random() * .5; }
@@ -323,6 +341,9 @@ export function createMapSound({ button, musicButton, christmas }) {
         const { pan, gain } = at ? state.hear(at) : { pan: 0, gain: 1 };
         engine.hold(name, level * gain, { pan, pace });
       }
+      if (!state.under) { nextSonar = now + 2.5; nextWhale = now + 5; }
+      if (now > nextSonar) { engine.play('sonar', { gain: .5 }); nextSonar = now + 8; }
+      if (now > nextWhale) { const { pan, gain } = state.hear(state.under.whale); engine.play('song', { pan, gain: Math.max(.3, gain) }); nextWhale = now + 13 + Math.random() * 12; }
       if (state.fighting && now > nextDrum) { engine.play('drum', { gain: .6 }); engine.play('drum', { when: now + .28, gain: .35 }); nextDrum = now + 1.12; }
       if (state.santa && now > lastBells) {
         const { pan, gain } = place(state, state.santa.at), out = new GainNode(engine.ctx, { gain: clamp(gain * 1.1, .25, 1.2) });

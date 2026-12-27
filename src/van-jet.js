@@ -61,7 +61,9 @@ export function createVanJet(van, stage) {
     update(car, input, water, dt, time, steady, night) {
       const { wings } = car;
       root.visible = wings > .001;
-      const slide = smoothstep(wings, 0, .5), open = smoothstep(wings, .45, 1), back = smoothstep(wings, .2, .85);
+      const { sub = 0 } = car, dry = 1 - smoothstep(sub, 0, .3);
+      // 물속에서는 바깥 날개를 접어 짧은 수평타로 쓰고 불꽃을 끈다.
+      const slide = smoothstep(wings, 0, .5), open = smoothstep(wings, .45, 1) * (1 - smoothstep(sub, .1, .8)), back = smoothstep(wings, .2, .85);
       const flying = car.mode === 'air', pace = Math.min(1, Math.abs(car.speed) / 8);
       thrust = damp(thrust, wings < .8 ? 0 : Math.max(.22 + .55 * pace, flying ? .5 + .5 * Math.max(0, input.lift) : 0, car.boosting), 7, dt);
       // 제자리에 떠 있거나 오를 때는 엔진이 아래를 본다.
@@ -72,13 +74,13 @@ export function createVanJet(van, stage) {
         wing.position.x = lerp(-.03, .335, slide);
         wing.rotation.z = steady ? 0 : Math.sin(time * 5 + i) * .012 * thrust;
         tip.rotation.z = Math.PI * (1 - open);
-        engine.rotation.x = -tilt * open;
+        engine.rotation.x = -tilt * open * dry;
         fan.rotation.z = turning * 1.7;
         booster.position.z = lerp(-.5, -.80, back);
-        jet.visible = thrust > .05;
+        jet.visible = thrust * dry > .05;
         jet.scale.set(.05, .05, .06 + .5 * thrust * flicker(i));
         rocket.visible = car.boosting > .04;
-        rocket.scale.set(.062, .062, .08 + 1.15 * car.boosting * flicker(i + 2));
+        rocket.scale.set(.062, .062, .08 + (.45 + .7 * dry) * car.boosting * flicker(i + 2));
       });
       duct.position.z = lerp(-.55, -.90, back);
       propeller.rotation.z = turning;

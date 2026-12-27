@@ -126,6 +126,13 @@ function loadWaves() {
   }, undefined, () => console.warn('물결 무늬를 불러오지 못해 잔잔한 바다를 보여줍니다.'));
 }
 
+// 물속에서 보이는 쪽마다의 물빛. 위는 밝고 아래는 깊다(src/undersea.js와 함께 쓴다).
+export const waterTint = `uniform vec3 deepTint, shallowTint;
+  vec3 waterTintAt(vec3 ray) {
+    float up = smoothstep(-.9, .95, ray.y);
+    return mix(deepTint, shallowTint, up * up) + shallowTint * .35 * pow(max(0.0, dot(ray, normalize(vec3(sunward.x * .5, 1.0, sunward.z * .5)))), 6.0);
+  }`;
+
 export function createOcean(scene, horizon, clock, zenith) {
   loadWaves();
   const light = {
@@ -134,7 +141,8 @@ export function createOcean(scene, horizon, clock, zenith) {
     moonward: { value: new THREE.Vector3(0, 1, 0) }, moonGlow: { value: new THREE.Color(0) },
     fine: { value: 1 },                                    // 0이면 느린 기기용으로 물결을 한 겹만 그린다
     rough: { value: .5 },                                  // 0 잔잔함 ~ 1 거센 바람
-    shoreAt: { value: new THREE.Vector2() }                // 거북이가 섬을 옮기면 얕은 바다도 따라간다
+    shoreAt: { value: new THREE.Vector2() },               // 거북이가 섬을 옮기면 얕은 바다도 따라간다
+    deepTint: { value: new THREE.Color(0x07415f) }, shallowTint: { value: new THREE.Color(0x3fb4c2) }, murk: { value: 0 }   // 물속의 색과 흐림
   };
   const uniforms = {
     clock, horizon, mist: { value: 0 }, ...light,
@@ -209,6 +217,24 @@ export function createOcean(scene, horizon, clock, zenith) {
       water = mix(water, mix(glint, vec3(1.0), .45) * (.35 + .65 * max(horizon.g, .25)), foam);
       return mix(water, horizon * .97, smoothstep(170.0, 440.0, away) * .8);
     }
+    ${waterTint}
+    // 물 밑에서 올려다본 수면: 머리 위로만 하늘이 둥글게 비치고, 비스듬한 곳은 물속을 되비춘다.
+    uniform float murk;
+    vec3 fromBelow() {
+      vec2 p = worldPosition.xz;
+      vec3 look = worldPosition - cameraPosition; float away = length(look); look /= away;
+      vec3 wave = texture2D(waves, p / 21.0 + clock * vec2(-.0105, .0135)).xyz, ripple = texture2D(waves, p.yx / 6.7 + clock * vec2(.031, -.019)).xyz;
+      vec2 slope = ((wave.xy - .5) * .8 + (ripple.xy - .5) * .6) * (.35 + .4 * rough);
+      vec3 normal = normalize(vec3(slope.x, -1.0, slope.y));
+      float facing = -dot(look, normal);
+      float window = smoothstep(.60, .74, facing);
+      vec3 out_ = normalize(vec3(look.x + slope.x, max(.05, facing - .5), look.z + slope.y));
+      vec3 daylight = mix(horizon, zenith, smoothstep(0.0, .5, out_.y)) * 1.08 + sunGlow * pow(max(0.0, dot(out_, sunward)), 24.0) * 1.4;
+      vec3 mirrored = waterTintAt(vec3(look.x, -abs(look.y), look.z)) * (1.15 + 1.1 * (wave.z + ripple.z * .5)) + shallowTint * .22;
+      vec3 water = mix(mirrored, mix(daylight, shallowTint * 1.6, .28), window);
+      float thick = away * murk;
+      return mix(waterTintAt(look), water, exp(-thick * thick));
+    }
     vec3 misty(vec3 water) {
       float thick = length(cameraPosition - worldPosition) * mist;
       return mix(horizon, water, exp(-thick * thick));
@@ -217,15 +243,18 @@ export function createOcean(scene, horizon, clock, zenith) {
     uniforms, vertexShader, side: THREE.DoubleSide,
     fragmentShader: `${waterShading}
       void main() {
-        gl_FragColor = vec4(misty(waterColor(0.0)), 1.0);
+        gl_FragColor = vec4(gl_FrontFacing ? misty(waterColor(0.0)) : fromBelow(), 1.0);
         #include <colorspace_fragment>
       }`
   });
   const riverMaterial = new THREE.ShaderMaterial({
-    uniforms, vertexShader, transparent: true, depthWrite: false,
+    uniforms, vertexShader, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     fragmentShader: `${waterShading}
       varying vec2 waterUv;
       void main() {
+        if (!gl_FrontFacing) { gl_FragColor = vec4(fromBelow(), 1.0);
+          #include <colorspace_fragment>
+          return; }
         float reach = abs(waterUv.x * 58.0 - 29.0);
         float mixIntoSea = smoothstep(19.0, 26.4, reach);
         float edge = smoothstep(0.0, .17, waterUv.y) * (1.0 - smoothstep(.83, 1.0, waterUv.y));

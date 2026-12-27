@@ -295,7 +295,47 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
     swimming.pace = Math.min(1, Math.hypot(swimming.vx, swimming.vz) / 4.9);
   }
 
+  // 바닷속에서 볼 때의 자세: 섬을 등에 진 채 물 밑에 떠서 천천히 발을 젓고, 다가온 차를 바라본다. 사건이 아니라 섬은 움직이지 않는다.
+  let attending = false, gaze = 0, plastron = null;
+  function attend(visitor, time = 0, dt = 0, steady = false) {
+    if (started !== null) return;
+    if (!visitor) {
+      if (attending) body.visible = shell.visible = false;
+      if (plastron) plastron.visible = false;
+      attending = false;
+      return;
+    }
+    attending = body.visible = shell.visible = true;
+    if (plastron) plastron.visible = true;
+    const motion = steady ? 0 : time;
+    head.position.set(1.4, -4.6 + .12 * Math.sin(motion * .5), 35.8);
+    const toward = Math.atan2(visitor.x - 1.4, visitor.z - 30), near = 1 - smooth(Math.hypot(visitor.x - 1.4, visitor.z - 36), 22, 42);
+    gaze = THREE.MathUtils.damp(gaze, near * THREE.MathUtils.clamp(toward, -.42, .42), 1.2, dt);
+    head.rotation.set(.20 + .03 * Math.sin(motion * .4), gaze + .05 * Math.sin(motion * .31), .02 * Math.sin(motion * .37));
+    const blinkPhase = motion % 7.4, blink = 1 - .91 * (smooth(blinkPhase, 5.85, 6.03) - smooth(blinkPhase, 6.08, 6.29));
+    for (const eye of eyes) eye.scale.y = blink;
+    for (const { pivot, side, front } of flippers) {
+      const stroke = Math.sin(motion * .55 + (front ? 0 : 1.4));
+      pivot.position.y = -4.7;
+      pivot.rotation.set((front ? .05 : .04) * Math.cos(motion * .55 + (front ? 0 : 1.4)), side * .03 * stroke, side * (front ? .05 : .06) * stroke);
+    }
+  }
+
   return {
+    attend,
+    wearBelly(parts) {
+      plastron = new THREE.Group();
+      plastron.name = 'island-turtle-belly'; plastron.visible = false;
+      wearFigure(plastron, parts);
+      body.add(plastron);
+    },
+    // 물속 빛을 입힐 겉면 재질
+    skins() {
+      const found = new Set();
+      for (const part of [shell, body]) part.traverse(mesh => { if (mesh.isMesh && mesh.material.isMeshStandardMaterial) found.add(mesh.material); });
+      return found;
+    },
+    get shell() { return shell; },
     get active() { return started !== null; },
     get operating() { return swimming !== null || returning !== null; },
     get framing() { return emergence; },

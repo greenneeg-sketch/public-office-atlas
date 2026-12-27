@@ -409,5 +409,10 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
 
     rain(reduce ? 0 : time, rainOpacity * (reduce ? .42 : 1), reduce ? 0 : blown * 1.6, gust * .0171);
     snow(reduce ? 0 : time, snowOpacity * (reduce ? .48 : 1), reduce ? 0 : blown);
-  }, { moon: moonDisc, moonStage, sky: { get reading() { return reading; }, get strikes() { return strikes; }, get night() { return night; }, get rain() { return rainOpacity; }, get snow() { return snowOpacity; } } });
+  }, {
+    // 물속에서는 해·달·별과 비가 보이지 않는다.
+    hideSky() {
+      for (const { material } of [moonHalo, moonDisc, sunHalo, sunDisc]) material.opacity = 0;
+      starsA.opacity = starsB.opacity = 0;
+    }, moon: moonDisc, moonStage, sky: { get reading() { return reading; }, get strikes() { return strikes; }, get night() { return night; }, get rain() { return rainOpacity; }, get snow() { return snowOpacity; } } });
 }
