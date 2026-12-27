@@ -17,6 +17,11 @@ export function liftGate(gate, guest, cabin, riding, dt) {
   const open = !riding && guest && Math.abs(guest.v - cabin) < .1 && Math.abs(guest.u - lift.u) < 1 && guest.w > lift.w - 2.6;
   return Math.min(1, Math.max(0, gate + (open ? dt : -dt) / .5));
 }
+// 승강기 안에서 고를 수 있는 위층과 아래층
+export function liftWays(v) {
+  const at = levels.findIndex(level => Math.abs(level.v - v) < .6);
+  return at < 0 ? null : { up: levels[at + 1] ?? null, down: levels[at - 1] ?? null };
+}
 export const plaza = { u: -2.7, w: 18.4, yaw: Math.PI }, parking = { u: 2.6, w: 18.6, yaw: Math.PI };
 // 1층 뉴스 스튜디오: 부메랑형 테이블의 중심과 방 [u0, u1, w0, w1], 휘어진 LED 벽
 export const studio = { u: 5.8, w: 1.6, room: [.95, 10.6, -3.9, 6.2], high: 2.9 };
@@ -37,28 +42,52 @@ export const terraceAt = a => rimAt(a) + 3.1 + .35 * Math.sin(4 * a + 1);
 const around = (u, w) => [Math.atan2(w - middle, u), Math.hypot(u, w - middle)];
 
 // 벽: [u0, u1, v0, v1, w0, w1]
-const seven = 6 * F;
+export const seven = 6 * F;
+// 구름다리 건너편의 편집실 여섯 칸(scripts/blender/sky_suite.py): 복도 양옆에 셋씩, 칸의 가운데와 문의 자리
+const hallway = { u0: .8, u1: 11.28, w0: 1.675, w1: 3.125 }, half = { u: 1.65, w: 1.575 };
+export const suites = [2.8, 6.2, 9.6].flatMap(u => [
+  { u, w: .1, turn: 0, door: { u: u - .95, w: 1.725 } }, { u, w: 4.7, turn: Math.PI, door: { u: u + .95, w: 3.075 } }
+]);
+const suiteWalls = suites.flatMap(({ u, w, turn, door }) => {
+  const s = turn ? -1 : 1, span = (a, b) => [Math.min(w + s * a, w + s * b), Math.max(w + s * a, w + s * b)], wide = (a, b) => [Math.min(u + s * a, u + s * b), Math.max(u + s * a, u + s * b)];
+  const low = seven - .1, high = 7 * F - .08;
+  return [
+    [...wide(-1.75, -1.65), low, high, ...span(-1.6, 1.6)], [...wide(1.65, 1.75), low, high, ...span(-1.6, 1.6)], [...wide(-1.7, 1.7), low, high, ...span(-1.7, -1.55)],
+    [...wide(-1.7, -1.25), low, high, ...span(1.575, 1.675)], [...wide(-.65, 1.7), low, high, ...span(1.575, 1.675)], [...wide(-1.25, -.65), seven + 1.14, high, ...span(1.575, 1.675)],
+    [...wide(-1.24, 1.24), low, seven + .75, ...span(-1.4, -.66)], [...wide(.92, 1.6), low, seven + .92, ...span(1.08, 1.6)]        // 책상, 장비장
+  ];
+});
+// 편집실 문은 다가가면 안쪽으로 열린다. doors는 문마다 열린 정도
+export function swingDoors(doors, guest, dt) {
+  suites.forEach(({ door }, i) => {
+    const near = guest && Math.abs(guest.v - seven) < 1 && Math.hypot(guest.u - door.u, guest.w - door.w) < 1.05;
+    doors[i] = Math.min(1, Math.max(0, doors[i] + (near ? dt : -dt) / .45));
+  });
+}
 const walls = [
   // 사무동: 남쪽 유리, 1층 안쪽 벽, 승강기 앞을 비운 동쪽 코어, 1층과 7층 사이·7층과 옥상 사이는 통째로 막는다
   [-14.6, -14.3, 0, 33.9, -9.9, 9], [-14.4, -6.25, 0, 3.12, -10, .02], [-14.4, -11, 0, 33.9, 6.5, 9.1], [-9.7, -6.2, 0, 33.9, 6.5, 9.1],
   [-6.5, -6.2, 0, 3.1, 5.4, 6.6], [-13.95, -13.1, 0, 1, .95, 5.25], [-14.4, -6.25, 3.05, seven - .1, -10, 6.5], [-14.4, -6.25, 7 * F - .08, 33.9, -10, 6.5],
   // 7층 사무 공간: 안쪽 벽, 아트리움 쪽 유리(구름다리 문은 비운다), 책상과 회의 탁자
   [-14.4, -6.25, seven - .1, 7 * F, -10, -1], [-6.45, -6.2, seven - .1, 7 * F, -1, 1.95], [-6.45, -6.2, seven - .1, 7 * F, 2.85, 6.6],
-  [-13.7, -12.3, seven - .1, seven + .6, -.7, 5.7], [-9.3, -7.7, seven - .1, seven + .6, 4.1, 5.6],
+  [-14, -11.95, seven - .1, seven + .6, -.8, 5.7], [-9.3, -7.7, seven - .1, seven + .6, 3.95, 5.75], [-13.9, -6.7, seven - .1, seven + .6, -1, -.68],
   // 승강기 통로의 유리
   [-11.08, -10.97, 0, 36, 9, 11.45], [-9.73, -9.62, 0, 36, 9, 11.45], [-11, -9.7, 0, 36, 11.24, 11.45],
   // 아트리움 앞뒤 유리와 문 위
   [-6.3, -4.76, 0, 16, 6.44, 6.56], [-.64, .9, 0, 16, 6.44, 6.56], [-4.76, -.64, 2.0, 16, 6.44, 6.56], [-6.3, .9, 0, 16, -1.66, -1.54],
   // 스튜디오동, 대나무 화단과 긴 의자, 안내대, 게이트
-  [.78, .95, 0, 12.4, -13.4, 5.2], [.78, .95, 0, 12.4, 6.1, 12.6], [.78, .95, 1.5, 12.4, 5.2, 6.1], [.95, 10.6, 2.9, 12.4, -3.9, 6.2],
-  [.95, 10.6, 0, 12.4, -13.4, -3.9], [.95, 10.6, 0, 12.4, 6.2, 12.6], [10.6, 13.1, 0, 12.4, -13.4, 12.6], [-.06, .9, 0, .9, -1.4, 4.9], [-.74, -.06, 0, .5, -1.2, .4], [-.74, -.06, 0, .5, .7, 4.5],
+  [.78, .95, 0, 12.4, -13.4, 1.93], [.78, .95, 0, 12.4, 2.87, 5.2], [.78, .95, 0, seven - .1, 1.93, 2.87], [.78, .95, seven + 1.3, 12.4, 1.93, 2.87], [.78, .95, 0, 12.4, 6.1, 12.6], [.78, .95, 1.5, 12.4, 5.2, 6.1],
+  [.95, 10.6, 2.9, seven - .1, -3.9, 6.2], [.95, 10.6, 7 * F - .08, 12.4, -3.9, 6.2],
+  [.95, 10.6, 0, 12.4, -13.4, -3.9], [.95, 10.6, 0, 12.4, 6.2, 12.6], [10.6, 13.1, 0, seven - .1, -13.4, 12.6], [10.6, 13.1, 7 * F - .08, 12.4, -13.4, 12.6], [11.28, 13.1, seven - .1, 7 * F, -13.4, 12.6],
+  [.95, 1.12, seven - .1, 7 * F, 1.6, 1.86], [.95, 1.12, seven - .1, 7 * F, 2.94, 3.2], ...suiteWalls,
+   [-.06, .9, 0, .9, -1.4, 4.9], [-.74, -.06, 0, .5, -1.2, .4], [-.74, -.06, 0, .5, .7, 4.5],
   [-4.2, -1.2, 0, .6, .2, .95], ...[-12.4, -11.08, -9.62, -8.3].map(u => [u - .06, u + .06, 0, .5, 5.5, 6.3]),
   // 구름다리 난간
   [-6.3, .9, seven - .1, seven + .6, 1.93, 1.99], [-6.3, .9, seven - .1, seven + .6, 2.81, 2.87],
   // 옥상: 난간, 기계실, 철탑, 계단 난간
   [-14.5, -14.2, 34, 34.5, -9.9, 9], [-6.5, -6.2, 34, 34.5, -9.9, 9], [-14.4, -11, 34, 34.5, 8.8, 9.1], [-9.7, -6.3, 34, 34.5, 8.8, 9.1],
   [-14.4, -11.21, 34, 34.5, -10, -9.7], [-9.49, -6.3, 34, 34.5, -10, -9.7],
-  [-12, -8.7, 34, 35.5, -1.45, 2.05], [-11.05, -9.65, 34, 47.5, 3.95, 5.35], [-11.27, -11.17, 34, 35.9, -7.45, -5.2], [-9.53, -9.43, 34, 35.9, -7.45, -5.2],
+  [-12, -8.7, 34, 35.5, -1.45, 2.05], [-13.85, -12.65, 34, 34.9, -9.15, -5.9], [-11.05, -9.65, 34, 47.5, 3.95, 5.35], [-11.27, -11.17, 34, 35.9, -7.45, -5.2], [-9.53, -9.43, 34, 35.9, -7.45, -5.2],
   // 붉은 고리를 세로로 잘게 나눈 위아래 토막
   ...Array.from({ length: 17 }, (_, i) => {
     const { u, w, v, r, band, deep } = redRing, wide = 2 * r / 17, u0 = u - r + i * wide;
@@ -74,6 +103,7 @@ const posts = [
   ...[-5, -3.47, -1.93, -.4].map(u => [u, 7.25, .09, 0, 4]), ...[2.2, 4.3].map(w => [-6.36, w, .18, 0, 3.1]),
   [4.1, 3, .24, 0, .9], [5.8, 3.5, .24, 0, .9], [7.5, 3, .24, 0, .9], [3, 2.1, .4, 0, .7], [8.6, 2.1, .4, 0, .7],       // 스튜디오 카메라와 모니터
   ...cafeTables.map(([u, w]) => [u, w, .4, 0, .6]),
+  ...[[-6.75, 0, .35], [-14, 0, 5.75], [-6.75, seven, 6.1], [-14, seven, 6.1], [-7, seven, -.45]].map(([u, v, w]) => [u, w, .2, v, v + .9]),      // 화분
   ...[-5.6, .2].flatMap(u => [9.4, 12, 14.6, 17.2].map(w => [u, w, .18, 0, 1.7])),
   [3.5, -18.4, 2.4, -3, 20], ...pines.map(([u, w]) => [u, w, .24, 0, 3]),
   ...[-4.6, -2, .8, 3.4].flatMap(w => [-14.05, -6.65].map(u => [u, w, .1, 34, 36.7]))
@@ -88,7 +118,8 @@ export const fallAngle = Math.atan2(pond.w - middle, pond.u);
 const inside = ([u0, u1, , , w0, w1], u, w, more = 0) => u > u0 - more && u < u1 + more && w > w0 - more && w < w1 + more;
 const inShaft = (u, w) => u > -11 && u < -9.7 && w < 11.25;                            // 승강기 앞 통로와 승강기
 const onRoof = (u, w) => u > -14.4 && u < -6.3 && w > -9.9 && w < 9 || inShaft(u, w) && w > 8.8;
-const onSeven = (u, w) => u > -14.3 && u < -6.2 && w > -1 && w < 6.5 || inShaft(u, w) && w > 6.4 || u > -6.5 && u < .9 && w > 1.95 && w < 2.85;
+const onSeven = (u, w) => u > -14.3 && u < -6.2 && w > -1 && w < 6.5 || inShaft(u, w) && w > 6.4 || u > -6.5 && u < 1.2 && w > 1.95 && w < 2.85
+  || u > hallway.u0 && u < hallway.u1 && w > hallway.w0 && w < hallway.w1 || suites.some(suite => Math.abs(u - suite.u) < half.u && Math.abs(w - suite.w) < half.w + .1);
 
 // 스튜디오의 휘어진 것들: LED 벽과 그 뒤, 앵커 테이블
 const inStudio = (u, v, w) => v < studio.high && u > studio.room[0] && u < studio.room[1] && w > studio.room[2] && w < studio.room[3];
@@ -134,7 +165,7 @@ export function floorAt(u, v, w) {
   return r < rimAt(a) ? 0 : -Infinity;
 }
 // 사람이 설 수 없는 곳. cabin은 승강기가 멈춘 높이다.
-export function shut(u, v, w, cabin = 0, gate = 1) {
+export function shut(u, v, w, cabin = 0, gate = 1, doors = null) {
   const floor = floorAt(u, v, w);
   if (floor < v - .7 || floor > v + .7) return true;
   if (v < 3) {
@@ -143,6 +174,7 @@ export function shut(u, v, w, cabin = 0, gate = 1) {
   }
   if (Math.abs(u - lift.u) < .58 && Math.abs(w - lift.w) < .5 && Math.abs(cabin - v) > .3) return true;   // 승강기가 없는 통로
   if (gate < .75 && Math.abs(w - liftDoor) < .06 && Math.abs(u - lift.u) < .65) return true;
+  if (doors && Math.abs(v - seven) < 1 && suites.some(({ door }, i) => doors[i] < .55 && Math.abs(w - door.w) < .06 && Math.abs(u - door.u) < .32)) return true;
   if (onSet(u, v, w) || onDrum(u, v, w)) return true;
   const low = v + .3, high = v + .82;
   return walls.some(wall => wall[2] < high && wall[3] > low && inside(wall, u, w))
@@ -202,7 +234,7 @@ export function addSky(ground, world, body) {
   ground.blocked = (x, z) => {
     if (!nearSky(x, z)) return blocked(x, z);
     const [u, w] = toPlan(x, z);
-    return shut(u, body.y - skyAt.y, w, body.cabin, body.gate);
+    return shut(u, body.y - skyAt.y, w, body.cabin, body.gate, body.doors);
   };
   world.surface = (x, z, y) => {
     const sea = surface(x, z, y);

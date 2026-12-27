@@ -15,7 +15,7 @@ from figure import Batch, ball, begin, block, curve, export, hard, lathe, slab, 
 
 CAB = (-10.35, 0, 10.72)
 begin({'hall': (0, 0, 0), 'cab': CAB, 'door': (0, 0, 0), 'revolve': (-2.7, 0, 6.5), 'panel': (0, 0, 0)},
-      {'floor': (.16, .05, 0), 'paint': (.55, 0, 0), 'metal': (.32, .5, 0), 'wood': (.6, 0, 0), 'glass': (.1, 0, 1), 'leaf': (.8, 0, 0), 'clear': (.05, 0, 1), 'glow': (.5, 0, 1)})
+      {'floor': (.16, .05, 0), 'carpet': (.95, 0, 0), 'paint': (.55, 0, 0), 'metal': (.32, .5, 0), 'wood': (.6, 0, 0), 'glass': (.1, 0, 1), 'leaf': (.8, 0, 0), 'clear': (.05, 0, 1), 'glow': (.5, 0, 1)})
 rng = np.random.default_rng(5)
 F = 1.545
 WHITE, SILVER, STEEL, DARK, WOOD = '#eef0ed', '#cfd5d4', '#a9b4b7', '#3a4347', '#a9825a'
@@ -27,31 +27,82 @@ def wall(b, color, x0, x1, y0, y1, z0, z1, **kw):
 
 # ---- 윤이 나는 바닥
 b = Batch()
-def tiles(tones, x0, x1, z0, z1, step, y=0):
+def tiles(tones, x0, x1, z0, z1, step, y=0, rim=None, bed=None):
     nx, nz = round((x1 - x0) / step), round((z1 - z0) / step)
+    gap = .004 if y < 1 else .0015
     for i in range(nx):
         for j in range(nz):
             x, z, sx, sz = x0 + (x1 - x0) * i / nx, z0 + (z1 - z0) * j / nz, (x1 - x0) / nx, (z1 - z0) / nz
-            wall(b, tones[rng.integers(len(tones))], x + .006, x + sx - .006, y - .02, y + .022, z + .006, z + sz - .006, skip=(2,))
-tiles(['#dfe1dc', '#e7e8e3', '#d8dad5'], -6.3, .9, -1.6, 6.5, .8)
-tiles(['#cbc4b8', '#d3ccc0', '#c3bcaf'], -14.3, -6.3, .05, 6.5, .9)
-tiles(['#cbc4b8', '#d3ccc0'], -11, -9.7, 6.5, 10.1, .65)
+            edge = rim and (i in (0, nx - 1) or j in (0, nz - 1))
+            wall(b, rim if edge else tones[rng.integers(len(tones))], x + gap, x + sx - gap, y, y + .022, z + gap, z + sz - gap, skip=(0, 1, 2, 4, 5))
+    under = bed or (.017 if y < 1 else .002)                                                  # 높은 층은 좌표가 성기게 저장되어 넉넉히 띄운다
+    wall(b, '#5d605e', x0, x1, y - .02, y + under, z0, z1, skip=(0, 1, 2, 4, 5))
+tiles(['#d3d4ce', '#dadbd5', '#cccdc7'], -6.3, .9, -1.6, 6.5, .8, rim='#6f7577')
+tiles(['#d3d4ce', '#cccdc7'], -11, -9.7, 6.5, 10.12, .65, .025, bed=.0145)      # 저장 단위(약 .008)로 맞춰져도 광장 돌, 밑판, 타일이 서로 다른 높이에 남는다
+tiles(['#b9ae9d', '#c1b6a5', '#b1a695'], -14.3, -6.3, .05, 6.5, .9)
 Y = 6 * F
-tiles(['#8f9a9c', '#98a3a5', '#889395'], -14.3, -6.3, -1, 6.5, .6, Y)                    # 7층: 전도성 타일을 깐 이중바닥
 tiles(['#cbc4b8', '#d3ccc0'], -11, -9.7, 6.5, 10.1, .65, Y)
-b.emit('hall', 'floor')
+b.emit('hall', 'floor', grid=.42)
+b = Batch()
+tiles(['#5f7076', '#67787e', '#586970', '#6d7c80'], -14.3, -6.3, -1, 6.5, .6, Y)          # 7층: 이중바닥 위의 카펫 타일
+wall(b, '#3f4547', -4.85, -.55, .024, .032, 4.75, 5.45, skip=(2,)); wall(b, '#4a4038', -13.0, -12.75, .024, .03, 1.2, 5.0, skip=(2,))   # 흙털이 매트
+b.emit('hall', 'carpet', grid=.42)
+
+
+# ---- 되풀이해 쓰는 가구
+def leaf_blade(batch, tone, root, tip, wide, sag=.1):
+    a, d = np.array(root, float), np.array(tip, float)
+    side = np.cross(d - a, (0, 1, 0)); side /= np.linalg.norm(side) + 1e-6
+    mid = (a + d) / 2 + (0, sag, 0)
+    batch.add([a, mid - side * wide, mid + side * wide, d], [(0, 1, 3), (0, 3, 2)], tone, up=True)
+
+
+def plant(x, y, z, tall, green=('#3f6d35', '#558a43', '#6b9c4e')):
+    lathe('hall', 'paint', '#ece8de', [(.0, 0), (.13, 0), (.17, .02), (.19, .30), (.17, .30), (.16, .26), (0, .26)], (x, y, z), n=20)
+    lathe('hall', 'paint', '#4a3526', [(.165, .27), (0, .275)], (x, y, z), n=16)
+    for i in range(34):
+        a, k = i * 2.4, rng.uniform(.35, 1)
+        reach = .10 + .34 * k * tall
+        leaf_blade(leaves, green[i % 3], (x + .02 * math.cos(a), y + .27, z + .02 * math.sin(a)), (x + reach * math.cos(a), y + .3 + tall * (1.15 - k * .75), z + reach * math.sin(a)), rng.uniform(.035, .06), .16 * tall)
+
+
+def shell(x, y, z, a, color, wide=.15, joint='hall'):
+    """등받이까지 한 장으로 휜 의자 앉음판. a는 등이 향한 쪽."""
+    side = [(.17, .008), (.13, -.004), (.05, -.012), (-.04, -.010), (-.105, .012), (-.145, .07), (-.165, .15), (-.18, .24), (-.19, .30)]
+    v = []
+    for i, (d, h) in enumerate(side):
+        for q in np.linspace(-1, 1, 7):
+            w_, curl = wide * (1 - .10 * (i in (0, 8))) * q, .028 * q * q
+            back = -(d - (curl if i > 4 else 0)); up = h + (curl if i <= 4 else 0)
+            v.append((x + back * math.cos(a) - w_ * math.sin(a), y + up, z + back * math.sin(a) + w_ * math.cos(a)))
+    f = [(i * 7 + j, i * 7 + j + 1, i * 7 + j + 8, i * 7 + j + 7) for i in range(8) for j in range(6)]
+    hard(joint, 'paint', color, v, f, sharp=80)
+
+
+def cup(x, y, z, tone='#f6f4ee', r_=.032):
+    lathe('hall', 'paint', tone, [(r_ * .7, 0), (r_, .055), (r_ * .88, .055), (r_ * .6, .012), (0, .012)], (x, y, z), n=12)
+    lathe('hall', 'paint', '#4a2c18', [(r_ * .84, .046), (0, .046)], (x, y, z), n=12)
+
 
 # ---- 아트리움 양옆: 사무동은 유리 커튼월(겉모형), 스튜디오동은 층마다 흰 띠와 유리
 b, m, c, w, g, pane = Batch(), Batch(), Batch(), Batch(), Batch(), Batch()
 for y0, y1, z0, z1 in ((0, 1.5, -1.6, 5.2), (0, 1.5, 6.1, 6.5), (1.5, F + .5, -1.6, 6.5)): wall(b, '#dadeda', .8, .9, y0, y1, z0, z1)   # 스튜디오 문을 비운다
 for k in range(1, 8):
-    wall(b, WHITE, .74, .9, k * F + .02, k * F + .5, -1.6, 6.5)
-    wall(pane, '#5f9c98', .80, .84, k * F + .5, (k + 1) * F + .02, -1.6, 6.5)
-    for i in range(9): wall(m, SILVER, .77, .80, k * F + .5, (k + 1) * F + .02, -1.6 + i * 1.0125 - .015, -1.6 + i * 1.0125 + .015)
+    for z0, z1 in (((-1.6, 1.93), (2.87, 6.5)) if k == 6 else ((-1.6, 6.5),)):            # 7층은 구름다리에서 편집실로 드는 문을 비운다
+        wall(b, WHITE, .74, .9, k * F + .02, k * F + .5, z0, z1)
+        wall(pane, '#5f9c98', .80, .84, k * F + .5, (k + 1) * F + .02, z0, z1)
+    if k == 6: wall(pane, '#5f9c98', .80, .84, k * F + 1.34, (k + 1) * F + .02, 1.93, 2.87)
+    for i in range(9):
+        if k == 6 and i == 4: continue
+        wall(m, SILVER, .77, .80, k * F + .5, (k + 1) * F + .02, -1.6 + i * 1.0125 - .015, -1.6 + i * 1.0125 + .015)
 for z in (.1, 2.2, 4.3, 6.35):
-    lathe('hall', 'paint', '#e6e9e6', [(.17, 0), (.17, 3.05)], (-6.36, 0, z), n=16)
+    lathe('hall', 'paint', '#e6e9e6', [(.17, k * .305) for k in range(11)], (-6.36, 0, z), n=20)
+    lathe('hall', 'metal', STEEL, [(.17, .02), (.195, .02), (.195, .10), (.172, .115)], (-6.36, 0, z), n=20)
+    lathe('hall', 'metal', STEEL, [(.172, 2.86), (.185, 2.87), (.185, 2.90), (.172, 2.91)], (-6.36, 0, z), n=20)
+for y in (.40, .77, 1.14): wall(m, STEEL, .792, .801, y, y + .012, -1.6, 5.2)
+for i in range(6): wall(m, STEEL, .792, .801, .34, 1.5, -.4 + i * 1.12 - .005, -.4 + i * 1.12 + .005)
 wall(b, WHITE, -6.5, -6.18, 2.95, 3.3, -1.6, 6.5)
-wall(b, '#cfc7b8', -6.42, -6.22, 0, 3.0, -1.6, .02)
+wall(b, '#cfc7b8', -6.42, -6.22, 0, 3.0, -1.6, .02); wall(m, STEEL, -6.222, -6.205, .02, .11, -1.6, .02)
 
 # ---- 7층 유리 구름다리: 사다리꼴 상자보와 양 날개, 두 줄의 매단 봉
 prism = lambda batch, tone, shape, x0, x1: batch.add([(x, y, z) for x in (x0, x1) for z, y in shape],
@@ -65,38 +116,100 @@ wall(c, '#b6dcd6', -6.3, .8, Y - .04, Y, mid - .44, mid + .44)
 for z in (mid - .44, mid + .44):
     wall(b, WHITE, -6.3, .8, Y - .10, Y + .01, z - .025, z + .025)
     wall(c, '#a9d2cc', -6.3, .8, Y, Y + .5, z - .01, z + .01)
-    wall(m, STEEL, -6.3, .8, Y + .5, Y + .54, z - .025, z + .025)
+    tube('hall', 'metal', STEEL, [(-6.3, Y + .52, z), (.8, Y + .52, z)], .026, 10)
+    wall(g, '#dff1ff', -6.3, .8, Y + .002, Y + .010, z - math.copysign(.034, z - mid) - .006, z - math.copysign(.034, z - mid) + .006)
+    for i in range(18): wall(m, SILVER, -6.12 + i * .4 - .025, -6.12 + i * .4 + .025, Y + .01, Y + .09, z - .022, z + .022)
     for i in (1, 3, 5, 7):
         x = -6.1 + i * .85
         tube('hall', 'metal', SILVER, [(x, Y, z), (x, 15.8 - (x + 6.3) / 4.5 - .9, z)], .014, 5)
-wall(m, STEEL, .74, .8, Y, Y + 1.3, mid - .42, mid + .42); wall(c, '#8fc0ba', .72, .74, Y + .05, Y + 1.25, mid - .38, mid + .38)
+for z in (mid - .47, mid + .47): wall(m, DARK, .72, .92, Y, Y + 1.33, z - .02, z + .02)       # 편집실로 드는 문틀
+wall(m, DARK, .72, .92, Y + 1.30, Y + 1.34, mid - .49, mid + .49); wall(b, '#20262a', .70, .78, Y + 1.36, Y + 1.56, mid - .42, mid + .42)
 
 # ---- 7층 사무 공간: 기둥이 없다
 wall(b, '#eceeea', -14.3, -6.3, Y + 1.46, Y + 1.5, -1, 6.5, skip=(3,))
-wall(b, '#d9d4c8', -14.3, -6.3, Y, Y + 1.46, -1.1, -1.0)
-for i in range(6): wall(g, '#fff8e8', -13.4 + i * 1.2, -13.28 + i * 1.2, Y + 1.445, Y + 1.46, -.6, 6.1)
+for i in range(1, 14): wall(m, '#c3c9c7', -14.3 + i * .6 - .006, -14.3 + i * .6 + .006, Y + 1.452, Y + 1.462, -1, 6.5)
+for i in range(1, 13): wall(m, '#c3c9c7', -14.3, -6.3, Y + 1.452, Y + 1.462, -1 + i * .6 - .006, -1 + i * .6 + .006)
+wall(b, '#d9d4c8', -14.3, -6.3, Y, Y + 1.46, -1.1, -1.0); wall(m, STEEL, -14.3, -6.3, Y + .02, Y + .09, -1.0, -.985)
+for i in range(6): wall(g, '#fff8e8', -13.4 + i * 1.2, -13.28 + i * 1.2, Y + 1.44, Y + 1.455, -.6, 6.1)
+for i in range(5):                                                                   # 천장 공조구
+    lathe('hall', 'metal', '#dfe3e0', [(.13, 1.452), (.13, 1.44), (.10, 1.436), (.10, 1.445), (.06, 1.436), (.06, 1.445), (0, 1.440)], (-12.8 + i * 1.2, Y, 2.0), n=20)
+def screen(x, z, way):
+    """모니터: 얇은 테두리와 받침, 글이 뜬 화면. way는 화면이 보는 쪽(±x)."""
+    block('hall', 'metal', '#23292b', (.018, .215, .37), (x, Y + .455, z), bevel=.006)
+    wall(g, ['#8fc4e8', '#dfe9ef', '#9fd3c4'][rng.integers(3)], x + way * .0095 - .001, x + way * .0095 + .001, Y + .362, Y + .55, z - .17, z + .17)
+    for q in range(5):
+        y0, n_ = Y + .53 - q * .034, rng.uniform(.08, .26)
+        wall(g, '#2d4a5e', x + way * .0112 - .0006, x + way * .0112 + .0006, y0 - .012, y0, z - .155, z - .155 + n_)
+    wall(m, STEEL, x - way * .03 - .012, x - way * .03 + .012, Y + .30, Y + .47, z - .018, z + .018)
+    block('hall', 'metal', STEEL, (.12, .008, .16), (x - way * .02, Y + .304, z), bevel=.003)
+def task_chair(x, z, a, color):
+    y = Y
+    for k in range(5):
+        t = a + k * math.tau / 5
+        tube('hall', 'metal', '#2f3638', [(x, y + .065, z), (x + .13 * math.cos(t), y + .035, z + .13 * math.sin(t))], .012, 6)
+        ball('hall', 'metal', '#1e2324', (x + .135 * math.cos(t), y + .018, z + .135 * math.sin(t)), .018, 5, 8)
+    tube('hall', 'metal', STEEL, [(x, y + .06, z), (x, y + .20, z)], .016, 8)
+    block('hall', 'carpet', color, (.27, .05, .27), (x, y + .225, z), bevel=.022, rot=(0, -a, 0))
+    bx, bz = x + .14 * math.cos(a), z + .14 * math.sin(a)
+    tube('hall', 'metal', '#2f3638', [(x + .06 * math.cos(a), y + .2, z + .06 * math.sin(a)), (bx + .03 * math.cos(a), y + .22, bz + .03 * math.sin(a)), (bx + .02 * math.cos(a), y + .4, bz + .02 * math.sin(a))], .012, 6)
+    block('hall', 'carpet', color, (.035, .28, .25), (bx, y + .43, bz), bevel=.016, rot=(0, -a, 0))
+mb = Batch()                                                                         # 모서리를 깎아 낼 가구
 for i in range(2):
+    way = 1 - 2 * i                                                                  # 두 줄이 마주 본다
     for j in range(5):
         x, z = -13.35 + i * .72, -.2 + j * 1.25
-        wall(w, '#c9a679', x - .34, x + .34, Y + .27, Y + .30, z - .5, z + .5)
-        for q in (-.46, .46): wall(m, STEEL, x - .3, x + .3, Y, Y + .27, z + q - .012, z + q + .012)
-        for q in (-.23, .23):
-            wall(m, DARK, x + (.12 - .24 * i) - .01, x + (.12 - .24 * i) + .01, Y + .33, Y + .53, z + q - .18, z + q + .18)
-            wall(g, '#8fd0ff', x + (.105 - .21 * i) - .004, x + (.105 - .21 * i) + .004, Y + .345, Y + .515, z + q - .165, z + q + .165)
-            wall(b, '#e9ebe8', x - (.14 - .28 * i) - .05, x - (.14 - .28 * i) + .05, Y + .30, Y + .31, z + q - .13, z + q + .13)
-    wall(b, '#b9c4c2', -13.0, -12.98, Y + .2, Y + .5, -.7, 5.3)
-block('hall', 'wood', WOOD, (1.4, .05, 1.0), (-8.5, Y + .36, 4.85), bevel=.03)
-for x in (-9.0, -8.0): wall(m, STEEL, x - .04, x + .04, Y, Y + .34, 4.6, 5.1)
-for x, z in ((-9.0, 4.2), (-8.0, 4.2), (-9.0, 5.5), (-8.0, 5.5)):
-    block('hall', 'paint', '#2f6ea8', (.28, .05, .28), (x, Y + .24, z), bevel=.02)
-    block('hall', 'paint', '#2f6ea8', (.28, .28, .04), (x, Y + .42, z + math.copysign(.14, z - 4.85)), bevel=.015)
-    wall(m, STEEL, x - .02, x + .02, Y, Y + .22, z - .02, z + .02)
-
+        block('hall', 'wood', '#c9a679', (.68, .028, 1.14), (x, Y + .286, z), bevel=.008)
+        for q in (-.52, .52): wall(m, STEEL, x - .3, x + .3, Y, Y + .27, z + q - .012, z + q + .012)
+        wall(mb, '#e4e6e2', x - .26, x + .08, Y + .02, Y + .25, z + .30, z + .49)      # 서랍
+        for k in range(3): wall(m, STEEL, x - way * .27 - .006 if way > 0 else x + .082, x - way * .27 + .006 if way > 0 else x + .092, Y + .20 - k * .075, Y + .21 - k * .075, z + .35, z + .44)
+        for q in (-.25, .25):
+            screen(x + .16 * way, z + q, -way)
+            wall(mb, ['#2f3638', '#e9ebe8'][rng.integers(2)], x - .10 * way - .055, x - .10 * way + .055, Y + .301, Y + .311, z + q - .14, z + q + .14)
+            ball('hall', 'paint', '#2f3638', (x - .10 * way, Y + .308, z + q + .19), .022, 5, 8)
+            task_chair(x - .52 * way, z + q * 1.05, math.pi if way > 0 else 0, ['#2b5d8c', '#3b4a50', '#c0562f'][(i + j + (q > 0)) % 3])
+        cup(x - .02 * way, Y + .30, z + .03, ['#f6f4ee', '#2f6ea8', '#d9603f'][j % 3])
+        for k in range(rng.integers(1, 4)): wall(mb, ['#ffffff', '#f3efe2', '#e2b23c', '#2f6ea8'][k], x + .20 * way - .07, x + .20 * way + .07, Y + .301 + k * .008, Y + .308 + k * .008, z - .055 + k * .01, z + .045 + k * .01)
+wall(mb, '#7f9296', -13.0, -12.98, Y + .18, Y + .52, -.75, 5.35); wall(m, STEEL, -13.005, -12.975, Y + .52, Y + .53, -.75, 5.35)
+block('hall', 'wood', WOOD, (1.5, .035, 1.0), (-8.5, Y + .355, 4.85), bevel=.012)
+for x in (-9.0, -8.0): wall(m, STEEL, x - .03, x + .03, Y, Y + .34, 4.6, 5.1); wall(m, STEEL, x - .12, x + .12, Y + .02, Y + .035, 4.5, 5.2)
+lathe('hall', 'metal', DARK, [(.09, .373), (.10, .385), (.05, .40), (0, .40)], (-8.5, Y, 4.85), n=16)
+for x, z in ((-9.0, 4.15), (-8.0, 4.15), (-9.0, 5.55), (-8.0, 5.55)): task_chair(x, z, math.copysign(math.pi / 2, z - 4.85), '#2f6ea8')
+for q in (-.32, .30): wall(mb, '#ffffff', -8.62 + q, -8.42 + q, Y + .373, Y + .377, 4.55, 4.68)
+# 뒷벽의 낮은 책장과 서류철, 화이트보드, 벽시계
+for k in range(9):
+    x = -13.9 + k * .8
+    wall(mb, '#e9e6dd', x, x + .78, Y + .02, Y + .05, -.98, -.70); wall(mb, '#e9e6dd', x, x + .78, Y + .56, Y + .59, -.98, -.70); wall(mb, '#e9e6dd', x, x + .78, Y + .29, Y + .31, -.98, -.70)
+    for q in (0, .76): wall(mb, '#e9e6dd', x + q, x + q + .02, Y + .02, Y + .58, -.98, -.70)
+    wall(b, '#8d887c', x, x + .78, Y + .02, Y + .58, -.985, -.96)
+    for shelf in (.05, .31):
+        at = x + .03
+        while at < x + .70:
+            w_, h_ = rng.uniform(.018, .045), rng.uniform(.15, .215)
+            if rng.random() < .86: wall(b, ['#2f6ea8', '#d9603f', '#e2b23c', '#f1efe8', '#5a7f6b', '#3a4347', '#8a5a78'][rng.integers(7)], at, at + w_ - .003, Y + shelf, Y + shelf + h_, -.94, -.94 + rng.uniform(.15, .19))
+            at += w_
+wall(mb, '#cfd5d4', -11.2, -9.2, Y + .72, Y + 1.32, -1.0, -.98); wall(b, '#fbfcfa', -11.17, -9.23, Y + .75, Y + 1.29, -.98, -.976)
+for k in range(14):
+    x0, y0 = -11.05 + (k % 5) * .37, Y + 1.2 - (k // 5) * .15
+    wall(b, ['#2b5d8c', '#c0562f', '#3a4347'][k % 3], x0, x0 + rng.uniform(.12, .3), y0, y0 + .012, -.976, -.974)
+lathe('hall', 'paint', '#f6f6f2', [(0, .02), (.13, .02), (.145, .03), (.15, 0)], (-12.6, Y + 1.1, -1.0), axis='z', n=28)
+for a, q in ((.9, .10), (2.4, .07)): wall(m, DARK, -12.604, -12.596, Y + 1.1, Y + 1.1 + q, -.975, -.972); wall(m, DARK, -12.6, -12.6 + q * .7, Y + 1.096, Y + 1.104, -.975, -.972)
 # ---- 승강기 앞 통로: 1층과 7층은 열려 있고 나머지 층은 벽이 보인다
 for y, h in ((0, 3.0), (Y, 1.46)):
     for x0, x1 in ((-11.06, -11.0), (-9.7, -9.64)): wall(b, '#d5cdbf', x0, x1, y, y + h, 6.4, 9.0)
-    for x0, x1 in ((-14.3, -11.0), (-9.7, -6.3)): wall(b, '#d5cdbf', x0, x1, y, y + h, 6.45, 6.52)
+    for x0, x1 in ((-14.3, -11.03), (-9.67, -6.3)): wall(b, '#d5cdbf', x0, x1, y, y + h, 6.45, 6.52)
     wall(g, '#fff2d2', -10.45, -10.25, y + h - .08, y + h - .06, 6.8, 8.9 if y == 0 else 9.8)
+    for x, way in ((-11.0, 1), (-9.7, -1)):                                          # 걸레받이, 돌판 줄눈, 액자
+        face = lambda a, c: (min(x + way * a, x + way * c), max(x + way * a, x + way * c))
+        wall(m, STEEL, *face(0, .012), y + .02, y + .10, 6.52, 9.0)
+        for z in (7.14, 7.76, 8.38): wall(m, '#8f897b', *face(0, .008), y + .1, y + min(h, 1.46), z - .004, z + .004)
+        for k, z in enumerate((7.45, 8.07)):
+            wall(mb, '#2f3638', *face(.0, .022), y + .62, y + 1.08, z - .22, z + .22); wall(b, '#f4f1e8', *face(.02, .030), y + .635, y + 1.065, z - .205, z + .205)
+            tone = [['#0f63ad', '#ef8a2b'], ['#d9603f', '#2f6ea8'], ['#5a9a7a', '#e2b23c'], ['#7a5a8a', '#4aa0c0']][k + (0 if way > 0 else 2)]
+            for q, (r_, c_) in enumerate(((.13, tone[0]), (.075, tone[1]), (.035, '#f4f1e8'))):
+                lathe('hall', 'paint', c_, [(0, way * (.040 + q * .010)), (r_, way * (.040 + q * .010)), (r_, way * .028)], (x, y + .86 - q * .012, z + q * .018), axis='x', n=28)
+    wall(m, DARK, -9.715, -9.70, y + .52, y + .74, 8.72, 8.82)                          # 부름 단추
+    for q in (.58, .67): wall(g, '#ffd27a', -9.718, -9.714, y + q - .016, y + q + .016, 8.75, 8.79)
+    wall(m, DARK, -10.55, -10.15, y + 1.40, y + 1.455, 10.03, 10.06); wall(g, '#ff9b4a', -10.40, -10.30, y + 1.412, y + 1.444, 10.026, 10.03)
 for k in range(1, 22):
     if k == 6: continue
     wall(b, '#dfe3e0', -11, -9.7, k * F, k * F + .07, 9.0, 10.12)
@@ -105,21 +218,37 @@ for k in range(1, 22):
 wall(b, '#dfe3e0', -11, -9.7, Y - .1, Y - .02, 9.0, 10.12); wall(b, '#dfe3e0', -11, -9.7, 33.9, 34.0, 9.0, 10.12)
 
 # ---- 안내대와 출입 게이트
-outer = [(-2.7 + 1.5 * math.cos(t), .2 + .75 * math.sin(t)) for t in np.linspace(.12, math.pi - .12, 13)]
-inner = [(-2.7 + 1.2 * math.cos(t), .2 + .45 * math.sin(t)) for t in np.linspace(.12, math.pi - .12, 13)][::-1]
-slab('hall', 'paint', WHITE, outer + inner, 0, .52, 'y', bevel=.01)
-slab('hall', 'wood', WOOD, [(x * 1.02 + .054, z * 1.02) for x, z in outer] + inner, .52, .57, 'y', bevel=.008)
-for t in np.linspace(.3, math.pi - .3, 9): wall(g, '#bfe4ff', -2.7 + 1.52 * math.cos(t) - .02, -2.7 + 1.52 * math.cos(t) + .02, .1, .13, .2 + .77 * math.sin(t) - .02, .2 + .77 * math.sin(t) + .02)
+arc = lambda rx, rz, n=25, t0=.12: [(-2.7 + rx * math.cos(t), .2 + rz * math.sin(t)) for t in np.linspace(t0, math.pi - t0, n)]
+outer, inner = arc(1.5, .75), arc(1.2, .45)[::-1]
+slab('hall', 'metal', DARK, arc(1.46, .71) + inner, 0, .07, 'y', bevel=.004)
+slab('hall', 'floor', '#e9e8e2', outer + inner, .08, .50, 'y', bevel=.012)
+slab('hall', 'wood', WOOD, arc(1.57, .82) + arc(1.16, .41)[::-1], .53, .57, 'y', bevel=.010)
+rib = Batch()
+for t in np.linspace(.16, math.pi - .16, 74): rib.box('#b08a60', (.022, .30, .03), (-2.7 + 1.505 * math.cos(t), .285, .2 + .755 * math.sin(t)), math.atan2(math.cos(t) / 1.5, math.sin(t) / .75))
+rib.emit('hall', 'wood')
+for t0, t1 in zip(np.linspace(.13, math.pi - .13, 41), np.linspace(.13, math.pi - .13, 41)[1:]):
+    p = lambda t, rx, y: (-2.7 + rx * math.cos(t), y, .2 + (rx - .75) * math.sin(t))
+    g.add([p(t0, 1.505, .505), p(t1, 1.505, .505), p(t1, 1.505, .525), p(t0, 1.505, .525)], [(0, 1, 2, 3)], '#fff0cf', core=(-2.7, .5, .2))
+    g.add([p(t0, 1.465, .072), p(t1, 1.465, .072), p(t1, 1.50, .078), p(t0, 1.50, .078)], [(0, 1, 2, 3)], '#fff0cf')
 for x in (-3.2, -2.2):
-    block('hall', 'metal', DARK, (.30, .20, .02), (x, .70, .42), bevel=.005, rot=(.12, 0, 0))
-    wall(g, '#7fc4ff', x - .13, x + .13, .62, .78, .405, .408)
+    block('hall', 'metal', '#23292b', (.34, .20, .018), (x, .71, .42), bevel=.006, rot=(.12, 0, 0))
+    wall(m, STEEL, x - .02, x + .02, .57, .68, .425, .445); block('hall', 'metal', STEEL, (.16, .008, .10), (x, .574, .43), bevel=.003)
+    wall(g, '#9fd0f2', x - .155, x + .155, .625, .795, .402, .406)
+    wall(mb, '#2f3638', x - .12, x + .12, .572, .582, .26, .33)
+block('hall', 'paint', '#2f3638', (.13, .03, .13), (-2.7, .585, .72), bevel=.01); block('hall', 'paint', '#2f3638', (.04, .03, .15), (-2.735, .61, .72), bevel=.012)   # 전화기
+lathe('hall', 'clear', '#bfe0dc', [(.035, 0), (.05, .06), (.03, .13), (.038, .15)], (-1.85, .57, .68), n=16)      # 꽃병
+for k in range(9):
+    a, q = k * 2.4, .03 + .008 * k
+    tip = (-1.85 + q * math.cos(a), .80 + .018 * (k % 4), .68 + q * math.sin(a))
+    tube('hall', 'leaf', '#5f8a3c', [(-1.85, .60, .68), tip], .004, 4); ball('hall', 'leaf', ['#f3efe2', '#e88aa0', '#e9c94c'][k % 3], tip, .024, 5, 8)
 for x in (-12.4, -11.08, -9.62, -8.3):
     slab('hall', 'metal', SILVER, [(x - .06, 5.5), (x + .06, 5.5), (x + .06, 6.3), (x - .06, 6.3)], 0, .48, 'y', bevel=.02)
-    wall(g, '#57d98b', x - .03, x + .03, .482, .487, 5.6, 5.7)
+    wall(g, '#57d98b', x - .03, x + .03, .482, .487, 5.6, 5.7); wall(m, DARK, x - .045, x + .045, .481, .485, 5.78, 5.98)
+    for q in (-.061, .061): wall(g, '#bfe9ff', x + q - .001, x + q + .001, .36, .375, 5.58, 6.22)
     if x in (-12.4, -9.62): wall(c, '#a9d2cc', x + .06, x + 1.26, .1, .46, 5.89, 5.91)
 
 # ---- 대나무 화단과 은빛 긴 의자
-wall(b, '#c6c1b4', -.05, .8, 0, .34, -1.5, 4.9); wall(b, '#6b5a43', .02, .74, .30, .345, -1.43, 4.83)
+wall(b, '#c6c1b4', -.05, .8, 0, .33, -1.5, 4.9); wall(mb, '#d9d5ca', -.075, .06, .33, .36, -1.52, 4.92); wall(b, '#6b5a43', .02, .74, .30, .345, -1.43, 4.83)
 stalk = ['#7da04a', '#93b257', '#6a8f42']
 leaves = Batch()
 for i in range(38):
@@ -132,43 +261,90 @@ for i in range(38):
         d = rng.normal(size=3) * (1, .5, 1); d /= np.linalg.norm(d); s = np.cross(d, (0, 1, 0)); s /= np.linalg.norm(s) + 1e-6
         q = rng.uniform(.12, .2)
         leaves.add([p - d * q, p - s * .022, p + d * q - (0, .05, 0), p + s * .022], [(0, 1, 2, 3)], ['#5f8a3c', '#7fa84d', '#4c7534'][k % 3], up=True)
+for z in (-.9, .5, 1.9, 3.3, 4.5): lathe('hall', 'glow', '#fff0c8', [(.035, .352), (0, .358)], (.12, 0, z), n=12)
 for i in range(48):
     p = np.array((rng.uniform(0, .56), rng.uniform(.36, .55), rng.uniform(-1.35, 4.75)))
     d = rng.normal(size=3) * (1, .3, 1); d /= np.linalg.norm(d); s = np.cross(d, (0, 1, 0)); s /= np.linalg.norm(s) + 1e-6
     leaves.add([p - d * .16, p - s * .06, p + d * .16, p + s * .06], [(0, 1, 2, 3)], ['#3f6d35', '#558a43'][i % 2], up=True)
 leaves.emit('hall', 'leaf')
 for z in (-.4, 1.5, 3.7):
-    for k in range(7): wall(m, SILVER, -.72 + k * .075, -.67 + k * .075, .24, .27, z - .8, z + .8)
-    for k in range(5): wall(m, SILVER, -.20 + k * .018, -.185 + k * .018, .30 + k * .055, .335 + k * .055, z - .8, z + .8)
-    for q in (-.6, .6): wall(m, STEEL, -.68, -.2, 0, .24, z + q - .02, z + q + .02)
+    for k in range(7): wall(mb, SILVER, -.72 + k * .075, -.665 + k * .075, .24, .268, z - .8, z + .8)
+    for k in range(5): wall(mb, SILVER, -.20 + k * .018, -.182 + k * .018, .30 + k * .055, .342 + k * .055, z - .8, z + .8)
+    for q in (-.6, .6):
+        tube('hall', 'metal', STEEL, [(-.70, .0, z + q), (-.66, .235, z + q)], .016, 8); tube('hall', 'metal', STEEL, [(-.22, .0, z + q), (-.22, .235, z + q), (-.12, .57, z + q)], .016, 8)
+        wall(m, STEEL, -.71, -.2, .222, .24, z + q - .016, z + q + .016)
 
 # ---- 사무동 로비: 2층 높이. 카페와 안내판
 wall(b, '#e2e0d8', -14.3, -6.3, 3.02, 3.08, 0, 6.5)
 wall(b, '#cfc7b8', -14.3, -6.4, 0, 3.05, -.12, 0)
 for i in range(26): wall(w, ['#a9825a', '#b58e64', '#9c764f'][i % 3], -14.2 + i * .29, -14.2 + i * .29 + .22, .06, 3.02, .0, .05)
-for i in range(5): wall(g, '#fff2d2', -13.6, -7.0, 3.0, 3.02, .8 + i * 1.3, .9 + i * 1.3)
-wall(w, WOOD, -13.9, -13.2, 0, .55, 1.0, 5.2); wall(b, '#f1efe8', -13.95, -13.1, .55, .60, .95, 5.25)
-wall(b, '#4a4f50', -14.28, -14.2, 1.2, 2.3, 1.2, 5.0)
-for i in range(3): wall(g, '#ffe3b0', -14.2, -14.19, 1.35, 2.15, 1.35 + i * 1.22, 2.4 + i * 1.22)
-block('hall', 'metal', SILVER, (.34, .32, .5), (-13.6, .77, 1.7), bevel=.03)
+for i in range(5): wall(g, '#fff2d2', -13.6, -7.0, 3.0, 3.015, .8 + i * 1.3, .9 + i * 1.3); wall(m, '#b9bfbd', -13.64, -6.96, 3.005, 3.02, .78 + i * 1.3, .92 + i * 1.3)
+for i in range(1, 9): wall(m, '#bdbbb3', -14.3 + i * .9 - .005, -14.3 + i * .9 + .005, 3.014, 3.022, 0, 6.5)
 for i in range(5):
-    lathe('hall', 'paint', '#f6f4ee', [(.035, 0), (.05, .09), (.044, .09), (.03, .01)], (-13.4, .61, 2.6 + i * .16), n=10)
+    for j in range(4):
+        at = (-13.4 + i * 1.6, 0, 1.5 + j * 1.3)
+        lathe('hall', 'metal', '#e6e8e5', [(.075, 3.02), (.075, 3.008), (.055, 3.006), (.050, 3.016)], at, n=16); lathe('hall', 'glow', '#fff0cf', [(.05, 3.012), (0, 3.012)], at, n=12)
+wall(m, STEEL, -14.3, -6.5, .02, .07, .05, .062)
+wall(b, '#4a3a2c', -13.86, -13.24, 0, .08, 1.04, 5.16); wall(w, '#8d6a48', -13.9, -13.22, .08, .55, 1.0, 5.2)
+for i in range(62): wall(w, ['#a9825a', '#b58e64', '#9c764f'][i % 3], -13.215, -13.185, .10, .535, 1.02 + i * .0675, 1.066 + i * .0675)
+wall(g, '#ffe3b0', -13.235, -13.20, .537, .546, 1.0, 5.2)
+slab('hall', 'floor', '#efeee8', [(-13.97, .93), (-13.08, .93), (-13.08, 5.27), (-13.97, 5.27)], .55, .60, 'y', bevel=.012)
+wall(b, '#4a4f50', -14.28, -14.2, 1.2, 2.3, 1.2, 5.0); wall(m, STEEL, -14.21, -14.17, 1.17, 1.2, 1.2, 5.0); wall(m, STEEL, -14.21, -14.17, 2.3, 2.33, 1.2, 5.0)
+for i in range(3): wall(g, '#ffe3b0', -14.2, -14.19, 1.35, 2.15, 1.35 + i * 1.22, 2.4 + i * 1.22)
+# 커피 기계: 두 갈래 추출구와 데우는 선반
+mx, mz = -13.62, 1.75
+block('hall', 'metal', '#d5d9d8', (.32, .10, .62), (mx, .66, mz), bevel=.018); block('hall', 'metal', '#c6cccb', (.18, .20, .62), (mx - .07, .80, mz), bevel=.02)
+block('hall', 'metal', '#d5d9d8', (.34, .10, .64), (mx + .01, .94, mz), bevel=.022); wall(m, '#2f3638', mx + .18, mx + .183, .91, .97, mz - .28, mz + .28)
+for q in (-.15, .15):
+    lathe('hall', 'metal', '#8f999a', [(.0, .845), (.035, .845), (.038, .89), (.03, .90)], (mx + .10, 0, mz + q), n=14)
+    tube('hall', 'metal', '#2a1d14', [(mx + .13, .855, mz + q), (mx + .25, .845, mz + q)], .012, 7); cup(mx + .10, .71, mz + q)
+    ball('hall', 'glow', '#7fd0ff', (mx + .185, .94, mz + q), .008, 4, 6)
+for q in (-.28, .28): tube('hall', 'metal', '#e3e7e6', [(mx + .14, .90, mz + q), (mx + .19, .86, mz + q), (mx + .17, .74, mz + q)], .007, 6)
+for i in range(5):
+    for j in range(2): lathe('hall', 'paint', '#f6f4ee', [(.026, .99), (.033, 1.04), (.028, 1.04), (0, 1.0)], (mx - .06 + j * .1, 0, mz - .22 + i * .11), n=10)
+for q in (2.22, 2.42):                                                              # 원두 분쇄기
+    block('hall', 'metal', DARK, (.13, .24, .12), (-13.66, .72, q), bevel=.012); lathe('hall', 'clear', '#c9dcd8', [(.03, .84), (.07, .92), (.07, 1.02), (0, 1.03)], (-13.66, 0, q), n=14)
+    lathe('hall', 'paint', '#4a2c18', [(.028, .845), (.062, .92), (0, .93)], (-13.66, 0, q), n=12)
+x0, x1, z0, z1 = -13.86, -13.2, 2.75, 3.95                                            # 빵 진열장
+wall(m, SILVER, x0, x1, .60, .64, z0, z1); wall(m, SILVER, x0, x1, .98, 1.0, z0, z1); wall(g, '#ffe9bf', x1 - .05, x1 - .02, .972, .98, z0 + .03, z1 - .03)
+wall(c, '#b6dcd6', x0 + .05, x1 - .02, .80, .81, z0 + .02, z1 - .02); wall(c, '#a9d2cc', x1 - .008, x1, .64, .98, z0, z1)
+for z in (z0, z1): wall(c, '#a9d2cc', x0, x1, .64, .98, z - .004, z + .004)
+for i in range(9):
+    z = z0 + .11 + i * .123
+    lathe('hall', 'paint', '#fbfaf6', [(.0, 0), (.05, .004), (.055, .012), (0, .010)], (-13.36, .641, z), n=14); lathe('hall', 'paint', '#fbfaf6', [(.0, 0), (.05, .004), (.055, .012), (0, .010)], (-13.36, .811, z), n=14)
+    if i % 3 == 0: tube('hall', 'paint', '#c98a3c', [(-13.40, .665, z - .03), (-13.35, .675, z), (-13.40, .665, z + .03)], lambda u: .008 + .016 * math.sin(math.pi * u), 7)
+    elif i % 3 == 1: ball('hall', 'paint', '#d9a55a', (-13.36, .668, z), .03, 6, 10)
+    else: lathe('hall', 'paint', '#7a4526', [(.034, .012), (.036, .045), (0, .05)], (-13.36, .641, z), n=12)
+    lathe('hall', 'paint', ['#f3d9c2', '#e88aa0', '#6b4a2c'][i % 3], [(.032, .010), (.030, .05), (0, .056)], (-13.36, .811, z), n=12); ball('hall', 'paint', '#c0392e', (-13.36, .872, z), .009, 4, 6)
+for i, tone in enumerate(('#c98f3d', '#7a4526', '#e2d9c0', '#a83a3a', '#5a7f4b')):        # 시럽 병
+    lathe('hall', 'paint', tone, [(.0, 0), (.028, .0), (.028, .11), (.012, .15), (.012, .19), (0, .19)], (-13.72, .60, 4.12 + i * .075), n=12); lathe('hall', 'metal', '#20272a', [(.014, .19), (.014, .215), (0, .22)], (-13.72, .60, 4.12 + i * .075), n=8)
+block('hall', 'metal', '#23292b', (.02, .20, .28), (-13.35, .74, 4.72), bevel=.008, rot=(0, 0, .3)); wall(m, STEEL, -13.42, -13.30, .60, .612, 4.66, 4.78)   # 계산대
 for z in (2, 3.1, 4.2):
-    tube('hall', 'metal', DARK, [(-13.55, 3.05, z), (-13.55, 2.2, z)], .008, 4)
-    lathe('hall', 'metal', '#c98f3d', [(.02, .16), (.16, 0), (.15, 0), (.01, .14)], (-13.55, 2.05, z), n=14)
-    ball('hall', 'glow', '#fff0c8', (-13.55, 2.07, z), .05, 6, 8)
-for x, z in ((-11.4, 2.0), (-11.6, 4.4), (-7.9, 4.8), (-9.4, 2.9)):
-    lathe('hall', 'paint', '#f4f2ea', [(0, .46), (.34, .46), (.34, .49), (0, .49)], (x, 0, z), n=20)
-    lathe('hall', 'metal', STEEL, [(.18, 0), (.18, .02), (.025, .04), (.025, .46)], (x, 0, z), n=12)
+    tube('hall', 'metal', DARK, [(-13.55, 3.02, z), (-13.55, 2.2, z)], .006, 5)
+    lathe('hall', 'metal', DARK, [(.05, 3.0), (.05, 3.02)], (-13.55, 0, z), n=12)
+    lathe('hall', 'metal', '#c98f3d', [(.018, .19), (.03, .165), (.08, .12), (.15, .03), (.165, 0), (.158, 0), (.14, .03), (.07, .11), (.01, .14)], (-13.55, 2.05, z), n=24)
+    ball('hall', 'glow', '#fff0c8', (-13.55, 2.09, z), .045, 7, 10)
+for n_, (x, z) in enumerate(((-11.4, 2.0), (-11.6, 4.4), (-7.9, 4.8), (-9.4, 2.9))):
+    lathe('hall', 'wood', '#b58e64', [(0, .462), (.335, .462), (.345, .47), (.345, .482), (.335, .49), (.22, .49), (.11, .49), (.0, .49)], (x, 0, z), n=36)
+    lathe('hall', 'metal', '#3f4a4d', [(.19, .022), (.19, .032), (.05, .05), (.022, .07), (.022, .44), (.09, .462)], (x, 0, z), n=20)
+    cup(x + .13, .49, z + .06); cup(x - .12, .49, z - .10)
+    lathe('hall', 'paint', '#fbfaf6', [(0, .0), (.05, .004), (.058, .010), (0, .008)], (x + .13, .486, z + .06), n=16)
+    lathe('hall', 'clear', '#bfe0dc', [(.02, 0), (.026, .05), (.012, .075)], (x - .02, .49, z + .15), n=10); leaf_blade(leaves2 := Batch(), '#558a43', (x - .02, .50, z + .15), (x + .02, .65, z + .17), .018, .02); leaves2.emit('hall', 'leaf')
     for a in (.4, 2.5, 4.6):
-        q = (x + .52 * math.cos(a), z + .52 * math.sin(a))
-        block('hall', 'paint', ['#d9603f', '#2f6ea8', '#e2b23c'][int(a) % 3], (.24, .04, .24), (q[0], .28, q[1]), bevel=.015, rot=(0, -a, 0))
-        block('hall', 'paint', ['#d9603f', '#2f6ea8', '#e2b23c'][int(a) % 3], (.03, .24, .24), (q[0] + .12 * math.cos(a), .42, q[1] + .12 * math.sin(a)), bevel=.012, rot=(0, -a, 0))
-        for s in (-.08, .08): wall(m, STEEL, q[0] + s - .01, q[0] + s + .01, 0, .27, q[1] + s - .01, q[1] + s + .01)
+        q = (x + .54 * math.cos(a), z + .54 * math.sin(a))
+        tone = ['#d9603f', '#2f6ea8', '#e2b23c'][int(a) % 3]
+        shell(q[0], .275, q[1], a, tone)
+        for k in range(4):
+            t = a + math.pi / 4 + k * math.pi / 2
+            tube('hall', 'wood', '#a9825a', [(q[0] + .07 * math.cos(t), .262, q[1] + .07 * math.sin(t)), (q[0] + .15 * math.cos(t), .022, q[1] + .15 * math.sin(t))], lambda u: .013 - .004 * u, 7)
+        tube('hall', 'metal', '#3f4a4d', [(q[0] + .07 * math.cos(a + math.pi / 4 + k * math.pi / 2), .255, q[1] + .07 * math.sin(a + math.pi / 4 + k * math.pi / 2)) for k in range(5)], .008, 5)
+leaves = Batch()
+for x, y, z, tall in ((-6.75, 0, .35, 1.0), (-14.0, 0, 5.75, .9), (-6.75, Y, 6.1, .9), (-14.0, Y, 6.1, 1.0), (-7.0, Y, -.45, .8)): plant(x, y, z, tall)
+leaves.emit('hall', 'leaf')
 # 전광판 틀(그림은 src/sky-island.js가 띄운다)과 스튜디오 문
 wall(b, '#20272a', .68, .8, 2.55, 5.45, -.3, 5.1)
 
-b.emit('hall', 'paint'); m.emit('hall', 'metal'); c.emit('hall', 'clear'); w.emit('hall', 'wood'); g.emit('hall', 'glow'); pane.emit('hall', 'glass')
+b.emit('hall', 'paint', grid=.42); m.emit('hall', 'metal'); mb.emit('hall', 'paint', bevel=.004); c.emit('hall', 'clear'); w.emit('hall', 'wood', grid=.5); g.emit('hall', 'glow'); pane.emit('hall', 'glass')
 
 # ---- 움직이는 유리 승강기, 미닫이문 한 짝(x=0 가운데), 회전문 날개
 b, m, c, g = Batch(), Batch(), Batch(), Batch()
@@ -207,4 +383,5 @@ lathe('hall', 'metal', '#bfc6c4', [(.93, .022), (.99, .022), (.99, .05), (.93, .
 for s in (-1, 1):                                                                     # 회전문을 감싼 둥근 유리
     v = [(x + .96 * math.cos(t) * s, y, z + .96 * math.sin(t)) for y in (.04, 2.0) for t in np.linspace(-.75, .75, 9)]
     hard('hall', 'clear', '#a9d2cc', v, [(i, i + 1, 10 + i, 9 + i) for i in range(8)], sharp=80)
-export('sky-lobby.glb', reach=.9, dark=.5, samples=24, compress=True)
+from sky_light import bake_rooms
+export('sky-lobby.glb', reach=.35, dark=.7, samples=24, compress=True, light=bake_rooms)

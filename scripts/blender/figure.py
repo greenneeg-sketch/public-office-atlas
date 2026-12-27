@@ -259,7 +259,8 @@ class Batch:
              for a in (-1, 1) for b in (-1, 1) for c in (-1, 1) for x, z in ((a * size[0] / 2, c * size[2] / 2),)]
         self.add(v, [f for i, f in enumerate(CUBE) if i not in skip], color, core=at)
 
-    def emit(self, joint, look):
+    def emit(self, joint, look, grid=0, bevel=0):
+        """grid는 넓은 면을 나눠 빛을 촘촘히 굽는 간격, bevel은 모서리를 깎는 폭."""
         mesh = bpy.data.meshes.new(joint)
         mesh.from_pydata(to_blender(np.asarray(self.v, 'f')).tolist(), [], self.f)
         mesh.polygons.foreach_set('use_smooth', [False] * len(self.f))
@@ -268,13 +269,31 @@ class Batch:
         obj = bpy.data.objects.new(joint, mesh)
         obj['joint'], obj['look'] = joint, look
         bpy.context.scene.collection.objects.link(obj)
+        if bevel:
+            bpy.context.view_layer.objects.active = obj
+            mod = obj.modifiers.new('bevel', 'BEVEL')
+            mod.width, mod.segments, mod.limit_method, mod.angle_limit, mod.harden_normals = bevel, 1, 'ANGLE', math.radians(40), False
+            bpy.ops.object.modifier_apply(modifier='bevel')
+        if grid:
+            b = bmesh.new(); b.from_mesh(mesh)
+            big = [f for f in b.faces if max(e.calc_length() for e in f.edges) > grid * 1.3]
+            for axis in range(3):
+                across = [q.co[axis] for f in big if f.is_valid for q in f.verts]
+                if not across: continue
+                normal = Vector([float(i == axis) for i in range(3)])
+                for at in np.arange(min(across) + grid, max(across) - grid * .3, grid):
+                    near = [f for f in b.faces if max(e.calc_length() for e in f.edges) > grid * 1.3 and min(q.co[axis] for q in f.verts) < at - .001 and max(q.co[axis] for q in f.verts) > at + .001]
+                    if near: bmesh.ops.bisect_plane(b, geom=[*{q for f in near for q in f.verts}, *{e for f in near for e in f.edges}, *near], plane_co=normal * float(at), plane_no=normal)
+            b.to_mesh(mesh); b.free()
         objects.append(obj)
         return obj
 
 
-def export(filename, reach=.5, dark=.45, samples=32, apart=False, compress=False):
+def export(filename, reach=.5, dark=.45, samples=32, apart=False, compress=False, light=None, apiece=None):
     """구석 그늘을 색에 굽고, 관절·재질별로 합쳐 내보낸다.
-    apart는 서로 다른 관절이 한자리에 겹쳐 있을 때 남의 그늘을 받지 않게 한다."""
+    apart는 서로 다른 관절이 한자리에 겹쳐 있을 때 남의 그늘을 받지 않게 한다.
+    light(조각들)는 물체 이름마다 모서리별 빛의 세기(0~1)를 돌려주고, 그 값은 색의 네 번째 자리에 담긴다.
+    apiece(파일 이름→관절들)에 적은 관절은 가까이 갔을 때만 받도록 다른 파일로 뗀다."""
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
@@ -293,6 +312,7 @@ def export(filename, reach=.5, dark=.45, samples=32, apart=False, compress=False
         if len(members) > 1:
             bpy.ops.object.join()
         joined.append((joint, look, point, bpy.context.view_layer.objects.active))
+    shine = light(joined) if light else {}
     for joint, look, point, obj in joined:
         mesh = obj.data
         base = mesh.color_attributes['Color']
@@ -310,6 +330,8 @@ def export(filename, reach=.5, dark=.45, samples=32, apart=False, compress=False
             a = np.empty(count, 'f'); layer.data.foreach_get('color', a)
             c[:, :3] *= dark + (1 - dark) * np.round(a.reshape(-1, 4)[:, :1] * 24) / 24
             mesh.color_attributes.remove(mesh.color_attributes['ao'])
+        if obj.name in shine:
+            c[:, 3] = shine[obj.name]
         mesh.color_attributes.remove(mesh.color_attributes['Color'])
         layer = mesh.color_attributes.new('Color', 'BYTE_COLOR', 'POINT' if point else 'CORNER')
         layer.data.foreach_set('color', np.clip(c, 0, 1).ravel())
@@ -334,8 +356,13 @@ def export(filename, reach=.5, dark=.45, samples=32, apart=False, compress=False
         obj.parent = pivots[joint]
     for joint, e in pivots.items():
         e.name = joint
-    out = os.path.join(ROOT, 'assets/models', filename)
-    bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE',
-                              export_animations=False, export_meshopt_compression_enable=compress)
-    print(filename, {'tris': sum(len(f.vertices) - 2 for *_, o in joined for f in o.data.polygons),
-                     'meshes': len(joined), 'bytes': os.path.getsize(out)})
+    apart_joints = {joint: name for name, joints in (apiece or {}).items() for joint in joints}
+    for name in (filename, *(apiece or {})):
+        mine = [(joint, o) for joint, *_, o in joined if apart_joints.get(joint, filename) == name]
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in [o for _, o in mine] + [e for joint, e in pivots.items() if apart_joints.get(joint, filename) == name]:
+            o.select_set(True)
+        out = os.path.join(ROOT, 'assets/models', name)
+        bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE', use_selection=bool(apiece),
+                                  export_animations=False, export_meshopt_compression_enable=compress)
+        print(name, {'tris': sum(len(f.vertices) - 2 for _, o in mine for f in o.data.polygons), 'meshes': len(mine), 'bytes': os.path.getsize(out)})

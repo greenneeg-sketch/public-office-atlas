@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js';
-import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=lift';
+import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=fine';
 import { createVan, driveVan } from './van-motion.js?v=sky';
 import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=heli';
 
@@ -98,9 +98,9 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     get member() { return member; },
     get busy() { return Boolean(passage || inside); },
     get riding() { return sky.elevator.riding; },
-    // 승강기 안에 서 있으면 다음에 갈 층, 아니면 null
-    get floor() { return member && !driving && !passage && !inside ? sky.elevator.next(walker) : null; },
-    ride: () => sky.elevator.go(walker),
+    // 승강기 안에 서 있으면 갈 수 있는 층 { up, down }, 아니면 null
+    get floors() { return member && !driving && !passage && !inside ? sky.elevator.ways(walker) : null; },
+    ride: way => sky.elevator.go(walker, way),
     // 드나드는 동안과 안에 있는 동안 카메라가 바라볼 현관
     get doorway() { return passage?.door ?? inside; },
     get body() { return driving ? flying ? copter.state : car : walker; },

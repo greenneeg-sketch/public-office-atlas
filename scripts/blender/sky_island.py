@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figure import Batch, _object, ball, begin, curve, export, hard, lathe, mix, rgb, smooth, soften, tube
 from texture import noise
 
-begin({n: (0, 0, 0) for n in ('land', 'tower', 'studio', 'atrium', 'garden', 'tree', 'islet0', 'islet1', 'islet2', 'dish')},
-      {'stone': (.92, 0, 0), 'paint': (.55, 0, 0), 'metal': (.36, .45, 0), 'leaf': (.85, 0, 0), 'glass': (.1, 0, 1), 'clear': (.05, 0, 1), 'glow': (.5, 0, 1)})
+begin({n: (0, 0, 0) for n in ('land', 'tower', 'studio', 'atrium', 'garden', 'tree', 'islet0', 'islet1', 'islet2', 'dish', 'fine')},
+      {'stone': (.92, 0, 0), 'panel': (.5, .1, 0), 'concrete': (.9, 0, 0), 'paint': (.55, 0, 0), 'metal': (.36, .45, 0), 'leaf': (.85, 0, 0), 'glass': (.1, 0, 1), 'clear': (.05, 0, 1), 'glow': (.5, 0, 1)})
 rng = np.random.default_rng(22)
 F, H, SH = 1.545, 34.0, 12.3                                   # 층 높이, 사무동 높이, 스튜디오동 높이
 WHITE, SILVER, STEEL, DARK, TEAL = '#e9edeb', '#c9d0d0', '#a9b4b7', '#3a4347', '#5f9c98'
@@ -25,6 +25,9 @@ STONE, GRASS = '#b9ae98', '#6f9a4c'
 
 def wall(b, color, x0, x1, y0, y1, z0, z1, **kw):
     b.box(color, (x1 - x0, y1 - y0, z1 - z0), ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), **kw)
+
+
+fp, fd = Batch(), Batch()                                      # 가까이에서만 보이는 잔손질(sky-fine.glb): 판과 쇠붙이
 
 
 # ---- 섬: 윗면, 아치 옹벽, 아래 테라스, 거꾸로 선 바위산
@@ -135,8 +138,39 @@ for i in range(-9, 6):
         x, z = -2.7 + i * .98 + 1.5, 6.9 + j * .98
         if math.hypot(x - CX, z - CZ) > 23.4 or (abs(x + 2.7) > 2.6 and z > 12.6): continue
         b.box(['#c3c3bc', '#b8b9b3', '#cdccc4'][rng.integers(3)], (.955, .05, .955), (x, .005, z), skip=(2,))
+for i in range(26):                                                                  # 물도랑 덮개와 점자블록
+    wall(fp, '#5a6163', -5.55 + i * .222, -5.36 + i * .222, .02, .034, 8.78, 8.92, skip=(2,))
+for i in range(2):
+    x = [-4.275, -1.125][i]
+    for j in range(4):
+        wall(fp, '#d9b23a', x - .5 + j * .25 + .004, x - .25 + j * .25 - .004, .02, .038, 7.55, 7.8, skip=(2,))
+        for q in range(9): fp.box('#e3c04e', (.03, .012, .03), (x - .5 + j * .25 + .05 + (q % 3) * .075, .043, 7.6 + (q // 3) * .075), skip=(2,))
 wall(b, '#a5a59d', -7.4, 2.0, -.06, .014, 6.4, 24.4, skip=(2,)); wall(b, '#b2b1a9', -15.2, 13.8, -.06, .012, -13.8, 13.0, skip=(2,))                    # 건물 둘레 판석
 b.emit('garden', 'stone')
+
+
+def fan(x, y, z, r_=.3):
+    """위로 바람을 내는 실외기 팬: 테두리, 날개, 철망."""
+    lathe('fine', 'metal', '#9aa4a6', [(r_, 0), (r_ + .03, 0), (r_ + .03, .10), (r_, .10), (r_, 0)], (x, y, z), n=24)
+    lathe('fine', 'metal', '#2a3032', [(r_, .01), (0, .01)], (x, y, z), n=24)
+    blades = Batch()
+    for q in range(5): blades.box('#5d686b', (r_ * .9, .012, .11), (x + r_ * .48 * math.cos(q * math.tau / 5), y + .045, z + r_ * .48 * math.sin(q * math.tau / 5)), -q * math.tau / 5)
+    blades.emit('fine', 'metal')
+    for k in (.35, .65, .95): lathe('fine', 'metal', '#c3cbca', [(r_ * k - .005, .095), (r_ * k + .005, .095), (r_ * k, .105), (r_ * k - .005, .095)], (x, y, z), n=24)
+    for q in range(3): tube('fine', 'metal', '#c3cbca', [(x - r_ * math.cos(q * 1.047), y + .1, z - r_ * math.sin(q * 1.047)), (x + r_ * math.cos(q * 1.047), y + .1, z + r_ * math.sin(q * 1.047))], .005, 4)
+
+
+def cooler(b, x0, x1, y, h, z0, z1, fans):
+    """공조기: 받침, 옆 루버, 점검문, 위쪽 팬."""
+    wall(fd, DARK, x0 + .05, x1 - .05, y, y + .08, z0 + .05, z1 - .05)
+    wall(b, '#cfd4d1', x0, x1, y + .08, y + h, z0, z1)
+    for k in range(int((h - .3) / .065)):
+        for x, way in ((x0, -1), (x1, 1)): wall(fd, '#7d888a', min(x, x + way * .015), max(x, x + way * .015), y + .18 + k * .065, y + .21 + k * .065, z0 + .1, z1 - .1)
+    for z, way in ((z0, -1), (z1, 1)):
+        wall(fp, '#dfe3e0', x0 + .08, (x0 + x1) / 2 - .02, y + .14, y + h - .08, min(z, z + way * .012), max(z, z + way * .012)); wall(fp, '#dfe3e0', (x0 + x1) / 2 + .02, x1 - .08, y + .14, y + h - .08, min(z, z + way * .012), max(z, z + way * .012))
+        wall(fd, DARK, (x0 + x1) / 2 - .10, (x0 + x1) / 2 - .06, y + h * .5, y + h * .5 + .12, min(z, z + way * .03), max(z, z + way * .03))
+    for x, z, r_ in fans: fan(x, y + h, z, r_)
+
 
 # ---- 사무동
 X0, X1, Z0, Z1 = -14.4, -6.3, -9.9, 9.0
@@ -154,11 +188,21 @@ for x, face in ((X0, -1), (X1, 1)):                                             
         wall(g, TEAL, min(x, x - face * .1), max(x, x - face * .1), .2, H - .3, z0 + .12, z1 - .12)
         for k in range(23):
             wall(b, WHITE, min(x - face * .1, x + face * .07), max(x - face * .1, x + face * .07), k * F - .02, k * F + .42, z0, z1)
+        for k in range(22):
+            for q in range(1, 3): wall(fd, '#d5dbda', min(x - face * .1, x + face * .015), max(x - face * .1, x + face * .015), k * F + .42, (k + 1) * F - .02, z0 + (z1 - z0) * q / 3 - .022, z0 + (z1 - z0) * q / 3 + .022)
+            for y in (k * F + .425, (k + 1) * F - .035): wall(fd, DARK, min(x - face * .1, x + face * .02), max(x - face * .1, x + face * .02), y - .008, y + .014, z0 + .24, z1 - .24)
+            wall(fd, '#d5dbda', min(x - face * .1, x + face * .015), max(x - face * .1, x + face * .015), k * F + 1.10, k * F + 1.13, z0 + .24, z1 - .24)
+            wall(fp, '#f3f5f3', min(x - face * .1, x + face * .10), max(x - face * .1, x + face * .10), k * F + .395, k * F + .425, z0 + .2, z1 - .2)
         for z in (z0 + .11, z1 - .11):
             wall(b, WHITE, min(x - face * .1, x + face * .12), max(x - face * .1, x + face * .12), 0, H + .25, z - .13, z + .13)
     for k in range(2, 23):                                                           # 층마다 얇은 차양
         if not (face > 0 and k < 10):
             wall(d, STEEL, min(x - face * .1, x + face * .10), max(x - face * .1, x + face * .10), k * F - .03, k * F + .03, Z0 + BAY, Z1 - BAY)
+            wall(fd, '#d5dbda', min(x + face * .10, x + face * .125), max(x + face * .10, x + face * .125), k * F - .012, k * F + .045, Z0 + BAY, Z1 - BAY)
+            for i in range(14): wall(fd, '#8f9a9d', min(x - face * .1, x + face * .10), max(x - face * .1, x + face * .10), k * F - .075, k * F - .03, math.ceil(Z0 + BAY) + i - .010, math.ceil(Z0 + BAY) + i + .010)
+    for z in np.arange(math.ceil(Z0 + BAY), Z1 - BAY, 1.0):                             # 커튼월의 세로 알루미늄 날
+        for lo, hi in ((10 * F if face > 0 else 3.25, 12 * F + .1), (14 * F + .2, H - .35)):
+            wall(fd, '#d5dbda', min(x - face * .1, x - face * .015), max(x - face * .1, x - face * .015), lo, hi, z - .014, z + .014)
     y0, y1 = 12 * F, 14 * F                                                          # 13·14층 회의 공간: 안으로 들인 발코니
     wall(b, '#7f8a8c', min(x - face * .1, x + face * .02), max(x - face * .1, x + face * .02), y0 + .10, y0 + .45, Z0 + BAY, Z1 - BAY)
     for i in range(5):
@@ -174,6 +218,10 @@ for z, face in ((Z0, -1), (Z1, 1)):                                             
         wall(g, TEAL, x0 + .1, x1 - .1, .2, H - .3, min(z, z - face * .1), max(z, z - face * .1))
         for k in range(23):
             wall(b, WHITE, x0, x1, k * F - .02, k * F + .42, min(z - face * .1, z + face * .07), max(z - face * .1, z + face * .07))
+        for k in range(22):
+            wall(fd, '#d5dbda', (x0 + x1) / 2 - .022, (x0 + x1) / 2 + .022, k * F + .42, (k + 1) * F - .02, min(z - face * .1, z + face * .015), max(z - face * .1, z + face * .015))
+            for y in (k * F + .425, (k + 1) * F - .035): wall(fd, DARK, x0 + .25, x1 - .25, y - .008, y + .014, min(z - face * .1, z + face * .02), max(z - face * .1, z + face * .02))
+            wall(fp, '#f3f5f3', x0 + .2, x1 - .2, k * F + .395, k * F + .425, min(z - face * .1, z + face * .10), max(z - face * .1, z + face * .10))
         for x in (x0 + .12, x1 - .12):
             wall(b, SILVER, x - .14, x + .14, 0, H + .25, min(z - face * .1, z + face * .14), max(z - face * .1, z + face * .14))
     if face > 0: continue
@@ -200,12 +248,29 @@ for k in range(1, 23):
 wall(b, SILVER, EX - EW - .08, EX + EW + .08, H + 2.2, H + 2.4, Z1 - .1, E1 + .08)
 wall(b, '#cfc7b8', X0 + .3, X1 - .14, 0, 3.05, Z0 + .3, -.13)                          # 1층 안쪽 벽. 앞쪽은 유리를 두른 로비다
 wall(s, '#a9d2cc', X0 + .04, X0 + .08, 0, 3.1, Z0 + BAY, Z1 - BAY); wall(b, WHITE, X0, X0 + .2, 3.0, 3.25, Z0 + BAY, Z1 - BAY)
-wall(b, '#c9cecb', X0 + .05, X1 - .05, H - .25, H, Z0 + .05, Z1 - .05)                 # 옥상 바닥
+roof = Batch()
+wall(roof, '#a9aca6', X0 + .05, X1 - .05, H - .25, H - .006, Z0 + .05, Z1 - .05)        # 옥상 바닥: 받침 위의 판석
+for i in range(13):
+    for j in range(31):
+        x, z = X0 + .13 + i * .6, Z0 + .13 + j * .6
+        wall(roof, ['#b9bcb6', '#b1b4ae', '#c0c2bb'][rng.integers(3)], x + .008, min(x + .592, X1 - .12), H - .02, H, z + .008, z + .592, skip=(0, 1, 2, 4, 5))
+roof.emit('tower', 'stone')
+for x0, x1, z0, z1 in ((X0 - .03, X1 + .03, Z0 - .03, Z0 + .15), (X0 - .03, EX - .65, Z1 - .15, Z1 + .03), (EX + .65, X1 + .03, Z1 - .15, Z1 + .03), (X0 - .03, X0 + .15, Z0, Z1), (X1 - .15, X1 + .03, Z0, Z1)):
+    wall(d, SILVER, x0, x1, H + .32, H + .345, z0, z1)                                  # 난간벽 덮개와 안전 난간
+for x in (X0 + .06, X1 - .06):
+    for y in (H + .5, H + .66): tube('fine', 'metal', SILVER, [(x, y, Z0 + .06), (x, y, Z1 - .06)], .014, 6)
+    for i in range(20): wall(fd, SILVER, x - .012, x + .012, H + .34, H + .66, Z0 + .06 + i * (Z1 - Z0 - .12) / 19 - .012, Z0 + .06 + i * (Z1 - Z0 - .12) / 19 + .012)
 wall(b, '#dfe3e0', X0, X1, H, H + .32, Z0, Z0 + .12); wall(b, '#dfe3e0', X0, EX - .65, H, H + .32, Z1 - .12, Z1); wall(b, '#dfe3e0', EX + .65, X1, H, H + .32, Z1 - .12, Z1)
 wall(b, '#dfe3e0', X0, X0 + .12, H, H + .32, Z0, Z1); wall(b, '#dfe3e0', X1 - .12, X1, H, H + .32, Z0, Z1)
 # 옥상 철제 차양과 기계실
 wall(b, '#7b8486', -11.95, -8.75, H, H + 1.5, -1.4, 2.0)
-for k in range(5): wall(d, DARK, -11.99, -8.71, H + .25 + k * .26, H + .37 + k * .26, -1.44, 2.04)
+for k in range(5): wall(d, DARK, -11.97, -8.73, H + .25 + k * .26, H + .37 + k * .26, -1.42, 2.02)
+for k in range(16): wall(fd, '#5b6668', -11.99, -8.71, H + .12 + k * .083, H + .155 + k * .083, -1.44, 2.04)
+wall(d, SILVER, -12.0, -8.7, H + 1.47, H + 1.53, -1.45, 2.05)
+for z in (-1.0, .3, 1.55): fan(-11.2, H + 1.52, z, .42); fan(-9.5, H + 1.52, z, .42)
+for j in range(3): cooler(b, -13.8, -12.7, H, .85, -9.1 + j * 1.1, -8.15 + j * 1.1, [(-13.52, -8.62 + j * 1.1, .2), (-12.98, -8.62 + j * 1.1, .2)])
+for k in range(3):                                                                   # 설비 배관
+    tube('fine', 'metal', ['#c8d0cf', '#c8d0cf', '#c98f3d'][k], curve([(-12.62 + k * .1, H + .16, -5.9), (-12.62 + k * .1, H + .16, -2.2), (-12.3 + k * .1, H + .16, -1.7), (-11.97, H + .16 + k * .12, -1.0 + k * .1)], 5), .035, 8)
 for z in (-4.6, -2.0, .8, 3.4):
     for x in (X0 + .35, X1 - .35):
         wall(d, STEEL, x - .06, x + .06, H, H + 2.7, z - .06, z + .06)
@@ -216,8 +281,10 @@ for i in range(27):
 for x in (X0 - .02, X1 + .02):                                                       # 간판 받침 틀
     for y in (H + .9, H + 2.2): wall(d, STEEL, x - .05, x + .05, y - .05, y + .05, -4.9, 2.9)
     for i in range(9): wall(d, STEEL, x - .03, x + .03, H, H + 2.3, -4.9 + i * .975 - .03, -4.9 + i * .975 + .03)
-ball('tower', 'paint', '#eef0ec', (-12.4, H + 3.7, 1.8), .85, 12, 20)                    # 레이돔
-ball('tower', 'paint', '#cfd5d2', (-8.4, H + 3.5, -3.0), .5, 10, 16)
+for x, y, z, r_ in ((-12.4, H + 3.7, 1.8, .85), (-8.4, H + 3.5, -3.0, .5)):               # 레이돔: 조각 이음과 받침
+    ball('tower', 'panel', '#eef0ec', (x, y, z), r_, 18, 28)
+    for axis in 'xyz': lathe('fine', 'metal', '#c9d0cd', [(r_ + .002, -.006), (r_ + .009, 0), (r_ + .002, .006)], (x, y, z), axis=axis, n=40)
+    lathe('tower', 'metal', STEEL, [(.55 * r_, H + 2.95 - y), (.6 * r_, H + 2.95 - y), (.62 * r_, -.72 * r_), (.5 * r_, -.8 * r_)], (x, y, z), n=24)
 # 격자 철탑
 mx, mz, base, tall = -10.35, 4.65, H, 13.5
 leg = lambda y: .62 * (1 - y / tall) ** .8 + .07
@@ -236,6 +303,9 @@ for y, r in ((8.6, .75), (10.2, .6)):
 tube('tower', 'metal', '#c9513d', [(mx, base + tall, mz), (mx, base + tall + 2.2, mz)], .04, 6)
 # 헬리포트: 뒤로 내민 원판과 V자 버팀
 hx, hz, hy = -10.35, -11.4, H + 1.5
+for q in range(24):                                                                  # 헬리포트 둘레등
+    a = (q + .5) / 24 * math.tau
+    lathe('fine', 'glow', ['#8dffb0', '#ffe08a'][q % 2], [(.05, 0), (.045, .05), (0, .06)], (hx + 3.88 * math.cos(a), hy, hz + 3.88 * math.sin(a)), n=8)
 lathe('tower', 'stone', '#8a9294', [(0, -.22), (3.6, -.22), (4.0, -.10), (4.0, 0), *[(r / 10, 0) for r in range(35, 4, -5)], (.05, 0), (0, 0)], (hx, hy, hz), n=56)
 lathe('tower', 'paint', '#e9d25a', [(3.55, 0), (3.55, .02), (3.72, .02), (3.72, 0), (3.55, 0)], (hx, hy, hz), n=56)
 hpad = Batch()
@@ -249,19 +319,27 @@ for i in range(28):
     tube('tower', 'metal', '#aab4b6', [(hx + 3.95 * math.cos(a), hy - .06, hz + 3.95 * math.sin(a)), (hx + 4.95 * math.cos(a), hy + .3, hz + 4.95 * math.sin(a))], .03, 5)
 for x0, x1 in ((-1.6, -2.6), (-1.6, -.2), (1.6, .2), (1.6, 2.6)):
     tube('tower', 'metal', SILVER, [(hx + x0, H - 2.2, Z0 + .05), (hx + x1, hy - .2, hz - 1.2)], .10, 8)
+for i in range(9): wall(fp, '#e9d25a', -11.15, -9.55, H + 1.5 * (i + 1) / 9, H + 1.5 * (i + 1) / 9 + .006, -5.25 - .24 * i - .05, -5.25 - .24 * i)
 for i in range(9):                                                                   # 헬리포트로 오르는 계단
     wall(b, '#9aa19f', -11.15, -9.55, H, H + 1.5 * (i + 1) / 9, -5.25 - .24 * i - .26, -5.25 - .24 * i)
 for x in (-11.21, -9.49):
     tube('tower', 'metal', SILVER, [(x, H + .5, -5.2), (x, H + 2.05, -7.5)], .03, 6)
-b.emit('tower', 'paint'); g.emit('tower', 'glass'); d.emit('tower', 'metal'); s.emit('tower', 'clear')
+b.emit('tower', 'panel'); g.emit('tower', 'glass'); d.emit('tower', 'metal'); s.emit('tower', 'clear')
 
 # ---- 스튜디오동
 A0, A1, C0, C1 = .9, 12.15, -12.6, 11.7
-b, g, d = Batch(), Batch(), Batch()
+b, g, d, base = Batch(), Batch(), Batch(), Batch()
 wall(b, '#d9dcd7', A0, A1, 0, SH - .1, C0 + .3, C1 - .3, skip=(0,))
-for y0, y1, z0, z1 in ((0, SH - .1, C0 + .3, 5.2), (1.5, SH - .1, 5.2, 6.1), (0, SH - .1, 6.1, C1 - .3)):       # 로비에서 스튜디오로 드는 문
+for y0, y1, z0, z1 in ((0, SH - .1, C0 + .3, 1.95), (0, 6 * F, 1.95, 2.85), (6 * F + 1.3, SH - .1, 1.95, 2.85), (0, SH - .1, 2.85, 5.2), (1.5, SH - .1, 5.2, 6.1), (0, SH - .1, 6.1, C1 - .3)):       # 로비에서 스튜디오로, 구름다리에서 편집실로 드는 문
     b.add([(A0, y0, z0), (A0, y0, z1), (A0, y1, z1), (A0, y1, z0)], [(0, 1, 2, 3)], '#d9dcd7', core=(6, 5, 0))
-wall(b, '#c9ccc6', A0 - .02, A1 + .02, 0, 1.75, C0 + .25, C1 - .25, skip=(0, 3))
+wall(base, '#c2c3bc', A0 - .02, A1 + .02, 0, 1.75, C0 + .25, C1 - .25, skip=(0, 3))
+base.emit('studio', 'concrete')
+for z, way in ((C1 - .25, 1), (C0 + .25, -1)):                                        # 밑동의 환기창과 철문, 물막이
+    wall(fd, SILVER, A0 + .9, A1, 1.70, 1.77, min(z, z + way * .05), max(z, z + way * .05))
+    for i in range(4):
+        x = A0 + 2.6 + i * 2.3
+        wall(fd, '#4b5557', x - .7, x + .7, .95, 1.45, min(z, z + way * .012), max(z, z + way * .012))
+        for q in range(8): wall(fd, '#a9b3b3', x - .68, x + .68, .97 + q * .06, .995 + q * .06, min(z, z + way * .03), max(z, z + way * .03))
 for z, face in ((C1, 1), (C0, -1)):                                                  # 바닥에서 들린 유리 막과 둥근 환기구
     x0, x1 = A0 + 1.75, A1 - .55
     wall(g, TEAL, x0, x1, 1.75, SH + .25, min(z + face * .20, z + face * .28), max(z + face * .20, z + face * .28))
@@ -273,11 +351,18 @@ for z, face in ((C1, 1), (C0, -1)):                                             
             x = x0 + (x1 - x0) * c
             wall(b, '#c5ccc9', x - 1.05, x + 1.05, y - .34, y + .34, min(z + face * .27, z + face * .32), max(z + face * .27, z + face * .32))
             for o in (-.5, .5):
+                lathe('fine', 'metal', '#dfe5e3', [(.30, face * .325), (.30, face * .375), (.335, face * .375), (.345, face * .325)], (x + o, y, z), axis='z', n=22)
                 m = 18
                 v = [(x + o + .30 * math.cos(q / m * math.tau), y + .30 * math.sin(q / m * math.tau), z + face * .335) for q in range(m)]
                 b.add(v, [tuple(range(m))], '#2f3638', core=(x + o, y, z))
                 for q in range(4):
                     wall(d, '#7d8688', x + o - .24, x + o + .24, y - .2 + q * .125, y - .175 + q * .125, min(z + face * .33, z + face * .36), max(z + face * .33, z + face * .36))
+    for i in range(8):                                                                # 유리 막을 잡는 세로살과 십자 고정쇠
+        x = x0 + (x1 - x0) * i / 7
+        wall(fd, '#d5dbda', x - .018, x + .018, 1.78, SH + .2, min(z + face * .27, z + face * .31), max(z + face * .27, z + face * .31))
+        for r in range(8):
+            y = 1.95 + r * 1.5
+            for q in (-1, 1): tube('fine', 'metal', '#b9c3c3', [(x - .07, y - .07 * q, z + face * .315), (x + .07, y + .07 * q, z + face * .315)], .009, 4)
     for x in (A0 + 1.28, A1 - .02):                                                   # 흰 판과 가로 루버 띠
         for k in range(8):
             y = .3 + k * 1.5
@@ -299,9 +384,13 @@ for r in range(7):
             b.add(v, [tuple(range(m))], '#2f3638', core=(A1, y, c + o))
 wall(b, '#aab0ad', A0, A1, SH - .1, SH + .12, C0 + .3, C1 - .3)                        # 옥상과 설비
 for x, z, w, l, h in ((4, -5, 2.6, 3, .9), (8, -7.4, 2, 3.4, 1.2), (8.6, 4.6, 2.4, 4, .8), (4.2, 6, 1.6, 2.6, .7), (6.5, -1, 3, 2.4, .5)):
-    wall(b, '#c3c8c4', x - w / 2, x + w / 2, SH + .12, SH + .12 + h, z - l / 2, z + l / 2)
+    cooler(b, x - w / 2, x + w / 2, SH + .12, h, z - l / 2, z + l / 2, [(x + (i - .5) * w * .5, z + (j - 1) * l * .3, min(w, l) * .13) for i in range(2) for j in range(3)])
 lathe('studio', 'metal', '#b9a98d', [(1.05 * math.cos(t), SH + .1 + .8 * math.sin(t)) for t in np.linspace(0, 1.5, 7)], (2.6, 0, 1.0), n=20)
-b.emit('studio', 'paint'); g.emit('studio', 'glass'); d.emit('studio', 'metal')
+for z in (-9.0, 8.2):                                                                 # 옥상 배관과 난간
+    for k in range(3): tube('fine', 'metal', '#c8d0cf', curve([(2.2, SH + .3 + k * .11, z), (6.5, SH + .3 + k * .11, z), (10.6, SH + .3 + k * .11, z), (11.2, SH + .2 + k * .11, z - .5)], 4), .04, 8)
+for y in (SH + .42, SH + .62): tube('fine', 'metal', SILVER, [(A0 + .08, y, C0 + .5), (A0 + .08, y, C1 - .5)], .014, 6)
+for i in range(24): wall(fd, SILVER, A0 + .068, A0 + .092, SH + .1, SH + .62, C0 + .5 + i * (C1 - C0 - 1) / 23 - .012, C0 + .5 + i * (C1 - C0 - 1) / 23 + .012)
+b.emit('studio', 'panel'); g.emit('studio', 'glass'); d.emit('studio', 'metal')
 # 모서리의 둥근 유리 계단탑
 for x, z in ((A0 + .15, C1 + .1), (A1 + .55, C1 - .05), (A1 + .55, C0 + .05), (A0 + .15, C0 - .1)):
     n, top = 20, SH + 1.0
@@ -367,6 +456,16 @@ for x in (-5.0, -3.47, -1.93, -.4):
 glass = Batch()
 glass.add([(-5.15, 2.2, 7.1), (-.25, 2.2, 7.1), (-.25, 3.05, 8.7), (-5.15, 3.05, 8.7)], [(0, 1, 2, 3)], '#a9d2cc', up=True)
 glass.emit('atrium', 'clear')
+slope = lambda z: 2.2 + (z - 7.1) / 1.6 * .85
+for i in range(8):                                                                   # 캐노피 유리를 받치는 살과 둥근 집게
+    x = -5.05 + i * .671
+    tube('fine', 'metal', '#dfe5e3', [(x, slope(7.1) - .04, 7.1), (x, slope(8.7) - .04, 8.7)], .02, 6)
+    for z in (7.35, 7.9, 8.45): lathe('fine', 'metal', '#c3cbca', [(.045, .015), (.04, .035), (0, .04)], (x, slope(z), z), n=10)
+tube('fine', 'metal', '#dfe5e3', [(-5.15, 3.04, 8.7), (-.25, 3.04, 8.7)], .03, 8)
+for x in (-5.0, -3.47, -1.93, -.4):
+    lathe('fine', 'metal', SILVER, [(.085, .02), (.15, .02), (.15, .05), (.09, .07)], (x, 0, 7.25), n=16)
+    lathe('fine', 'metal', SILVER, [(.085, 2.05), (.10, 2.06), (.10, 2.16), (.085, 2.17)], (x, 0, 7.25), n=16)
+    for q in range(6): ball('fine', 'metal', '#8f999b', (x + .12 * math.cos(q * 1.047), .055, 7.25 + .12 * math.sin(q * 1.047)), .012, 4, 6)
 wall(frame, SILVER, -5.2, -.2, 2.10, 2.2, 6.95, 7.3)
 frame.emit('atrium', 'metal')
 
@@ -385,13 +484,13 @@ for x in (-5.6, .2):
 lamps.emit('garden', 'glow')
 
 
-def leaf_ball(b, at, r, tones, leaves=60, flat=.7, size=.2):
-    v = [(at[0] + .82 * r * math.sin(a) * math.cos(t), at[1] + .82 * r * flat * math.cos(a), at[2] + .82 * r * math.sin(a) * math.sin(t)) for a in (.02, .7, 1.4, 2.1, 3.1) for t in np.arange(7) / 7 * math.tau]
+def leaf_ball(b, at, r, tones, leaves=60, flat=.7, size=.2, core=.82):
+    v = [(at[0] + core * r * math.sin(a) * math.cos(t), at[1] + core * r * flat * math.cos(a), at[2] + core * r * math.sin(a) * math.sin(t)) for a in (.02, .7, 1.4, 2.1, 3.1) for t in np.arange(7) / 7 * math.tau]
     b.add(v, [(j * 7 + i, j * 7 + (i + 1) % 7, (j + 1) * 7 + (i + 1) % 7, (j + 1) * 7 + i) for j in range(4) for i in range(7)], tones[0], core=at)
     for _ in range(leaves):
         n = rng.normal(size=3); n /= np.linalg.norm(n)
         if n[1] < -.5: n[1] = -n[1]
-        p = np.array(at) + n * (r, r * flat, r) * rng.uniform(.85, 1.1)
+        p = np.array(at) + n * (r, r * flat, r) * rng.uniform(core + .03, 1.1)
         u = np.cross(n, rng.normal(size=3)); u /= np.linalg.norm(u) + 1e-6
         w = np.cross(n, u) + n * rng.uniform(-.5, .5)
         k = size * rng.uniform(.6, 1.3)
@@ -409,7 +508,7 @@ for i, (x, z, h) in enumerate(((9.6, 15.6, 4.2), (13.2, 14.8, 5.0), (16.6, 9.0, 
         reach = (1.35 - .16 * k)
         c = (x + lean[0] * y / h + reach * math.cos(a), y, z + lean[1] * y / h + reach * math.sin(a))
         tube('garden', 'stone', '#7d5a42', [(x + lean[0] * y / h * .7, y - .4, z + lean[1] * y / h * .7), c], .05, 5)
-        leaf_ball(leaves, c, .95 - .06 * k, PINE, 42, .38, .17)
+        leaf_ball(leaves, c, .95 - .06 * k, PINE, 96, .38, .14, .5)
 for x in np.arange(2.6, 13.6, .5):                                                    # 산울타리
     z = 13.4 - max(0, x - 11) * .3
     leaf_ball(leaves, (x, .3, z), .42, ['#3b6135', '#558044', '#6a944f'], 16, .85, .12)
@@ -497,4 +596,5 @@ for i in range(3):
     tube('dish', 'metal', STEEL, [(3.4 * math.cos(a), -16.7, 3 + 3.4 * math.sin(a)), (0, -19.1, 3)], .06, 6)
 tube('dish', 'metal', STEEL, [(0, -12.5, 3), (0, -15.3, 3)], .5, 12)
 ball('dish', 'glow', '#ff5a4a', (0, -19.3, 3), .32, 8, 12)
-export('sky-island.glb', reach=1.3, dark=.58, samples=24, apart=False, compress=True)
+fp.emit('fine', 'panel'); fd.emit('fine', 'metal')
+export('sky-island.glb', reach=1.3, dark=.58, samples=24, apart=False, compress=True, apiece={'sky-fine.glb': ['fine']})

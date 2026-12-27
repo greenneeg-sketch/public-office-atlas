@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { screenWall, studio } from './sky-plan.js?v=lift';
+import { screenWall, studio } from './sky-plan.js?v=fine';
 
 // 하늘섬 사옥 1층의 뉴스 스튜디오. 모형은 scripts/blender/sky_studio.py, 벽 계산은 sky-plan.js.
 // 휘어진 LED 벽의 그림은 여기서 직접 그린다. 바닥과 테이블은 거울 카메라 없이 LED 벽을 계산으로 비춘다.
 const font = '"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 export const stageUniforms = { ledFrom: { value: null }, ledTo: { value: null }, ledMix: { value: 0 } };
-export const stageDeclare = 'uniform sampler2D ledFrom, ledTo; uniform float ledMix; uniform mat4 toPlan;';
+export const stageDeclare = 'uniform sampler2D ledFrom, ledTo; uniform float ledMix;';
 const num = value => value.toFixed(4);
 export const stageLight = `
   if (planTurn.y > .5) {

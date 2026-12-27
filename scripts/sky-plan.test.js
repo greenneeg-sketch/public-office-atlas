@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addSky, bumps, drum, floorAt, landingAt, levels, lift, liftGate, nearSky, onAir, plaza, parking, pond, redRing, shut, skyAt, studio, toPlan, toStage, turnDrum, usher, wallAt } from '../src/sky-plan.js';
+import { addSky, bumps, drum, floorAt, landingAt, levels, lift, liftGate, liftWays, nearSky, onAir, plaza, parking, pond, redRing, seven, shut, skyAt, studio, suites, swingDoors, toPlan, toStage, turnDrum, usher, wallAt } from '../src/sky-plan.js';
 import { createWalker, walk } from '../src/street-motion.js';
 import { createVan, driveVan } from '../src/van-motion.js';
 
@@ -99,6 +99,37 @@ test('섬 어느 쪽으로 달려도 밖으로 떨어지지 않는다', () => {
     const a = i * Math.PI / 12, { at, v } = hike([[plaza.u, plaza.w], [60 * Math.cos(a), 3 + 60 * Math.sin(a)]]);
     assert.ok(Number.isFinite(floorAt(at[0], v, at[1])) && Math.abs(v) < .05);
   }
+});
+
+test('승강기는 층마다 오르내릴 수 있다', () => {
+  const names = v => { const ways = liftWays(v); return ways && [ways.up?.name, ways.down?.name]; };
+  assert.deepEqual(names(levels[0].v), [levels[1].name, undefined]);
+  assert.deepEqual(names(levels[1].v), [levels[2].name, levels[0].name]);
+  assert.deepEqual(names(levels[2].v), [undefined, levels[1].name]);
+  assert.equal(names(20), null);
+});
+
+test('구름다리를 건너 편집실 여섯 칸에 모두 드나들고, 책상과 벽은 막힌다', () => {
+  assert.equal(suites.length, 6);
+  for (const { u, w, turn, door } of suites) {
+    const s = turn ? -1 : 1, way = [[-8, 2.4], [2, 2.4], [door.u, 2.4], [door.u, w + s * .9], [u - s * .1, w + s * .9]];
+    assert.ok(reached(hike(way, seven), way.at(-1)), `들어가기 ${u} ${w}`);
+    assert.ok(reached(hike([...way].reverse(), seven), way[0]), `나오기 ${u} ${w}`);
+    assert.ok(shut(u, seven, w - s * 1.0), '책상');
+    assert.ok(shut(u + s * .5, seven, door.w), '벽');
+    assert.ok(shut(u + 1.7, seven, w) && shut(u - 1.7, seven, w), '칸막이');
+  }
+  assert.ok(shut(11.4, seven, 2.4));
+});
+
+test('편집실 문은 다가간 칸만 열리고, 닫힌 문은 막힌다', () => {
+  const doors = suites.map(() => 0), { door } = suites[3], guest = { u: door.u, v: seven, w: 2.5 };
+  assert.ok(shut(door.u, seven, door.w, 0, 1, doors));
+  for (let i = 0; i < 60; i++) swingDoors(doors, guest, 1 / 60);
+  assert.equal(doors[3], 1); assert.equal(doors.filter(open => open > 0).length, 1);
+  assert.ok(!shut(door.u, seven, door.w, 0, 1, doors));
+  for (let i = 0; i < 60; i++) swingDoors(doors, null, 1 / 60);
+  assert.ok(doors.every(open => open === 0));
 });
 
 test('승강기가 없는 층에서는 통로로 들어가지 못한다', () => {

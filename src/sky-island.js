@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, nearSky, pond, rimAt, sideDoors, skyAt, studio, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=lift';
-import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=lift';
+import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=fine';
+import { createSkySuites } from './sky-suites.js?v=fine';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=fine';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
@@ -15,7 +16,11 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   parent.add(root);
   // 유리와 먼 빛은 하늘 색을 그대로 따른다. 조명과 거울 반사를 더하지 않아 느려지지 않는다.
   const shared = { haze: { value: new THREE.Color() }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, night: { value: 0 }, clock: { value: 0 }, toPlan: { value: new THREE.Matrix4() } };
-  const material = ({ lit = false, ...settings }, kind) => {
+  // 소재 무늬(sky-surfaces.webp)와 방 안 둘레 그림(sky-rooms.webp)은 섬에 다가갈 때 받아 이 자리에 끼운다
+  const blank = new THREE.DataArrayTexture(new Uint8Array(28).fill(128), 1, 1, 7); blank.needsUpdate = true;
+  const nothing = new THREE.DataTexture(new Uint8Array([60, 66, 68, 255]), 1, 1); nothing.needsUpdate = true;
+  Object.assign(shared, { skins: { value: blank }, rooms: { value: nothing } });
+  const material = ({ lit = false, skin, ...settings }, kind) => {
     const made = new THREE.MeshStandardMaterial({ vertexColors: true, ...settings });
     made.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, shared, kind === 'stage' ? stageUniforms : {});
@@ -30,25 +35,70 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
         vec2 edge = min(fract(cell), 1.0 - fract(cell));
         float line = 1.0 - min(smoothstep(.012, .012 + wide.x * 1.4, edge.x), smoothstep(.02, .02 + wide.y * 1.4, edge.y));
         line *= 1.0 - smoothstep(.25, .7, max(wide.x, wide.y));
-        vec2 room = vec2(floor(at.x / 1.5), floor(at.y / 1.545));
-        float lamp = step(.42, hash(room + side.x * 7.0)) * night;
-        float inner = .75 + .25 * hash(floor(cell) + 3.0);
-        outgoingLight = outgoingLight * .42 * inner + seen * mix(vec3(.50, .70, .67), vec3(1.0), rim) * (.40 + .5 * rim);
-        outgoingLight = mix(outgoingLight, vec3(1.0, .80, .50) * (.55 + .35 * inner), lamp * (.85 - .5 * rim));
+        vec3 deep = vec3(0.0); float lamp = 0.0;
+        vec3 way = normalize(planAt - (toPlan * vec4(cameraPosition, 1.0)).xyz);
+        vec3 into = side.x > side.z ? vec3(way.z, way.y, abs(way.x)) : vec3(way.x, way.y, abs(way.z));
+        if (planAt.x < -6.0) {                                       // 사무동: 층마다 방이 있고 천장등·블라인드·책상이 보인다
+          vec2 size = vec2(1.5, 1.545), room = floor(at / size), low = room * size;
+          vec3 step3 = vec3((into.x > 0.0 ? low.x + size.x - at.x : low.x - at.x) / (abs(into.x) < 1e-4 ? 1e-4 : into.x), (into.y > 0.0 ? low.y + size.y - at.y : low.y - at.y) / (abs(into.y) < 1e-4 ? 1e-4 : into.y), 1.9 / max(.02, into.z));
+          float go = min(step3.x, min(step3.y, step3.z));
+          vec3 hit = vec3(at + into.xy * go, into.z * go);
+          vec2 in2 = (hit.xy - low) / size;
+          float tone = hash(room + 5.0), far = smoothstep(.55, .08, max(wide.x, wide.y));
+          lamp = step(.42, hash(room + side.x * 7.0)) * night;
+          vec3 wall = mix(vec3(.62, .60, .55), vec3(.42, .52, .58), step(.6, tone));
+          vec3 found = step3.y < min(step3.x, step3.z) ? (into.y > 0.0 ? vec3(.70) + 1.6 * smoothstep(.04, .02, abs(fract(hit.z / .95) - .5)) * smoothstep(.42, .38, abs(in2.x - .5)) : vec3(.20, .23, .25)) : wall * (step3.z < step3.x ? .8 : 1.0);
+          float desk = step(in2.y, .20 + .16 * step(.5, hash(vec2(floor(hit.x * 2.6), room.y)))) * step(step3.z, step3.x) * step(step3.z, step3.y);
+          found = mix(found, vec3(.16, .17, .18) + .12 * tone, desk);
+          deep = mix(vec3(.34), found * (1.0 - .16 * hit.z), far) * mix(vec3(.40, .46, .46), vec3(1.15, .92, .62), lamp) * (1.0 - .72 * night * (1.0 - step(.01, lamp)));
+          float drop = 1.0 - .62 * hash(floor(cell / vec2(1.0, 3.0)) + 11.0) * step(.68, hash(floor(cell / vec2(1.0, 3.0)) + 2.0)), high = fract(at.y / 1.545);
+          float slat = .82 + .18 * smoothstep(.2, .5, abs(fract(at.y * 26.0) - .5)) * smoothstep(.6, .2, fwidth(at.y * 26.0));
+          deep = mix(deep, vec3(.46, .53, .52) * slat * mix(1.0 - .8 * night, 1.0, lamp), smoothstep(drop - .004, drop + .004, high) * .85);
+        } else {                                                     // 스튜디오동: 뒤에 벽을 둔 이중 외피
+          vec2 back = at + into.xy * (.26 / max(.12, into.z));
+          vec2 seam = abs(fract(back / vec2(1.0, .7725)) - .5);
+          deep = vec3(.42, .50, .49) * (.86 + .14 * hash(floor(back / vec2(1.0, .7725)))) * (1.0 - .45 * smoothstep(.485, .495, max(seam.x, seam.y)) * smoothstep(.3, .05, wide.x)) * (1.0 - .8 * night);
+        }
+        float wave = drift(at * vec2(1.7, 1.1)) - .5;                // 판마다 조금씩 휜 유리
+        seen = mirrored(normalize(bounce + vec3(.05, .09, .03) * wave + .035 * (hash(floor(cell)) - .5)));
+        outgoingLight = deep * mix(vec3(.30, .60, .59), vec3(.85, .88, .80), lamp) * (1.0 - rim) + reflectedLight.directSpecular * .5 + seen * mix(vec3(.50, .70, .67), vec3(1.0), rim) * (.30 + .6 * rim);
         outgoingLight = mix(outgoingLight, vec3(.55, .62, .62) * (1.0 - .72 * night), line * .55);`,
       clear: `
         vec3 facing = normalize(vViewPosition), bounce = inverseTransformDirection(reflect(-facing, normal), viewMatrix);
         float rim = pow(1.0 - clamp(abs(dot(facing, normal)), 0.0, 1.0), 3.0);
         outgoingLight = mirrored(bounce) * vec3(.86, 1.0, .97);
         diffuseColor.a = .13 + .55 * rim;`,
-      floor: `
-        vec3 facing = normalize(vViewPosition);
-        float rim = pow(1.0 - clamp(dot(facing, normal), 0.0, 1.0), 2.5);
-        outgoingLight = mix(outgoingLight, mix(horizon, vec3(1.0, .86, .62), night * .8) * .8, .10 + .45 * rim);`,
       stage: stageLight,
-      glow: 'outgoingLight = diffuseColor.rgb * mix(.95, 1.5, night);' }[kind] ?? '';
+      glow: 'outgoingLight = diffuseColor.rgb * mix(.95, 1.5, night);' }[kind] ?? (skin && lit ? `
+        #ifdef USE_COLOR_ALPHA
+          float shine = vColor.a * vColor.a * 2.2;                   // Blender로 구운 빛
+        #else
+          float shine = .8;
+        #endif
+        vec3 facing = normalize(vViewPosition), ray = normalize(mat3(toPlan) * inverseTransformDirection(reflect(-facing, normal), viewMatrix));
+        bool suite = planAt.x > .96 && planAt.y > 9.0;
+        bool open = planAt.y < 9.0 && planAt.x > -6.3 || planAt.x > -6.2 && !suite;
+        float slope = pow(1.0 - clamp(abs(dot(facing, normal)), 0.0, 1.0), 4.0);
+        vec3 lampTone = suite ? vec3(1.06, .99, .90) : planAt.y > 8.0 ? vec3(1.0, 1.0, .98) : open ? vec3(1.0) : vec3(1.05, .98, .88);
+        outgoingLight = reflectedLight.directDiffuse * (suite ? 0.0 : open ? .5 : .28) + reflectedLight.directSpecular * (suite ? 0.0 : .5) + diffuseColor.rgb * lampTone * (suite ? .15 + shine * 1.9 : .10 + shine * 1.5) * (open ? mix(1.0, .34, night) : mix(1.0, .9, night));
+        ${skin.gloss ? `outgoingLight = mix(outgoingLight, around(ray, ${skin.blur.toFixed(1)}) * mix(vec3(1.0), diffuseColor.rgb * 1.3, ${(skin.tinted ?? 0).toFixed(2)}), ${skin.gloss.toFixed(3)} + ${(skin.rim ?? .4).toFixed(2)} * slope);` : ''}` : skin?.gloss ? `
+        vec3 facing = normalize(vViewPosition), bounce = inverseTransformDirection(reflect(-facing, normal), viewMatrix);
+        outgoingLight += (mirrored(bounce) * mix(vec3(1.0), diffuseColor.rgb, .5) - outgoingLight * .5) * (${skin.gloss.toFixed(3)} + .35 * pow(1.0 - clamp(abs(dot(facing, normal)), 0.0, 1.0), 4.0));` : '');
+      const dress = skin ? `
+        vec3 lay = abs(normalize(planTurn));
+        vec2 on = lay.y > .6 ? planAt.xz : lay.x > lay.z ? planAt.zy : planAt.xy;
+        vec3 grain = texture(skins, vec3(on / ${skin.size.toFixed(3)}, ${skin.layer.toFixed(1)})).rgb - .502;
+        diffuseColor.rgb *= 1.0 + grain.r * ${skin.tone.toFixed(2)};
+        ${skin.seam ? `{ vec2 grid = on / vec2(.8333, .7725), soft = fwidth(grid), edge = abs(fract(grid + .5) - .5);
+          float cut = lay.y > .6 ? 0.0 : max(smoothstep(.007 + soft.x, .007, edge.x) * smoothstep(.12, .02, soft.x), smoothstep(.007 + soft.y, .007, edge.y) * smoothstep(.12, .02, soft.y));
+          float rain = drift(vec2(on.x * 9.0, on.y * .35)) * drift(vec2(on.x * 2.3, on.y * .8));
+          diffuseColor.rgb *= (.975 + .05 * hash(floor(grid) + 1.7)) * (1.0 - .42 * cut) * (1.0 - .16 * rain * step(lay.y, .6)); }` : ''}` : '';
+      const relief = skin?.bump ? `
+        { mat3 toEye = mat3(viewMatrix) * transpose(mat3(toPlan)); float turnUp = gl_FrontFacing ? 1.0 : -1.0;
+          vec3 across = lay.y > .6 || lay.x <= lay.z ? vec3(1, 0, 0) : vec3(0, 0, 1), up = lay.y > .6 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+          normal = normalize(normal + toEye * (across * grain.g - up * grain.b) * ${(skin.bump * 2).toFixed(2)}); }` : '';
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
-        uniform vec3 haze, zenith, horizon; uniform float night, clock; varying vec3 planAt, planTurn; ${kind === 'stage' ? stageDeclare : ''}
+        uniform vec3 haze, zenith, horizon; uniform float night, clock; uniform mat4 toPlan; uniform mediump sampler2DArray skins; uniform sampler2D rooms; varying vec3 planAt, planTurn; ${kind === 'stage' ? stageDeclare : ''}
         float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         float drift(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
           return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -58,19 +108,38 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
           float cloud = smoothstep(.45, .85, drift(p) * .65 + drift(p * 2.3) * .35) * smoothstep(.0, .2, ray.y);
           seen = mix(seen, horizon * 1.18, cloud * .7);
           return mix(seen, horizon * vec3(.42, .55, .56), smoothstep(.0, -.35, ray.y));
-        }`).replace('#include <opaque_fragment>', `${light}\n#include <opaque_fragment>`)
+        }
+        // 방의 벽까지 뻗은 빛줄기를 구해, 방 한가운데서 그려 둔 둘레 그림에서 읽는다(sky_light.py의 EYES와 같은 자리)
+        vec3 around(vec3 ray, float blur) {
+          if (planAt.x > .96 && planAt.y > 9.0) return vec3(.10, .105, .115) + vec3(.9, .78, .6) * smoothstep(.90, .97, ray.y);
+          bool upper = planAt.y > 8.0, hall = planAt.x > -6.3;
+          vec3 low = upper ? vec3(-14.3, 9.27, -1.0) : hall ? vec3(-6.3, 0.0, -1.6) : vec3(-14.3, 0.0, .05);
+          vec3 high = upper ? vec3(-6.3, 10.73, 6.5) : hall ? vec3(.9, 15.0, 6.5) : vec3(-6.3, 3.02, 6.5);
+          vec3 eye = upper ? vec3(-9.8, 10.2, 2.6) : hall ? vec3(-2.7, 1.5, 2.6) : vec3(-9.6, 1.4, 3.2);
+          vec3 run = (mix(low, high, step(0.0, ray)) - planAt) / (ray + vec3(1e-5));
+          vec3 to = normalize(planAt + ray * max(0.0, min(run.x, min(run.y, run.z))) - eye);
+          float strip = upper ? 2.0 : hall ? 0.0 : 1.0, tall = clamp(asin(to.y) / 3.14159 + .5, .02, .98);
+          vec2 at = vec2(atan(to.x, -to.z) / 6.28319 + .5, 1.0 - (strip + 1.0 - tall) / 6.0);
+          return mix(textureLod(rooms, at, blur).rgb, textureLod(rooms, at - vec2(0.0, .5), blur).rgb, night);
+        }`).replace('#include <color_fragment>', `#include <color_fragment>\n${dress}`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${relief}`)
+        .replace('#include <opaque_fragment>', `${light}\n#include <opaque_fragment>`)
         // 로비 안은 유리로 든 빛과 실내등으로 밝다
-        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${lit === 'studio' ? 'totalEmissiveRadiance += diffuseColor.rgb * mix(.35, .75, night);' : lit ? 'totalEmissiveRadiance += diffuseColor.rgb * mix(vec3(.20), vec3(.62, .52, .38), night);' : ''}`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${lit === 'studio' ? 'totalEmissiveRadiance += diffuseColor.rgb * mix(.35, .75, night);' : lit && !skin ? 'totalEmissiveRadiance += diffuseColor.rgb * mix(vec3(.20), vec3(.62, .52, .38), night);' : ''}`)
         .replace('#include <fog_fragment>', '#include <fog_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, haze, .42 * smoothstep(70.0, 300.0, length(vViewPosition)));');
     };
-    made.customProgramCacheKey = () => `sky-${kind}-${lit || 0}`;
+    made.customProgramCacheKey = () => `sky-${kind}-${lit || 0}-${skin ? Object.values(skin).join() : ''}`;
     return made;
   };
   const wardrobe = lit => {
     const plain = { roughness: .82, lit }, both = { side: THREE.DoubleSide };
-    const paint = material({ ...plain, roughness: .6, ...both }), glass = material({ roughness: .2, lit: false }, 'glass');
-    return { stone: material(plain), paint, wood: paint, leaf: material({ ...plain, ...both }), metal: material({ roughness: .42, metalness: .25, lit }), floor: material({ roughness: .25, lit }, 'floor'),
-      glass, glow: material({ ...both, lit: false }, 'glow'), clear: material({ roughness: .1, transparent: true, depthWrite: false, lit: false, ...both }, 'clear') };
+    // layer는 sky-surfaces.webp의 몇 번째 무늬, size는 무늬 한 장의 폭, tone은 짙기, bump는 요철, gloss는 비침
+    const paint = { layer: 0, size: .7, tone: 1, bump: .35, ...lit ? { gloss: .02, blur: 4, rim: .22 } : {} };
+    const metal = { layer: 4, size: .5, tone: .8, bump: .18, gloss: lit ? .34 : .2, blur: 2.5, rim: .4, tinted: .8 };
+    return { stone: material({ ...plain, skin: { layer: 2, size: .9, tone: 1, bump: .55 } }), paint: material({ ...plain, roughness: .6, ...both, skin: paint }),
+      panel: material({ ...plain, roughness: .5, skin: { layer: 0, size: 1.1, tone: 1, bump: .12, gloss: .07, seam: 1 } }), concrete: material({ ...plain, skin: { layer: 5, size: 1.75, tone: 1.1, bump: .6 } }),
+      wood: material({ ...plain, roughness: .5, skin: { layer: 3, size: .8, tone: 1.3, bump: .3, ...lit ? { gloss: .04, blur: 3, rim: .4 } : {} } }), carpet: material({ ...plain, roughness: 1, skin: { layer: 6, size: .5, tone: 1.1, bump: .5 } }),
+      leaf: material({ ...plain, ...both }), metal: material({ roughness: .42, metalness: .25, lit, skin: metal }), floor: material({ roughness: .3, lit, skin: { layer: 1, size: .8, tone: 1, bump: .04, gloss: .09, blur: .8, rim: .62 } }),
+      glass: material({ roughness: .2, lit: false }, 'glass'), glow: material({ ...both, lit: false }, 'glow'), clear: material({ roughness: .1, transparent: true, depthWrite: false, lit: false, ...both }, 'clear') };
   };
   const settle = (scene, looks, shade) => {
     const joints = {};
@@ -198,10 +267,34 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
 
   // ---- 모형: 섬은 지도의 다른 모형을 다 받은 뒤, 로비는 처음 다가갈 때 받는다
   let set = null;
+  const outside = wardrobe(false);
+  let fine = null, rooms = null;
   let joints = {}, lobby = null, asked = false, ready = false;
   const inner = () => {
     if (asked) return;
     asked = true;
+    // 무늬 일곱 장을 한 겹씩 쌓는다. 겹마다 따로 되풀이되어 이음매가 없다.
+    const roll = new Image();
+    roll.onload = () => {
+      const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = roll.height;
+      const ink = canvas.getContext('2d', { willReadFrequently: true }); ink.drawImage(roll, 0, 0);
+      const map = new THREE.DataArrayTexture(new Uint8Array(ink.getImageData(0, 0, 512, roll.height).data.buffer), 512, 512, roll.height / 512);
+      Object.assign(map, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 4, needsUpdate: true });
+      shared.skins.value = map;
+    };
+    roll.onerror = () => console.warn('하늘섬 소재 무늬를 불러오지 못했습니다.');
+    roll.src = new URL('../assets/sky-surfaces.webp', import.meta.url).href;
+    new THREE.TextureLoader().load(new URL('../assets/sky-rooms.webp', import.meta.url).href, map => {
+      Object.assign(map, { colorSpace: THREE.SRGBColorSpace, wrapS: THREE.RepeatWrapping }); map.needsUpdate = true;
+      shared.rooms.value = map;
+    }, undefined, () => console.warn('하늘섬 둘레 그림을 불러오지 못했습니다.'));
+    loadModel('sky-suite.glb').then(scene => {
+      const joints = settle(scene, wardrobe(true), false);
+      rooms = createSkySuites(joints);
+      for (const joint of Object.values(joints)) if (joint.parent === root) root.remove(joint);
+      root.add(rooms.group);
+    }).catch(error => console.warn('하늘섬 편집실 모형을 불러오지 못했습니다.', error));
+    loadModel('sky-fine.glb').then(scene => { fine = settle(scene, outside, false).fine; }).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
     loadModel('sky-studio.glb').then(scene => {
       const paint = material({ roughness: .7, lit: 'studio', side: THREE.DoubleSide }), metal = material({ roughness: .42, metalness: .2, lit: 'studio' });
       set = settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false).studio;
@@ -218,31 +311,33 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       faces.forEach(paint => signs.complete && paint());
     }).catch(error => { asked = false; console.warn('하늘섬 로비 모형을 불러오지 못했습니다.', error); });
   };
-  const load = () => loadModel('sky-island.glb').then(scene => { joints = settle(scene, wardrobe(false), true); ready = true; })
+  const load = () => loadModel('sky-island.glb').then(scene => { joints = settle(scene, outside, true); ready = true; })
     .catch(error => console.warn('하늘섬 모형을 불러오지 못했습니다.', error));
   setTimeout(load, 2500);
 
   // ---- 승강기: 부르면 오고, 타면 다음 층으로 간다
-  const body = { y: skyAt.y, cabin: 0, gate: 0 };
+  const body = { y: skyAt.y, cabin: 0, gate: 0, doors: suites.map(() => 0) };
   let ride = null;
   const here = person => { const [u, w] = toPlan(person.x, person.z); return { u, v: person.y - skyAt.y, w }; };
   const levelOf = v => levels.findIndex(level => Math.abs(level.v - v) < .6);
   const elevator = {
     get riding() { return Boolean(ride); },
-    // 승강기 안에 서 있으면 다음에 갈 층
-    next(person) {
+    // 승강기 안에 서 있으면 갈 수 있는 위층과 아래층
+    ways(person) {
       if (!nearSky(person.x, person.z) || ride) return null;
       const { u, v, w } = here(person), at = levelOf(v);
-      return at >= 0 && Math.abs(u - lift.u) < .5 && Math.abs(w - lift.w) < .5 && Math.abs(body.cabin - levels[at].v) < .1 ? levels[(at + 1) % levels.length] : null;
+      return at >= 0 && Math.abs(u - lift.u) < .5 && Math.abs(w - lift.w) < .5 && Math.abs(body.cabin - levels[at].v) < .1 ? liftWays(v) : null;
     },
-    go(person) {
-      const target = elevator.next(person);
+    // way는 'up'이나 'down'. 정하지 않으면 위로, 맨 위에서는 아래로 간다.
+    go(person, way) {
+      const ways = elevator.ways(person), target = ways && (way ? ways[way] : ways.up ?? ways.down);
       if (!target) return false;
       ride = { from: body.cabin, to: target.v, at: 0, long: 1.6 + Math.abs(target.v - body.cabin) * .11 };
       return true;
     },
     move(person, dt) {
       body.y = person.y;
+      swingDoors(body.doors, nearSky(person.x, person.z) ? here(person) : null, dt);
       if (nearSky(person.x, person.z)) body.gate = liftGate(body.gate, here(person), body.cabin, Boolean(ride), dt);
       if (ride) {
         // 문에서 떨어져 서고, 문이 다 닫힌 다음 떠난다
@@ -321,10 +416,12 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       root.worldToLocal(looking);
       const close = Math.hypot(looking.x, looking.z) < 75;
       if (close) inner();
+      if (fine) fine.visible = close;
       // 스튜디오는 1층 가까이에 있을 때만 그린다
       newsroom.group.visible = Boolean(set) && close && looking.y < 6 && Math.hypot(looking.x - 3, looking.z - 3) < 24;
       if (set) set.visible = newsroom.group.visible;
       if (newsroom.group.visible) newsroom.update(time, dt, reducedMotion.matches);
+      rooms?.update(time, body.doors, { u: looking.x, v: looking.y, w: looking.z }, reducedMotion.matches);
       if (!lobby) return;
       for (const name of ['hall', 'cab', 'revolve']) lobby[name].visible = close;
       lobby.cab.position.set(lift.u, body.cabin, lift.w);
