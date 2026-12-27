@@ -534,30 +534,30 @@ import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { createSkyNow } from './src/sky-now.js';
-import { createMapSound } from './src/map-sound.js?v=room';
+import { createMapSound } from './src/map-sound.js?v=sortie';
 import { createNewYear } from './src/new-year.js?v=hanja';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
-import { createJoystick, mapDirection } from './src/joystick.js?v=room';
+import { createJoystick, mapDirection } from './src/joystick.js?v=sortie';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
-import { createPressDrones } from './src/press-drones.js?v=room';
-import { createPressRotation } from './src/press-crew.js?v=room';
+import { createPressDrones } from './src/press-drones.js?v=sortie';
+import { createPressRotation } from './src/press-crew.js?v=sortie';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=room';
+import { createStreetPlay } from './src/street-play.js?v=sortie';
 import { createVanWorld } from './src/van-world.js?v=survey';
-import { createSkyIsland } from './src/sky-island.js?v=room';
-import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=room';
-import { createMagicPortal } from './src/magic-portal.js?v=room';
-import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=room';
-import { createSkyHeli } from './src/sky-heli.js?v=room';
-import { heliSpeed } from './src/heli-motion.js?v=room';
+import { createSkyIsland } from './src/sky-island.js?v=sortie';
+import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=sortie';
+import { createMagicPortal } from './src/magic-portal.js?v=sortie';
+import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=sortie';
+import { createSkyHeli } from './src/sky-heli.js?v=sortie';
+import { heliSpeed } from './src/heli-motion.js?v=sortie';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=deep';
 import { createVanSub } from './src/van-sub.js?v=deep';
 import { createUndersea } from './src/undersea.js?v=deep';
 import { createDeep } from './src/deep-sea.js?v=deep';
-import { vanSpeed } from './src/van-motion.js?v=room';
+import { vanSpeed } from './src/van-motion.js?v=sortie';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -4854,8 +4854,8 @@ const vanWorld = createVanWorld({
 });
 addSky(streetGround, vanWorld, skyIsland.body);
 const pressDrones = createPressDrones(islandStage, updatePressCrew);
-// 드론이 뜰 수 있는 빈자리인가: 하늘섬에서는 벽을, 본섬에서는 건물과 나무의 높이를 본다
-const droneRoom = (x, y, z) => skyIsland.near({ x, z }) && y > skyAt.y - 3 ? (([u, w]) => !skyIsland.wallAt(u, y - skyAt.y, w))(toPlan(x, z)) : streetGround.topAt(x, z) < y - .1;
+// 드론이 뜰 수 있는 빈자리인가: 건물과 나무의 높이를 본다
+const droneRoom = (x, y, z) => streetGround.topAt(x, z) < y - .1;
 const vanWreck = createVanWreck(islandStage, islandStage), vanJet = createVanJet(updatePressCrew.van.model, islandStage);
 const undersea = createUndersea({ scene, stage: islandStage, voyage: islandVoyage, sky, ocean, ambient, sun, environment: { get sky() { return updateMapEnvironment.sky; }, hideSky: () => updateMapEnvironment.hideSky() },
   turtle: islandTurtle, deep, renderer, keep: part => part === updatePressCrew.van.model || part === islandTurtle.shell || /^(cruise-|van-|island-shore)/.test(part.name) });
@@ -5500,9 +5500,7 @@ const clock = new THREE.Clock();
   updatePressCrew(t, !panelOpen && !document.hidden, reducedMotion.matches);
   if (onStreet) updateStreet(t, panelOpen);
   if (onBoat) { fightAtSea(t); followBoat(t); }
-  { const walker = characterView?.kind === 'street' ? streetPlay.body : null;
-    pressDrones.update(t, { running: !panelOpen && !document.hidden, steady: reducedMotion.matches, clear: droneRoom,
-      guest: walker && { member: streetPlay.member, x: walker.x, y: walker.y, z: walker.z, yaw: walker.yaw, shown: streetPlay.member.person.visible && !streetPlay.driving && !streetPlay.busy && !filmMode.on && !skyIsland.studio.air } }); }
+  pressDrones.update(t, { running: !panelOpen && !document.hidden, steady: reducedMotion.matches, clear: droneRoom });
   const cameraPullback = islandTurtle.operating ? (camera.aspect < .75 ? .53 : .44)
     : (camera.aspect < .75 ? .45 : .40);
   const turtleZoom = 1 - islandTurtle.framing * cameraPullback;

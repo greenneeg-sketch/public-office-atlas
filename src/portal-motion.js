@@ -1,6 +1,6 @@
 // 붉은 고리의 마법 포탈: 주문을 외우면 열리고, 걸어 들어가면 국회 앞에 열린 포탈에서 걸어 나온다.
 // 화면과 떼어 두어 따로 시험한다. 자리는 { x, z, yaw }이고 yaw는 앞면이 보는 쪽이다.
-import { deckAt, redRing, skyAt, toPlan, toStage } from './sky-plan.js?v=room';
+import { deckAt, redRing, skyAt, toPlan, toStage } from './sky-plan.js?v=sortie';
 
 export const spellTimes = { open: 1.8, wait: 25, enter: .6, arrive: 1.25, out: 1.15, linger: 1.3, close: .8 };
 const clamp = value => Math.min(1, Math.max(0, value));

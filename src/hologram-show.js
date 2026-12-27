@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
 import { crewPose } from './crew-pose.js?v=grip';
-import { createFigure } from './press-figure.js?v=room';
-import { coast, hologramState, inRoom, isles, onMap, seoul, table, weatherLine } from './hologram-plan.js?v=room';
+import { createFigure } from './press-figure.js?v=sortie';
+import { coast, hologramState, inRoom, isles, onMap, seoul, table, weatherLine } from './hologram-plan.js?v=sortie';
 
 // 뉴스 스튜디오의 홀로그램: 떠오르는 국회의사당, 국회 앞에서 연결된 기자, 한반도 날씨. 차례는 hologram-plan.js.
 // 의사당은 지도에서 쓰는 모형 그대로다. 앵커와 기자는 지어낸 사람이다.

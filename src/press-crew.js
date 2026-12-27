@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=new-year';
 import { crewPose } from './crew-pose.js?v=grip';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=room';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=sortie';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -473,6 +473,7 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
         : 0;
       const settled = stint === startStop ? 1 : smoothstep(phase, 0, 1.2);
       const record = settled * (1 - smoothstep(phase, depart - 1.25, depart));
+      members.working = !walking && record > .6;              // 드론은 이때만 뜬다
       for (const [i, member] of members.entries()) {
         if (member.held) continue;
         const { person, head, camera, notebook, tally } = member;

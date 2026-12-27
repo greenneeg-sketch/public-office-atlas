@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { box, dice, font, paint, scope, shot } from './screen-paint.js';
-import { seven, suites } from './sky-plan.js?v=room';
+import { seven, suites } from './sky-plan.js?v=sortie';
 import { createSuiteShow } from './suite-show.js';
 
 const sign = (text, back, tone = '#fff', size = .5) => (ink, w, h) => { box(ink, back, 0, 0, w, h); ink.fillStyle = tone; ink.textAlign = 'center'; ink.textBaseline = 'middle'; ink.font = `800 ${h * size}px ${font}`; ink.fillText(text, w / 2, h * .53); };

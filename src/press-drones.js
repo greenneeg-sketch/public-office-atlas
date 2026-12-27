@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { loadFigure } from './figures.js?v=new-year';
-import { createDrone, escort, escortOne, flyDrone, makeRoom, wingSize } from './wing-motion.js';
+import { createDrone, escort, flyDrone, makeRoom, sortie, wingSize } from './wing-motion.js?v=sortie';
 
-// 기자단마다 초소형 촬영 드론 세 대가 따라다닌다. 모형은 scripts/blender/press_drone.py, 움직임은 wing-motion.js.
+// 기자단이 취재하는 동안 초소형 촬영 드론 세 대가 떠서 함께 찍는다. 모형은 scripts/blender/press_drone.py, 움직임은 wing-motion.js.
 const scale = .165, props = [-1, 1].flatMap(x => [-1, 1].map(z => [x * .335, .018, z * .315, x * z]));
-const { clamp, smoothstep } = THREE.MathUtils;
+const { clamp } = THREE.MathUtils;
 
 export function createPressDrones(stage, crew) {
-  const wings = crew.squads.map(members => ({ members, drones: Array.from({ length: wingSize }, createDrone), middle: null, moving: 0, yaw: 0 }));
+  const wings = crew.squads.map(members => ({ members, drones: Array.from({ length: wingSize }, createDrone) }));
   const count = wings.length * wingSize, root = new THREE.Group(), bodies = [], spinning = [];
   root.name = 'press-drones';
   stage.add(root);
@@ -30,34 +30,24 @@ export function createPressDrones(stage, crew) {
   let last = null;
   return {
     root, wings,
-    // guest: 직접 조종하는 사람 { member, x, y, z, yaw }. shown이 false면(차 안, 눈높이 시점 등) 드론은 접힌다.
     // clear(x, y, z): 그 자리가 비어 있는가
-    update(time, { running, steady, guest, clear }) {
+    update(time, { running, steady, clear }) {
       const dt = clamp(time - (last ?? time), 0, .05);
       last = time;
       if (!bodies.length || !running) return;
       const beat = steady ? 0 : time;
       wings.forEach((wing, k) => {
-        const { members, drones } = wing, mine = guest && members.includes(guest.member);
-        let goals;
-        if (mine) goals = drones.map((_, i) => guest.shown ? escortOne(i, guest, beat + k) : null);
-        else {
-          const seen = members.filter(({ person }) => person.visible), n = members.length;
-          const middle = { x: 0, y: 0, z: 0 };
-          for (const { person: { position } } of members) { middle.x += position.x / n; middle.y += position.y / n; middle.z += position.z / n; }
-          if (wing.middle && dt > 0) {
-            const dx = middle.x - wing.middle.x, dz = middle.z - wing.middle.z, pace = Math.hypot(dx, dz) / dt;
-            wing.moving += (smoothstep(pace, .15, .7) - wing.moving) * (1 - Math.exp(-2.5 * dt));
-            if (pace > .15) { const go = Math.atan2(dx, dz) - wing.yaw; wing.yaw += Math.atan2(Math.sin(go), Math.cos(go)) * (1 - Math.exp(-3 * dt)); }
-          }
-          wing.middle = middle;
-          const { position, rotation } = members[0].person, lead = { x: position.x, y: position.y, z: position.z, yaw: rotation.y };
-          goals = drones.map((_, i) => seen.length ? escort(i, { lead, middle: { ...middle, yaw: wing.yaw }, moving: wing.moving }, beat + k * 9) : null);
-        }
+        // 직접 조종하느라 자리를 뜬 사람은 빼고, 남아서 취재하는 사람들을 따라다닌다
+        const { members, drones } = wing, crew = members.filter(({ held, person }) => !held && person.visible), on = Boolean(members.working && crew.length);
+        const team = crew.length ? crew : members, middle = { x: 0, y: 0, z: 0 };
+        for (const { person: { position } } of team) { middle.x += position.x / team.length; middle.y += position.y / team.length; middle.z += position.z / team.length; }
+        const { position, rotation } = team[0].person, lead = { x: position.x, y: position.y, z: position.z, yaw: rotation.y };
         drones.forEach((drone, i) => {
-          const goal = goals[i] && makeRoom(goals[i], clear);
-          if (steady && goal) drone.placed = false;            // 움직임 줄이기에서는 제자리에 떠 있기만 한다
-          flyDrone(drone, goal, dt);
+          const from = team[i % team.length].person.position, home = { x: from.x, y: from.y + 1.02, z: from.z };
+          const goal = sortie(drone, on ? makeRoom(escort(i, { lead, middle }, beat + k * 9), clear) : null, home, on);
+          if (steady && !on) Object.assign(drone, { size: 0, placed: false });      // 움직임 줄이기에서는 제자리에 떠 있기만 한다
+          else if (steady && goal) drone.placed = false;
+          flyDrone(drone, steady && !on ? null : goal, dt);
           const index = k * wingSize + i, grown = Math.max(1e-4, drone.size * scale);
           lean.set(drone.pitch, drone.yaw, drone.roll);
           body.compose(at.set(drone.x, drone.y + (steady ? 0 : Math.sin(time * 2.3 + index * 1.7) * .012), drone.z), turn.setFromEuler(lean), size.setScalar(grown));

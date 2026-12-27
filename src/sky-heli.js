@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=new-year';
-import { helipad, skyAt, toStage } from './sky-plan.js?v=room';
-import { createHeli } from './heli-motion.js?v=room';
+import { helipad, skyAt, toStage } from './sky-plan.js?v=sortie';
+import { createHeli } from './heli-motion.js?v=sortie';
 
 const { damp, lerp, smoothstep } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
