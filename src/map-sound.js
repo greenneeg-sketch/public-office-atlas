@@ -113,6 +113,11 @@ export function createEngine(ctx) {
       for (let i = 0; i < 26; i++) hiss(out, t + i * .06 + Math.random() * .05, { from: 3200 + Math.random() * 4200, q: 3, attack: .001, decay: .03 + Math.random() * .05, gain: .10 + Math.random() * .16 });
       for (const [f, late] of [[196, 0], [294, .35], [392, .7], [587, 1.15]]) tone(out, t + late, { type: 'triangle', from: f, to: f * 1.01, attack: .12, hold: .3, decay: 1.5, gain: .07 });
     },
+    // 홀로그램이 떠오르는 맑은 울림
+    beam(out, t) {
+      for (const [f, late] of [[523, 0], [784, .12], [1047, .24], [1568, .36]]) tone(out, t + late, { type: 'sine', from: f, to: f * 1.005, attack: .06, hold: .15, decay: 1.1, gain: .055 });
+      hiss(out, t, { from: 1800, to: 6200, glide: .9, q: 1.2, attack: .2, decay: .7, gain: .05 });
+    },
     warp(out, t) {
       hiss(out, t, { from: 260, to: 2400, glide: .55, q: 1.1, attack: .30, decay: .75, gain: .42, source: brown }); hiss(out, t, { from: 900, to: 5200, glide: .5, q: .8, attack: .28, decay: .5, gain: .16 });
       tone(out, t, { from: 92, to: 210, glide: .6, attack: .15, decay: .8, gain: .20 });

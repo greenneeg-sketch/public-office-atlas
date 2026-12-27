@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=new-year';
-import { doorLine, fallAngle, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=wing';
-import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=wing';
-import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=wing';
+import { doorLine, fallAngle, guests, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=holo';
+import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=holo';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=holo';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
@@ -223,7 +223,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   signs.addEventListener('load', () => faces.forEach(paint => paint()), { once: true });
   signs.src = signature;
 
-  const newsroom = createSkyStudio({ sheet, plate });
+  const newsroom = createSkyStudio({ sheet, plate, toPlan: shared.toPlan });
   newsroom.group.visible = false;
   root.add(newsroom.group);
 
@@ -446,7 +446,8 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       // 스튜디오는 1층 가까이에 있을 때만 그린다
       newsroom.group.visible = Boolean(set) && close && looking.y < 6 && Math.hypot(looking.x - 3, looking.z - 3) < 24;
       if (set) set.visible = newsroom.group.visible;
-      if (newsroom.group.visible) newsroom.update(time, dt, reducedMotion.matches);
+      if (newsroom.group.visible) newsroom.update(time, dt, reducedMotion.matches, { eye: { u: looking.x, w: looking.z }, guest: person && nearSky(person.x, person.z) ? here(person) : null, narrow: camera.aspect < .75, span: 2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect / camera.zoom });
+      else guests.host = null;
       rooms?.update(time, body.doors, { u: looking.x, v: looking.y, w: looking.z }, reducedMotion.matches);
       if (!lobby) return;
       if (close) board.tick();

@@ -1,5 +1,6 @@
 // 하늘섬의 자리와, 그 위 SBS 사옥의 벽·바닥·승강기. 화면과 떼어 두어 따로 시험한다.
 // 안쪽 좌표(u, v, w)는 scripts/blender/sky_island.py와 같다: 윗면이 v=0, 정문이 +w, 사무동이 -u, 스튜디오동이 +u.
+import { makeWay } from './hologram-plan.js';
 export const skyAt = { x: 92, y: 23, z: -262, yaw: -.62, reach: 50 };
 const cos = Math.cos(skyAt.yaw), sin = Math.sin(skyAt.yaw);
 export const toPlan = (x, z) => { const dx = x - skyAt.x, dz = z - skyAt.z; return [dx * cos - dz * sin, dx * sin + dz * cos]; };
@@ -147,10 +148,12 @@ const onDrum = (u, v, w, more = 0) => {
   const du = Math.abs(u - drum.u), dw = Math.abs(w - drum.w), r = Math.hypot(du, dw);
   return v > -.5 && v < drum.high && (r < .06 + more || Math.abs(r - drum.r) < .05 + more && Math.atan2(dw, du) < drum.bend);
 };
-// 회전문에 들어선 사람을 가운데 기둥 옆으로 비켜 보낸다. 들어갈 때와 나올 때 모두 오른쪽으로 돈다.
+// 스튜디오에서 앵커와 겹친 사람을 옆으로, 회전문에 들어선 사람을 가운데 기둥 옆으로 비켜 보낸다. 들어갈 때와 나올 때 모두 오른쪽으로 돈다.
 export function usher(person, dt) {
   if (!nearSky(person.x, person.z)) return;
-  const [u, w] = toPlan(person.x, person.z), du = u - drum.u, dw = w - drum.w, r = Math.hypot(du, dw);
+  const [u, w] = toPlan(person.x, person.z), v = person.y - skyAt.y, aside = Math.abs(v) < 1 && makeWay(guests.host, u, w, dt);
+  if (aside) { if (!shut(aside[0], v, aside[1])) [person.x, person.z] = toStage(...aside); return; }
+  const du = u - drum.u, dw = w - drum.w, r = Math.hypot(du, dw);
   if (Math.abs(person.y - skyAt.y) > 1 || r > 1.25 || Math.abs(du) > .8) return;
   const side = Math.abs(du) > .12 ? Math.sign(du) : dw > 0 ? 1 : -1, gap = side * .45 - du;
   [person.x, person.z] = toStage(u + Math.sign(gap) * Math.min(Math.abs(gap), 3 * dt), w);
@@ -162,6 +165,8 @@ export function turnDrum(angle, guest, dt) {
   const off = angle + Math.atan2(dw, du), gap = off - Math.round(off / (Math.PI / 2)) * Math.PI / 2;
   return angle - gap * (1 - Math.exp(-16 * dt));
 }
+// 홀로그램 앞을 걷는 앵커의 지금 자리(hologram-show.js가 적는다)
+export const guests = { host: null };
 // 앵커가 서는 자리: 테이블과 LED 벽 사이
 export const onAir = (u, w, v) => inStudio(u, v, w) && v > -.5 && Math.abs(u - studio.u) < 1.7 && w < studio.w - 2.4 && Math.hypot(u - studio.u, w - studio.w) > 2.7;
 

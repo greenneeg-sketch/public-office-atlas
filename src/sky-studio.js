@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { screenWall, studio } from './sky-plan.js?v=wing';
+import { createHologramShow } from './hologram-show.js';
+import { guests, screenWall, studio } from './sky-plan.js?v=holo';
 
 // 하늘섬 사옥 1층의 뉴스 스튜디오. 모형은 scripts/blender/sky_studio.py, 벽 계산은 sky-plan.js.
 // 휘어진 LED 벽의 그림은 여기서 직접 그린다. 바닥과 테이블은 거울 카메라 없이 LED 벽을 계산으로 비춘다.
@@ -81,10 +82,34 @@ function dusk(ink, w, h) {
   }
 }
 
-export function createSkyStudio({ sheet, plate }) {
-  const scenes = [sheet(2560, 512, title), sheet(2560, 512, dusk)];
-  stageUniforms.ledFrom.value = scenes[0]; stageUniforms.ledTo.value = scenes[1];
+// 현장 연결 화면: 이 지도의 국회 앞을 찍은 그림(suite-footage.webp의 첫 칸)
+function field(ink, w, h, picture) {
+  const back = ink.createLinearGradient(0, 0, w, 0);
+  back.addColorStop(0, '#0a1428'); back.addColorStop(.5, '#123a78'); back.addColorStop(1, '#0a1428');
+  ink.fillStyle = back; ink.fillRect(0, 0, w, h);
+  ink.fillStyle = 'rgba(120,190,255,.10)'; for (let x = 0; x < w; x += 64) ink.fillRect(x, 0, 2, h);
+  for (const x of [w * .16, w * .5, w * .84]) {
+    const wide = h * 1.42, high = wide * 9 / 16, y = h * .09;
+    ink.fillStyle = '#7fc4ff'; ink.fillRect(x - wide / 2 - 4, y - 4, wide + 8, high + 8);
+    if (picture) ink.drawImage(picture, 0, 0, picture.width / 4, picture.height / 2, x - wide / 2, y, wide, high); else { ink.fillStyle = '#1b2c48'; ink.fillRect(x - wide / 2, y, wide, high); }
+  }
+}
+
+export function createSkyStudio({ sheet, plate, toPlan }) {
+  let picture = null;                                        // 간판 글꼴이 늦게 와 다시 칠할 때도 남아 있어야 한다
+  const link = sheet(2560, 512, (ink, w, h) => field(ink, w, h, picture)), scenes = [sheet(2560, 512, title), sheet(2560, 512, dusk), link];
+  const show = createHologramShow({ toPlan });
+  let filmed = false;
+  const film = () => {
+    if (filmed) return;
+    filmed = true;
+    const file = new Image();
+    file.onload = () => { picture = file; const { image } = link; field(image.getContext('2d'), image.width, image.height, picture); link.needsUpdate = true; };
+    file.src = new URL('../assets/suite-footage.webp', import.meta.url).href;
+  };
+  stageUniforms.ledFrom.value = scenes[0]; stageUniforms.ledTo.value = scenes[0];
   const group = new THREE.Group();
+  group.add(show.group);
   const height = screenWall.high - screenWall.low, span = screenWall.to - screenWall.from;
   const led = new THREE.Mesh(new THREE.CylinderGeometry(screenWall.r, screenWall.r, height, 64, 1, true, Math.PI / 2 - screenWall.to, span),
     new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: stageUniforms,
@@ -124,14 +149,19 @@ export function createSkyStudio({ sheet, plate }) {
   const lamp = new THREE.MeshBasicMaterial({ color: 0x4a1512 }), red = new THREE.Color(0xff2b1f), off = new THREE.Color(0x4a1512);
   let air = false;
   return {
-    group, lamp,
+    group, lamp, show,
     get air() { return air; },
     set air(on) { air = on; lamp.color.copy(on ? red : off); },
-    // 두 그림을 14초마다 천천히 바꾼다. 방송 중에는 노을 진 도심에 머문다.
-    update(time, dt, still) {
-      const goal = air ? 1 : still ? 0 : Math.floor(time / 14) % 2, { ledMix } = stageUniforms;
-      const step = dt / 1.6;
-      ledMix.value += Math.max(-step, Math.min(step, goal - ledMix.value));
+    // 두 그림을 14초마다 천천히 바꾼다. 방송 중에는 노을 진 도심에, 현장을 연결하면 국회 앞 화면에 머문다.
+    update(time, dt, still, scene) {
+      film();
+      const now = show.update(time, dt, { still, air, ...scene });
+      guests.host = show.host;
+      const goal = scenes[now.name === 'link' && now.reporter > .02 ? 2 : air ? 1 : still || now.land > .02 ? 0 : Math.floor(time / 14) % 2], { ledFrom, ledTo, ledMix } = stageUniforms;
+      if (ledMix.value === 0 && goal !== ledFrom.value) ledTo.value = goal;
+      if (ledTo.value === ledFrom.value) return;
+      ledMix.value = Math.min(1, ledMix.value + dt / 1.2);
+      if (ledMix.value === 1) { ledFrom.value = ledTo.value; ledMix.value = 0; }
     }
   };
 }

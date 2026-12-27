@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js?v=wing';
-import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=wing';
-import { createVan, driveVan } from './van-motion.js?v=wing';
-import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=wing';
+import { besideCar, createWalker, doorstep, turnBetween, walk } from './street-motion.js?v=holo';
+import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=holo';
+import { createVan, driveVan } from './van-motion.js?v=holo';
+import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=holo';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
