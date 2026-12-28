@@ -51,7 +51,7 @@ export function createSkyHeli(stage) {
   }
 
   const [padX, padZ] = toStage(helipad.u, helipad.w), home = [padX, skyAt.y + helipad.v, padZ, skyAt.yaw + helipad.yaw];
-  let asked = false, ready = false, heli = createHeli(...home), glance = 0;
+  let asked = false, ready = false, away = false, heli = createHeli(...home), glance = 0;
   const lamps = [];
   function load() {
     if (asked) return;
@@ -71,6 +71,8 @@ export function createSkyHeli(stage) {
   }
   return {
     root, load,
+    // 합체해 우주선이 된 동안에는 그리지 않는다(moon-trip.js)
+    set away(value) { away = value; root.visible = ready && !value; },
     get ready() { return ready; },
     get state() { return heli; },
     // 놀이를 끝내면 헬리포트로 돌려놓는다.
@@ -78,7 +80,7 @@ export function createSkyHeli(stage) {
     // near는 카메라가 헬기 가까이 있는지. 멀면 받지도 그리지도 않는다.
     update(dt, time, order, manned, steady, near) {
       if (near) load();
-      root.visible = ready && near;
+      root.visible = ready && near && !away;
       if (!root.visible) return;
       root.position.set(heli.x, heli.y, heli.z);
       root.rotation.set(0, heli.yaw, 0);

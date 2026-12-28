@@ -260,6 +260,20 @@
   .film-result-actions button { flex: 1; min-height: 46px; border: 1px solid #ffffff3d; border-radius: 12px; background: #ffffff17; color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
   .film-result-actions #film-save { background: #f6fafb; color: #102a34; }
   .film-result-actions button:focus-visible { outline: 3px solid #fce5a3; outline-offset: 2px; }
+  #space-veil { position: fixed; inset: 0; z-index: 12; background: #020308; opacity: 0; pointer-events: none; }
+  #space-count { position: fixed; z-index: 16; left: 50%; top: 26%; margin: 0; transform: translate(-50%, -50%); color: #fff; font-size: clamp(72px, 17vmin, 168px);
+    font-weight: 800; line-height: 1; white-space: nowrap; text-shadow: 0 4px 26px #06131bb0; pointer-events: none; }
+  #space-count:empty { display: none; }
+  #space-count.pop { animation: count-pop .85s ease-out; }
+  @keyframes count-pop { from { transform: translate(-50%, -50%) scale(1.7); opacity: 0; } 30% { opacity: 1; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #space-count.pop { animation: none; } }
+  #space-mark { position: fixed; z-index: 13; left: 0; top: 0; padding: 5px 11px; border-radius: 999px; background: #102a34d9; color: #ffe9b8; font-size: 13px; font-weight: 700;
+    white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+  #space-mark[hidden] { display: none; }
+  #character-controls #moon-merge { background: #ffcf5c; color: #17303a; }
+  #character-controls #moon-merge:active { background: #f3b93a; }
+  #character-controls #moon-merge kbd { color: #5b4309; }
+  body.in-space :is(#sky-now, .press-speech) { visibility: hidden; }
   #boat-gauge[hidden] { display: none; }
   #boat-gauge { position: fixed; z-index: 16; left: 50%; top: calc(var(--toolbar-height, 62px) + var(--tip-drop, 0px) + 18px); transform: translateX(-50%);
     display: flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: #102a34eb; color: #f6fafb;
@@ -461,7 +475,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"4c0d40b8","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","moon-base.glb":"e3641cfa","moon-rocket.glb":"64ac6faa","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"4c0d40b8","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -508,6 +522,9 @@
   <button type="button" id="spell-cast">주문 외우기<kbd>F</kbd></button>
 </section>
 <div id="boat-gauge" hidden><b></b><i></i></div>
+<div id="space-veil" aria-hidden="true"></div>
+<p id="space-count" role="status"></p>
+<div id="space-mark" hidden></div>
 <section id="live-screen" hidden aria-label="SBS 뉴스 라이브 전광판">
   <div class="live-frame" hidden></div>
   <div class="live-bar">
@@ -550,6 +567,7 @@
     <button type="button" id="character-jump"><span>점프</span><kbd hidden>Q</kbd></button>
     <button type="button" id="character-action"><span>브레스</span><kbd>F</kbd></button>
     <button type="button" id="van-boost" hidden>부스터<kbd>Shift</kbd></button>
+    <button type="button" id="moon-merge" hidden><span>합체</span><kbd>G</kbd></button>
     <button type="button" id="ship-fire" hidden>용머리 불<kbd>E</kbd></button>
     <button type="button" id="drone-shape" hidden></button>
     <button type="button" id="film-open" hidden>촬영<kbd>C</kbd></button>
@@ -589,7 +607,7 @@ import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { isSantaSeason } from './src/santa-season.js?v=2027';
 import { createSkyNow } from './src/sky-now.js?v=santa';
-import { createMapSound } from './src/map-sound.js?v=year';
+import { createMapSound } from './src/map-sound.js?v=moon';
 import { createNewYear } from './src/new-year.js?v=year';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
 import { createJoystick, mapDirection } from './src/joystick.js?v=relay';
@@ -606,7 +624,9 @@ import { createSkyIsland } from './src/sky-island.js?v=light';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
-import { createSkyHeli } from './src/sky-heli.js?v=relay';
+import { createSkyHeli } from './src/sky-heli.js?v=moon';
+import { createMoonTrip } from './src/moon-trip.js?v=moon';
+import { canMerge, flightSpeed } from './src/moon-flight.js?v=moon';
 import { heliSpeed } from './src/heli-motion.js?v=relay';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=door';
@@ -3927,6 +3947,7 @@ for (const [button, run, lift] of [
   [characterJumpButton, () => characterAction('jump'), 'descend'],
   [characterActionButton, () => characterAction('primary')],
   [shipFireButton, () => characterAction('fire')],
+  [document.querySelector('#moon-merge'), () => useMerge()],
   [vanBoostButton, () => { vanBurstUntil = clock.getElapsedTime() + 2; }],
   [droneShapeButton, switchPhotoShape],
   [filmOpenButton, openFilm],
@@ -4009,6 +4030,11 @@ addEventListener('keydown', event => {
   if (characterView.kind === 'boat' && event.code === 'KeyE') {
     event.preventDefault();
     characterAction('fire');      // 누르고 있으면 되풀이된다
+    return;
+  }
+  if (event.code === 'KeyG' && characterView.kind === 'street') {
+    event.preventDefault();
+    if (!event.repeat && !mergeButton.hidden) useMerge();
     return;
   }
   if (event.code === 'KeyF' || (event.code === 'Space' && !event.target.closest?.('button'))) {
@@ -4895,7 +4921,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|drone-relay)/;
+const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|moon-ship|drone-relay)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -4974,6 +5000,11 @@ const streetPlay = createStreetPlay({
     return { building, x: center.x, z: center.y, yaw: buildingFacing(building), inner: { x: inner.x, z: inner.y }, height };
   })
 });
+// 취재차량과 헬기가 합체한 달 우주선. 모형은 둘이 가까워질 때 받는다.
+const moonTrip = createMoonTrip({ renderer, stage: islandStage, van: updatePressCrew.van.model, copter: skyHeli, coarse: coarsePointer, view: camera, controls, orbit: characterOrbit,
+  floorAt: (x, z) => skyIsland.near({ x, z }) ? streetPlay.vehicle?.y ?? 0 : streetGround.topAt(x, z),
+  page: { voyage: () => islandVoyage.position, veil: document.querySelector('#space-veil'), count: document.querySelector('#space-count'), mark: document.querySelector('#space-mark') } });
+const mergeButton = document.querySelector('#moon-merge'), mergeLabel = mergeButton.querySelector('span');
 let vanControls = '', vanLift = { way: 0, until: 0 }, vanBurstUntil = 0, vanDistance = 3.9, vanStart = 0;
 const streetTip = document.querySelector('#street-tip');
 let streetViewAt = -Infinity, streetJump = false, streetReach = 3, streetStart = 0, streetPanelSeen = false, streetSize = 0;
@@ -5025,6 +5056,9 @@ function closeFilm() {
   renderer.domElement.focus({ preventScroll: true });
 }
 function endStreetPlay() {
+  moonTrip.cancel();
+  document.body.classList.remove('in-space');
+  mergeButton.hidden = true;
   portalViews.length = 0;
   filmMode.close();
   updatePressCrew.light(0);
@@ -5059,7 +5093,57 @@ function airCamera(dt) {
   airLook.set(lookX, skyAt.y + (narrow ? .56 : .62), lookZ).add(islandVoyage.position);
   camera.position.lerp(airSpot, ease); controls.target.copy(airAim.lerp(airLook, ease));
 }
+// 합체 단추: 나란히 서 있으면 합체하고, 우주에서는 지구와 달 가운데 갈 곳을 바꾼다
+const mergeable = () => streetPlay.driving && !streetPlay.busy && canMerge(streetPlay.car, skyHeli.state);
+function useMerge() {
+  if (moonTrip.active) { moonTrip.head(moonTrip.goal === 'moon' ? 'earth' : 'moon'); return; }
+  if (!mergeable()) return;
+  moonTrip.load();
+  if (!moonTrip.ready) { streetNote = { text: '우주선을 준비하고 있어요 · 잠시 뒤 다시 눌러 주세요', until: clock.getElapsedTime() + 2 }; return; }
+  clearCharacterInput();
+  moonTrip.begin(streetPlay.member.person, reducedMotion.matches);
+}
+function tripMessage(time) {
+  const { phase } = moonTrip;
+  if (vanSeen.at !== phase) { vanSeen.at = phase; vanStart = time; }
+  if (phase === 'merge') return '취재차량과 SBS 헬기가 합체하고 있어요';
+  if (phase === 'space') {
+    if (time - vanStart > 11) return '';
+    if (moonTrip.goal === 'earth') return coarsePointer ? '지구로 돌아가는 길 · 왼쪽 스틱으로 조종' : '지구로 돌아가는 길 · WASD 조종 · Shift 부스터';
+    return coarsePointer ? '왼쪽 스틱으로 조종 · 손을 떼면 달을 향해 날아갑니다' : 'WASD 조종 · Shift 부스터 · 손을 떼면 달을 향해 날아갑니다';
+  }
+  if (phase === 'moon') return time - vanStart > 12 ? '' : coarsePointer ? '달에 도착! 옥토끼가 떡방아를 찧고 있어요 · 왼쪽 스틱을 밀면 가까이 봅니다' : '달에 도착! 옥토끼가 떡방아를 찧고 있어요 · W·S로 가까이, 드래그로 둘러보기';
+  if (phase === 'split') return '다시 취재차량과 헬기로 나뉩니다';
+  return '';
+}
+function updateMoonTrip(time) {
+  const { dt } = characterOrbit;
+  const ended = moonTrip.update(dt, time, { turn: steering.strafe, climb: THREE.MathUtils.clamp(steering.throttle + steering.lift, -1, 1), boost: steering.boost || time < vanBurstUntil });
+  for (const { name, power } of moonTrip.events) mapSound.play(name, null, hearing, power);
+  moonTrip.events.length = 0;
+  document.body.classList.toggle('in-space', moonTrip.away);
+  if (ended) {
+    streetTilt = streetHeight = NaN; streetReach = vanDistance = 6; streetViewAt = time; vanControls = '';
+    streetNote = { text: '무사히 돌아왔어요', until: time + 3 };
+    return;
+  }
+  const flying = moonTrip.phase === 'space', offered = flying || moonTrip.phase === 'moon', label = moonTrip.goal === 'moon' ? '지구로' : '달로';
+  for (const button of [characterActionButton, characterJumpButton, characterRiseButton, filmOpenButton]) if (!button.hidden) button.hidden = true;
+  if (vanBoostButton.hidden === flying) vanBoostButton.hidden = !flying;
+  if (mergeButton.hidden === offered) mergeButton.hidden = !offered;
+  if (mergeLabel.textContent !== label) mergeLabel.textContent = label;
+  if (boatGauge.hidden === flying) boatGauge.hidden = !flying;
+  if (flying) {
+    const { speed, boosting } = moonTrip.ship, text = `달 우주선 · ${boosting > .3 ? '부스터' : '순항'}`;
+    if (boatGaugeText.textContent !== text) boatGaugeText.textContent = text;
+    boatGauge.style.setProperty('--pace', Math.min(1, speed / flightSpeed.boost).toFixed(3));
+    boatGauge.classList.toggle('boosting', boosting > .3);
+  }
+  const message = tripMessage(time);
+  if (streetTip.textContent !== message) streetTip.textContent = message;
+}
 function useVan() {
+  if (moonTrip.active) return;
   if (streetPlay.canCast) { castSpell(); return; }
   if (streetPlay.floors) { streetPlay.ride(); return; }
   if (atAnchorDesk()) { goOnAir(!skyIsland.studio.air); return; }
@@ -5210,6 +5294,8 @@ function skyMessage(time) {
   if (streetPlay.canCast) return '';
   if (streetPlay.canFly()) return `SBS 헬기 · ${press} 누르면 타고 날 수 있어요`;
   if (streetPlay.canBoard()) return `취재차량 · ${press} 누르면 타고 날아갈 수 있어요`;
+  if (mergeable()) return coarsePointer ? '취재차량과 SBS 헬기가 만났어요 · 합체를 누르면 우주선이 됩니다' : '취재차량과 SBS 헬기가 만났어요 · G를 누르면 합체합니다';
+  if (driving && !streetPlay.flying && Math.hypot(body.x - skyHeli.state.x, body.z - skyHeli.state.z) < 26 && body.y > skyAt.y + 20) return 'SBS 헬기 옆에 내려앉으면 합체할 수 있어요';
   if (streetPlay.flying) return heliMessage(time);
   if (driving) return body.mode === 'air' ? 'SBS 하늘섬 · 광장이나 옥상 헬리포트에 내려앉아 보세요' : vanMessage(time);
   if (body.y - skyAt.y > 30) return time - streetStart < 60 ? '옥상 헬리포트 · 계단을 오르면 SBS 헬기를 탈 수 있어요' : '';
@@ -5235,6 +5321,7 @@ function streetMessage(time) {
   if (skyIsland.near(streetPlay.body)) return skyMessage(time);
   const door = streetPlay.nearDoor(streetPlay.driving ? 3 : 2.4);
   if (door && !(streetPlay.flying && (streetPlay.vehicle.altitude > 3 || streetPlay.vehicle.refused))) return `${door.building.name} · ${streetPlay.driving ? `${streetPlay.flying ? '헬기' : '차'}에서 내려 현관으로 들어가세요` : '현관으로 들어가면 조직도가 열립니다'}`;
+  if (mergeable()) return coarsePointer ? '취재차량과 SBS 헬기가 만났어요 · 합체를 누르면 우주선이 됩니다' : '취재차량과 SBS 헬기가 만났어요 · G를 누르면 합체합니다';
   if (streetPlay.canFly()) return coarsePointer ? 'SBS 헬기 · 타기 단추를 누르세요' : 'SBS 헬기 · F를 누르면 탑니다';
   if (streetPlay.flying) return heliMessage(time);
   if (streetPlay.canBoard()) return coarsePointer ? '취재차량 · 타기 단추를 누르세요' : '취재차량 · F를 누르면 탑니다';
@@ -5308,6 +5395,7 @@ function trailBehind(body, time, dt) {
 }
 function updateStreet(time, panelOpen) {
   fly = null;
+  if (moonTrip.active) { updateMoonTrip(time); return; }
   const { dt } = characterOrbit;
   if (streetPlay.inside) {
     if (panelOpen) streetPanelSeen = true;
@@ -5382,6 +5470,11 @@ function updateStreet(time, panelOpen) {
   if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.studio.air) airCamera(dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
   const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : atAnchorDesk() || streetPlay.canFly() || streetPlay.canBoard();
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
+  const joinable = mergeable();
+  // 헬기 가까이 가면 우주선과 달을 미리 받아 둔다
+  if (driving && frameCount % 30 === 0 && Math.hypot(streetPlay.car?.x - skyHeli.state.x, streetPlay.car?.z - skyHeli.state.z) < 30) moonTrip.load();
+  if (mergeButton.hidden === joinable) mergeButton.hidden = !joinable;
+  if (joinable && mergeLabel.textContent !== '합체') mergeLabel.textContent = '합체';
   const label = driving ? '내리기' : skyIsland.studio.air ? '방송 끝' : atAnchorDesk() ? '방송' : '타기';
   if (characterActionLabel.textContent !== label) characterActionLabel.textContent = label;
   const filmable = streetPlay.member.camera && !driving && !busy;
@@ -5522,7 +5615,7 @@ const hearing = { hear(at) {
 function updateSound(time, renderCamera) {
   if (!mapSound.on) return;
   soundCamera = renderCamera;
-  const van = vanAtWheel() && !streetPlay.flying ? streetPlay.car : null;
+  const van = vanAtWheel() && !streetPlay.flying && !moonTrip.active ? streetPlay.car : null;
   const { sky } = updateMapEnvironment, kind = characterView?.kind, inside = kind === 'street' && streetPlay.inside;
   const flight = ufoFlight, monster = kaijuEvent, machine = robotEvent;
   const breathing = monster?.phase === 'controlled' && time - monster.breathAt < breathDuration;
@@ -5533,7 +5626,7 @@ function updateSound(time, renderCamera) {
   if (walking && walking !== wasStep) mapSound.play('step', null, hearing, streetPlay.body.speed > 2 ? 1 : .6);
   wasStep = walking;
   mapSound.update({
-    ...hearing, month: Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'numeric' }).format()), night: sky.night, rain: sky.rain, snow: sky.snow, storm: sky.strikes,
+    ...hearing, space: moonTrip.away, month: Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'numeric' }).format()), night: sky.night, rain: sky.rain, snow: sky.snow, storm: sky.strikes,
     under: undersea.under && { whale: undersea.whale ?? camera.position },
     sea: kind === 'boat' || van?.mode === 'water' ? 1 : kind === 'street' ? .25 : .5, broadcast: kind === 'screen' && liveSoundButton.getAttribute('aria-pressed') === 'true',
     ufo: flight && { phase: flight.phase === 'controlled' ? beaming ? 'beam' : 'controlled' : flight.phase, at: spotOf(ufo) },
@@ -5547,7 +5640,7 @@ function updateSound(time, renderCamera) {
       hum: { level: flight ? .9 : 0, at: flight && spotOf(ufo) }, deep: { level: undersea.under ? .8 : 0 }, jet: van?.wings > .5 ? { level: van.mode === 'dive' ? .10 + .25 * van.boosting : .16 + .2 * Math.min(1, Math.abs(van.speed) / 10) + .5 * van.boosting } : { level: jet * .8, at: machine && spotOf(robot) },
       chopper: { level: skyHeli.root.visible && skyHeli.state.rotor > .05 ? skyHeli.state.rotor * (kind === 'street' && streetPlay.flying ? .55 + .2 * Math.min(1, Math.abs(skyHeli.state.speed) / heliSpeed.cruise) : .4) : 0, at: kind === 'street' && streetPlay.flying ? null : skyHeli.root.position, pace: 1 },
       engine: { level: van ? .7 - .45 * streetPlay.car.wings : 0, pace: 1 + Math.abs(kind === 'street' ? streetPlay.body.speed : 0) * .22 },
-      rotor: { level: kind === 'drone' ? .8 : 0 }, sparks: { level: Math.max(spell.near, spell.far) * .8 }, fire: { level: battle?.breathing ? .9 : 0 },
+      rotor: { level: kind === 'drone' ? .8 : 0 }, sparks: { level: Math.max(spell.near, spell.far) * .8 }, fire: { level: battle?.breathing ? .9 : moonTrip.rumble },
       wake: { level: van?.mode === 'water' ? Math.min(1, Math.abs(van.speed) / 8) * .7 : kind === 'boat' ? Math.min(1, Math.abs(boat.speed) / boatSpeed.top) * .8 : 0 }
     }
   });
@@ -5707,12 +5800,13 @@ if (pace.light) applyPace();
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
   undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying ? streetPlay.car : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
   if (pace.light && frameCount % 12 === 1) tinyCuller.cull(renderCamera, sceneW, sceneH);
-  if (frameCount % pace.shadowEvery === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
-  if (filmMode.on) filmMode.render();
+  if (frameCount % pace.shadowEvery === 0 && !undersea.under && !moonTrip.away) renderer.shadowMap.needsUpdate = true;
+  if (moonTrip.away) moonTrip.render(sceneW, sceneH);        // 우주와 달에 있는 동안 지도는 그리지 않는다
+  else if (filmMode.on) filmMode.render();
   else renderer.render(scene, renderCamera);
   undersea.after();
   if (dronePiloted && dronePhotoPending) saveDronePhoto();
-  updateIslandBearing(dronePiloted ? drone.camera : onBoat || vanAtWheel() ? camera : null);
+  updateIslandBearing(dronePiloted ? drone.camera : onBoat || vanAtWheel() && !moonTrip.active ? camera : null);
   updateDroneFrame(dronePiloted);
   visibleLabels.length = 0;
   const inSky = Boolean(skyGuest && skyIsland.near(skyGuest));      // 하늘섬에서는 본섬 이름표가 건물 안까지 겹쳐 보여 감춘다
@@ -5721,7 +5815,7 @@ if (pace.light) applyPace();
     // 백악관 이름표는 러시모어 얼굴 아래에 두고, 옥상 결투 때만 인물 위로 올린다.
     const labelY = b === whiteHouseBuilding && rooftopDuel.active ? 4.6 : b.labelHeight ?? 4.6;
     const v = labelVector.set(b.x, labelY, b.z).applyMatrix4(islandStage.matrixWorld).project(camera);
-    const hidden = Boolean(characterView && (filmMode.on || inSky || undersea.under || (!onStreet && !onBoat))) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
+    const hidden = Boolean(characterView && (filmMode.on || inSky || moonTrip.active || undersea.under || (!onStreet && !onBoat))) || v.z < -1 || v.z > 1 || Math.abs(v.x) > 1.12 || Math.abs(v.y) > 1.12;
     if (hidden !== el.hidden) el.hidden = hidden;
     if (hidden) continue;
     const size = labelSizes.get(el);
@@ -5757,7 +5851,7 @@ if (pace.light) applyPace();
   }
   bellTag.hidden = !showBell;
   let showSky = false;
-  if (skyIsland.ready && !panelOpen && (!characterView || vanAtWheel() && !undersea.under && !skyIsland.near(streetPlay.vehicle))) {
+  if (skyIsland.ready && !panelOpen && (!characterView || vanAtWheel() && !moonTrip.active && !undersea.under && !skyIsland.near(streetPlay.vehicle))) {
     const v = skyIsland.root.localToWorld(labelVector.set(-4, skyIsland.labelHeight, 0)).project(camera);
     showSky = v.z >= -1 && v.z <= 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1.1;
     if (showSky) {
@@ -5781,7 +5875,7 @@ if (pace.light) applyPace();
   }
   droneTag.hidden = !showDrone;
   let showSpeech = false;
-  if (pressSpeech.position && pressSpeech.opacity > 0 && !inSky && !undersea.under && characterView?.kind !== 'screen') {
+  if (pressSpeech.position && pressSpeech.opacity > 0 && !inSky && !moonTrip.away && !undersea.under && characterView?.kind !== 'screen') {
     const v = labelVector.copy(pressSpeech.position);
     v.y += 1.07;
     v.applyMatrix4(islandStage.matrixWorld).project(renderCamera);

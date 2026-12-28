@@ -62,3 +62,7 @@ test('산타는 달 앞에서 한 번 웃는다', () => {
   assert.deepEqual(heard(cues, 1, { santa: { onMoon: true } }), ['hohoho']);
   assert.deepEqual(heard(cues, 2, { santa: { onMoon: true } }), []);
 });
+
+test('우주에서는 바다와 바람, 새 소리가 그친다', () => {
+  assert.ok(Object.values(ambienceFor({ night: 0, rain: 1, snow: 0, month: 5, sea: 1, space: true })).every(level => level === 0));
+});

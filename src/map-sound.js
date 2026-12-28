@@ -1,5 +1,5 @@
 // 지도의 소리. 음원 파일 없이 웹 오디오로 그때그때 만들어 낸다. 무엇을 언제 울릴지는 sound-score.js가 정한다.
-import { songs, notesOf, chordOf, wander, ambienceFor, createCues } from './sound-score.js?v=sky-now';
+import { songs, notesOf, chordOf, wander, ambienceFor, createCues } from './sound-score.js?v=moon';
 
 const hz = pitch => 440 * 2 ** ((pitch - 69) / 12);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -165,6 +165,8 @@ export function createEngine(ctx) {
     cannon(out, t) { tone(out, t, { from: 130, to: 34, glide: .25, decay: .7, gain: .8 }); hiss(out, t, { type: 'lowpass', from: 3200, to: 200, glide: .5, decay: .8, gain: .6 }); },
     splash(out, t) { hiss(out, t, { from: 1500, to: 600, glide: .4, attack: .01, decay: .55, gain: .4 }); },
     hit(out, t) { hiss(out, t, { type: 'lowpass', from: 1800, to: 240, glide: .3, decay: .5, gain: .55 }); tone(out, t, { from: 160, to: 60, glide: .15, decay: .3, gain: .4 }); for (let i = 0; i < 4; i++) hiss(out, t + Math.random() * .3, { from: 900 + Math.random() * 1200, q: 4, decay: .06, gain: .3 }); },
+    // 떡메 소리: 나무 공이가 절구를 치고 떡이 눌리는 소리
+    pound(out, t) { tone(out, t, { from: 210, to: 96, glide: .07, decay: .17, gain: .5 }); tone(out, t, { type: 'triangle', from: 640, to: 420, glide: .04, decay: .06, gain: .12 }); hiss(out, t + .01, { type: 'lowpass', from: 700, to: 240, glide: .1, attack: .006, decay: .13, gain: .28 }); },
     drum(out, t) { tone(out, t, { from: 128, to: 72, glide: .10, decay: .45, gain: .6 }); hiss(out, t, { from: 420, decay: .06, gain: .25 }); },
     win(out, t) { [60, 64, 67, 72].forEach((p, i) => tone(out, t + i * .13, { type: 'triangle', from: hz(p), decay: i === 3 ? 1.2 : .3, gain: .22 })); },
     // 큰 종: 낮은 울림 둘이 조금 어긋나 맥놀이를 만든다
@@ -197,7 +199,7 @@ export function createEngine(ctx) {
     cricket(out, t) { for (let i = 0; i < 3; i++) tone(out, t + i * .052, { from: 4350, attack: .008, hold: .012, decay: .022, gain: .022 }); }
   };
   // 짧게 끊기는 소리는 귀에 작게 들려 크기를 맞춘다
-  const trim = { step: 4, tap: 1.4, stomp: 2.2, clank: 3, clash: 4.5, cannon: 1.8, splash: 3, hit: 2.4, drum: 2.2, collapse: 1.5, land: 2.2, cricket: 2, bird: 1.5, toll: 1.5, drop: 1.4, open: 1.4, win: 1.3 };
+  const trim = { step: 4, tap: 1.4, stomp: 2.2, clank: 3, clash: 4.5, cannon: 1.8, splash: 3, hit: 2.4, drum: 2.2, pound: 2, collapse: 1.5, land: 2.2, cricket: 2, bird: 1.5, toll: 1.5, drop: 1.4, open: 1.4, win: 1.3 };
   function play(name, { when = ctx.currentTime, pan = 0, gain = 1 } = {}) {
     if (sounds[name] && gain > .02) sounds[name](placed(pan, gain * (trim[name] ?? 1)), Math.max(when, ctx.currentTime) + .005);
   }
