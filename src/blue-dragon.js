@@ -145,7 +145,9 @@ export function createBlueDragon(island, building, summit, flightFloor) {
     return { mesh, section };
   }));
   let scaled = null;
-  loadFigure('dragon.glb', 12).then(joints => {
+  // 날아오르기 9초 전에 받는다. 오기 전에 부르면 기본 모양으로 먼저 난다.
+  let fetching;
+  const fetchModel = () => fetching ??= loadFigure('dragon.glb').then(joints => {
     scaled = joints.get('body').map(skinBody);
     root.remove(body, ...spines);
     root.add(...scaled.map(({ mesh }) => mesh));
@@ -393,6 +395,7 @@ export function createBlueDragon(island, building, summit, flightFloor) {
 
   function play(time) {
     if (startedAt !== null) return;
+    fetchModel();
     startedAt = time;
     strikeIndex = 0;
     strikeAt = -10;
@@ -411,6 +414,7 @@ export function createBlueDragon(island, building, summit, flightFloor) {
       controlled.altitude = THREE.MathUtils.clamp(current + amount, 5.35, 17.5);
     },
     update(time, allowAuto, steady = false) {
+      if (time >= nextAt - 9 && !steady) fetchModel();
       if (startedAt === null && allowAuto && time >= nextAt) play(time);
       if (startedAt === null || controlled) return;
       if (returning) {

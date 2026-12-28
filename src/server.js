@@ -73,6 +73,7 @@ const staticFiles = new Map([
   ['/assets/models/press-drone.glb', { path: '../assets/models/press-drone.glb', type: 'model/gltf-binary' }],
   ['/assets/models/press-van-sub.glb', { path: '../assets/models/press-van-sub.glb', type: 'model/gltf-binary' }],
   ['/assets/models/sky-island.glb', { path: '../assets/models/sky-island.glb', type: 'model/gltf-binary' }],
+  ['/assets/models/sky-far.glb', { path: '../assets/models/sky-far.glb', type: 'model/gltf-binary' }],
   ['/assets/models/sky-studio.glb', { path: '../assets/models/sky-studio.glb', type: 'model/gltf-binary' }],
   ['/assets/models/sky-heli.glb', { path: '../assets/models/sky-heli.glb', type: 'model/gltf-binary' }],
   ['/src/sky-clouds.js', { path: './sky-clouds.js', type: 'text/javascript; charset=utf-8' }],

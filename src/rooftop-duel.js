@@ -344,7 +344,8 @@ export function createRooftopDuel(building) {
   stage.visible = false;
   building.add(stage);
   const actors = [fighter(stage, false), fighter(stage, true)];
-  loadFigure('duel.glb', 20)
+  let fetching;
+  const fetchModel = () => fetching ??= loadFigure('duel.glb')
     .then(joints => actors.forEach((actor, index) => dressFighter(actor, joints, index === 1)))
     .catch(error => console.warn('옥상 대결 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
   const burst = new THREE.Group();
@@ -461,6 +462,7 @@ export function createRooftopDuel(building) {
 
   function play(time) {
     if (startedAt !== null) return;
+    fetchModel();
     startedAt = time;
     stage.visible = true;
     pose(0);
@@ -471,7 +473,8 @@ export function createRooftopDuel(building) {
     // 지금까지 맞부딪친 횟수(소리용)
     blows(time) { return startedAt === null ? 0 : CLASH_TIMES.filter(beat => beat <= time - startedAt).length; },
     play,
-    update(time, allowAuto) {
+    update(time, allowAuto, steady = false) {
+      if (time >= nextAt - 9 && !steady) fetchModel();
       if (startedAt === null && allowAuto && time >= nextAt) play(time);
       if (startedAt === null) return;
       const elapsed = time - startedAt;

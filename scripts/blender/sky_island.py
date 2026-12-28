@@ -1,6 +1,6 @@
 """하늘섬과 SBS 목동 사옥 겉모습(sky-island.glb).
 
-실행: Blender --background --python scripts/blender/sky_island.py
+실행: Blender --background --python scripts/blender/sky_island.py   (끝나면 sky_far.py도 돌려 먼 모습을 맞춘다)
 좌표는 src/sky-plan.js와 같다. 윗면이 y=0, 정문(실제 동쪽)이 +z, 사무동(실제 남쪽)이 -x, 스튜디오동(실제 북쪽)이 +x다.
 크기는 실제의 1/3이다. 한국강구조학회지 2003년 9월호 「SBS 신사옥의 구조설계」의 치수를 따랐다:
 사무동 24.3x56.7m(양끝 코어 7.5m, 가운데 무주공간 40.5m, 기준층 4.62m), 스튜디오동 33.75x72.9m 높이 36.96m,

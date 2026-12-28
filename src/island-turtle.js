@@ -227,7 +227,9 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
   const headPickables = [];
   head.traverse(mesh => { if (mesh.isMesh) headPickables.push(mesh); });
   // 코드로 만든 거북이를 먼저 세우고, 블렌더 모델이 오면 같은 관절에서 바꿔 입힌다.
-  loadFigure('island_turtle.glb', 10).then(joints => {
+  // 나타나기 15초 전이나 바닷속에 들어갈 때 받는다.
+  let fetching;
+  const fetchModel = () => fetching ??= loadFigure('island_turtle.glb').then(joints => {
     const undress = group => group.remove(...group.children.filter(child => child !== headTouchArea));
     undress(shell);
     wearFigure(shell, joints.get('shell'));
@@ -322,7 +324,7 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
   }
 
   return {
-    attend,
+    attend, fetchModel,
     wearBelly(parts) {
       plastron = new THREE.Group();
       plastron.name = 'island-turtle-belly'; plastron.visible = false;
@@ -363,6 +365,7 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
       if (started !== null) rest(time, firstPending && !swimming && !returning);
     },
     update(time, canStart, urgentHide, steady = false) {
+      if (time >= nextAt - 15 && !steady) fetchModel();
       const dt = THREE.MathUtils.clamp(time - (lastTime ?? time), 0, .05);
       if (lastTime !== null && time - lastTime > 1 && started !== null) {
         const gap = time - lastTime;

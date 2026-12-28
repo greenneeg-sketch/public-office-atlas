@@ -165,7 +165,8 @@ export function createUndersea({ scene, stage, voyage, sky, ocean, ambient, sun,
   function load() {
     if (loaded) return;
     loaded = true;
-    loadFigure('undersea.glb').then(joints => {
+    // 거북이의 겉면에도 물속 빛을 입히므로 함께 기다린다
+    Promise.all([loadFigure('undersea.glb'), turtle.fetchModel()]).then(([joints]) => {
       const fishSkin = soak(paint({ side: THREE.DoubleSide, roughness: .38 }), 'fish');
       for (const kind of [0, 1, 2]) {
         const groups = shoals.map((school, index) => ({ school, index })).filter(({ school }) => school.kind === kind);

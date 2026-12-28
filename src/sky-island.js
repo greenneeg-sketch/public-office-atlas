@@ -283,7 +283,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
   touch.position.set(0, 15, 1); touch.name = 'sky-touch';
   root.add(touch);
 
-  // ---- 모형: 섬은 지도의 다른 모형을 다 받은 뒤, 로비는 처음 다가갈 때 받는다
+  // ---- 모형: 먼 모습(sky-far.glb)은 지도의 다른 모형을 다 받은 뒤, 자세한 모습(sky-island.glb)과 로비는 처음 다가갈 때 받는다
   let set = null;
   const outside = wardrobe(false);
   let fine = null, rooms = null;
@@ -336,9 +336,21 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       faces.forEach(paint => signs.complete && paint());
     }).catch(error => { asked = false; console.warn('하늘섬 로비 모형을 불러오지 못했습니다.', error); });
   };
-  const load = () => loadModel('sky-island.glb').then(scene => { joints = settle(scene, outside, true); ready = true; })
-    .catch(error => console.warn('하늘섬 모형을 불러오지 못했습니다.', error));
-  setTimeout(load, 2500);
+  let detailed = false, fetched = false;
+  const change = (scene, shade) => {
+    for (const joint of Object.values(joints)) { joint.removeFromParent(); joint.traverse(mesh => mesh.geometry?.dispose()); }
+    joints = settle(scene, outside, shade); ready = true;
+  };
+  const detail = () => {
+    if (fetched) return;
+    fetched = true;
+    loadModel('sky-island.glb').then(scene => { detailed = true; change(scene, true); })
+      .catch(error => { console.warn('하늘섬 모형을 불러오지 못했습니다.', error); });
+  };
+  setTimeout(() => {
+    if (!fetched) loadModel('sky-far.glb').then(scene => { if (!detailed) change(scene, false); })
+      .catch(error => { console.warn('먼 하늘섬 모형을 불러오지 못했습니다.', error); detail(); });
+  }, 2500);
 
   // ---- 승강기: 부르면 오고, 타면 다음 층으로 간다
   const body = { y: skyAt.y, cabin: 0, gate: 0, doors: suites.map(() => 0) };
@@ -399,7 +411,13 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       return v > -1 && v < 11 && u > -14.4 && u < 11.4 && w > -4 && w < (u < -9.6 && u > -11.1 ? 11.3 : 6.5) ? 1 : 0;
     },
     wallAt,
-    prepare: inner,
+    prepare() { detail(); inner(); },
+    // 다가가거나 망원으로 당겨 크게 보이면 자세한 모습을 받는다
+    look(camera) {
+      if (fetched) return;
+      root.worldToLocal(camera.getWorldPosition(looking));
+      if (looking.length() * Math.tan(camera.fov * Math.PI / 360) < 90) detail();
+    },
     // 하늘섬에 있는 동안에는 그림자를 만드는 빛도 하늘섬을 비춘다. 스튜디오 안에서는 그 빛이 앞쪽 조명이 된다.
     // 조명을 더하거나 빼면 지도 전체 재질을 다시 만들어 멈칫하므로 하나를 옮겨 쓴다. 빛의 자리와 세기는 매번 새로 정해진다.
     shade(sun, person) {

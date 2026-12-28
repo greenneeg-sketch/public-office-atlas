@@ -8,7 +8,7 @@ const versions = JSON.parse(globalThis.document?.getElementById('model-versions'
 
 // 모형 파일은 모두 이 줄을 거쳐, 첫 화면에 크게 보이는 것부터 받는다. onStart는 차례가 되어 받기 시작할 때 부른다.
 const queue = createQueue(5);
-// 사건이 벌어질 때에야 보이는 모형은 after(초) 뒤에 줄을 선다. 첫 화면에 보이는 것이 먼저 온다.
+// 조금 뒤에 볼 모형은 after(초) 뒤에 줄을 선다. 드물게 보이는 모형은 쓰는 쪽에서 필요할 때 부른다.
 export async function loadModel(file, onStart, after = 0) {
   if (after) await new Promise(resolve => setTimeout(resolve, after * 1000));
   return queue(loadRank(file), () => persist(async again => {

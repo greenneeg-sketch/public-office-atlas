@@ -439,7 +439,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"cf6e63a2","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"4c0d40b8","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"cf6e63a2","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"4c0d40b8","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -551,12 +551,12 @@ import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=official-portraits';
-import { createBlueDragon } from './src/blue-dragon.js?v=year';
+import { createBlueDragon } from './src/blue-dragon.js?v=light';
 import { loadFigure, loadModel, loadScenery, wearFigure } from './src/figures.js?v=year';
 import { christmas, createChristmas, dressModel, dressSurface, isChristmasSeason, keepDressing, snowOrigin } from './src/christmas.js?v=new-year';
 import { createGround } from './src/map-ground.js?v=new-year';
 import { createPark } from './src/map-park.js?v=new-year';
-import { createRooftopDuel } from './src/rooftop-duel.js?v=year';
+import { createRooftopDuel } from './src/rooftop-duel.js?v=light';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
@@ -575,7 +575,7 @@ import { createPressRotation } from './src/press-crew.js?v=door';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
 import { createStreetPlay } from './src/street-play.js?v=door';
 import { createVanWorld } from './src/van-world.js?v=survey';
-import { createSkyIsland } from './src/sky-island.js?v=door';
+import { createSkyIsland } from './src/sky-island.js?v=light';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
@@ -584,7 +584,7 @@ import { heliSpeed } from './src/heli-motion.js?v=relay';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=door';
 import { createVanSub } from './src/van-sub.js?v=door';
-import { createUndersea } from './src/undersea.js?v=deep';
+import { createUndersea } from './src/undersea.js?v=light';
 import { createDeep } from './src/deep-sea.js?v=deep';
 import { vanSpeed } from './src/van-motion.js?v=door';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
@@ -595,7 +595,7 @@ import { createWaterways } from './src/waterways.js?v=survey';
 import { createLiveBillboard } from './src/live-billboard.js?v=relay';
 import { createPace } from './src/frame-pace.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
-import { createIslandTurtle } from './src/island-turtle.js?v=year';
+import { createIslandTurtle } from './src/island-turtle.js?v=light';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
   concretePavementDataUri } from './src/polyhaven-texture.js?v=polyhaven-ground-1221';
@@ -5591,7 +5591,7 @@ const clock = new THREE.Clock();
   const allowBackdropEvent = !ufoFlight && !robotEvent && !kaijuEvent && !islandTurtle.active && !turtleReserved && !santa.active && !newYear.active && !reducedMotion.matches;
   if (characterView?.kind === 'dragon') updateDragonControl(t);
   else blueDragon.update(t, allowBackdropEvent && !rooftopDuel.active, reducedMotion.matches);
-  rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active);
+  rooftopDuel.update(t, allowBackdropEvent && !blueDragon.active, reducedMotion.matches);
   const dronePiloted = characterView?.kind === 'drone';
   drone.update(t, steering, reducedMotion.matches, camera.aspect);
   const prompt = canControlKaiju() ? '괴수를 누르면 조종할 수 있어요 · '
@@ -5626,6 +5626,7 @@ const clock = new THREE.Clock();
   updatePortals(t);
   drawPortalView();
   ocean.followCamera(renderCamera);
+  skyIsland.look(renderCamera);
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
   undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying ? streetPlay.car : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
   if (frameCount % pace.shadowEvery === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
