@@ -1,8 +1,8 @@
-"""섬을 등에 진 바다거북. 등딱지, 머리, 눈, 앞뒤 지느러미발.
+"""섬을 등에 진 바다거북. 등딱지, 머리, 눈, 앞뒤 지느러미발, 꼬리.
 
 실행: Blender --background --python scripts/blender/island_turtle.py
 좌표는 src/island-turtle.js의 각 그룹과 같다. 등딱지는 섬 좌표(src/map-island.js의 해안선을 따라 돈다),
-머리와 눈은 머리·눈 그룹 안쪽 좌표, 지느러미발은 오른쪽 어깨에서 바깥으로 뻗은 좌표다.
+머리·눈·꼬리는 각 그룹 안쪽 좌표, 지느러미발은 오른쪽 어깨에서 바깥으로 뻗은 좌표다.
 """
 import math
 import os
@@ -15,7 +15,7 @@ from figure import V3, _object, ball, begin, curve, ellipsoid, export, limb, mix
 from people import side, smax
 from texture import cells, noise
 
-begin({n: (0, 0, 0) for n in ('shell', 'head', 'eye', 'fore', 'hind')},
+begin({n: (0, 0, 0) for n in ('shell', 'head', 'eye', 'fore', 'hind', 'tail', 'tip')},
       {'skin': (.78, 0, 0), 'shell': (.6, 0, 0), 'eye': (.18, 0, 0)})
 LENGTH = 51.2086                                   # 해안선의 남북 길이
 PLATE = [rgb(c) for c in ('#5f6b40', '#4a5a3b', '#6d6a3e', '#55603a', '#3f5038')]
@@ -161,6 +161,54 @@ sculpt('head', 'skin', head, (-2.4, -3, -9.4), (2.4, 2, 3.2), .062, head_color, 
 ball('eye', 'eye', '#8f6a30', (0, 0, 0), (.30, .25, .13), 12, 22)
 ball('eye', 'eye', '#0d1312', (.015, .005, .062), (.185, .19, .083), 10, 18)
 ball('eye', 'eye', '#ffffff', (-.055, .085, .132), (.042, .036, .015), 6, 10)
+
+# ---- 꼬리: 뒤(-z)로 뻗는다. 뿌리는 등딱지 속에서 시작하고, 끝 마디(tip)는 관절 TIP에서 따로 휜다
+TIP = V3(0, -.10, -3.0)                            # src/island-turtle.js의 tailTip 위치와 같다
+SPINE = [(1.4, .10, 1.30), (-.6, 0, 1.16), (-1.9, -.07, .99), (-3.0, -.10, .80), (-4.3, -.02, .56), (-5.6, .20, .33), (-6.8, .52, .15), (-7.5, .78, .05)]   # z, y, 반지름
+FLAT = V3(1, 1.22, 1)
+
+
+def tail(first, last):
+    def shape(p):
+        d = None
+        for (z0, y0, r0), (z1, y1, r1) in zip(SPINE[first:last], SPINE[first + 1:last + 1]):
+            part = limb(p * FLAT, (0, y0 * 1.22, z0), (0, y1 * 1.22, z1), r0, r1)
+            d = part if d is None else smin(d, part, .12)
+        for z in np.arange(-.7, -6.9, -.62):                       # 등줄기의 솟은 비늘
+            if not SPINE[last][0] - .1 < z < SPINE[first][0] + .1:
+                continue
+            y, r = (np.interp(-z, [-s[0] for s in SPINE], [s[k] for s in SPINE]) for k in (1, 2))
+            d = smin(d, ellipsoid(p, (0, y + r / 1.22, z), (.13 + r * .14, .10 + r * .16, .26)), .09)
+        return d
+    return shape
+
+
+def tail_grain(p):
+    return .16 + .26 * smooth(p[:, 2], -7, 0)
+
+
+def tail_middle(p):
+    return np.interp(-p[:, 2], [-s[0] for s in SPINE], [s[1] for s in SPINE])
+
+
+def tail_relief(p, n):
+    _, edge, _ = cells(p, 'tail', tail_grain(p), 3)
+    folds = np.sin(p[:, 2] * 6.5 + noise(p, .8, 4)) * smooth(p[:, 2], -3.2, -.4)
+    return (smooth(edge, 0, .15) * .05 - .035) * smooth(-p[:, 2], -7.4, 6.6) + .025 * folds + .010 * noise(p, .25, 6, 2)
+
+
+def tail_color(p, n):
+    _, edge, value = cells(p, 'tail', tail_grain(p), 3)
+    c = tint(PLATE, value) * (.92 + .5 * smooth(edge, .10, .35) * (value - .35))[:, None]
+    c = mix(c, SEAM, (1 - smooth(edge, .03, .10)) * .8)
+    ridge = smooth(n[:, 1], .55, .95) * (1 - smooth(np.abs(p[:, 0]), .10, .30))
+    c = mix(c, rgb('#8d8455'), ridge * .55)
+    return mix(c, rgb('#c5bf8e') * (1 + .1 * noise(p, .4, 2))[:, None], smooth(-n[:, 1], .15, .75) * .72)
+
+
+sculpt('tail', 'skin', tail(0, 3), (-1.7, -1.6, -4.1), (1.7, 1.8, 3.0), .062, tail_color, 5200, tail_relief)
+at = lambda f: lambda p, *rest: f(p + TIP, *rest)               # 끝 마디는 관절을 원점으로 둔다
+sculpt('tip', 'skin', at(tail(3, 7)), (-1.1, -1.1, -4.9), (1.1, 1.6, 1.1), .05, at(tail_color), 4200, at(tail_relief))
 
 # ---- 지느러미발: 앞 가장자리에 큰 비늘, 뒤 가장자리는 얇고 물결친다
 OUTLINE = [(-.095, 0, -.065, .040, .030), (.025, .10, .020, .110, .049), (.177, .22, .158, .135, .042),

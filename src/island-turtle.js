@@ -194,6 +194,23 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
     oval(head, dark, side * .40, .24, 2.65, .104, .056, .056).rotation.y = side * .34;
   }
 
+  // 꼬리: 등딱지 뒤에서 나와 두 마디로 휜다.
+  const tail = new THREE.Group(), tailTip = new THREE.Group();
+  tail.name = 'island-turtle-tail';
+  tail.scale.setScalar(headScale * .66);                    // 조종 화면의 버튼을 가리지 않을 길이
+  tailTip.position.set(0, -.10, -3);
+  tail.add(tailTip);
+  body.add(tail);
+  loft(tail, [[0, .10, 1.4, 1.30, 1.06], [0, 0, -.6, 1.16, .95], [0, -.07, -1.9, .99, .81], [0, -.10, -3.2, .77, .63]], skin);
+  loft(tailTip, [[0, 0, .2, .77, .63], [0, .08, -1.3, .56, .46], [0, .30, -2.6, .33, .27], [0, .62, -3.8, .15, .12], [0, .88, -4.5, .02, .02]], skin);
+  // drive는 헤엄치는 빠르기, steer는 트는 방향. 끝 마디가 한 박자 늦게 따라온다.
+  function swayTail(motion, drive = 0, steer = 0) {
+    const reach = .13 + .10 * drive, beat = motion * (.8 + .5 * drive);
+    tail.rotation.y = reach * Math.sin(beat) - .16 * steer;
+    tailTip.rotation.y = 1.7 * reach * Math.sin(beat - .9) - .22 * steer;
+    tailTip.rotation.x = .07 * Math.sin(motion * .6);
+  }
+
   const flippers = [];
   for (const [side, front] of [[-1, true], [1, true], [-1, false], [1, false]]) {
     const pivot = new THREE.Group();
@@ -230,7 +247,7 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
   // 나타나기 15초 전이나 바닷속에 들어갈 때 받는다.
   let fetching;
   const fetchModel = () => fetching ??= loadFigure('island_turtle.glb').then(joints => {
-    const undress = group => group.remove(...group.children.filter(child => child !== headTouchArea));
+    const undress = group => group.remove(...group.children.filter(child => child !== headTouchArea && child !== tailTip));
     undress(shell);
     wearFigure(shell, joints.get('shell'));
     undress(head);
@@ -247,6 +264,10 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
       undress(pivot);
       wearFigure(pivot, joints.get(front ? 'fore' : 'hind'));
     }
+    undress(tail);
+    wearFigure(tail, joints.get('tail'));
+    undress(tailTip);
+    wearFigure(tailTip, joints.get('tip'));
     headPickables.length = 0;
     head.traverse(mesh => { if (mesh.isMesh) headPickables.push(mesh); });
   }).catch(error => console.warn('거북이 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
@@ -314,6 +335,9 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
     const toward = Math.atan2(visitor.x - 1.4, visitor.z - 30), near = 1 - smooth(Math.hypot(visitor.x - 1.4, visitor.z - 36), 22, 42);
     gaze = THREE.MathUtils.damp(gaze, near * THREE.MathUtils.clamp(toward, -.42, .42), 1.2, dt);
     head.rotation.set(.20 + .03 * Math.sin(motion * .4), gaze + .05 * Math.sin(motion * .31), .02 * Math.sin(motion * .37));
+    tail.position.set(0, -4.4, -shellLength * .53);
+    tail.rotation.x = -.04;
+    swayTail(motion * .7);
     const blinkPhase = motion % 7.4, blink = 1 - .91 * (smooth(blinkPhase, 5.85, 6.03) - smooth(blinkPhase, 6.08, 6.29));
     for (const eye of eyes) eye.scale.y = blink;
     for (const { pivot, side, front } of flippers) {
@@ -414,6 +438,9 @@ export function createIslandTurtle(island, voyage, shoreline, seaLevel) {
       head.rotation.set(.06 - emergence * .14 + Math.sin(motion * 1.05) * .022 * emergence,
         .70 + .095 * Math.sin(motion * .82) + .17 * THREE.MathUtils.clamp(steer, -1.4, 1.4),
         -.06 + Math.sin(motion * .63) * .03 * emergence);
+      tail.position.set(0, seaLevel - 2.95 + emergence * 3.9, -shellLength * .53);
+      tail.rotation.x = -.05 * emergence;
+      swayTail(motion, pace, THREE.MathUtils.clamp(steer, -1.4, 1.4));
       const blinkPhase = motion % 9.8;
       const blink = 1 - .91 * (smooth(blinkPhase, 6.85, 7.03) - smooth(blinkPhase, 7.08, 7.29));
       for (const eye of eyes) eye.scale.y = blink;
