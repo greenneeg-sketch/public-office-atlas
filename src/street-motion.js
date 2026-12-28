@@ -139,7 +139,7 @@ export function drive(car, ground, { throttle, turn }, dt) {
 }
 
 // 취재차량에 타고 내리는 동작. 자리는 차 기준이다(x+가 왼쪽, z+가 앞). 운전석은 왼쪽 앞에 있다.
-export const vanSeat = { x: .15, y: -.012, z: .15 }, vanDoor = { x: .62, y: 0, z: .13 };
+export const vanSeat = { x: .15, y: -.012, z: .15 }, vanDoor = { x: .62, y: 0, z: -.22 }, vanStep = { x: .56, y: 0, z: .08 };   // vanDoor는 열리는 문이 닿지 않는 자리, vanStep은 문이 열린 뒤 올라타는 자리
 export const inVan = (car, { x, z }) => { const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw); return { x: car.x + x * cos + z * sin, z: car.z - x * sin + z * cos }; };
 export const fromVan = (car, { x, z }) => { const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw), dx = x - car.x, dz = z - car.z; return { x: dx * cos - dz * sin, z: dx * sin + dz * cos }; };
 // 서 있는 곳에서 운전석 문 앞까지, 차를 뚫지 않고 돌아가는 길
@@ -150,16 +150,16 @@ export function boardRoute({ x, z }) {
   return [...route, { ...vanDoor }];
 }
 const ease = (value, from, to) => { const t = clamp((value - from) / (to - from), 0, 1); return t * t * (3 - 2 * t); };
-export const rideTime = 1.35;
-// at 0(문 앞에 섬)..1(문을 닫고 앉음). door 문이 열린 정도, move 밖에서 자리까지, seated 앉은 정도
+export const rideTime = 1.6;
+// at 0(문 옆에 섬)..1(문을 닫고 앉음). door 문이 열린 정도, near 문 옆에서 문 앞까지, move 문 앞에서 자리까지, seated 앉은 정도
 export const rideShape = at => ({
-  door: ease(at, 0, .26) * (1 - ease(at, .78, 1)), move: ease(at, .22, .74), seated: ease(at, .36, .82), step: Math.sin(Math.PI * ease(at, .22, .74))
+  door: ease(at, 0, .24) * (1 - ease(at, .8, 1)), near: ease(at, .16, .42), move: ease(at, .36, .78), seated: ease(at, .46, .84), step: Math.sin(Math.PI * ease(at, .36, .78))
 });
 
 // 차 문 옆, 반대쪽, 뒤, 앞 순서로 서 있을 자리를 찾는다.
 export function besideCar(car, ground) {
   const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);
-  for (const [x, z] of [[.62, .2], [-.62, .2], [.62, -.4], [-.62, -.4], [0, -1.08], [0, .98]]) {
+  for (const [x, z] of [[vanDoor.x, vanDoor.z], [-.62, .2], [.62, -.4], [-.62, -.4], [0, -1.08], [0, .98]]) {
     const at = { x: car.x + x * cos + z * sin, z: car.z - x * sin + z * cos };
     if (personHits(ground, at.x, at.z) === 0) return at;
   }

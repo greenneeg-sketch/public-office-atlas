@@ -28,6 +28,7 @@
   header h1 { margin: 0; font-size: clamp(16px, 2vw, 22px); }
   header a { color: #075f52; font-weight: 600; }
   header .bldg-btn { min-height: 44px; }
+  #menu-toggle { display: none; }
   header [data-update-summary] { display: none; }
   header [data-update-summary][data-stopped] { display: inline; color: #a3260f; font-weight: 700; }
   #visit-count { position: fixed; top: var(--toolbar-height, 62px); left: 12px; z-index: 19; margin: 2px 0 0;
@@ -280,11 +281,9 @@
   @media (max-width: 640px) {
     #panel { --panel-bottom: 10px; top: auto; bottom: var(--panel-bottom); left: 10px; right: 10px; width: auto; }
     header { padding-inline: 10px; gap: 6px; }
-    header .bldg-btn, header .directory-link { font-size: 12px; padding-inline: 9px; }
-    #search-q { width: 7rem; font-size: 13px; }
-    .label { padding: 2px 7px; font-size: 11px; }
+    .label { padding: 4px 9px; font-size: 12px; }
     .label small { display: none; }
-    .label::after { content: ''; position: absolute; inset: -9px -3px; }   /* 작아도 누르기 쉽게 */
+    .label::after { content: ''; position: absolute; inset: -10px -4px; }   /* 작아도 누르기 쉽게 */
     .drone-tag { width: 38px; height: 24px; font-size: 11px; }
     .sky-tag { width: 74px; }
     .live-tag { width: 66px; }
@@ -292,6 +291,29 @@
     .card { background: rgba(255,255,255,.97); }
     #hint { white-space: normal; text-align: center; width: max-content; }
     body.panel-open #hint { display: none; }
+  }
+  /* 좁은 화면: 이름·최신 정보 확인·메뉴만 한 줄에 두고 나머지는 메뉴 안에 넣는다 */
+  @media (max-width: 1100px) {
+    header { overflow: visible; }
+    header h1 { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #menu-toggle { display: inline-flex; align-items: center; order: 1; }
+    #menu-toggle::after { content: ''; width: 7px; height: 7px; margin: -4px 1px 0 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    #menu-toggle[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(225deg); }
+    header:not(.menu-open) :is(.directory-link, #building-buttons) { display: none; }
+    header.menu-open { flex-wrap: wrap; max-height: 100dvh; overflow-y: auto; background: #f2f5f3; box-shadow: 0 10px 26px #132e3659; }
+    header.menu-open .directory-link { order: 3; flex: 1 1 40%; justify-content: center; }
+    header.menu-open #building-buttons { order: 4; flex: 0 0 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+    header.menu-open #building-buttons .bldg-btn { padding-inline: 6px; }
+    header [data-update-summary][data-stopped] { display: none; }
+    header .atlas-update-widget:has([data-stopped]) > button { border-color: #a3260f; color: #a3260f; }
+  }
+  @media (min-width: 641px) { #menu-toggle span { display: none; } }
+  @media (min-width: 641px) and (max-width: 1100px) { header.menu-open::before { content: ''; order: 2; flex: 0 0 100%; height: 0; margin-top: -8px; } }
+  @media (max-width: 640px) {
+    header:not(.menu-open) #search { display: none; }
+    header.menu-open #search { order: 2; flex: 0 0 100%; }
+    header.menu-open #search-q { flex: 1; min-width: 0; font-size: 16px; }
+    header.searching :is(.directory-link, #building-buttons) { display: none !important; }
   }
   .card h2 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: #4d6266; font-size: 13px; margin-bottom: 14px; }
@@ -321,6 +343,11 @@
   .map-zoom-bar { display: flex; gap: 6px; justify-content: flex-end; margin: 4px 0; }
   .map-zoom-bar button { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid #9fc6ba;
     background: #fff; font-size: 18px; font-weight: 800; color: #075f52; cursor: pointer; }
+  .korea-map .map-callout { cursor: pointer; }
+  .korea-map .map-callout rect { fill: transparent; }
+  .korea-map .map-callout text { text-anchor: start; }
+  .korea-map .map-callout path { fill: none; stroke: #10262e; stroke-width: .7; pointer-events: none; }
+  .korea-map .map-callout circle { fill: #10262e; stroke: #fff; stroke-width: .6; pointer-events: none; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 12.5px; color: #4d6266; margin: 8px 0 2px; }
   .legend span { white-space: nowrap; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
@@ -421,6 +448,7 @@
 <body>
 <header>
   <h1>공직 인물 지도</h1>
+  <button class="bldg-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="search building-buttons"><span>검색·</span>메뉴</button>
   <a class="directory-link" href="./classic.html">인물·조직도</a>
   <a class="directory-link" href="./news/">인사 뉴스</a>
   <form id="search">
@@ -542,23 +570,23 @@ import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
 import { createDroneRelay } from './src/drone-relay.js?v=year';
-import { createPressDrones } from './src/press-drones.js?v=ride';
-import { createPressRotation } from './src/press-crew.js?v=ride';
+import { createPressDrones } from './src/press-drones.js?v=door';
+import { createPressRotation } from './src/press-crew.js?v=door';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=ride';
+import { createStreetPlay } from './src/street-play.js?v=door';
 import { createVanWorld } from './src/van-world.js?v=survey';
-import { createSkyIsland } from './src/sky-island.js?v=ride';
+import { createSkyIsland } from './src/sky-island.js?v=door';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
 import { createSkyHeli } from './src/sky-heli.js?v=relay';
 import { heliSpeed } from './src/heli-motion.js?v=relay';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
-import { createVanJet } from './src/van-jet.js?v=ride';
-import { createVanSub } from './src/van-sub.js?v=ride';
+import { createVanJet } from './src/van-jet.js?v=door';
+import { createVanSub } from './src/van-sub.js?v=door';
 import { createUndersea } from './src/undersea.js?v=deep';
 import { createDeep } from './src/deep-sea.js?v=deep';
-import { vanSpeed } from './src/van-motion.js?v=ride';
+import { vanSpeed } from './src/van-motion.js?v=door';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -626,6 +654,8 @@ let pendingSelection = null;
 const header = document.querySelector('header');
 // Keep the detail panel below the toolbar, including its scrollbar.
 const syncPanelHeight = () => {
+  // 펼친 메뉴는 지도 위에 겹쳐 놓는다. 검색할 때만 결과 창이 그 아래로 내려간다.
+  if (header.classList.contains('menu-open') && !header.classList.contains('searching')) return;
   const height = Math.ceil(header.getBoundingClientRect().height);
   document.documentElement.style.setProperty('--toolbar-height', height + 'px');
   panel.style.setProperty('--header-height', (height + 16) + 'px');
@@ -3056,7 +3086,7 @@ const newYear = createNewYear({ parent: islandStage, loadScenery, lampGlow, ambi
 let sceneW = innerWidth, sceneH = innerHeight;
 let labelTop = 78, labelBottom = innerHeight - 60;
 function measureLabelArea() {
-  labelTop = document.querySelector('header').getBoundingClientRect().bottom + 56;
+  if (!header.classList.contains('menu-open')) labelTop = header.getBoundingClientRect().bottom + 56;
   const hint = document.querySelector('#hint').getBoundingClientRect();
   labelBottom = hint.height ? hint.top - 6 : sceneH - 6;
 }
@@ -5846,6 +5876,16 @@ panel.addEventListener('click', event => {
   if (isRobot) startRobot(clock.getElapsedTime());
   else startUfo(clock.getElapsedTime());
 });
+// 눌리는 범위가 겹친 이름표는 손가락에서 가장 가까운 것을 고른다.
+sceneEl.addEventListener('click', event => {
+  const pressed = event.target.closest?.('.label');
+  if (!pressed || !event.isTrusted || event.detail === 0) return;
+  const away = tag => { const r = tag.getBoundingClientRect(); return Math.hypot(Math.max(r.left - event.clientX, 0, event.clientX - r.right), Math.max(r.top - event.clientY, 0, event.clientY - r.bottom)); };
+  let nearest = pressed;
+  for (const tag of sceneEl.querySelectorAll('.label')) if (tag.offsetParent && away(tag) < away(nearest)) nearest = tag;
+  if (nearest === pressed) return;
+  event.stopPropagation(); nearest.click();
+}, { capture: true });
 const buttonsEl = document.querySelector('#building-buttons');
 for (const b of BUILDINGS) {
   const btn = document.createElement('button');
@@ -5853,6 +5893,20 @@ for (const b of BUILDINGS) {
   btn.addEventListener('click', () => selectBuilding(b));
   b.button = btn; buttonsEl.append(btn);
 }
+const menuToggle = document.querySelector('#menu-toggle');
+function setMenu(open) {
+  if (open === header.classList.contains('menu-open')) return;
+  header.classList.toggle('menu-open', open);
+  if (!open) header.classList.remove('searching');
+  menuToggle.setAttribute('aria-expanded', open);
+}
+menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+buttonsEl.addEventListener('click', event => { if (event.target.closest('button')) setMenu(false); });
+document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) setMenu(false); });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !header.classList.contains('menu-open')) return;
+  event.stopPropagation(); setMenu(false); menuToggle.focus();
+}, { capture: true });
 function openPanel() {
   if (!streetPlay.inside) stopCharacter(clock.getElapsedTime(), false);
   panel.classList.add('open');
@@ -6110,17 +6164,22 @@ function showMap() {
     return dem >= ppp ? `hsl(216 72% ${light}%)` : `hsl(4 72% ${light}%)`;
   };
   const svgLabels = [];
-  const svgRegions = Object.entries(SHAPES).map(([name, [d, lx0, ly0]]) => { let lx = lx0, ly = ly0;
-    const shape = `<path d="${d}" fill="${regionColor(name)}" data-region="${name}"><title>${name} ${counts[name] ?? 0}명</title></path>`;
-    const small = ['서울','인천','세종','대전','광주','대구','울산','부산'].includes(name);
-    if (name === '경기') { lx += 2; ly += 12; }
-    if (name === '충남') { lx -= 6; ly += 10; }
-    if (small) {
-      const off = { '세종': [-13, -6], '대전': [11, 3], '서울': [3, -3], '인천': [-9, 5], '부산': [6, 4] }[name] ?? [0, 0];
-      svgLabels.push(`<text x="${lx + off[0]}" y="${ly + off[1]}" font-size="7.8" font-weight="800">${name} ${counts[name] ?? 0}</text>`); return shape;
+  // 넓은 도는 땅 위에, 좁은 시는 바다에 이름을 두고 선으로 잇는다. [이름 x, y, 땅의 x, y]
+  const inside = { 경기: [87, 57], 강원: [112, 36], 충북: [95, 76], 충남: [62, 87], 전북: [81, 113], 전남: [71, 151], 경북: [127, 84], 경남: [111, 129], 제주: [60, 206] };
+  const outside = { 서울: [34, 26, 72, 46], 인천: [33, 40, 63, 48.5], 세종: [34, 67, 81, 84], 대전: [34, 109, 85, 93.5], 광주: [34, 128, 68.5, 138.4],
+    대구: [162, 104, 121, 112.5], 울산: [162, 123, 141, 123.5], 부산: [162, 141, 136, 136.5] };
+  const svgRegions = Object.entries(SHAPES).map(([name, [d]]) => {
+    const count = counts[name] ?? 0;
+    if (outside[name]) {
+      const [x, y, toX, toY] = outside[name], west = x < 100;
+      svgLabels.push(`<g class="map-callout" data-region="${name}"><rect x="${x - 3}" y="${y - 10}" width="38" height="14"/>` +
+        `<path d="M${west ? x + 28.5 : x - 2} ${y - 2.8}L${toX} ${toY}"/><circle cx="${toX}" cy="${toY}" r="1.3"/>` +
+        `<text x="${x}" y="${y}" font-size="8">${name} <tspan font-weight="600">${count}</tspan></text></g>`);
+    } else {
+      const [x, y] = inside[name];
+      svgLabels.push(`<text x="${x}" y="${y}" font-size="8">${name}</text><text x="${x}" y="${y + 8.4}" font-size="7.4" font-weight="600">${count}</text>`);
     }
-    svgLabels.push(`<text x="${lx}" y="${ly}" font-size="7.6">${name}</text>` +
-      `<text x="${lx}" y="${ly + 8}" font-size="7" font-weight="500">${counts[name] ?? 0}</text>`); return shape;
+    return `<path d="${d}" fill="${regionColor(name)}" data-region="${name}"><title>${name} ${count}명</title></path>`;
   }).join('');
   const tiles = [];
   for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) {
@@ -6405,11 +6464,13 @@ function showSearch() {
 document.querySelector('#search').addEventListener('submit', event => {
   event.preventDefault();
   document.querySelector('#search-q').blur(); // 키보드 닫아 결과 패널이 보이게
+  if (document.querySelector('#search-q').value.trim()) setMenu(false);
   showSearch();
 });
 // 입력하는 즉시 결과 표시 (버튼을 눌러도 변화가 없다는 피드백 대응)
 let searchTimer;
-document.querySelector('#search-q').addEventListener('input', () => {
+document.querySelector('#search-q').addEventListener('input', event => {
+  header.classList.toggle('searching', header.classList.contains('menu-open') && Boolean(event.target.value.trim()));
   clearTimeout(searchTimer);
   searchTimer = setTimeout(showSearch, 350);
 });

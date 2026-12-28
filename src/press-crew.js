@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { crewPose, ridePose } from './crew-pose.js?v=ride';
-import { vanSeat } from './street-motion.js?v=ride';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=ride';
+import { crewPose, ridePose } from './crew-pose.js?v=door';
+import { vanSeat } from './street-motion.js?v=door';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=door';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -274,7 +274,7 @@ function makePressVan(stage, { approach, departure, turnaround }) {
       seatDriver(0, 0);
     },
     // 문을 연 정도와, 직접 모는 사람이 운전석에 앉은 정도
-    open(amount, taken) { door.rotation.y = -1.2 * amount; beside = Math.max(beside, taken); },
+    open(amount, taken) { door.rotation.y = -1.3 * amount; beside = Math.max(beside, taken); },
     pose({ x, y, z, yaw, pitch, roll = 0, travel, steer, braking, wings = 0, rise = 0, nod = 0, lean = 0, sub = 0 }, dt, time = 0) {
       van.position.set(x, y + rise, z);
       van.rotation.set(pitch + nod, yaw, roll + lean, 'YXZ');

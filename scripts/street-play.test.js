@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { boardRoute, fromVan, inVan, rideShape, vanDoor, besideCar, createCar, createWalker, doorstep, drive, personHits, vanHits, walk } from '../src/street-motion.js';
+import { boardRoute, fromVan, inVan, rideShape, vanDoor, vanSeat, vanStep, besideCar, createCar, createWalker, doorstep, drive, personHits, vanHits, walk } from '../src/street-motion.js';
 
 const field = (blocked = () => false, heightAt = () => 0) => ({ blocked, heightAt });
 const repeat = (seconds, step) => { for (let i = 0; i < seconds * 60; i++) step(1 / 60); };
@@ -106,4 +106,17 @@ test('차 기준 자리와 땅 위 자리를 서로 되돌릴 수 있다', () =>
 test('문이 열린 동안에만 드나들고, 타고 나면 문이 닫힌다', () => {
   assert.deepEqual([rideShape(0).door, rideShape(0).move, rideShape(1).door, rideShape(1).move, rideShape(1).seated], [0, 0, 0, 1, 1]);
   for (let at = 0; at <= 1; at += .02) { const { move, door } = rideShape(at); if (move > .05 && move < .95) assert.ok(door > .8, `닫힌 문을 지난다: ${at}`); }
+});
+
+test('열리고 닫히는 문이 타는 사람을 스치지 않는다', () => {
+  // 문은 (.335, .47)을 축으로 1.3라디안까지 열리고 길이는 약 .5다.
+  const mix = (a, b, k) => a + (b - a) * k;
+  for (let at = 0; at <= 1; at += .01) {
+    const { door, near, move } = rideShape(at), turn = 1.3 * door;
+    const x = mix(mix(vanDoor.x, vanStep.x, near), vanSeat.x, move), z = mix(mix(vanDoor.z, vanStep.z, near), vanSeat.z, move);
+    if (x < .4) continue;                                // 차 안에 들어온 뒤
+    const dx = Math.sin(turn), dz = -Math.cos(turn), along = Math.max(0, Math.min(.5, (x - .335) * dx + (z - .47) * dz));
+    const gap = Math.hypot(x - .335 - dx * along, z - .47 - dz * along);
+    assert.ok(gap > .17, `문이 몸에 닿는다: ${at.toFixed(2)} ${gap.toFixed(3)}`);
+  }
 });

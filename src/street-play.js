@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { besideCar, boardRoute, createWalker, doorstep, fromVan, inVan, personHits, rideShape, rideTime, turnBetween, vanDoor, vanSeat, walk } from './street-motion.js?v=ride';
-import { ridePose } from './crew-pose.js?v=ride';
+import { besideCar, boardRoute, createWalker, doorstep, fromVan, inVan, personHits, rideShape, rideTime, turnBetween, vanDoor, vanSeat, vanStep, walk } from './street-motion.js?v=door';
+import { ridePose } from './crew-pose.js?v=door';
 import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=relay';
-import { createVan, driveVan } from './van-motion.js?v=ride';
+import { createVan, driveVan } from './van-motion.js?v=door';
 import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=relay';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
@@ -68,10 +68,11 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     head.rotation.set(-running * .1, moving ? 0 : Math.sin(time * .7) * .22, 0);
   }
   // 차 안의 자리와 문밖 사이. k는 rideShape가 준 값들이다.
-  function sit({ move, seated, step }, from, time) {
+  function sit({ near, move, seated, step }, from, time) {
     const { person, head, equipment } = member, { model } = crew.van;
     model.updateMatrix();
-    seat.set(lerp(from.x, vanSeat.x, move), lerp(from.y, vanSeat.y, move) + step * .07, lerp(from.z, vanSeat.z, move)).applyMatrix4(model.matrix);
+    const to = (axis, start) => lerp(lerp(start, axis === 'y' ? from.y : vanStep[axis], near), vanSeat[axis], move);
+    seat.set(to('x', from.x), to('y', from.y) + step * .07, to('z', from.z)).applyMatrix4(model.matrix);
     person.position.copy(seat);
     // 문을 마주 보고 섰다가 오르면서 앞을 향해 돈다
     person.quaternion.copy(model.quaternion).multiply(facing.setFromAxisAngle(upright, lerp(-Math.PI / 2, 0, seated)));
@@ -221,7 +222,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       driving = false;
       member.person.visible = true;
       const at = fromVan(car, spot);
-      if (at.x > .5 && Math.abs(at.z) < .3) ride = { out: true, at: 0, route: [], from: { ...at, y: walker.y - car.y } };
+      if (at.x > .5 && at.z < .3 && at.z > -.5) ride = { out: true, at: 0, route: [], from: { ...at, y: walker.y - car.y } };
       else member.equipment.visible = true;
       return true;
     },
