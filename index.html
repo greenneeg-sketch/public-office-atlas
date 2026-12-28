@@ -54,15 +54,26 @@
   #sound-box button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px 0 10px; border: 1px solid #ffffff52;
     border-radius: 999px; background: #132e36d9; color: #f4fbfa; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
   #sound-box button[hidden] { display: none; }
-  #sound-box #sound-music { padding: 0 13px; }
+  #sound-box :is(#sound-music, #light-view) { padding: 0 13px; }
   #sound-box button[aria-pressed="false"] { color: #c6d9dc; }
   #sound-box #sound-music[aria-pressed="false"] { text-decoration: line-through; }
+  #light-view::after { content: '끔'; font-weight: 400; } #light-view[aria-pressed="true"]::after { content: '켬'; }
   #sound-box button:focus-visible { outline: 3px solid #ffd877; outline-offset: 2px; }
   #sound-box svg { width: 20px; height: 20px; fill: currentColor; }
   #sound-box :is(.sound-waves, .sound-cross) { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   @media (max-width: 640px) { #sound-box { right: 8px; gap: 4px; } #sound-box #sound-music { padding: 0 10px; } #sound-toggle[aria-pressed="true"] { padding: 0 10px; } #sound-toggle[aria-pressed="true"] span { display: none; } }   /* '음악' 단추와 함께 놓여도 날씨를 가리지 않게 */
   #sound-toggle[aria-pressed="true"] .sound-cross, #sound-toggle[aria-pressed="false"] .sound-waves { display: none; }
+  @media (max-width: 640px) { #sound-box #light-view { position: absolute; top: 48px; right: 0; padding: 0 13px; white-space: nowrap; } }
   body.panel-open #sound-box { visibility: hidden; }
+  #map-notice { position: fixed; left: 50%; bottom: 76px; z-index: 19; transform: translateX(-50%); width: min(440px, calc(100vw - 24px)); padding: 14px 16px; border-radius: 14px;
+    background: #132e36f2; color: #f4fbfa; font-size: 14px; line-height: 1.6; box-sizing: border-box; }
+  #map-notice[hidden] { display: none; }
+  #map-notice p { margin: 0 0 10px; }
+  #map-notice :is(a, button) { display: inline-flex; align-items: center; min-height: 40px; margin-right: 8px; padding: 0 14px; border: 1px solid #ffffff52; border-radius: 999px; box-sizing: border-box;
+    background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  #map-notice a { border-color: #f4fbfa; background: #f4fbfa; color: #132e36; }
+  #map-notice :is(a, button):focus-visible { outline: 3px solid #ffd877; outline-offset: 2px; }
+  body.panel-open #map-notice { visibility: hidden; }
   #building-buttons, #search { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
   #search-q { width: 9rem; min-height: 44px; font: inherit; padding: 6px 10px;
     border: 1.5px solid #9fc6ba; border-radius: 999px; }
@@ -471,7 +482,9 @@
   </div>
   <nav id="building-buttons" aria-label="지도 건물"></nav>
 </header>
+<div id="map-notice" role="status" hidden><p></p><a href="classic.html">인물·조직도 열기</a><button type="button">닫기</button></div>
 <div id="sound-box">
+  <button type="button" id="light-view" aria-pressed="false" hidden>가벼운 화면</button>
   <button type="button" id="sound-music" aria-pressed="true" hidden>음악</button>
   <button type="button" id="sound-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="sound-waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="sound-cross" d="m15.4 9.6 5 5m0-5-5 5"/></svg><span>소리 켜기</span></button>
 </div>
@@ -605,7 +618,8 @@ import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js?v=survey';
 import { createLiveBillboard } from './src/live-billboard.js?v=relay';
-import { createPace } from './src/frame-pace.js';
+import { createPace } from './src/frame-pace.js?v=light';
+import { TINY_LAYER, createTinyCuller, drawnByCpu, recall, remember } from './src/light-view.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
 import { createIslandTurtle } from './src/island-turtle.js?v=tail';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
@@ -683,8 +697,33 @@ const smallScreen = Math.min(innerWidth, innerHeight) < 600;
 const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const pixelRatioCap = Math.min(devicePixelRatio || 1, smallScreen || coarsePointer ? 1.75 : 2);
 let pixelRatio = pixelRatioCap;
-const pace = createPace(pixelRatioCap);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+const mapNotice = document.querySelector('#map-notice');
+function tellMap(text) {
+  mapNotice.querySelector('p').textContent = text;
+  mapNotice.hidden = false;
+}
+mapNotice.querySelector('button').onclick = () => { mapNotice.hidden = true; };
+// 가벼운 화면: 'on'은 지난번에 이 기기가 느렸거나 직접 켠 것, 'off'는 직접 끈 것이다.
+const lightChoice = recall();
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: lightChoice !== 'on', alpha: false, powerPreference: 'high-performance' });
+} catch (error) {
+  // 회사 정책 등으로 3D가 막힌 브라우저: 빈 화면 대신 조직도로 안내한다.
+  tellMap('이 브라우저에서는 3D 지도를 열 수 없어요. 인물과 조직도는 그대로 볼 수 있어요.');
+  const form = document.querySelector('#search');
+  form.action = 'classic.html';
+  document.querySelector('#search-q').name = 'q';
+  throw error;
+}
+// 그래픽 가속이 꺼져 있으면 처음부터 가볍게 그린다.
+const cpuDrawn = (() => {
+  const gl = renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+  return drawnByCpu(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+})();
+const pace = createPace(pixelRatioCap, { light: cpuDrawn ? 2 : lightChoice === 'on' ? 1 : 0, auto: lightChoice !== 'off' });
+pixelRatio = pace.ratio;
+if (cpuDrawn) tellMap('이 브라우저는 그래픽 가속이 꺼져 있어 지도가 아주 느려요. 브라우저 설정에서 ‘가속’을 검색해 그래픽 가속을 켜고 다시 시작하면 빨라져요.');
 renderer.setPixelRatio(pixelRatio);
 renderer.setClearColor(0x183954);
 renderer.shadowMap.enabled = true;
@@ -3119,6 +3158,7 @@ function resize() {
 addEventListener('resize', resize); resize();
 
 const ray = new THREE.Raycaster();
+ray.layers.enable(TINY_LAYER);
 const pointer = new THREE.Vector2();
 let downAt = null;
 renderer.domElement.addEventListener('pointerdown', e => {
@@ -5516,20 +5556,42 @@ let frameCount = 0, lastFrameAt = performance.now();
 const labelVector = new THREE.Vector3();
 const visibleLabels = [];
 const clock = new THREE.Clock();
+const tinyCuller = createTinyCuller(THREE, scene);
+const lightButton = document.querySelector('#light-view');
+let wasLight = 0, mapHeld = false;
+renderer.domElement.addEventListener('pointerdown', () => { mapHeld = true; });
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { mapHeld = false; });
+function applyPace() {
+  pixelRatio = pace.ratio;
+  // 화소를 다 낮춰도 느린 기기는 물결을 한 겹만 그린다
+  ocean.light.fine.value = pace.light || (pixelRatio <= 1 && pixelRatioCap > 1) ? 0 : 1;
+  renderer.setPixelRatio(pixelRatio);
+  renderer.setSize(sceneW, sceneH);
+  if (pace.light) {
+    if (!wasLight && lightChoice !== 'on' && !cpuDrawn) remember('on');    // 가속을 켜면 원래 화면으로 돌아오도록 그때는 기억하지 않는다
+    lightButton.hidden = false;
+  } else if (wasLight) tinyCuller.restore();
+  lightButton.setAttribute('aria-pressed', String(pace.light > 0));
+  wasLight = pace.light;
+}
+lightButton.onclick = () => {
+  pace.choose(!pace.light);
+  applyPace();
+  remember(pace.light ? 'on' : 'off');
+};
+if (pace.light) applyPace();
 (function animate() {
   requestAnimationFrame(animate);
+  const frameNow = performance.now();
+  // 가벼운 화면에서는 조직도를 보는 동안 뒤의 지도를 드물게 그려 스크롤과 단추가 먼저 움직이게 한다.
+  const resting = pace.light > 0 && !fly && !streetPlay.inside && (panel.classList.contains('open') || cpuDrawn && !characterView && !mapHeld);
+  if (frameNow - lastFrameAt < (resting ? cpuDrawn ? 1500 : 200 : pace.interval)) return;
   const t = clock.getElapsedTime();
   // 동적 해상도: 느리면 픽셀 비율을 낮추고 여유가 생기면 되돌린다(src/frame-pace.js).
-  const frameNow = performance.now();
   const frameMs = frameNow - lastFrameAt;
   lastFrameAt = frameNow;
   frameCount++;
-  if (pace.tick(frameMs)) {
-    pixelRatio = pace.ratio;
-    if (pixelRatio <= 1) ocean.light.fine.value = 0;   // 화소를 다 낮춰도 느린 기기는 물결을 한 겹만 그린다
-    renderer.setPixelRatio(pixelRatio);
-    renderer.setSize(sceneW, sceneH);
-  }
+  if (!resting && pace.tick(frameMs)) applyPace();
   // 휴대폰을 돌릴 때 resize 신호가 크기가 바뀌기 전에 오거나 빠져도 실제 크기를 따라간다.
   if (sceneEl.clientWidth !== sceneW || sceneEl.clientHeight !== sceneH) resize();
   updateMapEnvironment(t, santa.nightfall, newYear.playing ? newYear.sky : null);
@@ -5641,6 +5703,7 @@ const clock = new THREE.Clock();
   skyIsland.look(renderCamera);
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
   undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying ? streetPlay.car : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
+  if (pace.light && frameCount % 12 === 1) tinyCuller.cull(renderCamera, sceneW, sceneH);
   if (frameCount % pace.shadowEvery === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
   if (filmMode.on) filmMode.render();
   else renderer.render(scene, renderCamera);

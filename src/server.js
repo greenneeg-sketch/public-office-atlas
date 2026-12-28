@@ -151,6 +151,7 @@ const staticFiles = new Map([
   ['/src/ship-battle.js', { path: './ship-battle.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/boat-spray.js', { path: './boat-spray.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/live-view.js', { path: './live-view.js', type: 'text/javascript; charset=utf-8' }],
+  ['/src/light-view.js', { path: './light-view.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/frame-pace.js', { path: './frame-pace.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/live-billboard.js', { path: './live-billboard.js', type: 'text/javascript; charset=utf-8' }],
   ['/src/waterways.js', { path: './waterways.js', type: 'text/javascript; charset=utf-8' }],

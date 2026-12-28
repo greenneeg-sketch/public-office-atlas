@@ -18,5 +18,5 @@ test('바다의 빛과 물결은 실제 해·달·바람에서 온다', async ()
 });
 
 test('화소를 다 낮춰도 느린 기기는 물결을 한 겹만 그린다', async () => {
-  assert.match(await read('index.html'), /pixelRatio <= 1\) ocean\.light\.fine\.value = 0/);
+  assert.match(await read('index.html'), /ocean\.light\.fine\.value = pace\.light \|\| \(pixelRatio <= 1 && pixelRatioCap > 1\) \? 0 : 1/);
 });

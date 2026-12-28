@@ -46,3 +46,43 @@ test('다른 창에 다녀온 긴 멈춤은 느린 것으로 치지 않는다', 
   assert.equal(pace.tick(30_000), false);
   assert.equal(pace.ratio, 2);
 });
+
+test('배율이 1인 노트북도 계속 느리면 가벼운 화면으로 넘어간다', () => {
+  const pace = createPace(1);
+  run(pace, 40, 7);
+  assert.equal(pace.light, 0, '불러오는 동안에는 기다린다');
+  run(pace, 40, 5);
+  assert.equal(pace.light, 1);
+  assert.equal(pace.ratio, .75);
+  run(pace, 40, 5);
+  assert.equal(pace.light, 2);
+  assert.ok(pace.ratio < .75 && pace.interval > 0);
+});
+
+test('1초에 두 장 그리는 아주 느린 기기도 놓치지 않는다', () => {
+  const pace = createPace(1);
+  run(pace, 500, 20);
+  assert.equal(pace.light, 2);
+});
+
+test('잠깐 느려진 것으로는 가벼운 화면을 켜지 않는다', () => {
+  const pace = createPace(1);
+  run(pace, 16.7, 12);
+  for (let i = 0; i < 6; i++) { run(pace, 60, 1); run(pace, 16.7, 4); }
+  assert.equal(pace.light, 0);
+});
+
+test('직접 끄면 느려도 다시 켜지 않고, 부드러워져도 가벼운 화면의 화소는 그대로다', () => {
+  const pace = createPace(1, { light: 1 });
+  run(pace, 16.7, 20);
+  assert.equal(pace.ratio, .75);
+  pace.choose(false);
+  assert.equal(pace.ratio, 1);
+  run(pace, 50, 30);
+  assert.equal(pace.light, 0);
+});
+
+test('촘촘한 휴대폰 화면은 뭉개지지 않을 만큼만 화소를 낮춘다', () => {
+  const pace = createPace(1.75, { light: 1 });
+  assert.equal(pace.ratio, 1);
+});
