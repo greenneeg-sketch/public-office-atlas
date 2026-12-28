@@ -1,9 +1,9 @@
 import { isDate, koreaToday, latestOfficeDate, officeholdersOn } from './catalog.js?v=one-roster';
+import { compact, nameScore, roleFields, roleScore } from './search-words.js?v=titles';
 import { assemblyOn, assemblyPeople, datedMembership, districtSearchText, historySources } from './assembly-members.js';
 
 const root = new URL('../', import.meta.url);
 const normalize = value => (value ?? '').normalize('NFKC').toLowerCase();
-const compact = value => normalize(value).replace(/[\s\p{P}]+/gu, '');
 
 function requireQuery(condition, field, message) {
   if (!condition) throw new RangeError(field + ' · ' + message);
@@ -79,14 +79,17 @@ function searchFields(person) {
   const names = [person.name, person.nativeName, ...(person.aliases ?? [])].map(compact);
   const personFields = [...names, ...[membership?.title, membership?.party, membership?.committee,
     ...(membership ? [districtSearchText(membership.district)] : [])].map(compact)];
-  const roles = person.roles.map(role => [role.title, role.organization, role.country, ...(role.aliases ?? []), role.status?.label].map(compact));
-  return { names, roles, groups: [personFields, ...roles.map(fields => [...personFields, ...fields])] };
+  const roles = person.roles.map(roleFields);
+  return { names, roles, member: Boolean(membership),
+    groups: [personFields, ...roles.map(({ labels, others }) => [...personFields, ...labels, ...others])] };
 }
 
-function rank({ names, roles, groups }, query, tokens) {
-  if (names.includes(query)) return 3;
-  if (roles.some(fields => fields.includes(query))) return 2;
-  return groups.some(fields => tokens.every(token => fields.some(field => field.includes(token)))) ? 1 : 0;
+function rank({ names, roles, groups, member }, query, tokens) {
+  const heaviest = Math.max(member ? 20 : 0, ...roles.map(role => role.weight)), named = nameScore(names, query);
+  const best = Math.max(named && named + heaviest, ...roles.map(role => roleScore(role, query)));
+  if (best) return best;
+  if (!groups.some(fields => tokens.every(token => fields.some(field => field.includes(token))))) return 0;
+  return 100 + heaviest;
 }
 
 export function createPeopleApi(catalog, roster, baseUrl) {

@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공직 인물 지도</title>
+<!-- og:url은 적지 않는다. 적으면 메신저가 인물 링크(?person=)를 첫 화면 주소로 바꾼다. -->
+<meta name="description" content="3D 섬에서 대통령, 장관, 국회의원, 시장까지 공직자의 사진과 직책을 찾아보세요. 바뀐 인사는 자동으로 고칩니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="공직 인물 지도">
+<meta property="og:title" content="공직 인물 지도">
+<meta property="og:description" content="3D 섬에서 대통령, 장관, 국회의원, 시장까지 공직자의 사진과 직책을 찾아보세요. 바뀐 인사는 자동으로 고칩니다.">
+<meta property="og:image" content="https://greenneeg-sketch.github.io/public-office-atlas/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
 <link rel="manifest" href="./manifest.json">
@@ -545,10 +555,12 @@ import * as THREE from 'three';
 import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=living-flame';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, dressHangangBridges, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=blender-bridges';
-import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=one-roster';
+import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=titles';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=one-roster';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
 import { assemblyOn } from './src/assembly-members.js';
+import { matchedRole } from './src/search-words.js?v=titles';
+import { atlasLink, linkedView } from './src/atlas-link.js?v=titles';
 import { createEditingRecord, editingMemo, editingFilename } from './src/editing-record.js?v=estimated-end';
 import { setUpAssemblyPrint } from './src/research-desk.js?v=official-portraits';
 import { createBlueDragon } from './src/blue-dragon.js?v=light';
@@ -5823,7 +5835,7 @@ function showPerson(id, roleIndex) {
         <dt>자세히</dt><dd><a href="./classic.html?${esc(classicParams)}">인물·조직도에서 보기</a></dd>
       </dl></div>
     </div>
-    ${record ? '<div class="editing-actions"><button class="tile" id="copy-editing">편집 메모 복사</button><button class="tile" id="save-editing">편집 자료 JSON 저장</button><p id="editing-status" role="status"></p></div>' : ''}
+    <div class="editing-actions"><button class="tile" id="share-person">링크 보내기</button>${record ? '<button class="tile" id="copy-editing">편집 메모 복사</button><button class="tile" id="save-editing">편집 자료 JSON 저장</button>' : ''}<p id="editing-status" role="status"></p></div>
     </section>`;
   if (record) {
     const status = panel.querySelector('#editing-status');
@@ -5845,7 +5857,35 @@ function showPerson(id, roleIndex) {
       status.textContent = '편집 자료 저장을 요청했습니다.';
     });
   }
-  panel.querySelector('#back').addEventListener('click', () => backTo ? backTo() : selectBuilding(current, false));
+  panel.querySelector('#back').addEventListener('click', () => backTo ? backTo() : current ? selectBuilding(current, false) : closePanel());
+  const link = atlasLink(location.href, { person: p.id, office: role?.id });
+  history.replaceState(null, '', link);
+  panel.querySelector('#share-person').addEventListener('click', async () => {
+    const status = panel.querySelector('#editing-status');
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: `${p.name} · ${title}`, url: link });
+      else { await navigator.clipboard.writeText(link); status.textContent = '링크를 복사했습니다. 받은 사람은 이 인물 화면을 바로 봅니다.'; }
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = '복사하지 못했습니다. 주소창의 주소를 복사해 주세요.';
+    }
+  });
+}
+// 링크로 들어왔을 때 그 인물이나 건물을 연다. 물러난 인물이면 빈 화면 대신 까닭을 알린다.
+function openLinked() {
+  const view = linkedView(location.href);
+  const building = BUILDINGS.find(b => b.id === view.building);
+  if (building) return selectBuilding(building);
+  if (!view.person) return;
+  const person = atlas.search(searchOpts({ id: view.person })).data[0];
+  if (person) {
+    const found = person.roles.findIndex(role => role.id === view.office);
+    openPanel();
+    return showPerson(person.id, found >= 0 ? found : person.membership || !person.roles.length ? -1 : 0);
+  }
+  const past = catalog.people.find(p => p.id === view.person)?.name;
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${past ? esc(past) + ' · ' : ''}지금 명단에 없는 인물입니다</h2>
+    <div class="sub">자리에서 물러났거나 주소가 잘못됐을 수 있습니다. 이름이나 직책으로 다시 찾아보세요.</div></section>`;
+  openPanel();
 }
 
 let current = null, backTo = null;
@@ -5915,6 +5955,7 @@ function openPanel() {
 }
 function closePanel() {
   panel.classList.remove('open'); current = null; ring.visible = false;
+  history.replaceState(null, '', atlasLink(location.href));
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
   homeView();
 }
@@ -6099,6 +6140,7 @@ function selectBuilding(b, moveCamera = true) {
   }
   mapSound.play('tap', null, hearing);
   current = b; backTo = null; openPanel();
+  history.replaceState(null, '', atlasLink(location.href, { building: b.id }));
   if (moveCamera) flyTo(new THREE.Vector3(b.x, b.focusHeight ?? 1.1, b.z), 11.5, .95);
   ring.visible = true; ring.position.set(b.x, .03, b.z);
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', String(x === b));
@@ -6452,8 +6494,7 @@ function showSearch() {
     ${data.length ? `<div class="sub">${selectedDate ? selectedDate + ' 기준 · ' : ''}인물을 클릭하면 상세가 열립니다</div>` : ''}
     ${guideLinks ? `<div class="editing-actions">${guideLinks}</div>` : ''}
     <div class="people">${data.map(person => {
-      const role = exactRole(person, q) ?? person.roles.find(role => roleMatches(role, q))
-        ?? person.roles[0];
+      const role = matchedRole(person, q);
       const member = person.membership;
       const label = role ? `${role.organization} ${role.title}`
         : member ? `${member.district} · ${member.party}` : '';
@@ -6461,6 +6502,7 @@ function showSearch() {
     }).join('')
       || (guideLinks ? '' : '<p>결과가 없습니다.</p>')}</div></section>`;
   backTo = showSearch; bindPeople(panel); openPanel();
+  history.replaceState(null, '', atlasLink(location.href));
 }
 document.querySelector('#search').addEventListener('submit', event => {
   event.preventDefault();
@@ -6482,7 +6524,7 @@ if (pendingSelection) {
   const { building, moveCamera } = pendingSelection;
   pendingSelection = null;
   selectBuilding(building, moveCamera);
-}
+} else openLinked();
 </script>
 </body>
 </html>

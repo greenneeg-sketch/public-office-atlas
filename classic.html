@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>인물·조직도 | 공직 인물 지도</title>
+<meta name="description" content="대통령부터 시장·군수까지 공직자의 사진, 직책, 출처를 조직도로 찾아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="공직 인물 지도">
+<meta property="og:title" content="공직 인물 조직도">
+<meta property="og:description" content="대통령부터 시장·군수까지 공직자의 사진, 직책, 출처를 조직도로 찾아보세요.">
+<meta property="og:image" content="https://greenneeg-sketch.github.io/public-office-atlas/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
 <link rel="manifest" href="./manifest.json">
@@ -138,7 +147,8 @@
   <script type="module">
     import { agencyGuides, matchAgencySections } from "./src/agency-guides.js";
     import { isDate, latestOfficeDate, officeholdersOn, portraitViewBox } from "./src/catalog.js?v=one-roster";
-    import { assemblyPhoto, createPeopleApi, loadAtlasData } from "./src/people-api.js?v=one-roster";
+    import { compact, nameScore, roleLabels } from "./src/search-words.js?v=titles";
+    import { assemblyPhoto, createPeopleApi, loadAtlasData } from "./src/people-api.js?v=titles";
     import { createEditingRecord, editingMemo, editingFilename } from "./src/editing-record.js?v=estimated-end";
     import { createResearchDesk, setUpAssemblyPrint } from "./src/research-desk.js?v=official-portraits";
     import { appendDistrictHistory, assemblyLookupUrl, assemblyPeople, createAssemblyDirectory, datedMembership, element,
@@ -646,6 +656,11 @@
       const query = search.value.trim();
       const key = normalize(query);
       const matches = (...values) => values.some(value => normalize(value).includes(key));
+      // 서울시장·국방장관처럼 흔히 부르는 직함과 초성도 알아듣는다.
+      const spoken = compact(query);
+      const matchesName = person => matches(person.name, person.nativeName ?? '', ...(person.aliases ?? []))
+        || Boolean(spoken && nameScore([compact(person.name)], spoken));
+      const matchesOffice = (org, office) => Boolean(spoken) && roleLabels({ ...office, organization: org.name, country: org.country }).some(label => label.includes(spoken));
 
       function officesAt(org, parentId, orgNames) {
         const list = element('ul', '', null, 'office-list');
@@ -659,9 +674,9 @@
         }
         for (const office of offices) {
           const children = officesAt(org, office.id, orgNames);
-          const byOffice = matches(...orgNames, office.title, ...(office.aliases ?? []));
+          const byOffice = matches(...orgNames, office.title, ...(office.aliases ?? [])) || matchesOffice(org, office);
           const people = [...office.holders, ...office.electionRecords];
-          const matchingPeople = people.filter(person => byOffice || matches(person.name, person.nativeName ?? '', ...(person.aliases ?? [])));
+          const matchingPeople = people.filter(person => byOffice || matchesName(person));
           const appointments = office.upcomingAppointments.filter(appointment => byOffice || matches(appointment.name));
           if (!byOffice && !matchingPeople.length && !appointments.length && !children.children.length) continue;
           const item = element('li', '', list, 'office-row');
