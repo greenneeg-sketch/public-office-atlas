@@ -1,4 +1,4 @@
-import { createCar, drive } from './street-motion.js?v=relay';
+import { createCar, drive } from './street-motion.js?v=ride';
 import { keepClear } from './deep-sea.js?v=deep';
 
 // 취재차량이 땅을 달리고, 물에 뜨고, 하늘을 날고, 바닷속으로 잠수하는 계산. 화면과 떼어 두어 따로 시험한다.
@@ -8,7 +8,7 @@ const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const damp = (from, to, rate, dt) => to + (from - to) * Math.exp(-rate * dt);
 
 export const vanSpeed = { land: 6.4, landBoost: 10, water: 8, waterBoost: 15, air: 11, airBoost: 20, reverse: 3, climb: 4.6, ceiling: 26, dive: 6.5, diveBoost: 13, sink: 3.2 };
-const step = .30, tall = .72;        // 이보다 낮은 것은 밟고 넘고, 지붕까지 걸리는 것은 막힌다
+const step = .30, tall = 1;        // 이보다 낮은 것은 밟고 넘고, 지붕까지 걸리는 것은 막힌다
 const cliff = 1.3;                    // 이보다 깊게 꺼진 곳은 낭떠러지다
 const draft = .17;                   // 물에 잠기는 깊이
 const cruise = .95, hull = .8;          // 물속에서 머무는 가장 얕은 깊이와, 벽에서 떨어지는 거리

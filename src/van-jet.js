@@ -28,7 +28,7 @@ export function createVanJet(van, stage) {
     const mirror = group(root, 0, 0, 0);
     mirror.scale.x = side;
     const wing = group(mirror, 0, .30, -.08), tip = group(wing, .36, .022, 0), engine = group(wing, .2, -.105, 0), fan = group(engine, 0, 0, .17);
-    const booster = group(mirror, .262, .53, -.5);
+    const booster = group(mirror, .262, .80, -.5);
     return { wing, tip, engine, fan, booster, jet: flame(engine, -.2, [0xff8a3c, 0xfff0c8]), rocket: flame(booster, -.13, [0x4fc3ff, 0xf4fdff]) };
   });
   const duct = group(root, 0, .285, -.55), propeller = group(duct, 0, 0, .03);

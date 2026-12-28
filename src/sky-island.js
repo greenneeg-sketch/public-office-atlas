@@ -61,8 +61,10 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
         }
         float wave = drift(at * vec2(1.7, 1.1)) - .5;                // 판마다 조금씩 휜 유리
         seen = mirrored(normalize(bounce + vec3(.05, .09, .03) * wave + .035 * (hash(floor(cell)) - .5)));
-        outgoingLight = deep * mix(vec3(.34, .53, .55), vec3(.90, .88, .80), lamp) * (1.0 - rim) + reflectedLight.directSpecular * .5 + seen * mix(vec3(.62, .74, .75), vec3(1.0), rim) * (.42 + .5 * rim);
-        outgoingLight = mix(outgoingLight, vec3(.55, .62, .62) * (1.0 - .72 * night), line * .55);`,
+        // 실제 사옥처럼 짙은 청록 유리. 사무동이 스튜디오동보다 짙다
+        float dark = planAt.x < -6.0 ? 1.0 : .45;
+        outgoingLight = deep * mix(mix(vec3(.34, .53, .55), vec3(.045, .150, .145), dark), vec3(.90, .88, .80), lamp) * (1.0 - rim) + reflectedLight.directSpecular * .5 + seen * mix(mix(vec3(.62, .74, .75), vec3(.11, .26, .25), dark), vec3(.82, .95, .94), rim) * (.42 + .5 * rim);
+        outgoingLight = mix(outgoingLight, mix(vec3(.55, .62, .62), vec3(.09, .17, .165), dark) * (1.0 - .72 * night), line * .55);`,
       clear: `
         vec3 facing = normalize(vViewPosition), bounce = inverseTransformDirection(reflect(-facing, normal), viewMatrix);
         float rim = pow(1.0 - clamp(abs(dot(facing, normal)), 0.0, 1.0), 3.0);

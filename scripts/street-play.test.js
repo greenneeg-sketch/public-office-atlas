@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { besideCar, createCar, createWalker, doorstep, drive, personHits, vanHits, walk } from '../src/street-motion.js';
+import { boardRoute, fromVan, inVan, rideShape, vanDoor, besideCar, createCar, createWalker, doorstep, drive, personHits, vanHits, walk } from '../src/street-motion.js';
 
 const field = (blocked = () => false, heightAt = () => 0) => ({ blocked, heightAt });
 const repeat = (seconds, step) => { for (let i = 0; i < seconds * 60; i++) step(1 / 60); };
@@ -81,4 +81,29 @@ test('앞뒤 기둥 사이에 꽉 끼어도 빠져나온다', () => {
   const pit = field((x, z) => posts.some(([a, b]) => Math.hypot(x - a, z - b) < .07)), car = createCar(0, 0);
   repeat(6, dt => drive(car, pit, { throttle: 1, turn: 0 }, dt));
   assert.ok(car.z > 2);
+});
+
+test('어느 쪽에서 타도 차를 뚫지 않고 운전석 문 앞으로 간다', () => {
+  for (const start of [{ x: -.7, z: .3 }, { x: -.6, z: -.6 }, { x: 0, z: 1 }, { x: .1, z: -1.1 }, { x: .8, z: -.4 }]) {
+    let from = start;
+    const route = boardRoute(start);
+    assert.deepEqual(route.at(-1), vanDoor);
+    for (const to of route) {
+      for (let t = 0; t <= 1; t += .05) {
+        const x = from.x + (to.x - from.x) * t, z = from.z + (to.z - from.z) * t;
+        assert.ok(Math.abs(x) > .36 || z > .69 || z < -.8, `차 안을 지난다: ${x.toFixed(2)}, ${z.toFixed(2)}`);
+      }
+      from = to;
+    }
+  }
+});
+
+test('차 기준 자리와 땅 위 자리를 서로 되돌릴 수 있다', () => {
+  const car = createCar(3, -2, 1.1), back = fromVan(car, inVan(car, vanDoor));
+  assert.ok(Math.abs(back.x - vanDoor.x) < 1e-9 && Math.abs(back.z - vanDoor.z) < 1e-9);
+});
+
+test('문이 열린 동안에만 드나들고, 타고 나면 문이 닫힌다', () => {
+  assert.deepEqual([rideShape(0).door, rideShape(0).move, rideShape(1).door, rideShape(1).move, rideShape(1).seated], [0, 0, 0, 1, 1]);
+  for (let at = 0; at <= 1; at += .02) { const { move, door } = rideShape(at); if (move > .05 && move < .95) assert.ok(door > .8, `닫힌 문을 지난다: ${at}`); }
 });

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { crewPose, joints, reachArm, gearPoint, handPoint, grips } from '../src/crew-pose.js';
+import { crewPose, ridePose, wheelAt, joints, reachArm, gearPoint, handPoint, grips } from '../src/crew-pose.js';
 
 const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const near = (a, b, limit, what) => assert.ok(gap(a, b) < limit, `${what}: ${gap(a, b).toFixed(4)} (${a.map(v => v.toFixed(3))} / ${b.map(v => v.toFixed(3))})`);
@@ -75,4 +75,17 @@ test('관절 자리는 블렌더로 만든 모델과 같다', () => {
   const [, ...leg] = model.match(/KNEE, ANKLE, HIP = ([.\d]+), ([.\d]+), ([.\d]+)/);
   assert.deepEqual(leg.map(Number), [joints.knee, joints.ankle, joints.hip[1]]);
   assert.equal(Number(model.match(/^HEAD = ([.\d]+)/m)[1]), joints.head);
+});
+
+test('차에 앉으면 두 손이 핸들 테를 쥐고, 핸들을 돌려도 놓지 않는다', () => {
+  for (const steer of [0, .5, -.5, 2]) {
+    const { arms, legs, gear } = ridePose({ steer });
+    for (const arm of arms) {
+      const hand = handPoint(arm, grips.grip), away = hand.map((v, i) => v - wheelAt.at[i]);
+      assert.ok(Math.abs(Math.hypot(...away) - wheelAt.radius) < .006, `핸들에서 벗어난 손: ${Math.hypot(...away)}`);
+    }
+    assert.ok(gear === null && legs.every(({ hip, knee }) => hip < -1.3 && knee > .9));
+  }
+  const { legs, arms } = ridePose({ seated: 0 });
+  assert.ok(legs.every(({ hip }) => Math.abs(hip) < .01) && arms.every(({ wrist }) => wrist[1] < .5), '서 있을 때는 팔다리를 편다');
 });

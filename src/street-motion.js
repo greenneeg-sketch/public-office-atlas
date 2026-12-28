@@ -138,6 +138,24 @@ export function drive(car, ground, { throttle, turn }, dt) {
   return car;
 }
 
+// 취재차량에 타고 내리는 동작. 자리는 차 기준이다(x+가 왼쪽, z+가 앞). 운전석은 왼쪽 앞에 있다.
+export const vanSeat = { x: .15, y: -.012, z: .15 }, vanDoor = { x: .62, y: 0, z: .13 };
+export const inVan = (car, { x, z }) => { const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw); return { x: car.x + x * cos + z * sin, z: car.z - x * sin + z * cos }; };
+export const fromVan = (car, { x, z }) => { const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw), dx = x - car.x, dz = z - car.z; return { x: dx * cos - dz * sin, z: dx * sin + dz * cos }; };
+// 서 있는 곳에서 운전석 문 앞까지, 차를 뚫지 않고 돌아가는 길
+export function boardRoute({ x, z }) {
+  const end = z > -.05 ? 1 : -1.12, route = [];
+  if (x < -.45) route.push({ x: -.62, z: end });
+  if (x < .45) route.push({ x: .62, z: end });
+  return [...route, { ...vanDoor }];
+}
+const ease = (value, from, to) => { const t = clamp((value - from) / (to - from), 0, 1); return t * t * (3 - 2 * t); };
+export const rideTime = 1.35;
+// at 0(문 앞에 섬)..1(문을 닫고 앉음). door 문이 열린 정도, move 밖에서 자리까지, seated 앉은 정도
+export const rideShape = at => ({
+  door: ease(at, 0, .26) * (1 - ease(at, .78, 1)), move: ease(at, .22, .74), seated: ease(at, .36, .82), step: Math.sin(Math.PI * ease(at, .22, .74))
+});
+
 // 차 문 옆, 반대쪽, 뒤, 앞 순서로 서 있을 자리를 찾는다.
 export function besideCar(car, ground) {
   const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);

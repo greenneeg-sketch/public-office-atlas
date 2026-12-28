@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { crewPose } from './crew-pose.js?v=relay';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=relay';
+import { crewPose, ridePose } from './crew-pose.js?v=ride';
+import { vanSeat } from './street-motion.js?v=ride';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=ride';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -85,10 +86,11 @@ function finishCamera(equipment) {
   return tally;
 }
 
+const crewSize = .92;      // 차와 건물에 견주어 사람이 너무 커 보이지 않게 줄인다
 function makeReporter({ role, stature = 1, ...look }) {
   const member = createFigure({ role, ...look });
   const { person, equipment } = member;
-  person.scale.setScalar(stature);
+  person.scale.setScalar(crewSize * stature);
   if (role === 'microphone') {
     equipment.name = 'reporter-microphone';
     for (const side of [-1, 1]) {
@@ -97,7 +99,7 @@ function makeReporter({ role, stature = 1, ...look }) {
     }
   }
   member.tally = role === 'camera' ? finishCamera(equipment) : null;
-  member.pose = state => member.apply(crewPose(role, state));
+  member.pose = (state, shape) => member.apply(shape ?? crewPose(role, state));
   member.pose({});
   return member;
 }
@@ -138,6 +140,7 @@ function deployTripod(rig, amount, recording) {
   rig.children[3].getObjectByName('camera-tally').visible = recording;
 }
 
+const roofY = .968, hinge = [.335, 0, .47], wheelAt = [.15, .565, .375];   // scripts/blender/vehicles.py와 같다
 const mastRest = .11, mastLift = .36, dishTilt = 1.02;
 function makePressVan(stage, { approach, departure, turnaround }) {
   const van = new THREE.Group();
@@ -147,14 +150,13 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   const warm = new THREE.MeshBasicMaterial({ color: 0xffdfa1 });
   const brake = [new THREE.MeshBasicMaterial({ color: 0xff3b29, toneMapped: false }), paint(0x7c2823)];
   const rearLights = [], lamps = [];
-  piece(van, box, white, [0, .365, -.24], [.70, .51, 1.10]);
-  piece(van, box, white, [0, .255, .41], [.70, .32, .48]);
-  const windshield = piece(van, box, glass, [0, .459, .405], [.62, .225, .052]);
-  windshield.rotation.x = -.31;
+  piece(van, box, white, [0, .555, -.37], [.70, .85, .83]);
+  piece(van, box, white, [0, .315, .35], [.70, .37, .60]);
+  const windshield = piece(van, box, glass, [0, .735, .28], [.62, .47, .46]);
   piece(van, box, stripe, [0, .248, -.19], [.711, .115, 1.06]);
   for (const side of [-1, 1])
-    pressSignature(van, .56, side * .356, .453, -.25, side * Math.PI / 2, vehicleSignature);
-  pressSignature(van, .34, 0, .441, -.795, Math.PI, vehicleSignature);
+    pressSignature(van, .64, side * .356, .655, -.37, side * Math.PI / 2, vehicleSignature);
+  pressSignature(van, .42, 0, .68, -.795, Math.PI, vehicleSignature);
   const wheels = [];
   for (const x of [-.32, .32]) {
     for (const z of [-.52, .38]) {
@@ -171,7 +173,7 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   }
   const antenna = new THREE.Group();
   antenna.name = 'van-antenna';
-  antenna.position.set(0, .62, -.18);
+  antenna.position.set(0, roofY, -.18);
   van.add(antenna);
   // 받침 위로 기둥이 솟고, 기둥 끝에서 접시가 일어선다.
   const mast = new THREE.Group(), dish = new THREE.Group();
@@ -188,10 +190,30 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   dish.add(bowl);
   piece(dish, box, gear, [0, .13, 0], [.02, .22, .02]);
 
+  // 앞자리: 왼쪽 문은 여닫고, 핸들은 바퀴를 따라 돈다. 유리 너머로 운전하는 사람이 보인다.
+  const door = new THREE.Group(), steering = new THREE.Group();
+  door.position.set(...hinge); steering.position.set(...wheelAt);
+  van.add(door, steering);
+  const clear = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .08, metalness: .2, transparent: true, opacity: .26, depthWrite: false });
+  const rimAxis = new THREE.Vector3(0, -.5, .87);
+  const driver = makeReporter({ role: 'speaker', wear: ['body-vest', 'head-b', 'hair-crop', 'sneaker'], jacket: 0x2f4d66, lapel: 0x263f54, sleeve: 0x8d9aa3, pants: 0x30363c, skin: 0xcf9a7b, hair: 0x2b2624, stature: .97 });
+  driver.person.name = 'van-driver';
+  van.add(driver.person);
+  let beside = 0, turned = 0, lastYaw = null;
+  // 직접 몰면 원래 운전하던 사람은 옆자리로 옮겨 앉는다.
+  function seatDriver(steer, time) {
+    driver.person.position.set(vanSeat.x * (1 - 2 * beside), vanSeat.y, vanSeat.z);
+    driver.pose(null, ridePose({ steer, driver: beside < .5, time }));
+    driver.head.rotation.y = beside > .5 ? Math.sin(time * .5) * .25 : -steer * .3;
+    steering.quaternion.setFromAxisAngle(rimAxis, steer);
+  }
+  seatDriver(0, 0);
+
   vanFigure.then(joints => {
-    if (!joints.has('dish')) throw new Error('안테나가 나뉘지 않은 예전 모델');
+    if (!joints.has('door')) throw new Error('앞문이 나뉘지 않은 예전 모델');
     van.remove(...van.children.filter(part => part.isMesh && !part.material.map && !rearLights.includes(part) && !lamps.includes(part)));
-    wearFigure(van, joints.get('van'));
+    for (const [group, name] of [[van, 'van'], [door, 'door'], [steering, 'steer']])
+      for (const mesh of wearFigure(group, joints.get(name), { glass: clear })) if (mesh.material === clear) mesh.renderOrder = 2;
     for (const [group, name] of [[antenna, 'antenna'], [mast, 'mast'], [dish, 'dish']]) {
       group.remove(...group.children.filter(part => part.isMesh));
       wearFigure(group, joints.get(name));
@@ -229,6 +251,10 @@ function makePressVan(stage, { approach, departure, turnaround }) {
     const braking = (lap === 0 && phase > 3.9 && phase < 5.6)
       || (phase > 27.3 && phase < 29.3) || (phase > 36.1 && phase < 37.6);
     for (const light of rearLights) light.material = brake[braking ? 0 : 1];
+    const bend = lastYaw === null ? 0 : Math.atan2(Math.sin(lastYaw - van.rotation.y), Math.cos(lastYaw - van.rotation.y));
+    lastYaw = van.rotation.y;
+    turned = lerp(turned, clamp(bend * 26, -.75, .75), .12);
+    seatDriver(steady ? 0 : turned, steady ? 0 : age);
     // 처음 도착할 때를 빼면 차는 이미 서 있으므로 바로 펴고, 떠나기 직전에 접는다.
     const open = lap === 0 ? 5.45 : .1;
     const raised = clamp((phase - open) / 2.6, 0, 1) * clamp((18.5 - phase) / 2.4, 0, 1);
@@ -243,9 +269,13 @@ function makePressVan(stage, { approach, departure, turnaround }) {
     release() {
       held = false;
       for (const wheel of wheels) wheel.position.set(Math.sign(wheel.position.x) * .32, .128, wheel.position.z);
-      antenna.position.y = .62;
+      antenna.position.y = roofY;
+      beside = turned = 0; lastYaw = null; door.rotation.y = 0;
+      seatDriver(0, 0);
     },
-    pose({ x, y, z, yaw, pitch, roll = 0, travel, steer, braking, wings = 0, rise = 0, nod = 0, lean = 0, sub = 0 }, dt) {
+    // 문을 연 정도와, 직접 모는 사람이 운전석에 앉은 정도
+    open(amount, taken) { door.rotation.y = -1.2 * amount; beside = Math.max(beside, taken); },
+    pose({ x, y, z, yaw, pitch, roll = 0, travel, steer, braking, wings = 0, rise = 0, nod = 0, lean = 0, sub = 0 }, dt, time = 0) {
       van.position.set(x, y + rise, z);
       van.rotation.set(pitch + nod, yaw, roll + lean, 'YXZ');
       // 물과 하늘에서는 바퀴가 바깥쪽 위로 반 바퀴 접혀 옆구리에 눕는다.
@@ -257,7 +287,8 @@ function makePressVan(stage, { approach, departure, turnaround }) {
         wheel.rotation.set(travel / .125 * (1 - tuck), wheel.position.z > 0 ? -steer * (1 - tuck) : 0, side * tuck * Math.PI / 2, 'ZYX');
       }
       for (const light of rearLights) light.material = brake[braking ? 0 : 1];
-      antenna.position.y = .62 - .44 * smoothstep(sub, 0, .45);        // 잠수하면 접시를 차 안으로 들인다
+      seatDriver(steer * 1.1, time);
+      antenna.position.y = roofY - .5 * smoothstep(sub, 0, .45);        // 잠수하면 접시를 차 안으로 들인다
       const fold = 1 - Math.exp(-6 * dt);
       mast.position.y = lerp(mast.position.y, mastRest, fold);
       dish.rotation.x = lerp(dish.rotation.x, 0, fold);
@@ -544,15 +575,15 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
     member.person.add(member.touchArea);
   }
   const vanTouch = new THREE.Mesh(box, touchMaterial);
-  vanTouch.position.set(0, .45, -.06);
-  vanTouch.scale.set(.95, 1.0, 1.7);
+  vanTouch.position.set(0, .58, -.06);
+  vanTouch.scale.set(.95, 1.25, 1.7);
   updateVan.model.add(vanTouch);
   return Object.assign(updatePressRotation, {
     people, squads: teams.map(team => team.members), van: updateVan, vanTouch,
     light(amount) { cameraLamp.value = amount; },
     indoor(amount) { roomLamp.value = amount; },
     release() {
-      for (const member of people) { member.held = false; member.person.visible = true; member.dodge = null; }
+      for (const member of people) { member.person.rotation.x = 0; member.equipment.visible = true; member.held = false; member.person.visible = true; member.dodge = null; }
       updateVan.release();
       initialized = false;   // 움직임을 줄인 화면에서도 제자리로 한 번 돌려놓는다
     }

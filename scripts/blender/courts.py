@@ -4,7 +4,7 @@
 다음: npx @gltf-transform/cli@4.2.1 meshopt --level high <파일> <같은 파일>
 사진에서 확인한 모습
 - 대법원: 요철이 있는 두 갈래 꼭대기, 앞으로 나온 가운데 몸체, 앞마당을 감싸며 벌어지는 동·서관, 연녹색 지붕.
-- 헌법재판소: 막힌 양끝 벽, 굵은 세로 기둥, 무궁화 장식이 든 띠, 거친 돌 기단, 옥상 정원과 돔.
+- 헌법재판소: 막힌 양끝 벽, 굵은 세로 기둥, 무궁화 장식이 든 띠, 거친 돌 기단, 옥상 정원과 돔, 거친 화강석 정문 기둥과 낮은 담장.
 """
 import math
 import os
@@ -13,6 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import Block, Wall, begin, box, column, export, lathe, shrub
 
+GATE_Z, GATE_HALF = 2.62, 1.22                     # 헌법재판소 정문. index.html의 이름판과 같다
 PANES = {'pane%d' % i: ('#34444e', .2) for i in range(3)}
 
 
@@ -164,6 +165,23 @@ def constitutional():
     for wall, w in wing.walls:
         wall.grid(w, .30, 1.14, 4 if w < 1.2 else 7, 2, .085, .06, .06, name='annex')
     box('trim', 1.20, .09, 1.96, -2.47, 1.275, 1.30)
+    # 정문: 거친 돌을 쌓은 기둥 둘과 낮은 담장. 이름판은 index.html이 붙인다
+    Z = GATE_Z
+    for s in (-1, 1):
+        x = X + s * GATE_HALF
+        for r in range(6):
+            grow = .012 * ((r * 5 + s) % 3)
+            box('stone', .34 + grow, .142, .34 + grow, x, .06 + .15 * r + .071, Z)
+            box('dark', .325, .010, .325, x, .06 + .15 * r + .146, Z)
+        box('trim', .42, .05, .42, x, .985, Z)
+        box('stone', .32, .035, .32, x, 1.027, Z)
+        end = -1.90 if s < 0 else 3.02
+        a, b = sorted((x + s * .17, end))
+        n = max(2, round((b - a) / .34))
+        for r in range(2):
+            for i in range(n):
+                box('stone', (b - a) / n - .012, .118, .15 + .010 * ((i * 3 + r) % 3), a + (b - a) * (i + .5) / n, .06 + .125 * r + .06, Z)
+        box('trim', b - a, .04, .21, (a + b) / 2, .33, Z)
     print(export('constitutional.glb', smooth_shade=('leaf', 'leaf-light'), no_shade=('body', 'pier', 'annex', 'dome')))
 
 

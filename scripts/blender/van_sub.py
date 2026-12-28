@@ -30,15 +30,15 @@ def shell(joint, look, color, rows, power=3.2, n=40, sharp=50, caps=(True, True)
 
 
 # ---- 앞머리: 운전석을 감싸는 테와 둥근 조종석 유리. 앞으로 나오며 커진다
-shell('collar', 'paint', WHITE, [(.30, .372, .275, .375), (.34, .384, .287, .375), (.60, .384, .287, .375), (.66, .368, .272, .375)], caps=(False, False))
-shell('collar', 'paint', BLUE, [(.40, .3855, .2885, .375), (.405, .389, .292, .375), (.475, .389, .292, .375), (.48, .3855, .2885, .375)], caps=(False, False))
-shell('collar', 'steel', STEEL, [(.645, .374, .278, .375), (.65, .384, .288, .375), (.69, .384, .288, .375), (.70, .362, .266, .375), (.69, .345, .25, .375)], caps=(False, False))
+shell('collar', 'paint', WHITE, [(.30, .372, .432, .555), (.34, .384, .451, .555), (.60, .384, .451, .555), (.66, .368, .427, .555)], caps=(False, False))
+shell('collar', 'paint', BLUE, [(.40, .3855, .453, .555), (.405, .389, .458, .555), (.475, .389, .458, .555), (.48, .3855, .453, .555)], caps=(False, False))
+shell('collar', 'steel', STEEL, [(.645, .374, .436, .555), (.65, .384, .452, .555), (.69, .384, .452, .555), (.70, .362, .418, .555), (.69, .345, .393, .555)], caps=(False, False))
 for i in range(16):
     a = i / 16 * math.tau
     s, k = math.sin(a), math.cos(a)
     p = lambda v: math.copysign(abs(v) ** (2 / 3.2), v)
-    ball('collar', 'steel', '#dfe6e6', (.366 * p(s), .375 + .268 * p(k), .698), (.011, .011, .008), 5, 8)
-rows = [(.69 + .34 * math.sin(t), .352 * math.cos(t) ** .8, .256 * math.cos(t) ** .8, .375) for t in np.linspace(0, 1.50, 11)]
+    ball('collar', 'steel', '#dfe6e6', (.366 * p(s), .555 + .421 * p(k), .698), (.011, .011, .008), 5, 8)
+rows = [(.69 + .34 * math.sin(t), .352 * math.cos(t) ** .8, .402 * math.cos(t) ** .8, .555) for t in np.linspace(0, 1.50, 11)]
 shell('dome', 'glass', '#bfe6f2', rows, power=2.7, caps=(False, True))
 
 # ---- 지붕의 사령탑: 접힌 접시를 덮으며 솟는다

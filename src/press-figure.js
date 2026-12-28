@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadFigure } from './figures.js?v=year';
-import { joints } from './crew-pose.js?v=relay';
+import { joints } from './crew-pose.js?v=ride';
 
 // 기자단 한 사람을 뼈대 하나에 묶어 한 번에 그린다. 피부·머리카락·눈의 윤기는 점마다 담는다.
 const crewFigure = loadFigure('reporters.glb');
@@ -29,10 +29,13 @@ const shadows = Math.min(innerWidth, innerHeight) >= 600;
 const warn = error => console.warn('기자단 모델을 불러오지 못해 간단한 모양을 보여줍니다.', error);
 
 const [shoulderX, shoulderY] = joints.shoulder, [hipX, hipY] = joints.hip;
+// 모형은 머리가 큰 4등신이다. 다리를 늘이고 머리를 줄여 5.7등신으로 보여준다. crew-pose.js의 자세 계산은 그대로 쓴다.
+const lift = .05, legLong = (hipY + lift) / hipY, headSize = .83, neckY = .778;
+const headY = neckY + (joints.head - neckY) * headSize + lift, kneeY = joints.knee * legLong, thighLong = hipY + lift - kneeY;
 // 뼈: 몸통, 머리, 오른팔(위·아래·손), 왼팔, 오른다리(위·아래), 왼다리
-const rests = [[0, 0, 0], [0, joints.head, 0],
-  ...[-1, 1].flatMap(side => [shoulderY, joints.elbow, joints.wrist].map(y => [side * shoulderX, y, 0])),
-  ...[-1, 1].flatMap(side => [hipY, joints.knee].map(y => [side * hipX, y, 0]))];
+const rests = [[0, 0, 0], [0, headY, 0],
+  ...[-1, 1].flatMap(side => [shoulderY, joints.elbow, joints.wrist].map(y => [side * shoulderX, y + lift, 0])),
+  ...[-1, 1].flatMap(side => [hipY + lift, kneeY].map(y => [side * hipX, y, 0]))];
 const [body, head, armBone, legBone] = [0, 1, 2, 8];
 const holding = {
   camera: ['handR-cup', 'handL-open'], microphone: ['handR-grip', 'handL-open'],
@@ -59,12 +62,12 @@ function gather(parts, names, tones, skinned) {
     geometry.setAttribute('sheen', new THREE.BufferAttribute(sheen, 1));
     if (skinned) {
       const bones = new Uint16Array(count * 4), weights = new Float32Array(count * 4);
-      const lift = /^(head|hair|glasses|headset)/.test(name) ? joints.head : 0;
+      const top = /^(head|hair|glasses|headset)/.test(name), leg = /^(leg|foot)/.test(name);
       for (let i = 0; i < count; i++) {
         const [bone, next, share] = follow(name, position.getY(i));
         bones.set([bone, next], i * 4);
         weights.set([1 - share, share], i * 4);
-        position.setY(i, position.getY(i) + lift);
+        position.setY(i, leg ? position.getY(i) * legLong : position.getY(i) + (top ? headY : lift));
       }
       geometry.setAttribute('skinIndex', new THREE.BufferAttribute(bones, 4));
       geometry.setAttribute('skinWeight', new THREE.BufferAttribute(weights, 4));
@@ -100,6 +103,7 @@ export function createFigure({ role, wear, name = '', jacket, lapel = jacket, sl
     person.add(bone);
     return bone;
   });
+  bones[head].scale.setScalar(headSize);
   const equipment = new THREE.Group();
   person.add(equipment);
   if (role !== 'speaker') wearGear(equipment, role);
@@ -120,7 +124,7 @@ export function createFigure({ role, wear, name = '', jacket, lapel = jacket, sl
     warn(error);
     const coat = new THREE.Mesh(new THREE.CapsuleGeometry(.12, .45, 4, 10), new THREE.MeshStandardMaterial({ color: jacket }));
     const face = new THREE.Mesh(new THREE.SphereGeometry(.09, 14, 10), new THREE.MeshStandardMaterial({ color: skin }));
-    coat.position.y = .36; face.position.y = joints.head;
+    coat.position.y = .36; face.position.y = headY;
     person.add(coat, face);
   });
 
@@ -128,19 +132,23 @@ export function createFigure({ role, wear, name = '', jacket, lapel = jacket, sl
     for (const [i, { shoulder, elbow, wrist, fingers, palm, thumb, side }] of arms.entries()) {
       const [upper, fore, hand] = bones.slice(armBone + i * 3, armBone + i * 3 + 3);
       upper.quaternion.setFromUnitVectors(down, way.fromArray(elbow).sub(upper.position.fromArray(shoulder)).normalize());
+      upper.position.y += lift;
       fore.quaternion.setFromUnitVectors(down, way.fromArray(wrist).sub(fore.position.fromArray(elbow)).normalize());
+      fore.position.y += lift;
       hand.position.fromArray(wrist);
+      hand.position.y += lift;
       axes[0].fromArray(palm).multiplyScalar(-side); axes[1].fromArray(fingers).negate(); axes[2].fromArray(thumb);
       hand.quaternion.setFromRotationMatrix(turn.makeBasis(...axes));
     }
     for (const [i, { hip, knee }] of legs.entries()) {
-      const thigh = bones[legBone + i * 2], shin = bones[legBone + i * 2 + 1], length = hipY - joints.knee;
+      const thigh = bones[legBone + i * 2], shin = bones[legBone + i * 2 + 1];
       thigh.rotation.x = hip;
-      shin.position.set(thigh.position.x, hipY - length * Math.cos(hip), -length * Math.sin(hip));
+      shin.position.set(thigh.position.x, hipY + lift - thighLong * Math.cos(hip), -thighLong * Math.sin(hip));
       shin.rotation.x = hip + knee;
     }
     if (gear) {
       equipment.position.fromArray(gear.at);
+      equipment.position.y += lift;
       axes[1].fromArray(gear.up); axes[2].fromArray(gear.front); axes[0].crossVectors(axes[1], axes[2]);
       equipment.quaternion.setFromRotationMatrix(turn.makeBasis(...axes));
     }

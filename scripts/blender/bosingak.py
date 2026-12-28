@@ -40,15 +40,35 @@ for i in range(11):
 for i in range(3):
     box('base|edge', .95, .075 * (3 - i), .13, 0, .0375 * (3 - i), 1.485 + .12 * i)
 
-# ---- 아래층: 돌기둥만 선 열린 칸
+# 기단 둘레의 돌난간. 계단 앞은 비운다
+RX, RZ = 1.68, 1.33
+def stone_rail(x0, z0, x1, z1):
+    n = max(1, round((abs(x1 - x0) + abs(z1 - z0)) / .42))
+    flat = z0 == z1
+    for i in range(n + 1):
+        x, z = x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n
+        box('base|edge', .062, .25, .062, x, .365, z)
+        box('base|stone', .078, .022, .078, x, .497, z)
+        lathe('base|edge', [(.018, .508), (.030, .525), (.024, .548), (.002, .558)], x, z, 8)
+    w, d = abs(x1 - x0), abs(z1 - z0)
+    for y, h, t in ((.445, .034, .036), (.275, .030, .044)):
+        box('base|edge', w if flat else t, h, t if flat else d, (x0 + x1) / 2, y, (z0 + z1) / 2)
+    for i in range(n):
+        x, z = x0 + (x1 - x0) * (i + .5) / n, z0 + (z1 - z0) * (i + .5) / n
+        box('base|stone', .05 if flat else .028, .15, .028 if flat else .05, x, .36, z)
+stone_rail(-RX, RZ, -.52, RZ); stone_rail(.52, RZ, RX, RZ); stone_rail(-RX, -RZ, RX, -RZ)
+for s in (-1, 1): stone_rail(s * RX, -RZ, s * RX, RZ)
+
+# ---- 아래층: 돌 주춧돌 위에 붉은 둥근 기둥만 선 열린 칸
 for x in XS:
     for z in ZS:
         if abs(x) < 1 and abs(z) < .6 and abs(x) > .5:
             continue
-        box('hall|foot', .19, .06, .19, x, .27, z)
-        box('hall|pillar', .125, .64, .125, x, .60, z)
-        box('hall|foot', .17, .05, .17, x, .905, z)
-box('hall|slab', W + .30, .10, D + .30, 0, .975, 0)
+        box('hall|foot', .19, .05, .19, x, .265, z)
+        column('hall|pillar', .080, .072, .07, x, .29, z, 12)
+        column('hall|red', .062, .057, .57, x, .355, z, 12)
+box('hall|red', W + .26, .055, D + .26, 0, .945, 0)
+box('hall|green', W + .30, .055, D + .30, 0, .998, 0)
 box('hall|wood', W + .22, .03, D + .22, 0, FLOOR - .015, 0)
 for i in range(22):                                   # 마루 널
     box('hall|plank', .006, .004, D + .2, -1.5 + .143 * i, FLOOR, 0)

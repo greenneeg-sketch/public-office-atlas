@@ -113,6 +113,24 @@ export function crewPose(role, { swing = 0, run = 0, air = 0, record = 0, gestur
   return { arms, legs, gear };
 }
 
+/**
+ * 차에 앉은 자세. seated 0(서 있음)..1(앉음), steer는 핸들을 돌린 각도, driver가 아니면 두 손을 무릎에 둔다.
+ * 핸들의 자리는 scripts/blender/vehicles.py의 WHEEL을 앉은 사람 기준으로 옮긴 것이다.
+ */
+export const wheelAt = { at: [0, .575, .245], radius: .080, up: [0, .87, .5] };
+export function ridePose({ seated = 1, steer = 0, driver = true, time = 0 } = {}) {
+  const arms = [-1, 1].map(side => {
+    const angle = (side > 0 ? .25 : Math.PI - .25) + clampTurn(steer);
+    const rim = add(add(wheelAt.at, [1, 0, 0], wheelAt.radius * Math.cos(angle)), wheelAt.up, wheelAt.radius * Math.sin(angle));
+    const hold = { at: rim, fingers: [-side * .15, .55, .80], palm: [-side, .1, 0], pole: [side * .55, -1, -.15] };
+    const lap = { at: [side * .055, .452 + .003 * Math.sin(time * 1.4), .125], fingers: [-side * .35, -.15, 1], palm: [0, -1, 0], pole: [side * .8, -.4, -.7] };
+    return makeArm(side, blend(hanging(side, 0, .22), driver ? hold : lap, seated), driver ? grips.grip : grips.open);
+  });
+  const legs = [0, 1].map(i => ({ hip: -lerp(0, 1.44, seated), knee: lerp(.05, driver && i ? 1.02 : 1.14, seated) }));
+  return { arms, legs, gear: null };
+}
+const clampTurn = steer => Math.max(-.75, Math.min(.75, steer));
+
 // 수어 통역 아바타의 손놀림. 두 손이 정해진 자리를 옮겨 다니는 시늉이며 실제 한국수어의 낱말이 아니다.
 const signs = [
   [[.060, .600, .190], [-.35, .75, .55], [-.060, .560, .180], [.35, .45, .80]], [[.130, .690, .150], [-.10, .95, .25], [-.050, .580, .190], [.80, .20, .55]],
