@@ -3,7 +3,7 @@
 const DAY = 86_400_000;
 const EARLY_DAYS = 31;   // 취임을 앞두고 미리 올린 사진
 const DECORATION = /(?:^|[/_.-])(?:text|txt|name|sign|logo|icon|ico|btn|bg|banner|ci|qr|main-visual)(?=[\d/_.-])/i;
-const ROLE = '(?:[가-힣]*(?:부총리|장관|차관|청장|처장|의장|의장님|법원장|재판관|위원장|검사장|지검장|고검장|지청장|본부장|총장|사령관|원장))';
+const ROLE = '(?:[가-힣]*(?:부총리|장관|차관|청장|처장|의장|의장님|법원장|재판관|위원장|검사장|지검장|고검장|지청장|본부장|총장|총재|사령관|원장))';
 const compact = text => text.normalize('NFC').replace(/&nbsp;|&#160;|\s/g, '');
 const clean = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, ' ');
 const attribute = (tag, name) => new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(tag)?.slice(1).find(v => v != null) ?? '';

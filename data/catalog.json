@@ -8524,6 +8524,20 @@
    ]
   },
   {
+   "id": "fss-governor",
+   "organizationId": "executive",
+   "title": "금융감독원장",
+   "parentId": "fsc-chair",
+   "asOf": "2026-12-28",
+   "aliases": [
+    "금감원장",
+    "금융감독원 원장"
+   ],
+   "structureSourceIds": [
+    "fss-governor-profile"
+   ]
+  },
+  {
    "id": "bmcc-chair",
    "organizationId": "executive",
    "title": "방송미디어통신위원장",
@@ -17074,6 +17088,19 @@
    ],
    "structureSourceIds": [
     "cio-chief-profile"
+   ]
+  },
+  {
+   "id": "bok-governor",
+   "organizationId": "executive",
+   "title": "한국은행 총재",
+   "parentId": "president",
+   "asOf": "2026-12-28",
+   "aliases": [
+    "한은 총재"
+   ],
+   "structureSourceIds": [
+    "bok-governor-profile"
    ]
   },
   {
@@ -47669,6 +47696,109 @@
     ],
     "source": "national-education-chair-profile-bio"
    }
+  },
+  {
+   "id": "shin-hyun-song",
+   "name": "신현송",
+   "nativeName": "申鉉松",
+   "relatedSourceIds": [
+    "bok-governor-profile"
+   ],
+   "photo": {
+    "url": "https://www.bok.or.kr/crosseditor/attachs/images/000057/20260430103603148_SRN8QOW7.jpg",
+    "sourceId": "bok-governor-profile",
+    "credit": "한국은행",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "education": [
+     "옥스퍼드대학교 철학·정치·경제학 학사",
+     "옥스퍼드대학교 경제학 석사·박사"
+    ],
+    "career": [
+     {
+      "title": "옥스퍼드대학교 경제학과 교수",
+      "on": "1996.10"
+     },
+     {
+      "title": "런던정치경제대학교(LSE) 금융학과 교수",
+      "on": "2000.09"
+     },
+     {
+      "title": "프린스턴대학교 경제학과 교수",
+      "on": "2006.01"
+     },
+     {
+      "title": "대통령실 국제경제보좌관",
+      "on": "2010.01"
+     },
+     {
+      "title": "국제결제은행(BIS) 경제고문 겸 조사국장",
+      "on": "2014"
+     },
+     {
+      "title": "한국은행 총재",
+      "from": "2026.04"
+     }
+    ],
+    "source": "bok-governor-profile"
+   }
+  },
+  {
+   "id": "lee-chan-jin",
+   "name": "이찬진",
+   "nativeName": "李粲珍",
+   "relatedSourceIds": [
+    "fss-governor-profile"
+   ],
+   "photo": {
+    "url": "https://www.fss.or.kr/static/fss/img/sub/fssleechanjin.jpg",
+    "sourceId": "fss-governor-profile",
+    "credit": "금융감독원",
+    "rights": "공식 누리집 게시 사진 · 이용 조건은 원본에서 확인"
+   },
+   "bio": {
+    "bornOn": "1964",
+    "education": [
+     "홍익대학교사범대학부속고등학교",
+     "서울대학교 사법학과"
+    ],
+    "career": [
+     {
+      "title": "제28회 사법시험 합격",
+      "on": "1986"
+     },
+     {
+      "title": "제일합동법률사무소 공동대표 변호사",
+      "from": "1992",
+      "to": "2025"
+     },
+     {
+      "title": "민주사회를 위한 변호사모임 부회장",
+      "from": "2010",
+      "to": "2012"
+     },
+     {
+      "title": "참여연대 집행위원장",
+      "from": "2018",
+      "to": "2021"
+     },
+     {
+      "title": "국민연금 기금운용위원회 위원",
+      "from": "2018",
+      "to": "2022"
+     },
+     {
+      "title": "국정기획위원회 사회1분과장",
+      "on": "2025"
+     },
+     {
+      "title": "금융감독원장",
+      "from": "2025.08"
+     }
+    ],
+    "source": "fss-governor-profile"
+   }
   }
  ],
  "terms": [
@@ -61250,6 +61380,32 @@
    "verificationSourceIds": [
     "ne-chair-profile"
    ]
+  },
+  {
+   "officeId": "bok-governor",
+   "personId": "shin-hyun-song",
+   "startsOn": "2026-04-21",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-28",
+   "sourceIds": [
+    "bok-governor-profile"
+   ],
+   "verificationSourceIds": [
+    "bok-governor-profile"
+   ]
+  },
+  {
+   "officeId": "fss-governor",
+   "personId": "lee-chan-jin",
+   "startsOn": "2025-08-14",
+   "endsOn": null,
+   "lastVerifiedOn": "2026-12-28",
+   "sourceIds": [
+    "fss-governor-start"
+   ],
+   "verificationSourceIds": [
+    "fss-governor-profile"
+   ]
   }
  ],
  "sources": [
@@ -70205,6 +70361,26 @@
    "title": "통일부 북한정보포털 · 최성수 인물 정보",
    "url": "https://nkinfo.unikorea.go.kr/nkp/prsn/view.do?prsnMngNo=49999",
    "datedOn": "2026-12-27"
+  },
+  {
+   "id": "bok-governor-profile",
+   "title": "한국은행 · 총재 약력",
+   "url": "https://www.bok.or.kr/portal/main/contents.do?menuNo=201168",
+   "kind": "official",
+   "datedOn": "2026-12-28"
+  },
+  {
+   "id": "fss-governor-profile",
+   "title": "금융감독원 · 원장 약력",
+   "url": "https://www.fss.or.kr/fss/main/contents.do?menuNo=200229",
+   "kind": "official",
+   "datedOn": "2026-12-28"
+  },
+  {
+   "id": "fss-governor-start",
+   "title": "비즈워치 · 이찬진 금융감독원장 취임",
+   "url": "https://news.bizwatch.co.kr/article/market/2025/08/14/0029",
+   "datedOn": "2025-08-14"
   }
  ]
 }

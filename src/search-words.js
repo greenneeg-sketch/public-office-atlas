@@ -57,7 +57,7 @@ function weight({ title, organization = '', country, kind }) {
   if (title === '통합특별시장' || PROVINCES[organization] && /^(?:시장|도지사)$/.test(title)) return home + 30;
   if (/^대통령비서실장$/.test(title)) return home + 32;
   if (/차관$/.test(title)) return home + (/제2/.test(title) ? 20 : 21);
-  return home + (/(?:처장|위원장|실장|청장|원장|총장|의장)$/.test(title) && !/지방|경찰청|의회/.test(organization) ? 25 : 5);
+  return home + (/(?:처장|위원장|실장|청장|원장|총장|총재|의장)$/.test(title) && !/지방|경찰청|의회/.test(organization) ? 25 : 5);
 }
 
 const INITIAL = /[\u1100-\u1112]/;

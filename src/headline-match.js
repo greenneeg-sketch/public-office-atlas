@@ -71,7 +71,7 @@ function firstName(title, keyword, patterns) {
       if (at > match.index && /[장관사인석령]\s?(?:에|으로|로)\s*(?:신임\s*)?$/.test(title.slice(0, match.index))) continue;
       // "신임 비서실장 임광현 국세청장 임명"도 마찬가지로 앞의 직책에 임명된 것이다.
       if (at > match.index && (/신임\s*[가-힣\s]{1,14}(?:장관|차관|장|수석|비서관|대사|총리|사령관)\s*,?\s*$/.test(title.slice(0, match.index))
-        || /(?:장관|차관|[실청처원]장|총장|수석|비서관|대사|총리|사령관)\s+$/.test(title.slice(0, match.index)))) continue;
+        || /(?:장관|차관|[실청처원]장|총장|총재|수석|비서관|대사|총리|사령관)\s+$/.test(title.slice(0, match.index)))) continue;
       if (isPersonName(match[nameGroup])) return match[nameGroup];
     }
   }

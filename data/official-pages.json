@@ -753,6 +753,12 @@
   ]
  },
  {
+  "url": "https://www.bok.or.kr/portal/main/contents.do?menuNo=201168",
+  "officeIds": [
+   "bok-governor"
+  ]
+ },
+ {
   "url": "https://www.busan.go.kr/mayor/profile",
   "officeIds": [
    "local-governor-busan"
@@ -858,6 +864,12 @@
   "url": "https://www.fsc.go.kr/fsc020101",
   "officeIds": [
    "fsc-chair"
+  ]
+ },
+ {
+  "url": "https://www.fss.or.kr/fss/main/contents.do?menuNo=200229",
+  "officeIds": [
+   "fss-governor"
   ]
  },
  {

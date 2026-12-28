@@ -27,7 +27,7 @@ export function successorOffices(pages, catalog, today) {
 
 // '청장 강주엽'처럼 직책과 이름이 붙어 있는지
 function introduces(text, title, name) {
-  const post = /(?:위원장|법원장|청장|처장|장관|차관|의장|총장|재판관|차장|소장|원장|실장)$/.exec(title)?.[0];
+  const post = /(?:위원장|법원장|청장|처장|장관|차관|의장|총장|재판관|차장|소장|원장|실장|총재)$/.exec(title)?.[0];
   return Boolean(post) && new RegExp(`${post}.{0,8}${name}|${name}.{0,8}${post}`).test(text.replace(/\s/g, ''));
 }
 

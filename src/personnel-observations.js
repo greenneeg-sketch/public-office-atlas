@@ -19,6 +19,7 @@ const QUERIES = [
   '수석비서관 임명 OR 비서관 임명 OR 청와대 대변인 교체',
   '경찰청장 임명 OR 시도경찰청장 인사 OR 검찰총장 임명 OR 공소청장 인사',
   '감사원장 임명 OR 공정거래위원장 임명 OR 금융위원장 임명 OR 국무조정실장 임명',
+  '한국은행 총재 임명 OR 한은 총재 지명 OR 금융감독원장 임명 OR 금감원장 사의',
   '대사 임명 OR 참모총장 임명 OR 국정원 차장 임명 OR 법원행정처장 임명',
   '국회의장 선출 OR 상임위원장 선출 OR 시도지사 권한대행'
 ];
@@ -83,7 +84,7 @@ export async function checkDirectPersonnelNews(now = Date.now(), fetcher = fetch
   const results = await Promise.allSettled(feeds.map(url => readFeed(url, since, fetcher)));
   const fetched = results.filter(result => result.status === 'fulfilled');
   if (!fetched.length) return { status: 'unavailable' };
-  const publicOffices = /대통령|총리|장관|차관|검찰총장|국정원|대법관|대법원장|헌재|청와대|단체장|국무부|대사/u;
+  const publicOffices = /대통령|총리|장관|차관|검찰총장|국정원|대법관|대법원장|헌재|청와대|단체장|국무부|대사|한은|한국은행|금감원|금융감독원/u;
   const titles = new Set(fetched.flatMap(result => result.value)
     .filter(item => publicOffices.test(item.title)).map(item => item.title));
   return { status: 'partial', articles: titles.size, directFeeds: true };
