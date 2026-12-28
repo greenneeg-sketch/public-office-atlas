@@ -49,6 +49,7 @@
   #sky-now[hidden] { display: none; }
   #sky-now button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px 0 4px; border: 0; border-radius: 999px;
     background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; }
+  #sky-now button:disabled { cursor: default; }
   #sky-now canvas { width: 18px; height: 18px; }
   #sound-box { position: fixed; top: calc(var(--toolbar-height, 62px) + 8px); right: 12px; z-index: 18; display: flex; gap: 6px; }
   #sound-box button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px 0 10px; border: 1px solid #ffffff52;
@@ -586,7 +587,8 @@ import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
-import { createSkyNow } from './src/sky-now.js';
+import { isSantaSeason } from './src/santa-season.js';
+import { createSkyNow } from './src/sky-now.js?v=santa';
 import { createMapSound } from './src/map-sound.js?v=year';
 import { createNewYear } from './src/new-year.js?v=year';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
@@ -3225,7 +3227,7 @@ addEventListener('pointerup', e => {
   }
   if (hits.length) selectBuilding(hits[0].object.userData.building);
   else if (skyIsland.ready && ray.intersectObject(skyIsland.touch).length) startSkyVisit();
-  else if (moonUnder(pointer.x, pointer.y, r.width, r.height)) santa.call(t);
+  else if (moonUnder(pointer.x, pointer.y, r.width, r.height) && santaSeason()) santa.call(t);
 });
 
 // 가끔 하늘을 지나가는 UFO
@@ -5474,7 +5476,8 @@ function followBoat(time) {
 const updateMapEnvironment = createMapEnvironment({
   scene, sky, ocean, island, sun, ambient, lampMaterial, lampGlow, nightMaterials, reducedMotion, renderer, camera
 });
-// 산타 썰매: 12월에는 저절로 되풀이되고, 달을 누르면 언제든 온다. 달이 진 때에는 왼쪽 위 '지금 서울 하늘'의 달 그림을 누른다.
+const santaSeason = () => isSantaSeason(Date.now());
+// 산타 썰매: 해마다 12월 1일부터 28일까지만 저절로 되풀이되고, 그동안 달을 누르면 바로 온다. 달이 진 때에는 왼쪽 위 '지금 서울 하늘'의 달 그림을 누른다.
 const santa = createSantaSleigh({
   parent: scene, island: islandStage, moon: () => updateMapEnvironment.moonStage,
   landing: (x, z) => robotSurface(x, z, false)
@@ -5494,7 +5497,7 @@ function leaveBell() {
 }
 skyIsland.studio.show.cue = () => { if (skyIsland.near(streetPlay.body ?? { x: 0, z: 0 }) && skyIsland.roofed(streetPlay.body)) mapSound.play('beam', null, hearing); };
 const updateSkyNow = createSkyNow({ box: document.querySelector('#sky-now'), read: () => updateMapEnvironment.sky.reading, moonrise: nextMoonrise,
-  callSanta: () => santa.call(clock.getElapsedTime()) });
+  callSanta: () => santa.call(clock.getElapsedTime()), santaComes: santaSeason });
 function moonUnder(x, y, width, height) {
   const { moon } = updateMapEnvironment, middle = moon.position.clone().project(camera);
   if (middle.z > 1 || moon.material.opacity < .05) return false;
@@ -5674,8 +5677,8 @@ if (pace.light) applyPace();
     : canControlUfo() ? 'UFO를 누르면 조종할 수 있어요 · '
     : islandTurtle.canControl() ? '거북이 머리를 누르면 조종할 수 있어요 · '
     : newYear.playing ? newYear.stage.at < 3 ? '새해 종이 곧 울려요 · ' : newYear.stage.dawn ? '새해 첫 해가 떠올라요 · ' : '보신각 종이 울리고 있어요 · '
-    : santa.position ? '산타가 선물을 뿌리고 있어요 · ' : newYear.season ? christmasNow() ? '보신각을 누르면 새해 종이, 달을 누르면 산타가 와요 · ' : '보신각을 누르면 새해 종이 울려요 · 기자·취재차량·거북선도 눌러 보세요 · ' : christmas ? '달을 누르면 산타가 와요 · 기자·취재차량·거북선도 눌러 보세요 · '
-    : '기자·취재차량·거북선·전광판·보신각·달을 눌러 보세요 · ';
+    : santa.position ? '산타가 선물을 뿌리고 있어요 · ' : newYear.season ? santaSeason() ? '보신각을 누르면 새해 종이, 달을 누르면 산타가 와요 · ' : '보신각을 누르면 새해 종이 울려요 · 기자·취재차량·거북선도 눌러 보세요 · ' : santaSeason() ? '달을 누르면 산타가 와요 · 기자·취재차량·거북선도 눌러 보세요 · '
+    : '기자·취재차량·거북선·전광판·보신각을 눌러 보세요 · ';
   if (characterPrompt.textContent !== prompt) {
     characterPrompt.textContent = prompt;
     characterPrompt.hidden = !prompt;
@@ -5685,7 +5688,7 @@ if (pace.light) applyPace();
   controls.update();
   if (characterView?.kind === 'screen') liveBillboard.align(camera, sceneW, sceneH);
   try {
-    santa.update(t, { may: christmasNow() && !panelOpen && !document.hidden && !turtleReserved && !reducedMotion.matches,
+    santa.update(t, { may: santaSeason() && !panelOpen && !document.hidden && !turtleReserved && !reducedMotion.matches,
       free: !ufoFlight && !robotEvent && !kaijuEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !newYear.active }, dronePiloted ? drone.camera : filmMode.on ? filmMode.camera : camera, reducedMotion.matches, updateMapEnvironment.sky.night);
   } catch (error) { console.error(error); santa.cancel(t); }
   try {

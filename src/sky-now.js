@@ -34,7 +34,7 @@ function drawMoon(canvas, { lit, limb }) {
   g.fill(); g.restore();
 }
 
-export function createSkyNow({ box, read, moonrise, callSanta }) {
+export function createSkyNow({ box, read, moonrise, callSanta, santaComes }) {
   const weather = box.querySelector('[data-weather]'), button = box.querySelector('button');
   const words = button.querySelector('span'), canvas = button.querySelector('canvas');
   let next = 0;
@@ -45,7 +45,8 @@ export function createSkyNow({ box, read, moonrise, callSanta }) {
     next = now + (info ? 30_000 : 1000);
     weather.textContent = weatherLine(info);
     words.textContent = moonLine(moon, moon.altitude > 0 ? null : moonrise(now));
-    button.setAttribute('aria-label', `${words.textContent}. 누르면 산타가 와요`);
+    button.disabled = !santaComes();
+    button.setAttribute('aria-label', button.disabled ? words.textContent : `${words.textContent}. 누르면 산타가 와요`);
     drawMoon(canvas, moon);
     box.hidden = false;
   };
