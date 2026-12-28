@@ -14,7 +14,8 @@ test('크리스마스 장식은 서울 시간 12월 한 달만 걸린다', () =>
 });
 
 test('산타는 해마다 서울 시간 12월 1일부터 28일까지만 온다', async () => {
-  for (const year of [2026, 2027, 2030]) {
+  assert.equal(isSantaSeason(Date.parse('2026-12-28T18:00:00+09:00')), false, '2026년은 일찍 끝냈다');
+  for (const year of [2027, 2028, 2030]) {
     for (const [at, comes] of [['11-30T23:59:59', false], ['12-01T00:00:00', true], ['12-28T23:59:59', true], ['12-29T00:00:00', false]]) assert.equal(isSantaSeason(Date.parse(`${year}-${at}+09:00`)), comes, `${year}-${at}`);
   }
   // 저절로 올 때도, 달을 눌러 부를 때도 같은 기간을 본다.
