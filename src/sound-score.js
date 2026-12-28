@@ -55,8 +55,7 @@ export function wander(random, from) {
 }
 
 // 배경음의 세기(0~1). sea는 바다가 얼마나 가까운지.
-export function ambienceFor({ night, rain, snow, month, sea, space }) {
-  if (space) return { sea: 0, wind: 0, rain: 0, birds: 0, crickets: 0, owl: 0 };      // 우주에서는 지도의 소리가 들리지 않는다
+export function ambienceFor({ night, rain, snow, month, sea }) {
   const hush = 1 - .4 * Math.min(1, snow);
   const dry = Math.max(0, 1 - rain * 2) * (snow > .4 ? .35 : 1), warm = month >= 4 && month <= 10;
   return {
