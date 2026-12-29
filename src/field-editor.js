@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { editPose } from './crew-pose.js?v=stairs';
-import { cuts } from './field-edit-plan.js?v=stairs';
-import { createDesk } from './edit-desk.js';
+import { editPose } from './crew-pose.js?v=shots';
+import { cuts } from './field-edit-plan.js?v=shots';
+import { createDesk } from './edit-desk.js?v=shots';
 import { extend } from './extend.js';
 
 // 취재차량 안의 영상편집기자. 차례는 field-edit-plan.js, 모형은 scripts/blender/field_editor.py와 vehicles.py(옆문)다.
-// 편집 화면은 이 지도에서 찍어 둔 그림(relay-footage.webp)으로 꾸민 연출이다.
+// 편집 화면은 이 지도에서 찍어 둔 그림(building-footage.webp, relay-footage.webp)으로 꾸민 연출이다.
 const hinge = [-.35, .93, -.37], swing = 2.18;                               // vehicles.py의 AWNING과 같다
 /** 자리는 차 기준이다. yaw는 바라보는 쪽 */
 export const seat = { x: -.16, y: -.012, z: -.17, yaw: Math.PI };
@@ -80,14 +80,14 @@ export function createFieldEditor(stage, van, makeReporter) {
     /** 취재팀이 카드를 건넸다 */
     receive() { if (!editor.held) since = 0; },
     // shape: 옆에 와 있는 취재팀의 모습(visitShape), open: 옆문
-    update({ open, shape, dt, time, steady, driven, night, passed }) {
-      if (open > 0 || steady || editor.held) { load(); desk.relay?.load(); desk.relay?.loadSigns(); }
+    update({ open, shape, dt, time, steady, driven, night, passed, trips }) {
+      if (open > 0 || steady || editor.held) { load(); desk.relay?.load(); desk.relay?.loadStills(); }
       const wide = ready && !driven ? open : 0;
       awning.rotation.z = -swing * wide;
       cabin.visible = wide > 0;
       still = steady;
       if (!desk.seated) since = editor.held ? null : steady ? 12 : since === null ? null : since + dt;
-      const edit = desk.follow({ since, passed, steady, ready }), { seated } = desk;
+      const edit = desk.follow({ since, passed, steady, ready, trips }), { seated } = desk;
       if (!seated && edit.step < 0) since = null;
       lamp.value = (.16 + .62 * night) * wide; lit.value = (.24 + .36 * night) * wide;
       if (cabin.visible) desk.refresh();

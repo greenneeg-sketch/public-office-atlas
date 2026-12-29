@@ -35,24 +35,30 @@ export function visitShape(t) {
 }
 export const talks = [[.5, 2.3, 'camera', '촬영본 여기요!'], [3.3, 5.0, 'editor', '이 컷부터 붙일게요.'], [5.2, 7.1, 'reporter', '좋아요, 바로 보내죠!']];
 
-// 촬영본. 현장 컷은 relay-footage.webp의 줄(site)과 칸(view), 인서트는 현판을 가까이서 찍은 insert-footage.webp의 줄과 칸이다.
+// 촬영본. 건물 컷은 building-footage.webp(가로 기관 여섯, 세로 풀샷·미디엄·깃발과 문양·현관), 취재 컷은 relay-footage.webp의 줄(site)과 칸(view)이다.
+export const places = ['국회', '대법원', '헌법재판소', '청와대', '경찰청', '공소청'];
+export const kinds = ['풀샷', '미디엄', '깃발·문양', '현관', '취재'];
 export const shots = [
-  ...[['국회 왼쪽', '국회', 0, 0], ['국회 정면', '국회', 0, 1], ['국회 오른쪽', '국회', 0, 2], ['대법원 왼쪽', '대법원', 2, 0], ['대법원 정면', '대법원', 2, 1], ['대법원 오른쪽', '대법원', 2, 2]]
-    .map(([name, place, site, view]) => ({ name, place, site, view, insert: false })),
-  ...['국회', '대법원', '헌법재판소', '청와대', '경찰청', '공소청'].map((place, i) => ({ name: place, place, site: Math.floor(i / 3), view: i % 3, insert: true }))
+  ...kinds.slice(0, 4).flatMap((name, kind) => places.map((place, view) => ({ name: place, full: `${place} ${name}`, place, kind, site: kind, view, building: true, insert: kind > 1 }))),
+  ...[['국회', 0], ['대법원', 2]].flatMap(([place, site]) => ['왼쪽', '정면', '오른쪽'].map((side, view) =>
+    ({ name: `${place} ${side}`, full: `${place} 앞 취재 ${side}`, place, kind: 4, site, view, building: false, insert: false })))
 ];
 export const titleOf = ({ place }) => place === '국회' ? '국회 앞 현장 취재' : `이 시각 ${place} 앞`;
 const join = list => { let start = 0; return list.map(([i, long]) => { const cut = { ...shots[i], long, start }; start += long; return cut; }); };
 const lengthOf = line => line.length ? line.at(-1).start + line.at(-1).long : 0;
-// 저절로 붙는 차례: 건물 전경, 현판, 중간 컷. 떠난 곳으로 돌아가지 않는다
-export const cuts = join([[1, 3], [6, 2], [2, 3], [4, 3]]), stairCuts = join([[4, 3], [7, 2], [5, 3]]);
-export const length = lengthOf(cuts);
+// 저절로 붙는 차례: 풀샷, 인서트, 중간 컷. 떠난 곳으로 돌아가지 않는다. 차가 한 바퀴 돌 때마다 다음 묶음으로 바뀐다
+const [house, court, constitution, blue, police, prosecution] = places.keys(), wide = 0, medium = 6, flag = 12, door = 18, crew = 24;
+const visit = (place, insert, last = medium + place) => [[wide + place, 3], [insert + place, 2], [last, 3]];
+export const cuts = [[...visit(house, flag, crew + 2), [wide + court, 3]], [...visit(constitution, door), [wide + blue, 3]], [...visit(police, flag), [wide + prosecution, 3]]].map(join);
+export const stairCuts = [visit(blue, flag), visit(prosecution, door), visit(court, flag)].map(join);
+export const lineAt = (lines, trips) => lines[trips % lines.length];
+export const length = lengthOf(cuts[0]);
 export const steps = [['촬영본 읽기', 2.5], ['컷 고르기', 5], ['컷 붙이기', 8], ['자막 넣기', 3], ['송출', 3], ['방송 중', length]];
 export const sendAt = steps.slice(0, 4).reduce((sum, [, long]) => sum + long, 0), airAt = sendAt + steps[4][1];
-export const cutAt = (play, line = cuts) => line.findLast(cut => play >= cut.start) ?? line[0];
+export const cutAt = (play, line = cuts[0]) => line.findLast(cut => play >= cut.start) ?? line[0];
 
 /** 카드를 받고 since초가 지난 작업. null이면 촬영본을 기다린다. */
-export function fieldEdit(since, line = cuts) {
+export function fieldEdit(since, line = cuts[0]) {
   const total = lengthOf(line);
   if (since === null || since < 0 || since >= airAt + total) return { line, total, step: -1, name: '촬영본 기다리는 중', done: 0, placed: 0, title: 0, play: 0, beam: 0, press: 0, air: null };
   let step = 0, left = since;

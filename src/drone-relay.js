@@ -34,7 +34,7 @@ export function createDroneRelay({ parent, sites, station, island }) {
     group.visible = false; root.add(group);
     return group;
   });
-  let sheet = null, signs = null, missing = false, asked = false, askedSigns = false, wire = null;
+  let sheet = null, stills = null, missing = false, asked = false, askedStills = false, wire = null;
   const wireFrom = new THREE.Vector3();
   const relay = {
     root, sites, state: relayState(0, sites.length),
@@ -46,12 +46,12 @@ export function createDroneRelay({ parent, sites, station, island }) {
       ink.drawImage(sheet, (i + (1 - zoom) * slide) * cw, (site + (1 - zoom) * .5) * ch, cw * zoom, ch * zoom, x, y, w, h);
       return true;
     },
-    // 현장 편집(edit-desk.js)의 컷 한 칸. 인서트는 현판을 찍은 그림(insert-footage.webp: 가로 셋, 세로 둘)에서 고르고 천천히 다가간다
-    tile(ink, { view, site, insert }, x, y, w, h, slide = .5) {
-      if (insert) {
-        if (!signs) return false;
-        const cw = signs.width / 3, ch = signs.height / 2, zoom = .98 - .10 * slide, tall = Math.min(1, cw / ch * h / w);
-        ink.drawImage(signs, (view + (1 - zoom) / 2) * cw, (site + (1 - zoom * tall) / 2) * ch, cw * zoom, ch * zoom * tall, x, y, w, h);
+    // 현장 편집(edit-desk.js)의 컷 한 칸. 건물 컷은 building-footage.webp(가로 기관 여섯, 세로 네 갈래)에서 고르고 천천히 다가간다
+    tile(ink, { view, site, building }, x, y, w, h, slide = .5) {
+      if (building) {
+        if (!stills) return false;
+        const cw = stills.width / 6, ch = stills.height / 4, zoom = .98 - .10 * slide, tall = Math.min(1, cw / ch * h / w);
+        ink.drawImage(stills, (view + (1 - zoom) / 2) * cw, (site + (1 - zoom * tall) / 2) * ch, cw * zoom, ch * zoom * tall, x, y, w, h);
         return true;
       }
       if (!sheet) return false;
@@ -59,7 +59,7 @@ export function createDroneRelay({ parent, sites, station, island }) {
       ink.drawImage(sheet, (view + (1 - zoom) * slide) * cw, site * ch + (ch - high) * .55, cw * zoom, high, x, y, w, h);
       return true;
     },
-    get ready() { return Boolean(sheet && (signs || missing)); },
+    get ready() { return Boolean(sheet && (stills || missing)); },
     load() {
       if (asked) return;
       asked = true;
@@ -68,13 +68,13 @@ export function createDroneRelay({ parent, sites, station, island }) {
       file.onerror = () => console.warn('드론 중계 화면을 불러오지 못했습니다.');
       file.src = new URL('../assets/relay-footage.webp', import.meta.url).href;
     },
-    loadSigns() {
-      if (askedSigns) return;
-      askedSigns = true;
+    loadStills() {
+      if (askedStills) return;
+      askedStills = true;
       const file = new Image();
-      file.onload = () => { signs = file; };
-      file.onerror = () => { missing = true; console.warn('현판 인서트를 불러오지 못했습니다.'); };
-      file.src = new URL('../assets/insert-footage.webp', import.meta.url).href;
+      file.onload = () => { stills = file; };
+      file.onerror = () => { missing = true; console.warn('건물 촬영본을 불러오지 못했습니다.'); };
+      file.src = new URL('../assets/building-footage.webp', import.meta.url).href;
     },
     // 현장 편집석에서 전광판으로 가는 빛줄기. 보내는 자리가 바뀌면 다시 만든다
     send(from, amount) {

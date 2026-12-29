@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { stairPose } from './crew-pose.js?v=stairs';
-import { stairBreath, stairCuts, stairSince, stairTalks } from './field-edit-plan.js?v=stairs';
-import { createDesk } from './edit-desk.js';
+import { stairPose } from './crew-pose.js?v=shots';
+import { stairBreath, stairCuts, stairSince, stairTalks } from './field-edit-plan.js?v=shots';
+import { createDesk } from './edit-desk.js?v=shots';
 import { extend } from './extend.js';
 
 // 국회 계단에 앉아 노트북으로 마감하는 영상편집기자. 차례는 field-edit-plan.js, 소품은 scripts/blender/stair_editor.py다.
@@ -61,12 +61,12 @@ export function createStairEditor(stage, spot, makeReporter) {
     // 계단을 마주 보고 선다. 카메라가 앞마당 쪽에 와서 깃발과 처마에 가리지 않는다
     stepOut() { place(person.position, 0, ground, .62); person.rotation.set(0, spot.yaw + Math.PI, 0); person.visible = true; },
     // now: 취재차량의 하루(vanDay)와 같은 시계
-    update({ now, dt, passed, time, steady, night }) {
+    update({ now, trips, dt, passed, time, steady, night }) {
       waited += passed || dt;
-      if (waited > 12 || steady || editor.held) { load(); desk.relay?.load(); desk.relay?.loadSigns(); }
+      if (waited > 12 || steady || editor.held) { load(); desk.relay?.load(); desk.relay?.loadStills(); }
       still = steady; talk = null;
       root.visible = ready;
-      const away = editor.held && !desk.seated, edit = desk.follow({ since: editor.held ? null : steady ? 12 : stairSince(now), passed, steady, ready });
+      const away = editor.held && !desk.seated, edit = desk.follow({ since: editor.held ? null : steady ? 12 : stairSince(now), passed, steady, ready, trips });
       lamp.value = 0;
       if (!ready) { if (!editor.held) person.visible = false; glow.value.w = 0; return; }
       desk.refresh(); rest(away);

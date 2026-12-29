@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { airAt, cutAt, cuts, cycle, fieldEdit, handAt, least, length, lineUp, most, pace, playerEdit, sendAt, shift, shots, stairBreath, stairCuts, stairSince, stairTalks, stay, steps, talks, titleOf, togglePick, vanDay, vanStays, vanWaits, visitShape, visitTimes } from '../src/field-edit-plan.js';
+import { airAt, cutAt, cuts, cycle, fieldEdit, handAt, kinds, least, length, lineAt, lineUp, most, pace, places, playerEdit, sendAt, shift, shots, stairBreath, stairCuts, stairSince, stairTalks, stay, steps, talks, titleOf, togglePick, vanDay, vanStays, vanWaits, visitShape, visitTimes } from '../src/field-edit-plan.js';
 import { extend } from '../src/extend.js';
 import { editPose, crewPose, grips, handPoint, joints, stairPose } from '../src/crew-pose.js';
 
@@ -73,11 +73,11 @@ test('편집할 때 두 손은 자판 위에 있다', () => {
 test('작업은 읽기에서 방송까지 차례로 나아가고, 카드를 받기 전에는 기다린다', () => {
   assert.equal(fieldEdit(null).step, -1);
   let last = 0;
-  for (let t = 0; t < airAt + length; t += .1) { const { step, placed, air } = fieldEdit(t); assert.ok(step >= last); last = step; assert.equal(air !== null, t >= airAt - 1e-6 || step === 5); assert.ok(placed <= cuts.length); }
+  for (let t = 0; t < airAt + length; t += .1) { const { step, placed, air } = fieldEdit(t); assert.ok(step >= last); last = step; assert.equal(air !== null, t >= airAt - 1e-6 || step === 5); assert.ok(placed <= cuts[0].length); }
   assert.equal(last, steps.length - 1);
   assert.equal(fieldEdit(airAt + length).step, -1);
   assert.ok(fieldEdit(sendAt).press > 0 && fieldEdit(sendAt - 1).beam === 0);
-  assert.equal(cutAt(0), cuts[0]); assert.equal(cutAt(length), cuts.at(-1));
+  assert.equal(cutAt(0), cuts[0][0]); assert.equal(cutAt(length), cuts[0].at(-1));
 });
 
 test('새 파일은 서버의 허용 목록에 있고 방송 화면에는 연출이라고 적는다', () => {
@@ -129,37 +129,48 @@ test('고르는 동안은 방송하지 않고, 보내면 고른 순서대로 끝
   assert.equal(playerEdit(picks, over + .1, 0).beam, 0, '방송이 끝나면 빛줄기도 끝난다');
 });
 
-test('인서트는 현판 여섯이고 현장 컷보다 짧다', () => {
-  const inserts = shots.filter(shot => shot.insert);
-  assert.equal(inserts.length, 6); assert.equal(shots.length, 12);
-  assert.equal(new Set(inserts.map(({ site, view }) => `${site}/${view}`)).size, 6);
-  const line = lineUp([1, 6, 2]);
+test('여섯 기관 모두 풀샷, 미디엄, 깃발이나 문양, 현관 컷이 있고 인서트는 더 짧다', () => {
+  assert.equal(shots.length, 30); assert.equal(kinds.length, 5);
+  kinds.forEach((_, kind) => assert.equal(shots.filter(shot => shot.kind === kind).length, 6, '탭마다 여섯 컷'));
+  const stills = shots.filter(shot => shot.building);
+  for (const place of places) assert.deepEqual(stills.filter(shot => shot.place === place).map(({ kind }) => kind), [0, 1, 2, 3], place);
+  assert.equal(new Set(stills.map(({ site, view }) => `${site}/${view}`)).size, 24);
+  const line = lineUp([0, 12, 6]);
   assert.deepEqual(line.map(({ long }) => long), [3, 2, 3]);
   assert.deepEqual(line.map(({ start }) => start), [0, 3, 5]);
-  assert.equal(playerEdit([1, 6, 2], null, 0).total, 8);
   for (const shot of shots) assert.match(titleOf(shot), /앞/);
 });
 
-test('자동 편집은 건물 전경, 현판, 중간 컷 차례로 잇고 떠난 곳으로 돌아가지 않는다', () => {
-  for (const line of [cuts, stairCuts]) {
-    const place = cut => cut.place, seen = [];
+test('자동 편집은 풀샷, 인서트, 중간 컷 차례로 잇고 떠난 곳으로 돌아가지 않는다', () => {
+  for (const line of [...cuts, ...stairCuts]) {
+    const seen = [];
     line.forEach((cut, i) => {
-      if (place(cut) !== seen.at(-1)) { assert.ok(!seen.includes(place(cut)), '돌아가지 않는다'); assert.ok(!cut.insert, '전경부터 보여 준다'); seen.push(place(cut)); }
-      if (cut.insert) assert.ok(!line[i - 1].insert && place(line[i - 1]) === place(cut), '현판은 그 건물 전경 뒤에 온다');
+      if (cut.place !== seen.at(-1)) { assert.ok(!seen.includes(cut.place), '돌아가지 않는다'); assert.equal(cut.kind, 0, '풀샷부터 보여 준다'); seen.push(cut.place); }
+      if (cut.insert) assert.ok(!line[i - 1].insert && line[i - 1].place === cut.place, '인서트는 그 건물 풀샷 뒤에 온다');
     });
     assert.ok(line.some(cut => cut.insert));
   }
 });
 
+test('저절로 나가는 방송은 차가 돌 때마다 바뀌어 여섯 기관을 모두 비춘다', () => {
+  for (const lines of [cuts, stairCuts]) for (const line of lines) assert.equal(line.at(-1).start + line.at(-1).long, lines[0].at(-1).start + lines[0].at(-1).long, '길이가 같아야 차의 시간표에 맞는다');
+  assert.deepEqual([...new Set(cuts.flat().map(({ place }) => place))].sort(), [...places].sort());
+  for (let trips = 0; trips < 6; trips++) {
+    const van = lineAt(cuts, trips).map(({ place }) => place);
+    assert.ok(lineAt(stairCuts, trips).every(({ place }) => !van.includes(place)), '같은 회차에 계단은 다른 곳을 보낸다');
+    assert.notEqual(lineAt(cuts, trips), lineAt(cuts, trips + 1));
+  }
+});
+
 test('계단의 편집본은 취재차량이 떠나 있는 동안 나간다', () => {
   let from = null, to = null;
-  for (let now = 0; now < cycle; now += .05) if (fieldEdit(stairSince(now), stairCuts).air !== null) { from ??= now; to = now; }
+  for (let now = 0; now < cycle; now += .05) if (fieldEdit(stairSince(now), stairCuts[0]).air !== null) { from ??= now; to = now; }
   assert.ok(from > 29.5 + airAt + length, `차의 방송 뒤 ${from}`);
   assert.ok(from > shift + 18.7 && to < shift + 37.2, `${from.toFixed(1)}~${to.toFixed(1)}`);
   assert.ok(to - from > 7.5, '끝까지 나간다');
   let last = -1;
-  for (let now = 10.1; now < to; now += .1) { const { step } = fieldEdit(stairSince(now), stairCuts); assert.ok(step >= last); last = step; }
-  for (let now = 0; now < cycle; now += .1) if (stairBreath(now) > 0) assert.equal(fieldEdit(stairSince(now), stairCuts).step, -1, '일하는 동안에는 손을 녹이지 않는다');
+  for (let now = 10.1; now < to; now += .1) { const { step } = fieldEdit(stairSince(now), stairCuts[0]); assert.ok(step >= last); last = step; }
+  for (let now = 0; now < cycle; now += .1) if (stairBreath(now) > 0) assert.equal(fieldEdit(stairSince(now), stairCuts[0]).step, -1, '일하는 동안에는 손을 녹이지 않는다');
   for (const [start, end] of stairTalks) assert.ok(start < end && end < cycle);
 });
 
@@ -173,5 +184,5 @@ test('계단에서는 두 손이 무릎 위 노트북에 닿고, 쉴 때는 입�
 
 test('계단 편집에 쓰는 새 파일도 서버의 허용 목록에 있다', () => {
   const server = readFileSync(new URL('../src/server.js', import.meta.url), 'utf8');
-  for (const path of ['/src/edit-desk.js', '/src/stair-editor.js', '/assets/models/stair-editor.glb', '/assets/insert-footage.webp']) assert.ok(server.includes(`'${path}'`), path);
+  for (const path of ['/src/edit-desk.js', '/src/stair-editor.js', '/assets/models/stair-editor.glb', '/assets/building-footage.webp']) assert.ok(server.includes(`'${path}'`), path);
 });

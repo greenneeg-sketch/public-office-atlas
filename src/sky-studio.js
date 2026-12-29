@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createHologramShow } from './hologram-show.js?v=stairs';
+import { createHologramShow } from './hologram-show.js?v=shots';
 import { createControlRoom } from './control-room.js';
 import { createLivePanels } from './live-panels.js';
 import { guests, screenWall, studio } from './sky-plan.js?v=relay';

@@ -191,9 +191,9 @@
   #edit-desk li button:disabled { cursor: default; }
   #edit-desk li button:disabled[aria-pressed="false"] { opacity: .45; }
   #edit-desk li[hidden] { display: none; }
-  #edit-desk li i.insert { background: url('./assets/insert-footage.webp?v=1') 0 0 / 300% 200%; }
-  #edit-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  #edit-tabs button { min-height: 40px; border: 0; border-radius: 8px; background: #2a3239; color: #b9c4cc; font-size: 14px; font-weight: 700; }
+  #edit-desk li i.building { background: url('./assets/building-footage.webp') 0 0 / 600% 400%; }
+  #edit-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, auto); gap: 6px; }
+  #edit-tabs button { min-height: 40px; border: 0; border-radius: 8px; background: #2a3239; color: #b9c4cc; padding: 0 4px; font-size: 14px; font-weight: 700; white-space: nowrap; }
   #edit-tabs button[aria-pressed="true"] { background: #e8edf0; color: #171b1f; }
   #edit-tabs b { margin-left: .4em; font-weight: 800; }
   #edit-send { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #d3202c; color: #fff; font-size: 15px !important; font-weight: 800 !important; white-space: nowrap; }
@@ -597,7 +597,7 @@
 <section id="edit-desk" hidden aria-label="현장 편집">
   <p id="edit-guide" role="status"></p>
   <button type="button" id="edit-send">전광판으로 보내기<kbd>Enter</kbd></button>
-  <div id="edit-tabs" role="group" aria-label="컷 종류"><button type="button" aria-pressed="true">현장 컷</button><button type="button" aria-pressed="false">인서트</button></div>
+  <div id="edit-tabs" role="group" aria-label="컷 종류"></div>
   <ol id="edit-shots"></ol>
 </section>
 <main id="panel"></main>
@@ -635,14 +635,14 @@ import { createJoystick, mapDirection } from './src/joystick.js?v=relay';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
-import { createDroneRelay } from './src/drone-relay.js?v=stairs';
+import { createDroneRelay } from './src/drone-relay.js?v=shots';
 import { createPressDrones } from './src/press-drones.js?v=door';
-import { createPressRotation } from './src/press-crew.js?v=stairs';
-import { least, most, shots } from './src/field-edit-plan.js?v=stairs';
+import { createPressRotation } from './src/press-crew.js?v=shots';
+import { kinds, least, most, shots } from './src/field-edit-plan.js?v=shots';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=stairs';
+import { createStreetPlay } from './src/street-play.js?v=shots';
 import { createVanWorld } from './src/van-world.js?v=survey';
-import { createSkyIsland } from './src/sky-island.js?v=stairs';
+import { createSkyIsland } from './src/sky-island.js?v=shots';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
@@ -659,7 +659,7 @@ import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js?v=survey';
-import { createLiveBillboard } from './src/live-billboard.js?v=stairs';
+import { createLiveBillboard } from './src/live-billboard.js?v=shots';
 import { createPace } from './src/frame-pace.js?v=light';
 import { TINY_LAYER, createTinyCuller, drawnByCpu, recall, remember } from './src/light-view.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
@@ -1399,7 +1399,6 @@ function blueHouse() {
   g.userData.shell = g.children.filter(child => child.name !== 'briefing-door-leaf');
   finishEntranceSteps(g, { z: 1.71, width: 1.60, steps: 3, rise: .11, spacing: .19 });
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.24);
-  nameStone(g, '청와대', { x: -2.35, z: 3.06, width: .92 });
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
   // The two forecourt masts stand left of the main portico in the front view.
   addFlagpole(g, { x: -2.47, z: 2.22, height: 2.65, width: .86, flags: [buildingFlags.korea] });
@@ -1472,7 +1471,6 @@ function assemblyHall() {
   g.userData.shell = [...g.children];
   finishEntranceSteps(g, { z: 1.72, width: 3.0, steps: 3, rise: .09, spacing: .17 });
   hedge(g, 2.6, -2.23, 2.4); hedge(g, 2.6, 2.23, 2.4);
-  nameStone(g, '대한민국국회', { x: -2.05, z: 3.02, base: .04, width: 1.36 });
   addFlagpole(g, { x: -.96, z: 2.25, height: 2.70, width: .88, flags: [buildingFlags.korea] });
   addFlagpole(g, { x: .94, z: 2.25, height: 2.56, width: .83, flags: [buildingFlags.assembly] });
   return g;
@@ -1595,7 +1593,6 @@ function supremeCourt() {
   group.add(box(1.44, .105, .24, trim, 0, .2125, .79));
   group.userData.shell = group.children.slice(1);   // 바닥판은 남긴다
   addGlassEntrance(group, { z: .671, bottom: .265, width: 1.16, height: .69 });
-  nameStone(group, '대법원', { x: -1.95, z: 2.32, base: .16, turn: .10, width: .92 });
   finishEntranceSteps(group, { z: .96, width: 1.42, steps: 2, rise: .0525, base: .16, spacing: .18, stone: trim });
   const planting = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .13, 32), mat(0x58795a));
   planting.name = 'old-mound'; planting.scale.z = .72;
@@ -1736,27 +1733,6 @@ function signBoard(text, width, bg, fg, nightPower = 0) {
   }
   return new THREE.Mesh(new THREE.BoxGeometry(width, width * .25, .08),
     [mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), face, mat(0xdddddd)]);
-}
-// 기관 이름을 새긴 화강석 표지석. 현장 편집의 인서트 컷(insert-footage.webp)도 이것을 찍었다.
-function nameStone(group, text, { x, z, base = 0, turn = 0, width = 1.12, height = .34 }) {
-  const paint = letters => canvasTexture((pen, w, h) => {
-    pen.fillStyle = letters ? '#000' : '#c9c3b6'; pen.fillRect(0, 0, w, h);
-    if (!letters) for (let i = 0; i < 9000; i++) { const tone = Math.sin(i * 91.7) * .5 + .5; pen.fillStyle = tone > .62 ? '#efeae022' : tone > .3 ? '#8d877b2e' : '#4a474030'; pen.fillRect(Math.abs(Math.sin(i * 12.9898) * 43758.5) % w, Math.abs(Math.sin(i * 78.233) * 12543.1) % h, 1 + tone * 2.4, 1 + tone * 2); }
-    pen.font = `700 ${h * .50}px "Noto Serif KR", "AppleMyungjo", "Batang", serif`; pen.textAlign = 'center'; pen.textBaseline = 'middle';
-    for (const [shift, color] of letters ? [[0, '#fff']] : [[2.5, '#f7f3ea'], [-1.5, '#15130f'], [0, '#2c2822']]) { pen.fillStyle = color; pen.fillText(text, w / 2 + shift * .5, h * .53 + shift, w * .86); }
-  }, 1024, Math.round(1024 * height / width), 1, 1);
-  const stone = new THREE.MeshStandardMaterial({ color: 0xbfb9ac, roughness: .82 }), dark = new THREE.MeshStandardMaterial({ color: 0x8b867b, roughness: .9 });
-  const face = enableNightLight(new THREE.MeshStandardMaterial({ map: paint(false), emissiveMap: paint(true), roughness: .74 }), .55, 0xffe7ba);
-  const sign = new THREE.Group(), half = width / 2 + .05, edge = .035;
-  const outline = new THREE.Shape(); outline.moveTo(-half, 0); outline.lineTo(half, 0); outline.lineTo(half - .02, height + .03); outline.quadraticCurveTo(0, height + .075, -half + .02, height + .03); outline.closePath();
-  const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: .10, bevelEnabled: true, bevelThickness: .014, bevelSize: .014, bevelSegments: 2, curveSegments: 10 }), stone);
-  slab.position.set(0, .07, -.05);
-  const plate = new THREE.Mesh(new THREE.PlaneGeometry(width, height - edge), face); plate.position.set(0, .07 + height / 2 + .006, .066);
-  const foot = new THREE.Mesh(new THREE.BoxGeometry(width + .26, .08, .28), dark); foot.position.y = .035;
-  for (const part of [slab, foot]) { part.castShadow = part.receiveShadow = true; }
-  plate.receiveShadow = true; plate.name = 'name-stone'; plate.userData.name = text;
-  sign.add(slab, plate, foot); sign.position.set(x, base, z); sign.rotation.y = turn; group.add(sign);
-  return sign;
 }
 function facadePlane(group, width, height, texture, x, y, z, rotation = 0, lightMask = null, lightPower = .85) {
   // lightMask가 없으면 발광하지 않는다. 마스크 없이 enableNightLight를 걸면
@@ -5160,21 +5136,21 @@ function watchCamera() {
   clearDeskView(null);
 }
 const editDesk = document.querySelector('#edit-desk'), editGuide = document.querySelector('#edit-guide'), editSend = document.querySelector('#edit-send');
-const shotButtons = shots.map(({ name, site, view, insert }, i) => {
+const shotButtons = shots.map(({ name, full, site, view, building, kind }, i) => {
   const item = document.createElement('li'), button = document.createElement('button'), picture = document.createElement('i'), label = document.createElement('span'), order = document.createElement('b');
-  button.type = 'button'; label.textContent = name; picture.style.backgroundPosition = `${view * 50}% ${site * (insert ? 100 : 50)}%`; picture.classList.toggle('insert', insert);
+  button.type = 'button'; label.textContent = name; picture.style.backgroundPosition = building ? `${view * 20}% ${site * 100 / 3}%` : `${view * 50}% ${site * 50}%`; picture.classList.toggle('building', building);
   button.append(picture, label, order); item.append(button);
   button.addEventListener('click', () => pickShot(i));
   document.querySelector('#edit-shots').append(item);
-  return { item, button, order, insert, name: insert ? `${name} 현판` : name };
+  return { item, button, order, kind, name: full };
 });
-// 현장 컷과 인서트(현판을 가까이서 찍은 컷)를 나눠 보여준다. 숫자 키는 펼친 쪽에 듣는다
-const shotTabs = [...document.querySelectorAll('#edit-tabs button')], perTab = 6;
+// 풀샷·미디엄·깃발과 문양·현관·취재를 탭으로 나눠 여섯 컷씩 보여준다. 숫자 키는 펼친 쪽에 듣는다
+const perTab = 6, shotTabs = kinds.map(kind => { const button = document.createElement('button'); button.type = 'button'; button.textContent = kind; document.querySelector('#edit-tabs').append(button); return button; });
 let shotTab = 0;
 function openTab(tab) {
   shotTab = tab;
   shotTabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === tab)));
-  shotButtons.forEach(({ item, insert }) => { item.hidden = Number(insert) !== tab; });
+  shotButtons.forEach(({ item, kind }) => { item.hidden = kind !== tab; });
 }
 shotTabs.forEach((button, i) => { button.append(document.createElement('b')); button.addEventListener('click', () => openTab(i)); });
 openTab(0);
@@ -5205,7 +5181,7 @@ function showDesk() {
     button.disabled = sending || at < 0 && picks.length >= most;
     order.textContent = at < 0 ? '' : at + 1;
   });
-  shotTabs.forEach((button, tab) => { const count = picks.filter(i => Number(shots[i].insert) === tab).length; button.lastChild.textContent = count || ''; });
+  shotTabs.forEach((button, tab) => { const count = picks.filter(i => shots[i].kind === tab).length; button.lastChild.textContent = count || ''; });
   editSend.disabled = sending || picks.length < least;
   editGuide.textContent = sending ? (onAir ? '광장 전광판에 방송하고 있어요' : edit.step === 3 ? '자막을 넣고 있어요' : '전광판으로 보내고 있어요')
     : !picks.length ? '방송할 순서대로 컷을 눌러 주세요' : picks.length < least ? `한 컷 더 골라 주세요. ${least}컷부터 보낼 수 있어요` : picks.length < most ? `${picks.length}컷을 붙였어요. ${most}컷까지 고를 수 있고, 다시 누르면 빠져요` : `${most}컷을 모두 붙였어요. 다시 누르면 빠져요`;

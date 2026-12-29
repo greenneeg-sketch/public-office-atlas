@@ -28,7 +28,7 @@ const staticFiles = new Map([
   ['/assets/sky-rooms.webp', { path: '../assets/sky-rooms.webp', type: 'image/webp' }],
   ['/assets/suite-footage.webp', { path: '../assets/suite-footage.webp', type: 'image/webp' }],
   ['/assets/studio-footage.webp', { path: '../assets/studio-footage.webp', type: 'image/webp' }],
-  ['/assets/insert-footage.webp', { path: '../assets/insert-footage.webp', type: 'image/webp' }],
+  ['/assets/building-footage.webp', { path: '../assets/building-footage.webp', type: 'image/webp' }],
   ['/assets/relay-footage.webp', { path: '../assets/relay-footage.webp', type: 'image/webp' }],
   ['/assets/sea-waves.webp', { path: '../assets/sea-waves.webp', type: 'image/webp' }],
   ['/assets/icon.svg', { path: '../assets/icon.svg', type: 'image/svg+xml' }],

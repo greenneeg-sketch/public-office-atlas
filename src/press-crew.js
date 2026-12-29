@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { crewPose, ridePose } from './crew-pose.js?v=stairs';
+import { crewPose, ridePose } from './crew-pose.js?v=shots';
 import { vanSeat } from './street-motion.js?v=door';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=stairs';
-import { bay, createFieldEditor, spots, strip } from './field-editor.js?v=stairs';
-import { createStairEditor } from './stair-editor.js';
-import { handAt, talks, vanDay, vanStays, vanWaits, visitShape, visitTimes } from './field-edit-plan.js?v=stairs';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=shots';
+import { bay, createFieldEditor, spots, strip } from './field-editor.js?v=shots';
+import { createStairEditor } from './stair-editor.js?v=shots';
+import { handAt, talks, vanDay, vanStays, vanWaits, visitShape, visitTimes } from './field-edit-plan.js?v=shots';
 import { extend } from './extend.js';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
@@ -531,11 +531,11 @@ export function createPressRotation(stage, { stops, paths, vanRoad, stairs, brie
     const guests = steady ? null : teams.find(team => team.meets && team.stop === 0 && team.phase > stopover.arrive - 1 && team.phase < stopover.leave + 1);
     const talkAt = guests ? guests.phase - stopover.arrive : 0, visit = guests && !updateVan.held ? visitShape(talkAt) : null;
     if (visit && talkAt >= handAt && guests.gave !== guests.stint) { guests.gave = guests.stint; field.receive(); }
-    field.update({ open: updateVan.held ? smoothstep(desk, 0, 1) : vanStatus.open, shape: field.held ? null : visit, dt: elapsed, passed: running ? dt : 0, time, steady, driven: updateVan.held && !desk, night });
+    field.update({ open: updateVan.held ? smoothstep(desk, 0, 1) : vanStatus.open, shape: field.held ? null : visit, dt: elapsed, passed: running ? dt : 0, time, steady, driven: updateVan.held && !desk, night, trips: vanDay(vanAge).trips });
     field.hold(!visit?.card || field.held ? null : visit.card === 'editor' ? field.hands[1] : guests.members[1].held ? null : guests.members[1].hands[1]);
     // 계단의 마감은 차의 시계를 따른다. 차를 직접 쓰는 동안에는 제 시계로 간다
     stairAge = updateVan.held || field.held ? stairAge + elapsed : vanAge;
-    stair.update({ now: vanDay(stairAge).now, dt: elapsed, passed: running ? dt : 0, time, steady, night });
+    stair.update({ now: vanDay(stairAge).now, trips: vanDay(stairAge).trips, dt: elapsed, passed: running ? dt : 0, time, steady, night });
     const courtWrap = courtDuty ? 1 - smoothstep(courtDuty.phase, departures[1] - 1.8, departures[1]) : 0;
     const setup = vanStatus.setup * courtWrap;
     deployTripod(tripod, setup, setup > .95 && vanStatus.rolling);

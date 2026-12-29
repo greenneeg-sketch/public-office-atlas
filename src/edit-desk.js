@@ -1,15 +1,15 @@
 import * as THREE from 'three';
-import { cutAt, fieldEdit, least, playerEdit, shots, titleOf, togglePick } from './field-edit-plan.js?v=stairs';
+import { cutAt, fieldEdit, least, lineAt, playerEdit, shots, titleOf, togglePick } from './field-edit-plan.js?v=shots';
 import { box, font } from './screen-paint.js';
 
 // 현장 편집석 하나: 저절로 붙거나 직접 고른 컷의 상태와 편집 화면. 취재차량(field-editor.js)과 국회 계단(stair-editor.js)이 하나씩 갖는다.
-/** line은 저절로 붙는 차례, place는 전광판에 적을 보낸 곳 */
-export function createDesk(auto, place) {
+/** lines는 저절로 붙는 차례들(차가 돌 때마다 다음 것), place는 전광판에 적을 보낸 곳 */
+export function createDesk(lines, place) {
   // 한 장의 그림을 편집 화면(왼쪽)과 결과 화면(오른쪽)이 나눠 쓴다
   const canvas = document.createElement('canvas'); canvas.width = 1024; canvas.height = 360;
   const ink = canvas.getContext('2d'), sheet = new THREE.CanvasTexture(canvas); sheet.colorSpace = THREE.SRGBColorSpace; sheet.anisotropy = 4;
   const glass = new THREE.MeshBasicMaterial({ map: sheet, toneMapped: false });
-  let relay = null, edit = fieldEdit(null, auto), seated = false, picks = [], sent = null, preview = 0, drawn = '';
+  let relay = null, edit = fieldEdit(null, lines[0]), seated = false, picks = [], sent = null, preview = 0, drawn = '';
 
   const text = (words, x, y, size, tone = '#e8edf0', weight = 700) => { ink.font = `${weight} ${size}px ${font}`; ink.fillStyle = tone; ink.fillText(words, x, y); };
   const frame = (cut, x, y, w, h, slide = .5) => { if (!relay?.tile(ink, cut, x, y, w, h, slide)) box(ink, '#22405f', x, y, w, h); };
@@ -20,13 +20,13 @@ export function createDesk(auto, place) {
     box(ink, '#171b1f', 0, 0, 1024, 360); box(ink, '#252b31', 0, 0, 640, 40);
     ink.textAlign = 'left'; text('현장 편집', 14, 29, 24); text(name, 140, 29, 24, air !== null || step === 4 ? '#ff7b6e' : waiting ? '#a7b1b8' : '#8ec2ff');
     if (!waiting) { box(ink, '#3a424a', 440, 16, 186, 10); box(ink, step > 3 ? '#e0453a' : '#57a0ff', 440, 16, 186 * done, 10); }
-    // 촬영본. 직접 고를 때는 열두 컷에 고른 차례를 적는다
+    // 촬영본. 직접 고를 때는 모든 컷을 갈래마다 한 줄로 놓고 고른 차례를 적는다
     if (chosen) shots.forEach((shot, i) => {
-      const x = 12 + (i % 4) * 60, y = 54 + Math.floor(i / 4) * 45, order = chosen.indexOf(i);
-      frame(shot, x, y, 56, 40);
+      const x = 12 + (i % 6) * 40, y = 50 + Math.floor(i / 6) * 28, order = chosen.indexOf(i);
+      frame(shot, x, y, 38, 26);
       if (order < 0) return;
-      ink.strokeStyle = '#ffd24a'; ink.lineWidth = 4; ink.strokeRect(x + 2, y + 2, 52, 36);
-      box(ink, '#ffd24a', x, y, 22, 24); text(String(order + 1), x + 5, y + 19, 20, '#221a02');
+      ink.strokeStyle = '#ffd24a'; ink.lineWidth = 3; ink.strokeRect(x + 1.5, y + 1.5, 35, 23);
+      box(ink, '#ffd24a', x, y, 17, 19); text(String(order + 1), x + 4, y + 15, 16, '#221a02');
     });
     else line.forEach((c, i) => {
       const x = 14 + (i % 2) * 118, y = 52 + Math.floor(i / 2) * 72;
@@ -84,8 +84,8 @@ export function createDesk(auto, place) {
       return new THREE.Mesh(shape, glass);
     },
     /** since: 저절로 붙이기 시작한 뒤의 시간(null이면 기다린다), passed: 직접 편집할 때 흐르는 시간 */
-    follow({ since, passed, steady, ready }) {
-      if (!seated) { edit = fieldEdit(since, auto); return edit; }
+    follow({ since, passed, steady, ready, trips = 0 }) {
+      if (!seated) { edit = fieldEdit(since, lineAt(lines, trips)); return edit; }
       preview += passed;
       if (sent !== null) sent += ready ? passed : 0;
       edit = playerEdit(picks, sent, steady ? 0 : preview);

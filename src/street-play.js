@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { besideCar, boardRoute, createWalker, doorstep, fromVan, inVan, personHits, rideShape, rideTime, turnBetween, vanDoor, vanSeat, vanStep, walk } from './street-motion.js?v=door';
-import { ridePose } from './crew-pose.js?v=stairs';
+import { ridePose } from './crew-pose.js?v=shots';
 import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=relay';
 import { createVan, driveVan } from './van-motion.js?v=door';
 import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=relay';
