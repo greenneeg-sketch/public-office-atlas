@@ -207,7 +207,7 @@ function createPoster() {
     pen.fillStyle = '#04122acc'; pen.beginPath(); pen.roundRect(836, 28, 156, 64, 12); pen.fill();
     pen.fillStyle = '#fff'; pen.textAlign = 'center'; pen.font = font(44); pen.fillText(clock, 914, 62); pen.textAlign = 'left';
     pen.fillStyle = '#071a38e6'; pen.fillRect(32, 378, 800, 106); pen.fillStyle = '#d3202c'; pen.fillRect(32, 378, 14, 106);
-    pen.fillStyle = '#fff'; pen.font = font(52); pen.fillText(field.title, 70, 415); pen.fillStyle = '#ffd76a'; pen.font = font(32); pen.fillText('영상편집기자가 취재차량에서 보냈습니다', 70, 460);
+    pen.fillStyle = '#fff'; pen.font = font(52); pen.fillText(field.title, 70, 415); pen.fillStyle = '#ffd76a'; pen.font = font(32); pen.fillText(`영상편집기자가 ${field.place} 보냈습니다`, 70, 460);
     pen.fillStyle = '#f4f8fc'; pen.fillRect(0, 506, 1024, 70); pen.fillStyle = '#0b2f63'; pen.textAlign = 'center'; pen.font = font(34); pen.fillText('현장 편집 연출 · 누르면 실시간 방송이 나옵니다', 512, 542);
     texture.needsUpdate = true;
   }
@@ -216,7 +216,7 @@ function createPoster() {
     show(text = idle, live = true) { message = text; onAir = live; },
     update(still, relay, field) {
       if (field && field.air !== null && message === idle) {
-        const now = Date.now(), lit = still || now % 2000 < 1000, clock = clockFormat.format(now), key = `field${lit}${clock}${field.cutIndex}${Boolean(field.relay?.ready)}`;
+        const now = Date.now(), lit = still || now % 2000 < 1000, clock = clockFormat.format(now), key = `field${lit}${clock}${field.place}${field.cutIndex}${Boolean(field.relay?.ready)}`;
         if (key !== drawn) { drawn = key; drawField(field, lit, clock); }
         return;
       }

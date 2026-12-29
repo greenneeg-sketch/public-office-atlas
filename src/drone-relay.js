@@ -34,7 +34,8 @@ export function createDroneRelay({ parent, sites, station, island }) {
     group.visible = false; root.add(group);
     return group;
   });
-  let sheet = null, asked = false, wire = null;
+  let sheet = null, signs = null, missing = false, asked = false, askedSigns = false, wire = null;
+  const wireFrom = new THREE.Vector3();
   const relay = {
     root, sites, state: relayState(0, sites.length),
     // 드론 i의 화면. 아직 들어온 화면이 없으면 그리지 않고 false를 준다.
@@ -45,14 +46,20 @@ export function createDroneRelay({ parent, sites, station, island }) {
       ink.drawImage(sheet, (i + (1 - zoom) * slide) * cw, (site + (1 - zoom) * .5) * ch, cw * zoom, ch * zoom, x, y, w, h);
       return true;
     },
-    // 찍어 둔 그림 한 칸: view는 드론, site는 현장. 현장 편집(field-editor.js)도 이 그림을 쓴다
-    tile(ink, view, site, x, y, w, h, slide = .5) {
+    // 현장 편집(edit-desk.js)의 컷 한 칸. 인서트는 현판을 찍은 그림(insert-footage.webp: 가로 셋, 세로 둘)에서 고르고 천천히 다가간다
+    tile(ink, { view, site, insert }, x, y, w, h, slide = .5) {
+      if (insert) {
+        if (!signs) return false;
+        const cw = signs.width / 3, ch = signs.height / 2, zoom = .98 - .10 * slide, tall = Math.min(1, cw / ch * h / w);
+        ink.drawImage(signs, (view + (1 - zoom) / 2) * cw, (site + (1 - zoom * tall) / 2) * ch, cw * zoom, ch * zoom * tall, x, y, w, h);
+        return true;
+      }
       if (!sheet) return false;
       const cw = sheet.width / 3, ch = sheet.height / 3, zoom = .92, tall = Math.min(1, cw / ch * h / w), high = ch * zoom * tall;
       ink.drawImage(sheet, (view + (1 - zoom) * slide) * cw, site * ch + (ch - high) * .55, cw * zoom, high, x, y, w, h);
       return true;
     },
-    get ready() { return Boolean(sheet); },
+    get ready() { return Boolean(sheet && (signs || missing)); },
     load() {
       if (asked) return;
       asked = true;
@@ -61,9 +68,18 @@ export function createDroneRelay({ parent, sites, station, island }) {
       file.onerror = () => console.warn('드론 중계 화면을 불러오지 못했습니다.');
       file.src = new URL('../assets/relay-footage.webp', import.meta.url).href;
     },
-    // 취재차량의 접시에서 전광판으로 가는 빛줄기
+    loadSigns() {
+      if (askedSigns) return;
+      askedSigns = true;
+      const file = new Image();
+      file.onload = () => { signs = file; };
+      file.onerror = () => { missing = true; console.warn('현판 인서트를 불러오지 못했습니다.'); };
+      file.src = new URL('../assets/insert-footage.webp', import.meta.url).href;
+    },
+    // 현장 편집석에서 전광판으로 가는 빛줄기. 보내는 자리가 바뀌면 다시 만든다
     send(from, amount) {
-      if (amount > 0 && !wire) { wire = ray(from, new THREE.Vector3(station.x, station.y - .3, station.z), 5, .035, 0, wireBeam); root.add(wire); }
+      if (amount > 0 && wire && wireFrom.distanceTo(from) > .3) { wire.removeFromParent(); wire.geometry.dispose(); wire.material.dispose(); wire = null; }
+      if (amount > 0 && !wire) { wireFrom.copy(from); wire = ray(from.clone(), new THREE.Vector3(station.x, station.y - .3, station.z), 5, .035, 0, wireBeam); root.add(wire); }
       wireBeam.value = amount; if (wire) wire.visible = amount > 0;
     },
     get name() { return sites[relay.state.site].name; },

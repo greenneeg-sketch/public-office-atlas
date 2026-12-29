@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { airAt, cutAt, cuts, cycle, fieldEdit, handAt, least, length, lineUp, most, pace, playerEdit, sendAt, shift, shots, stay, steps, talks, togglePick, vanDay, vanStays, vanWaits, visitShape, visitTimes } from '../src/field-edit-plan.js';
+import { airAt, cutAt, cuts, cycle, fieldEdit, handAt, least, length, lineUp, most, pace, playerEdit, sendAt, shift, shots, stairBreath, stairCuts, stairSince, stairTalks, stay, steps, talks, titleOf, togglePick, vanDay, vanStays, vanWaits, visitShape, visitTimes } from '../src/field-edit-plan.js';
 import { extend } from '../src/extend.js';
-import { editPose, crewPose, grips, handPoint, joints } from '../src/crew-pose.js';
+import { editPose, crewPose, grips, handPoint, joints, stairPose } from '../src/crew-pose.js';
 
 const gap = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 
@@ -127,4 +127,51 @@ test('고르는 동안은 방송하지 않고, 보내면 고른 순서대로 끝
   assert.deepEqual(seen.map(({ site, view }) => [site, view]), picks.map(i => [shots[i].site, shots[i].view]));
   assert.ok(over > 9 && over < 20);
   assert.equal(playerEdit(picks, over + .1, 0).beam, 0, '방송이 끝나면 빛줄기도 끝난다');
+});
+
+test('인서트는 현판 여섯이고 현장 컷보다 짧다', () => {
+  const inserts = shots.filter(shot => shot.insert);
+  assert.equal(inserts.length, 6); assert.equal(shots.length, 12);
+  assert.equal(new Set(inserts.map(({ site, view }) => `${site}/${view}`)).size, 6);
+  const line = lineUp([1, 6, 2]);
+  assert.deepEqual(line.map(({ long }) => long), [3, 2, 3]);
+  assert.deepEqual(line.map(({ start }) => start), [0, 3, 5]);
+  assert.equal(playerEdit([1, 6, 2], null, 0).total, 8);
+  for (const shot of shots) assert.match(titleOf(shot), /앞/);
+});
+
+test('자동 편집은 건물 전경, 현판, 중간 컷 차례로 잇고 떠난 곳으로 돌아가지 않는다', () => {
+  for (const line of [cuts, stairCuts]) {
+    const place = cut => cut.place, seen = [];
+    line.forEach((cut, i) => {
+      if (place(cut) !== seen.at(-1)) { assert.ok(!seen.includes(place(cut)), '돌아가지 않는다'); assert.ok(!cut.insert, '전경부터 보여 준다'); seen.push(place(cut)); }
+      if (cut.insert) assert.ok(!line[i - 1].insert && place(line[i - 1]) === place(cut), '현판은 그 건물 전경 뒤에 온다');
+    });
+    assert.ok(line.some(cut => cut.insert));
+  }
+});
+
+test('계단의 편집본은 취재차량이 떠나 있는 동안 나간다', () => {
+  let from = null, to = null;
+  for (let now = 0; now < cycle; now += .05) if (fieldEdit(stairSince(now), stairCuts).air !== null) { from ??= now; to = now; }
+  assert.ok(from > 29.5 + airAt + length, `차의 방송 뒤 ${from}`);
+  assert.ok(from > shift + 18.7 && to < shift + 37.2, `${from.toFixed(1)}~${to.toFixed(1)}`);
+  assert.ok(to - from > 7.5, '끝까지 나간다');
+  let last = -1;
+  for (let now = 10.1; now < to; now += .1) { const { step } = fieldEdit(stairSince(now), stairCuts); assert.ok(step >= last); last = step; }
+  for (let now = 0; now < cycle; now += .1) if (stairBreath(now) > 0) assert.equal(fieldEdit(stairSince(now), stairCuts).step, -1, '일하는 동안에는 손을 녹이지 않는다');
+  for (const [start, end] of stairTalks) assert.ok(start < end && end < cycle);
+});
+
+test('계단에서는 두 손이 무릎 위 노트북에 닿고, 쉴 때는 입김으로 손을 녹인다', () => {
+  for (const time of [0, .4, 1.3]) for (const arm of stairPose({ time }).arms) {
+    const [x, y, z] = handPoint(arm, grips.open);
+    assert.ok(Math.abs(x) < .09 && y > .43 && y < .50 && z > .10 && z < .24, [x, y, z].map(v => v.toFixed(2)).join());
+  }
+  for (const arm of stairPose({ breath: 1 }).arms) { const [x, y, z] = handPoint(arm, grips.open); assert.ok(Math.abs(x) < .06 && y > .66 && z > .08, [x, y, z].map(v => v.toFixed(2)).join()); }
+});
+
+test('계단 편집에 쓰는 새 파일도 서버의 허용 목록에 있다', () => {
+  const server = readFileSync(new URL('../src/server.js', import.meta.url), 'utf8');
+  for (const path of ['/src/edit-desk.js', '/src/stair-editor.js', '/assets/models/stair-editor.glb', '/assets/insert-footage.webp']) assert.ok(server.includes(`'${path}'`), path);
 });

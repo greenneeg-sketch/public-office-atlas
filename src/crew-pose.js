@@ -140,6 +140,15 @@ export function editPose({ take = 0, point = 0, press = 0, time = 0 } = {}) {
   return { arms: [makeArm(-1, blend(blend(type(-1), show, point), send, press), grips.open), makeArm(1, blend(type(1), receive, take), take > .5 ? grips.hold : grips.open)],
     legs: [0, 1].map(i => ({ hip: -1.36, knee: 1.30 + i * .12 })), gear: null };
 }
+/** 계단에 앉아 무릎 위 노트북으로 일하는 자세. breath는 두 손을 입가에 모아 녹이기, press는 보내기 */
+export function stairPose({ breath = 0, press = 0, time = 0 } = {}) {
+  const tap = side => .006 * Math.max(0, Math.sin(time * 9.1 + side * 1.7)) * (.4 + .6 * Math.max(0, Math.sin(time * .7 + side)));
+  const type = side => ({ at: [side * (.044 + .010 * Math.sin(time * 1.5 + side)), .468 + tap(side), .182], fingers: [-side * .22, -.22, 1], palm: [0, -1, -.2], pole: [side * .9, -.6, -.4] });
+  const warm = side => ({ at: [side * .020, .742 + .004 * Math.sin(time * 2.2), .142], fingers: [-side * .30, .95, .10], palm: [-side * .85, .05, -.50], pole: [side * .7, -1, .15] });
+  const send = { at: [-.030, .462, .160], fingers: [.15, -.65, 1], palm: [0, -1, -.6], pole: [-.8, -.7, -.5] };
+  return { arms: [-1, 1].map(side => makeArm(side, blend(side < 0 ? blend(type(side), send, press) : type(side), warm(side), breath), grips.open)),
+    legs: [{ hip: -1.70, knee: 1.46 }, { hip: -1.64, knee: 1.22 }], gear: null };
+}
 const clampTurn = steer => Math.max(-.75, Math.min(.75, steer));
 
 // 수어 통역 아바타의 손놀림. 두 손이 정해진 자리를 옮겨 다니는 시늉이며 실제 한국수어의 낱말이 아니다.

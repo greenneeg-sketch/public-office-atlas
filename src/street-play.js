@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { besideCar, boardRoute, createWalker, doorstep, fromVan, inVan, personHits, rideShape, rideTime, turnBetween, vanDoor, vanSeat, vanStep, walk } from './street-motion.js?v=door';
-import { ridePose } from './crew-pose.js?v=field';
+import { ridePose } from './crew-pose.js?v=stairs';
 import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=relay';
 import { createVan, driveVan } from './van-motion.js?v=door';
 import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=relay';
@@ -54,7 +54,9 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
   // 편집석 옆문은 운전석 반대쪽이다. 몰고 다니던 차도 땅에 세워 두면 열린다.
   const besideDesk = () => {
     const { position, rotation } = crew.van.model;
-    if (!member?.sit || !member.usable || Math.abs(position.y - walker.y) > .5 || car && (car.mode !== 'land' || Math.abs(car.speed) > .2)) return false;
+    if (!member?.sit || !member.usable) return false;
+    if (member.beside) return member.beside(walker);         // 국회 계단에는 차가 없어도 된다
+    if (Math.abs(position.y - walker.y) > .5 || car && (car.mode !== 'land' || Math.abs(car.speed) > .2)) return false;
     const { x, z } = fromVan(car ?? { x: position.x, z: position.z, yaw: rotation.y }, walker);
     return x < -.2 && x > -1.7 && Math.abs(z + .2) < 1.2;
   };

@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { crewPose, ridePose } from './crew-pose.js?v=field';
+import { crewPose, ridePose } from './crew-pose.js?v=stairs';
 import { vanSeat } from './street-motion.js?v=door';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=field';
-import { bay, createFieldEditor, spots, strip } from './field-editor.js';
-import { handAt, talks, vanDay, vanStays, vanWaits, visitShape, visitTimes } from './field-edit-plan.js';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=stairs';
+import { bay, createFieldEditor, spots, strip } from './field-editor.js?v=stairs';
+import { createStairEditor } from './stair-editor.js';
+import { handAt, talks, vanDay, vanStays, vanWaits, visitShape, visitTimes } from './field-edit-plan.js?v=stairs';
 import { extend } from './extend.js';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
@@ -454,7 +455,7 @@ function makeBriefing(stage, doors, walk, plaza) {
 
 const touchShape = new THREE.CapsuleGeometry(.30, .55, 4, 10);
 const touchMaterial = new THREE.MeshBasicMaterial({ visible: false });
-export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoors, briefingWalk, speech }) {
+export function createPressRotation(stage, { stops, paths, vanRoad, stairs, briefingDoors, briefingWalk, speech }) {
   const routes = paths.map((path, index) =>
     makeRoute(path, stops[index].positions[0], stops[(index + 1) % stops.length].positions[0]));
   const departures = routes.map(route => Math.max(12.6, shiftLength - route.length / 1.48));
@@ -469,7 +470,7 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
   tripod.position.set(court.positions[1].x + .30, .055, court.positions[1].y - .32);
   aim(tripod, court.target.x, court.target.y);
   const updateVan = makePressVan(stage, vanRoad), van = updateVan.model;
-  const field = createFieldEditor(stage, van, makeReporter);
+  const field = createFieldEditor(stage, van, makeReporter), stair = createStairEditor(stage, stairs, makeReporter);
   // 국회에서 대법원으로 가는 팀은 서 있는 취재차량에 들러 촬영본을 건넨다.
   const parked = (() => {
     const at = vanRoad.approach.getPointAt(1), way = vanRoad.approach.getTangentAt(1), yaw = Math.atan2(way.x, way.y), cos = Math.cos(yaw), sin = Math.sin(yaw);
@@ -485,13 +486,13 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
 
   const sample = new THREE.Vector3(), ahead = new THREE.Vector3(), behind = new THREE.Vector3();
   // crewAge는 기자단의 시계, vanAge는 차의 시계다. 영상편집기자로 걷는 동안 차만 멈춰 기다린다
-  let last = null, crewAge = 0, vanAge = 0, waiting = false, desk = 0, initialized = false, night = 0;
+  let last = null, crewAge = 0, vanAge = 0, waiting = false, desk = 0, stairAge = 0, initialized = false, night = 0;
   function updatePressRotation(time, running, steady) {
     const dt = Math.min(.05, Math.max(0, time - (last ?? time)));
     last = time;
     const elapsed = running && !steady ? dt : 0;
     if (!running || steady) speech.position = null;
-    if (initialized && !elapsed && !(running && field.held)) return;
+    if (initialized && !elapsed && !(running && (field.held || stair.held))) return;
 
     for (const team of teams) {
       const stint = Math.floor(team.age / shiftLength);
@@ -532,6 +533,9 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
     if (visit && talkAt >= handAt && guests.gave !== guests.stint) { guests.gave = guests.stint; field.receive(); }
     field.update({ open: updateVan.held ? smoothstep(desk, 0, 1) : vanStatus.open, shape: field.held ? null : visit, dt: elapsed, passed: running ? dt : 0, time, steady, driven: updateVan.held && !desk, night });
     field.hold(!visit?.card || field.held ? null : visit.card === 'editor' ? field.hands[1] : guests.members[1].held ? null : guests.members[1].hands[1]);
+    // 계단의 마감은 차의 시계를 따른다. 차를 직접 쓰는 동안에는 제 시계로 간다
+    stairAge = updateVan.held || field.held ? stairAge + elapsed : vanAge;
+    stair.update({ now: vanDay(stairAge).now, dt: elapsed, passed: running ? dt : 0, time, steady, night });
     const courtWrap = courtDuty ? 1 - smoothstep(courtDuty.phase, departures[1] - 1.8, departures[1]) : 0;
     const setup = vanStatus.setup * courtWrap;
     deployTripod(tripod, setup, setup > .95 && vanStatus.rolling);
@@ -622,29 +626,35 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
       if (line) {
         const [from, to, who, said] = line, member = who === 'editor' ? field : guests.members[who === 'camera' ? 1 : 0];
         if (!member.held && member.person.visible) Object.assign(speech, { position: member.person.position, text: said, opacity: Math.min(1, (talkAt - from) / .25, (to - talkAt) / .25) });
-      }
+      } else if (stair.talk && !exchanging && speech.opacity < .05) Object.assign(speech, { position: stair.person.position, ...stair.talk });
     }
-    initialized = !steady || field.settled;                 // 움직임을 줄인 화면은 편집석을 받을 때까지만 다시 놓는다
+    initialized = !steady || field.settled && stair.settled;                 // 움직임을 줄인 화면은 편집석을 받을 때까지만 다시 놓는다
   }
   // 직접 움직일 수 있는 사람과 차. 놓아주면 하던 일로 돌아간다.
-  const people = [...teams.flatMap(team => team.members), updateBriefing.speaker, field];
+  const people = [...teams.flatMap(team => team.members), updateBriefing.speaker, field, stair];
   for (const member of people) {
     member.touchArea = new THREE.Mesh(touchShape, touchMaterial);
     member.touchArea.position.y = .52;
     member.person.add(member.touchArea);
   }
   field.touchArea.position.set(0, .62, .02); field.touchArea.scale.set(1.12, .62, .62);          // 차를 누르는 자리보다 바깥으로 나오게 한다
+  stair.touchArea.position.set(0, .62, .06); stair.touchArea.scale.set(1.1, .72, .9);
   const vanTouch = new THREE.Mesh(box, touchMaterial);
   vanTouch.position.set(0, .58, -.06);
   vanTouch.scale.set(.95, 1.25, 1.7);
   updateVan.model.add(vanTouch);
   return extend(updatePressRotation, {
-    field, get clock() { return vanAge; }, set night(value) { night = value; },
+    field, stair,
+    set relay(value) { field.relay = stair.relay = value; },
+    // 전광판에 낼 편집석과 빛줄기를 쏘는 편집석. 직접 편집해 보낸 것이 먼저다
+    get onAir() { return [field, stair].sort((a, b) => b.sending - a.sending).find(({ air }) => air !== null) ?? null; },
+    get sender() { return [field, stair].sort((a, b) => b.sending - a.sending).find(({ beam }) => beam > 0) ?? null; },
+    get clock() { return vanAge; }, set night(value) { night = value; },
     people, squads: teams.map(team => team.members), van: updateVan, vanTouch,
     light(amount) { cameraLamp.value = amount; },
     indoor(amount) { roomLamp.value = amount; },
     release() {
-      field.rise();
+      field.rise(); stair.rise();
       for (const member of people) { member.person.rotation.x = 0; member.equipment.visible = true; member.held = false; member.person.visible = true; member.dodge = null; }
       updateVan.release();
       initialized = false;   // 움직임을 줄인 화면에서도 제자리로 한 번 돌려놓는다

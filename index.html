@@ -190,13 +190,19 @@
   #edit-desk li button[aria-pressed="true"] { border-color: #ffd24a; }
   #edit-desk li button:disabled { cursor: default; }
   #edit-desk li button:disabled[aria-pressed="false"] { opacity: .45; }
+  #edit-desk li[hidden] { display: none; }
+  #edit-desk li i.insert { background: url('./assets/insert-footage.webp?v=1') 0 0 / 300% 200%; }
+  #edit-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #edit-tabs button { min-height: 40px; border: 0; border-radius: 8px; background: #2a3239; color: #b9c4cc; font-size: 14px; font-weight: 700; }
+  #edit-tabs button[aria-pressed="true"] { background: #e8edf0; color: #171b1f; }
+  #edit-tabs b { margin-left: .4em; font-weight: 800; }
   #edit-send { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #d3202c; color: #fff; font-size: 15px !important; font-weight: 800 !important; white-space: nowrap; }
   #edit-send:hover { background: #e23a45; }
   #edit-send:disabled { background: #3a424a; color: #b4bec5; cursor: default; }
   #edit-send kbd { margin-left: .4em; font: inherit; font-size: 12px; opacity: .75; }
   @media (pointer: coarse) { #edit-send kbd { display: none; } }
   @media (max-width: 599px) { #edit-desk ol { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-height: 480px) { body.at-desk #street-tip { display: none; } #edit-desk { gap: 6px 12px; padding: 8px; width: min(calc(100vw - 20px), 620px); } #edit-desk li span { padding: 1px; font-size: 11px; } }
+  @media (max-height: 480px) { body.at-desk #street-tip { display: none; } #edit-desk { gap: 6px 12px; padding: 8px; width: min(calc(100vw - 20px), 620px); } #edit-desk li span { padding: 1px; font-size: 11px; } #edit-desk { grid-template-columns: 1fr auto auto; } #edit-tabs { grid-column: auto; order: 1; gap: 4px; } #edit-tabs button { min-height: 44px; padding: 0 10px; font-size: 13px; } #edit-send { order: 2; } #edit-desk ol { order: 3; } }
   /* 붉은 고리 앞에 서면 뜨는 마법 주문 창 */
   #spell[hidden] { display: none; }
   #spell { position: fixed; z-index: 17; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 150px); transform: translateX(-50%);
@@ -488,7 +494,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -591,6 +597,7 @@
 <section id="edit-desk" hidden aria-label="현장 편집">
   <p id="edit-guide" role="status"></p>
   <button type="button" id="edit-send">전광판으로 보내기<kbd>Enter</kbd></button>
+  <div id="edit-tabs" role="group" aria-label="컷 종류"><button type="button" aria-pressed="true">현장 컷</button><button type="button" aria-pressed="false">인서트</button></div>
   <ol id="edit-shots"></ol>
 </section>
 <main id="panel"></main>
@@ -628,14 +635,14 @@ import { createJoystick, mapDirection } from './src/joystick.js?v=relay';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
-import { createDroneRelay } from './src/drone-relay.js?v=field';
+import { createDroneRelay } from './src/drone-relay.js?v=stairs';
 import { createPressDrones } from './src/press-drones.js?v=door';
-import { createPressRotation } from './src/press-crew.js?v=field';
-import { least, most, shots } from './src/field-edit-plan.js';
+import { createPressRotation } from './src/press-crew.js?v=stairs';
+import { least, most, shots } from './src/field-edit-plan.js?v=stairs';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=field';
+import { createStreetPlay } from './src/street-play.js?v=stairs';
 import { createVanWorld } from './src/van-world.js?v=survey';
-import { createSkyIsland } from './src/sky-island.js?v=light';
+import { createSkyIsland } from './src/sky-island.js?v=stairs';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
@@ -652,7 +659,7 @@ import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js?v=survey';
-import { createLiveBillboard } from './src/live-billboard.js?v=field';
+import { createLiveBillboard } from './src/live-billboard.js?v=stairs';
 import { createPace } from './src/frame-pace.js?v=light';
 import { TINY_LAYER, createTinyCuller, drawnByCpu, recall, remember } from './src/light-view.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
@@ -1392,6 +1399,7 @@ function blueHouse() {
   g.userData.shell = g.children.filter(child => child.name !== 'briefing-door-leaf');
   finishEntranceSteps(g, { z: 1.71, width: 1.60, steps: 3, rise: .11, spacing: .19 });
   hedge(g, 3.4, -2.5, 2.5); hedge(g, 3.4, 2.5, 2.24);
+  nameStone(g, '청와대', { x: -2.35, z: 3.06, width: .92 });
   stoneLantern(g, -3.8, 2.3); stoneLantern(g, 3.8, 2.3);
   // The two forecourt masts stand left of the main portico in the front view.
   addFlagpole(g, { x: -2.47, z: 2.22, height: 2.65, width: .86, flags: [buildingFlags.korea] });
@@ -1464,6 +1472,7 @@ function assemblyHall() {
   g.userData.shell = [...g.children];
   finishEntranceSteps(g, { z: 1.72, width: 3.0, steps: 3, rise: .09, spacing: .17 });
   hedge(g, 2.6, -2.23, 2.4); hedge(g, 2.6, 2.23, 2.4);
+  nameStone(g, '대한민국국회', { x: -2.05, z: 3.02, base: .04, width: 1.36 });
   addFlagpole(g, { x: -.96, z: 2.25, height: 2.70, width: .88, flags: [buildingFlags.korea] });
   addFlagpole(g, { x: .94, z: 2.25, height: 2.56, width: .83, flags: [buildingFlags.assembly] });
   return g;
@@ -1586,6 +1595,7 @@ function supremeCourt() {
   group.add(box(1.44, .105, .24, trim, 0, .2125, .79));
   group.userData.shell = group.children.slice(1);   // 바닥판은 남긴다
   addGlassEntrance(group, { z: .671, bottom: .265, width: 1.16, height: .69 });
+  nameStone(group, '대법원', { x: -1.95, z: 2.32, base: .16, turn: .10, width: .92 });
   finishEntranceSteps(group, { z: .96, width: 1.42, steps: 2, rise: .0525, base: .16, spacing: .18, stone: trim });
   const planting = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .13, 32), mat(0x58795a));
   planting.name = 'old-mound'; planting.scale.z = .72;
@@ -1726,6 +1736,27 @@ function signBoard(text, width, bg, fg, nightPower = 0) {
   }
   return new THREE.Mesh(new THREE.BoxGeometry(width, width * .25, .08),
     [mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), face, mat(0xdddddd)]);
+}
+// 기관 이름을 새긴 화강석 표지석. 현장 편집의 인서트 컷(insert-footage.webp)도 이것을 찍었다.
+function nameStone(group, text, { x, z, base = 0, turn = 0, width = 1.12, height = .34 }) {
+  const paint = letters => canvasTexture((pen, w, h) => {
+    pen.fillStyle = letters ? '#000' : '#c9c3b6'; pen.fillRect(0, 0, w, h);
+    if (!letters) for (let i = 0; i < 9000; i++) { const tone = Math.sin(i * 91.7) * .5 + .5; pen.fillStyle = tone > .62 ? '#efeae022' : tone > .3 ? '#8d877b2e' : '#4a474030'; pen.fillRect(Math.abs(Math.sin(i * 12.9898) * 43758.5) % w, Math.abs(Math.sin(i * 78.233) * 12543.1) % h, 1 + tone * 2.4, 1 + tone * 2); }
+    pen.font = `700 ${h * .50}px "Noto Serif KR", "AppleMyungjo", "Batang", serif`; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+    for (const [shift, color] of letters ? [[0, '#fff']] : [[2.5, '#f7f3ea'], [-1.5, '#15130f'], [0, '#2c2822']]) { pen.fillStyle = color; pen.fillText(text, w / 2 + shift * .5, h * .53 + shift, w * .86); }
+  }, 1024, Math.round(1024 * height / width), 1, 1);
+  const stone = new THREE.MeshStandardMaterial({ color: 0xbfb9ac, roughness: .82 }), dark = new THREE.MeshStandardMaterial({ color: 0x8b867b, roughness: .9 });
+  const face = enableNightLight(new THREE.MeshStandardMaterial({ map: paint(false), emissiveMap: paint(true), roughness: .74 }), .55, 0xffe7ba);
+  const sign = new THREE.Group(), half = width / 2 + .05, edge = .035;
+  const outline = new THREE.Shape(); outline.moveTo(-half, 0); outline.lineTo(half, 0); outline.lineTo(half - .02, height + .03); outline.quadraticCurveTo(0, height + .075, -half + .02, height + .03); outline.closePath();
+  const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: .10, bevelEnabled: true, bevelThickness: .014, bevelSize: .014, bevelSegments: 2, curveSegments: 10 }), stone);
+  slab.position.set(0, .07, -.05);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(width, height - edge), face); plate.position.set(0, .07 + height / 2 + .006, .066);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(width + .26, .08, .28), dark); foot.position.y = .035;
+  for (const part of [slab, foot]) { part.castShadow = part.receiveShadow = true; }
+  plate.receiveShadow = true; plate.name = 'name-stone'; plate.userData.name = text;
+  sign.add(slab, plate, foot); sign.position.set(x, base, z); sign.rotation.y = turn; group.add(sign);
+  return sign;
 }
 function facadePlane(group, width, height, texture, x, y, z, rotation = 0, lightMask = null, lightPower = .85) {
   // lightMask가 없으면 발광하지 않는다. 마스크 없이 enableNightLight를 걸면
@@ -2345,7 +2376,6 @@ speechBubble.setAttribute('aria-hidden', 'true');
 speechBubble.hidden = true;
 sceneEl.append(speechBubble);
 const speechLabel = { el: speechBubble, width: 126, height: 27 };
-const islandInverse = new THREE.Matrix4();
 const updatePressCrew = createPressRotation(islandStage, {
   speech: pressSpeech,
   stops: pressStops,
@@ -2358,6 +2388,7 @@ const updatePressCrew = createPressRotation(islandStage, {
       reverseWalkway(blueHouseWalkway), new THREE.LineCurve(seogang.northLanding, seogang.southLanding), assemblyWalkway
     ], bridge: seogang }
   ],
+  stairs: (({ x, y }) => ({ x, z: y, yaw: assemblyRotation }))(forecourtPoint(assemblyBuilding, -.42, 1.98)),
   vanRoad: { approach: vanApproach, departure: vanDeparture, turnaround: vanTurnaround },
   briefingDoors: blueHouseDoors,
   briefingWalk: [[.48, .44], [1.60, .44], [1.71, .33], [1.90, .22], [2.09, .11], [2.31, .055]]
@@ -4024,7 +4055,7 @@ addEventListener('keydown', event => {
     const shot = /^(?:Digit|Numpad)([1-6])$/.exec(event.code);
     if (shot || event.key === 'Enter' && !event.target.closest?.('button')) {
       event.preventDefault();
-      if (!event.repeat && !watching) if (shot) pickShot(shot[1] - 1); else sendEdit();
+      if (!event.repeat && !watching) if (shot) pickShot(shot[1] - 1 + shotTab * perTab); else sendEdit();
       return;
     }
   }
@@ -4381,6 +4412,7 @@ function setAssemblyOpening(distance) {
   assemblySplitAxis.set(1, 0, 0).applyQuaternion(model.quaternion);
   model.visible = distance === 0;
   assemblyDock.visible = distance > 0;
+  updatePressCrew.stair.shift = distance;
   assemblyDock.scale.x = Math.min(1, distance / .91);
   for (const { group, plane, side } of assemblyBuilding.halves) {
     group.visible = distance > 0;
@@ -4994,8 +5026,8 @@ addSky(streetGround, vanWorld, skyIsland.body);
 const relaySite = (name, building, x, z) => { const { x: px, y: pz } = forecourtPoint(building, x, z); return { name, x: px, z: pz, yaw: buildingFacing(building) }; };
 const droneRelay = createDroneRelay({ parent: islandStage, station: { x: -12.6, y: 4.25, z: 16.2 }, island: [skyAt.x, skyAt.y + 36, skyAt.z],
   sites: [relaySite('국회 앞', assemblyBuilding, .3, 3.2), { name: '보신각', x: -5, z: 18.2, yaw: .1 }, relaySite('대법원 앞', supremeCourtBuilding, .4, 2.6)] });
-skyIsland.relay = liveBillboard.relay = updatePressCrew.field.relay = droneRelay;
-liveBillboard.field = updatePressCrew.field;
+skyIsland.relay = liveBillboard.relay = updatePressCrew.relay = droneRelay;
+Object.defineProperty(liveBillboard, 'field', { get: () => updatePressCrew.onAir });
 const dishAt = new THREE.Vector3();
 const pressDrones = createPressDrones(islandStage, updatePressCrew, droneRelay);
 // 드론이 뜰 수 있는 빈자리인가: 건물과 나무의 높이를 본다
@@ -5104,16 +5136,17 @@ function airCamera(dt) {
   airLook.set(lookX, skyAt.y + (narrow ? .56 : .62), lookZ).add(islandVoyage.position);
   camera.position.lerp(airSpot, ease); controls.target.copy(airAim.lerp(airLook, ease));
 }
-// 편집석에 앉으면 열린 옆문 밖에서 손과 편집 화면을 함께 본다.
+// 지금 움직이는 영상편집기자의 편집석. 취재차량과 국회 계단에 하나씩 있다.
+const editDeskOf = () => streetPlay.member?.sit ? streetPlay.member : updatePressCrew.field;
+// 편집석에 앉으면 손과 편집 화면을 함께 본다.
 // 보낸 영상이 방송되는 동안은 전광판 앞으로 화면을 자르고, 끝나면 편집석으로 돌아온다.
 const deskSpot = new THREE.Vector3(), deskLook = new THREE.Vector3(), deskAim = new THREE.Vector3();
 let deskCut = false, watching = false, watched = false;
 function deskCamera(dt) {
-  const { model } = updatePressCrew.van, narrow = camera.aspect < .75, ease = reducedMotion.matches || deskCut ? 1 : 1 - Math.exp(-4 * dt);
+  const narrow = camera.aspect < .75, ease = reducedMotion.matches || deskCut ? 1 : 1 - Math.exp(-4 * dt);
   deskCut = false;
-  model.updateMatrix();
-  deskSpot.set(narrow ? -1.45 : -1.02, narrow ? .90 : .84, narrow ? -.62 : -.60).applyMatrix4(model.matrix).add(islandVoyage.position);
-  deskLook.set(.05, narrow ? .36 : .50, -.36).applyMatrix4(model.matrix).add(islandVoyage.position);
+  editDeskOf().view(narrow, deskSpot, deskLook, sceneH < 450);
+  deskSpot.add(islandVoyage.position); deskLook.add(islandVoyage.position);
   camera.position.lerp(deskSpot, ease); controls.target.copy(deskAim.lerp(deskLook, ease));
   clearDeskView(deskSpot.sub(islandVoyage.position));
 }
@@ -5127,28 +5160,38 @@ function watchCamera() {
   clearDeskView(null);
 }
 const editDesk = document.querySelector('#edit-desk'), editGuide = document.querySelector('#edit-guide'), editSend = document.querySelector('#edit-send');
-const shotButtons = shots.map(({ name, site, view }, i) => {
+const shotButtons = shots.map(({ name, site, view, insert }, i) => {
   const item = document.createElement('li'), button = document.createElement('button'), picture = document.createElement('i'), label = document.createElement('span'), order = document.createElement('b');
-  button.type = 'button'; label.textContent = name; picture.style.backgroundPosition = `${view * 50}% ${site * 50}%`;
+  button.type = 'button'; label.textContent = name; picture.style.backgroundPosition = `${view * 50}% ${site * (insert ? 100 : 50)}%`; picture.classList.toggle('insert', insert);
   button.append(picture, label, order); item.append(button);
   button.addEventListener('click', () => pickShot(i));
   document.querySelector('#edit-shots').append(item);
-  return { button, order, name };
+  return { item, button, order, insert, name: insert ? `${name} 현판` : name };
 });
+// 현장 컷과 인서트(현판을 가까이서 찍은 컷)를 나눠 보여준다. 숫자 키는 펼친 쪽에 듣는다
+const shotTabs = [...document.querySelectorAll('#edit-tabs button')], perTab = 6;
+let shotTab = 0;
+function openTab(tab) {
+  shotTab = tab;
+  shotTabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === tab)));
+  shotButtons.forEach(({ item, insert }) => { item.hidden = Number(insert) !== tab; });
+}
+shotTabs.forEach((button, i) => { button.append(document.createElement('b')); button.addEventListener('click', () => openTab(i)); });
+openTab(0);
 function pickShot(i) {
-  const { field } = updatePressCrew, before = field.picks;
+  const field = editDeskOf(), before = field.picks;
   field.pick(i);
   if (field.picks !== before) mapSound.play('tap', null, hearing);
 }
 function sendEdit() {
-  if (!updatePressCrew.field.send()) return;
+  if (!editDeskOf().send()) return;
   watched = false; mapSound.play('beam', null, hearing);
   renderer.domElement.focus({ preventScroll: true });
 }
 editSend.addEventListener('click', sendEdit);
 let deskSeen = '';
 function showDesk() {
-  const { field } = updatePressCrew, { picks, sending, edit } = field, seated = streetPlay.active && streetPlay.atDesk, onAir = seated && sending && edit.air !== null;
+  const field = editDeskOf(), { picks, sending, edit } = field, seated = streetPlay.active && streetPlay.atDesk, onAir = seated && sending && edit.air !== null;
   if (watching !== (onAir && !watched)) { watching = !watching; deskCut = true; }
   const key = `${seated}${watching}${sending}${picks}${edit.step}`;
   if (key === deskSeen) return;
@@ -5162,19 +5205,20 @@ function showDesk() {
     button.disabled = sending || at < 0 && picks.length >= most;
     order.textContent = at < 0 ? '' : at + 1;
   });
+  shotTabs.forEach((button, tab) => { const count = picks.filter(i => Number(shots[i].insert) === tab).length; button.lastChild.textContent = count || ''; });
   editSend.disabled = sending || picks.length < least;
   editGuide.textContent = sending ? (onAir ? '광장 전광판에 방송하고 있어요' : edit.step === 3 ? '자막을 넣고 있어요' : '전광판으로 보내고 있어요')
     : !picks.length ? '방송할 순서대로 컷을 눌러 주세요' : picks.length < least ? `한 컷 더 골라 주세요. ${least}컷부터 보낼 수 있어요` : picks.length < most ? `${picks.length}컷을 붙였어요. ${most}컷까지 고를 수 있고, 다시 누르면 빠져요` : `${most}컷을 모두 붙였어요. 다시 누르면 빠져요`;
 }
 function deskMessage() {
-  const { edit } = updatePressCrew.field, leave = coarsePointer ? '내리기 단추를 누르면 일어납니다' : 'F를 누르면 일어납니다';
-  if (watching) return `내가 붙인 순서로 방송 중 · ${updatePressCrew.field.cutIndex + 1}/${edit.line.length}컷`;
+  const { edit, cutIndex } = editDeskOf(), leave = coarsePointer ? '내리기 단추를 누르면 일어납니다' : 'F를 누르면 일어납니다';
+  if (watching) return `내가 붙인 순서로 방송 중 · ${cutIndex + 1}/${edit.line.length}컷`;
   return `현장 편집석 · ${leave}`;
 }
 function useVan() {
   if (watching) { watched = true; return; }
   if (streetPlay.atDesk) { streetPlay.leaveDesk(); showDesk(); clearDeskView(null); characterJumpButton.hidden = false; streetTilt = streetHeight = NaN; streetReach = 1.2; return; }
-  if (streetPlay.canEdit()) { clearCharacterInput(); deskAim.copy(controls.target); streetPlay.edit(); characterJumpButton.hidden = true; return; }
+  if (streetPlay.canEdit()) { openTab(0); clearCharacterInput(); deskAim.copy(controls.target); streetPlay.edit(); characterJumpButton.hidden = true; return; }
   if (streetPlay.canCast) { castSpell(); return; }
   if (streetPlay.floors) { streetPlay.ride(); return; }
   if (atAnchorDesk()) { goOnAir(!skyIsland.studio.air); return; }
@@ -5749,7 +5793,7 @@ if (pace.light) applyPace();
   updateCruise(t, lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches, islandStage.position.y);
   updatePressCrew.night = lampMaterial.emissiveIntensity / 1.9;
   updatePressCrew(t, !panelOpen && !document.hidden, reducedMotion.matches);
-  { const { beam } = updatePressCrew.field; droneRelay.send(beam ? updatePressCrew.van.model.localToWorld(dishAt.set(0, 1.5, -.18)).applyMatrix4(islandInverse.copy(islandStage.matrixWorld).invert()) : dishAt, beam); }
+  { const { sender } = updatePressCrew; droneRelay.send(sender ? sender.beamFrom(dishAt) : dishAt, sender?.beam ?? 0); }
   if (onStreet) updateStreet(t, panelOpen);
   if (onBoat) { fightAtSea(t); followBoat(t); }
   droneRelay.update(t, reducedMotion.matches, newYear.active);

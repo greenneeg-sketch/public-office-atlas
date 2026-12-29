@@ -35,35 +35,49 @@ export function visitShape(t) {
 }
 export const talks = [[.5, 2.3, 'camera', '촬영본 여기요!'], [3.3, 5.0, 'editor', '이 컷부터 붙일게요.'], [5.2, 7.1, 'reporter', '좋아요, 바로 보내죠!']];
 
-// 국회 앞에서 찍은 장면을 붙인다. site는 relay-footage.webp의 줄, view는 칸이다.
-export const cuts = [[0, 1, 3], [0, 0, 2.5], [0, 2, 2.5], [2, 0, 3]].map(([site, view, long]) => ({ site, view, long }));
-{ let start = 0; for (const cut of cuts) { cut.start = start; start += cut.long; } }
-export const length = cuts.at(-1).start + cuts.at(-1).long;
+// 촬영본. 현장 컷은 relay-footage.webp의 줄(site)과 칸(view), 인서트는 현판을 가까이서 찍은 insert-footage.webp의 줄과 칸이다.
+export const shots = [
+  ...[['국회 왼쪽', '국회', 0, 0], ['국회 정면', '국회', 0, 1], ['국회 오른쪽', '국회', 0, 2], ['대법원 왼쪽', '대법원', 2, 0], ['대법원 정면', '대법원', 2, 1], ['대법원 오른쪽', '대법원', 2, 2]]
+    .map(([name, place, site, view]) => ({ name, place, site, view, insert: false })),
+  ...['국회', '대법원', '헌법재판소', '청와대', '경찰청', '공소청'].map((place, i) => ({ name: place, place, site: Math.floor(i / 3), view: i % 3, insert: true }))
+];
+export const titleOf = ({ place }) => place === '국회' ? '국회 앞 현장 취재' : `이 시각 ${place} 앞`;
+const join = list => { let start = 0; return list.map(([i, long]) => { const cut = { ...shots[i], long, start }; start += long; return cut; }); };
+const lengthOf = line => line.length ? line.at(-1).start + line.at(-1).long : 0;
+// 저절로 붙는 차례: 건물 전경, 현판, 중간 컷. 떠난 곳으로 돌아가지 않는다
+export const cuts = join([[1, 3], [6, 2], [2, 3], [4, 3]]), stairCuts = join([[4, 3], [7, 2], [5, 3]]);
+export const length = lengthOf(cuts);
 export const steps = [['촬영본 읽기', 2.5], ['컷 고르기', 5], ['컷 붙이기', 8], ['자막 넣기', 3], ['송출', 3], ['방송 중', length]];
 export const sendAt = steps.slice(0, 4).reduce((sum, [, long]) => sum + long, 0), airAt = sendAt + steps[4][1];
 export const cutAt = (play, line = cuts) => line.findLast(cut => play >= cut.start) ?? line[0];
 
 /** 카드를 받고 since초가 지난 작업. null이면 촬영본을 기다린다. */
-export function fieldEdit(since) {
-  if (since === null || since < 0 || since >= airAt + length) return { line: cuts, total: length, step: -1, name: '촬영본 기다리는 중', done: 0, placed: 0, title: 0, play: 0, beam: 0, press: 0, air: null };
+export function fieldEdit(since, line = cuts) {
+  const total = lengthOf(line);
+  if (since === null || since < 0 || since >= airAt + total) return { line, total, step: -1, name: '촬영본 기다리는 중', done: 0, placed: 0, title: 0, play: 0, beam: 0, press: 0, air: null };
   let step = 0, left = since;
   while (left >= steps[step][1]) left -= steps[step++][1];
   const done = left / steps[step][1], share = k => step > k ? 1 : step < k ? 0 : done;
-  return { line: cuts, total: length, step, name: steps[step][0], done, placed: share(2) * cuts.length, title: share(3), air: step === 5 ? left : null,
-    play: step === 5 ? left : step === 2 ? done * length : (since * 1.1) % length, beam: during(since, sendAt + .5, airAt + 3, 1), press: during(since, sendAt - .3, sendAt + 1, .3) };
+  return { line, total, step, name: steps[step][0], done, placed: share(2) * line.length, title: share(3), air: step === 5 ? left : null,
+    play: step === 5 ? left : step === 2 ? done * total : (since * 1.1) % total, beam: during(since, sendAt + .5, airAt + 3, 1), press: during(since, sendAt - .3, sendAt + 1, .3) };
 }
 
-// 직접 앉아 편집할 때: 촬영본 여섯 가운데 골라 누른 차례대로 붙인다
-export const shots = [['국회 왼쪽', 0, 0], ['국회 정면', 0, 1], ['국회 오른쪽', 0, 2], ['대법원 왼쪽', 2, 0], ['대법원 정면', 2, 1], ['대법원 오른쪽', 2, 2]]
-  .map(([name, site, view]) => ({ name, site, view }));
-export const least = 2, most = 4, shotLong = 3;
+// 국회 계단의 영상편집기자는 취재차량의 하루(76초)에 맞춰 천천히 붙이다가, 차가 떠나 있는 동안 노트북으로 보낸다.
+const begins = 10, sends = 60.5;
+export const stairSince = now => now < begins ? null : now < sends ? (now - begins) / (sends - begins) * sendAt : sendAt + now - sends;
+/** 손을 입가에 모아 녹이는 정도 */
+export const stairBreath = now => during(now, 3, 8.6, .9);
+export const stairTalks = [[46, 49, '마감 5분 전이에요!'], [64, 66.6, '보냈습니다!']];
+
+// 직접 앉아 편집할 때: 촬영본 가운데 골라 누른 차례대로 붙인다
+export const least = 2, most = 5, shotLong = 3, insertLong = 2;
 /** 누르면 맨 뒤에 붙고, 다시 누르면 빠진다. 꽉 차면 더 받지 않는다. */
 export const togglePick = (picks, i) => picks.includes(i) ? picks.filter(pick => pick !== i) : shots[i] && picks.length < most ? [...picks, i] : picks;
-export const lineUp = picks => picks.map((i, k) => ({ ...shots[i], long: shotLong, start: k * shotLong }));
+export const lineUp = picks => join(picks.map(i => [i, shots[i].insert ? insertLong : shotLong]));
 const titling = 1.5, sending = 3;
 /** 고른 컷(picks)과 보내고 지난 시간(since, 고르는 중이면 null). 미리 보기는 time을 따라 되풀이한다. */
 export function playerEdit(picks, since, time) {
-  const line = lineUp(picks), total = picks.length * shotLong, base = { line, total, picks, placed: picks.length, beam: 0, press: 0, title: 0, air: null, over: false };
+  const line = lineUp(picks), total = lengthOf(line), base = { line, total, picks, placed: picks.length, beam: 0, press: 0, title: 0, air: null, over: false };
   if (since === null) return { ...base, step: 1, name: '컷 고르기', done: picks.length / most, play: total ? time % total : 0 };
   const airs = titling + sending, step = since < titling ? 3 : since < airs ? 4 : 5, air = step === 5 ? Math.min(since - airs, total) : null;
   return { ...base, step, name: steps[step][0], done: step === 3 ? since / titling : step === 4 ? (since - titling) / sending : air / total, title: clamp(since / titling), air, play: air ?? 0,
