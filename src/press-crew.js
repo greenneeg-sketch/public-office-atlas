@@ -1,8 +1,11 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { crewPose, ridePose } from './crew-pose.js?v=door';
+import { crewPose, ridePose } from './crew-pose.js?v=field';
 import { vanSeat } from './street-motion.js?v=door';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=door';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=field';
+import { bay, createFieldEditor, spots, strip } from './field-editor.js';
+import { handAt, talks, vanDay, vanStays, vanWaits, visitShape, visitTimes } from './field-edit-plan.js';
+import { extend } from './extend.js';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -154,8 +157,10 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   piece(van, box, white, [0, .315, .35], [.70, .37, .60]);
   const windshield = piece(van, box, glass, [0, .735, .28], [.62, .47, .46]);
   piece(van, box, stripe, [0, .248, -.19], [.711, .115, 1.06]);
-  for (const side of [-1, 1])
+  const signs = [-1, 1].map(side => {
     pressSignature(van, .64, side * .356, .655, -.37, side * Math.PI / 2, vehicleSignature);
+    return van.children.at(-1);
+  });
   pressSignature(van, .42, 0, .68, -.795, Math.PI, vehicleSignature);
   const wheels = [];
   for (const x of [-.32, .32]) {
@@ -212,6 +217,13 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   vanFigure.then(joints => {
     if (!joints.has('door')) throw new Error('앞문이 나뉘지 않은 예전 모델');
     van.remove(...van.children.filter(part => part.isMesh && !part.material.map && !rearLights.includes(part) && !lamps.includes(part)));
+    // 오른쪽 옆문은 위로 열리고, 상표가 문과 함께 움직인다
+    const awning = van.getObjectByName('van-awning');
+    if (joints.has('awning')) {
+      const liner = joints.get('awning').find(({ look }) => look === 'steel').material.clone();
+      wearFigure(awning, joints.get('awning'), { lamp: strip, steel: bay(liner) });
+      awning.attach(signs[0]);
+    }
     for (const [group, name] of [[van, 'van'], [door, 'door'], [steering, 'steer']])
       for (const mesh of wearFigure(group, joints.get(name), { glass: clear })) if (mesh.material === clear) mesh.renderOrder = 2;
     for (const [group, name] of [[antenna, 'antenna'], [mast, 'mast'], [dish, 'dish']]) {
@@ -229,12 +241,12 @@ function makePressVan(stage, { approach, departure, turnaround }) {
   const departureLength = departure.getLength();
   const turnaroundLength = turnaround.getLength();
   // 사람이 운전하는 동안에는 정해진 길 대신 받은 자리에 세운다.
-  let held = false;
+  let held = false, desk = 0;
   const update = (age, steady) => {
-    if (held) return { setup: 0, rolling: false };
-    const phase = steady ? 10 : age % shiftLength;
-    const lap = Math.floor(age / shiftLength);
-    const arriving = lap === 0 ? smoothstep(phase, .25, 5.2) : 1;
+    if (held) return { setup: 0, rolling: false, open: 0 };
+    // 차는 취재팀의 자리바꿈 두 번에 한 번 떠난다. 그 사이에는 서서 편집석을 연다(field-edit-plan.js).
+    const { now, trips, phase, first, since, raised, open } = vanDay(age, steady);
+    const arriving = first && !steady ? smoothstep(phase, .25, 5.2) : 1;
     const leaving = smoothstep(phase, 18.7, 29.2);
     const turning = smoothstep(phase, 29.65, 32.65);
     const nextArrival = smoothstep(phase, 32.65, 37.2);
@@ -245,29 +257,30 @@ function makePressVan(stage, { approach, departure, turnaround }) {
     van.position.set(point.x, .045, point.y);
     road.getTangentAt(progress, point);
     van.rotation.set(0, Math.atan2(point.x, point.y), 0);
-    const traveled = lap * (approachLength + departureLength + turnaroundLength)
+    const traveled = trips * (approachLength + departureLength + turnaroundLength)
       + approachLength * (arriving + nextArrival) + departureLength * leaving + turnaroundLength * turning;
     for (const wheel of wheels) wheel.rotation.set(-traveled / .125, 0, 0);
-    const braking = (lap === 0 && phase > 3.9 && phase < 5.6)
+    const braking = (first && phase > 3.9 && phase < 5.6)
       || (phase > 27.3 && phase < 29.3) || (phase > 36.1 && phase < 37.6);
     for (const light of rearLights) light.material = brake[braking ? 0 : 1];
     const bend = lastYaw === null ? 0 : Math.atan2(Math.sin(lastYaw - van.rotation.y), Math.cos(lastYaw - van.rotation.y));
     lastYaw = van.rotation.y;
     turned = lerp(turned, clamp(bend * 26, -.75, .75), .12);
     seatDriver(steady ? 0 : turned, steady ? 0 : age);
-    // 처음 도착할 때를 빼면 차는 이미 서 있으므로 바로 펴고, 떠나기 직전에 접는다.
-    const open = lap === 0 ? 5.45 : .1;
-    const raised = clamp((phase - open) / 2.6, 0, 1) * clamp((18.5 - phase) / 2.4, 0, 1);
     mast.position.y = mastRest + mastLift * smoothstep(raised, 0, .62);
     dish.rotation.x = dishTilt * smoothstep(raised, .40, 1);
-    antenna.rotation.y = steady ? 0 : Math.sin((phase - open) * .62) * smoothstep(raised, .7, 1) * .75;
-    return { setup: smoothstep(phase, 7.55, 9.2), rolling: phase >= 9.2 && phase < 15.1 };
+    antenna.rotation.y = steady ? 0 : lerp(antenna.rotation.y, Math.sin(since * .62) * .75, .1) * smoothstep(raised, .7, 1);
+    const beat = steady ? 10 : now % shiftLength;
+    return { setup: smoothstep(beat, 7.55, 9.2), rolling: beat >= 9.2 && beat < 15.1, open };
   };
-  return Object.assign(update, {
+  return extend(update, {
     model: van,
+    get held() { return held; },
     hold() { held = true; },
+    // 몰고 온 차를 세워 두고 편집석을 연 정도
+    set desk(value) { desk = value; },
     release() {
-      held = false;
+      held = false; desk = 0;
       for (const wheel of wheels) wheel.position.set(Math.sign(wheel.position.x) * .32, .128, wheel.position.z);
       antenna.position.y = roofY;
       beside = turned = 0; lastYaw = null; door.rotation.y = 0;
@@ -290,8 +303,8 @@ function makePressVan(stage, { approach, departure, turnaround }) {
       seatDriver(steer * 1.1, time);
       antenna.position.y = roofY - .5 * smoothstep(sub, 0, .45);        // 잠수하면 접시를 차 안으로 들인다
       const fold = 1 - Math.exp(-6 * dt);
-      mast.position.y = lerp(mast.position.y, mastRest, fold);
-      dish.rotation.x = lerp(dish.rotation.x, 0, fold);
+      mast.position.y = lerp(mast.position.y, mastRest + mastLift * smoothstep(desk, 0, .62), fold);
+      dish.rotation.x = lerp(dish.rotation.x, dishTilt * smoothstep(desk, .4, 1), fold);
       antenna.rotation.y = lerp(antenna.rotation.y, 0, fold);
     }
   });
@@ -349,7 +362,13 @@ function makeRoute({ sections, bridge }, from, to) {
   }) : [];
 
   return {
-    length, bridge, bridgeEntry: bridgeSpan[0], bridgeExit: bridgeSpan.at(-1),
+    length, bridge,
+    // 어떤 자리에 가장 가까이 지나는 거리
+    nearest(x, z) {
+      const far = points.map(point => Math.hypot(point.x - x, point.z - z));
+      return distances[far.indexOf(Math.min(...far))];
+    },
+    bridgeEntry: bridgeSpan[0], bridgeExit: bridgeSpan.at(-1),
     at(distance, target) {
       if (distance <= 0) return target.copy(points[0]);
       if (distance >= length) return target.copy(points.at(-1));
@@ -360,8 +379,8 @@ function makeRoute({ sections, bridge }, from, to) {
   };
 }
 
-function travelDistance(phase, depart, length) {
-  const progress = clamp((phase - depart) / (shiftLength - depart), 0, 1);
+function travelDistance(phase, depart, length, arrive = shiftLength) {
+  const progress = clamp((phase - depart) / (arrive - depart), 0, 1);
   // A short acceleration and braking interval avoids a jump off the plaza or a hard stop.
   const ramp = .12;
   if (progress < ramp) return length * progress ** 2 / (2 * ramp * (1 - ramp));
@@ -449,54 +468,87 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
   tripod.name = 'court-press-tripod';
   tripod.position.set(court.positions[1].x + .30, .055, court.positions[1].y - .32);
   aim(tripod, court.target.x, court.target.y);
-  const updateVan = makePressVan(stage, vanRoad);
+  const updateVan = makePressVan(stage, vanRoad), van = updateVan.model;
+  const field = createFieldEditor(stage, van, makeReporter);
+  // 국회에서 대법원으로 가는 팀은 서 있는 취재차량에 들러 촬영본을 건넨다.
+  const parked = (() => {
+    const at = vanRoad.approach.getPointAt(1), way = vanRoad.approach.getTangentAt(1), yaw = Math.atan2(way.x, way.y), cos = Math.cos(yaw), sin = Math.sin(yaw);
+    return { yaw, place: ({ x, z }) => ({ x: at.x + x * cos + z * sin, z: at.y - x * sin + z * cos }) };
+  })();
+  const stopover = (() => { const { x, z } = parked.place({ x: -.8, z: -.2 }), far = routes[0].nearest(x, z); return { far, ...visitTimes(far, routes[0].length - far) }; })();
+  const posts = spots.map(spot => ({ ...parked.place(spot), yaw: parked.yaw + spot.yaw }));
+  const journey = (team, stop, phase) => stop === 0 && team.meets
+    ? phase < stopover.leave ? travelDistance(phase, stopover.depart, stopover.far, stopover.arrive)
+      : stopover.far + travelDistance(phase, stopover.leave, routes[0].length - stopover.far)
+    : travelDistance(phase, departures[stop], routes[stop].length);
   const updateBriefing = makeBriefing(stage, briefingDoors, briefingWalk, stops[2].positions[0]);
 
   const sample = new THREE.Vector3(), ahead = new THREE.Vector3(), behind = new THREE.Vector3();
-  let last = null, vanAge = 0, initialized = false;
+  // crewAge는 기자단의 시계, vanAge는 차의 시계다. 영상편집기자로 걷는 동안 차만 멈춰 기다린다
+  let last = null, crewAge = 0, vanAge = 0, waiting = false, desk = 0, initialized = false, night = 0;
   function updatePressRotation(time, running, steady) {
     const dt = Math.min(.05, Math.max(0, time - (last ?? time)));
     last = time;
     const elapsed = running && !steady ? dt : 0;
     if (!running || steady) speech.position = null;
-    if (initialized && !elapsed) return;
+    if (initialized && !elapsed && !(running && field.held)) return;
 
     for (const team of teams) {
       const stint = Math.floor(team.age / shiftLength);
       const index = stint % stops.length;
       const route = routes[index];
       const phase = team.age % shiftLength;
-      const nextDistance = travelDistance(phase + elapsed, departures[index], route.length);
+      const nextDistance = journey(team, index, phase + elapsed);
       const blocked = route.bridge && route.bridge.hitAt !== null
         && nextDistance >= route.bridgeEntry
-        && travelDistance(phase, departures[index], route.length) <= route.bridgeExit;
+        && journey(team, index, phase) <= route.bridgeExit;
       if (!blocked) team.age += elapsed;
       team.stint = Math.floor(team.age / shiftLength);
       team.stop = team.stint % stops.length;
       team.phase = team.age % shiftLength;
+      // 자리에 닿을 때, 차가 기다릴지 보고 들를지 정한다
+      if (team.decided !== team.stint) {
+        team.decided = team.stint;
+        team.meets = !steady && team.stop === 0 && !updateVan.held && !field.held && vanWaits(crewAge, stopover.arrive - team.phase);
+      }
     }
 
+    // 영상편집기자로 움직이는 동안에는 아직 떠나지 않은 팀이 차에 들르지 않는다
+    if (field.held) for (const team of teams) if (team.meets && team.phase < stopover.depart) team.meets = false;
     const blue = teams.find(team => team.stop === 2 && team.phase < departures[2]);
     const briefingScheduled = blue && (blue.stint - blue.startStop) % 3 === 0;
     const { subject, asking, answering, exchanging } = updateBriefing(blue?.phase ?? 0, !steady && briefingScheduled, blue?.members);
     const courtDuty = teams.find(team => team.stop === 1 && team.phase < departures[1]);
-    vanAge += elapsed;
+    crewAge += elapsed;
+    if (updateVan.held) waiting = false;
+    else if (field.held) waiting = true;
+    else if (waiting && vanDay(crewAge).open === 1) waiting = false;      // 원래 차례에서도 서 있을 때 합친다
+    vanAge = waiting ? vanStays(vanAge, elapsed) : crewAge;
+    desk = !updateVan.held ? 0 : steady ? Number(field.seated) : clamp(desk + (field.seated ? 1 : -1) * dt / 1.5, 0, 1);
+    updateVan.desk = desk;
     const vanStatus = updateVan(vanAge, steady);
+    const guests = steady ? null : teams.find(team => team.meets && team.stop === 0 && team.phase > stopover.arrive - 1 && team.phase < stopover.leave + 1);
+    const talkAt = guests ? guests.phase - stopover.arrive : 0, visit = guests && !updateVan.held ? visitShape(talkAt) : null;
+    if (visit && talkAt >= handAt && guests.gave !== guests.stint) { guests.gave = guests.stint; field.receive(); }
+    field.update({ open: updateVan.held ? smoothstep(desk, 0, 1) : vanStatus.open, shape: field.held ? null : visit, dt: elapsed, passed: running ? dt : 0, time, steady, driven: updateVan.held && !desk, night });
+    field.hold(!visit?.card || field.held ? null : visit.card === 'editor' ? field.hands[1] : guests.members[1].held ? null : guests.members[1].hands[1]);
     const courtWrap = courtDuty ? 1 - smoothstep(courtDuty.phase, departures[1] - 1.8, departures[1]) : 0;
     const setup = vanStatus.setup * courtWrap;
     deployTripod(tripod, setup, setup > .95 && vanStatus.rolling);
-    const speechSlot = Math.floor(vanAge / 3.5);
+    const speechSlot = Math.floor(crewAge / 3.5);
     const speechStop = speechSlot % stops.length;
-    const speechTime = vanAge % 3.5;
+    const speechTime = crewAge % 3.5;
     const opacity = smoothstep(speechTime, .15, .40) * (1 - smoothstep(speechTime, 2.62, 2.90));
     const briefingDialogue = asking > 0 || answering > 0;
     const [speakerIndex, words] = pressLines[speechStop][Math.floor(speechSlot / stops.length) % 2];
     let speechPosition = answering > 0 ? subject : null;
 
-    for (const { members, stop, phase, stint, startStop } of teams) {
-      const route = routes[stop], depart = departures[stop];
+    for (const team of teams) {
+      const { members, stop, phase, stint, startStop } = team;
+      const stopping = team.meets && stop === 0, near = visit && guests === team ? visit.near : 0;
+      const route = routes[stop], depart = stopping ? stopover.depart : departures[stop];
       const local = stops[stop], next = stops[(stop + 1) % stops.length];
-      const distance = travelDistance(phase, depart, route.length);
+      const distance = journey(team, stop, phase);
       const walking = phase > depart;
       const singleFile = route.bridge
         ? smoothstep(distance, route.bridgeEntry - 1.75, route.bridgeEntry - .58)
@@ -519,11 +571,12 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
         route.at(individualDistance - .20, behind);
         ahead.sub(behind).normalize();
         const side = (i - 1) * .34 * (1 - singleFile);
-        const swing = walking ? Math.sin(individualDistance * (8.0 + i * .28) + i * 1.3) * formation : 0;
-        const x = sample.x + lerp((position.x - local.positions[0].x) * (1 - gather) + ahead.z * side * gather,
+        const swing = walking ? Math.sin(individualDistance * (8.0 + i * .28) + i * 1.3) * formation * (1 - near) + Math.sin(phase * 9 + i) * near * (1 - near) * 1.4 : 0;
+        let x = sample.x + lerp((position.x - local.positions[0].x) * (1 - gather) + ahead.z * side * gather,
           destination.x - next.positions[0].x, spread);
-        const z = sample.z + lerp((position.y - local.positions[0].y) * (1 - gather) - ahead.x * side * gather,
+        let z = sample.z + lerp((position.y - local.positions[0].y) * (1 - gather) - ahead.x * side * gather,
           destination.y - next.positions[0].y, spread);
+        if (near) { x = lerp(x, posts[i].x, near); z = lerp(z, posts[i].z, near); }
         const working = !walking && !steady ? record : 0;
         const onBriefing = stop === 2 && Boolean(subject);
         const activeSpeaker = (onBriefing && i === 0 && asking > 0)
@@ -543,18 +596,19 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
         const interview = onBriefing;
         const target = stop === 0 ? local.positions[i === 0 ? 1 : 0] : local.target;
         const reportYaw = Math.atan2((interview ? subject.x : target.x) - x, (interview ? subject.z : target.y) - z);
-        const direction = walking ? Math.atan2(ahead.x, ahead.z) : reportYaw + .10 * glance;
+        const direction = near > .5 ? posts[i].yaw : walking ? Math.atan2(ahead.x, ahead.z) : reportYaw + .10 * glance;
         const turn = direction - person.rotation.y;
         person.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (initialized ? 1 - Math.exp(-9 * dt) : 1);
         // 손에 든 물건은 crew-pose.js가 걸음과 손짓에 맞춰 함께 움직인다.
         member.pose({
-          swing, record, gesture: Math.max(gesture, assemble), emphasis, jot: notebook ? Math.max(jot, gesture) : 0,
-          reach: onBriefing && i === 0 ? answering : 0, time: phase,
+          swing, record, gesture: Math.max(gesture, assemble, i === 0 && near ? visit.confer * .8 * Math.max(0, Math.sin(phase * 2.1)) : 0), emphasis, jot: notebook ? Math.max(jot, gesture) : 0,
+          reach: camera && near ? visit.give : onBriefing && i === 0 ? answering : 0, time: phase,
           tilt: camera ? [-.10 * gesture, interview ? -.18 * asking + .19 * answering : .20 * glance] : undefined
         });
         // 촬영 기자는 뷰파인더에서 눈을 떼지 않는다.
         head.rotation.x = (camera ? .03 : .10) * Math.sin(beat * 1.5) * working + (notebook ? .24 * Math.max(jot, gesture) * record : 0) + .24 * assemble;
-        head.rotation.y = camera ? .08 * glance : .33 * glance;
+        head.rotation.y = camera ? .08 * glance + (near ? .5 * visit.give : 0) : .33 * glance;
+        if (near && !camera) head.rotation.x += .10 * visit.confer * Math.sin(phase * 3.1 + i);
         if (camera) {
           tally.visible = !steady && (interview ? briefingDialogue : stop === 1 ? Boolean(courtDuty && vanStatus.rolling && setup > .95) : !walking && record > .85);
         }
@@ -564,25 +618,33 @@ export function createPressRotation(stage, { stops, paths, vanRoad, briefingDoor
       speech.position = speechPosition;
       speech.text = asking > 0 ? '발표는 언제인가요?' : answering > 0 ? '곧 안내하겠습니다.' : words;
       speech.opacity = exchanging ? Math.max(asking, answering) : opacity;
+      const line = visit && !exchanging && talks.find(([from, to]) => talkAt > from && talkAt < to);
+      if (line) {
+        const [from, to, who, said] = line, member = who === 'editor' ? field : guests.members[who === 'camera' ? 1 : 0];
+        if (!member.held && member.person.visible) Object.assign(speech, { position: member.person.position, text: said, opacity: Math.min(1, (talkAt - from) / .25, (to - talkAt) / .25) });
+      }
     }
-    initialized = true;
+    initialized = !steady || field.settled;                 // 움직임을 줄인 화면은 편집석을 받을 때까지만 다시 놓는다
   }
   // 직접 움직일 수 있는 사람과 차. 놓아주면 하던 일로 돌아간다.
-  const people = [...teams.flatMap(team => team.members), updateBriefing.speaker];
+  const people = [...teams.flatMap(team => team.members), updateBriefing.speaker, field];
   for (const member of people) {
     member.touchArea = new THREE.Mesh(touchShape, touchMaterial);
     member.touchArea.position.y = .52;
     member.person.add(member.touchArea);
   }
+  field.touchArea.position.set(0, .62, .02); field.touchArea.scale.set(1.12, .62, .62);          // 차를 누르는 자리보다 바깥으로 나오게 한다
   const vanTouch = new THREE.Mesh(box, touchMaterial);
   vanTouch.position.set(0, .58, -.06);
   vanTouch.scale.set(.95, 1.25, 1.7);
   updateVan.model.add(vanTouch);
-  return Object.assign(updatePressRotation, {
+  return extend(updatePressRotation, {
+    field, get clock() { return vanAge; }, set night(value) { night = value; },
     people, squads: teams.map(team => team.members), van: updateVan, vanTouch,
     light(amount) { cameraLamp.value = amount; },
     indoor(amount) { roomLamp.value = amount; },
     release() {
+      field.rise();
       for (const member of people) { member.person.rotation.x = 0; member.equipment.visible = true; member.held = false; member.person.visible = true; member.dodge = null; }
       updateVan.release();
       initialized = false;   // 움직임을 줄인 화면에서도 제자리로 한 번 돌려놓는다

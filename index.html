@@ -170,6 +170,33 @@
     width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box; margin: 0; padding: 7px 14px; border-radius: 12px;
     background: #102a34eb; color: #f6fafb; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none; }
   body.street-inside #character-controls { display: none; }
+  /* 취재차량 편집석: 촬영본을 누른 차례대로 붙여 보낸다 */
+  body.at-desk .stick { display: none; }
+  body.at-desk .label { visibility: hidden; }
+  body.at-desk #character-controls { grid-template: "actions" / 1fr; }
+  #edit-desk[hidden] { display: none; }
+  #edit-desk { position: fixed; z-index: 17; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 56px); transform: translateX(-50%);
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 14px; box-sizing: border-box; width: min(calc(100vw - 20px), 780px); padding: 12px;
+    border: 1px solid #4d5a63; border-radius: 14px; background: #171b1ff2; color: #e8edf0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #edit-desk p { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+  #edit-desk ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  #edit-desk button { font: inherit; cursor: pointer; touch-action: manipulation; }
+  #edit-desk button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #edit-desk li button { position: relative; display: block; box-sizing: border-box; width: 100%; padding: 0; overflow: hidden; border: 3px solid #3d464e; border-radius: 8px; background: #20262b; color: #e8edf0; }
+  #edit-desk li i { display: block; aspect-ratio: 16 / 9; background: url('./assets/relay-footage.webp') 0 0 / 300% 300%; }
+  #edit-desk li span { display: block; padding: 4px 2px 5px; font-size: 12px; font-weight: 700; line-height: 1.3; text-align: center; white-space: nowrap; }
+  #edit-desk li b { position: absolute; left: 0; top: 0; min-width: 26px; padding: 2px 0; border-radius: 0 0 8px 0; background: #ffd24a; color: #221a02; font-size: 17px; line-height: 1.3; text-align: center; }
+  #edit-desk li b:empty { display: none; }
+  #edit-desk li button[aria-pressed="true"] { border-color: #ffd24a; }
+  #edit-desk li button:disabled { cursor: default; }
+  #edit-desk li button:disabled[aria-pressed="false"] { opacity: .45; }
+  #edit-send { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #d3202c; color: #fff; font-size: 15px !important; font-weight: 800 !important; white-space: nowrap; }
+  #edit-send:hover { background: #e23a45; }
+  #edit-send:disabled { background: #3a424a; color: #b4bec5; cursor: default; }
+  #edit-send kbd { margin-left: .4em; font: inherit; font-size: 12px; opacity: .75; }
+  @media (pointer: coarse) { #edit-send kbd { display: none; } }
+  @media (max-width: 599px) { #edit-desk ol { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-height: 480px) { body.at-desk #street-tip { display: none; } #edit-desk { gap: 6px 12px; padding: 8px; width: min(calc(100vw - 20px), 620px); } #edit-desk li span { padding: 1px; font-size: 11px; } }
   /* 붉은 고리 앞에 서면 뜨는 마법 주문 창 */
   #spell[hidden] { display: none; }
   #spell { position: fixed; z-index: 17; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 150px); transform: translateX(-50%);
@@ -461,7 +488,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"4c0d40b8","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -561,6 +588,11 @@
   </div>
   <div class="stick" id="view-stick" role="img" aria-label="시점 스틱, I J K L 키로도 돌립니다"><span>시점</span><i class="stick-knob"></i></div>
 </section>
+<section id="edit-desk" hidden aria-label="현장 편집">
+  <p id="edit-guide" role="status"></p>
+  <button type="button" id="edit-send">전광판으로 보내기<kbd>Enter</kbd></button>
+  <ol id="edit-shots"></ol>
+</section>
 <main id="panel"></main>
 <article id="print-roster" aria-labelledby="print-roster-title"></article>
 
@@ -596,11 +628,12 @@ import { createJoystick, mapDirection } from './src/joystick.js?v=relay';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
 import { createFilmMode } from './src/film-mode.js?v=first';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
-import { createDroneRelay } from './src/drone-relay.js?v=year';
+import { createDroneRelay } from './src/drone-relay.js?v=field';
 import { createPressDrones } from './src/press-drones.js?v=door';
-import { createPressRotation } from './src/press-crew.js?v=door';
+import { createPressRotation } from './src/press-crew.js?v=field';
+import { least, most, shots } from './src/field-edit-plan.js';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=door';
+import { createStreetPlay } from './src/street-play.js?v=field';
 import { createVanWorld } from './src/van-world.js?v=survey';
 import { createSkyIsland } from './src/sky-island.js?v=light';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
@@ -619,7 +652,7 @@ import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js?v=survey';
-import { createLiveBillboard } from './src/live-billboard.js?v=relay';
+import { createLiveBillboard } from './src/live-billboard.js?v=field';
 import { createPace } from './src/frame-pace.js?v=light';
 import { TINY_LAYER, createTinyCuller, drawnByCpu, recall, remember } from './src/light-view.js';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
@@ -2312,6 +2345,7 @@ speechBubble.setAttribute('aria-hidden', 'true');
 speechBubble.hidden = true;
 sceneEl.append(speechBubble);
 const speechLabel = { el: speechBubble, width: 126, height: 27 };
+const islandInverse = new THREE.Matrix4();
 const updatePressCrew = createPressRotation(islandStage, {
   speech: pressSpeech,
   stops: pressStops,
@@ -3986,6 +4020,14 @@ addEventListener('keydown', event => {
     stopCharacter(clock.getElapsedTime());
     return;
   }
+  if (characterView.kind === 'street' && streetPlay.atDesk) {     // 숫자로 고르고 Enter로 보낸다
+    const shot = /^(?:Digit|Numpad)([1-6])$/.exec(event.code);
+    if (shot || event.key === 'Enter' && !event.target.closest?.('button')) {
+      event.preventDefault();
+      if (!event.repeat && !watching) if (shot) pickShot(shot[1] - 1); else sendEdit();
+      return;
+    }
+  }
   if (event.code === 'Space' && vanAtWheel() && !event.target.closest?.('button')) {
     event.preventDefault();
     characterKeyboard.set(event.code, 'rise');
@@ -4952,7 +4994,9 @@ addSky(streetGround, vanWorld, skyIsland.body);
 const relaySite = (name, building, x, z) => { const { x: px, y: pz } = forecourtPoint(building, x, z); return { name, x: px, z: pz, yaw: buildingFacing(building) }; };
 const droneRelay = createDroneRelay({ parent: islandStage, station: { x: -12.6, y: 4.25, z: 16.2 }, island: [skyAt.x, skyAt.y + 36, skyAt.z],
   sites: [relaySite('국회 앞', assemblyBuilding, .3, 3.2), { name: '보신각', x: -5, z: 18.2, yaw: .1 }, relaySite('대법원 앞', supremeCourtBuilding, .4, 2.6)] });
-skyIsland.relay = liveBillboard.relay = droneRelay;
+skyIsland.relay = liveBillboard.relay = updatePressCrew.field.relay = droneRelay;
+liveBillboard.field = updatePressCrew.field;
+const dishAt = new THREE.Vector3();
 const pressDrones = createPressDrones(islandStage, updatePressCrew, droneRelay);
 // 드론이 뜰 수 있는 빈자리인가: 건물과 나무의 높이를 본다
 const droneRoom = (x, y, z) => streetGround.topAt(x, z) < y - .1;
@@ -5029,7 +5073,8 @@ function endStreetPlay() {
   filmMode.close();
   updatePressCrew.light(0);
   streetPlay.end();
-  document.body.classList.remove('street-playing', 'street-inside', 'van-driving');
+  document.body.classList.remove('street-playing', 'street-inside', 'van-driving', 'at-desk');
+  editDesk.hidden = true; watching = false; deskSeen = '';
   boatGauge.hidden = true; boatGauge.classList.remove('boosting');
   vanBoostButton.hidden = true;
   Object.assign(controls, { minDistance: 5, minPolarAngle: Math.PI * .08, maxPolarAngle: Math.PI * .46 });
@@ -5059,7 +5104,77 @@ function airCamera(dt) {
   airLook.set(lookX, skyAt.y + (narrow ? .56 : .62), lookZ).add(islandVoyage.position);
   camera.position.lerp(airSpot, ease); controls.target.copy(airAim.lerp(airLook, ease));
 }
+// 편집석에 앉으면 열린 옆문 밖에서 손과 편집 화면을 함께 본다.
+// 보낸 영상이 방송되는 동안은 전광판 앞으로 화면을 자르고, 끝나면 편집석으로 돌아온다.
+const deskSpot = new THREE.Vector3(), deskLook = new THREE.Vector3(), deskAim = new THREE.Vector3();
+let deskCut = false, watching = false, watched = false;
+function deskCamera(dt) {
+  const { model } = updatePressCrew.van, narrow = camera.aspect < .75, ease = reducedMotion.matches || deskCut ? 1 : 1 - Math.exp(-4 * dt);
+  deskCut = false;
+  model.updateMatrix();
+  deskSpot.set(narrow ? -1.45 : -1.02, narrow ? .90 : .84, narrow ? -.62 : -.60).applyMatrix4(model.matrix).add(islandVoyage.position);
+  deskLook.set(.05, narrow ? .36 : .50, -.36).applyMatrix4(model.matrix).add(islandVoyage.position);
+  camera.position.lerp(deskSpot, ease); controls.target.copy(deskAim.lerp(deskLook, ease));
+  clearDeskView(deskSpot.sub(islandVoyage.position));
+}
+// 차 옆에 와 있던 기자가 화면을 가리면 잠시 감춘다. 일어나면 다시 보인다.
+function clearDeskView(spot) {
+  for (const { person, held } of updatePressCrew.squads.flat()) if (!held) person.visible = !spot || Math.hypot(person.position.x - spot.x, person.position.z - spot.z) > .75;
+}
+function watchCamera() {
+  liveBillboard.seat(camera.fov, sceneW, sceneH, deskSpot, deskLook);
+  camera.position.copy(deskSpot); controls.target.copy(deskAim.copy(deskLook));
+  clearDeskView(null);
+}
+const editDesk = document.querySelector('#edit-desk'), editGuide = document.querySelector('#edit-guide'), editSend = document.querySelector('#edit-send');
+const shotButtons = shots.map(({ name, site, view }, i) => {
+  const item = document.createElement('li'), button = document.createElement('button'), picture = document.createElement('i'), label = document.createElement('span'), order = document.createElement('b');
+  button.type = 'button'; label.textContent = name; picture.style.backgroundPosition = `${view * 50}% ${site * 50}%`;
+  button.append(picture, label, order); item.append(button);
+  button.addEventListener('click', () => pickShot(i));
+  document.querySelector('#edit-shots').append(item);
+  return { button, order, name };
+});
+function pickShot(i) {
+  const { field } = updatePressCrew, before = field.picks;
+  field.pick(i);
+  if (field.picks !== before) mapSound.play('tap', null, hearing);
+}
+function sendEdit() {
+  if (!updatePressCrew.field.send()) return;
+  watched = false; mapSound.play('beam', null, hearing);
+  renderer.domElement.focus({ preventScroll: true });
+}
+editSend.addEventListener('click', sendEdit);
+let deskSeen = '';
+function showDesk() {
+  const { field } = updatePressCrew, { picks, sending, edit } = field, seated = streetPlay.active && streetPlay.atDesk, onAir = seated && sending && edit.air !== null;
+  if (watching !== (onAir && !watched)) { watching = !watching; deskCut = true; }
+  const key = `${seated}${watching}${sending}${picks}${edit.step}`;
+  if (key === deskSeen) return;
+  deskSeen = key;
+  document.body.classList.toggle('at-desk', seated);
+  editDesk.hidden = !seated || watching;
+  if (!seated) return;
+  shotButtons.forEach(({ button, order, name }, i) => {
+    const at = picks.indexOf(i);
+    button.setAttribute('aria-pressed', String(at >= 0)); button.setAttribute('aria-label', at < 0 ? name : `${name}, ${at + 1}번째 컷`);
+    button.disabled = sending || at < 0 && picks.length >= most;
+    order.textContent = at < 0 ? '' : at + 1;
+  });
+  editSend.disabled = sending || picks.length < least;
+  editGuide.textContent = sending ? (onAir ? '광장 전광판에 방송하고 있어요' : edit.step === 3 ? '자막을 넣고 있어요' : '전광판으로 보내고 있어요')
+    : !picks.length ? '방송할 순서대로 컷을 눌러 주세요' : picks.length < least ? `한 컷 더 골라 주세요. ${least}컷부터 보낼 수 있어요` : picks.length < most ? `${picks.length}컷을 붙였어요. ${most}컷까지 고를 수 있고, 다시 누르면 빠져요` : `${most}컷을 모두 붙였어요. 다시 누르면 빠져요`;
+}
+function deskMessage() {
+  const { edit } = updatePressCrew.field, leave = coarsePointer ? '내리기 단추를 누르면 일어납니다' : 'F를 누르면 일어납니다';
+  if (watching) return `내가 붙인 순서로 방송 중 · ${updatePressCrew.field.cutIndex + 1}/${edit.line.length}컷`;
+  return `현장 편집석 · ${leave}`;
+}
 function useVan() {
+  if (watching) { watched = true; return; }
+  if (streetPlay.atDesk) { streetPlay.leaveDesk(); showDesk(); clearDeskView(null); characterJumpButton.hidden = false; streetTilt = streetHeight = NaN; streetReach = 1.2; return; }
+  if (streetPlay.canEdit()) { clearCharacterInput(); deskAim.copy(controls.target); streetPlay.edit(); characterJumpButton.hidden = true; return; }
   if (streetPlay.canCast) { castSpell(); return; }
   if (streetPlay.floors) { streetPlay.ride(); return; }
   if (atAnchorDesk()) { goOnAir(!skyIsland.studio.air); return; }
@@ -5232,6 +5347,8 @@ function skyMessage(time) {
 function streetMessage(time) {
   if (streetPlay.busy) return '';
   if (streetNote && time < streetNote.until) return streetNote.text;
+  if (streetPlay.atDesk) return deskMessage();
+  if (streetPlay.canEdit()) return coarsePointer ? '현장 편집석 · 편집 단추를 누르면 앉아서 편집합니다' : '현장 편집석 · F를 누르면 앉아서 편집합니다';
   if (skyIsland.near(streetPlay.body)) return skyMessage(time);
   const door = streetPlay.nearDoor(streetPlay.driving ? 3 : 2.4);
   if (door && !(streetPlay.flying && (streetPlay.vehicle.altitude > 3 || streetPlay.vehicle.refused))) return `${door.building.name} · ${streetPlay.driving ? `${streetPlay.flying ? '헬기' : '차'}에서 내려 현관으로 들어가세요` : '현관으로 들어가면 조직도가 열립니다'}`;
@@ -5379,10 +5496,11 @@ function updateStreet(time, panelOpen) {
   const lookY = (door ? streetGround.heightAt(door.step.x, door.step.z) : body.y) + (aboard ? 1.05 : driving ? .84 : .82 + body.lift * .6);
   streetHeight = Number.isFinite(streetHeight) ? THREE.MathUtils.damp(streetHeight, lookY, 14, dt) : lookY;
   controls.target.set(lookX, streetHeight, lookZ).add(islandVoyage.position);
-  if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.studio.air) airCamera(dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
-  const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : atAnchorDesk() || streetPlay.canFly() || streetPlay.canBoard();
+  showDesk();
+  if (watching) watchCamera(); else if (streetPlay.atDesk) deskCamera(dt); else if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.studio.air) airCamera(dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
+  const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : streetPlay.atDesk || atAnchorDesk() || streetPlay.canEdit() || streetPlay.canFly() || streetPlay.canBoard();
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
-  const label = driving ? '내리기' : skyIsland.studio.air ? '방송 끝' : atAnchorDesk() ? '방송' : '타기';
+  const label = watching ? '편집석으로' : driving || streetPlay.atDesk ? '내리기' : streetPlay.canEdit() ? '편집' : skyIsland.studio.air ? '방송 끝' : atAnchorDesk() ? '방송' : '타기';
   if (characterActionLabel.textContent !== label) characterActionLabel.textContent = label;
   const filmable = streetPlay.member.camera && !driving && !busy;
   if (filmOpenButton.hidden === filmable) filmOpenButton.hidden = !filmable;
@@ -5629,7 +5747,9 @@ if (pace.light) applyPace();
   }
   if (onBoat) steerBoat(t);
   updateCruise(t, lampMaterial.emissiveIntensity / 1.9, reducedMotion.matches, islandStage.position.y);
+  updatePressCrew.night = lampMaterial.emissiveIntensity / 1.9;
   updatePressCrew(t, !panelOpen && !document.hidden, reducedMotion.matches);
+  { const { beam } = updatePressCrew.field; droneRelay.send(beam ? updatePressCrew.van.model.localToWorld(dishAt.set(0, 1.5, -.18)).applyMatrix4(islandInverse.copy(islandStage.matrixWorld).invert()) : dishAt, beam); }
   if (onStreet) updateStreet(t, panelOpen);
   if (onBoat) { fightAtSea(t); followBoat(t); }
   droneRelay.update(t, reducedMotion.matches, newYear.active);

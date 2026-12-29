@@ -84,7 +84,8 @@ export function crewPose(role, { swing = 0, run = 0, air = 0, record = 0, gestur
     gear.up = unit(add(up, front, -dot(up, front)));
     const right = gearRight(gear);
     arms[0] = makeArm(-1, { at: gearPoint(gear, [-.057, 0, .139]), fingers: add(gear.front, right, .10), palm: right, pole: [-.12, -1, 0] }, grips.cup);
-    arms[1] = makeArm(1, talk(1), grips.open);
+    // reach: 어깨의 카메라는 그대로 두고 왼손으로 메모리카드를 건넨다
+    arms[1] = reach ? makeArm(1, blend(talk(1), { at: [.215, .600, .235], fingers: [.55, .10, .85], palm: [-.35, .90, .10], pole: [.5, -1, -.3] }, reach), grips.hold) : makeArm(1, talk(1), grips.open);
   } else if (role === 'microphone') {
     const carry = { at: [-.135, .468 + .012 * Math.abs(swing), .125 - swing * .020 + .03 * run], fingers: [.15, -.10, 1], palm: [1, 0, -.15], pole: [-.35, -.5, -1] };
     const say = { at: [-.034, .662 + .006 * Math.sin(time * 3), .152], fingers: [.62, .25, .75], palm: [.72, -.10, -.60], pole: [-.75, -1, .1] };
@@ -128,6 +129,16 @@ export function ridePose({ seated = 1, steer = 0, driver = true, time = 0 } = {}
   });
   const legs = [0, 1].map(i => ({ hip: -lerp(0, 1.44, seated), knee: lerp(.05, driver && i ? 1.02 : 1.14, seated) }));
   return { arms, legs, gear: null };
+}
+/** 취재차량 안의 편집석에 앉은 자세. take는 왼손으로 카드를 받기, point는 오른손으로 벽 화면을 가리키기, press는 송출 단추를 누르기 */
+export function editPose({ take = 0, point = 0, press = 0, time = 0 } = {}) {
+  const tap = side => .006 * Math.max(0, Math.sin(time * 9.5 + side * 1.9)) * (.4 + .6 * Math.max(0, Math.sin(time * .8 + side)));
+  const type = side => ({ at: [side * (.046 + .010 * Math.sin(time * 1.7 + side)), .490 + tap(side), .172], fingers: [-side * .25, -.25, 1], palm: [0, -1, -.2], pole: [side * .8, -.7, -.5] });
+  const receive = { at: [.325, .600, -.040], fingers: [1, .05, .05], palm: [-.05, 1, 0], pole: [.2, -1, -.3] };
+  const show = { at: [-.265, .690, .165], fingers: [-.80, .22, .65], palm: [.25, -.95, 0], pole: [-.5, -1, -.2] };
+  const send = { at: [-.075, .478, .215], fingers: [-.1, -.7, 1], palm: [0, -1, -.6], pole: [-.8, -.7, -.5] };
+  return { arms: [makeArm(-1, blend(blend(type(-1), show, point), send, press), grips.open), makeArm(1, blend(type(1), receive, take), take > .5 ? grips.hold : grips.open)],
+    legs: [0, 1].map(i => ({ hip: -1.36, knee: 1.30 + i * .12 })), gear: null };
 }
 const clampTurn = steer => Math.max(-.75, Math.min(.75, steer));
 

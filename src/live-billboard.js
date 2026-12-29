@@ -111,9 +111,17 @@ export function createLiveBillboard({ parent, loadScenery, lampMaterial, x, z, y
     },
     // 드론 중계망(drone-relay.js)의 화면이 들어오면 라이브 안내 대신 보여준다
     relay: null,
+    // 현장에서 편집한 영상(field-editor.js)이 들어오면 그것을 먼저 낸다
+    field: null,
     update(night, still) {
-      poster.update(still, visit ? null : this.relay);
+      poster.update(still, visit ? null : this.relay, visit ? null : this.field);
       screen.material.color.setScalar(1 - .14 * night);
+    },
+    // 전광판을 마주 보는 자리와 볼 곳. 직접 편집한 영상이 나갈 때 화면을 여기로 넘긴다.
+    seat(fov, width, height, spot, look) {
+      screen.getWorldPosition(look); screen.getWorldDirection(facing);
+      const distance = viewDistance({ fov, width, height, screenWidth: screenSize.width * size, screenHeight: screenSize.height * size }) * 1.35;
+      spot.copy(look).addScaledVector(facing, distance); spot.y += distance * .04;
     },
     // 전광판 앞까지 다가간다. 전광판이 섬과 함께 움직여도 따라간다.
     approach(camera, controls, dt, width, height, still) {
@@ -189,10 +197,29 @@ function createPoster() {
     pen.fillStyle = '#f4f8fc'; pen.fillRect(0, 506, 1024, 70); pen.fillStyle = '#0b2f63'; pen.textAlign = 'center'; pen.font = font(34); pen.fillText('드론 중계 연출 · 누르면 실시간 방송이 나옵니다', 512, 542);
     texture.needsUpdate = true;
   }
+  // 현장 편집: 취재차량에서 방금 붙인 영상. 실제 보도로 오해하지 않게 연출이라고 적는다.
+  function drawField(field, lit, clock) {
+    pen.fillStyle = '#12305a'; pen.fillRect(0, 0, 1024, 576); field.paint(pen, 0, 0, 1024, 506);
+    pen.textBaseline = 'middle'; pen.textAlign = 'left';
+    pen.fillStyle = '#d3202c'; pen.beginPath(); pen.roundRect(32, 28, 330, 74, 12); pen.fill();
+    pen.fillStyle = lit ? '#fff' : '#ffffff55'; pen.beginPath(); pen.arc(66, 65, 12, 0, 7); pen.fill();
+    pen.fillStyle = '#fff'; pen.font = font(42); pen.fillText('현장 편집본', 92, 67);
+    pen.fillStyle = '#04122acc'; pen.beginPath(); pen.roundRect(836, 28, 156, 64, 12); pen.fill();
+    pen.fillStyle = '#fff'; pen.textAlign = 'center'; pen.font = font(44); pen.fillText(clock, 914, 62); pen.textAlign = 'left';
+    pen.fillStyle = '#071a38e6'; pen.fillRect(32, 378, 800, 106); pen.fillStyle = '#d3202c'; pen.fillRect(32, 378, 14, 106);
+    pen.fillStyle = '#fff'; pen.font = font(52); pen.fillText(field.title, 70, 415); pen.fillStyle = '#ffd76a'; pen.font = font(32); pen.fillText('영상편집기자가 취재차량에서 보냈습니다', 70, 460);
+    pen.fillStyle = '#f4f8fc'; pen.fillRect(0, 506, 1024, 70); pen.fillStyle = '#0b2f63'; pen.textAlign = 'center'; pen.font = font(34); pen.fillText('현장 편집 연출 · 누르면 실시간 방송이 나옵니다', 512, 542);
+    texture.needsUpdate = true;
+  }
   return {
     texture,
     show(text = idle, live = true) { message = text; onAir = live; },
-    update(still, relay) {
+    update(still, relay, field) {
+      if (field && field.air !== null && message === idle) {
+        const now = Date.now(), lit = still || now % 2000 < 1000, clock = clockFormat.format(now), key = `field${lit}${clock}${field.cutIndex}${Boolean(field.relay?.ready)}`;
+        if (key !== drawn) { drawn = key; drawField(field, lit, clock); }
+        return;
+      }
       if (relay && message === idle && !['rest', 'back'].includes(relay.state.phase)) {
         const now = Date.now(), lit = still || now % 2000 < 1000, clock = clockFormat.format(now), { state } = relay, key = `relay${lit}${clock}${state.turn}${state.phase}${state.lead}`;
         if (key !== drawn) { drawn = key; drawRelay(relay, lit, clock); }

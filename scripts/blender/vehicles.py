@@ -1,6 +1,8 @@
 """위성 중계차(press-van.glb).
 
 실행: Blender --background --python scripts/blender/vehicles.py
+다음: npx @gltf-transform/cli@4.2.1 meshopt --level high --quantize-position 16 assets/models/press-van.glb assets/models/press-van.glb
+오른쪽 옆문(awning)은 위로 열린다. 그 안의 편집석은 field_editor.py가 만든다.
 SBS 상표·브레이크등은 src/press-crew.js가 붙인다.
 """
 import math
@@ -17,10 +19,26 @@ WHITE, BLUE, DARK, GLASS, STEEL = '#eef1ec', '#0b5cad', '#1f2a31', '#2f5564', '#
 R = .348                                                                                    # 지붕 높이(.98)와 예전 지붕(.632)의 차이
 HINGE = (.335, 0, .47)                                                                      # 왼쪽 앞문의 경첩. src/press-crew.js와 같다
 WHEEL = (.15, .565, .375)                                                                   # 핸들의 가운데
-begin({'van': (0, 0, 0), 'door': HINGE, 'steer': WHEEL, 'wheel': (0, 0, 0), 'antenna': (0, .62 + R, -.18), 'mast': (0, .73 + R, -.18), 'dish': (0, .785 + R, -.18)},
-      {'paint': (.35, .1, 0), 'glass': (.12, .3, 0), 'steel': (.5, .4, 0), 'rubber': (.9, 0, 0)})
+AWNING = (-.35, .93, -.37)                                                                  # 오른쪽 옆문의 경첩. src/field-editor.js와 같다
+begin({'van': (0, 0, 0), 'door': HINGE, 'awning': AWNING, 'steer': WHEEL, 'wheel': (0, 0, 0), 'antenna': (0, .62 + R, -.18), 'mast': (0, .73 + R, -.18), 'dish': (0, .785 + R, -.18)},
+      {'paint': (.35, .1, 0), 'glass': (.12, .3, 0), 'steel': (.5, .4, 0), 'rubber': (.9, 0, 0), 'lamp': (.5, 0, .9)})
 V = 'van'
-slab(V, 'paint', WHITE, [(-.785, .13), *arch(-.52, .15, .02, math.pi - .02), (.04, .13), (.04, .98), (-.75, .98), (-.785, .945)], -.35, .35, 'x', bevel=.02, grid=.07)
+# 짐칸은 속이 빈 상자다. 오른쪽(x-)은 옆문 자리만큼 뚫려 있다
+side = [(-.785, .13), *arch(-.52, .15, .02, math.pi - .02), (.04, .13), (.04, .98), (-.75, .98), (-.785, .945)]
+slab(V, 'paint', WHITE, side, .334, .35, 'x', bevel=.005, grid=.09)
+slab(V, 'paint', WHITE, [*side[:-3], (.04, .42), (-.785, .42)], -.35, -.334, 'x', bevel=.005, grid=.09)
+slab(V, 'paint', WHITE, [(-.785, .42), (-.722, .42), (-.722, .98), (-.75, .98), (-.785, .945)], -.35, -.334, 'x', bevel=0)
+slab(V, 'paint', WHITE, [(-.022, .42), (.04, .42), (.04, .98), (-.022, .98)], -.35, -.334, 'x', bevel=0)
+slab(V, 'paint', WHITE, [(-.722, .932), (-.022, .932), (-.022, .98), (-.722, .98)], -.35, -.334, 'x', bevel=0)
+slab(V, 'paint', WHITE, [(-.785, .945), (-.75, .98), (.04, .98), (.04, .964), (-.743, .964), (-.770, .938)], -.345, .345, 'x', bevel=0, grid=.09)
+block(V, 'paint', WHITE, (.69, .82, .015), (0, .54, -.7775), bevel=0, grid=.09)
+block(V, 'paint', WHITE, (.69, .84, .012), (0, .555, .034), bevel=0, grid=.09)
+slab(V, 'rubber', DARK, [(-.69, .13), *arch(-.52, .15, .02, math.pi - .02), (-.35, .13), (-.35, .292), (-.69, .292)], .20, .335, 'x', bevel=0, mirror=True)
+A = 'awning'                                                                                # 위로 열리는 옆문. 바깥은 상표 자리, 안쪽에는 등이 있다
+block(A, 'paint', WHITE, (.014, .506, .694), (-.343, .677, -.372), bevel=.003, grid=.12)
+block(A, 'steel', '#c7cfd0', (.003, .46, .65), (-.3350, .677, -.372), bevel=0)
+block(A, 'lamp', '#fff3d6', (.004, .014, .50), (-.3325, .560, -.372), bevel=0)
+block(A, 'steel', STEEL, (.012, .012, .10), (-.354, .452, -.372), bevel=.003)
 block(V, 'rubber', '#10161a', (.44, .055, 1.36), (0, .16, -.06), bevel=0)                                                  # 바닥
 slab(V, 'paint', WHITE, [(.03, .13), *arch(.38, .15, .02, math.pi - .02), (.64, .13), (.64, .30), (.03, .30)], .225, .35, 'x', bevel=.008, mirror=True)
 slab(V, 'paint', WHITE, [(.50, .16), (.64, .16), (.655, .24), (.648, .40), (.61, .465), (.535, .525), (.50, .525)], -.35, .35, 'x', bevel=.02)

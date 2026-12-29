@@ -1,22 +1,24 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadFigure } from './figures.js?v=year';
-import { joints } from './crew-pose.js?v=door';
+import { joints } from './crew-pose.js?v=field';
 
 // 기자단 한 사람을 뼈대 하나에 묶어 한 번에 그린다. 피부·머리카락·눈의 윤기는 점마다 담는다.
 const crewFigure = loadFigure('reporters.glb');
 const roughness = { skin: .58, hair: .5, eye: .1, gloss: .32 };
-const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86 });
 /** 촬영 카메라 위의 조명. 밤에 렌즈 앞에 선 사람만 밝힌다. 지도 전체의 조명 수가 늘지 않아 다른 재질은 그대로다. */
 export const cameraLamp = { value: 0 };
 /** 건물 안의 실내등. 하늘섬 안을 걷는 동안에만 켠다. */
 export const roomLamp = { value: 0 };
+// lamp를 따로 주면 그 사람만 실내등을 받는다
+function makeCloth(lamp) {
+const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86 });
 cloth.onBeforeCompile = shader => {
   shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float sheen;\nvarying float vSheen;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSheen = sheen;');
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSheen;')
     .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSheen;');
-  shader.uniforms.cameraLamp = cameraLamp; shader.uniforms.roomLamp = roomLamp;
+  shader.uniforms.cameraLamp = cameraLamp; shader.uniforms.roomLamp = lamp;
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <common>', '#include <common>\nuniform float cameraLamp, roomLamp;')
     .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
@@ -24,6 +26,9 @@ cloth.onBeforeCompile = shader => {
       reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1., .93, .82) * cameraLamp
         * saturate(dot(normal, normalize(vViewPosition))) / (1. + .22 * dot(vViewPosition, vViewPosition));`);
 };
+return cloth;
+}
+const cloth = makeCloth(roomLamp);
 // 작은 화면에서는 기자단 그림자를 그리지 않아 부담을 줄인다.
 const shadows = Math.min(innerWidth, innerHeight) >= 600;
 const warn = error => console.warn('기자단 모델을 불러오지 못해 간단한 모양을 보여줍니다.', error);
@@ -94,7 +99,7 @@ const down = new THREE.Vector3(0, -1, 0), way = new THREE.Vector3();
 const axes = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], turn = new THREE.Matrix4();
 
 /** wear: 모델 조각 이름들. 마지막 'shoe'나 'sneaker'는 신발이다. 나머지는 재질마다의 색이다. */
-export function createFigure({ role, wear, name = '', jacket, lapel = jacket, sleeve = jacket, shirt = 0xf1eee5, pants, skin, hair }) {
+export function createFigure({ role, wear, name = '', jacket, lapel = jacket, sleeve = jacket, shirt = 0xf1eee5, pants, skin, hair, lamp }) {
   const person = new THREE.Group();
   person.name = name;
   const bones = rests.map(at => {
@@ -114,7 +119,7 @@ export function createFigure({ role, wear, name = '', jacket, lapel = jacket, sl
   const cut = wear.includes('body-puffer') ? 'puffer' : 'suit', shoe = wear.at(-1);
   const names = ['neck', ...wear.slice(0, -1), ...['R', 'L'].flatMap(side => [`arm${side}-${cut}`, `leg${side}`, `foot${side}-${shoe}`]), ...holding[role]];
   crewFigure.then(parts => {
-    const mesh = new THREE.SkinnedMesh(gather(parts, names, tones, true), cloth);
+    const mesh = new THREE.SkinnedMesh(gather(parts, names, tones, true), lamp ? makeCloth(lamp) : cloth);
     mesh.bind(new THREE.Skeleton(bones, rests.map(([x, y, z]) => new THREE.Matrix4().makeTranslation(-x, -y, -z))), new THREE.Matrix4());
     mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .5, 0), .75);
     mesh.castShadow = shadows;
@@ -153,5 +158,5 @@ export function createFigure({ role, wear, name = '', jacket, lapel = jacket, sl
       equipment.quaternion.setFromRotationMatrix(turn.makeBasis(...axes));
     }
   }
-  return { person, head: bones[head], equipment, apply, camera: role === 'camera', microphone: role === 'microphone', notebook: role === 'notebook' };
+  return { person, head: bones[head], bones, hands: [bones[armBone + 2], bones[armBone + 5]], equipment, apply, camera: role === 'camera', microphone: role === 'microphone', notebook: role === 'notebook' };
 }
