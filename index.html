@@ -504,7 +504,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"6588ae18","bridge-gwangan.glb":"4d68c61a","bridge-harbour.glb":"bdbaae8d","bridge-tower.glb":"bf1fd16c","bridges.glb":"32c23427","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"8a70efc5","ground-warm.glb":"2ea1e6ba","ground.glb":"68fd9372","gwacheon-far.glb":"3a4d9588","gwacheon-island.glb":"f231c729","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"fa6edf93","sejong-far.glb":"48222a48","sejong-island.glb":"e11278f0","seoul-far.glb":"06b8baac","seoul-island.glb":"6963654a","shore.glb":"94eeba88","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","statues.glb":"b8946c07","street.glb":"084915cd","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"6588ae18","bridge-gwangan.glb":"4d68c61a","bridge-harbour.glb":"bdbaae8d","bridge-tower.glb":"bf1fd16c","bridges.glb":"32c23427","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","giant-gear.glb":"8cecabc9","ground-extras.glb":"8a70efc5","ground-warm.glb":"2ea1e6ba","ground.glb":"68fd9372","gwacheon-far.glb":"3a4d9588","gwacheon-island.glb":"f231c729","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","rides.glb":"8961cab4","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"fa6edf93","sejong-far.glb":"48222a48","sejong-island.glb":"e11278f0","seoul-far.glb":"06b8baac","seoul-island.glb":"6963654a","shore.glb":"94eeba88","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","statues.glb":"b8946c07","street.glb":"084915cd","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -619,7 +619,7 @@
 
 <script type="module">
 import * as THREE from 'three';
-import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=living-flame';
+import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=giants';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { hangangBridges, createHangangBridge, dressHangangBridges, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=wide';
 import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=titles';
@@ -643,7 +643,7 @@ import { dry, lawnTint, wither } from './src/seasons.js?v=1';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { isSantaSeason } from './src/santa-season.js?v=2027';
 import { createSkyNow } from './src/sky-now.js?v=santa';
-import { createMapSound } from './src/map-sound.js?v=year';
+import { createMapSound } from './src/map-sound.js?v=rides';
 import { createNewYear } from './src/new-year.js?v=year';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
 import { createJoystick, mapDirection } from './src/joystick.js?v=relay';
@@ -652,14 +652,14 @@ import { createFilmMode } from './src/film-mode.js?v=hand';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
 import { createDroneRelay } from './src/drone-relay.js?v=shots';
 import { createPressDrones } from './src/press-drones.js?v=door';
-import { createPressRotation } from './src/press-crew.js?v=leap';
+import { createPressRotation } from './src/press-crew.js?v=rides';
 import { kinds, least, most, shots } from './src/field-edit-plan.js?v=shots';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=leap';
+import { createStreetPlay } from './src/street-play.js?v=rides';
 import { createLeapGear } from './src/leap-gear.js';
 import { cameraNear, lensHigh, lowest, pushRobot, tallest } from './src/control-plan.js?v=hand';
 import { createVanWorld } from './src/van-world.js?v=ramp';
-import { createSkyIsland } from './src/sky-island.js?v=hand';
+import { createSkyIsland } from './src/sky-island.js?v=rides';
 import { createGovIsland, shadeIsles } from './src/gov-island.js?v=statue';
 import { addBridges, atPoint, bridgeAt, coastRoads, offCoastRoad, pierBridges, roadHalf, seaRoads } from './src/bridge-plan.js?v=wide';
 import { createSeaBridges } from './src/sea-bridges.js?v=wide';
@@ -669,7 +669,11 @@ import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
 import { createSkyHeli } from './src/sky-heli.js?v=relay';
 import { heliSpeed } from './src/heli-motion.js?v=relay';
-import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
+import { createRides } from './src/rides.js';
+import { createGiant, giants, jump, moveGiant, onGround, takeOff, trace } from './src/giant-motion.js';
+import { createBeams, createKaijuWings, createRobotGear } from './src/giant-gear.js';
+import { kinds as rideKinds } from './src/ride-plan.js';
+import { createVanWreck, looseOf } from './src/van-wreck.js?v=giants';
 import { createVanJet } from './src/van-jet.js?v=door';
 import { createVanSub } from './src/van-sub.js?v=door';
 import { createUndersea } from './src/undersea.js?v=sejong';
@@ -2694,13 +2698,13 @@ const streetSpots = {
   planter: [[-1.41, .06, 6.25, Math.PI / 2], [-1.41, .06, 7.80, Math.PI / 2], [1.31, .06, 5.3, Math.PI / 2], [1.31, .06, 6.5, Math.PI / 2], [1.31, .06, 7.7, Math.PI / 2], [-1.41, .06, 4.6, Math.PI / 2]],
   flowerbed: [[2.9, 0, 6.3, 0], [-3.15, 0, 6.3, 0], [3.6, 0, -4.6, 0], [-3.3, 0, -4.75, 0], [-2.3, 0, 14.2, 0], [-2.3, 0, 18.2, 0], [5.0, 0, 18.2, 0]],
   shelter: [[2.35, 0, 8.33, 0]],
-  signal: [[-1.41, .06, 8.45, Math.PI], [8.28, 0, 10.62, -Math.PI / 2]],
-  car: [[.81, .037, 5.46, Math.PI, 0xb9c3c9], [.81, .037, 6.50, Math.PI, 0x2f5d8c], [.81, .037, 7.53, Math.PI, 0x9c3b33]]
+  signal: [[-1.41, .06, 8.45, Math.PI], [8.28, 0, 10.62, -Math.PI / 2]]
 };
 const layStreet = pieces => {
   const spot = new THREE.Object3D(), tint = new THREE.Color();
   for (const [name, { geometry, material }] of Object.entries(pieces)) {
     const [kind, look] = name.split('-');
+    if (kind === 'car') continue;                               // 주차 자리의 차는 타고 다닐 수 있는 것(src/rides.js)이 대신한다
     if (dry && look === 'leaf') continue;                       // 겨울에는 꽃을 걷고 winter.glb의 흙과 짚을 놓는다
     const spots = streetSpots[kind];
     if (!['boulevard', 'flowerbed'].includes(kind)) geometry.userData.loose = kind;
@@ -3262,7 +3266,7 @@ addEventListener('pointerup', e => {
   const model = character ? ray.intersectObjects(character.meshes)[0] : null;
   const crewHit = ray.intersectObjects([...updatePressCrew.people.filter(({ person }) => person.visible).map(({ touchArea }) => touchArea),
     updatePressCrew.vanTouch])[0];
-  const boatHit = ray.intersectObject(updateCruise.touch)[0];
+  const rideHit = rides.pick(ray), boatHit = ray.intersectObject(updateCruise.touch)[0];
   const droneHit = ray.intersectObject(drone.hitArea)[0];
   const screenHit = ray.intersectObject(liveBillboard.touch)[0];
   const bellHit = ray.intersectObject(newYear.touch)[0];
@@ -3274,6 +3278,10 @@ addEventListener('pointerup', e => {
   }
   if (crewHit && crewHit.distance < Math.min(visibleDistance, model?.distance ?? Infinity)) {
     startStreetPlay(updatePressCrew.people.find(({ touchArea }) => touchArea === crewHit.object));
+    return;
+  }
+  if (rideHit && rideHit.distance < Math.min(visibleDistance, model?.distance ?? Infinity)) {
+    startStreetPlay(null, false, rideHit.ride);
     return;
   }
   if (boatHit && boatHit.distance < Math.min(visibleDistance, model?.distance ?? Infinity)) {
@@ -3724,7 +3732,7 @@ loadModel('kaiju.glb', undefined, 6).then(model => {
   for (const mesh of kaijuPickables) if (mesh !== kaijuTouchArea) mesh.visible = false;
   kaiju.add(...skins);
 }).catch(error => console.warn('괴수 모델을 불러오지 못해 기본 모델을 보여줍니다.', error));
-const kaijuHead = kaiju.getObjectByName('head');
+const kaijuHead = kaiju.getObjectByName('head'), kaijuWings = createKaijuWings(kaiju);
 const kaijuFire = createKaijuFire(scene, islandStage, kaijuHead, () => [...kaijuTrees, ...BUILDINGS]);
 // 괴수가 물을 가를 때 발밑에서 퍼지는 물결 고리
 const kaijuRipples = Array.from({ length: 3 }, (_, i) => {
@@ -3763,6 +3771,73 @@ const filmMode = createFilmMode({ renderer, scene, small: smallScreen, reducedMo
   faces: () => updatePressCrew.people.filter(member => member !== streetPlay.member && member.person.visible)
     .map(({ head }) => head.localToWorld(new THREE.Vector3(0, .06, 0))) });
 
+// 괴수와 로봇: 섬과 바다와 하늘을 함께 쓴다. 땅의 높이는 취재차량과 같은 판(vanWorld)에서 읽는다
+const giantNow = () => characterView?.kind === 'kaiju' ? kaijuEvent?.body ?? null : characterView?.kind === 'robot' ? robotEvent?.body ?? null : null;
+let giantLift = { way: 0, until: 0 }, giantStart = 0, giantSeen = '';
+const mainland = (x, z) => Math.hypot(x, z) < 22.5;
+const wideSea = (x, z, y) => { const { ground, water } = vanWorld.surface(x, z, y); return water - ground > 1.2; };
+// 본섬 건물의 지붕. 나무는 지붕으로 치지 않는다
+function roofUnder(x, z, y) {
+  const top = Math.abs(x) < 27 && Math.abs(z) < 27 ? streetGround.topAt(x, z) : 0;
+  return top > .5 && y > top - .5 && vanWorld.hits(x, z, top - .35, top - .02) ? top : -Infinity;
+}
+const kaijuTerrain = {
+  sea: wideSea,
+  ground(x, z, y) {
+    const { ground, water } = vanWorld.surface(x, z, y), [near, far] = riverBanks(x), roof = roofUnder(x, z, y);
+    const floor = Math.abs(x) < 27 && z >= near && z <= far && y < .5 ? -.9 : mainland(x, z) && y < 20 ? .06 : Math.max(ground, water - 1.85);
+    return Math.max(floor, roof);
+  },
+  // 본섬 거리는 건물을 헤치고 다니고, 날 때와 다른 섬에서는 건물에 막힌다. 바다에서는 다리 기둥만 비켜 간다
+  wall(x, z, low, high) {
+    if (Math.hypot(x, z) < 27 && !kaijuEvent.body.flying) return false;
+    return vanWorld.hits(x, z, low, kaijuEvent.body.afloat ? Math.min(high, .3) : high);
+  }
+};
+const robotTerrain = {
+  sea: wideSea,
+  ground(x, z, y) {
+    if (mainland(x, z) && y < 20) return Math.max(robotSurface(x, z, robotEvent.hangarOpen), robotEvent.body.flying ? roofUnder(x, z, y) : -Infinity);
+    const { ground, water } = vanWorld.surface(x, z, y);
+    return Math.max(ground, water + .10, roofUnder(x, z, y));                // 물 위에서는 분사로 떠서 미끄러진다
+  },
+  wall(x, z, low, high) { return !mainland(x, z) && vanWorld.hits(x, z, low, high) || mainland(x, z) && robotEvent.body.flying && vanWorld.hits(x, z, low, high); }
+};
+function beginGiant(kind, model, foot) {
+  for (const survey of surveys.slice(0, 2)) if (survey.pending) survey.finish();
+  giantStart = clock.getElapsedTime(); giantSeen = ''; giantLift = { way: 0, until: 0 };
+  document.body.classList.add('giant-playing');
+  return createGiant(kind, model.position.x, model.position.z, model.rotation.y, model.position.y - foot);
+}
+function endGiant() {
+  document.body.classList.remove('giant-playing');
+  streetTip.textContent = ''; vanBoostButton.hidden = shipFireButton.hidden = true; characterRiseButton.firstChild.data = '상승';
+  for (const island of govIslands) island.raise();
+}
+function driveGiant(body, terrain, time, dt) {
+  const { x, z } = steering, lift = steering.lift || (time < giantLift.until ? giantLift.way : 0);
+  moveGiant(body, terrain, { x, z, lift, boost: steering.boost || time < vanBurstUntil }, dt);
+  if (body.landed) { spawnSmoke(body.x, Math.max(body.y, seaLevel) + .15, body.z, time, 7, body.afloat ? 0xdff1f4 : 0xd8cfbd, 1.8); mapSound.play('stomp', body, hearing); }
+  // 다른 섬의 나무는 걸어 지나가면 쓰러진다
+  const trees = govIslands.reduce((sum, island) => sum + island.knock(!body.flying && nearIsle(island.isle, body.x, body.z) ? body : null, giants[body.kind].girth + .1, dt), 0);
+  if (trees) mapSound.play('hit', null, hearing, .55);
+  const mode = body.flying ? 'air' : body.afloat ? 'sea' : 'land';
+  if (giantSeen !== mode) { showGiantControls(body); if (!giantSeen || mode !== 'land') giantStart = time; giantSeen = mode; }
+  const kaijuNow = body.kind === 'kaiju', arm = kaijuNow ? '브레스' : '광선총';
+  const text = time - giantStart > 9 ? '' : coarsePointer
+    ? mode === 'air' ? `왼쪽 스틱으로 비행 · 상승·하강 · 부스터로 빠르게 · 하강을 누르고 있으면 내려앉습니다` : mode === 'sea' ? '바다를 건너 다른 섬으로 갈 수 있어요 · 날기를 누르면 날아오릅니다' : `날기를 누르면 날개가 나와요 · 바다와 다른 섬에도 갈 수 있어요`
+    : mode === 'air' ? `WASD 비행 · E 상승 · Q 하강(끝까지 내리면 착지) · Shift 부스터 · F ${arm}` : mode === 'sea' ? 'WASD로 바다를 건너 다른 섬으로 · Shift 빨리 · E 날기' : `WASD 이동 · E 날개 펴고 날기 · F ${arm} · 바다와 다른 섬에도 갈 수 있어요`;
+  if (streetTip.textContent !== text) streetTip.textContent = text;
+}
+function showGiantControls(body) {
+  const { flying, kind } = body, jumpKey = characterJumpButton.querySelector('kbd');
+  characterRiseButton.hidden = false; characterRiseButton.firstChild.data = flying ? '상승' : '날기';
+  characterJumpButton.hidden = !flying && kind === 'robot';
+  characterJumpLabel.textContent = flying ? '하강' : '점프';
+  jumpKey.hidden = false; jumpKey.textContent = flying ? 'Q' : 'Space';
+  vanBoostButton.hidden = false;
+  if (!flying) clearLift();
+}
 function canControlKaiju() {
   return kaijuEvent?.phase === 'roam' || (kaijuEvent?.phase === 'rise' && kaiju.position.y > -2.55);
 }
@@ -3781,6 +3856,8 @@ function readSteering(time) {
   characterOrbit.at = time;
   characterOrbit.dt = dt;
   steering.lift = axis('rise', 'descend');
+  steering.fire = held.has('fire');
+  if (giantNow()) steering.boost = held.has('boost');
   steering.turn = limit(viewStick.x + axis('view-right', 'view-left') + (drone ? axis('right', 'left') : 0));
   steering.tilt = limit(viewStick.y + axis('view-down', 'view-up'));
   if (characterView.kind === 'street' || characterView.kind === 'boat') {
@@ -3799,7 +3876,7 @@ function readSteering(time) {
   }
   turnCharacterView(steering.turn * dt * 1.8, steering.tilt * dt * 1.3);
   Object.assign(steering, mapDirection(moveStick.x + axis('right', 'left'), moveStick.y + axis('down', 'up'), characterOrbit.yaw));
-  if (steering.lift && characterView.kind !== 'kaiju') changeCharacterAltitude(steering.lift * dt * 6.5);
+  if (steering.lift && !giantNow()) changeCharacterAltitude(steering.lift * dt * 6.5);
 }
 function turnCharacterView(right, down) {
   right *= filmMode.steadiness; down *= filmMode.steadiness;
@@ -3815,11 +3892,13 @@ function characterCameraFloor(x, z) {
   let floor = .9;
   for (const [px, pz, height, radius] of dragonPeaks)
     floor = Math.max(floor, THREE.MathUtils.lerp(height + .9, .9, THREE.MathUtils.smoothstep(Math.hypot(x - px, z - pz), 1.16, radius)));
+  if (Math.hypot(x, z) > 27) return Math.max(floor, streetGround.topAt(x, z) + .7);
   for (const b of BUILDINGS)
     floor = Math.max(floor, THREE.MathUtils.lerp((b.labelHeight ?? 4.6) + .9, .9, THREE.MathUtils.smoothstep(Math.hypot(x - b.x, z - b.z), 3.7, 6.4)));
   return floor;
 }
 function sightBlockHeight(x, z) {
+  if (Math.hypot(x, z) > 27) return streetGround.topAt(x, z);
   let height = 0;
   for (const [px, pz, top, radius] of dragonPeaks)
     height = Math.max(height, THREE.MathUtils.lerp(top, 0, THREE.MathUtils.smoothstep(Math.hypot(x - px, z - pz), .4, radius * .85)));
@@ -3854,15 +3933,14 @@ const vanAtWheel = () => characterView?.kind === 'street' && streetPlay.driving;
 // 헤엄칠 때는 뜨고 가라앉고, 낙하산을 탈 때는 빨리 내려갈 수 있다
 const leaping = () => characterView?.kind === 'street' && !streetPlay.driving ? streetPlay.leap?.mode ?? null : null;
 function canChangeAltitude() {
-  return ['ufo', 'drone', 'dragon'].includes(characterView?.kind) || Boolean(characterView?.kind === 'robot' && robotEvent.boosting) || vanAtWheel() || ['swim', 'chute'].includes(leaping());
+  return ['ufo', 'drone', 'dragon'].includes(characterView?.kind) || Boolean(giantNow()?.flying) || vanAtWheel() && !streetPlay.mount || ['swim', 'chute'].includes(leaping());
 }
 function changeCharacterAltitude(amount) {
   if (characterView.kind === 'dragon') blueDragon.changeAltitude(amount);
   else if (characterView.kind === 'ufo') {
     const from = amount > 0 ? Math.max(ufoFlight.altitude, ufo.position.y) : ufoFlight.altitude;
     ufoFlight.altitude = THREE.MathUtils.clamp(from + amount, 5.75, 18.5);
-  } else if (characterView.kind === 'robot' && robotEvent.boosting)
-    robotEvent.altitude = THREE.MathUtils.clamp(robotEvent.altitude + amount, 2.5, 16);
+  }
 }
 function showAltitudeControls() {
   const shown = canChangeAltitude();
@@ -3900,7 +3978,7 @@ function beginCharacterControl(kind) {
   characterControls.setAttribute('aria-label', characterNames[kind] + ' 조종');
   showAltitudeControls();
   characterActionButton.hidden = ['turtle', 'dragon', 'street'].includes(kind);
-  characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '', ufo: '빔 켜기', turtle: '', drone: '사진 저장', street: '타기', boat: '부스터' }[kind];
+  characterActionLabel.textContent = { kaiju: '브레스', robot: '광선총', dragon: '', ufo: '빔 켜기', turtle: '', drone: '사진 저장', street: '타기', boat: '부스터' }[kind];
   droneShapeButton.hidden = kind !== 'drone';
   filmOpenButton.hidden = vanBoostButton.hidden = roofButton.hidden = true;
   vanControls = '';
@@ -3970,13 +4048,15 @@ function stopCharacter(time, followReturn = true) {
 }
 function startKaijuControl(time) {
   if (!canControlKaiju() || !beginCharacterControl('kaiju')) return;
-  kaijuEvent = { phase: 'controlled', lastT: time, step: 0, vx: 0, vz: 0,
-    ground: Math.max(-.9, kaiju.position.y), jumpAt: null, breathAt: -Infinity };
+  kaijuEvent = { phase: 'controlled', lastT: time, step: 0, breathAt: -Infinity, body: beginGiant('kaiju', kaiju, 0) };
+  kaijuWings.load();
+  showGiantControls(kaijuEvent.body);
 }
 function characterAction(action) {
   if (!characterView || characterView.kind === 'turtle' || characterView.kind === 'screen') return;
   const time = clock.getElapsedTime();
   if (characterView.kind === 'street') {
+    if (streetPlay.mount && action !== 'primary') { honk(); return; }
     if ((streetPlay.driving || ['swim', 'chute'].includes(leaping())) && action !== 'primary') { vanLift = { way: action === 'jump' ? -1 : 1, until: time + .35 }; return; }   // 짧게 눌러도 조금 움직인다
     if (action === 'jump') streetJump = true;
     else if (action === 'primary') useVan();
@@ -3984,13 +4064,13 @@ function characterAction(action) {
     if (action === 'jump') battle.fire(boat);
     else if (action === 'fire') battle.breathe();
     else if (action === 'primary') boatBurstUntil = time + 2;   // 누르고 있을 수 없는 입력은 2초 동안 켠다
+  } else if (giantNow() && action !== 'primary') {
+    const body = giantNow();
+    if (body.flying) giantLift = { way: action === 'jump' ? -1 : 1, until: time + .4 };          // 짧게 눌러도 조금 움직인다
+    else if (action === 'rise') { takeOff(body); mapSound.play('surge', null, hearing, .5); spawnSmoke(body.x, Math.max(body.y, seaLevel) + .1, body.z, time, 8, body.afloat ? 0xdff1f4 : 0xd8cfbd, 2); }
+    else if (body.kind === 'kaiju') jump(body);
   } else if (characterView.kind === 'robot') {
-    if (action !== 'primary') return changeCharacterAltitude(action === 'rise' ? 1.6 : -1.6);
-    robotEvent.boosting = !robotEvent.boosting;
-    robotEvent.altitude = 7.8;
-    characterActionLabel.textContent = robotEvent.boosting ? '착륙' : '부스터';
-    clearLift();
-    showAltitudeControls();
+    robotEvent.shots = Math.max(robotEvent.shots, 1);
   } else if (characterView.kind === 'dragon') {
     changeCharacterAltitude(action === 'jump' ? -2.6 : 2.6);
   } else if (characterView.kind === 'ufo') {
@@ -3998,8 +4078,6 @@ function characterAction(action) {
   } else if (characterView.kind === 'drone') {
     if (action === 'primary') requestDronePhoto();
     else drone.changeAltitude(action === 'rise' ? 1 : -1);
-  } else if (action === 'jump') {
-    if (kaijuEvent.jumpAt === null) kaijuEvent.jumpAt = time;
   } else if (time - kaijuEvent.breathAt >= 1.15) {
     kaijuEvent.breathAt = time;
   }
@@ -4030,6 +4108,8 @@ for (const [button, run, lift] of [
     if (lift && canChangeAltitude()) characterPointers.set(pressed, lift);
     if (button === characterActionButton && characterView?.kind === 'boat' || button === vanBoostButton) characterPointers.set(pressed, 'boost');
     else if (!onRelease()) run();
+    if (lift && giantNow()?.flying) characterPointers.set(pressed, lift);
+    if (button === characterActionButton && giantNow()) characterPointers.set(pressed, 'fire');       // 누르고 있으면 되풀이해 쏜다
   });
   const onRelease = () => button === characterStopButton || (button === characterActionButton && characterView?.kind === 'drone');
   button.addEventListener('pointerup', event => {
@@ -4082,6 +4162,11 @@ addEventListener('keydown', event => {
     }
   }
   if (event.code === 'KeyR' && !roofButton.hidden) { event.preventDefault(); if (!event.repeat) streetPlay.climbRoof(); return; }
+  if (event.code === 'Space' && vanAtWheel() && streetPlay.mount && !event.target.closest?.('button')) {
+    event.preventDefault();
+    if (!event.repeat) honk();
+    return;
+  }
   if (event.code === 'Space' && (vanAtWheel() || leaping() === 'swim') && !event.target.closest?.('button')) {
     event.preventDefault();
     characterKeyboard.set(event.code, 'rise');
@@ -4091,6 +4176,17 @@ addEventListener('keydown', event => {
     event.preventDefault();
     if (!event.repeat) streetPlay.ride(event.code === 'KeyE' ? 'up' : 'down');
     return;
+  }
+  if (giantNow()) {
+    const { flying, kind } = giantNow(), lift = { KeyE: 'rise', KeyQ: 'descend', Space: 'rise' }[event.code];
+    if (lift && !(event.code === 'Space' && event.target.closest?.('button'))) {
+      event.preventDefault();
+      if (!flying && !event.repeat && lift === 'rise') characterAction(event.code === 'Space' && kind === 'kaiju' ? 'jump' : 'rise');
+      if (giantNow().flying) characterKeyboard.set(event.code, lift);
+      return;
+    }
+    if (event.code === 'KeyF') { event.preventDefault(); if (!event.repeat) characterAction('primary'); characterKeyboard.set(event.code, 'fire'); return; }
+    if (event.key === 'Shift') { characterKeyboard.set(event.code, 'boost'); return; }
   }
   if ((event.code === 'KeyE' || event.code === 'KeyQ') && canChangeAltitude()) {
     event.preventDefault();
@@ -4192,7 +4288,8 @@ function finishKaiju(time) {
   for (const { ring } of kaijuRipples) ring.visible = false;
   nextKaijuAt = time + 14 + Math.random() * 18;
   kaijuFire.reset();
-  if (characterView?.kind === 'kaiju') restoreCharacterView();
+  layTail(0); kaiju.rotation.set(0, 0, 0); kaijuWings.root.visible = false;
+  if (characterView?.kind === 'kaiju') { endGiant(); restoreCharacterView(); }
 }
 function poseKaiju(t, step, amp, baseY = -.9) {
   const sw = Math.sin(step);
@@ -4213,46 +4310,67 @@ function poseKaiju(t, step, amp, baseY = -.9) {
   head.rotation.x = -roar * .42 + Math.sin(step * .5) * .05 * amp * (1 - roar);
   head.rotation.y = Math.sin(t * .4) * .18;
 }
-function updateControlledKaiju(f, t) {
-  const { x, z } = steering;
-  const dt = THREE.MathUtils.clamp(t - f.lastT, 0, .05);
-  f.lastT = t;
-  const speed = 5.4;
-  f.vx = THREE.MathUtils.damp(f.vx, x * speed, 8, dt);
-  f.vz = THREE.MathUtils.damp(f.vz, z * speed, 8, dt);
-  kaiju.position.x += f.vx * dt;
-  kaiju.position.z += f.vz * dt;
-  const edge = Math.max(1, Math.hypot(kaiju.position.x, kaiju.position.z) / 23);
-  kaiju.position.x /= edge;
-  kaiju.position.z /= edge;
-  if (x || z) {
-    const turn = Math.atan2(x, z) - kaiju.rotation.y;
-    kaiju.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-11 * dt));
+// 날 때는 몸을 앞으로 눕히므로 꼬리만 따로 몸 뒤로 늘어뜨린다
+const kaijuTail = Array.from({ length: 6 }, (_, i) => { const seg = kaiju.getObjectByName('tail' + i); return { seg, y: seg.position.y, z: seg.position.z }; });
+function layTail(turn) {
+  const { y: rootY } = kaijuTail[0], rootZ = kaijuTail[0].z, cos = Math.cos(turn), sin = Math.sin(turn);
+  for (const { seg, y, z } of kaijuTail) {
+    const up = y - rootY, back = z - rootZ;
+    seg.position.y = rootY + up * cos + back * sin; seg.position.z = rootZ - up * sin + back * cos; seg.rotation.x = -turn;
   }
-  const [near, far] = riverBanks(kaiju.position.x);
-  const inWater = kaiju.position.z >= near && kaiju.position.z <= far;
-  f.ground = THREE.MathUtils.damp(f.ground, inWater ? -.9 : .06, 9, dt);
-  const jump = f.jumpAt === null ? 1 : THREE.MathUtils.clamp((t - f.jumpAt) / .84, 0, 1);
-  if (jump >= 1) f.jumpAt = null;
-  const stride = Math.min(1, Math.hypot(f.vx, f.vz) / speed);
-  f.step += stride * dt * 5.5;
-  poseKaiju(t, f.step, reducedMotion.matches ? 0 : stride, f.ground + 8 * jump * (1 - jump));
+}
+const giantTurn = new THREE.Vector3(), giantEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+// 발밑이 아니라 몸 가운데를 축으로 눕힌다
+function tiltGiant(model, body, lean, middle, foot) {
+  model.rotation.order = 'YXZ';
+  model.rotation.set(lean, body.yaw, body.bank * .8);
+  giantTurn.set(0, middle, 0).applyEuler(giantEuler.set(lean, body.yaw, body.bank * .8));
+  model.position.set(body.x - giantTurn.x, body.y + foot + middle - giantTurn.y, body.z - giantTurn.z);
+}
+function updateControlledKaiju(f, t) {
+  const { body } = f, dt = THREE.MathUtils.clamp(t - f.lastT, 0, .05), still = reducedMotion.matches;
+  f.lastT = t;
+  if (steering.fire && t - f.breathAt >= 1.15) characterAction('primary');
+  driveGiant(body, kaijuTerrain, t, dt);
+  const air = body.wings, stride = Math.min(1, body.speed / giants.kaiju.walk), paddle = body.afloat ? .55 : 1;
+  f.step = body.stride * (body.afloat ? .8 : 1.02);
+  poseKaiju(t, f.step, still ? 0 : stride * (1 - air) * paddle, body.y);
+  const bob = kaiju.position.y - body.y, lean = air * (.16 + body.lean * .66), sway = kaiju.rotation.z, nod = kaiju.rotation.x, hover = still ? 0 : Math.sin(t * 2.6) * .10 * air;
+  tiltGiant(kaiju, body, lean + nod, 1.7, 0);
+  kaiju.position.y += bob + hover; kaiju.rotation.z += sway;
+  layTail(lean * 1.02);
+  for (const [name, side] of [['legL', 1], ['legR', -1]]) { const leg = kaiju.getObjectByName(name); leg.rotation.x = THREE.MathUtils.lerp(leg.rotation.x, .52 + side * .10 + (still ? 0 : Math.sin(t * 2.2 + side) * .06), air); }
+  for (const [name, side] of [['armL', 1], ['armR', -1]]) { const arm = kaiju.getObjectByName(name); arm.rotation.x = THREE.MathUtils.lerp(arm.rotation.x, .42 + body.lean * .3, air); if (body.afloat) arm.rotation.x -= .7 + Math.sin(f.step * 1.2 + side) * .35 * stride; }
+  kaijuHead.rotation.x -= lean * .82;
+  kaijuWings.update(air, dt, { pace: 1.05 + .55 * Math.max(0, body.vy / giants.kaiju.climb) + .35 * body.boosting, glide: air * THREE.MathUtils.smoothstep(body.speed, 5, 9) * (body.vy < 1 ? .55 : 0) * (1 - body.boosting), steady: still });
   const age = t - f.breathAt;
-  if (age < breathDuration) kaijuHead.rotation.set(.06, 0, 0);
-  kaijuFire.update(t, age, kaiju.rotation.y, reducedMotion.matches);
+  if (age < breathDuration) kaijuHead.rotation.set(.06 - lean * .75, 0, 0);
+  // 날면서 뿜으면 아래로 내리 뿜는다
+  kaijuFire.update(t, age, kaiju.rotation.y, still, air * .55);
+  if (age >= 0 && age < breathDuration && !f.scorched && age > .35) { f.scorched = true; scorch(body, .06 + air * .55); }
+  if (age < .3) f.scorched = false;
   if (age < 1.15 && !characterActionButton.hasAttribute('aria-disabled')) {
     characterActionButton.setAttribute('aria-disabled', 'true');
   } else if (age >= 1.15 && characterActionButton.hasAttribute('aria-disabled')) {
     characterActionButton.removeAttribute('aria-disabled');
   }
   // Walk onto the nearby road bridges while keeping their existing collapsed-span animation.
-  if (inWater && kaiju.position.y < .95) for (const bridge of bridges) {
-    if (bridge.hitAt === null && Math.abs(kaiju.position.x - bridge.x) < .55 + bridge.width / 2) bridge.hitAt = t;
+  const [near, far] = riverBanks(body.x), inWater = Math.abs(body.x) < 27 && body.z >= near && body.z <= far && body.y < .5;
+  if (inWater) for (const bridge of bridges) {
+    if (bridge.hitAt === null && Math.abs(body.x - bridge.x) < .55 + bridge.width / 2) bridge.hitAt = t;
   }
   animateHangangBridges(bridges, 0, 0, t);
-  controls.target.set(kaiju.position.x, 1.16 + (kaiju.position.y + .9) * .32, kaiju.position.z);
-  followCharacter(kaijuCameraOffset);
-  return inWater;
+  controls.target.set(body.x, THREE.MathUtils.lerp(1.16 + (body.y + .9) * (body.y > .5 ? 1 : .32), body.y + 1.9, air), body.z);
+  followCharacter(giantOffset.copy(kaijuCameraOffset).lerp(kaijuAirOffset, air));
+  return (inWater || body.afloat) && !body.flying;
+}
+const giantOffset = new THREE.Vector3(), kaijuAirOffset = new THREE.Vector3(0, 4.6, 12.4), robotAirOffset = new THREE.Vector3(0, 3.6, 10.2);
+// 다른 섬에서 불이나 광선이 처음 닿은 건물에 불을 붙인다. 본섬 건물은 kaiju-fire.js가 찾아 붙인다
+function scorch(body, fall) {
+  if (Math.hypot(body.x, body.z) < 27) return;
+  const way = { x: Math.sin(body.yaw), y: -fall, z: Math.cos(body.yaw) }, from = { x: body.x, y: body.y + 2.5, z: body.z };
+  const spot = trace(from, way, (x, y, z) => vanWorld.hits(x, z, y - .1, y + .1), 9.5);
+  if (spot.hit) kaijuFire.burn({ x: spot.x, z: spot.z, radius: .8, height: 1.5, base: Math.max(0, spot.y - .6) }, clock.getElapsedTime(), body.yaw + Math.PI);
 }
 function updateKaiju(t) {
   if (!kaijuEvent && t > nextKaijuAt && !turtleReserved && !santa.active && !newYear.active && !ufoFlight && !robotEvent && !blueDragon.active && !rooftopDuel.active && !islandTurtle.active && !reducedMotion.matches) startKaiju(t);
@@ -4298,6 +4416,7 @@ function updateKaiju(t) {
     ring.visible = ripplesVisible;
     ring.position.x = kaiju.position.x;
     ring.position.z = kaiju.position.z;
+    ring.position.y = f.body?.afloat ? seaLevel + .09 : .07;
     const spread = 1.1 + phase * 3.4;
     ring.scale.set(spread, spread * .72, 1);
     ring.material.opacity = .4 * wake * Math.sin(Math.PI * phase);
@@ -4642,8 +4761,10 @@ function canControlRobot(time) {
 function startRobotControl(time) {
   if (!canControlRobot(time) || !beginCharacterControl('robot')) return;
   islandStage.attach(robot);
-  robotEvent = { controlled: true, lastT: time, vx: 0, vz: 0, stride: 0, verticalSpeed: 0,
-    boosting: false, altitude: 7.8, hangarOpen: assemblyDock.visible };
+  robotEvent = { controlled: true, lastT: time, shots: 0, shotAt: -9, aim: 0, hangarOpen: assemblyDock.visible };
+  robotEvent.body = beginGiant('robot', robot, robotFootOffset);
+  robotGear.load(); vanWreck.gather();
+  showGiantControls(robotEvent.body);
 }
 function robotSurface(x, z, hangarOpen) {
   const [near, far] = riverBanks(x);
@@ -4667,57 +4788,66 @@ function robotSurface(x, z, hangarOpen) {
     height = Math.max(height, .32);
   return height;
 }
+const robotGear = createRobotGear(robot, robotArms[1]), beams = createBeams(islandStage);
+const beamWay = new THREE.Vector3(), beamFrom = new THREE.Vector3(), beamTo = new THREE.Vector3();
+function shoot(state, time, rise) {
+  const { body } = state;
+  robotGear.muzzle(beamFrom); islandStage.worldToLocal(beamFrom);
+  beamWay.set(Math.sin(body.yaw) * Math.cos(rise), Math.sin(rise), Math.cos(body.yaw) * Math.cos(rise));
+  const spot = trace(beamFrom, beamWay, (x, y, z) => {
+    const { ground, water } = vanWorld.surface(x, z, y);
+    return y < Math.max(ground, water) || Math.hypot(x, z) < 27 && streetGround.topAt(x, z) > y || vanWreck.touches(x, y, z) || vanWorld.hits(x, z, y - .06, y + .06);
+  });
+  const yaw = body.yaw;
+  beams.fire(beamFrom, beamTo.set(spot.x, spot.y, spot.z), spot.hit, () => {
+    const now = clock.getElapsedTime(), { ground, water } = vanWorld.surface(spot.x, spot.z, spot.y), wet = water > ground && spot.y < water + .3;
+    mapSound.play('cannon', spot, hearing, .6);
+    spawnSmoke(spot.x, spot.y + .1, spot.z, now, 4, wet ? 0xdff1f4 : 0x9b9a94, .9);
+    if (wet) return;
+    vanWreck.blast(spot, 1.1, 7);
+    for (const island of govIslands) if (nearIsle(island.isle, spot.x, spot.z)) island.knock({ x: spot.x, y: ground, z: spot.z, yaw, speed: 7 }, 1.4, .001);
+    const building = BUILDINGS.find(b => b.group.visible && Math.abs(b.x - spot.x) < 3.6 && Math.abs(b.z - spot.z) < 3.2);
+    if (building) kaijuFire.burn(building, now, yaw + Math.PI);
+    else if (spot.y > ground + .4) kaijuFire.burn({ x: spot.x, z: spot.z, radius: .7, height: 1.2, base: spot.y - .5 }, now, yaw + Math.PI);
+  });
+  mapSound.play('laser', body, hearing);
+}
 function updateControlledRobot(state, time) {
-  const dt = THREE.MathUtils.clamp(time - state.lastT, 0, .05);
+  const { body } = state, dt = THREE.MathUtils.clamp(time - state.lastT, 0, .05), still = reducedMotion.matches;
   state.lastT = time;
-  const { x: dx, z: dz } = steering;
-  const pos = robot.position, feet = pos.y - robotFootOffset;
-  const ground = robotSurface(pos.x, pos.z, state.hangarOpen);
-  const flying = state.boosting || feet > ground + .25;
-  const speed = flying ? 8.2 : 4.2;
-  state.vx = THREE.MathUtils.damp(state.vx, dx * speed, 8, dt);
-  state.vz = THREE.MathUtils.damp(state.vz, dz * speed, 8, dt);
-  let x = pos.x + state.vx * dt, z = pos.z + state.vz * dt;
-  const edge = Math.max(1, Math.hypot(x, z) / 23.35);
-  x /= edge;
-  z /= edge;
-  let surface = robotSurface(x, z, state.hangarOpen), floor = ground;
-  // 벽에 비스듬히 닿으면 멈추지 않고 벽을 따라 미끄러진다.
-  if (surface > feet + .37) for (const [slideX, slideZ] of [[x, pos.z], [pos.x, z]]) {
-    surface = robotSurface(slideX, slideZ, state.hangarOpen);
-    if (surface <= feet + .37) { x = slideX; z = slideZ; break; }
-  }
-  if (surface <= feet + .37) {
-    floor = surface;
-    state.stride += Math.hypot(x - pos.x, z - pos.z) * 4;
-    pos.x = x;
-    pos.z = z;
-  }
-  const targetFeet = state.boosting ? Math.max(floor, state.altitude) : floor;
-  const rise = THREE.MathUtils.clamp((targetFeet - feet) * 2.7, -8.5, 6.8);
-  state.verticalSpeed = THREE.MathUtils.damp(state.verticalSpeed, rise, 7, dt);
-  pos.y = robotFootOffset + Math.max(floor, feet + state.verticalSpeed * dt);
-  if (dx || dz) {
-    const turn = Math.atan2(dx, dz) - robot.rotation.y;
-    robot.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-10 * dt));
-  }
-  if (state.hangarOpen && (Math.hypot(pos.x - assemblyHangar.position.x, pos.z - assemblyHangar.position.z) > 3.8
-      || pos.y - robotFootOffset > 4.25)) {
+  if (steering.fire) state.shots = Math.max(state.shots, 1);
+  if (state.shots) state.aimUntil = time + .9;
+  const aiming = time < (state.aimUntil ?? 0);
+  driveGiant(body, robotTerrain, time, dt);
+  state.aim = THREE.MathUtils.damp(state.aim, aiming ? 1 : 0, aiming ? 16 : 6, dt);
+  // 겨눌 때는 카메라가 보는 쪽으로 돌아선다. 시점을 위아래로 돌리면 겨누는 높이도 바뀐다
+  if (aiming) { const turn = Math.atan2(controls.target.x - camera.position.x, controls.target.z - camera.position.z) - body.yaw; body.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-18 * dt)); }
+  const air = body.wings, rise = THREE.MathUtils.clamp(-.02 - .30 * air + characterOrbit.pitch * .9, -1.2, .7);
+  if (state.hangarOpen && (Math.hypot(body.x - assemblyHangar.position.x, body.z - assemblyHangar.position.z) > 3.8 || body.y > 4.25)) {
     setAssemblyOpening(0);
     state.hangarOpen = false;
   }
-  const gait = flying || reducedMotion.matches ? 0 : Math.min(1, Math.hypot(state.vx, state.vz) / speed);
-  const swing = Math.sin(state.stride) * .43 * gait;
-  robot.rotation.x = flying ? .09 : 0;
-  robot.rotation.z = 0;
+  const flying = body.flying || body.y > body.floor + .25, skating = body.afloat && !flying, pace = skating ? giants.robot.swim : giants.robot.walk;
+  const gait = flying || skating || still ? 0 : Math.min(1, body.speed / pace), swing = Math.sin(body.stride * 4) * .43 * gait;
+  const lean = air * (.05 + body.lean * .62) * (1 - state.aim * .7) + (skating ? .14 * Math.min(1, body.speed / 4) : 0), hover = still ? 0 : Math.sin(time * 2.2) * .05 * Math.max(air, skating ? .6 : 0);
+  tiltGiant(robot, body, lean, 1.2, robotFootOffset);
+  robot.position.y += hover;
   for (const [i, arm] of robotArms.entries()) {
-    arm.rotation.x = flying ? .22 : (i === 0 ? -swing : swing);
-    arm.rotation.z = flying ? (i === 0 ? .1 : -.1) : 0;
+    arm.rotation.x = THREE.MathUtils.lerp(i === 0 ? -swing : swing, .3, air);
+    arm.rotation.z = (i === 0 ? .14 : -.14) * air;
   }
-  for (const [i, leg] of robotLegs.entries()) leg.rotation.x = flying ? -.1 : (i === 0 ? swing : -swing);
-  updateRobotExhaust(time, state.boosting ? .86 : flying ? .26 : 0);
-  controls.target.set(pos.x, pos.y + .62, pos.z);
-  followCharacter(robotCameraOffset);
+  robotArms[1].rotation.x = THREE.MathUtils.lerp(robotArms[1].rotation.x, -Math.PI / 2 - rise - lean, state.aim);
+  robotArms[1].rotation.z *= 1 - state.aim;
+  for (const [i, leg] of robotLegs.entries()) leg.rotation.x = THREE.MathUtils.lerp(i === 0 ? swing : -swing, .10 + (i ? .16 : 0) * body.lean, Math.max(air, skating ? .5 : 0));
+  robotGear.update(Math.max(air, skating ? .35 : 0), true, time, still);
+  updateRobotExhaust(time, Math.max(air * (.5 + .36 * Math.min(1, body.speed / 8) + .3 * body.boosting), flying ? .26 : 0, skating ? .3 : 0));
+  // 쏠 때는 카메라가 어깨 옆으로 비켜 광선이 몸에 가리지 않는다
+  const look = Math.atan2(controls.target.x - camera.position.x, controls.target.z - camera.position.z), aside = state.aim * 1.5;
+  controls.target.set(body.x + Math.cos(look) * aside, body.y + robotFootOffset + .62 + (.35 + .5 * state.aim) * air, body.z - Math.sin(look) * aside);
+  followCharacter(giantOffset.copy(robotCameraOffset).lerp(robotAirOffset, air).multiplyScalar(1 - .22 * state.aim));
+  if (state.shots && state.aim > .9 && time - state.shotAt > .24) { robot.updateMatrixWorld(true); state.shotAt = time; state.shots--; shoot(state, time, rise); }
+  kaijuFire.update(time, -1, 0, still);
+  vanWreck.update(body, vanWorld, dt, false);
 }
 function startRobot(t) {
   if (!robotEvent) robotEvent = { start: t };
@@ -4731,9 +4861,10 @@ function finishRobot(t) {
   updateRobotExhaust(t, 0);
   for (const limb of [...robotArms, ...robotLegs]) limb.rotation.set(0, 0, 0);
   setAssemblyOpening(0);
+  if (robotEvent?.controlled) { vanWreck.restore(); robotGear.update(0, false, t); kaijuFire.reset(); beams.clear(); }
   robotEvent = null;
   nextRobotAt = t + 20;
-  if (characterView?.kind === 'robot') restoreCharacterView();
+  if (characterView?.kind === 'robot') { endGiant(); restoreCharacterView(); }
 }
 
 function updateRobot(t) {
@@ -5050,7 +5181,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(leap-|rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|drone-relay)/;
+const movingOnStage = /^(leap-|ride-|robot-|rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|drone-relay)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -5130,8 +5261,15 @@ const streetDoors = BUILDINGS.map(building => {
     const center = forecourtPoint(building, x, 0), inner = forecourtPoint(building, x, z - .55);
     return { building, x: center.x, z: center.y, yaw: buildingFacing(building), inner: { x: inner.x, z: inner.y }, height };
   });
+// 섬마다 세워 둔 자전거·킥보드·스쿠터·오토바이·승용차. 카메라가 가까이 갈 때 모형을 받는다
+const rides = createRides(islandStage, { shadows: Math.min(innerWidth, innerHeight) >= 600 });
 const streetPlay = createStreetPlay({
-  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli, spell, gear: createLeapGear(islandStage),
+  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli, spell, gear: createLeapGear(islandStage), rides,
+  // 청사 섬의 나무 밑동. 자전거 같은 가벼운 탈것만 막는다
+  trunkAt(x, z, y) {
+    const isle = isleAt(x, z), found = isle && islandOf(isle).ground;
+    return Boolean(found) && found.blocked(x - isle.at.x, z - isle.at.z, y) && found.floorAt(x - isle.at.x, z - isle.at.z, y) > Math.max(y - .45, -.22);
+  },
   doors: streetDoors
 });
 let vanControls = '', vanLift = { way: 0, until: 0 }, vanBurstUntil = 0, vanDistance = 3.9, vanStart = 0;
@@ -5147,19 +5285,19 @@ function tendSurveys() {
   if (!characterView && frameCount % 40 === 0 && skyIsland.ready) { streetStage.clear(); surveys[frameCount / 40 % surveys.length].check(true); }
   const due = surveys.find(survey => survey.pending);
   if (!due || characterView && !playing) return;
-  if (playing && !skyIsland.near(streetPlay.body)) surveys.slice(0, streetPlay.car || streetPlay.leap ? 2 : 1).forEach(survey => survey.pending && survey.finish());
+  if (playing && !skyIsland.near(streetPlay.body)) surveys.slice(0, streetPlay.car || streetPlay.leap || streetPlay.mount ? 2 : 1).forEach(survey => survey.pending && survey.finish());
   if (due.pending && !due.work(playing ? 6 : 4)) return;
   if (playing) streetPlay.findDoors();
 }
 // 움직이는 것(차의 날개나 잠수함 부품 등)은 땅과 상관없으니 세지 않는다. 세면 부품을 받을 때마다 땅을 다시 읽느라 멈칫한다.
 const stageSize = () => { let count = 0; for (const part of islandStage.children) if (!movingOnStage.test(part.name)) part.traverse(() => count++); return count; };
 const startSkyVisit = () => { skyIsland.prepare(); startStreetPlay(null, true); };
-function startStreetPlay(member, inSky = false) {
+function startStreetPlay(member, inSky = false, ride = null) {
   if (!beginCharacterControl('street')) return;
   const time = clock.getElapsedTime();
   islandTurtle.cancel(time);
   surveyIsles();
-  streetPlay.begin(member, !member && !inSky, inSky);
+  streetPlay.begin(member, !member && !inSky && !ride, inSky, ride);
   characterOrbit.yaw = streetPlay.body.yaw + Math.PI;
   skySeen = studioSeen = suiteSeen = false; liftShown = null;
   Object.assign(controls, { minDistance: .2, minPolarAngle: .05, maxPolarAngle: Math.PI * .6 });
@@ -5364,12 +5502,31 @@ function useVan() {
   } else if (streetPlay.canFly()) {
     streetPlay.fly();
     streetViewAt = -Infinity;
+  } else if (streetPlay.mountable) {
+    streetPlay.hopOn(streetPlay.mountable);
+    streetViewAt = -Infinity;
   } else if (streetPlay.canBoard()) {
     streetPlay.board();
     streetViewAt = -Infinity;
   }
 }
 let streetNote = null;
+// 자전거와 킥보드는 따르릉, 나머지는 경적을 울린다. 둘레의 사람들이 돌아본다
+const ringing = () => ['bike', 'kick'].includes(streetPlay.mount?.kind);
+function honk() { mapSound.play(ringing() ? 'ring' : 'honk', null, hearing); }
+// 타고 있는 탈것의 이름과 속도, 처음 몇 초의 안내
+function rideMessage(time) {
+  const { mount, mountKind } = streetPlay, key = `ride-${mount.kind}`;
+  if (!vanSeen.has(key)) { vanSeen.add(key); vanStart = time; }
+  if (time - vanStart > 8) return '';
+  return coarsePointer ? `${mountKind.name} · 왼쪽 스틱으로 운전 · 부스터를 누르고 있으면 더 빨라요` : `${mountKind.name} · WASD 운전 · Shift 더 빨리 · Space ${ringing() ? '따르릉' : '경적'} · F 내리기`;
+}
+const mountHint = () => `${rideKinds[streetPlay.mountable.kind].name} · ${coarsePointer ? '타기 단추를 누르세요' : 'F를 누르면 탑니다'}`;
+function showRideGauge(ride, kind) {
+  const text = `${kind.name} · 시속 ${Math.round(Math.abs(ride.speed) / kind.top * kind.kmh)}km`;
+  if (boatGaugeText.textContent !== text) { boatGaugeText.textContent = text; boatGauge.style.setProperty('--pace', Math.min(1, Math.abs(ride.speed) / kind.rush).toFixed(3)); }
+  boatGauge.classList.toggle('boosting', ride.boosting > .3);
+}
 const spellCard = document.querySelector('#spell'), spellFlash = document.querySelector('#spell-flash'), spellButton = document.querySelector('#spell-cast');
 function castSpell() {
   if (!streetPlay.cast()) return;
@@ -5458,11 +5615,12 @@ function showVanControls(driving) {
   if (vanControls === mode) return;
   vanControls = mode;
   const jumpKey = characterJumpButton.querySelector('kbd'), low = ['swim', 'deep', 'chute'].includes(mode);
-  characterRiseButton.hidden = !driving && mode !== 'deep';
+  const mounted = mode === 'ride';
+  characterRiseButton.hidden = !driving && mode !== 'deep' || mounted;
   vanBoostButton.hidden = !driving;
   characterJumpButton.hidden = mode === 'land' || mode === 'heli-land' || mode === 'climb';
-  characterJumpLabel.textContent = mode === 'water' || mode === 'swim' ? '잠수' : driving || low ? '하강' : mode === 'fall' ? '낙하산' : '점프';
-  jumpKey.hidden = !driving && !low; jumpKey.textContent = 'Q';
+  characterJumpLabel.textContent = mounted ? '경적' : mode === 'water' || mode === 'swim' ? '잠수' : driving || low ? '하강' : mode === 'fall' ? '낙하산' : '점프';
+  jumpKey.hidden = !driving && !low; jumpKey.textContent = mounted ? 'Space' : 'Q';
   document.body.classList.toggle('van-driving', driving);
   document.body.classList.toggle('leaping', low);
   boatGauge.hidden = !driving && !low;
@@ -5521,6 +5679,8 @@ function skyMessage(time) {
   if (spell.phase === 'open') return spell.near < 1 ? '' : '포탈이 열렸어요 · 고리 안으로 걸어 들어가 보세요';
   if (streetPlay.canCast) return '';
   if (streetPlay.canFly()) return `SBS 헬기 · ${press} 누르면 타고 날 수 있어요`;
+  if (streetPlay.mountable) return mountHint();
+  if (streetPlay.mount) return rideMessage(time);
   if (streetPlay.canBoard()) return `취재차량 · ${press} 누르면 타고 날아갈 수 있어요`;
   if (streetPlay.flying) return heliMessage(time);
   if (driving) return body.mode === 'air' ? 'SBS 하늘섬 · 광장이나 옥상 헬리포트에 내려앉아 보세요' : vanMessage(time);
@@ -5549,7 +5709,7 @@ const govTips = {
 };
 function govMessage(isle, time) {
   const { body, driving } = streetPlay, where = driving ? 'ride' : body.y > .8 ? 'roof' : 'ground', key = isle.id + where;
-  if (streetPlay.nearDoor(driving ? 3 : 2.4) && body.y < .8 || !driving && (streetPlay.canBoard() || streetPlay.canFly())) return null;
+  if (streetPlay.nearDoor(driving ? 3 : 2.4) && body.y < .8 || !driving && (streetPlay.canBoard() || streetPlay.canFly() || streetPlay.mountable)) return null;
   if (govSeen !== key) { govSeen = key; govStart = time; }
   if (time - govStart > 9) return driving ? null : '';
   return govTips[isle.id][where] ?? null;
@@ -5576,7 +5736,7 @@ function leapMessage(time) {
   return deep ? touch ? '상승·잠수로 깊이 조절 · 끝까지 밀면 빨리 헤엄쳐요' : 'E 상승 · Q 하강 · Shift 빨리 헤엄치기' : touch ? '잠수를 누르면 바닷속으로 · 뭍 쪽으로 헤엄치면 올라섭니다' : 'WASD 헤엄 · Q 잠수 · Shift 빨리 · 뭍 쪽으로 헤엄치면 올라섭니다';
 }
 function streetMessage(time) {
-  if (streetPlay.halting) return '차를 세우고 내립니다';
+  if (streetPlay.halting) return `${streetPlay.mount && !streetPlay.mountKind.door ? streetPlay.mountKind.name : '차'}를 세우고 내립니다`;
   if (streetPlay.busy) return '';
   if (streetNote && time < streetNote.until) return streetNote.text;
   if (streetPlay.leap) return leapMessage(time);
@@ -5589,8 +5749,10 @@ function streetMessage(time) {
   const onIsle = isleAt(streetPlay.body.x, streetPlay.body.z);
   if (onIsle) { const text = govMessage(onIsle, time); if (text !== null) return text; }
   const door = streetPlay.nearDoor(streetPlay.driving ? 3 : 2.4);
-  if (door && !(streetPlay.flying && (streetPlay.vehicle.altitude > 3 || streetPlay.vehicle.refused))) return `${door.building.name} · ${streetPlay.driving ? `${streetPlay.flying ? '헬기' : '차'}에서 내려 현관으로 들어가세요` : streetPlay.roofNear() ? coarsePointer ? '들어가면 조직도 · 옥상으로도 올라갈 수 있어요' : '들어가면 조직도 · R을 누르면 옥상' : '현관으로 들어가면 조직도가 열립니다'}`;
+  if (door && !(streetPlay.flying && (streetPlay.vehicle.altitude > 3 || streetPlay.vehicle.refused))) return `${door.building.name} · ${streetPlay.driving ? `${streetPlay.flying ? '헬기' : streetPlay.mount ? streetPlay.mountKind.name : '차'}에서 내려 현관으로 들어가세요` : streetPlay.roofNear() ? coarsePointer ? '들어가면 조직도 · 옥상으로도 올라갈 수 있어요' : '들어가면 조직도 · R을 누르면 옥상' : '현관으로 들어가면 조직도가 열립니다'}`;
   if (streetPlay.canFly()) return coarsePointer ? 'SBS 헬기 · 타기 단추를 누르세요' : 'SBS 헬기 · F를 누르면 탑니다';
+  if (streetPlay.mountable) return mountHint();
+  if (streetPlay.mount) return rideMessage(time);
   if (streetPlay.flying) return heliMessage(time);
   if (streetPlay.canBoard()) return coarsePointer ? '취재차량 · 타기 단추를 누르세요' : '취재차량 · F를 누르면 탑니다';
   if (streetPlay.driving) return vanMessage(time);
@@ -5701,7 +5863,7 @@ function updateStreet(time, panelOpen) {
   const mover = streetPlay.vehicle;
   if (mover && (isleAt(mover.x, mover.z) || bridgeAt(mover.x, mover.z))) skyIsland.body.y = mover.y;
   if (streetPlay.car || mover) {
-    const vehicle = mover ?? streetPlay.car, trees = govIslands.reduce((sum, island) => sum + island.knock(nearIsle(island.isle, vehicle.x, vehicle.z) ? vehicle : null, streetPlay.flying ? 1.1 : .62, dt), 0);
+    const vehicle = mover ?? streetPlay.car, trees = govIslands.reduce((sum, island) => sum + island.knock(nearIsle(island.isle, vehicle.x, vehicle.z) && !streetPlay.mountKind?.light ? vehicle : null, streetPlay.flying ? 1.1 : streetPlay.mount ? .5 : .62, dt), 0);
     if (trees) mapSound.play('hit', null, hearing, .55);
   }
   if (spell.jumped) {            // 의사당 앞에 내려섰다. 땅을 마저 재고, 포탈을 마주 보는 자리에서 기다린다
@@ -5730,9 +5892,9 @@ function updateStreet(time, panelOpen) {
     updatePressCrew.light(filmMode.settled ? lampMaterial.emissiveIntensity / 1.9 * .7 : 0);
     return;
   }
-  if (streetPlay.car) hearVan(streetPlay.events, streetPlay.car);
+  if (streetPlay.mount || streetPlay.car) hearVan(streetPlay.events, streetPlay.mount ?? streetPlay.car);
   hearHeli(skyHeli.state);
-  if (driving) { trailBehind(body, time, dt); showVanGauge(body); }
+  if (driving) { trailBehind(body, time, dt); if (streetPlay.mount) showRideGauge(body, streetPlay.mountKind); else showVanGauge(body); }
   // 건물을 드나들 때는 현관 밖에 서서 문을 바라본다.
   const door = streetPlay.doorway, follow = 1 - Math.exp(-6 * dt);
   if (door) {
@@ -5744,7 +5906,7 @@ function updateStreet(time, panelOpen) {
   // 타고 내릴 때는 운전석 문이 보이는 쪽으로 돌아간다. 올라탄 뒤에는 달리기 시작할 때 차 뒤로 돌아온다.
   const { boarding } = streetPlay;
   if (boarding && time - streetViewAt > 1.1) {
-    const side = streetPlay.car.yaw + (boarding === 'in' ? .92 : 1.25) - characterOrbit.yaw;
+    const side = streetPlay.boardYaw + (boarding === 'in' ? .92 : 1.25) - characterOrbit.yaw;
     characterOrbit.yaw += Math.atan2(Math.sin(side), Math.cos(side)) * (1 - Math.exp(-4.5 * dt));
     characterOrbit.pitch *= Math.exp(-3 * dt);
   }
@@ -5755,7 +5917,7 @@ function updateStreet(time, panelOpen) {
   controls.maxPolarAngle = Math.PI * (diving ? .85 : .6);
   characterOrbit.pitch = polar - base;
   // 날개를 펴고 빨라질수록 물러나 넓게 본다.
-  vanDistance = THREE.MathUtils.damp(vanDistance, aboard ? 6 + body.boosting * 1.8 : boarding || driving && body.mode === 'land' && Math.abs(body.speed) < .25 ? 3.3 : driving ? 4.2 + body.wings * 1.1 + body.boosting * 1.7 + (body.sub ?? 0) * .5 : 3.9, 2.5, dt);
+  vanDistance = THREE.MathUtils.damp(vanDistance, aboard ? 6 + body.boosting * 1.8 : streetPlay.mount && !boarding ? 3.3 + body.boosting * .8 + (streetPlay.mountKind.light ? 0 : .5) : boarding || driving && body.mode === 'land' && Math.abs(body.speed) < .25 ? 3.3 : driving ? 4.2 + body.wings * 1.1 + body.boosting * 1.7 + (body.sub ?? 0) * .5 : 3.9, 2.5, dt);
   const wideView = spell.phase === 'arrive' || spell.phase === 'out' ? 4.6 : streetPlay.canCast || spell.phase === 'open' && Math.hypot(body.x - gate.x, body.z - gate.z) < 3 ? 3.7 : 2.5;
   portalDistance = THREE.MathUtils.damp(portalDistance, wideView, 2, dt);
   const distance = (driving ? vanDistance : portalDistance) * (camera.aspect < .75 ? .92 : 1);
@@ -5765,7 +5927,7 @@ function updateStreet(time, panelOpen) {
   controls.target.set(lookX, streetHeight, lookZ).add(islandVoyage.position);
   showDesk();
   if (leap) leapCamera(leap, polar, dt); else if (watching) watchCamera(); else if (streetPlay.atDesk) deskCamera(dt); else if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.studio.air) airCamera(dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
-  const busy = streetPlay.busy, boardable = driving ? true : streetPlay.atDesk || atAnchorDesk() || streetPlay.canEdit() || streetPlay.canFly() || streetPlay.canBoard();
+  const busy = streetPlay.busy, boardable = driving ? true : streetPlay.atDesk || atAnchorDesk() || streetPlay.canEdit() || streetPlay.canFly() || Boolean(streetPlay.mountable) || streetPlay.canBoard();
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
   const label = watching ? '편집석으로' : driving && body.mode === 'air' ? '뛰어내리기' : driving || streetPlay.atDesk ? '내리기' : streetPlay.canEdit() ? '편집' : skyIsland.studio.air ? '방송 끝' : atAnchorDesk() ? '방송' : '타기';
   if (characterActionLabel.textContent !== label) characterActionLabel.textContent = label;
@@ -5933,11 +6095,11 @@ const hearing = { hear(at) {
 function updateSound(time, renderCamera) {
   if (!mapSound.on) return;
   soundCamera = renderCamera;
-  const van = vanAtWheel() && !streetPlay.flying ? streetPlay.car : null;
+  const van = vanAtWheel() && !streetPlay.flying && !streetPlay.mount ? streetPlay.car : null, motor = vanAtWheel() && streetPlay.mount && !ringing();
   const { sky } = updateMapEnvironment, kind = characterView?.kind, inside = kind === 'street' && streetPlay.inside;
   const flight = ufoFlight, monster = kaijuEvent, machine = robotEvent;
   const breathing = monster?.phase === 'controlled' && time - monster.breathAt < breathDuration;
-  const jet = !machine ? 0 : machine.controlled ? machine.boosting ? .86 : robot.position.y - robotFootOffset > robotSurface(robot.position.x, robot.position.z, false) + .3 ? .3 : 0
+  const jet = !machine ? 0 : machine.controlled ? Math.max(machine.body.wings * (.6 + .26 * machine.body.boosting), machine.body.afloat ? .3 : 0)
     : Math.min(1, Math.max(0, (time - machine.start - 2.63) / .8));
   const beaming = flight && (flight.phase === 'controlled' ? flight.beamOn : false);
   const walking = kind === 'street' && !streetPlay.driving && !inside ? Math.floor(streetPlay.body.step / .62) : 0;
@@ -5957,7 +6119,7 @@ function updateSound(time, renderCamera) {
     loops: {
       hum: { level: flight ? .9 : 0, at: flight && spotOf(ufo) }, deep: { level: undersea.under ? .8 : 0 }, jet: van?.wings > .5 ? { level: van.mode === 'dive' ? .10 + .25 * van.boosting : .16 + .2 * Math.min(1, Math.abs(van.speed) / 10) + .5 * van.boosting } : { level: jet * .8, at: machine && spotOf(robot) },
       chopper: { level: skyHeli.root.visible && skyHeli.state.rotor > .05 ? skyHeli.state.rotor * (kind === 'street' && streetPlay.flying ? .55 + .2 * Math.min(1, Math.abs(skyHeli.state.speed) / heliSpeed.cruise) : .4) : 0, at: kind === 'street' && streetPlay.flying ? null : skyHeli.root.position, pace: 1 },
-      engine: { level: van ? .7 - .45 * streetPlay.car.wings : 0, pace: 1 + Math.abs(kind === 'street' ? streetPlay.body.speed : 0) * .22 },
+      engine: { level: van ? .7 - .45 * streetPlay.car.wings : motor ? .5 : 0, pace: 1 + Math.abs(kind === 'street' ? streetPlay.body.speed : 0) * .22 },
       rotor: { level: kind === 'drone' ? .8 : 0 }, sparks: { level: Math.max(spell.near, spell.far) * .8 }, fire: { level: battle?.breathing ? .9 : 0 },
       wake: { level: van?.mode === 'water' ? Math.min(1, Math.abs(van.speed) / 8) * .7 : kind === 'boat' ? Math.min(1, Math.abs(boat.speed) / boatSpeed.top) * .8 : 0 }
     }
@@ -6022,6 +6184,8 @@ if (pace.light) applyPace();
   skyIsland.studio.show.weather = updateMapEnvironment.sky.reading?.info ?? null;
   skyIsland.update(t, Math.min(.05, frameMs / 1000), camera, lampMaterial.emissiveIntensity / 1.9, skyGuest);
   skyHeli.update(Math.min(.05, frameMs / 1000), t, { turn: steering.strafe }, streetPlay.flying || skyHeli.state.mode === 'air', reducedMotion.matches, skyEye.copy(camera.position).sub(islandVoyage.position).distanceToSquared(skyHeli.state) < 90 * 90);
+  rides.update(Math.min(.05, frameMs / 1000), skyEye, t);
+  beams.update(Math.min(.05, frameMs / 1000));
   updateSkyNow(Date.now());
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
@@ -6123,7 +6287,7 @@ if (pace.light) applyPace();
   ocean.followCamera(renderCamera);
   skyIsland.look(renderCamera);
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
-  undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying ? streetPlay.car : onStreet ? streetPlay.diver : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
+  undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying && !streetPlay.mount ? streetPlay.car : onStreet ? streetPlay.diver : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
   if (pace.light && frameCount % 12 === 1) tinyCuller.cull(renderCamera, sceneW, sceneH);
   if (frameCount % pace.shadowEvery === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
   if (filmMode.on) filmMode.render();
@@ -6186,7 +6350,7 @@ if (pace.light) applyPace();
   }
   skyTag.hidden = !showSky;
   const isleNow = govHere();
-  const bound = vanAtWheel() && !undersea.under ? streetPlay.vehicle : onBoat ? boat : null, afoot = characterView?.kind === 'street' && !filmMode.on && !undersea.under ? streetPlay.body : null;
+  const bound = vanAtWheel() && !undersea.under ? streetPlay.vehicle : onBoat ? boat : giantNow(), afoot = characterView?.kind === 'street' && !filmMode.on && !undersea.under ? streetPlay.body : null;
   for (const { island, label } of govTags) {
     const { isle } = island, { el } = label;
     let shown = false;

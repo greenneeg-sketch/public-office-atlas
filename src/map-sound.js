@@ -103,6 +103,10 @@ export function createEngine(ctx) {
   // ---- 효과음
   const sounds = {
     tap(out, t) { tone(out, t, { from: 620, to: 430, glide: .05, decay: .10, gain: .30 }); tone(out, t, { from: 1480, decay: .035, gain: .10 }); },
+    laser(out, t) { tone(out, t, { type: 'sawtooth', from: 2100, to: 240, glide: .16, decay: .20, gain: .16, filter: { type: 'lowpass', frequency: 4200 } }); tone(out, t, { from: 900, to: 90, glide: .2, decay: .26, gain: .3 }); hiss(out, t, { from: 4200, to: 900, glide: .12, decay: .12, gain: .12 }); },
+    // 자전거 따르릉과 자동차 경적
+    ring(out, t) { for (const late of [0, .09, .18, .42, .51, .60]) for (const [f, g] of [[2350, .16], [3560, .09], [4980, .05]]) tone(out, t + late, { from: f, decay: .28, gain: g }); },
+    honk(out, t) { for (const late of [0, .26]) for (const [f, g] of [[392, .16], [494, .14], [784, .05]]) tone(out, t + late, { type: 'sawtooth', from: f, attack: .012, hold: late ? .30 : .10, decay: .07, gain: g }); },
     step(out, t) { hiss(out, t, { from: 900, to: 420, glide: .08, decay: .10, gain: .20 }); },
     beam(out, t) {
       for (const [f, d] of [[180, 1], [272, .7], [363, .5]]) tone(out, t, { type: 'sawtooth', from: f * .5, to: f * 2.2, glide: 4, attack: .5, hold: 2.6, decay: 1.1, gain: .07 * d, filter: { type: 'bandpass', frequency: 900, Q: 1.4 } });

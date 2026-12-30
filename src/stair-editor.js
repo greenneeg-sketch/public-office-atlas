@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { stairPose } from './crew-pose.js?v=leap';
+import { stairPose } from './crew-pose.js?v=rides';
 import { stairBreath, stairCuts, stairSince, stairTalks } from './field-edit-plan.js?v=shots';
 import { createDesk } from './edit-desk.js?v=shots';
 import { extend } from './extend.js';

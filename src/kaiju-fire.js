@@ -184,7 +184,7 @@ export function createKaijuFire(scene, island, head, targets) {
   function ignite(target, time, angle) {
     const fire = new THREE.Mesh(burnPieces, fireMaterial(false));
     fire.name = 'kaiju-impact-fire';
-    fire.position.set(target.x, 0, target.z);
+    fire.position.set(target.x, target.base ?? 0, target.z);
     fire.frustumCulled = false;
     fire.renderOrder = 5;
     const height = target.radius ? target.height : 2.15;
@@ -198,7 +198,10 @@ export function createKaijuFire(scene, island, head, targets) {
   }
 
   return {
-    update(time, age, heading, steady) {
+    // 다른 데서 맞은 자리에 불을 붙인다. target은 { x, z, radius?, height?, base? }
+    burn(target, time, angle) { if (!activeFires.has(target) && activeFires.size < 7) ignite(target, time, angle); },
+    // dive는 아래로 숙여 뿜는 기울기(0은 땅에서처럼 앞으로)
+    update(time, age, heading, steady, dive = 0) {
       stream.visible = age >= 0 && age < breathDuration + (steady ? 0 : puffLife);
       if (stream.visible) {
         head.localToWorld(mouth.set(0, -.54, 1.07));
@@ -207,7 +210,7 @@ export function createKaijuFire(scene, island, head, targets) {
         uniforms.strength.value = steady ? Math.min(1, (breathDuration - age) * 7) : 1;
         uniforms.mouth.value.copy(mouth);
         uniforms.ground.value = island.position.y;
-        uniforms.heading.value.set(Math.sin(heading), 0, Math.cos(heading));
+        uniforms.heading.value.set(Math.sin(heading), -dive, Math.cos(heading));
       }
       if (age >= 0 && age < breathDuration) {
         const x = Math.sin(heading), z = Math.cos(heading);
@@ -217,7 +220,7 @@ export function createKaijuFire(scene, island, head, targets) {
           const dx = target.x - mouth.x, dz = target.z - mouth.z;
           const forward = dx * x + dz * z, radius = target.radius ?? 2.10;
           if (forward <= 0 || forward > reach + radius || Math.abs(dx * z - dz * x) > radius + .36 + forward * .16) continue;
-          const strikeHeight = mouth.y - island.position.y - forward * .20;
+          const strikeHeight = mouth.y - island.position.y - forward * (.20 + dive);
           if (strikeHeight >= (target.height ?? target.labelHeight ?? 4.0) + .54 || strikeHeight < -.5) continue;
           ignite(target, time, Math.atan2(-dx, -dz));
         }
@@ -233,7 +236,7 @@ export function createKaijuFire(scene, island, head, targets) {
         const { uniforms } = fire.material;
         uniforms.time.value = time; uniforms.age.value = elapsed; uniforms.steady.value = Number(steady);
         uniforms.size.value = height * Math.min(1, .4 + elapsed * 2, (burnTime - elapsed) * .85);
-        uniforms.ground.value = island.position.y;
+        uniforms.ground.value = island.position.y + (target.base ?? 0);
         uniforms.strength.value = Math.min(1, (burnTime - elapsed) * 1.2);
       }
     },

@@ -73,6 +73,29 @@ export function strike(van, items, random = Math.random) {
 }
 
 // 밟고 넘는 물건 위에서 차가 얼마나 들리고 기우는지
+// 터진 자리 둘레의 물건을 바깥으로 날린다. 가까울수록 세다.
+export function burst(spot, items, reach, power, random = Math.random) {
+  const events = [];
+  for (const item of items) {
+    if (item.broken) continue;
+    const dx = item.x - spot.x, dz = item.z - spot.z, gap = Math.hypot(dx, dz), high = reachUp(item);
+    if (gap > reach + item.reach || spot.y > item.y + high + reach * .5 || spot.y < item.y - high - reach) continue;
+    const near = clamp(1.15 - gap / (reach + item.reach), .25, 1), angle = gap > .05 ? Math.atan2(dx, dz) : random() * Math.PI * 2;
+    const push = power * near / (.75 + item.mass * .42), sin = Math.sin(angle), cos = Math.cos(angle);
+    item.vx = sin * push; item.vz = cos * push;
+    item.vy = (.8 + push * .5) * (.8 + random() * .4) / Math.sqrt(.6 + item.mass * .5);
+    const spin = clamp(push / (item.half[1] * 1.7), 1.2, 9) * (.8 + random() * .4);
+    item.wx = cos * spin; item.wz = -sin * spin; item.wy = (random() - .5) * 5;
+    item.awake = item.moved = true; item.still = 0; item.under = false;
+    if (item.rooted || item.smash && near > .4) { item.broken = true; item.awake = false; }
+    events.push({ type: item.broken ? 'smash' : 'knock', item, power: Math.min(1, push / 6), x: item.x, z: item.z });
+  }
+  return events;
+}
+// 광선이 지나는 점이 물건에 닿았는지 본다.
+export const touches = (items, x, y, z) => items.some(item => !item.broken && Math.abs(y - item.y) < reachUp(item)
+  && Math.hypot(x - item.x, z - item.z) < Math.max(.16, item.reach));
+
 export function rideOver(van, items, dt) {
   const sin = Math.sin(van.yaw), cos = Math.cos(van.yaw), corner = [0, 0, 0, 0];
   for (const item of items) {

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createLoose, resetLoose, rideOver, strike, tumble } from './knock-about.js';
+import { burst, createLoose, resetLoose, rideOver, strike, touches, tumble } from './knock-about.js?v=giants';
 
 // 차에 치인 물건을 실제 섬 모형에서 그대로 날리고, 조종을 마치면 제자리에 돌려놓는다.
 // 치일 수 있는 것은 자리를 놓는 곳에서 userData.loose에 종류를 적는다. 여럿을 한 번에 그리는 모형은 지오메트리에, 하나씩 놓은 것은 그룹에 적는다.
@@ -160,6 +160,13 @@ export function createVanWreck(stage, parent) {
       for (const item of items) if (item.awake || item.broken && !item.hidden) { draw(item); item.hidden = item.broken; }
       flyChips(world, dt);
       return [...events, ...falls];
+    },
+    touches: (x, y, z) => touches(items, x, y, z),
+    // 광선이 터진 자리. 그림은 이어지는 update가 고친다.
+    blast(spot, reach, power) {
+      const events = burst(spot, items, reach, power);
+      for (const event of events) scatter(event, event.type === 'smash' ? 22 : event.item.kind === 'tree' ? 12 : 5);
+      return events;
     },
     restore() {
       for (const item of items) if (item.moved) { resetLoose(item); item.hidden = false; draw(item); }

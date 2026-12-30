@@ -42,14 +42,14 @@ export function gearPoint(gear, [x, y, z]) {
 }
 
 // 쥐는 점(at)과 손의 방향으로 팔 하나를 정한다.
-function makeArm(side, { at, fingers, palm, pole }, place) {
+export function makeArm(side, { at, fingers, palm, pole }, place) {
   const axes = handAxes(side, fingers, palm);
   return { side, ...reachArm(side, add(at, offset(axes, place), -1), pole), ...axes };
 }
 const blend = (a, b, t) => ({ at: mix(a.at, b.at, t), fingers: mix(a.fingers, b.fingers, t), palm: mix(a.palm, b.palm, t), pole: mix(a.pole, b.pole, t) });
 
 // 아무것도 들지 않은 팔. angle이 양수면 뒤로 간다.
-function hanging(side, angle, bend, out = .07) {
+export function hanging(side, angle, bend, out = .07) {
   const fore = angle - bend, way = unit([side * -.05, -Math.cos(fore), -Math.sin(fore)]);
   const elbow = add([side * joints.shoulder[0], joints.shoulder[1], 0], unit([side * out, -Math.cos(angle), -Math.sin(angle)]), upperArm);
   const at = add(elbow, way, foreArm), middle = mix([side * joints.shoulder[0], joints.shoulder[1], 0], at, .5);
@@ -114,6 +114,11 @@ export function crewPose(role, { swing = 0, run = 0, air = 0, record = 0, gestur
   return { arms, legs, gear };
 }
 
+// 핸들 테를 쥔 손. wheel은 { at, radius, up }
+export function wheelHand(side, steer, { at, radius, up }) {
+  const angle = (side > 0 ? .25 : Math.PI - .25) + clampTurn(steer);
+  return { at: add(add(at, [1, 0, 0], radius * Math.cos(angle)), up, radius * Math.sin(angle)), fingers: [-side * .15, .55, .80], palm: [-side, .1, 0], pole: [side * .55, -1, -.15] };
+}
 /**
  * 차에 앉은 자세. seated 0(서 있음)..1(앉음), steer는 핸들을 돌린 각도, driver가 아니면 두 손을 무릎에 둔다.
  * 핸들의 자리는 scripts/blender/vehicles.py의 WHEEL을 앉은 사람 기준으로 옮긴 것이다.
@@ -121,9 +126,7 @@ export function crewPose(role, { swing = 0, run = 0, air = 0, record = 0, gestur
 export const wheelAt = { at: [0, .575, .245], radius: .080, up: [0, .87, .5] };
 export function ridePose({ seated = 1, steer = 0, driver = true, time = 0 } = {}) {
   const arms = [-1, 1].map(side => {
-    const angle = (side > 0 ? .25 : Math.PI - .25) + clampTurn(steer);
-    const rim = add(add(wheelAt.at, [1, 0, 0], wheelAt.radius * Math.cos(angle)), wheelAt.up, wheelAt.radius * Math.sin(angle));
-    const hold = { at: rim, fingers: [-side * .15, .55, .80], palm: [-side, .1, 0], pole: [side * .55, -1, -.15] };
+    const hold = wheelHand(side, steer, wheelAt);
     const lap = { at: [side * .055, .452 + .003 * Math.sin(time * 1.4), .125], fingers: [-side * .35, -.15, 1], palm: [0, -1, 0], pole: [side * .8, -.4, -.7] };
     return makeArm(side, blend(hanging(side, 0, .22), driver ? hold : lap, seated), driver ? grips.grip : grips.open);
   });

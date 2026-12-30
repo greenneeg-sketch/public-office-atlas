@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 import { besideCar, boardRoute, createWalker, doorstep, fromVan, inVan, personHits, rideShape, rideTime, turnBetween, vanDoor, vanSeat, vanStep, walk } from './street-motion.js?v=door';
-import { cameraPose, chutePose, fallPose, ridePose, swimPose } from './crew-pose.js?v=leap';
+import { cameraPose, chutePose, fallPose, ridePose, swimPose } from './crew-pose.js?v=rides';
 import { besideRide, createLeap, createTerrain, depthAt, findEdge, footing, leapOff, middle, moveLeap, perchGround, roofSpot, shoreStand } from './leap.js';
 import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=relay';
 import { createVan, driveVan } from './van-motion.js?v=sejong';
+import { boardSpot, driveRide, rideRoute, stepOff } from './ride-motion.js';
+import { riderPose } from './ride-pose.js';
+import { kinds } from './ride-plan.js';
 import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=relay';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
@@ -12,12 +15,15 @@ const crossing = 1.15;   // 현관 계단을 오르내리는 시간(초)
 // 기자단 한 사람이 되어 걷고, 취재차량을 몰고, 건물에 들어간다.
 // doors: [{ building, x, z, yaw, inner, height }] 건물 정면 가운데. yaw는 바깥쪽을 본다.
 // world·wreck·jet은 취재차량이 달리는 세계, 치면 날아가는 물건, 물과 하늘에서 나오는 부품이다.
-// sub는 잠수함 부품, sea는 바닷속(undersea.js), sky는 하늘섬(sky-island.js), copter는 옥상의 취재헬기(sky-heli.js)다.
-export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea, sky, copter, spell, gear }) {
+// sub는 잠수함 부품, sea는 바닷속(undersea.js), sky는 하늘섬(sky-island.js), copter는 옥상의 취재헬기(sky-heli.js), rides는 곳곳에 세워 둔 탈것(rides.js)이다.
+// trunkAt(x, z, y)은 청사 섬의 나무 밑동인지 알려 준다.
+export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, sea, sky, copter, spell, gear, rides, trunkAt = () => false }) {
   let events = [];
   let member = null, walker = null, car = null, driving = false, flying = false, passage = null, inside = null, leftDoor = null;
   // 취재차량에 타고 내리는 중: { out, at, route(문까지 걸을 길), from(내려설 자리, 차 기준) }
   let ride = null;
+  // 자전거·승용차처럼 세워 둔 탈것에 탔으면 그 한 대. hop은 타고 내리는 중: { out, at, route, from }
+  let mount = null, hop = null, stirred = false, stood = 1;
   let desk = false;        // 영상편집기자가 취재차량 편집석에 앉아 있는가
   // 뛰어내리거나 헤엄치는 중(leap.js), 지붕이나 모래톱을 딛고 있는가, 내리려고 차를 세우는 중인가
   let leap = null, perch = false, halting = false, pushed = 0, landed = 0, rig = null, adrift = 0;
@@ -27,12 +33,23 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
   const { blocked } = ground, { hits } = world;
   const parked = (x, z, low, high) => Boolean(member) && !flying && copter.state.mode === 'land' && heliBlocks(copter.state, x, z, low, high);
   const vanThere = (x, z, low, high) => {
-    if (!flying || !car || high < car.y || low > car.y + .9) return false;
-    const dx = x - car.x, dz = z - car.z, cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);
+    if (!flying && !mount) return false;
+    const { position, rotation } = crew.van.model;
+    if (high < position.y || low > position.y + .9) return false;
+    const dx = x - position.x, dz = z - position.z, cos = Math.cos(rotation.y), sin = Math.sin(rotation.y);
     return Math.abs(dx * cos - dz * sin) < .4 && Math.abs(dx * sin + dz * cos) < .85;
   };
-  ground.blocked = (x, z) => blocked(x, z) || !driving && Boolean(walker) && parked(x, z, walker.y + .3, walker.y + .8);
-  world.hits = (x, z, low, high) => hits(x, z, low, high) || parked(x, z, low, high) || vanThere(x, z, low, high);
+  ground.blocked = (x, z) => blocked(x, z) || !driving && Boolean(walker) && (parked(x, z, walker.y + .3, walker.y + .8) || rides.covers(x, z, walker.y + .1, walker.y + .8));
+  world.hits = (x, z, low, high) => hits(x, z, low, high) || parked(x, z, low, high) || vanThere(x, z, low, high) || Boolean(member) && rides.covers(x, z, low, high, mount);
+  // 가벼운 탈것은 취재차량이 치고 지나가는 나무와 의자에도 막힌다
+  const stops = (x, z, y) => trunkAt(x, z, y) || wreck.items.some(item => !item.broken && !item.moved && Math.abs(item.x - x) < 2 && Math.abs(item.z - z) < 2 && item.y - item.half[1] < y + .7 && item.y + item.half[1] > y + .12 && within(item, x, z));
+  const within = ({ x, z, line, reach }, px, pz) => {
+    let dx = px - x, dz = pz - z;
+    if (line) { const [lx, lz] = line, t = clamp((dx * lx + dz * lz) / (lx * lx + lz * lz), -1, 1); dx -= lx * t; dz -= lz * t; }
+    return Math.hypot(dx, dz) < reach;
+  };
+  // 치이는 물건은 한 번 놀이에 한 번만 모은다. 다시 모으면 넘어진 것이 제자리로 돌아오지 못한다
+  function stir() { if (!stirred) { stirred = true; wreck.gather(); } }
 
   function findDoors() {
     for (const door of doors) door.step = door.fixed ?? doorstep(ground, door);       // fixed는 문 앞 자리를 미리 아는 세종섬의 현관
@@ -41,7 +58,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     if (car) return;
     const { position, rotation } = crew.van.model;
     if (!later) world.rebuild();
-    wreck.gather();
+    stir();
     car = createVan(position.x, position.z, rotation.y);
     car.y = position.y;
     crew.van.hold();
@@ -54,7 +71,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     const { x, y, z, yaw } = copter.state, dx = walker.x - x, dz = walker.z - z;
     return copter.ready && Math.abs(walker.y - y) < (copter.state.mode === 'air' ? 1.8 : .6) && Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) < 1.5 && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw) - .2) < 1.7;
   };
-  const freeToBoard = () => Boolean(member) && !desk && !driving && !ride && !passage && !inside && !spell.moving && !sky.elevator.riding && !rig && (!leap || leap.mode === 'swim');
+  const freeToBoard = () => Boolean(member) && !desk && !driving && !ride && !hop && !passage && !inside && !spell.moving && !sky.elevator.riding && !rig && (!leap || leap.mode === 'swim');
   // 편집석 옆문은 운전석 반대쪽이다. 몰고 다니던 차도 땅에 세워 두면 열린다.
   const besideDesk = () => {
     const { position, rotation } = crew.van.model;
@@ -202,18 +219,84 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     if (ride.out) { member.equipment.visible = true; walker.yaw = car.yaw - Math.PI / 2; walker.speed = 0; }
     ride = null;
   }
+  // 세워 둔 탈것에 앉은 몸. k는 rideShape가 준 값들, from은 서 있던 자리(탈것 기준)다.
+  const bodyTurn = new THREE.Quaternion(), pitchTurn = new THREE.Quaternion(), rightward = new THREE.Vector3(1, 0, 0);
+  function sitOn({ door, near, move, seated, step }, from, time) {
+    const { person, head, equipment } = member, spec = kinds[mount.kind], still = stood;
+    rides.pose(mount, { door: hop ? door : 0, still });
+    const { group } = mount, { step: beside } = boardSpot(mount.kind, from.x < 0 ? -1 : 1);
+    const { root, lean, shape } = riderPose(mount.kind, { steer: mount.steer * (spec.wheel ? 1.4 : 1), turned: mount.turned, seated, still, rush: mount.boosting, scale: person.scale.x, time });
+    group.updateMatrix();
+    seat.set(lerp(lerp(from.x, beside.x, near), root[0], move), lerp(from.y, root[1], move) + step * (spec.wheel ? .05 : .13), lerp(lerp(from.z, beside.z, near), root[2], move)).applyMatrix4(group.matrix);
+    person.position.copy(seat);
+    const facing = from.x < 0 ? Math.PI / 2 : -Math.PI / 2;
+    person.quaternion.copy(group.quaternion).multiply(bodyTurn.setFromAxisAngle(upright, lerp(facing, 0, seated))).multiply(pitchTurn.setFromAxisAngle(rightward, lean * seated + step * .22));
+    member.pose(null, shape);
+    head.rotation.set(-lean * .8 * seated, seated > .9 ? -mount.steer * .5 : 0, 0);
+    equipment.visible = false;
+  }
+  function stepHop(dt, time, steady) {
+    if (steady) { hop.route = []; hop.from ??= { ...boardSpot(mount.kind).stand, y: 0 }; hop.at = 1; }
+    if (hop.route.length) {
+      const goal = inVan(mount, hop.route[0]), dx = goal.x - walker.x, dz = goal.z - walker.z, far = Math.hypot(dx, dz), move = Math.min(far, 2.5 * dt);
+      if (far > .001) { walker.x += dx / far * move; walker.z += dz / far * move; walker.yaw += turnBetween(walker.yaw, Math.atan2(dx, dz)) * (1 - Math.exp(-14 * dt)); }
+      walker.y = ground.heightAt(walker.x, walker.z); walker.step += move; walker.speed = 2.5; walker.lift = 0;
+      if (far <= move + .02) hop.route.shift();
+      if (!hop.route.length) hop.from = { ...fromVan(mount, walker), y: walker.y - mount.y };
+      rides.pose(mount, { still: 1 });
+      pose(dt, time);
+      return;
+    }
+    hop.at = Math.min(1, hop.at + dt / (kinds[mount.kind].door ? rideTime : .95));
+    sitOn(rideShape(hop.out ? 1 - hop.at : hop.at), hop.from, time);
+    if (hop.at < 1) return;
+    if (hop.out) {
+      member.equipment.visible = true;
+      Object.assign(walker, { yaw: mount.yaw + (hop.from.x < 0 ? Math.PI / 2 : -Math.PI / 2), speed: 0, vx: 0, vz: 0 });
+      rides.leave(mount);
+      mount = null;
+    }
+    hop = null;
+  }
+  function stepMount(dt, time, input, play) {
+    let order = hop || halting ? { throttle: 0, turn: 0 } : input;
+    if (halting) {
+      if (Math.abs(mount.speed) > .3) order = { throttle: mount.speed > 0 ? -1 : .3, turn: input.turn };
+      else if (!play.leave()) { halting = false; news.push({ type: 'stuck' }); }
+    }
+    if (!hop) {
+      driveRide(mount, world, order, dt, stops);
+      if (mount.fell) return thrown();
+      Object.assign(walker, { x: mount.x, y: mount.y, z: mount.z });
+    }
+    stood += ((hop || Math.abs(mount.speed) < .25 && !order.throttle ? 1 : 0) - stood) * (1 - Math.exp(-7 * dt));
+    if (hop) stepHop(dt, time, input.steady); else sitOn(rideShape(1), { x: 1, y: 0, z: 0 }, input.steady ? 0 : time);
+  }
+  // 바다로 들어가거나 낭떠러지로 떨어지면 탈것은 놓치고 사람만 헤엄치거나 낙하산을 편다
+  function thrown() {
+    const { fell, x, y, z, yaw, speed } = mount, wet = fell === 'water', sin = Math.sin(yaw), cos = Math.cos(yaw), lost = mount;
+    const out = wet ? 0 : .7;             // 난간과 섬 테두리에 걸리지 않게 조금 앞에서 날아오른다
+    Object.assign(walker, { x: x + sin * out, z: z + cos * out, yaw, y: wet ? terrain.water(x, z, y) - .5 : y + .35, vx: 0, vz: 0, lift: 0, rising: 0, speed: 0 });
+    if (!Number.isFinite(walker.y)) walker.y = y;
+    driving = false; mount = hop = null; halting = false;
+    rides.leave(lost, fell);
+    dropIn(createLeap(walker, wet ? 'swim' : 'fall', { vx: sin * speed * (wet ? .3 : .7), vz: cos * speed * (wet ? .3 : .7), vy: wet ? 0 : 1.1 }));
+    member.equipment.visible = true;
+    if (wet) { gear.splash(x, terrain.water(x, z, y), z, .5); news.push({ type: 'splash', power: .6 }); }
+  }
   // 다가오는 차에서 옆으로 비켜선다. 기자단 자리는 매 프레임 새로 정해지므로 그 위에 더한다.
   function clearTheWay(dt) {
     for (const other of crew.people) {
       if (other === member || !other.person.visible) continue;
       other.dodge ??= { x: 0, z: 0 };
       let x = 0, z = 0;
-      if (driving && !flying && car.y < 1) {
-        const dx = other.person.position.x - car.x, dz = other.person.position.z - car.z;
-        const cos = Math.cos(car.yaw), sin = Math.sin(car.yaw);
+      const near = mount ?? car;
+      if (driving && !flying && near.y < 1) {
+        const dx = other.person.position.x - near.x, dz = other.person.position.z - near.z;
+        const cos = Math.cos(near.yaw), sin = Math.sin(near.yaw);
         const across = dx * cos - dz * sin, along = dx * sin + dz * cos;
-        const near = smoothstep(1.9 + Math.abs(car.speed) * .25 - Math.abs(along), 0, .8);
-        const push = Math.max(0, .72 - Math.abs(across)) * near * (across < 0 ? -1 : 1);
+        const close = smoothstep(1.9 + Math.abs(near.speed) * .25 - Math.abs(along), 0, .8);
+        const push = Math.max(0, (mount ? kinds[mount.kind].half + .36 : .72) - Math.abs(across)) * close * (across < 0 ? -1 : 1);
         x = push * cos; z = -push * sin;
       }
       const ease = 1 - Math.exp(-12 * dt);
@@ -230,9 +313,18 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     get car() { return car; },
     get flying() { return flying; },
     // 지금 몰고 있는 차나 헬기
-    get vehicle() { return driving ? flying ? copter.state : car : null; },
+    get vehicle() { return driving ? flying ? copter.state : mount ?? car : null; },
+    // 타고 있는 자전거·승용차 등과, 그 이름과 크기
+    get mount() { return mount; },
+    get mountKind() { return mount && kinds[mount.kind]; },
+    // 손이 닿는 탈것. 취재차량이 더 가까우면 차가 먼저다
+    get mountable() {
+      const found = freeToBoard() && !leap && !heliNear() && rides.closest(walker);
+      return found && !(vanGap() < 1.35 && vanGap() - .55 < found.gap) ? found.ride : null;
+    },
     // 취재차량에 오르는 중이면 'in', 내리는 중이면 'out'
-    get boarding() { return ride ? ride.out ? 'out' : 'in' : null; },
+    get boarding() { const now = hop ?? ride; return now ? now.out ? 'out' : 'in' : null; },
+    get boardYaw() { return (hop ? mount : car).yaw; },
     // 이번 화면에서 차가 치거나 물에 떨어진 일
     get events() { return events; },
     // 이번 화면에서 사람이 물에 빠지거나 내려서거나 낙하산을 편 일
@@ -256,7 +348,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     climbRoof() { const door = this.roofNear(); if (door) passage = { door, out: false, at: 0, roof: door.roof }; },
     get inside() { return inside; },
     get member() { return member; },
-    get busy() { return Boolean(ride || passage || inside || spell.moving || halting || leap?.mode === 'climb'); },
+    get busy() { return Boolean(ride || hop || passage || inside || spell.moving || halting || leap?.mode === 'climb'); },
     // 붉은 고리 앞에 서서 포탈을 열 수 있는가
     get canCast() { return freeToBoard() && spell.ready(walker); },
     cast: () => spell.cast(walker),
@@ -267,17 +359,18 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     leaveDesk() { desk = false; member.rise(); },
     get riding() { return sky.elevator.riding; },
     // 승강기 안에 서 있으면 갈 수 있는 층 { up, down }, 아니면 null
-    get floors() { return member && !leap && !rig && !desk && !driving && !ride && !passage && !inside ? sky.elevator.ways(walker) : null; },
+    get floors() { return member && !leap && !rig && !desk && !driving && !ride && !hop && !passage && !inside ? sky.elevator.ways(walker) : null; },
     ride: way => sky.elevator.go(walker, way),
     // 드나드는 동안과 안에 있는 동안 카메라가 바라볼 현관
     get doorway() { return passage?.door ?? inside; },
-    get body() { return driving ? flying ? copter.state : car : walker; },
+    get body() { return driving ? flying ? copter.state : mount ?? car : walker; },
     // inSky가 참이면 하늘섬 광장에서, { x, z, y, yaw, car }이면 그 자리에서 차와 함께 시작한다.
-    begin(chosen, byVan = false, inSky = false) {
+    // beside는 지도에서 누른 탈것으로, 그 옆에 서서 바로 올라탄다.
+    begin(chosen, byVan = false, inSky = false, beside = null) {
       // 하늘섬에서는 섬의 땅이 바로 필요하지 않다. 덜 쟀으면 걷는 동안 마저 잰다.
       if (inSky) { ground.survey.check(); world.survey.check(); } else { ground.rebuild(); world.survey.check(); }
       findDoors();
-      jet.load();
+      jet.load(); rides.load();
       member = chosen ?? [...crew.people].filter(({ person }) => person.visible)
         .sort((a, b) => a.person.position.distanceToSquared(crew.van.model.position) - b.person.position.distanceToSquared(crew.van.model.position))[0];
       member.stepOut?.();
@@ -302,14 +395,21 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
         Object.assign(car, { x: carX, z: carZ, y: skyAt.y, yaw: skyAt.yaw + parking.yaw });
         }
       }
+      if (beside) {
+        const { x, z } = inVan(beside, boardSpot(beside.kind).stand);
+        Object.assign(walker, { x, z, y: beside.y });
+        sky.body.y = walker.y;
+      }
       sky.body.y = walker.y; sky.body.cabin = 0;
-      if (byVan) this.board();
+      rides.gather(walker.x, walker.z);
+      if (byVan) this.board(); else if (beside) this.hopOn(beside);
     },
     findDoors,
     // 모형이 뒤늦게 더해지면 걷는 동안 조금씩 다시 잰다
     refresh() { ground.survey.check(); world.survey.check(); },
     end() {
-      ride = leap = rig = null; perch = halting = false;
+      ride = hop = mount = leap = rig = null; perch = halting = stirred = false;
+      rides.reset();
       if (member) member.person.rotation.set(0, member.person.rotation.y, 0);
       gear.clear();
       member = walker = car = passage = inside = leftDoor = null;
@@ -321,6 +421,15 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       crew.release();
     },
     canBoard() { return freeToBoard() && vanGap() < 1.35; },
+    hopOn(chosen) {
+      if (!chosen || !rides.ready) return;
+      world.rebuild(); stir();
+      mount = chosen; mount.group = rides.take(mount);
+      driving = true; perch = false; stood = 1;
+      const at = fromVan(mount, walker);
+      hop = { out: false, at: 0, route: rideRoute(mount.kind, at), from: null };
+      if (Math.hypot(at.x, at.z) > 2.2) { hop.route = []; hop.from = { ...boardSpot(mount.kind).stand, y: 0 }; }
+    },
     canFly() { return freeToBoard() && heliNear(); },
     fly() {
       leap = null; perch = false;
@@ -339,7 +448,20 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       }
     },
     leave() {
-      if (ride) return true;
+      if (ride || hop) return true;
+      if (mount) {
+        if (Math.abs(mount.speed) > .3) { halting = true; return true; }
+        halting = false;
+        if (wreck.dirty) ground.rebuild();
+        sky.body.y = walker.y = mount.y;
+        const spot = stepOff(mount, (x, z) => !personHits(ground, x, z) && !rides.covers(x, z, mount.y + .1, mount.y + .8, mount, .14) && Math.abs(ground.heightAt(x, z) - mount.y) < .4) ?? ledge(mount);
+        if (!spot) return false;
+        perch = Boolean(spot.perch);
+        Object.assign(walker, { x: spot.x, z: spot.z, y: spot.y ?? ground.heightAt(spot.x, spot.z), yaw: mount.yaw, vx: 0, vz: 0, lift: 0, rising: 0, speed: 0 });
+        mount.speed = 0; driving = false;
+        hop = { out: true, at: 0, route: [], from: { ...fromVan(mount, walker), y: walker.y - mount.y } };
+        return true;
+      }
       if (flying) {
         const heli = copter.state;
         if (heli.mode !== 'land') return bail(heli, false);
@@ -381,6 +503,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     // 건물 안으로 막 들어섰으면 그 건물을 돌려준다.
     update(dt, time, input) {
       let entered = null;
+      { const { x, z } = this.body; rides.gather(x, z); }
       if (rig) {
         const { x, z, yaw } = rig(dt);
         Object.assign(walker, { x, z, yaw, vx: 0, vz: 0, speed: 0, lift: 0 });
@@ -407,7 +530,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       } else if (spell.step(walker, dt, { afoot: !leap && !rig && !desk && !driving && !inside && !input.outside && !sky.elevator.riding, heightAt: ground.heightAt })) {
         sky.body.y = walker.y;
         member.person.visible = !spell.hides(walker);
-      } else if (!inside && (driving || ride || desk)) {
+      } else if (!inside && (driving || ride || hop || desk)) {
         // 차는 아래에서 움직인다
       } else if (leap) {
         stepLeap(dt, time, input);
@@ -426,7 +549,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
         // 막 나온 문은 다시 안쪽으로 향할 때만 연다.
         if (door && !input.outside && inward > .35 && walker.lift === 0) { passage = { door, out: false, at: 0 }; leftDoor = null; }
       }
-      if (!driving && !ride && !desk && !leap) {
+      if (!driving && !ride && !hop && !desk && !leap) {
         pose(dt, time);
         if (landed > 0) { const k = Math.min(1, landed / .3); member.pose(null, fallPose({ land: k })); member.person.position.y -= .13 * k; }
         if (rig) { member.pose(null, cameraPose()); member.equipment.visible = false; }
@@ -437,23 +560,25 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       if (adrift > 25) { copter.reset(); adrift = 0; }
       if (flying) { const { x, y, z } = copter.state; Object.assign(walker, { x, y, z }); }
       if (car) {
-        let order = driving && !flying && !ride && !halting ? input : { throttle: 0, turn: 0, lift: !driving && car.mode === 'air' ? -1 : 0, boost: false };      // 하늘에 두고 내린 차는 스스로 내려앉는다
-        if (halting) {
+        let order = driving && !flying && !mount && !ride && !halting ? input : { throttle: 0, turn: 0, lift: !driving && car.mode === 'air' ? -1 : 0, boost: false };      // 하늘에 두고 내린 차는 스스로 내려앉는다
+        if (halting && !mount) {
           if (!driving || flying) halting = false;
           else if (Math.abs(car.speed) > .35 && car.mode !== 'air') order = { ...order, throttle: car.speed > 0 ? -1 : car.mode === 'land' ? .3 : 0 };
           else if (!this.leave()) { halting = false; news.push({ type: 'stuck' }); }
         }
         driveVan(car, world, order, dt);
         if (!leap) sea.swim(car, time, dt, input.steady);
-        events = wreck.update(car, world, dt, driving && !flying);
-        if (driving && !flying && !ride) { walker.x = car.x; walker.z = car.z; }
+        if (driving && !flying && !mount && !ride) { walker.x = car.x; walker.z = car.z; }
         crew.van.pose(car, dt, input.steady ? 0 : time);
         if (ride) stepRide(dt, time, input.steady);
-        else if (driving && !flying) sit(rideShape(1), vanDoor, input.steady ? 0 : time);
+        else if (driving && !flying && !mount) sit(rideShape(1), vanDoor, input.steady ? 0 : time);
         const near = world.surface(car.x, car.z, car.y), wet = car.mode !== 'dive' && near.water > near.ground && car.y - near.water < .7;
         jet.update(car, order, wet ? (x, z) => { const here = world.surface(x, z, -1); return Math.max(here.ground, here.water); } : null, dt, time, input.steady, input.night);
         sub.update(car, order, world.deep.seaLevel, dt, time, input.steady, Math.min(1, input.night * .8 + car.depth / 26));
       }
+      if (mount) stepMount(dt, time, input, this);
+      const hitter = mount ?? car;
+      events = hitter || stirred ? wreck.update(hitter, world, dt, driving && !flying && !(mount && (hop || kinds[mount.kind].light))) : [];
       if (leap?.mode === 'swim') sea.swim(this.diver, time, dt, input.steady);
       else if (!car) sea.swim({ mode: 'land' }, time, dt, input.steady);
       gear.update(leap, walker, member, dt, time, input.steady);
