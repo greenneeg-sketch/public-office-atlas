@@ -1,5 +1,5 @@
 import { createCar, drive } from './street-motion.js?v=door';
-import { keepClear } from './deep-sea.js?v=deep';
+import { keepClear } from './deep-sea.js?v=sejong';
 
 // 취재차량이 땅을 달리고, 물에 뜨고, 하늘을 날고, 바닷속으로 잠수하는 계산. 화면과 떼어 두어 따로 시험한다.
 // world는 { surface(x, z, y) → { ground, water }, hits(x, z, low, high) }이다. 물이 없는 곳의 water는 -Infinity다.

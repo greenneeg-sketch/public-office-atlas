@@ -43,17 +43,18 @@ function limbGap(x, y, z) {
 
 // gap은 가장 가까운 단단한 것까지의 대략적인 거리(안쪽은 음수), away는 그것에서 멀어지는 방향이다.
 export function createDeep(seaLevel) {
-  const gap = (x, y, z) => Math.min(shellGap(x, y, z), limbGap(x, y, z), y - seabedAt(x, z));
-  return {
-    seaLevel, gap,
+  // gap은 다른 섬이 더해지면 바뀔 수 있어, 언제나 deep에 붙은 것을 부른다
+  const deep = {
+    seaLevel, gap: (x, y, z) => Math.min(shellGap(x, y, z), limbGap(x, y, z), y - seabedAt(x, z)),
     // 잠수할 만큼 깊은 바다인지
-    open: (x, z) => gap(x, seaLevel - 1.4, z) > 1,
+    open: (x, z) => deep.gap(x, seaLevel - 1.4, z) > 1,
     away(x, y, z) {
-      const e = .05, dx = gap(x + e, y, z) - gap(x - e, y, z), dy = gap(x, y + e, z) - gap(x, y - e, z), dz = gap(x, y, z + e) - gap(x, y, z - e);
+      const e = .05, { gap } = deep, dx = gap(x + e, y, z) - gap(x - e, y, z), dy = gap(x, y + e, z) - gap(x, y - e, z), dz = gap(x, y, z + e) - gap(x, y, z - e);
       const long = Math.hypot(dx, dy, dz) || 1;
       return [dx / long, dy / long, dz / long];
     }
   };
+  return deep;
 }
 
 // 몸을 단단한 것에서 clear만큼 떼어 놓는다. 부딪친 세기(0~1)를 돌려준다.

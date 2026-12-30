@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { besideCar, boardRoute, createWalker, doorstep, fromVan, inVan, personHits, rideShape, rideTime, turnBetween, vanDoor, vanSeat, vanStep, walk } from './street-motion.js?v=door';
 import { ridePose } from './crew-pose.js?v=shots';
 import { parking, plaza, skyAt, toStage } from './sky-plan.js?v=relay';
-import { createVan, driveVan } from './van-motion.js?v=door';
+import { createVan, driveVan } from './van-motion.js?v=sejong';
 import { besideHeli, flyHeli, heliBlocks } from './heli-motion.js?v=relay';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
@@ -31,7 +31,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
   world.hits = (x, z, low, high) => hits(x, z, low, high) || parked(x, z, low, high) || vanThere(x, z, low, high);
 
   function findDoors() {
-    for (const door of doors) door.step = doorstep(ground, door);
+    for (const door of doors) door.step = door.fixed ?? doorstep(ground, door);       // fixed는 문 앞 자리를 미리 아는 세종섬의 현관
   }
   function takeVan(later = false) {
     if (car) return;
@@ -62,8 +62,14 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
   };
   // 문 앞에 있는지, 안쪽으로 가고 있는지 본다.
   function doorNear(reach) {
-    return doors.find(({ step, building }) => step && (building.group.visible || building.halves)   // 갈라져 열린 의사당에도 들어간다
-      && Math.hypot(step.x - walker.x, step.z - walker.z) < reach);
+    let found, least = reach;
+    for (const door of doors) {
+      const { step, building, fixed } = door;
+      if (!step || fixed && walker.y >= .6 || !(building.group.visible || building.halves)) continue;   // 갈라져 열린 의사당에도 들어간다
+      const far = Math.hypot(step.x - walker.x, step.z - walker.z);
+      if (far < least) { least = far; found = door; }
+    }
+    return found;
   }
 
   function pose(dt, time) {
@@ -163,6 +169,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
     // 드나드는 동안과 안에 있는 동안 카메라가 바라볼 현관
     get doorway() { return passage?.door ?? inside; },
     get body() { return driving ? flying ? copter.state : car : walker; },
+    // inSky가 참이면 하늘섬 광장에서, { x, z, y, yaw, car }이면 그 자리에서 차와 함께 시작한다.
     begin(chosen, byVan = false, inSky = false) {
       // 하늘섬에서는 섬의 땅이 바로 필요하지 않다. 덜 쟀으면 걷는 동안 마저 잰다.
       if (inSky) { ground.survey.check(); world.survey.check(); } else ground.rebuild();
@@ -178,9 +185,14 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       if (member.tally) member.tally.visible = false;
       if (inSky) {                                       // 하늘섬 광장에 취재차량과 함께 선다
         takeVan(true);
+        if (inSky !== true) {
+          Object.assign(walker, { x: inSky.x, z: inSky.z, y: inSky.y, yaw: inSky.yaw });
+          Object.assign(car, inSky.car, { y: 0 });
+        } else {
         const [x, z] = toStage(plaza.u, plaza.w), [carX, carZ] = toStage(parking.u, parking.w);
         Object.assign(walker, { x, z, y: skyAt.y, yaw: skyAt.yaw + plaza.yaw });
         Object.assign(car, { x: carX, z: carZ, y: skyAt.y, yaw: skyAt.yaw + parking.yaw });
+        }
       }
       sky.body.y = walker.y; sky.body.cabin = 0;
       if (byVan) this.board();
@@ -242,7 +254,7 @@ export function createStreetPlay({ crew, ground, doors, world, wreck, jet, sub, 
       else member.equipment.visible = true;
       return true;
     },
-    nearDoor(reach) { return (driving ? doors.find(({ step }) => step && Math.hypot(step.x - this.body.x, step.z - this.body.z) < reach) : doorNear(reach)) ?? null; },
+    nearDoor(reach) { return (driving ? doors.find(({ step, fixed }) => step && (!fixed || this.body.y < .8) && Math.hypot(step.x - this.body.x, step.z - this.body.z) < reach) : doorNear(reach)) ?? null; },
     // 조직도 창을 닫으면 들어간 문으로 다시 나온다.
     comeOut() {
       passage = { door: inside, out: true, at: 0 };

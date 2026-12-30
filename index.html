@@ -99,6 +99,10 @@
     background: #204958; border: 1px solid #86b9c7; }
   .bell-tag { width: 72px; background: #7a5312; border-color: #f0cd84; }
   .sky-tag { width: 88px; background: #0c4d96; border-color: #a9d2ff; }
+  .gov-tag { width: 96px; background: #17694f; border-color: #a5dcc4; }
+  .walk-tag { width: 116px; height: 34px; font-size: 13px; background: #a85a10; border-color: #ffd9a0; }
+  .wing-tag { padding: 4px 10px; font-size: 13px; line-height: 1.2; text-align: center; background: #17523f; }
+  .wing-tag small { display: block; font-size: 11px; font-weight: 500; color: #cfeadd; }
   .live-tag { width: 84px; background: #a51d27; border-color: #f0a3a8; }
   .press-speech {
     position: absolute; top: 0; left: 0; width: 126px; height: 27px; padding: 0 6px;
@@ -343,6 +347,10 @@
     .label::after { content: ''; position: absolute; inset: -10px -4px; }   /* 작아도 누르기 쉽게 */
     .drone-tag { width: 38px; height: 24px; font-size: 11px; }
     .sky-tag { width: 74px; }
+    .gov-tag { width: 96px; }
+    .walk-tag { width: 104px; height: 32px; font-size: 12px; }
+    .wing-tag { padding: 3px 7px; font-size: 11px; }
+    .wing-tag small { font-size: 10px; }
     .live-tag { width: 66px; }
     .bell-tag { width: 58px; }
     .card { background: rgba(255,255,255,.97); }
@@ -496,7 +504,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","gwacheon-far.glb":"8de5e35f","gwacheon-island.glb":"512f230d","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sejong-far.glb":"e01f9693","sejong-island.glb":"2fc3985a","seoul-far.glb":"65069058","seoul-island.glb":"1984ad57","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -529,7 +537,8 @@
 <div id="scene" aria-label="공공기관과 한강 다리 3D 지도"></div>
 <p id="hint"><span id="character-prompt" hidden></span>드래그 360° 회전 · 휠/핀치 확대축소 · 건물 클릭하면 조직도가 열립니다
   <a href="https://open-meteo.com/" target="_blank" rel="noopener">기상 데이터 Open-Meteo</a>
-  <a href="https://sketchfab.com/3d-models/mt-rushmore-south-dakota-72a2247ea9b04208aad85cec397c4c1d" target="_blank" rel="noopener">러시모어산 모델 jerryfisher</a>
+  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">청사 배치 © OpenStreetMap</a>
+    <a href="https://sketchfab.com/3d-models/mt-rushmore-south-dakota-72a2247ea9b04208aad85cec397c4c1d" target="_blank" rel="noopener">러시모어산 모델 jerryfisher</a>
   <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 · 수정함</a>
 </p>
 <div id="drone-frame" hidden></div>
@@ -587,6 +596,7 @@
     <button type="button" id="van-boost" hidden>부스터<kbd>Shift</kbd></button>
     <button type="button" id="ship-fire" hidden>용머리 불<kbd>E</kbd></button>
     <button type="button" id="drone-shape" hidden></button>
+    <button type="button" id="boat-dock" hidden>내리기<kbd>G</kbd></button>
     <button type="button" id="film-open" hidden>촬영<kbd>C</kbd></button>
     <div id="film-trigger" hidden>
       <div class="film-modes" role="group" aria-label="사진과 동영상"><button type="button" data-mode="photo">사진</button><button type="button" data-mode="video">영상</button></div>
@@ -643,9 +653,11 @@ import { createPressDrones } from './src/press-drones.js?v=door';
 import { createPressRotation } from './src/press-crew.js?v=shots';
 import { kinds, least, most, shots } from './src/field-edit-plan.js?v=shots';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=shots';
+import { createStreetPlay } from './src/street-play.js?v=sejong';
 import { createVanWorld } from './src/van-world.js?v=survey';
 import { createSkyIsland } from './src/sky-island.js?v=shots';
+import { createGovIsland, shadeIsles } from './src/gov-island.js?v=gov';
+import { addIsles, harborIsles, isleAt, isles, nearIsle, toStageAt } from './src/gov-plan.js?v=gov';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
@@ -654,9 +666,9 @@ import { heliSpeed } from './src/heli-motion.js?v=relay';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=van';
 import { createVanJet } from './src/van-jet.js?v=door';
 import { createVanSub } from './src/van-sub.js?v=door';
-import { createUndersea } from './src/undersea.js?v=light';
-import { createDeep } from './src/deep-sea.js?v=deep';
-import { vanSpeed } from './src/van-motion.js?v=door';
+import { createUndersea } from './src/undersea.js?v=sejong';
+import { createDeep } from './src/deep-sea.js?v=sejong';
+import { vanSpeed } from './src/van-motion.js?v=sejong';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
 import { boatSpeed, createBoat, sail } from './src/boat-motion.js';
 import { createBattle } from './src/sea-battle.js';
@@ -3182,6 +3194,9 @@ const updateChristmas = createChristmas({
   trees: kaijuTrees.map(({ x, z, group }, i) => ({ x, z, scale: group.scale.x, kind: species[i % species.length] }))
 });
 const skyIsland = createSkyIsland({ parent: islandStage, sky, reducedMotion });
+// 본섬은 거북이 등에 실려 떠오르거나 헤엄친다. 청사 섬들은 바다에 따로 서 있어 함께 들리지 않는다.
+const govIslands = isles.map(isle => createGovIsland({ isle, parent: scene, drawFlag: drawTaegeukgi, scene, camera, renderer, sky, reducedMotion, coarse: smallScreen, onPlan: plan => openGovDoors(isle, plan) }));
+const islandOf = isle => govIslands.find(island => island.isle === isle) ?? null;
 const liveBillboard = createLiveBillboard({ parent: islandStage, loadScenery, lampMaterial, x: -12.6, z: 16.2, yaw: .24 });
 const newYear = createNewYear({ parent: islandStage, loadScenery, lampGlow, ambient, ocean, small: matchMedia('(max-width: 700px)').matches, x: -5, z: 18.2, yaw: .1 });
 let sceneW = innerWidth, sceneH = innerHeight;
@@ -3275,7 +3290,11 @@ addEventListener('pointerup', e => {
   }
   if (hits.length) selectBuilding(hits[0].object.userData.building);
   else if (skyIsland.ready && ray.intersectObject(skyIsland.touch).length) startSkyVisit();
-  else if (moonUnder(pointer.x, pointer.y, r.width, r.height) && santaSeason()) santa.call(t);
+  else {
+    const here = govHere(), hit = govIslands.filter(island => island.ready && island !== here).map(island => [island, ray.intersectObject(island.touch)[0]?.distance ?? Infinity]).sort((a, b) => a[1] - b[1])[0];
+    if (hit?.[1] < Infinity) visitGov(hit[0]);
+    else if (moonUnder(pointer.x, pointer.y, r.width, r.height) && santaSeason()) santa.call(t);
+  }
 });
 
 // 가끔 하늘을 지나가는 UFO
@@ -3848,6 +3867,9 @@ const droneShapeButton = document.querySelector('#drone-shape');
 const shipFireButton = document.querySelector('#ship-fire');
 const vanBoostButton = document.querySelector('#van-boost');
 const filmOpenButton = document.querySelector('#film-open');
+const dockButton = document.querySelector('#boat-dock');
+let dockAt = null;      // 지금 배를 댈 수 있는 섬
+dockButton.addEventListener('click', () => { if (dockAt) walkGov(dockAt, 'quay'); });
 const characterStopButton = document.querySelector('#character-stop');
 const characterRiseButton = document.querySelector('#character-rise');
 const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론', street: '기자', boat: '거북선', screen: '전광판' };
@@ -4060,6 +4082,11 @@ addEventListener('keydown', event => {
   if (characterView.kind === 'boat' && (event.key === 'Shift' || event.code === 'KeyF')) {
     event.preventDefault();
     characterKeyboard.set(event.code, 'boost');
+    return;
+  }
+  if (characterView.kind === 'boat' && event.code === 'KeyG' && !dockButton.hidden) {
+    event.preventDefault();
+    if (dockAt) walkGov(dockAt, 'quay');
     return;
   }
   if (characterView.kind === 'boat' && event.code === 'KeyE') {
@@ -4795,6 +4822,59 @@ skyTag.hidden = true;
 skyTag.addEventListener('click', () => { if (!characterView) startSkyVisit(); });
 sceneEl.append(skyTag);
 const skyLabel = { el: skyTag, width: 88, height: 32 };
+// 바다 건너 청사 섬들: 멀리서는 이름표 하나, 가까이 가면 청사 동마다 기관 이름표가 붙는다
+const govHere = () => characterView ? null : govIslands.find(island => island.ready && island.near(controls.target)) ?? null;
+function visitGov(island) {
+  if (characterView) return;
+  island.prepare();
+  const target = island.centre(new THREE.Vector3()), { from, far, tall } = island.isle.view;
+  target.y = 1; target.z += 1;
+  island.survey().catch(() => {});
+  flyTo(target, camera.aspect < .75 ? tall : far, .74, new THREE.Vector3(...from));
+  fly.slow = true;
+}
+const govTags = govIslands.map(island => {
+  const { name } = island.isle, el = document.createElement('button');
+  el.type = 'button'; el.className = 'label drone-tag gov-tag'; el.textContent = name; el.hidden = true;
+  el.setAttribute('aria-label', `바다 건너 ${name} 섬으로 가기`);
+  el.addEventListener('click', () => visitGov(island)); sceneEl.append(el);
+  return { island, label: { el, width: 96, height: 32 } };
+});
+const walkTag = document.createElement('button');
+walkTag.type = 'button'; walkTag.className = 'label drone-tag walk-tag'; walkTag.textContent = '기자로 둘러보기'; walkTag.hidden = true;
+walkTag.setAttribute('aria-label', '기자가 되어 이 섬을 걸어 다니기');
+walkTag.addEventListener('click', () => { const island = govHere(); if (island) walkGov(island, 'plaza'); }); sceneEl.append(walkTag);
+const walkLabel = { el: walkTag, width: 116, height: 34 };
+// 광장이나 선착장에 취재차량과 함께 선다
+function walkGov(island, where) {
+  island.prepare();
+  island.survey().then(plan => {
+    const { at, yaw, car, carYaw } = plan[where], { isle } = island;
+    if (characterView && characterView.kind !== 'boat') return;
+    if (characterView) stopCharacter(clock.getElapsedTime());
+    startStreetPlay(null, { ...toStageAt(isle, at), y: where === 'quay' ? plan.pier.height : 0, yaw, car: { ...toStageAt(isle, car), yaw: carYaw } });
+  }).catch(() => {});
+}
+// 섬들의 배치표를 차례로 받아 어디로 가든 땅이 있게 한다
+const surveyIsles = () => govIslands.reduce((before, island) => before.then(() => island.survey()).catch(() => {}), Promise.resolve());
+// 배치표를 받으면 기관마다 하나씩 현관이 생긴다. 들어가면 그 기관의 사람들이 나온다
+function openGovDoors(isle, plan) {
+  const island = islandOf(isle);
+  for (const { id, x, z, yaw, height } of plan.doors) {
+    const site = island.sites.find(site => site.id === id), sin = Math.sin(yaw), cos = Math.cos(yaw), place = toStageAt(isle, [x, z]);
+    Object.assign(site, { x, z, y: height, yaw });
+    streetDoors.push({ building: { id, name: site.name, group: island.root, gov: { island, site } }, ...place, yaw, height: 0, inner: { x: place.x - sin * .5, z: place.z - cos * .5 },
+      fixed: { x: place.x + sin * .36, z: place.z + cos * .36, distance: .36 } });
+  }
+  streetPlay.findDoors();
+}
+const wingLabels = govIslands.flatMap(island => island.sites.map(site => {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'label wing-tag'; el.hidden = true;
+  el.append(site.name, Object.assign(document.createElement('small'), { textContent: site.wing }));
+  el.addEventListener('click', () => showMinistry(island, site)); sceneEl.append(el);
+  return { el, site, island, width: 0, height: 0 };
+}));
 const droneBearing = document.querySelector('#drone-bearing');
 const droneArrow = document.querySelector('#drone-arrow');
 const dronePhotoStatus = document.querySelector('#drone-photo-status');
@@ -5005,6 +5085,7 @@ const vanWorld = createVanWorld({
   }, withWholeBuildings)
 });
 addSky(streetGround, vanWorld, skyIsland.body);
+addIsles(streetGround, vanWorld, deep, skyIsland.body, isle => islandOf(isle).ground);
 // 드론 중계망: 속보 훈련이 뜨면 드론 세 대가 현장으로 가고, 화면이 전광판과 하늘섬으로 들어온다
 const relaySite = (name, building, x, z) => { const { x: px, y: pz } = forecourtPoint(building, x, z); return { name, x: px, z: pz, yaw: buildingFacing(building) }; };
 const droneRelay = createDroneRelay({ parent: islandStage, station: { x: -12.6, y: 4.25, z: 16.2 }, island: [skyAt.x, skyAt.y + 36, skyAt.z],
@@ -5025,13 +5106,14 @@ const portalAt = forecourtPoint(assemblyBuilding, -1.75, 3.0);
 const spell = createSpell({ x: portalAt.x, z: portalAt.y, yaw: assemblyRotation });
 const portalRoom = { near: createMagicPortal({ parent: islandStage, radius: 1.16, deep: redRing.deep / 2 + .01, count: coarsePointer ? 700 : 1200 }), far: createMagicPortal({ parent: islandStage, radius: 1.02, count: coarsePointer ? 700 : 1200 }) };
 portalRoom.near.set({ ...gate, y: skyAt.y + redRing.v });
-const streetPlay = createStreetPlay({
-  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli, spell,
-  doors: BUILDINGS.map(building => {
+const streetDoors = BUILDINGS.map(building => {
     const [x, height, z] = entranceFixtures[building.id] ?? [0, .33, .95];
     const center = forecourtPoint(building, x, 0), inner = forecourtPoint(building, x, z - .55);
     return { building, x: center.x, z: center.y, yaw: buildingFacing(building), inner: { x: inner.x, z: inner.y }, height };
-  })
+  });
+const streetPlay = createStreetPlay({
+  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli, spell,
+  doors: streetDoors
 });
 let vanControls = '', vanLift = { way: 0, until: 0 }, vanBurstUntil = 0, vanDistance = 3.9, vanStart = 0;
 const streetTip = document.querySelector('#street-tip');
@@ -5057,6 +5139,7 @@ function startStreetPlay(member, inSky = false) {
   if (!beginCharacterControl('street')) return;
   const time = clock.getElapsedTime();
   islandTurtle.cancel(time);
+  surveyIsles();
   streetPlay.begin(member, !member && !inSky, inSky);
   characterOrbit.yaw = streetPlay.body.yaw + Math.PI;
   skySeen = studioSeen = suiteSeen = false; liftShown = null;
@@ -5088,6 +5171,7 @@ function endStreetPlay() {
   filmMode.close();
   updatePressCrew.light(0);
   streetPlay.end();
+  for (const island of govIslands) island.raise();
   document.body.classList.remove('street-playing', 'street-inside', 'van-driving', 'at-desk');
   editDesk.hidden = true; watching = false; deskSeen = '';
   boatGauge.hidden = true; boatGauge.classList.remove('boosting');
@@ -5371,12 +5455,27 @@ function skyMessage(time) {
   if (time - streetStart > 9) return '';
   return home ? '공개 자료로 재구성한 로비예요 · 왼쪽 유리 승강기를 타거나 오른쪽 뉴스 스튜디오에 들어가 보세요' : 'SBS 하늘섬 · 유리문으로 들어가 승강기를 타면 옥상에 SBS 헬기가 있어요';
 }
+let govSeen = '', govStart = 0;
+const govTips = {
+  sejong: { roof: '옥상정원 · 구름다리를 건너면 1동부터 15동까지 이어져 있어요', ground: '세종섬 · 부처 현관으로 들어가거나, 바깥 계단으로 옥상정원에 올라가 보세요' },
+  gwacheon: { roof: '관악산 · 꼭대기 송신탑까지 걸어서 올라갈 수 있어요', ground: '과천섬 · 청사 현관으로 들어가거나, 뒤편 관악산에 올라가 보세요' },
+  seoul: { roof: '정부서울청사 옥상 · 광화문광장이 내려다보여요', ground: '서울섬 · 청사 현관으로 들어가거나, 광화문 무지개문을 지나가 보세요' }
+};
+function govMessage(isle, time) {
+  const { body, driving } = streetPlay, where = driving ? 'ride' : body.y > .8 ? 'roof' : 'ground', key = isle.id + where;
+  if (streetPlay.nearDoor(driving ? 3 : 2.4) && body.y < .8 || !driving && (streetPlay.canBoard() || streetPlay.canFly())) return null;
+  if (govSeen !== key) { govSeen = key; govStart = time; }
+  if (time - govStart > 9) return driving ? null : '';
+  return govTips[isle.id][where] ?? null;
+}
 function streetMessage(time) {
   if (streetPlay.busy) return '';
   if (streetNote && time < streetNote.until) return streetNote.text;
   if (streetPlay.atDesk) return deskMessage();
   if (streetPlay.canEdit()) return coarsePointer ? '현장 편집석 · 편집 단추를 누르면 앉아서 편집합니다' : '현장 편집석 · F를 누르면 앉아서 편집합니다';
   if (skyIsland.near(streetPlay.body)) return skyMessage(time);
+  const onIsle = isleAt(streetPlay.body.x, streetPlay.body.z);
+  if (onIsle) { const text = govMessage(onIsle, time); if (text !== null) return text; }
   const door = streetPlay.nearDoor(streetPlay.driving ? 3 : 2.4);
   if (door && !(streetPlay.flying && (streetPlay.vehicle.altitude > 3 || streetPlay.vehicle.refused))) return `${door.building.name} · ${streetPlay.driving ? `${streetPlay.flying ? '헬기' : '차'}에서 내려 현관으로 들어가세요` : '현관으로 들어가면 조직도가 열립니다'}`;
   if (streetPlay.canFly()) return coarsePointer ? 'SBS 헬기 · 타기 단추를 누르세요' : 'SBS 헬기 · F를 누르면 탑니다';
@@ -5467,6 +5566,12 @@ function updateStreet(time, panelOpen) {
     lift: steering.lift || (time < vanLift.until ? vanLift.way : 0), boost: steering.boost || time < vanBurstUntil,
     steady: reducedMotion.matches, night: lampMaterial.emissiveIntensity / 1.9, crewMoving: !reducedMotion.matches && !panelOpen });
   streetJump = false;
+  const mover = streetPlay.vehicle;
+  if (mover && isleAt(mover.x, mover.z)) skyIsland.body.y = mover.y;
+  if (streetPlay.car || mover) {
+    const vehicle = mover ?? streetPlay.car, trees = govIslands.reduce((sum, island) => sum + island.knock(nearIsle(island.isle, vehicle.x, vehicle.z) ? vehicle : null, streetPlay.flying ? 1.1 : .62, dt), 0);
+    if (trees) mapSound.play('hit', null, hearing, .55);
+  }
   if (spell.jumped) {            // 의사당 앞에 내려섰다. 땅을 마저 재고, 포탈을 마주 보는 자리에서 기다린다
     for (const survey of surveys.slice(0, 2)) { survey.check(); survey.finish(); }
     streetPlay.findDoors();
@@ -5481,7 +5586,7 @@ function updateStreet(time, panelOpen) {
     clearCharacterInput();
     streetPanelSeen = false;
     document.body.classList.add('street-inside');
-    selectBuilding(entered, false);
+    if (entered.gov) showMinistry(entered.gov.island, entered.gov.site, false); else selectBuilding(entered, false);
   }
   const { body, driving } = streetPlay;
   if (filmMode.on) {
@@ -5542,6 +5647,7 @@ const waterways = createWaterways({
   // 해안 모래는 강어귀에서 그리지 않는 부분이 있어 윤곽선으로 따로 막는다.
   scan: createStageScan(islandStage, mesh => mesh.name === 'island-shore' ? 'skip' : streetKind(mesh), withWholeBuildings)
 });
+harborIsles(waterways, isle => islandOf(isle).ground);
 const boatGauge = document.querySelector('#boat-gauge');
 const boatGaugeText = boatGauge.querySelector('b');
 let boat = null, boatBurstUntil = 0, boatDistance = 5, boatStart = 0;
@@ -5553,6 +5659,7 @@ function startBoatControl() {
   islandTurtle.cancel(time);
   streetGround.rebuild();
   waterways.rebuild();
+  surveyIsles();
   const { x, z, yaw, speed } = updateCruise.place(reducedMotion.matches);
   boat = createBoat(x, z, yaw, speed);
   updateCruise.hold(boat);
@@ -5569,7 +5676,7 @@ function startBoatControl() {
 function endBoatControl(time) {
   updateCruise.release(time);
   shipBattle.clear();
-  boat = battle = null;
+  boat = battle = null; dockButton.hidden = true; dockAt = null;
   document.body.classList.remove('boat-playing');
   Object.assign(controls, { minDistance: 5, minPolarAngle: Math.PI * .08, maxPolarAngle: Math.PI * .46 });
   boatGauge.hidden = true;
@@ -5605,13 +5712,18 @@ function followBoat(time) {
   boatDistance = THREE.MathUtils.damp(boatDistance, wanted, 2.5, dt);
   controls.target.set(boat.x, updateCruise.waterHeight(boat.x, boat.z, 0) + .55, boat.z).add(islandVoyage.position);
   chaseCamera(boat.x, boat.z, polar, boatDistance, dt);
+  const besideIsle = isleAt(boat.x, boat.z, 8), harbor = besideIsle && islandOf(besideIsle).plan ? islandOf(besideIsle) : null;
+  const pierHead = harbor && toStageAt(besideIsle, harbor.plan.pier.at.map((v, i) => v + harbor.plan.pier.out[i] * 6.6));
+  const canDock = Boolean(pierHead) && Math.abs(boat.speed) < 3 && Math.hypot(boat.x - pierHead.x, boat.z - pierHead.z) < 4.2;
+  dockAt = canDock ? harbor : null;
+  if (dockButton.hidden === canDock) dockButton.hidden = !canDock;
   const text = `${Math.round(Math.abs(boat.speed) * 4)}노트${boat.boosting > .3 ? ' · 부스터' : ''}${battle.left ? ` · 적선 ${battle.left}척` : battle.sunk ? ` · 격침 ${battle.sunk}척` : ''}`;
   if (boatGaugeText.textContent !== text) {
     boatGaugeText.textContent = text;
     boatGauge.style.setProperty('--pace', Math.min(1, Math.abs(boat.speed) / boatSpeed.boost).toFixed(3));
   }
   boatGauge.classList.toggle('boosting', boat.boosting > .3);
-  const message = time < shipNewsUntil ? shipNews : time - boatStart > 12 ? ''
+  const message = time < shipNewsUntil && !canDock ? shipNews : canDock ? `${besideIsle.short} 선착장 · ${coarsePointer ? '내리기를' : 'G를'} 누르면 섬에 내립니다` : harbor ? `${besideIsle.short}섬 · 나무 선착장에 천천히 배를 대 보세요` : time - boatStart > 12 ? ''
     : coarsePointer ? '왼쪽 스틱으로 운전 · 먼바다로 나가면 적선이 나타납니다'
     : 'WASD 운전 · Shift 부스터 · Space 대포 · E 용머리 불 · 먼바다로 나가면 적선이 나타납니다';
   const loading = battle.loading > .05 ? 'true' : 'false';
@@ -5747,6 +5859,9 @@ if (pace.light) applyPace();
   if (!skyGuest && skyIsland.studio.air) skyIsland.studio.air = false;
   tendSurveys();
   skyIsland.shade(sun, skyGuest);
+  const lookedAt = govIslands.find(island => island.ready && island.near(controls.target)) ?? null;
+  shadeIsles(sun, lookedAt, characterView ? { x: controls.target.x - islandVoyage.position.x, z: controls.target.z - islandVoyage.position.z } : null);
+  for (const island of govIslands) island.update(t, camera, lampMaterial.emissiveIntensity / 1.9, undersea.under);
   { const roofed = skyGuest ? skyIsland.roofed(skyGuest) : 0, night = lampMaterial.emissiveIntensity / 1.9; indoorLight += (roofed * (.22 + .5 * night) + (1 - roofed) * .3 * night - indoorLight) * .08; updatePressCrew.indoor(indoorLight); }
   skyIsland.studio.show.weather = updateMapEnvironment.sky.reading?.info ?? null;
   skyIsland.update(t, Math.min(.05, frameMs / 1000), camera, lampMaterial.emissiveIntensity / 1.9, skyGuest);
@@ -5914,6 +6029,52 @@ if (pace.light) applyPace();
     }
   }
   skyTag.hidden = !showSky;
+  const isleNow = govHere();
+  const bound = vanAtWheel() && !undersea.under ? streetPlay.vehicle : onBoat ? boat : null, afoot = characterView?.kind === 'street' && !filmMode.on && !undersea.under ? streetPlay.body : null;
+  for (const { island, label } of govTags) {
+    const { isle } = island, { el } = label;
+    let shown = false;
+    if (island.ready && !panelOpen && (characterView ? bound && !nearIsle(isle, bound.x, bound.z) : island !== isleNow)) {
+      const v = island.root.localToWorld(labelVector.set(0, isle.tag, 0)).project(camera);
+      shown = v.z >= -1 && v.z <= 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1;
+      // 세로 화면에서는 섬이 옆 끝에 걸친다. 이름표를 가장자리에 붙여 거기 있음을 알린다
+      const aside = !shown && !isleNow && !characterView && camera.aspect < .75 && v.z <= 1 && Math.abs(v.x) < 2.6 && Math.abs(v.y) < 1 ? Math.sign(v.x) : 0;
+      if (aside) shown = true;
+      const tagText = `${aside < 0 ? '◀ ' : ''}${isle.name}${aside > 0 ? ' ▶' : ''}`;
+      if (el.textContent !== tagText) el.textContent = tagText;
+      if (shown) { label.anchorX = aside < 0 ? 56 : aside > 0 ? sceneW - 56 : (v.x * .5 + .5) * sceneW; label.anchorY = (-v.y * .5 + .5) * sceneH; visibleLabels.push(label); }
+    }
+    if (el.hidden === shown) el.hidden = !shown;
+  }
+  // 다른 청사에 가려진 부처의 이름표는 걸을 때 띄우지 않는다
+  const inSight = ({ at }, { x, y, z }) => {
+    const fromX = camera.position.x - islandVoyage.position.x, fromZ = camera.position.z - islandVoyage.position.z, toX = at.x + x, toZ = at.z + z;
+    for (let k = 1; k < 16; k++) {
+      const t = k / 18;
+      if (streetGround.topAt(fromX + (toX - fromX) * t, fromZ + (toZ - fromZ) * t) > camera.position.y + (y + .2 - camera.position.y) * t + .1) return false;
+    }
+    return true;
+  };
+  const inBand = far => far > 5 && far < 24;       // 걸을 때 바로 앞 건물은 현판이 대신한다
+  for (const label of wingLabels) {
+    const { el, site, island } = label, { isle } = island;
+    let shown = site.y !== undefined && !panelOpen && (isleNow ? isleNow === island && !fly : Boolean(afoot && nearIsle(isle, afoot.x, afoot.z) && inBand(Math.hypot(isle.at.x + site.x - afoot.x, isle.at.z + site.z - afoot.z))));
+    if (shown) {
+      const v = island.root.localToWorld(labelVector.set(site.x, site.y + .5, site.z)).project(camera);
+      shown = v.z >= -1 && v.z <= 1 && Math.abs(v.x) <= 1.02 && Math.abs(v.y) <= 1.02 && (!afoot || inSight(isle, site));
+      label.anchorX = (v.x * .5 + .5) * sceneW; label.anchorY = (-v.y * .5 + .5) * sceneH;
+    }
+    if (el.hidden === shown) el.hidden = !shown;
+    if (!shown) continue;
+    if (!label.width) { label.width = el.offsetWidth; label.height = el.offsetHeight; }
+    visibleLabels.push(label);
+  }
+  const showWalk = Boolean(isleNow?.plan) && !panelOpen && !fly;
+  if (showWalk) {
+    const [x, z] = isleNow.plan.plaza.at, v = isleNow.root.localToWorld(labelVector.set(x, .9, z)).project(camera);
+    walkLabel.anchorX = (v.x * .5 + .5) * sceneW; walkLabel.anchorY = (-v.y * .5 + .5) * sceneH; visibleLabels.push(walkLabel);
+  }
+  if (walkTag.hidden === showWalk) walkTag.hidden = !showWalk;
   let showDrone = false;
   if (!characterView && !panelOpen) {
     const v = drone.model.getWorldPosition(labelVector);
@@ -6147,6 +6308,35 @@ for (const b of BUILDINGS) {
   btn.addEventListener('click', () => selectBuilding(b));
   b.button = btn; buttonsEl.append(btn);
 }
+// 청사 단추는 섬으로 데려가고, 기관 이름표나 목록을 누르면 그 기관의 사람들이 나온다
+for (const island of govIslands) {
+  const button = document.createElement('button');
+  button.className = 'bldg-btn'; button.textContent = `${island.isle.short}청사`;
+  button.addEventListener('click', () => {
+    stopCharacter(clock.getElapsedTime());
+    if (panel.classList.contains('open')) closePanel();
+    mapSound.play('tap', null, hearing); visitGov(island);
+  });
+  buttonsEl.append(button);
+}
+let govPanel = null;      // 청사 섬에서 연 창이면 닫을 때 돌아갈 섬
+function showMinistry(island, site, moveCamera = true) {
+  mapSound.play('tap', null, hearing);
+  openPanel(); govPanel = moveCamera ? island : null; backTo = null;
+  const offices = officeholdersOn(catalog, selectedDate || catalog.asOf, !selectedDate).filter(office => site.offices.includes(office.id))
+    .sort((a, b) => site.offices.indexOf(a.id) - site.offices.indexOf(b.id));
+  const cards = offices.flatMap(office => office.holders.map(holder => {
+    const person = atlas.search(searchOpts({ id: holder.assemblyMemberId ?? holder.id })).data[0], role = person?.roles.find(role => role.id === office.id);
+    return role ? personCard(person, role.title, role) : '';
+  })).join('');
+  panel.innerHTML = `<section class="card"><button class="close" data-close aria-label="닫기">✕</button><h2>${esc(site.name)}</h2>
+    <div class="sub">${esc(island.isle.name)} ${esc(site.wing)} · 인물을 클릭하면 상세가 열립니다</div>
+    <div class="org"><div class="node">${esc(site.name)}</div><div class="stem"></div><div class="people">${cards}</div></div>
+    <a class="building-reference" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">청사 배치 자료 © OpenStreetMap 기여자</a></section>`;
+  bindPeople(panel);
+  if (!moveCamera) return;
+  flyTo(island.root.localToWorld(new THREE.Vector3(site.x, 1, site.z)), 15, 1.0, new THREE.Vector3(Math.sin(site.yaw), .2, Math.cos(site.yaw)));
+}
 const menuToggle = document.querySelector('#menu-toggle');
 function setMenu(open) {
   if (open === header.classList.contains('menu-open')) return;
@@ -6170,7 +6360,7 @@ function closePanel() {
   panel.classList.remove('open'); current = null; ring.visible = false;
   history.replaceState(null, '', atlasLink(location.href));
   for (const x of BUILDINGS) x.button.setAttribute('aria-pressed', 'false');
-  homeView();
+  if (govPanel && !characterView) { const island = govPanel; govPanel = null; visitGov(island); } else homeView();
 }
 function executiveChart() {
   const offices = officeholdersOn(catalog, selectedDate || catalog.asOf, !selectedDate);
@@ -6352,7 +6542,7 @@ function selectBuilding(b, moveCamera = true) {
     return;
   }
   mapSound.play('tap', null, hearing);
-  current = b; backTo = null; openPanel();
+  govPanel = null; current = b; backTo = null; openPanel();
   history.replaceState(null, '', atlasLink(location.href, { building: b.id }));
   if (moveCamera) flyTo(new THREE.Vector3(b.x, b.focusHeight ?? 1.1, b.z), 11.5, .95);
   ring.visible = true; ring.position.set(b.x, .03, b.z);
