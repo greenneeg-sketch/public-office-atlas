@@ -1,9 +1,15 @@
 name: 국회의원 명부 대조 + 인사 자동 반영
 on:
   schedule:
+    # 3시간마다 실행은 Cloudflare(workers/update-check/hourly.js)가 맡는다. 이 예약은 그쪽이 멈췄을 때의 예비다.
     - cron: '23 */3 * * *'
     - cron: '43 0 * * *'
   workflow_dispatch:
+    inputs:
+      coverage:
+        description: '전체 직책 점검도 함께'
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths:
@@ -120,7 +126,7 @@ jobs:
   coverage:
     name: Verify all organization chart positions
     needs: observe
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '43 0 * * *') }}
+    if: ${{ !cancelled() && (inputs.coverage || github.event.schedule == '43 0 * * *') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

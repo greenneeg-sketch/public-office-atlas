@@ -119,7 +119,8 @@ export function actingIn(title, keywords) {
     const kw = START + role(keyword) + '\\s*(?:직무|권한)\\s?대행';
     const name = firstName(title, keyword, [
       { source: `${NAME_BEFORE}[,\\s]\\s*${kw}` },
-      { source: `${kw}\\s*(?:에|으로|로)?\\s*${NAME}` }
+      // 붙여 쓴 "권한대행인데"의 '인데'는 이름이 아니다. 조사나 빈칸 뒤에 오는 것만 이름으로 읽는다.
+      { source: `${kw}(?:\\s*(?:에|으로|로)\\s*|\\s+)${NAME}` }
     ]);
     if (name) return name;
   }

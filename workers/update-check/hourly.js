@@ -2,9 +2,10 @@
 // 17분 실행이 실패했으면 29분에 한 번 더 부른다. 성공했거나 도는 중이면 겹쳐 부르지 않는다.
 const WORKFLOW = 'personnel-watch.yml';
 const RECENT_MS = 40 * 60 * 1000;
-// 하루 한 번(UTC) 도는 대조. 어제 늦게 돈 예비 실행 때문에 오늘 것을 건너뛰지 않게 3시간만 본다.
-const DAILY = { '47 21 * * *': 'official-pages.yml', '19 23 * * *': 'secretariat-roster.yml' };
-const DAILY_RECENT_MS = 3 * 3600 * 1000;
+// 매시간보다 드물게(UTC) 도는 대조. 하루 한 번 도는 것은 어제 늦게 돈 예비 실행 때문에 오늘 것을 건너뛰지 않게 3시간만 본다.
+const ASSEMBLY = 'assembly-observations.yml';
+const DAILY = { '47 21 * * *': 'official-pages.yml', '19 23 * * *': 'secretariat-roster.yml', '41 */3 * * *': ASSEMBLY };
+const DAILY_RECENT_MS = 3 * 3600 * 1000, ASSEMBLY_RECENT_MS = 90 * 60 * 1000;
 export const dailyWorkflow = cron => DAILY[cron] ?? null;
 
 // 이미 돌고 있거나 40분 안에 성공한 실행이 있으면 다시 부르지 않는다.
@@ -17,7 +18,10 @@ export function alreadyChecked(runs, now, recent = RECENT_MS) {
 
 // request(path, init)는 GitHub API를 부른다. 결과는 { at, result }로 남긴다.
 export const hourlyCheck = (request, repo, now, wait) => startWorkflow(request, repo, WORKFLOW, { ref: 'main', inputs: { scan: 'regular' } }, RECENT_MS, now, wait);
-export const dailyCheck = (request, repo, workflow, now, wait) => startWorkflow(request, repo, workflow, { ref: 'main' }, DAILY_RECENT_MS, now, wait);
+// 국회의원 명부는 3시간마다 대조하고, 오래 걸리는 전체 직책 점검은 그중 하루 한 번(한국 시간 오전 9시대)만 함께 돌린다.
+export const dailyCheck = (request, repo, workflow, now = Date.now(), wait) => workflow === ASSEMBLY
+  ? startWorkflow(request, repo, workflow, { ref: 'main', inputs: { coverage: new Date(now).getUTCHours() === 0 } }, ASSEMBLY_RECENT_MS, now, wait)
+  : startWorkflow(request, repo, workflow, { ref: 'main' }, DAILY_RECENT_MS, now, wait);
 
 async function startWorkflow(request, repo, workflow, body, fresh, now = Date.now(), wait = ms => new Promise(r => setTimeout(r, ms))) {
   const base = `/repos/${repo}/actions/workflows/${workflow}`;

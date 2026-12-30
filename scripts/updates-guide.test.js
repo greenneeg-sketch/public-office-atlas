@@ -13,7 +13,7 @@ const JOBS = {
   'personnel-watch.yml check': '매시간 인사 뉴스를 검색하고',
   'personnel-watch.yml courts': '법원장은 매시간 몇 곳씩 돌아가며 법원 홈페이지에서',
   'personnel-watch.yml stalled': '점검이 멈추거나',
-  'assembly-observations.yml observe': '국회의원 명단을 확인합니다',
+  'assembly-observations.yml observe': '국회의원은 3시간마다',
   'assembly-observations.yml coverage': '어디까지 자동인가요?',
   'official-pages.yml compare': '정부 기관',
   'official-pages.yml north-korea': '북한',
@@ -26,7 +26,7 @@ const JOBS = {
   'secretariat-roster.yml agencies': '부처가 새로 생기거나 없어졌는지'
 };
 // 실제로 점검을 부르는 시각(UTC) → 안내 페이지에서 쓰는 말
-const TIMES = { '17,29 * * * *': '매시간', '47 21 * * *': '매일 아침', '19 23 * * *': '매일 아침' };
+const TIMES = { '17,29 * * * *': '매시간', '47 21 * * *': '매일 아침', '19 23 * * *': '매일 아침', '41 */3 * * *': '3시간마다' };
 
 test('자동 점검 작업은 모두 안내 페이지에 설명되어 있다', () => {
   const folder = new URL('../.github/workflows/', import.meta.url);

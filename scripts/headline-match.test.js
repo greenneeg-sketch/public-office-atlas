@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { officeTargets, detectSuccessors, detectVacancies, detectActing, applyVacancy, applyActing, applySuccessor } from '../src/extended-autoapply.js';
+import { actingIn, cleanTitle } from '../src/headline-match.js';
 import { applyAppointment } from '../src/appointment-autoapply.js';
 import { createSearch, incomplete } from './personnel-search.js';
 
@@ -169,4 +170,13 @@ test('공석이던 장관이 후보 목록을 거쳐 임명되면 공석과 직�
   assert.equal(catalog.offices.find(o => o.id === 'education-minister').vacant, undefined);
   const open = catalog.terms.filter(t => t.officeId.startsWith('education-minister') && !t.endsOn);
   assert.deepEqual(open.map(t => t.personId), [person.id]);
+});
+
+test('"권한대행인데"처럼 이어지는 말을 이름으로 읽지 않는다', () => {
+  for (const title of [
+    '"천대엽이 대법원장 권한대행인데 무슨 정치적 이익?" #shorts - 오마이TV',
+    '대법원장 권한대행인가 아닌가 - 뉴스', '대법원장 권한대행이란 무엇인가 - 뉴스', '대법원장 직무대행이냐 공석이냐 - 뉴스'
+  ]) assert.equal(actingIn(cleanTitle(title), ['대법원장']), null, title);
+  for (const title of ['대법원장 권한대행에 최영희 - 뉴스', '대법원장 권한대행 최영희 "국민께 송구" - 뉴스', '최영희 대법원장 권한대행 - 뉴스', '대법원장 권한대행으로 최영희 - 뉴스'])
+    assert.equal(actingIn(cleanTitle(title), ['대법원장']), '최영희', title);
 });
