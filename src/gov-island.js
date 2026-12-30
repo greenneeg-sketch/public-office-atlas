@@ -144,7 +144,7 @@ const looks = {
     float frame1 = sharp * max(max(step(at.x, .05), step(.95, at.x)), max(step(at.y, .04), step(.96, at.y)));
     outgoingLight = mix(pic, vec3(.27, .28, .28) * (1.0 - .8 * night) + reflectedLight.directSpecular, frame1);`,
   // 금속과 옻칠한 것에는 하늘이 비친다
-  bronze: metal(.58, .8) + uplit(1.5, 5.5, 2.4), mail: metal(.72, .9) + uplit(1.5, 5.5, 2.4), gold: metal(.52, .9) + uplit(.5, 3.5, 1.4), ashlar: uplit(.0, 2.7, 1.25), dancheong: uplit(1.5, 5.0, 1.7), ridge: uplit(1.5, 5.0, .6), rail: `{ ${glass} outgoingLight = ${sheen('outgoingLight * .5', 'floor(spot.xz)', .30, .6)}; diffuseColor.a = clamp(diffuseColor.a + .5 * rim, 0.0, .9); }`,
+  bronze: metal(.58, .8) + uplit(1.5, 5.5, 2.4), admiral: metal(.80, .9) + uplit(1.5, 5.5, 1.15), king: metal(.62, .9) + uplit(.5, 3.5, .85), gold: metal(.52, .9) + uplit(.5, 3.5, 1.4), ashlar: uplit(.0, 2.7, 1.25), dancheong: uplit(1.5, 5.0, 1.7), ridge: uplit(1.5, 5.0, .6), rail: `{ ${glass} outgoingLight = ${sheen('outgoingLight * .5', 'floor(spot.xz)', .30, .6)}; diffuseColor.a = clamp(diffuseColor.a + .5 * rim, 0.0, .9); }`,
   dome: `{ ${glass} outgoingLight += mirrored(bounce) * (.06 + .4 * rim); }`, pillar: `{ ${glass} outgoingLight += mirrored(bounce) * (.035 + .30 * rim); } ${uplit(1.5, 5.0, 1.8)}`,
   // 차의 도장면과 유리, 쇠붙이만 반들거린다(물감 번호로 가린다)
   paint: `{ float ink = floor(vUv.x * 16.0), glossy = ink > 4.5 && ink < 8.5 || ink > 10.5 && ink < 13.5 || ink == 2.0 ? 1.0 : ink == 11.0 ? 1.6 : 0.0; ${glass} outgoingLight += mirrored(bounce) * shade3 * glossy * (.07 + .45 * rim); }`,
@@ -181,6 +181,9 @@ const surfaces = (renderer, coarse, breathe) => sheet ??= new THREE.ImageBitmapL
     const map = Object.assign(new THREE.DataArrayTexture(all, size, size, count), { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 4, needsUpdate: true });
     renderer.initTexture(map); return map;
   }).catch(error => { sheet = null; console.warn('청사 섬의 소재판을 불러오지 못했습니다.', error); return null; });
+
+// 동상의 그림은 모형과 짝이 맞아야 한다. 내용으로 만든 표를 붙여 브라우저에 남은 옛 그림을 쓰지 않는다(시험이 지킨다)
+const carving = '3b63bb90';
 
 export function createGovIsland({ isle, parent, scene: stageScene, camera, renderer, sky, reducedMotion, drawFlag, coarse = false, onPlan = () => {} }) {
   const { id, at: centreAt } = isle, sites = govSites[id];
@@ -223,8 +226,8 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
   };
   // 큰 그림은 따로 풀어 두고, 화면이 멈칫하지 않게 한 프레임에 하나씩 올린다
   const breathe = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-  const picture = file => new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
-    .loadAsync(new URL(`../assets/${file}.webp`, import.meta.url).href).then(image => {
+  const picture = (file, tag = '', smaller = {}) => new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...smaller })
+    .loadAsync(new URL(`../assets/${file}.webp${tag && `?v=${tag}`}`, import.meta.url).href).then(image => {
       const map = new THREE.Texture(image);
       return Object.assign(map, { colorSpace: THREE.SRGBColorSpace, flipY: false, anisotropy: 8, needsUpdate: true });
     });
@@ -249,6 +252,7 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
   const grime = 'diffuseColor.rgb *= 1.0 - .20 * smoothstep(.34, .0, spot.y) * (.45 + .55 * soft(vec2(spot.x + spot.z, spot.y) * vec2(5.0, 9.0)));';
   const stony = (size, tone, bump) => `{ vec3 g = skin(${layer.granite}, vec2(${size.toFixed(2)}), ${bump.toFixed(2)}); diffuseColor.rgb *= 1.0 + g.r * ${tone.toFixed(2)}; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.05, .98, .93), soft(spot.xz * 3.0 + spot.y * 2.0)); rough = 1.0 - .5 * g.r; }`;
   const plaster = (size, tone, bump = .5) => `{ vec3 g = skin(${layer.panel}, vec2(${size.toFixed(2)}), ${bump.toFixed(2)}); diffuseColor.rgb *= 1.0 + g.r * ${tone.toFixed(2)}; rough = 1.0 - g.r; } ${grime}`;
+  const relief = Object.assign(new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1), { needsUpdate: true });
   const wear = {
     plan: make('plan', { roughness: .95 }, { nook: false, color: grain }),
     wall: make('wall', { color: 0xe9e8e2, roughness: .6 }, { uv: true, color: plaster(1.1, 1.3) }), tower: make('tower', { color: 0xe4e8e8, roughness: .5 }, { uv: true, color: plaster(1.1, 1.0) }),
@@ -286,7 +290,10 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
     // 동상의 청동과 비늘갑옷, 화강암. 솟은 데는 닳아 반들거리고 우묵한 데는 푸른 녹이 앉는다
     bronze: make('bronze', { color: 0x6f6a55, roughness: .42, metalness: .25 }, { snow: .16, color: `{ vec3 g = wrap(${layer.bronze}, .62, .9); float open1 = shade3.r, green = clamp(smoothstep(.02, .20, g.r) * .75 + .55 * smoothstep(.85, .45, open1) + .25 * smoothstep(.3, .8, side.y), 0.0, 1.0);
       diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 + .35 * smoothstep(.86, 1.0, open1)), vec3(.19, .33, .28), green * .78) * (1.0 + g.r * .9); rough = 1.0 + .9 * green; }` }),
-    mail: make('mail', { color: 0x77725c, roughness: .36, metalness: .3 }, { snow: .14, uv: true, color: `{ vec3 g = lined(${layer.mail}, vec2(vUv.x * .82, (1.0 - vUv.y) / .24), 1.7), r = wrap(${layer.bronze}, .62, .3); float green = clamp(smoothstep(.02, .20, r.r) * .6 + .5 * smoothstep(.04, -.20, g.r), 0.0, 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.17, .30, .26), green * .75) * (1.0 + g.r * 2.3); rough = 1.0 + .8 * green; }` }),
+    // 광화문광장의 두 동상. 겉면의 굴곡(위 2/3)과 그늘(아래 1/3)을 statues.webp 한 장에서 읽는다
+    ...(id === 'seoul' ? Object.fromEntries([['admiral', 0x6e5a43, .40, 'vec3(.12, .13, .105)', .40], ['king', 0xc58f5a, .40, 'vec3(.25, .15, .08)', .55]].map(([kind, color, roughness, dust, much]) => [kind, make(kind, { color, roughness, metalness: .3, normalMap: relief, normalMapType: THREE.ObjectSpaceNormalMap }, { snow: .12, nook: false, uv: true,
+      color: `{ float open1 = texture2D(normalMap, vec2(vNormalMapUv.x * .5, vNormalMapUv.y * .5 + .66667)).r, deep = smoothstep(.80, .25, open1), worn = smoothstep(.86, 1.0, open1); vec3 g = wrap(${layer.bronze}, .62, .25); shade3 = mix(vec3(.26, .27, .30), vec3(1.0), open1);
+        diffuseColor.rgb = mix(diffuseColor.rgb * (.88 + .34 * worn), ${dust}, clamp(deep * ${much.toFixed(2)} + smoothstep(.04, .22, g.r) * .22, 0.0, .8)) * (1.0 + g.r * .6); rough = 1.0 + .7 * deep - .12 * worn; }` })])) : {}),
     granite: make('granite', { color: 0xa9a294, roughness: .95 }, { snow: .5, color: id === 'seoul' ? `{ vec3 g = wrap(${layer.granite}, .36, 1.0); diffuseColor.rgb *= (1.0 + g.r * 1.1) * (.82 + .3 * soft(spot.xz * 7.0 + spot.y * 5.0)); }`
       : `{ vec3 g = wrap(${layer.rock}, 1.5, 1.4), s = wrap(${layer.granite}, .42, .8); float moss = smoothstep(.55, .85, soft(spot.xz * 1.9 + spot.y) * .6 + soft(spot.xz * 6.0) * .3 + .25 * side.y); diffuseColor.rgb *= (.72 + .45 * soft(spot.xz * 2.6 + spot.y * 2.0)) * (1.0 + g.r * 2.2 + s.r * .8); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.17, .21, .08) * (1.0 + g.r * 2.0), moss * .6); }` }),
     dome: make('dome', { color: 0xf0f2f2, roughness: .4 }, { snow: .3, color: '{ vec2 lay = fract(vec2(spot.x - spot.z, spot.y) * 6.0); diffuseColor.rgb *= .84 + .16 * smoothstep(.02, .09, min(lay.x, lay.y)); }' }),
@@ -333,7 +340,7 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
     scene.traverse(mesh => {
       if (!mesh.isMesh) return;
       const kind = mesh.material.name; mesh.material.dispose(); mesh.material = wear[kind] ?? wear.trim;
-      if (!mesh.geometry.attributes.color) mesh.geometry.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(mesh.geometry.attributes.position.count * 3).fill(255), 3, true));      // 먼 모습에는 구운 그늘이 없다
+      if (mesh.material.vertexColors && !mesh.geometry.attributes.color) mesh.geometry.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(mesh.geometry.attributes.position.count * 3).fill(255), 3, true));      // 먼 모습에는 구운 그늘이 없다
       if (['tree', 'pine', 'shrub', 'lamp', 'glow'].includes(kind)) { samples[kind] = mesh; return; }
       mesh.castShadow = fine && !['sand', 'rail', 'rock', 'sign', 'door', 'pane', 'reveal', 'plaque', 'lume'].includes(kind); mesh.receiveShadow = kind !== 'rail';
     });
@@ -453,10 +460,15 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
   const detail = () => {
     if (asked) return;
     asked = true;
-    Promise.all([loadModel(`${id}-island.glb`), survey().then(async found => { await breathe(); return found; }), picture(id === 'sejong' && coarse ? 'sejong-mid' : `${id}-ground`), surfaces(renderer, coarse, breathe), picture(`${id}-shade`).catch(() => null)]).then(async ([scene, layout, map, skins, foot]) => {
+    Promise.all([loadModel(`${id}-island.glb`), survey().then(async found => { await breathe(); return found; }), picture(id === 'sejong' && coarse ? 'sejong-mid' : `${id}-ground`), surfaces(renderer, coarse, breathe), picture(`${id}-shade`).catch(() => null), id === 'seoul' && Promise.all([loadModel('statues.glb'), picture('statues', carving, coarse ? { resizeWidth: 1024, resizeHeight: 768, resizeQuality: 'high' } : {})]).catch(error => { console.warn('동상을 불러오지 못했습니다.', error); return null; })]).then(async ([scene, layout, map, skins, foot, statues]) => {
       await breathe();
       if (foot) { foot.colorSpace = THREE.NoColorSpace; shared.foot.value = foot; shared.broad.value = layout.span ?? 80; }
       if (skins) shared.skins.value = skins;
+      if (statues) {
+        const [figures, carved] = statues; carved.colorSpace = THREE.NoColorSpace; renderer.initTexture(carved);
+        for (const kind of ['admiral', 'king']) wear[kind].normalMap = carved;
+        scene.add(figures); await breathe();
+      }
       const { group, samples } = dress(scene, true);
       await breathe();
       groves = new THREE.Group();

@@ -292,13 +292,19 @@ def palace(fine):
         put('tile', [g(a, d, y) for a, d, y in q][::-1], None, [(a, y) for a, d, y in q][::-1]); q = [(a, -d, y) for a, d, y in q]; put('tile', [g(a, d, y) for a, d, y in q], None, [(a, y) for a, d, y in q])
 
 
+def statue(who, kind):
+    """멀리서 보는 동상. 가까운 모습은 statues.py가 만든 statues.glb다"""
+    shape = json.load(open(os.path.join(HERE, 'statues-far.json')))[who]
+    for f in shape['f']: put(kind, [shape['v'][i] for i in f], None)
+
+
 def landmarks(fine):
     if 'gate' in D: palace(fine)
     if 'statue' in D:                                           # 세종대왕 동상: 비스듬한 돌 대좌에 앉아 책을 펴고 한 손을 들었다
         x, z = D['statue']['at']; f = frame((x, z), (0, 1)); sq = lambda a, d: [(x - a, z - d), (x + a, z - d), (x + a, z + d), (x - a, z + d)]
-        skirt('stone', sq(.74, .74), sq(.74, .74), 0, .06); cap('stone', sq(.74, .74), .06); skirt('trim', sq(.68, .68), sq(.52, .52), .06, .66); cap('trim', sq(.52, .52), .66); skirt('stone', sq(.46, .48), sq(.46, .48), .66, .80); cap('stone', sq(.46, .48), .80)
+        skirt('stone', sq(.74, .74), sq(.74, .74), 0, .06); cap('stone', sq(.74, .74), .06); skirt('trim', sq(.68, .68), sq(.52, .52), .06, .66); cap('trim', sq(.52, .52), .66); skirt('stone', sq(.48, .48), sq(.48, .48), .66, .80); cap('stone', sq(.48, .48), .80)
         lean = lambda a, y: f(a, .68 - .16 * (y - .06) / .60 + .006, y); put('plaque', [lean(-.42, .24), lean(.42, .24), lean(.42, .46), lean(-.42, .46)], None, letters(0, 160, 384, 260))
-        sculpt.king(put, (x, .80, z), 1.12, fine)
+        if not fine: statue('king', 'gold')
         if fine:                                                # 앞에 놓인 앙부일구와 혼천의
             for k in (-1, 1): detail.tube(dab, 'stone', f, k * .6, 1.7, .17, .14, 0, .26, 12)
             detail.solid(dab, 'bronze', sculpt.rings([(x - .6, .26, z + 1.7, .05, .05), (x - .6, .30, z + 1.7, .11, .11), (x - .6, .37, z + 1.7, .145, .145), (x - .6, .385, z + 1.7, .15, .15), (x - .6, .385, z + 1.7, .125, .125), (x - .6, .33, z + 1.7, .08, .08)], 16))
@@ -316,7 +322,8 @@ def landmarks(fine):
         for k in (-1, 1): put('ashlar', [P(k * .42, d, y) for d, y in back][::k], None); put('ashlar', [P(k * .42, d, y) for d, y in foot][::k], None)
         crate('stone', f, -.40, .40, -.38, .38, H, H + .035)
         put('plaque', [P(-.11, .407, 1.12), P(.11, .407, 1.12), P(.11, .3697, 2.02), P(-.11, .3697, 2.02)], None, letters(396, 0, 508, 512))
-        sculpt.admiral(put, (x, H + .035, z), 1.22, fine); sculpt.turtle_ship(put, (x, .50, z + .74), .56, fine)
+        sculpt.turtle_ship(put, (x, .50, z + .74), .56, fine)
+        if not fine: statue('admiral', 'bronze')
         if fine:
             for k in (-1, 1):                                   # 옆면의 해전 부조와 앞의 북
                 crate('bronze', f, min(k * .42, k * .435), max(k * .42, k * .435), -.28, .26, .72, 1.12)
@@ -502,7 +509,7 @@ def samples():
 
 
 BARE = ('plan', 'hill', 'tree', 'pine', 'shrub', 'hedge', 'lamp', 'glow', 'rail', 'sign', 'plaque')          # 그늘을 굽지 않는 것
-SMOOTH = ('tree', 'shrub', 'hedge', 'book', 'sand', 'rock', 'hill', 'gold', 'bronze', 'mail', 'dome', *(['granite'] if ISLE == 'seoul' else []))          # 서울의 granite는 해태, 과천은 모난 바위다
+SMOOTH = ('tree', 'shrub', 'hedge', 'book', 'sand', 'rock', 'hill', 'gold', 'bronze', 'dome', *(['granite'] if ISLE == 'seoul' else []))          # 서울의 granite는 해태, 과천은 모난 바위다
 RAYS = []
 for k in range(28):                                             # 반구에 고르게 편 광선. 위쪽일수록 많다
     t = (k + .5) / 28; a = k * 2.39996; RAYS.append((math.sqrt(t) * math.cos(a), math.sqrt(t) * math.sin(a), math.sqrt(1 - t)))
@@ -546,7 +553,7 @@ def nooks(tree):
                 m = soft[key(P[i])].normalized() if kind in SMOOTH and soft[key(P[i])].length > 1e-12 else n
                 into = mid - P[i]; at = P[i] + into * min(.12, .02 / max(into.length, 1e-6)) + m * .006; k = (*key(at), round(m.x, 1), round(m.y, 1), round(m.z, 1))
                 if k not in known:
-                    reach = .55 if kind in ('bronze', 'mail', 'gold', 'paint') else 1.1; core = (*key(mid), 0)
+                    reach = .55 if kind in ('bronze', 'gold', 'paint') else 1.1; core = (*key(mid), 0)
                     if core not in known: known[core] = open_sky(tree, mid + n * .006, n, reach)
                     found = next((v for v in (open_sky(tree, q, m, reach) for q in (at, P[i] + into * .25 + m * .006, P[i] + into * .6 + m * .006)) if v is not None), None)
                     both = [v for v in (found, known[core]) if v is not None]; known[k] = max(.25, sum(both) / len(both)) if both else 1

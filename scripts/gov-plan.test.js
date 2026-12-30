@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createDeep, keepClear } from '../src/deep-sea.js';
@@ -150,4 +151,16 @@ test('소재판의 차례는 블렌더와 화면이 같고, 서버가 소재판�
   for (const [name, n] of Object.entries(skins)) assert.equal(baked[n][1], korean[name], name);
   const server = read('../src/server.js');
   for (const file of ['gov-surfaces', 'sejong-shade', 'gwacheon-shade', 'seoul-shade']) assert.ok(server.includes(`/assets/${file}.webp`), file);
+});
+
+test('두 동상의 모형과 그림은 짝이 맞고, 없어도 섬은 뜬다', () => {
+  const raw = file => readFileSync(new URL(file, import.meta.url)), sheet = raw('../assets/statues.webp'), glb = raw('../assets/models/statues.glb');
+  assert.equal(source.match(/const carving = '([0-9a-f]+)'/)[1], createHash('sha256').update(sheet).digest('hex').slice(0, 8), '그림을 새로 구우면 carving도 바꾼다');
+  const server = read('../src/server.js');
+  for (const file of ['/assets/statues.webp', '/assets/models/statues.glb']) assert.ok(server.includes(`'${file}'`), file);
+  const model = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
+  assert.deepEqual(model.materials.map(material => material.name).sort(), ['admiral', 'king']);
+  for (const { primitives } of model.meshes) for (const { attributes } of primitives) assert.ok('TEXCOORD_0' in attributes);
+  assert.deepEqual(Object.keys(JSON.parse(read('./blender/statues-far.json'))).sort(), ['admiral', 'king']);
+  assert.match(source, /동상을 불러오지 못했습니다[^\n]*return null/);
 });
