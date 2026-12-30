@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { dailyCheck, dailyWorkflow, hourlyCheck } from './hourly.js';
+import { assemblyTurn, dailyCheck, dailyWorkflow, hourlyCheck } from './hourly.js';
 import { currentLive, loadLiveList, loadLivePage } from './live.js';
 import { holdersFromCatalog, diffHolders, pickRun, runPhase, stepsOf } from './scan-logic.js';
 import { initializeVisits, readVisits, recordVisit } from './visitor-counts.js';
@@ -165,17 +165,23 @@ export class UpdateCheck extends DurableObject {
 
 export default {
   async scheduled(controller, env) {
-    const workflow = dailyWorkflow(controller.cron);
-    if (workflow) {
+    const call = async workflow => {
       if (!env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN missing');
       const { result } = await dailyCheck((path, init) => github(env, path, init), REPO, workflow);
       console.log('Daily check', workflow, result);
       if (!['started', 'recent_run'].includes(result)) throw new Error(`Daily check failed: ${workflow} ${result}`);
-      return;
-    }
-    const { result } = await env.UPDATE_CHECK.getByName('public-office-atlas').hourly();
-    console.log('Hourly check', result);
-    if (!['started', 'recent_run'].includes(result)) throw new Error(`Hourly check failed: ${result}`);
+    };
+    const hourly = async () => {
+      const { result } = await env.UPDATE_CHECK.getByName('public-office-atlas').hourly();
+      console.log('Hourly check', result);
+      if (!['started', 'recent_run'].includes(result)) throw new Error(`Hourly check failed: ${result}`);
+    };
+    const workflow = dailyWorkflow(controller.cron);
+    if (workflow) return call(workflow);
+    // 한쪽이 실패해도 다른 쪽은 부르고, 실패는 기록에 남긴다.
+    const extra = assemblyTurn(controller.scheduledTime);
+    const failed = (await Promise.allSettled([hourly(), ...(extra ? [call(extra)] : [])])).find(r => r.status === 'rejected');
+    if (failed) throw failed.reason;
   },
 
   async fetch(request, env) {

@@ -4,9 +4,11 @@ const WORKFLOW = 'personnel-watch.yml';
 const RECENT_MS = 40 * 60 * 1000;
 // 매시간보다 드물게(UTC) 도는 대조. 하루 한 번 도는 것은 어제 늦게 돈 예비 실행 때문에 오늘 것을 건너뛰지 않게 3시간만 본다.
 const ASSEMBLY = 'assembly-observations.yml';
-const DAILY = { '47 21 * * *': 'official-pages.yml', '19 23 * * *': 'secretariat-roster.yml', '41 */3 * * *': ASSEMBLY };
+const DAILY = { '47 21 * * *': 'official-pages.yml', '19 23 * * *': 'secretariat-roster.yml' };
 const DAILY_RECENT_MS = 3 * 3600 * 1000, ASSEMBLY_RECENT_MS = 90 * 60 * 1000;
 export const dailyWorkflow = cron => DAILY[cron] ?? null;
+// 무료 계정은 예약을 다섯 개까지만 둘 수 있어, 국회의원 명부는 매시 29분 예약에서 3시간마다 함께 부른다.
+export const assemblyTurn = time => { const at = new Date(time); return at.getUTCMinutes() === 29 && at.getUTCHours() % 3 === 0 ? ASSEMBLY : null; };
 
 // 이미 돌고 있거나 40분 안에 성공한 실행이 있으면 다시 부르지 않는다.
 export function alreadyChecked(runs, now, recent = RECENT_MS) {

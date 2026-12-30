@@ -26,7 +26,7 @@ const JOBS = {
   'secretariat-roster.yml agencies': '부처가 새로 생기거나 없어졌는지'
 };
 // 실제로 점검을 부르는 시각(UTC) → 안내 페이지에서 쓰는 말
-const TIMES = { '17,29 * * * *': '매시간', '47 21 * * *': '매일 아침', '19 23 * * *': '매일 아침', '41 */3 * * *': '3시간마다' };
+const TIMES = { '17,29 * * * *': '매시간', '47 21 * * *': '매일 아침', '19 23 * * *': '매일 아침' };
 
 test('자동 점검 작업은 모두 안내 페이지에 설명되어 있다', () => {
   const folder = new URL('../.github/workflows/', import.meta.url);

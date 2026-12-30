@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dailyCheck, dailyWorkflow, hourlyCheck } from '../workers/update-check/hourly.js';
+import { assemblyTurn, dailyCheck, dailyWorkflow, hourlyCheck } from '../workers/update-check/hourly.js';
 
 const now = Date.parse('2026-12-23T03:17:00Z');
 const run = (minutesAgo, status, conclusion) => ({ created_at: new Date(now - minutesAgo * 60_000).toISOString(), status, conclusion });
@@ -48,7 +48,6 @@ test('일시 장애는 다시 시도하고 권한 문제는 바로 알린다', a
 test('하루 한 번 도는 대조는 제시간에 부르고, 오늘 이미 성공했으면 부르지 않는다', async () => {
   assert.equal(dailyWorkflow('47 21 * * *'), 'official-pages.yml');
   assert.equal(dailyWorkflow('19 23 * * *'), 'secretariat-roster.yml');
-  assert.equal(dailyWorkflow('41 */3 * * *'), 'assembly-observations.yml');
   assert.equal(dailyWorkflow('17,29 * * * *'), null);
   const check = async (runs) => {
     const sent = [];
@@ -69,12 +68,15 @@ test('wrangler 예약과 코드가 아는 예약이 같다', async () => {
   const { readFile } = await import('node:fs/promises');
   const { triggers } = JSON.parse(await readFile(new URL('../workers/update-check/wrangler.jsonc', import.meta.url), 'utf8'));
   assert.deepEqual(triggers.crons.filter(cron => !dailyWorkflow(cron)), ['17,29 * * * *']);
-  assert.equal(triggers.crons.filter(dailyWorkflow).length, 3);
+  assert.equal(triggers.crons.filter(dailyWorkflow).length, 2);
 });
 
 test('국회의원 명부는 3시간마다 부르고, 전체 직책 점검은 하루 한 번만 함께 돌린다', async () => {
+  const day = Array.from({ length: 24 }, (_, hour) => [17, 29].map(minute => Date.UTC(2026, 11, 31, hour, minute, 4))).flat();
+  assert.deepEqual(day.filter(assemblyTurn).map(at => new Date(at).toISOString().slice(11, 16)),
+    ['00:29', '03:29', '06:29', '09:29', '12:29', '15:29', '18:29', '21:29']);
   const check = async (runs, hour) => {
-    const at = Date.parse(`2026-12-31T${hour}:41:00Z`), sent = [];
+    const at = Date.parse(`2026-12-31T${hour}:29:00Z`), sent = [];
     const { result } = await dailyCheck(async (path, init) => {
       if (!init) return { ok: true, json: async () => ({ workflow_runs: runs.map(ago => ({ created_at: new Date(at - ago * 60_000).toISOString(), status: 'completed', conclusion: 'success' })) }) };
       sent.push(JSON.parse(init.body));
