@@ -504,7 +504,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","gwacheon-far.glb":"8de5e35f","gwacheon-island.glb":"512f230d","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sejong-far.glb":"e01f9693","sejong-island.glb":"2fc3985a","seoul-far.glb":"65069058","seoul-island.glb":"1984ad57","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"96aeb82f","bridge-gwangan.glb":"104dd7ee","bridge-harbour.glb":"953bf798","bridge-tower.glb":"0cf4b413","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","gwacheon-far.glb":"8de5e35f","gwacheon-island.glb":"512f230d","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"3a514b5d","sejong-far.glb":"e01f9693","sejong-island.glb":"2fc3985a","seoul-far.glb":"65069058","seoul-island.glb":"1984ad57","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -656,7 +656,9 @@ import { createStageScan, createStreetGround } from './src/street-ground.js?v=su
 import { createStreetPlay } from './src/street-play.js?v=sejong';
 import { createVanWorld } from './src/van-world.js?v=survey';
 import { createSkyIsland } from './src/sky-island.js?v=shots';
-import { createGovIsland, shadeIsles } from './src/gov-island.js?v=gov';
+import { createGovIsland, shadeIsles } from './src/gov-island.js?v=bridge';
+import { addBridges, atPoint, bridgeAt, pierBridges, seaRoads } from './src/bridge-plan.js?v=bridge';
+import { createSeaBridges } from './src/sea-bridges.js?v=bridge';
 import { addIsles, harborIsles, isleAt, isles, nearIsle, toStageAt } from './src/gov-plan.js?v=gov';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
@@ -3196,6 +3198,8 @@ const updateChristmas = createChristmas({
 const skyIsland = createSkyIsland({ parent: islandStage, sky, reducedMotion });
 // 본섬은 거북이 등에 실려 떠오르거나 헤엄친다. 청사 섬들은 바다에 따로 서 있어 함께 들리지 않는다.
 const govIslands = isles.map(isle => createGovIsland({ isle, parent: scene, drawFlag: drawTaegeukgi, scene, camera, renderer, sky, reducedMotion, coarse: smallScreen, onPlan: plan => openGovDoors(isle, plan) }));
+// 섬끼리 잇는 다리 넷. 본섬이 헤엄치러 나가면 본섬에 닿은 두 다리는 물속으로 내려간다
+const seaCrossings = createSeaBridges({ parent: scene, camera, renderer, sky, reducedMotion });
 const islandOf = isle => govIslands.find(island => island.isle === isle) ?? null;
 const liveBillboard = createLiveBillboard({ parent: islandStage, loadScenery, lampMaterial, x: -12.6, z: 16.2, yaw: .24 });
 const newYear = createNewYear({ parent: islandStage, loadScenery, lampGlow, ambient, ocean, small: matchMedia('(max-width: 700px)').matches, x: -5, z: 18.2, yaw: .1 });
@@ -5086,6 +5090,7 @@ const vanWorld = createVanWorld({
 });
 addSky(streetGround, vanWorld, skyIsland.body);
 addIsles(streetGround, vanWorld, deep, skyIsland.body, isle => islandOf(isle).ground);
+addBridges(streetGround, vanWorld, deep, skyIsland.body);
 // 드론 중계망: 속보 훈련이 뜨면 드론 세 대가 현장으로 가고, 화면이 전광판과 하늘섬으로 들어온다
 const relaySite = (name, building, x, z) => { const { x: px, y: pz } = forecourtPoint(building, x, z); return { name, x: px, z: pz, yaw: buildingFacing(building) }; };
 const droneRelay = createDroneRelay({ parent: islandStage, station: { x: -12.6, y: 4.25, z: 16.2 }, island: [skyAt.x, skyAt.y + 36, skyAt.z],
@@ -5468,12 +5473,22 @@ function govMessage(isle, time) {
   if (time - govStart > 9) return driving ? null : '';
   return govTips[isle.id][where] ?? null;
 }
+let bridgeSeen = '', bridgeStart = 0;
+// 다리에 들어서면 어느 다리이고 어디로 가는지 알려 준다
+function bridgeMessage(time) {
+  const { body } = streetPlay, here = bridgeAt(body.x, body.z);
+  if (!here || body.y < here.y - .5 || body.y > here.y + 1.5 || here.s < 2 || here.s > here.road.length - 2) return null;
+  const { road } = here, ahead = Math.sin(body.yaw) * here.tx + Math.cos(body.yaw) * here.tz > 0, { isle } = road.ends[ahead ? 1 : 0], where = isle === 'main' ? '본섬' : `${isles.find(({ id }) => id === isle).short}섬`;
+  if (bridgeSeen !== road.id) { bridgeSeen = road.id; bridgeStart = time; }
+  return time - bridgeStart < 10 ? `${road.name} · ${road.city} · 건너면 ${where}` : null;
+}
 function streetMessage(time) {
   if (streetPlay.busy) return '';
   if (streetNote && time < streetNote.until) return streetNote.text;
   if (streetPlay.atDesk) return deskMessage();
   if (streetPlay.canEdit()) return coarsePointer ? '현장 편집석 · 편집 단추를 누르면 앉아서 편집합니다' : '현장 편집석 · F를 누르면 앉아서 편집합니다';
   if (skyIsland.near(streetPlay.body)) return skyMessage(time);
+  { const text = bridgeMessage(time); if (text !== null) return text; }
   const onIsle = isleAt(streetPlay.body.x, streetPlay.body.z);
   if (onIsle) { const text = govMessage(onIsle, time); if (text !== null) return text; }
   const door = streetPlay.nearDoor(streetPlay.driving ? 3 : 2.4);
@@ -5567,7 +5582,7 @@ function updateStreet(time, panelOpen) {
     steady: reducedMotion.matches, night: lampMaterial.emissiveIntensity / 1.9, crewMoving: !reducedMotion.matches && !panelOpen });
   streetJump = false;
   const mover = streetPlay.vehicle;
-  if (mover && isleAt(mover.x, mover.z)) skyIsland.body.y = mover.y;
+  if (mover && (isleAt(mover.x, mover.z) || bridgeAt(mover.x, mover.z))) skyIsland.body.y = mover.y;
   if (streetPlay.car || mover) {
     const vehicle = mover ?? streetPlay.car, trees = govIslands.reduce((sum, island) => sum + island.knock(nearIsle(island.isle, vehicle.x, vehicle.z) ? vehicle : null, streetPlay.flying ? 1.1 : .62, dt), 0);
     if (trees) mapSound.play('hit', null, hearing, .55);
@@ -5648,6 +5663,7 @@ const waterways = createWaterways({
   scan: createStageScan(islandStage, mesh => mesh.name === 'island-shore' ? 'skip' : streetKind(mesh), withWholeBuildings)
 });
 harborIsles(waterways, isle => islandOf(isle).ground);
+pierBridges(waterways, seaLevel);
 const boatGauge = document.querySelector('#boat-gauge');
 const boatGaugeText = boatGauge.querySelector('b');
 let boat = null, boatBurstUntil = 0, boatDistance = 5, boatStart = 0;
@@ -5860,7 +5876,9 @@ if (pace.light) applyPace();
   tendSurveys();
   skyIsland.shade(sun, skyGuest);
   const lookedAt = govIslands.find(island => island.ready && island.near(controls.target)) ?? null;
-  shadeIsles(sun, lookedAt, characterView ? { x: controls.target.x - islandVoyage.position.x, z: controls.target.z - islandVoyage.position.z } : null);
+  const playerAt = characterView && streetPlay.body, crossing = playerAt && !lookedAt && Math.hypot(playerAt.x, playerAt.z) > 25 && bridgeAt(playerAt.x, playerAt.z, 6) ? seaCrossings.shade : null;
+  seaCrossings.update(t, Math.min(.05, frameMs / 1000), lampMaterial.emissiveIntensity / 1.9, undersea.under, !characterView && (islandStage.position.y > .02 || islandVoyage.position.lengthSq() > .01));
+  shadeIsles(sun, lookedAt ?? crossing, characterView ? { x: controls.target.x - islandVoyage.position.x, z: controls.target.z - islandVoyage.position.z } : null);
   for (const island of govIslands) island.update(t, camera, lampMaterial.emissiveIntensity / 1.9, undersea.under);
   { const roofed = skyGuest ? skyIsland.roofed(skyGuest) : 0, night = lampMaterial.emissiveIntensity / 1.9; indoorLight += (roofed * (.22 + .5 * night) + (1 - roofed) * .3 * night - indoorLight) * .08; updatePressCrew.indoor(indoorLight); }
   skyIsland.studio.show.weather = updateMapEnvironment.sky.reading?.info ?? null;

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=year';
+import { offBridge } from './bridge-plan.js?v=bridge';
 import { createIsleGround } from './gov-plan.js?v=gov';
 import { dressSurface } from './christmas.js?v=new-year';
 import { dry, snowLevel, snowy } from './seasons.js?v=1';
@@ -445,6 +446,7 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
   // 땅과 현관 자리는 작은 배치표 하나에 있다. 섬으로 갈 수 있게 되는 순간 먼저 받는다
   let ground = null, plan = null, reading = null;
   const survey = () => reading ??= fetch(new URL(`../assets/${id}-plan.json`, import.meta.url)).then(reply => reply.ok ? reply.json() : Promise.reject(new Error(reply.status))).then(found => {
+    for (const kind of ['trees', 'shrubs', 'lamps']) found[kind] = offBridge(isle, found[kind]);      // 다리가 닿는 자리는 비운다
     ground = createIsleGround(found); plan = found; onPlan(found); return found;
   }).catch(error => { reading = null; console.warn(isle.name, '섬 배치표를 불러오지 못했습니다.', error); throw error; });
   // 자세한 모습은 처음 다가갈 때 받는다
