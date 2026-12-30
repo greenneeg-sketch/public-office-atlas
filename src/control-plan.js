@@ -44,3 +44,18 @@ export function driveRobot(robot, goal, dt, { guest = null, still = false } = {}
   robot.pitch += (nod - robot.pitch) * (still ? 1 : damp(3.2, dt));
   return robot;
 }
+
+// 사람이 잡은 스튜디오 카메라. 가까이 선 사람이 잡을 수 있는 카메라의 번호나 -1
+export const cameraNear = (robots, { u, v, w }, reach = .85) => Math.abs(v) > 1 ? -1 : robots.reduce((best, robot, i) => { const far = Math.hypot(robot.u - u, robot.w - w); return far < reach && (best < 0 || far < Math.hypot(robots[best].u - u, robots[best].w - w)) ? i : best; }, -1);
+export const dolly = .95, lensHigh = .69, tallest = .42, lowest = -.16;       // 미는 빠르기, 렌즈의 기본 높이와 오르내리는 폭
+// push {u, w}는 미는 방향, yaw·pitch는 카메라가 보는 쪽(건물 좌표, pitch는 아래가 +). free(u, w)는 그 자리가 비었는지
+export function pushRobot(robot, { push, yaw, pitch, lift }, free, dt) {
+  const ease = 1 - Math.exp(-3.5 * dt);
+  robot.vu += (push.u * dolly - robot.vu) * ease; robot.vw += (push.w * dolly - robot.vw) * ease;
+  const u = robot.u + robot.vu * dt, w = robot.w + robot.vw * dt;
+  const clear = (a, b) => [[0, 0], [robotR, 0], [-robotR, 0], [0, robotR], [0, -robotR]].every(([x, z]) => free(a + x, b + z));
+  if (clear(u, w)) { robot.u = u; robot.w = w; } else if (clear(u, robot.w)) { robot.u = u; robot.vw = 0; } else if (clear(robot.u, w)) { robot.w = w; robot.vu = 0; } else robot.vu = robot.vw = 0;
+  robot.yaw = yaw; robot.pitch = pitch;
+  robot.lift = Math.min(tallest, Math.max(lowest, lift));
+  return robot;
+}

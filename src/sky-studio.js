@@ -1,7 +1,7 @@
 import { footage } from './seasons.js?v=1';
 import * as THREE from 'three';
-import { createHologramShow } from './hologram-show.js?v=shots';
-import { createControlRoom } from './control-room.js';
+import { createHologramShow } from './hologram-show.js?v=leap';
+import { createControlRoom } from './control-room.js?v=hand';
 import { createLivePanels } from './live-panels.js';
 import { guests, screenWall, studio } from './sky-plan.js?v=relay';
 

@@ -309,7 +309,7 @@
   #boat-gauge.boosting i::before { background: #ffb347; }
   #boat-gauge.boosting b { color: #ffd08a; }
   body:is(.boat-playing, .van-driving) #drone-bearing { top: calc(var(--toolbar-height, 62px) + var(--tip-drop, 0px) + 55px); }
-  body:is(.boat-playing, .van-driving) #street-tip { top: calc(var(--toolbar-height, 62px) + var(--tip-drop, 0px) + 92px); }
+  body:is(.boat-playing, .van-driving, .leaping) #street-tip { top: calc(var(--toolbar-height, 62px) + var(--tip-drop, 0px) + 92px); }
   #drone-bearing[hidden], #drone-photo-status:empty, #drone-frame[hidden] { display: none; }
   #drone-frame { position: fixed; z-index: 14; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box;
     border: 2px solid #fce5a3; box-shadow: 0 0 0 200vmax #0a1a2273; pointer-events: none; }
@@ -566,6 +566,7 @@
   <div id="film-ring"></div>
   <div id="film-top">
     <button type="button" id="film-walk">걷기</button>
+    <button type="button" id="film-rig" hidden></button>
     <div class="film-shapes" role="group" aria-label="사진 비율">
       <button type="button" data-shape="story">9:16</button><button type="button" data-shape="square">1:1</button><button type="button" data-shape="wide">16:9</button><button type="button" data-shape="full">전체</button>
     </div>
@@ -597,7 +598,8 @@
     <button type="button" id="ship-fire" hidden>용머리 불<kbd>E</kbd></button>
     <button type="button" id="drone-shape" hidden></button>
     <button type="button" id="boat-dock" hidden>내리기<kbd>G</kbd></button>
-    <button type="button" id="film-open" hidden>촬영<kbd>C</kbd></button>
+    <button type="button" id="film-open" hidden><span>촬영</span><kbd>C</kbd></button>
+    <button type="button" id="roof-up" hidden>옥상으로<kbd>R</kbd></button>
     <div id="film-trigger" hidden>
       <div class="film-modes" role="group" aria-label="사진과 동영상"><button type="button" data-mode="photo">사진</button><button type="button" data-mode="video">영상</button></div>
       <button type="button" id="film-shutter"><i></i></button>
@@ -646,21 +648,23 @@ import { createNewYear } from './src/new-year.js?v=year';
 import { createSantaSleigh } from './src/santa-sleigh.js?v=new-year';
 import { createJoystick, mapDirection } from './src/joystick.js?v=relay';
 import { photoFrame, photoPixels } from './src/drone-photo.js';
-import { createFilmMode } from './src/film-mode.js?v=first';
+import { createFilmMode } from './src/film-mode.js?v=hand';
 import { createMapDrone } from './src/map-drone.js?v=new-year';
 import { createDroneRelay } from './src/drone-relay.js?v=shots';
 import { createPressDrones } from './src/press-drones.js?v=door';
-import { createPressRotation } from './src/press-crew.js?v=shots';
+import { createPressRotation } from './src/press-crew.js?v=leap';
 import { kinds, least, most, shots } from './src/field-edit-plan.js?v=shots';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
-import { createStreetPlay } from './src/street-play.js?v=sejong';
+import { createStreetPlay } from './src/street-play.js?v=leap';
+import { createLeapGear } from './src/leap-gear.js';
+import { cameraNear, lensHigh, lowest, pushRobot, tallest } from './src/control-plan.js?v=hand';
 import { createVanWorld } from './src/van-world.js?v=ramp';
-import { createSkyIsland } from './src/sky-island.js?v=shots';
+import { createSkyIsland } from './src/sky-island.js?v=hand';
 import { createGovIsland, shadeIsles } from './src/gov-island.js?v=statue';
 import { addBridges, atPoint, bridgeAt, coastRoads, offCoastRoad, pierBridges, roadHalf, seaRoads } from './src/bridge-plan.js?v=wide';
 import { createSeaBridges } from './src/sea-bridges.js?v=wide';
 import { addIsles, harborIsles, isleAt, isles, nearIsle, toStageAt } from './src/gov-plan.js?v=wide';
-import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
+import { addSky, guests, onAir, redRing, shut, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
 import { createSkyHeli } from './src/sky-heli.js?v=relay';
@@ -3847,8 +3851,10 @@ function followCharacter(offset, avoidLand = true) {
   camera.position.y = Math.max(camera.position.y, characterOrbit.height);
 }
 const vanAtWheel = () => characterView?.kind === 'street' && streetPlay.driving;
+// 헤엄칠 때는 뜨고 가라앉고, 낙하산을 탈 때는 빨리 내려갈 수 있다
+const leaping = () => characterView?.kind === 'street' && !streetPlay.driving ? streetPlay.leap?.mode ?? null : null;
 function canChangeAltitude() {
-  return ['ufo', 'drone', 'dragon'].includes(characterView?.kind) || Boolean(characterView?.kind === 'robot' && robotEvent.boosting) || vanAtWheel();
+  return ['ufo', 'drone', 'dragon'].includes(characterView?.kind) || Boolean(characterView?.kind === 'robot' && robotEvent.boosting) || vanAtWheel() || ['swim', 'chute'].includes(leaping());
 }
 function changeCharacterAltitude(amount) {
   if (characterView.kind === 'dragon') blueDragon.changeAltitude(amount);
@@ -3875,9 +3881,11 @@ const droneShapeButton = document.querySelector('#drone-shape');
 const shipFireButton = document.querySelector('#ship-fire');
 const vanBoostButton = document.querySelector('#van-boost');
 const filmOpenButton = document.querySelector('#film-open');
+const roofButton = document.querySelector('#roof-up');
 const dockButton = document.querySelector('#boat-dock');
 let dockAt = null;      // 지금 배를 댈 수 있는 섬
-dockButton.addEventListener('click', () => { if (dockAt) walkGov(dockAt, 'quay'); });
+const leaveShip = () => { if (dockAt) walkGov(dockAt, 'quay'); else swimFromBoat(); };
+dockButton.addEventListener('click', leaveShip);
 const characterStopButton = document.querySelector('#character-stop');
 const characterRiseButton = document.querySelector('#character-rise');
 const characterNames = { kaiju: '괴수', robot: '로봇', dragon: '청룡', ufo: 'UFO', turtle: '거북이', drone: '드론', street: '기자', boat: '거북선', screen: '전광판' };
@@ -3894,7 +3902,7 @@ function beginCharacterControl(kind) {
   characterActionButton.hidden = ['turtle', 'dragon', 'street'].includes(kind);
   characterActionLabel.textContent = { kaiju: '브레스', robot: '부스터', dragon: '', ufo: '빔 켜기', turtle: '', drone: '사진 저장', street: '타기', boat: '부스터' }[kind];
   droneShapeButton.hidden = kind !== 'drone';
-  filmOpenButton.hidden = vanBoostButton.hidden = true;
+  filmOpenButton.hidden = vanBoostButton.hidden = roofButton.hidden = true;
   vanControls = '';
   characterActionButton.removeAttribute('aria-pressed');
   characterStopButton.textContent = { dragon: '북악산 복귀', ufo: '하늘로 복귀', turtle: '원래 자리로', drone: '지도 시점으로' }[kind] ?? '조종 종료';
@@ -3969,7 +3977,7 @@ function characterAction(action) {
   if (!characterView || characterView.kind === 'turtle' || characterView.kind === 'screen') return;
   const time = clock.getElapsedTime();
   if (characterView.kind === 'street') {
-    if (streetPlay.driving && action !== 'primary') { vanLift = { way: action === 'jump' ? -1 : 1, until: time + .35 }; return; }   // 짧게 눌러도 조금 움직인다
+    if ((streetPlay.driving || ['swim', 'chute'].includes(leaping())) && action !== 'primary') { vanLift = { way: action === 'jump' ? -1 : 1, until: time + .35 }; return; }   // 짧게 눌러도 조금 움직인다
     if (action === 'jump') streetJump = true;
     else if (action === 'primary') useVan();
   } else if (characterView.kind === 'boat') {
@@ -4008,6 +4016,7 @@ for (const [button, run, lift] of [
   [vanBoostButton, () => { vanBurstUntil = clock.getElapsedTime() + 2; }],
   [droneShapeButton, switchPhotoShape],
   [filmOpenButton, openFilm],
+  [roofButton, () => streetPlay.climbRoof()],
   [document.querySelector('#spell-cast'), () => castSpell()],
   [document.querySelector('#lift-up'), () => streetPlay.ride('up')],
   [document.querySelector('#lift-down'), () => streetPlay.ride('down')],
@@ -4072,7 +4081,8 @@ addEventListener('keydown', event => {
       return;
     }
   }
-  if (event.code === 'Space' && vanAtWheel() && !event.target.closest?.('button')) {
+  if (event.code === 'KeyR' && !roofButton.hidden) { event.preventDefault(); if (!event.repeat) streetPlay.climbRoof(); return; }
+  if (event.code === 'Space' && (vanAtWheel() || leaping() === 'swim') && !event.target.closest?.('button')) {
     event.preventDefault();
     characterKeyboard.set(event.code, 'rise');
     return;
@@ -4094,7 +4104,7 @@ addEventListener('keydown', event => {
   }
   if (characterView.kind === 'boat' && event.code === 'KeyG' && !dockButton.hidden) {
     event.preventDefault();
-    if (dockAt) walkGov(dockAt, 'quay');
+    if (!event.repeat) leaveShip();
     return;
   }
   if (characterView.kind === 'boat' && event.code === 'KeyE') {
@@ -5040,7 +5050,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|drone-relay)/;
+const movingOnStage = /^(leap-|rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|drone-relay)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -5121,7 +5131,7 @@ const streetDoors = BUILDINGS.map(building => {
     return { building, x: center.x, z: center.y, yaw: buildingFacing(building), inner: { x: inner.x, z: inner.y }, height };
   });
 const streetPlay = createStreetPlay({
-  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli, spell,
+  crew: updatePressCrew, ground: streetGround, world: vanWorld, wreck: vanWreck, jet: vanJet, sub: vanSub, sea: undersea, sky: skyIsland, copter: skyHeli, spell, gear: createLeapGear(islandStage),
   doors: streetDoors
 });
 let vanControls = '', vanLift = { way: 0, until: 0 }, vanBurstUntil = 0, vanDistance = 3.9, vanStart = 0;
@@ -5137,8 +5147,8 @@ function tendSurveys() {
   if (!characterView && frameCount % 40 === 0 && skyIsland.ready) { streetStage.clear(); surveys[frameCount / 40 % surveys.length].check(true); }
   const due = surveys.find(survey => survey.pending);
   if (!due || characterView && !playing) return;
-  if (playing && !skyIsland.near(streetPlay.body)) surveys.slice(0, 2).forEach(survey => survey.pending && survey.finish());
-  else if (!due.work(playing ? 6 : 4)) return;
+  if (playing && !skyIsland.near(streetPlay.body)) surveys.slice(0, streetPlay.car || streetPlay.leap ? 2 : 1).forEach(survey => survey.pending && survey.finish());
+  if (due.pending && !due.work(playing ? 6 : 4)) return;
   if (playing) streetPlay.findDoors();
 }
 // 움직이는 것(차의 날개나 잠수함 부품 등)은 땅과 상관없으니 세지 않는다. 세면 부품을 받을 때마다 땅을 다시 읽느라 멈칫한다.
@@ -5156,18 +5166,66 @@ function startStreetPlay(member, inSky = false) {
   document.body.classList.add('street-playing');
   streetShift.x = streetShift.z = 0; streetTilt = streetHeight = NaN;
   streetViewAt = -Infinity; streetJump = false; streetReach = 3; streetStart = time; streetSize = stageSize();
-  if (member?.camera) openFilm();
+  if (member?.camera && !inSky) openFilm();
 }
 // 촬영 기자는 누르는 순간 카메라를 들여다본다. 걷기로 바꾸면 뒤에서 따라가는 시점으로 돌아온다.
 function openFilm() {
-  if (filmMode.on || characterView?.kind !== 'street' || streetPlay.driving || streetPlay.busy) return;
+  if (filmMode.on || characterView?.kind !== 'street' || streetPlay.driving || streetPlay.busy || streetPlay.leap) return;
+  const near = studioCameraNear();
+  if (near < 0 && !streetPlay.member.camera) return;
   clearCharacterInput();
   characterOrbit.pitch = 0;
+  if (near >= 0) return takeRig(near);
   filmMode.open();
+}
+// 스튜디오의 로봇 카메라 앞에 서면 그 카메라를 직접 잡는다. 렌즈로 들여다보며 스틱으로 밀고, 놓으면 다시 저절로 움직인다.
+let rig = null;
+const rigButton = document.querySelector('#film-rig'), rigSpot = new THREE.Vector3(), rigStep = { u: 0, w: 0 };
+const studioRobots = () => skyIsland.studio.control.robots;
+const cameraFree = me => (u, w) => {
+  const v = .1;
+  if (u < studio.room[0] + .1 || u > studio.room[1] - .1 || w < studio.room[2] + .1 || w > studio.room[3] - 1.2 || shut(u, v, w)) return false;
+  if (guests.host && Math.hypot(u - guests.host.u, w - guests.host.w) < .3) return false;
+  return studioRobots().every(robot => robot === me || Math.hypot(u - robot.u, w - robot.w) > .27);
+};
+function studioCameraNear() {
+  if (!streetPlay.active || streetPlay.driving || streetPlay.busy || streetPlay.leap || skyIsland.studio.air || !skyIsland.near(streetPlay.body)) return -1;
+  const { x, y, z } = streetPlay.body, [u, w] = toPlan(x, z);
+  return u > studio.room[0] && u < studio.room[1] && w > studio.room[2] && w < studio.room[3] ? cameraNear(studioRobots(), { u, v: y - skyAt.y, w }) : -1;
+}
+function takeRig(i) {
+  const robot = studioRobots()[i];
+  if (rig) Object.assign(rig.robot, { held: false, looking: false });
+  const swap = Boolean(rig);
+  rig = { robot, i };
+  robot.held = true; robot.vu = robot.vw = 0;
+  // 로봇이 보던 쪽을 그대로 이어받는다
+  Object.assign(characterOrbit, { yaw: robot.yaw + skyAt.yaw + Math.PI, pitch: -robot.pitch });
+  streetPlay.hold(() => { const back = robot.yaw + skyAt.yaw, [x, z] = toStage(robot.u - Math.sin(robot.yaw) * .46, robot.w - Math.cos(robot.yaw) * .46); return { x, z, yaw: back }; });
+  rigButton.hidden = false; rigButton.textContent = `카메라 ${i + 1} ▸`;
+  rigButton.setAttribute('aria-label', `지금 카메라 ${i + 1}, 누르면 다음 카메라로`);
+  const height = (lensHigh + robot.lift) * 2;
+  filmMode.open({ limits: { min: (lensHigh + lowest) * 2, start: height, max: (lensHigh + tallest) * 2 }, tip: swap ? `카메라 ${i + 1}` : `스튜디오 카메라 ${i + 1} · 이동 스틱으로 밀고, 화면을 끌어 구도를 잡아 보세요` });
+}
+rigButton.addEventListener('click', () => { if (rig && !document.body.classList.contains('film-rolling')) takeRig((rig.i + 1) % studioRobots().length); });
+function steerRig(dt) {
+  const { robot } = rig, cos = Math.cos(skyAt.yaw), sin = Math.sin(skyAt.yaw), pan = characterOrbit.yaw + Math.PI - skyAt.yaw;
+  rigStep.u = steering.x * cos - steering.z * sin; rigStep.w = steering.x * sin + steering.z * cos;
+  pushRobot(robot, { push: rigStep, yaw: Math.atan2(Math.sin(pan), Math.cos(pan)), pitch: -characterOrbit.pitch, lift: filmMode.tall - lensHigh }, cameraFree(robot), dt);
+  robot.looking = filmMode.settled;
+  const [x, z] = toStage(robot.u + Math.sin(robot.yaw) * .12, robot.w + Math.cos(robot.yaw) * .12);
+  return rigSpot.set(x, skyAt.y, z);
+}
+function dropRig() {
+  if (!rig) return;
+  Object.assign(rig.robot, { held: false, looking: false });
+  rig = null; rigButton.hidden = true;
+  streetPlay.hold(null);
 }
 function closeFilm() {
   if (!filmMode.on) return;
   filmMode.close();
+  dropRig();
   updatePressCrew.light(0);
   streetPlay.member.person.visible = true;
   characterOrbit.pitch = 0;
@@ -5178,10 +5236,11 @@ function closeFilm() {
 function endStreetPlay() {
   portalViews.length = 0;
   filmMode.close();
+  dropRig();
   updatePressCrew.light(0);
   streetPlay.end();
   for (const island of govIslands) island.raise();
-  document.body.classList.remove('street-playing', 'street-inside', 'van-driving', 'at-desk');
+  document.body.classList.remove('street-playing', 'street-inside', 'van-driving', 'leaping', 'at-desk');
   editDesk.hidden = true; watching = false; deskSeen = '';
   boatGauge.hidden = true; boatGauge.classList.remove('boosting');
   vanBoostButton.hidden = true;
@@ -5298,13 +5357,13 @@ function useVan() {
   if (streetPlay.canCast) { castSpell(); return; }
   if (streetPlay.floors) { streetPlay.ride(); return; }
   if (atAnchorDesk()) { goOnAir(!skyIsland.studio.air); return; }
-  if (streetPlay.flying) {
-    if (!streetPlay.leave()) streetNote = { text: streetPlay.vehicle.mode === 'land' ? '옆이 트인 곳에서 내려 주세요' : '평평한 땅에 내려앉은 뒤에 내려 주세요', until: clock.getElapsedTime() + 2.4 };
+  if (streetPlay.driving) {
+    // 달리던 차는 멈춘 다음에, 하늘에서는 낙하산을 메고, 바다에서는 헤엄치며 내린다
+    if (!streetPlay.leave()) streetNote = { text: '옆이 막혀 있어요 · 조금 옮겨서 내려 주세요', until: clock.getElapsedTime() + 2.4 };
+    else streetViewAt = -Infinity;
   } else if (streetPlay.canFly()) {
     streetPlay.fly();
     streetViewAt = -Infinity;
-  } else if (streetPlay.driving) {
-    if (!streetPlay.leave()) streetNote = { text: streetPlay.car.mode === 'land' ? '속도를 줄이고 옆이 트인 곳에서 내려 주세요' : streetPlay.car.mode === 'dive' ? '바닷속에서는 내릴 수 없어요' : '땅에 내려앉은 뒤에 내려 주세요', until: clock.getElapsedTime() + 2.4 };
   } else if (streetPlay.canBoard()) {
     streetPlay.board();
     streetViewAt = -Infinity;
@@ -5367,18 +5426,19 @@ function heliMessage(time) {
   if (!vanSeen.has(key)) { vanSeen.add(key); vanStart = time; }
   if (time - vanStart > 9) return '';
   if (mode === 'land') return coarsePointer ? 'SBS 헬기 · 상승을 누르고 있으면 날개가 돌고 떠오릅니다' : 'SBS 헬기 · E를 누르고 있으면 날개가 돌고 떠오릅니다 · F 내리기';
-  return coarsePointer ? '왼쪽 스틱으로 비행 · 상승·하강으로 높이 조절 · 끝까지 하강하면 내려앉습니다' : 'WASD 비행 · E 상승 · Q 하강 · Shift 부스터 · 끝까지 하강하면 내려앉습니다';
+  return coarsePointer ? '왼쪽 스틱으로 비행 · 상승·하강으로 높이 조절 · 끝까지 하강하면 내려앉습니다' : 'WASD 비행 · E 상승 · Q 하강 · Shift 부스터 · F 낙하산으로 뛰어내리기';
 }
 function vanMessage(time) {
   const { mode } = streetPlay.car;
   if (!vanSeen.has(mode)) { vanSeen.add(mode); vanStart = time; }
   if (time - vanStart > 8) return '';
   if (mode === 'land') return coarsePointer ? '왼쪽 스틱으로 운전 · 바다로 들어가거나 상승을 눌러 보세요' : 'WASD 운전 · Shift 부스터 · E 상승 · 바다로도 들어가 보세요 · F 내리기';
-  if (mode === 'water') return coarsePointer ? '잠수를 누르면 바닷속으로, 상승을 누르면 하늘로 가요' : 'WASD 운전 · Q 잠수 · E 상승 · Shift 부스터';
+  if (mode === 'water') return coarsePointer ? '잠수를 누르면 바닷속으로, 상승을 누르면 하늘로 가요' : 'WASD 운전 · Q 잠수 · E 상승 · Shift 부스터 · F 바다로 뛰어들기';
   if (mode === 'dive') return coarsePointer ? '상승·하강으로 깊이 조절 · 섬을 등에 진 거북이를 찾아보세요' : 'E 상승 · Q 하강 · Shift 부스터 · 섬을 등에 진 거북이를 찾아보세요';
-  return coarsePointer ? '상승·하강으로 높이 조절 · 끝까지 하강하면 내려앉습니다' : 'E 상승 · Q 하강 · Shift 부스터 · 끝까지 하강하면 내려앉습니다';
+  return coarsePointer ? '상승·하강으로 높이 조절 · 끝까지 하강하면 내려앉습니다' : 'E 상승 · Q 하강 · Shift 부스터 · F 낙하산으로 뛰어내리기';
 }
 const vanSeen = new Set();
+let roofAt = 0;
 // 승강기 안에서는 점프 대신 위층·아래층 단추를 보여 준다
 const liftButtons = { up: document.querySelector('#lift-up'), down: document.querySelector('#lift-down') };
 let liftShown = '';
@@ -5391,19 +5451,36 @@ function showLift(floors) {
     button.hidden = !floor;
     if (floor) button.firstElementChild.textContent = `${way === 'up' ? '▲' : '▼'} ${floor.name.split(' ')[0]}`;
   }
-  if (!streetPlay.driving) characterJumpButton.hidden = Boolean(floors);
+  if (!streetPlay.driving && !streetPlay.leap) characterJumpButton.hidden = Boolean(floors);
 }
 function showVanControls(driving) {
-  const mode = driving ? `${streetPlay.flying ? 'heli-' : ''}${streetPlay.vehicle.mode}` : 'walk';
+  const leap = leaping(), mode = driving ? `${streetPlay.flying ? 'heli-' : ''}${streetPlay.vehicle.mode}` : leap ? leap === 'swim' && streetPlay.leap.deep ? 'deep' : leap : 'walk';
   if (vanControls === mode) return;
   vanControls = mode;
-  const jumpKey = characterJumpButton.querySelector('kbd');
-  characterRiseButton.hidden = vanBoostButton.hidden = !driving;
-  characterJumpButton.hidden = mode === 'land' || mode === 'heli-land';
-  characterJumpLabel.textContent = mode === 'water' ? '잠수' : driving ? '하강' : '점프';
-  jumpKey.hidden = !driving; jumpKey.textContent = 'Q';
+  const jumpKey = characterJumpButton.querySelector('kbd'), low = ['swim', 'deep', 'chute'].includes(mode);
+  characterRiseButton.hidden = !driving && mode !== 'deep';
+  vanBoostButton.hidden = !driving;
+  characterJumpButton.hidden = mode === 'land' || mode === 'heli-land' || mode === 'climb';
+  characterJumpLabel.textContent = mode === 'water' || mode === 'swim' ? '잠수' : driving || low ? '하강' : mode === 'fall' ? '낙하산' : '점프';
+  jumpKey.hidden = !driving && !low; jumpKey.textContent = 'Q';
   document.body.classList.toggle('van-driving', driving);
-  boatGauge.hidden = !driving;
+  document.body.classList.toggle('leaping', low);
+  boatGauge.hidden = !driving && !low;
+  if (!driving) boatGauge.classList.remove('boosting');
+}
+function showLeapGauge({ mode, altitude, depth, deep }) {
+  const text = mode === 'chute' ? `낙하산 · 고도 ${Math.round(altitude * 2)}m` : deep ? `잠수 · 수심 ${Math.max(1, Math.round(depth * 2))}m` : '수영';
+  if (boatGaugeText.textContent !== text) { boatGaugeText.textContent = text; boatGauge.style.setProperty('--pace', Math.min(1, streetPlay.body.speed / 4).toFixed(3)); }
+}
+function hearLeap() {
+  for (const { type, power = .5 } of streetPlay.takeNews()) {
+    if (type === 'splash') mapSound.play('splash', null, hearing, .4 + power * .6);
+    else if (type === 'land') mapSound.play('land', null, hearing, .25 + power * .6);
+    else if (type === 'open') mapSound.play('land', null, hearing, .5);
+    else if (type === 'roof') { roofAt = clock.getElapsedTime(); streetHeight = streetTilt = NaN; streetReach = 2; characterOrbit.yaw = streetPlay.body.yaw + Math.PI; streetShift.x = streetShift.z = 0; }
+    else if (type === 'shallow') streetNote = { text: '여기는 얕아요 · 조금 더 나가서 잠수해 보세요', until: clock.getElapsedTime() + 2.4 };
+    else if (type === 'stuck') streetNote = { text: '옆이 막혀 있어요 · 조금 옮겨서 내려 주세요', until: clock.getElapsedTime() + 2.4 };
+  }
 }
 function showVanGauge(car) {
   const high = Math.round(car.altitude * 10), speed = Math.round(Math.abs(car.speed) * 12);
@@ -5462,7 +5539,7 @@ function skyMessage(time) {
   if (!driving && Math.hypot(u - redRing.u, w - redRing.w) < 5.5 && !home) return '붉은 고리 · 앞쪽 디딤돌을 밟고 올라가 보세요';
   if (home && !skySeen) { skySeen = true; streetStart = time; }
   if (time - streetStart > 9) return '';
-  return home ? '공개 자료로 재구성한 로비예요 · 왼쪽 유리 승강기를 타거나 오른쪽 뉴스 스튜디오에 들어가 보세요' : 'SBS 하늘섬 · 유리문으로 들어가 승강기를 타면 옥상에 SBS 헬기가 있어요';
+  return home ? '공개 자료로 재구성한 로비예요 · 왼쪽 유리 승강기를 타거나 오른쪽 뉴스 스튜디오에 들어가 보세요' : 'SBS 하늘섬 · 승강기를 타면 옥상에 SBS 헬기가 있고, 섬 끝에서 점프하면 낙하산을 타요';
 }
 let govSeen = '', govStart = 0;
 const govTips = {
@@ -5486,9 +5563,25 @@ function bridgeMessage(time) {
   if (bridgeSeen !== road.id) { bridgeSeen = road.id; bridgeStart = time; }
   return time - bridgeStart < 10 ? `${road.name} · ${road.city} · 건너면 ${where}` : null;
 }
+const leapSeen = { mode: '', at: 0 };
+function leapMessage(time) {
+  const { mode, deep } = streetPlay.leap, key = mode + deep, touch = coarsePointer;
+  if (leapSeen.mode !== key) Object.assign(leapSeen, { mode: key, at: time });
+  if (mode === 'fall') return streetPlay.leap.altitude > 2.2 ? touch ? '점프를 누르면 낙하산을 바로 펴요' : 'Space 낙하산 펴기 · Shift를 누르고 있으면 더 떨어집니다' : '';
+  if (mode === 'climb') return '';
+  if (streetPlay.canFly()) return touch ? 'SBS 헬기 · 타기 단추를 누르세요' : 'SBS 헬기 · F를 누르면 탑니다';
+  if (mode === 'swim' && streetPlay.canBoard()) return touch ? '취재차량 · 타기 단추를 누르면 올라탑니다' : '취재차량 · F를 누르면 올라탑니다';
+  if (time - leapSeen.at > 9) return '';
+  if (mode === 'chute') return touch ? '왼쪽 스틱으로 낙하산 조종 · 하강을 누르면 빨리 내려가요' : 'WASD 낙하산 조종 · Q 빨리 내려가기';
+  return deep ? touch ? '상승·잠수로 깊이 조절 · 끝까지 밀면 빨리 헤엄쳐요' : 'E 상승 · Q 하강 · Shift 빨리 헤엄치기' : touch ? '잠수를 누르면 바닷속으로 · 뭍 쪽으로 헤엄치면 올라섭니다' : 'WASD 헤엄 · Q 잠수 · Shift 빨리 · 뭍 쪽으로 헤엄치면 올라섭니다';
+}
 function streetMessage(time) {
+  if (streetPlay.halting) return '차를 세우고 내립니다';
   if (streetPlay.busy) return '';
   if (streetNote && time < streetNote.until) return streetNote.text;
+  if (streetPlay.leap) return leapMessage(time);
+  if (studioCameraNear() >= 0) return coarsePointer ? `스튜디오 카메라 ${studioCameraNear() + 1} · 카메라 단추를 누르면 직접 찍어요` : `스튜디오 카메라 ${studioCameraNear() + 1} · C를 누르면 직접 찍어요`;
+  if (streetPlay.perch && streetPlay.body.y > .8 && !skyIsland.near(streetPlay.body)) return time - roofAt > 9 ? '' : coarsePointer ? '옥상 · 가장자리로 가며 점프를 누르면 뛰어내립니다' : '옥상 · 가장자리로 걸어가며 Space를 누르면 뛰어내립니다';
   if (streetPlay.atDesk) return deskMessage();
   if (streetPlay.canEdit()) return coarsePointer ? '현장 편집석 · 편집 단추를 누르면 앉아서 편집합니다' : '현장 편집석 · F를 누르면 앉아서 편집합니다';
   if (skyIsland.near(streetPlay.body)) return skyMessage(time);
@@ -5496,14 +5589,14 @@ function streetMessage(time) {
   const onIsle = isleAt(streetPlay.body.x, streetPlay.body.z);
   if (onIsle) { const text = govMessage(onIsle, time); if (text !== null) return text; }
   const door = streetPlay.nearDoor(streetPlay.driving ? 3 : 2.4);
-  if (door && !(streetPlay.flying && (streetPlay.vehicle.altitude > 3 || streetPlay.vehicle.refused))) return `${door.building.name} · ${streetPlay.driving ? `${streetPlay.flying ? '헬기' : '차'}에서 내려 현관으로 들어가세요` : '현관으로 들어가면 조직도가 열립니다'}`;
+  if (door && !(streetPlay.flying && (streetPlay.vehicle.altitude > 3 || streetPlay.vehicle.refused))) return `${door.building.name} · ${streetPlay.driving ? `${streetPlay.flying ? '헬기' : '차'}에서 내려 현관으로 들어가세요` : streetPlay.roofNear() ? coarsePointer ? '들어가면 조직도 · 옥상으로도 올라갈 수 있어요' : '들어가면 조직도 · R을 누르면 옥상' : '현관으로 들어가면 조직도가 열립니다'}`;
   if (streetPlay.canFly()) return coarsePointer ? 'SBS 헬기 · 타기 단추를 누르세요' : 'SBS 헬기 · F를 누르면 탑니다';
   if (streetPlay.flying) return heliMessage(time);
   if (streetPlay.canBoard()) return coarsePointer ? '취재차량 · 타기 단추를 누르세요' : '취재차량 · F를 누르면 탑니다';
   if (streetPlay.driving) return vanMessage(time);
   if (time - streetStart > 9) return '';
   if (coarsePointer) return '왼쪽 스틱으로 이동 · 끝까지 밀면 달리기 · 건물 현관으로 들어가 보세요';
-  return 'WASD 이동 · Shift 달리기 · Space 점프 · 건물 현관으로 들어가 보세요';
+  return 'WASD 이동 · Shift 달리기 · Space 점프 · 바다로 걸어 들어가거나 건물 현관으로 들어가 보세요';
 }
 // controls.target 뒤를 따라간다. 뒤가 벽이나 산으로 막히면 다가가기 전에 먼저 위로 올라가 내려다본다.
 function chaseCamera(lookX, lookZ, polar, distance, dt) {
@@ -5562,6 +5655,25 @@ function skyCamera(polar, distance, dt) {
   streetPlay.member.person.visible = !streetPlay.flying && (streetPlay.driving || !close || streetReach > .7);   // 헬기에 탔으면 조종사 모형이 대신한다
   camera.position.copy(controls.target).addScaledVector(characterCamera, streetReach);
 }
+// 뛰어내리고 헤엄치는 사람을 따라간다. 낙하산은 날개까지 보이게 물러나고, 잠수하면 카메라도 물속으로 내려간다.
+let leapDistance = 3.9;
+function leapCamera(leap, polar, dt) {
+  const narrow = camera.aspect < .75, swims = leap.mode === 'swim' || leap.mode === 'climb';
+  leapDistance = THREE.MathUtils.damp(leapDistance, (leap.mode === 'chute' ? 6.6 : leap.mode === 'fall' ? 4.6 : leap.deep ? 3.0 : 3.3) * (narrow ? 1.12 : 1), 2.6, dt);
+  if (leap.mode === 'swim' && (leap.deep || leap.sub > .02)) { diveCamera({ sub: leap.sub }, polar, leapDistance, dt); return; }
+  streetOffset.set(1, polar, characterOrbit.yaw);
+  characterCamera.setFromSpherical(streetOffset);
+  const x = controls.target.x - islandVoyage.position.x, y = controls.target.y - islandVoyage.position.y, z = controls.target.z - islandVoyage.position.z;
+  let reach = leapDistance;
+  for (let far = .5; far <= leapDistance; far += .15) {
+    const px = x + characterCamera.x * far, py = y + characterCamera.y * far, pz = z + characterCamera.z * far;
+    if (vanWorld.hits(px, pz, py - .12, py + .12) || !swims && Math.abs(px) < 27 && Math.abs(pz) < 27 && streetGround.topAt(px, pz) > py - .1) { reach = Math.max(1, far - .2); break; }
+  }
+  streetReach = THREE.MathUtils.damp(streetReach, reach, reach < streetReach ? 30 : 3, dt);
+  camera.position.copy(controls.target).addScaledVector(characterCamera, streetReach);
+  const { ground, water } = vanWorld.surface(camera.position.x - islandVoyage.position.x, camera.position.z - islandVoyage.position.z, camera.position.y);
+  camera.position.y = Math.max(camera.position.y, Math.max(ground, water) + .3);
+}
 function trailBehind(body, time, dt) {
   if (time - streetViewAt <= 1.1 || Math.abs(body.speed) <= .25) return;
   const behind = body.yaw + (body.speed < -.4 ? 0 : Math.PI);
@@ -5585,6 +5697,7 @@ function updateStreet(time, panelOpen) {
     lift: steering.lift || (time < vanLift.until ? vanLift.way : 0), boost: steering.boost || time < vanBurstUntil,
     steady: reducedMotion.matches, night: lampMaterial.emissiveIntensity / 1.9, crewMoving: !reducedMotion.matches && !panelOpen });
   streetJump = false;
+  hearLeap();
   const mover = streetPlay.vehicle;
   if (mover && (isleAt(mover.x, mover.z) || bridgeAt(mover.x, mover.z))) skyIsland.body.y = mover.y;
   if (streetPlay.car || mover) {
@@ -5609,8 +5722,9 @@ function updateStreet(time, panelOpen) {
   }
   const { body, driving } = streetPlay;
   if (filmMode.on) {
-    characterOrbit.pitch = THREE.MathUtils.clamp(characterOrbit.pitch, -1.2, 1.2);
-    controls.target.set(body.x, body.y + body.lift, body.z).add(islandVoyage.position);
+    characterOrbit.pitch = THREE.MathUtils.clamp(characterOrbit.pitch, rig ? -.7 : -1.2, rig ? .6 : 1.2);
+    if (rig) controls.target.copy(steerRig(dt)); else controls.target.set(body.x, body.y + body.lift, body.z);
+    controls.target.add(islandVoyage.position);
     filmMode.place(controls.target, characterOrbit.yaw, characterOrbit.pitch, dt);
     streetPlay.member.person.visible = !filmMode.settled;
     updatePressCrew.light(filmMode.settled ? lampMaterial.emissiveIntensity / 1.9 * .7 : 0);
@@ -5634,7 +5748,9 @@ function updateStreet(time, panelOpen) {
     characterOrbit.yaw += Math.atan2(Math.sin(side), Math.cos(side)) * (1 - Math.exp(-4.5 * dt));
     characterOrbit.pitch *= Math.exp(-3 * dt);
   }
-  const diving = driving && body.mode === 'dive', aboard = streetPlay.flying, base = aboard ? 1.18 : driving ? 1.24 : 1.3;
+  const { leap } = streetPlay, diving = driving && body.mode === 'dive' || Boolean(leap?.deep), aboard = streetPlay.flying, base = leap ? leap.mode === 'chute' ? 1.36 : leap.mode === 'fall' ? 1.2 : leap.deep ? 1.38 : 1.18 : aboard ? 1.18 : driving ? 1.24 : 1.3;
+  if (leap?.mode === 'chute') trailBehind({ yaw: body.yaw, speed: body.speed * .6 }, time, dt * .5);
+  if (leap) showLeapGauge(leap);
   const polar = THREE.MathUtils.clamp(base + characterOrbit.pitch, .3, diving ? 2.45 : 1.62);
   controls.maxPolarAngle = Math.PI * (diving ? .85 : .6);
   characterOrbit.pitch = polar - base;
@@ -5644,17 +5760,21 @@ function updateStreet(time, panelOpen) {
   portalDistance = THREE.MathUtils.damp(portalDistance, wideView, 2, dt);
   const distance = (driving ? vanDistance : portalDistance) * (camera.aspect < .75 ? .92 : 1);
   const lookX = body.x + streetShift.x, lookZ = body.z + streetShift.z;
-  const lookY = (door ? streetGround.heightAt(door.step.x, door.step.z) : body.y) + (aboard ? 1.05 : driving ? .84 : .82 + body.lift * .6);
+  const lookY = (door ? streetGround.heightAt(door.step.x, door.step.z) : body.y) + (leap ? leap.mode === 'chute' ? 1.35 : leap.mode === 'swim' ? .52 : .6 : aboard ? 1.05 : driving ? .84 : .82 + body.lift * .6);
   streetHeight = Number.isFinite(streetHeight) ? THREE.MathUtils.damp(streetHeight, lookY, 14, dt) : lookY;
   controls.target.set(lookX, streetHeight, lookZ).add(islandVoyage.position);
   showDesk();
-  if (watching) watchCamera(); else if (streetPlay.atDesk) deskCamera(dt); else if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.studio.air) airCamera(dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
-  const busy = streetPlay.busy, boardable = driving ? body.mode === 'land' : streetPlay.atDesk || atAnchorDesk() || streetPlay.canEdit() || streetPlay.canFly() || streetPlay.canBoard();
+  if (leap) leapCamera(leap, polar, dt); else if (watching) watchCamera(); else if (streetPlay.atDesk) deskCamera(dt); else if (diving) diveCamera(body, polar, distance, dt); else if (skyIsland.studio.air) airCamera(dt); else if (skyIsland.near(body) && body.y > skyAt.y - 4) skyCamera(polar, distance, dt); else chaseCamera(lookX, lookZ, polar, distance, dt);
+  const busy = streetPlay.busy, boardable = driving ? true : streetPlay.atDesk || atAnchorDesk() || streetPlay.canEdit() || streetPlay.canFly() || streetPlay.canBoard();
   if (characterActionButton.hidden !== !boardable || busy) characterActionButton.hidden = !boardable || busy;
-  const label = watching ? '편집석으로' : driving || streetPlay.atDesk ? '내리기' : streetPlay.canEdit() ? '편집' : skyIsland.studio.air ? '방송 끝' : atAnchorDesk() ? '방송' : '타기';
+  const label = watching ? '편집석으로' : driving && body.mode === 'air' ? '뛰어내리기' : driving || streetPlay.atDesk ? '내리기' : streetPlay.canEdit() ? '편집' : skyIsland.studio.air ? '방송 끝' : atAnchorDesk() ? '방송' : '타기';
   if (characterActionLabel.textContent !== label) characterActionLabel.textContent = label;
-  const filmable = streetPlay.member.camera && !driving && !busy;
+  const studioCamera = studioCameraNear(), filmable = (streetPlay.member.camera || studioCamera >= 0) && !driving && !busy && !leap;
   if (filmOpenButton.hidden === filmable) filmOpenButton.hidden = !filmable;
+  const filmLabel = studioCamera >= 0 ? `카메라 ${studioCamera + 1}` : '촬영';
+  if (filmOpenButton.firstElementChild.textContent !== filmLabel) filmOpenButton.firstElementChild.textContent = filmLabel;
+  const roofed = !driving && !busy && Boolean(streetPlay.roofNear());
+  if (roofButton.hidden === roofed) roofButton.hidden = !roofed;
   showVanControls(driving);
   showLift(busy ? null : streetPlay.floors);
   const message = streetMessage(time);
@@ -5692,6 +5812,20 @@ function startBoatControl() {
   streetTilt = NaN; streetViewAt = -Infinity; streetReach = boatDistance = 5;
   boatBurstUntil = 0; boatStart = time;
   boatGauge.hidden = false;
+}
+// 배에서 바다로 뛰어든다. 배는 제 뱃길로 돌아간다
+function swimFromBoat() {
+  if (characterView?.kind !== 'boat' || !boat) return;
+  const { x, z, yaw } = boat;
+  vanWorld.survey.finish();
+  for (const [side, along] of [[2.1, 0], [-2.1, 0], [2.1, -2], [-2.1, -2], [0, -4.2], [0, 4.2], [3.4, 0], [-3.4, 0]]) {
+    const px = x + Math.cos(yaw) * side + Math.sin(yaw) * along, pz = z - Math.sin(yaw) * side + Math.cos(yaw) * along, { ground, water } = vanWorld.surface(px, pz, 0);
+    if (!(water > ground + .5) || vanWorld.hits(px, pz, water - .4, water + .5)) continue;
+    stopCharacter(clock.getElapsedTime());
+    startStreetPlay(null, { x: px, z: pz, y: water - .5, yaw, swim: true });
+    return;
+  }
+  shipNews = '여기는 비좁아요 · 조금 넓은 물에서 내려 주세요'; shipNewsUntil = clock.getElapsedTime() + 3;
 }
 function endBoatControl(time) {
   updateCruise.release(time);
@@ -5736,7 +5870,7 @@ function followBoat(time) {
   const pierHead = harbor && toStageAt(besideIsle, harbor.plan.pier.at.map((v, i) => v + harbor.plan.pier.out[i] * 6.6));
   const canDock = Boolean(pierHead) && Math.abs(boat.speed) < 3 && Math.hypot(boat.x - pierHead.x, boat.z - pierHead.z) < 4.2;
   dockAt = canDock ? harbor : null;
-  if (dockButton.hidden === canDock) dockButton.hidden = !canDock;
+  dockButton.hidden = false;
   const text = `${Math.round(Math.abs(boat.speed) * 4)}노트${boat.boosting > .3 ? ' · 부스터' : ''}${battle.left ? ` · 적선 ${battle.left}척` : battle.sunk ? ` · 격침 ${battle.sunk}척` : ''}`;
   if (boatGaugeText.textContent !== text) {
     boatGaugeText.textContent = text;
@@ -5745,7 +5879,7 @@ function followBoat(time) {
   boatGauge.classList.toggle('boosting', boat.boosting > .3);
   const message = time < shipNewsUntil && !canDock ? shipNews : canDock ? `${besideIsle.short} 선착장 · ${coarsePointer ? '내리기를' : 'G를'} 누르면 섬에 내립니다` : harbor ? `${besideIsle.short}섬 · 나무 선착장에 천천히 배를 대 보세요` : time - boatStart > 12 ? ''
     : coarsePointer ? '왼쪽 스틱으로 운전 · 먼바다로 나가면 적선이 나타납니다'
-    : 'WASD 운전 · Shift 부스터 · Space 대포 · E 용머리 불 · 먼바다로 나가면 적선이 나타납니다';
+    : 'WASD 운전 · Shift 부스터 · Space 대포 · E 용머리 불 · G 바다로 뛰어들기 · 먼바다로 나가면 적선이 나타납니다';
   const loading = battle.loading > .05 ? 'true' : 'false';
   if (characterJumpButton.getAttribute('aria-disabled') !== loading) characterJumpButton.setAttribute('aria-disabled', loading);
   if (streetTip.textContent !== message) streetTip.textContent = message;
@@ -5887,7 +6021,7 @@ if (pace.light) applyPace();
   { const roofed = skyGuest ? skyIsland.roofed(skyGuest) : 0, night = lampMaterial.emissiveIntensity / 1.9; indoorLight += (roofed * (.22 + .5 * night) + (1 - roofed) * .3 * night - indoorLight) * .08; updatePressCrew.indoor(indoorLight); }
   skyIsland.studio.show.weather = updateMapEnvironment.sky.reading?.info ?? null;
   skyIsland.update(t, Math.min(.05, frameMs / 1000), camera, lampMaterial.emissiveIntensity / 1.9, skyGuest);
-  skyHeli.update(Math.min(.05, frameMs / 1000), t, { turn: steering.strafe }, streetPlay.flying, reducedMotion.matches, skyEye.copy(camera.position).sub(islandVoyage.position).distanceToSquared(skyHeli.state) < 90 * 90);
+  skyHeli.update(Math.min(.05, frameMs / 1000), t, { turn: steering.strafe }, streetPlay.flying || skyHeli.state.mode === 'air', reducedMotion.matches, skyEye.copy(camera.position).sub(islandVoyage.position).distanceToSquared(skyHeli.state) < 90 * 90);
   updateSkyNow(Date.now());
   updatePark(t);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
@@ -5989,7 +6123,7 @@ if (pace.light) applyPace();
   ocean.followCamera(renderCamera);
   skyIsland.look(renderCamera);
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
-  undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying ? streetPlay.car : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
+  undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying ? streetPlay.car : onStreet ? streetPlay.diver : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
   if (pace.light && frameCount % 12 === 1) tinyCuller.cull(renderCamera, sceneW, sceneH);
   if (frameCount % pace.shadowEvery === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
   if (filmMode.on) filmMode.render();

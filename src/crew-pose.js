@@ -149,6 +149,39 @@ export function stairPose({ breath = 0, press = 0, time = 0 } = {}) {
   return { arms: [-1, 1].map(side => makeArm(side, blend(side < 0 ? blend(type(side), send, press) : type(side), warm(side), breath), grips.open)),
     legs: [{ hip: -1.70, knee: 1.46 }, { hip: -1.64, knee: 1.22 }], gear: null };
 }
+/** 떨어지는 자세: 팔다리를 벌리고 엎드린다. land는 땅에 내려선 뒤 무릎을 굽힌 정도 */
+export function fallPose({ time = 0, land = 0 } = {}) {
+  const wave = side => .018 * Math.sin(time * 9 + side * 1.4);
+  const arms = [-1, 1].map(side => makeArm(side, { at: mix([side * .300, .735 + wave(side), -.055], [side * .235, .470, .110], land), fingers: [side, lerp(.35, -.3, land), lerp(-.15, .4, land)], palm: [0, lerp(-.2, -1, land), lerp(1, -.2, land)], pole: [side * .3, -1, -.4] }, grips.open));
+  return { arms, legs: [0, 1].map(i => ({ hip: lerp(.10, -.95, land) + .05 * Math.sin(time * 8 + i * 2), knee: lerp(.62 + i * .14, 1.65, land) })), gear: null };
+}
+/** 낙하산에 매달린 자세: 두 손으로 머리 위 조종 줄을 쥔다. turn -1..1은 당기는 쪽 */
+export function chutePose({ turn = 0, time = 0, flare = 0 } = {}) {
+  const arms = [-1, 1].map(side => {
+    const pull = Math.max(flare, Math.max(0, turn * side));
+    return makeArm(side, { at: [side * (.150 + .015 * pull), .885 - .19 * pull, .055], fingers: [-side * .1, 1, .15], palm: [-side * .3, .1, 1], pole: [side, -.35, -.25] }, grips.grip);
+  });
+  return { arms, legs: [0, 1].map(i => ({ hip: -.34 + .06 * Math.sin(time * 1.3 + i * 1.1) - .3 * flare, knee: .52 + .07 * Math.sin(time * 1.1 + i) })), gear: null };
+}
+/** 헤엄치는 자세. 사람은 엎드려 있어 머리 쪽(y+)이 앞이고 z+가 아래다. stroke는 팔을 저은 바퀴(라디안), move 0..1 나아가는 정도, deep이면 평영 */
+export function swimPose({ stroke = 0, move = 0, deep = 0 } = {}) {
+  const arms = [-1, 1].map(side => {
+    const turn = stroke * 1.5 + (side > 0 ? Math.PI : 0), crawl = { at: [side * .115, .650 + .225 * Math.cos(turn), .02 + .20 * Math.sin(turn)], fingers: [0, Math.cos(turn) + .5, Math.sin(turn) * .7], palm: [0, -.35, 1], pole: [side, -.2, -.7] };
+    const beat = stroke * 1.15, reach = .5 + .5 * Math.cos(beat), wide = Math.max(0, Math.sin(beat));
+    const breast = { at: [side * (.045 + .19 * wide), .640 + .235 * reach - .04, .055 + .05 * wide], fingers: [side * .5 * wide, 1, .1], palm: [side * (.2 + .6 * wide), -.3 * wide, 1], pole: [side, -.4, -.3] };
+    const tread = { at: [side * (.225 + .035 * Math.sin(stroke * 2.2)), .545 + .02 * Math.cos(stroke * 2.2), .125], fingers: [side, .1, .55], palm: [side * .2 * Math.sin(stroke * 2.2), -1, 0], pole: [side * .4, -1, -.5] };
+    return makeArm(side, blend(tread, blend(crawl, breast, deep), move), grips.open);
+  });
+  const legs = [1, -1].map(side => {
+    const kick = Math.sin(stroke * lerp(2.2, 5.2, move * (1 - deep)) + (side > 0 ? 0 : Math.PI));
+    return { hip: lerp(-.45 + .30 * kick, .05 + .26 * kick, move), knee: lerp(.85 - .30 * kick, .16 + .14 * Math.max(0, kick), move) };
+  });
+  return { arms, legs, gear: null };
+}
+/** 스튜디오 카메라의 손잡이를 두 손으로 쥐고 선 자세 */
+export function cameraPose() {
+  return { arms: [-1, 1].map(side => makeArm(side, { at: [side * .115, .560, .185], fingers: [-side * .1, .1, 1], palm: [0, -1, .1], pole: [side * .6, -1, -.4] }, grips.grip)), legs: [{ hip: -.10, knee: .06 }, { hip: .08, knee: .05 }], gear: null };
+}
 const clampTurn = steer => Math.max(-.75, Math.min(.75, steer));
 
 // 수어 통역 아바타의 손놀림. 두 손이 정해진 자리를 옮겨 다니는 시늉이며 실제 한국수어의 낱말이 아니다.

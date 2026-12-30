@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=year';
-import { crewPose, signPose } from './crew-pose.js?v=shots';
-import { createFigure } from './press-figure.js?v=shots';
+import { crewPose, signPose } from './crew-pose.js?v=leap';
+import { createFigure } from './press-figure.js?v=leap';
 import { coast, hologramState, inRoom, isles, onMap, seoul, table, weatherLine } from './hologram-plan.js?v=relay';
 
 import { checkState, interpret } from './interpret-plan.js';

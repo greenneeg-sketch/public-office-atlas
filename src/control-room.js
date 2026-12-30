@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createRobots, directorState, driveRobot, robotGoal, sources } from './control-plan.js?v=relay';
+import { createRobots, directorState, driveRobot, robotGoal, sources } from './control-plan.js?v=hand';
 import { checkState } from './interpret-plan.js';
 import { weatherLine } from './hologram-plan.js?v=relay';
 import { box, font } from './screen-paint.js';
@@ -118,14 +118,14 @@ export function createControlRoom({ lampOn, lampOff }) {
         }
       }
       robots.forEach((robot, i) => {
-        driveRobot(robot, robotGoal(i, now), dt, { guest, still });
+        if (!robot.held) driveRobot(robot, robotGoal(i, now), dt, { guest, still });
         const part = bodies[i];
         if (!part) return;
         part.place.position.set(robot.u, .024, robot.w); part.place.rotation.y = robot.yaw;
         part.top.position.y = .55 + robot.lift; part.top.rotation.x = robot.pitch;
-        part.lamp.color.copy(pick.on === i ? lampOn : lampOff.color);
+        part.lamp.color.copy(pick.on === i || robot.held ? lampOn : lampOff.color);
         // 보는 눈 바로 앞을 가로막는 카메라는 잠시 그리지 않는다
-        part.place.visible = scene.air || Math.hypot(eye.u - robot.u, eye.w - robot.w) > .95 || eye.v > 1.9;
+        part.place.visible = !robot.looking && (scene.air || robot.held || Math.hypot(eye.u - robot.u, eye.w - robot.w) > .95 || eye.v > 1.9);
       });
       if (drawDesk.on !== pick.on) { last = drawDesk.on ?? null; drawDesk.on = pick.on; wipe = still ? 1 : 0; }
       wipe = Math.min(1, wipe + dt / .5);

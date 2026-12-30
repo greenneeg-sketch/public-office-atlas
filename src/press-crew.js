@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { loadFigure, wearFigure } from './figures.js?v=year';
-import { crewPose, ridePose } from './crew-pose.js?v=shots';
+import { crewPose, ridePose } from './crew-pose.js?v=leap';
 import { vanSeat } from './street-motion.js?v=door';
-import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=shots';
-import { bay, createFieldEditor, spots, strip } from './field-editor.js?v=shots';
-import { createStairEditor } from './stair-editor.js?v=shots';
+import { cameraLamp, roomLamp, createFigure, wearGear } from './press-figure.js?v=leap';
+import { bay, createFieldEditor, spots, strip } from './field-editor.js?v=leap';
+import { createStairEditor } from './stair-editor.js?v=leap';
 import { handAt, talks, vanDay, vanStays, vanWaits, visitShape, visitTimes } from './field-edit-plan.js?v=shots';
 import { extend } from './extend.js';
 

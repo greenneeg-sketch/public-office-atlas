@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { loadModel } from './figures.js?v=year';
 import { doorLine, fallAngle, guests, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=relay';
 import { createDeskScreens, createNewsWall, createSkySuites } from './sky-suites.js?v=relay';
-import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=shots';
+import { createSkyStudio, stageDeclare, stageLight, stageUniforms } from './sky-studio.js?v=hand';
 
 const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;

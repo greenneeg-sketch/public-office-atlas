@@ -18,6 +18,7 @@ export function createFilmMode({ renderer, scene, small, reducedMotion, screenSi
   const lens = new THREE.PerspectiveCamera(50, 1, .05, 450), focus = createFilmFocus(renderer, small);
   const eye = new THREE.Vector3(), facing = new THREE.Quaternion(), fromPlace = new THREE.Vector3(), fromFacing = new THREE.Quaternion();
   const turn = new THREE.Euler(0, 0, 0, 'YXZ'), aim = new THREE.Vector2();
+  let range = heights;
   let on = false, shape = 'wide', mode = 'photo', mm = lensRange.start, stop = 0, tall = heights.start, blurred = false, signed = true;
   let frame = null, frameKey = '', glide = 1, fromFov = 50, wanted = false, tape = null, dt = 0, aimed = null, noteTimer, ringTimer, shown = null;
 
@@ -43,7 +44,7 @@ export function createFilmMode({ renderer, scene, small, reducedMotion, screenSi
     find('#film-f').textContent = `f/${stops[stop]}`;
   }
   function setHeight(value) {
-    tall = clamp(value, heights.min, heights.max);
+    tall = clamp(value, range.min, range.max);
     heightBar.value = tall;
     heightBar.setAttribute('aria-valuetext', `${tall.toFixed(1)}미터`);
     find('#film-tall').textContent = `${tall.toFixed(1)}m`;
@@ -252,14 +253,17 @@ export function createFilmMode({ renderer, scene, small, reducedMotion, screenSi
     get settled() { return glide > .55; },   // 이때부터 카메라가 기자의 머리 안에 있다
     // 당겨 찍을수록 시점을 천천히 돌린다.
     get steadiness() { return on ? clamp(lens.fov / 62, .06, 1.1) : 1; },
-    open() {
-      setLens(lensRange.start); setHeight(heights.start);
+    // 스튜디오 카메라는 받침대가 있어 높이의 폭이 다르다. limits는 { min, start, max }(미터)
+    get tall() { return tall / metres; },
+    open({ limits = heights, tip = '화면을 끌어 구도를 잡고, 이동 스틱으로 걸으며 찍어 보세요' } = {}) {
+      range = limits; heightBar.min = range.min; heightBar.max = range.max;
+      setLens(lensRange.start); setHeight(range.start);
       on = true; wanted = false; aimed = null; frameKey = '';
       fromPlace.copy(startView.position); fromFacing.copy(startView.quaternion); fromFov = startView.fov;
       glide = reducedMotion.matches ? 1 : 0;
       root.hidden = trigger.hidden = false;
       document.body.classList.add('filming');
-      say('화면을 끌어 구도를 잡고, 이동 스틱으로 걸으며 찍어 보세요');
+      say(tip);
     },
     close() {
       if (!on) return;
