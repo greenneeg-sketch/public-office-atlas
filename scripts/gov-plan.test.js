@@ -85,8 +85,9 @@ test('계단을 걸어 옥상에 오르고 난간 밖으로 떨어지지 않는�
     const { ground, body } = setting(), foot = toStageAt([at[0] + out[0] * (long + .5), at[1] + out[1] * (long + .5)]), person = createWalker(foot.x, foot.z);
     for (let i = 0; i < 240; i++) { walk(person, ground, { x: -out[0], z: -out[1] }, 1 / 60); body.y = person.y; }
     assert.ok(Math.abs(person.y - height) < .05, `높이 ${person.y}`);
+    const inward = Math.atan2(-out[0], -out[1]);
     for (let turn = 0; turn < 8; turn++) for (let i = 0; i < 240; i++) {
-      walk(person, ground, { x: Math.sin(turn * 2.4), z: Math.cos(turn * 2.4), run: true }, 1 / 60); body.y = person.y;
+      walk(person, ground, { x: Math.sin(inward + turn * 2.4), z: Math.cos(inward + turn * 2.4), run: true }, 1 / 60); body.y = person.y;
       assert.ok(person.y > .4 || turn > 0 && personHits(ground, person.x, person.z) === 0);
     }
   }
@@ -110,8 +111,8 @@ test('헬기는 옥상에 내려앉고, 배와 잠수함은 섬을 뚫지 않는
   const heli = Object.assign(createHeli(at.x, roof.height + 3, at.z), { mode: 'air', rotor: 1 });
   for (let i = 0; i < 600 && heli.mode !== 'land'; i++) flyHeli(heli, world, { lift: -1 }, 1 / 60);
   assert.equal(heli.mode, 'land'); assert.ok(Math.abs(heli.y - roof.height) < .01);
-  assert.ok(water.blocked(sejongAt.x, sejongAt.z) && !water.blocked(sejongAt.x + 47, sejongAt.z));
-  const sub = { x: sejongAt.x + 30, y: -6, z: sejongAt.z, yaw: 0 };
+  assert.ok(water.blocked(sejongAt.x, sejongAt.z) && !water.blocked(sejongAt.x + 62, sejongAt.z));
+  const sub = { x: sejongAt.x + 42, y: -6, z: sejongAt.z, yaw: 0 };
   for (let i = 0; i < 400; i++) keepClear(deep, sub, .8);
   assert.ok(deep.gap(sub.x, sub.y, sub.z) > .7);
   assert.equal(isleAt(sejongAt.x, sejongAt.z).id, 'sejong'); assert.equal(isleAt(0, 0), null);

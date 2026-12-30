@@ -105,7 +105,9 @@ export function createVanWorld({ scan, outline, riverBanks, riverHeight, seaLeve
     hits(x, z, low, high) {
       const at = index(x, z);
       if (at < 0 || high < bottom || low > bottom + layer * layers) return false;
-      const from = layerAt(low), to = layerAt(high);
+      // 다리에 오르는 차 앞의 비탈 노면은 벽이 아니다. 난간 안쪽에서는 노면보다 조금 위부터 잰다
+      const bridge = bridgeAt(x, z), deck = bridge && Math.abs(x - bridge.x) < bridge.width / 2 - .1 ? bridge.walkHeightAt(z) : Infinity;
+      const from = layerAt(low > deck - .15 ? Math.max(low, deck + .22) : low), to = layerAt(high);
       // 물에 떠 있으면 다리 상판 밑으로 지나간다. 교각만 막는다.
       const under = low < .16;
       for (const part of [0, 1]) {

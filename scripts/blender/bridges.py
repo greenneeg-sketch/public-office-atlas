@@ -19,9 +19,9 @@ TONES = {
 }
 # 이름, 폭, 물길 길이, 상판 높이, 대표색 (src/hangang.js와 index.html의 강 윤곽에서)
 BRIDGES = {
-    'seongsan': (1.1, 3.309, .51, '#c4573c'), 'dangsan': (.78, 2.901, .51, '#4b8570'),
-    'seogang': (1.0, 2.548, .51, '#cb3f2c'), 'mapo': (1.52, 3.026, .51, '#5d8b95'),
-    'banpo': (1.3, 4.317, .83, '#6c8c88'), 'olympic': (1.06, 4.126, .51, '#dfdccd'),
+    'seongsan': (1.5, 3.309, .51, '#c4573c'), 'dangsan': (.78, 2.901, .51, '#4b8570'),
+    'seogang': (1.5, 2.548, .51, '#cb3f2c'), 'mapo': (1.7, 3.026, .51, '#5d8b95'),
+    'banpo': (1.6, 4.317, .83, '#6c8c88'), 'olympic': (1.5, 4.126, .51, '#dfdccd'),
 }
 colors = {}
 for name, spec in BRIDGES.items():
@@ -229,7 +229,7 @@ for name, (width, water, height, _) in BRIDGES.items():
     half = span / 2
     rail = name == 'dangsan'
     lay = (lambda path: tracks(path, width)) if rail else \
-        (lambda path: deck(width, path, 4 if width > 1.02 else 2, rail_tone='paint' if name == 'mapo' else 'pale' if name == 'olympic' else 'rail'))
+        (lambda path: deck(width, path, 2, rail_tone='paint' if name == 'mapo' else 'pale' if name == 'olympic' else 'rail'))
     for section in ('main', 'rest'):
         target = f'{name}-{section}'
         if section == 'main':
@@ -287,7 +287,7 @@ for name, (width, water, height, _) in BRIDGES.items():
             rod('dark', (c, y + .465, -half + .03), (c, y + .465, half - .03), .0035, 4)
     elif name == 'seogang':
         # 닐센 아치: 두 아치가 위로 갈수록 안쪽으로 기울고 행어가 서로 엇갈린다
-        rise, lean = 1.02, .30
+        rise, lean = 1.55, .24                 # 가로보 밑으로 취재차량(높이 1)이 지난다
         def arch(side, t):
             k = 4 * t * (1 - t)
             return side * (width / 2 - .015 - lean * k), y + .03 + rise * k, (t - .5) * (span - .06)
@@ -302,9 +302,9 @@ for name, (width, water, height, _) in BRIDGES.items():
                     if abs(z) < half - .05:
                         rod('cable', p, foot(z), .0065, 4)
             bar('paint', [foot(-half), foot(half)], .05, .06)
-        for t in (.26, .38, .5, .62, .74):       # 두 아치를 잡아 주는 가로보
+        for t in (.32, .41, .5, .59, .68):       # 두 아치를 잡아 주는 가로보
             bar('paint', [arch(-1, t), arch(1, t)], .05, .045, (0, 0, 1))
-        for t0, t1 in ((.26, .38), (.62, .74)):
+        for t0, t1 in ((.32, .41), (.59, .68)):
             for s in (-1, 1):
                 bar('paint', [arch(s, t0), arch(-s, t1)], .022, .02, (0, 0, 1))
     elif name == 'mapo':
@@ -330,17 +330,17 @@ for name, (width, water, height, _) in BRIDGES.items():
             pier(z, y - .14, width * .86, round_=True)
     elif name == 'olympic':
         # 네 다리가 위에서 하나로 모이는 주탑과 성화 조형물
-        joint, crown = 1.62, 2.26
+        joint, crown = 3.2, 3.9                   # 다리 사이로 취재차량이 지날 만큼 높다
         for sx in (-1, 1):
             for sz in (-1, 1):
-                foot, head = (sx * 1.0, -.25, sz * 1.38), (sx * .075, joint, sz * .085)
+                foot, head = (sx * 1.15, -.25, sz * 1.38), (sx * .075, joint, sz * .085)
                 for part, w0, w1 in (('concrete', .085, .066),):
                     v = [(p[0] + a * w, p[1], p[2] + b * w) for p, w in ((foot, w0), (head, w1)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
                     add(tone('paint'), v, [(k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k) for k in range(4)], core=[tuple((foot[k] + head[k]) / 2 for k in range(3))] * 4)
-                box(tone('concrete'), .30, .09, .30, sx * .95, 0, sz * 1.33)
+                box(tone('concrete'), .30, .09, .30, sx * 1.1, 0, sz * 1.33)
         for level in (y - .13,):                 # 상판을 받치는 가로보
             t = (level + .25) / (joint + .25)
-            x, z = 1.0 + (.075 - 1.0) * t, 1.38 + (.085 - 1.38) * t
+            x, z = 1.15 + (.075 - 1.15) * t, 1.38 + (.085 - 1.38) * t
             for sz in (-1, 1):
                 box(tone('paint'), 2 * x, .085, .10, 0, level, sz * z)
         kit.lathe(tone('paint'), [(.165, joint - .06), (.155, joint + .06), (.115, joint + .16), (.105, crown - .08), (.135, crown - .05), (.135, crown), (.05, crown)], 0, 0, 12, smooth=False)

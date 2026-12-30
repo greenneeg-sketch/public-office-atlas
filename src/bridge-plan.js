@@ -1,32 +1,49 @@
 // 섬과 섬을 잇는 다리 넷의 길과 땅. 화면과 떼어 두어 따로 시험한다.
 // 본섬 → 세종 → 서울 → 과천 → 본섬으로 한 바퀴가 이어진다. 모형은 scripts/blender/sea_bridges.py가 같은 길을 따라 만든다.
 // 길을 고치면 `node scripts/bridge-layout.js`로 배치표를 다시 쓰고 모형도 다시 만든다.
-import { isles, toStageAt } from './gov-plan.js?v=gov';
+import { isles, toStageAt } from './gov-plan.js?v=wide';
 
 // ends는 다리가 닿는 길 위의 자리와 바다 쪽 방향, high는 가운데 노면 높이, body는 곧게 뻗은 본 다리의 반길이,
 // piers는 본 다리의 큰 기둥 [길 방향 자리, 옆 자리, 옆 반너비, 길 방향 반너비, 꼭대기]이다. 옆 자리는 양쪽에 하나씩 선다.
 const on = (id, at, out) => { const { x, z } = toStageAt(isles.find(isle => isle.id === id), at); return { isle: id, at: [x, z], out }; };
 export const seaBridges = [
   { id: 'gwangan', name: '광안대교', city: '대한민국 부산', note: '바다 위 현수교', color: '#e8ecee',
-    ends: [{ isle: 'main', at: [-20.2, -3.6], out: [-1, 0] }, on('sejong', [12.231, 27.471], [.41, .912])],
+    ends: [{ isle: 'main', at: [-22.6, 9.6], out: [-1, 0] }, on('sejong', [17.027, 38.245], [.435, .901])],
     high: 3.6, body: 36, piers: [[-20, 1.5, .24, .34, 11.4], [20, 1.5, .24, .34, 11.4], [-29.4, .7, .72, 1.2, 3.1], [29.4, .7, .72, 1.2, 3.1]] },
   { id: 'golden', name: '금문교', city: '미국 샌프란시스코', note: '주황빛 현수교', color: '#c5432b',
-    ends: [on('sejong', [27.93, -10.721], [.932, -.362]), on('seoul', [-10.991, 5.601], [-.891, .454])],
+    ends: [on('sejong', [40.013, -13.001], [.846, -.533]), on('seoul', [-13.882, 8.015], [-.873, .487])],
     high: 3.4, body: 22.5, piers: [[-14, 1.46, .26, .36, 12.6], [14, 1.46, .26, .36, 12.6], [-22, .7, .72, .5, 1.4], [22, .7, .72, .5, 1.4]] },
   { id: 'tower', name: '타워브리지', city: '영국 런던', note: '탑 사이가 열리는 도개교', color: '#4f93bd',
-    ends: [on('seoul', [10.405, 5.302], [.994, .114]), on('gwacheon', [-22.114, -9.846], [-.914, -.406])],
+    ends: [on('seoul', [11.023, 16.974], [.982, .187]), on('gwacheon', [-30.935, -13.773], [-.856, -.518])],
     high: 3.3, body: 19, piers: [[-5.6, 1.92, .72, 1.3, 9.2], [5.6, 1.92, .72, 1.3, 9.2], [-5.6, .6, .62, 1.3, 2.7], [5.6, .6, .62, 1.3, 2.7], [-18, 1.7, .42, .55, 6.4], [18, 1.7, .42, .55, 6.4], [-18, .65, .66, .55, 1.9], [18, .65, .66, .55, 1.9]] },
   { id: 'harbour', name: '하버브리지', city: '오스트레일리아 시드니', note: '강철 아치교', color: '#77838a',
-    ends: [on('gwacheon', [-9.834, 22.087], [-.406, .914]), { isle: 'main', at: [20.2, -3.6], out: [1, 0] }],
+    ends: [on('gwacheon', [-13.908, 31.238], [-.203, .979]), { isle: 'main', at: [23, 9.6], out: [1, 0] }],
     high: 3.6, body: 26, piers: [[-23.6, 2.1, .78, 1.05, 7.6], [23.6, 2.1, .78, 1.05, 7.6], [-23.6, .7, .72, 1.05, 3.1], [23.6, .7, .72, 1.05, 3.1]] }
 ];
 export const deckHalf = 1.1, railAt = 1.03;       // 상판의 반너비와 난간 자리
+export const lead = 2.2;                          // 섬 길에서 갈라져 나와 상판이 시작되는 데까지의 평평한 어귀
+// 본섬 남쪽: 대법원 앞길의 양 끝에서 다리 어귀까지 이어지는 길의 가운데 선. scripts/blender/ground.py가 같은 길을 깐다
+export const roadHalf = .86;
+export const coastRoads = [
+  [[-5.4, 9.6], [-6.9, 9.8], [-10.6, 11.05], [-14.5, 10.6], [-18.6, 9.75], [-22.6, 9.6], [-24.8, 9.6]],
+  [[8.9, 9.6], [10.6, 9.75], [14, 10.45], [18.2, 10], [23, 9.6], [25.2, 9.6]]
+].map(smooth);
+function smooth(knots) {
+  const out = [];
+  for (let i = 0; i < knots.length - 1; i++) {
+    const [p, a, b, q] = [knots[i - 1] ?? knots[i], knots[i], knots[i + 1], knots[i + 2] ?? knots[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .3);
+    for (let k = 0; k < n; k++) { const t = k / n; out.push([0, 1].map(j => a[j] + .5 * t * (b[j] - p[j] + t * (2 * p[j] - 5 * a[j] + 4 * b[j] - q[j] + t * (3 * (a[j] - b[j]) + q[j] - p[j]))))); }
+  }
+  return [...out, knots.at(-1)];
+}
+export const offCoastRoad = (x, z, room) => coastRoads.every(line => line.every(([a, b]) => Math.hypot(a - x, b - z) > roadHalf + room));
 const thick = .42, grade = .24, foot = 2, crest = 8, low = .05, stride = .5;
 const hull = 1.5;                                 // 거북선의 물 위 높이
 const lane = 7.5;                                 // 이어지는 다리의 기둥 간격
 
 // 끝에서 s만큼 온 자리의 높이: 완만히 오르기 시작해 고른 비탈로 오르다 천천히 평평해진다
 export function rise(s, high) {
+  s -= lead;
   const even = (high - low) / grade - (foot + crest) / 2, top = foot + even + crest;
   if (s <= 0) return low;
   if (s >= top) return high;
@@ -109,7 +126,7 @@ const blockAt = (x, z, more = 0) => {
   for (const { bounds: [x0, x1, z0, z1], blocks } of roads) if (x > x0 && x < x1 && z > z0 && z < z1) for (const block of blocks) if (inBlock(block, x, z, more)) return block;
   return null;
 };
-const railed = ({ road, s }) => s > 3 && s < road.length - 3;
+const railed = ({ road, s }) => s > lead + 2.4 && s < road.length - lead - 2.4;
 const rests = (deck, y) => y > deck.y - .45;
 
 // 섬들의 땅 위에 다리를 얹는다. body.y는 지금 걷는 사람(또는 몰고 있는 차)의 높이다.

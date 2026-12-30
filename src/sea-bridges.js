@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=year';
-import { seaRoads } from './bridge-plan.js?v=bridge';
+import { seaRoads } from './bridge-plan.js?v=wide';
 import { dressSurface } from './christmas.js?v=new-year';
 
 // 섬을 잇는 다리 넷의 모습(scripts/blender/sea_bridges.py). 색과 구석 그늘은 꼭짓점에 구워져 있고, 결과 밤 불빛은 재질에서 셈한다.
@@ -19,7 +19,8 @@ const paints = {
   // 쌓은 돌: 줄마다 어긋난 이음매와 돌마다 다른 빛깔
   ashlar: `${wall} float course = floor(lay.y / .17); vec2 at1 = vec2(lay.x / .36 + .5 * mod(course, 2.0), lay.y / .17), brick = floor(at1), gap1 = min(fract(at1), 1.0 - fract(at1)) * vec2(.36, .17); float seam = smoothstep(.013, .004, min(gap1.x, gap1.y)) * near;
     diffuseColor.rgb *= mix(1.0, .86 + .26 * dot1(brick), .35 + .65 * near) * (.93 + .14 * drift1(lay * 19.0)) * (1.0 - .34 * seam) * (.88 + .20 * drift1(lay * .8));`,
-  road: 'float near = 1.0 - smoothstep(6.0, 30.0, length(vViewPosition)); diffuseColor.rgb *= (.90 + .16 * drift1(spot.xz * 1.6)) * (1.0 + .34 * near * (dot1(floor(spot.xz * 46.0)) - .5));'
+  // 본섬의 짙은 아스팔트와 만나는 끝은 차차 짙어진다
+  road: 'diffuseColor.rgb *= mix(vec3(.24, .23, .205), vec3(1.0), smoothstep(25.5, 46.0, length(spot.xz))); float near = 1.0 - smoothstep(6.0, 30.0, length(vViewPosition)); diffuseColor.rgb *= (.90 + .16 * drift1(spot.xz * 1.6)) * (1.0 + .34 * near * (dot1(floor(spot.xz * 46.0)) - .5));'
 };
 const bounce = 'vec3 face = normalize(vViewPosition), ray = inverseTransformDirection(reflect(-face, normal), viewMatrix); float rim = pow(1.0 - clamp(dot(face, normal), 0.0, 1.0), 3.0); vec3 seen = mix(horizon, zenith, smoothstep(-.02, .55, ray.y));';
 const lit = 'outgoingLight += diffuseColor.rgb * vec3(1.0, .78, .50) * night * (.05 + .24 * smoothstep(14.0, 2.0, abs(spot.y - 3.5)));';

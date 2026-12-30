@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=year';
-import { offBridge } from './bridge-plan.js?v=bridge';
-import { createIsleGround } from './gov-plan.js?v=gov';
+import { offBridge } from './bridge-plan.js?v=wide';
+import { createIsleGround } from './gov-plan.js?v=wide';
 import { dressSurface } from './christmas.js?v=new-year';
 import { dry, snowLevel, snowy } from './seasons.js?v=1';
 
@@ -498,8 +498,8 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
       shared.night.value = night; shared.clock.value = reducedMotion.matches ? 0 : time;
       camera.getWorldPosition(eye); root.getWorldPosition(middle);
       const away = Math.hypot(eye.x - middle.x, eye.z - middle.z);
-      if (away < 105) detail();
-      if (groves) groves.visible = away < 125;
+      if (away < isle.reach + 58) detail();
+      if (groves) groves.visible = away < isle.reach + 78;
       if (pools) pools.visible = night > .02 && !under;
     }
   };

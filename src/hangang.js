@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 
 export const hangangBridges = [
-  { id: 'seongsan', name: '성산대교', type: 'truss', description: '붉은 반달형 트러스', x: -11.8, color: 0xbf5b43, width: 1.1 },
+  { id: 'seongsan', name: '성산대교', type: 'truss', description: '붉은 반달형 트러스', x: -11.8, color: 0xbf5b43, width: 1.5 },
   { id: 'dangsan', name: '당산철교', type: 'rail', description: '지하철 2호선 복선 철교', x: -9.0, color: 0x49806d, width: .78 },
-  { id: 'seogang', name: '서강대교', type: 'arch', description: '붉은 닐센 아치', x: -4.8, color: 0xc44132, width: 1.0 },
-  { id: 'mapo', name: '마포대교', type: 'girder', description: '낮고 넓은 거더교', x: -.3, color: 0x59848d, width: 1.52 },
-  { id: 'banpo', name: '반포대교·잠수교', type: 'double', description: '상층 반포대교와 하층 잠수교', x: 5.6, color: 0x648582, width: 1.3 },
-  { id: 'olympic', name: '올림픽대교', type: 'cable', description: '중앙 주탑과 부채꼴 케이블', x: 11.4, color: 0xe0ded0, width: 1.06 }
+  { id: 'seogang', name: '서강대교', type: 'arch', description: '붉은 닐센 아치', x: -4.8, color: 0xc44132, width: 1.5 },
+  { id: 'mapo', name: '마포대교', type: 'girder', description: '낮고 넓은 거더교', x: -.3, color: 0x59848d, width: 1.7 },
+  { id: 'banpo', name: '반포대교·잠수교', type: 'double', description: '상층 반포대교와 하층 잠수교', x: 5.6, color: 0x648582, width: 1.6 },
+  { id: 'olympic', name: '올림픽대교', type: 'cable', description: '중앙 주탑과 부채꼴 케이블', x: 11.4, color: 0xe0ded0, width: 1.5 }
 ];
 
 const steel = new THREE.MeshStandardMaterial({ color: 0x52636a });
@@ -115,7 +115,7 @@ export function createHangangBridge(bridge, nearBank, farBank) {
             mainSpan.add(truss);
           }
         } else {
-          arch(mainSpan, paint, edge, deck + .06, span, 1.02, false);
+          arch(mainSpan, paint, edge, deck + .06, span, 1.55, false);
         }
       }
     } else if (type === 'rail') {
@@ -128,7 +128,7 @@ export function createHangangBridge(bridge, nearBank, farBank) {
         }
       }
     } else if (type === 'cable') {
-      const crown = deck + 1.75;
+      const crown = deck + 3.2;
       part(mainSpan, stone, 0, crown / 2, 0, .19, crown, .21);
       part(mainSpan, paint, 0, crown + .07, 0, .17, .15, .17);
       for (const side of [-1, 1]) {

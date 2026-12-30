@@ -1,10 +1,10 @@
 // 정부청사 섬 셋의 자리와 땅. 화면과 떼어 두어 따로 시험한다.
-// 안쪽 좌표(u, w)는 배치표(assets/<id>-plan.json)와 같다: u는 동쪽, w는 남쪽, 한 칸 20m.
+// 안쪽 좌표(u, w)는 배치표(assets/<id>-plan.json)와 같다: u는 동쪽, w는 남쪽, 한 칸 약 14m. 사람·차·현관은 다른 섬과 같은 크기다.
 // reach는 이 섬의 땅으로 치는 둘레, whole은 섬 전체 그림자의 반너비, view는 다가갈 때 바라보는 방향과 거리다.
 export const isles = [
-  { id: 'sejong', name: '정부세종청사', short: '세종', at: { x: -84, z: -120 }, reach: 50, tag: 6.5, whole: 46, view: { from: [.12, 1.1, 1], far: 58, tall: 79 } },
-  { id: 'gwacheon', name: '정부과천청사', short: '과천', at: { x: 96, z: -128 }, reach: 38, tag: 9, whole: 34, view: { from: [.75, .95, 1], far: 42, tall: 58 } },
-  { id: 'seoul', name: '정부서울청사', short: '서울', at: { x: 8, z: -168 }, reach: 28, tag: 8.5, whole: 25, view: { from: [1, .72, .62], far: 33, tall: 46 } }
+  { id: 'sejong', name: '정부세종청사', short: '세종', at: { x: -108, z: -150 }, reach: 67, tag: 8, whole: 63, view: { from: [.12, 1.1, 1], far: 80, tall: 108 } },
+  { id: 'gwacheon', name: '정부과천청사', short: '과천', at: { x: 118, z: -160 }, reach: 46, tag: 10.5, whole: 42, view: { from: [.75, .95, 1], far: 57, tall: 78 } },
+  { id: 'seoul', name: '정부서울청사', short: '서울', at: { x: 8, z: -218 }, reach: 35, tag: 9, whole: 32, view: { from: [1, .72, .62], far: 45, tall: 62 } }
 ];
 export const nearIsle = ({ at, reach }, x, z, more = 0) => Math.hypot(x - at.x, z - at.z) < reach + more;
 export const isleAt = (x, z, more = 0) => isles.find(isle => nearIsle(isle, x, z, more)) ?? null;

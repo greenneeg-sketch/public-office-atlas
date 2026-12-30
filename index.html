@@ -504,7 +504,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"96aeb82f","bridge-gwangan.glb":"104dd7ee","bridge-harbour.glb":"953bf798","bridge-tower.glb":"0cf4b413","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","gwacheon-far.glb":"8de5e35f","gwacheon-island.glb":"512f230d","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"3a514b5d","sejong-far.glb":"e01f9693","sejong-island.glb":"2fc3985a","seoul-far.glb":"65069058","seoul-island.glb":"1984ad57","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"6588ae18","bridge-gwangan.glb":"4d68c61a","bridge-harbour.glb":"bdbaae8d","bridge-tower.glb":"bf1fd16c","bridges.glb":"32c23427","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"8a70efc5","ground-warm.glb":"2ea1e6ba","ground.glb":"68fd9372","gwacheon-far.glb":"3a4d9588","gwacheon-island.glb":"f231c729","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"fa6edf93","sejong-far.glb":"48222a48","sejong-island.glb":"e11278f0","seoul-far.glb":"167553f7","seoul-island.glb":"06e74d5c","shore.glb":"94eeba88","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"084915cd","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -619,7 +619,7 @@
 import * as THREE from 'three';
 import { createKaijuFire, breathDuration } from './src/kaiju-fire.js?v=living-flame';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { hangangBridges, createHangangBridge, dressHangangBridges, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=blender-bridges';
+import { hangangBridges, createHangangBridge, dressHangangBridges, animateHangangBridges, resetHangangBridges } from './src/hangang.js?v=wide';
 import { assemblyPhoto, createPeopleApi, loadAtlasData } from './src/people-api.js?v=titles';
 import { officeholdersOn, portraitViewBox } from './src/catalog.js?v=one-roster';
 import { agencyGuides, matchAgencySections } from './src/agency-guides.js';
@@ -654,12 +654,12 @@ import { createPressRotation } from './src/press-crew.js?v=shots';
 import { kinds, least, most, shots } from './src/field-edit-plan.js?v=shots';
 import { createStageScan, createStreetGround } from './src/street-ground.js?v=survey';
 import { createStreetPlay } from './src/street-play.js?v=sejong';
-import { createVanWorld } from './src/van-world.js?v=survey';
+import { createVanWorld } from './src/van-world.js?v=ramp';
 import { createSkyIsland } from './src/sky-island.js?v=shots';
-import { createGovIsland, shadeIsles } from './src/gov-island.js?v=bridge';
-import { addBridges, atPoint, bridgeAt, pierBridges, seaRoads } from './src/bridge-plan.js?v=bridge';
-import { createSeaBridges } from './src/sea-bridges.js?v=bridge';
-import { addIsles, harborIsles, isleAt, isles, nearIsle, toStageAt } from './src/gov-plan.js?v=gov';
+import { createGovIsland, shadeIsles } from './src/gov-island.js?v=wide';
+import { addBridges, atPoint, bridgeAt, coastRoads, offCoastRoad, pierBridges, roadHalf, seaRoads } from './src/bridge-plan.js?v=wide';
+import { createSeaBridges } from './src/sea-bridges.js?v=wide';
+import { addIsles, harborIsles, isleAt, isles, nearIsle, toStageAt } from './src/gov-plan.js?v=wide';
 import { addSky, onAir, redRing, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
 import { createSpell, gate, spellTimes } from './src/portal-motion.js?v=relay';
@@ -872,7 +872,7 @@ camera.position.copy(homePosition());
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .06;
 controls.target.copy(homeTarget);
-controls.minDistance = 5; controls.maxDistance = 80;
+controls.minDistance = 5; controls.maxDistance = 112;
 controls.maxPolarAngle = Math.PI * .46; controls.minPolarAngle = Math.PI * .08;
 let fly = null;
 function flyTo(target, distance, polar = .9, direction = null) {
@@ -2614,6 +2614,7 @@ loadScenery('shore.glb', pieces => {
 
 const bollards = [];
 function placeBollard(point) {
+  if (!offCoastRoad(point.x, point.y, .1)) return;
   bollards.push(point.clone());
   const glow = new THREE.Mesh(lampGlowGeometry, lampGlow);
   glow.rotation.x = -Math.PI / 2;
@@ -2651,8 +2652,9 @@ for (const [x, z, scale] of riversideTrees) {
 }
 // Vehicle approaches stay on the banks and leave the water gap to the bridges.
 const roadMaterial = new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: .94 });
+roadMaterial.color.setScalar(1.9);        // 한강 다리와 바다 다리의 노면과 이어져 보이게 조금 밝힌다
 // 마포대교 남단에서 대법원 앞길까지 잇는 마포대로. 연석·차선·보도는 street.glb에 있다.
-const boulevard = { x: -.3, west: -.95, east: .35, bay: .85, north: 4.20, south: 8.75, parking: [4.95, 8.05] };
+const boulevard = { x: -.3, west: -1.15, east: .55, bay: 1.05, north: 4.20, south: 8.75, parking: [4.95, 8.05] };
 const boulevardTrees = [[-2.05, 4.75], [2.0, 7.15], [-2.05, 8.0], [-2.1, 3.45]];
 function roadBed(width, depth, x, z) {
   const road = box(width, .035, depth, 0xcfd4cd, x, .02, z);
@@ -2683,13 +2685,13 @@ loadScenery('riverside.glb', pieces => {
 const streetSpots = {
   boulevard: [[0, 0, 0, 0]],
   bench: [[-8.0, .14, -1.29, 0], [-5.75, .14, -1.29, 0], [-1.55, .14, -1.57, 0], [4.55, .14, -2.26, 0], [6.95, .14, -2.27, 0], [-2.6, .14, 2.38, Math.PI], [3.35, .14, 3.03, Math.PI],
-    [-1.21, .06, 5.4, Math.PI / 2], [-1.21, .06, 7.1, Math.PI / 2], [3.1, 0, 5.15, Math.PI], [-3.15, 0, 7.45, Math.PI],
+    [-1.41, .06, 5.4, Math.PI / 2], [-1.41, .06, 7.1, Math.PI / 2], [3.1, 0, 5.15, Math.PI], [-3.15, 0, 7.45, Math.PI],
     [-.02, .048, 17.72, 2.356], [3.02, .048, 17.72, -2.356], [-.02, .048, 14.68, .785], [3.02, .048, 14.68, -.785], [7.1, 0, 18.75, Math.PI], [10.2, 0, 18.75, Math.PI]],
-  planter: [[-1.21, .06, 6.25, Math.PI / 2], [-1.21, .06, 7.80, Math.PI / 2], [1.11, .06, 5.3, Math.PI / 2], [1.11, .06, 6.5, Math.PI / 2], [1.11, .06, 7.7, Math.PI / 2], [-1.21, .06, 4.6, Math.PI / 2]],
+  planter: [[-1.41, .06, 6.25, Math.PI / 2], [-1.41, .06, 7.80, Math.PI / 2], [1.31, .06, 5.3, Math.PI / 2], [1.31, .06, 6.5, Math.PI / 2], [1.31, .06, 7.7, Math.PI / 2], [-1.41, .06, 4.6, Math.PI / 2]],
   flowerbed: [[2.9, 0, 6.3, 0], [-3.15, 0, 6.3, 0], [3.6, 0, -4.6, 0], [-3.3, 0, -4.75, 0], [-2.3, 0, 14.2, 0], [-2.3, 0, 18.2, 0], [5.0, 0, 18.2, 0]],
   shelter: [[2.35, 0, 8.33, 0]],
-  signal: [[-1.21, .06, 8.45, Math.PI], [8.28, 0, 10.62, -Math.PI / 2]],
-  car: [[.61, .037, 5.46, Math.PI, 0xb9c3c9], [.61, .037, 6.50, Math.PI, 0x2f5d8c], [.61, .037, 7.53, Math.PI, 0x9c3b33]]
+  signal: [[-1.41, .06, 8.45, Math.PI], [8.28, 0, 10.62, -Math.PI / 2]],
+  car: [[.81, .037, 5.46, Math.PI, 0xb9c3c9], [.81, .037, 6.50, Math.PI, 0x2f5d8c], [.81, .037, 7.53, Math.PI, 0x9c3b33]]
 };
 const layStreet = pieces => {
   const spot = new THREE.Object3D(), tint = new THREE.Color();
@@ -2723,6 +2725,7 @@ function courtPavement(width, depth, x, z) {
 courtPavement(courtAccess.east - courtAccess.west + 2.60, courtAccess.width,
   (courtAccess.east + courtAccess.west) / 2, courtAccess.z);
 courtPavement(2.74, .62, 5.39, courtAccess.bayZ + .045);
+for (const line of coastRoads) courtRoad.add(walkwayStrip(new THREE.SplineCurve(line.filter((_, i) => i % 4 === 0 || i === line.length - 1).map(at => new THREE.Vector2(...at))), roadHalf, .036, roadMaterial));
 for (const x of [courtAccess.west - .38, courtAccess.east + .38])
   courtPavement(1.84, 2.13, x, courtAccess.z);
 function roadPaint(width, depth, x, z, color = 0xf4f0dd) {
@@ -2761,6 +2764,7 @@ for (let i = 0; i < 90; i++) {
     const [near, far] = riverBanks(x);
     if (z > 0) treeZ = Math.max(treeZ, far + 1.5); else treeZ = Math.min(treeZ, near - 1.5);
   }
+  if (!offCoastRoad(treeX, treeZ, .55)) { rand(); continue; }       // 바다 다리로 가는 길. 뒤의 나무 자리가 달라지지 않게 뽑기는 그대로 한다
   islandStage.add(tree(treeX, treeZ, .7 + rand() * .8));
 }
 // 건물 뒷편 세 산: 북악산·러시모어산·한라산 (2026-12-21 사용자 요청)

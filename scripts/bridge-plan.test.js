@@ -2,16 +2,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { hullHits, createBoat, sail } from '../src/boat-motion.js';
-import { addBridges, atPoint, bridgeAt, deckHalf, offBridge, pierBridges, seaBridges, seaRoads } from '../src/bridge-plan.js';
+import { addBridges, atPoint, bridgeAt, coastRoads, deckHalf, offBridge, pierBridges, seaBridges, seaRoads } from '../src/bridge-plan.js';
 import { createDeep, seabedAt } from '../src/deep-sea.js';
 import { addIsles, createIsleGround, harborIsles, isles } from '../src/gov-plan.js';
 import { createWalker, walk } from '../src/street-motion.js';
 import { createVan, driveVan } from '../src/van-motion.js';
-import { layout, layoutFile } from './bridge-layout.js';
+import { coast, coastFile, layout, layoutFile } from './bridge-layout.js';
 
 const plans = Object.fromEntries(isles.map(isle => { const plan = JSON.parse(readFileSync(new URL(`../assets/${isle.id}-plan.json`, import.meta.url), 'utf8')); return [isle.id, { ...plan, trees: offBridge(isle, plan.trees), lamps: offBridge(isle, plan.lamps) }]; }));
 const grounds = Object.fromEntries(isles.map(({ id }) => [id, createIsleGround(plans[id])]));
-const mainland = (x, z) => Math.hypot(x, z) < 24.5;
+// 본섬의 해안선. scripts/map-ground.test.js가 화면의 해안선과 같은지 지킨다
+const mainland = (x, z) => { const a = Math.atan2(z / 25.5, x / 25.7); return Math.hypot(x / 25.7, z / 25.5) < 1 + .045 * Math.sin(a * 3 + .5) + .025 * Math.sin(a * 7 - .8); };
 const setting = () => {
   const body = { y: 0 }, deep = createDeep(-.38), water = { blocked: mainland };
   const ground = { heightAt: () => 0, blocked: (x, z) => !mainland(x, z), topAt: () => 0 };
@@ -102,4 +103,65 @@ test('차는 다리 밑으로 물 위를 달리고, 날다가 다리에 내려�
 
 test('블렌더 배치표는 다리의 길과 같다', () => {
   assert.deepEqual(JSON.parse(readFileSync(layoutFile, 'utf8')), JSON.parse(JSON.stringify(layout())));
+  assert.deepEqual(JSON.parse(readFileSync(coastFile, 'utf8')), JSON.parse(JSON.stringify(coast())));
+});
+
+// 섬마다 깔린 길을 한데 모아, 포장된 자리만 밟고 갈 수 있는지 본다
+const court = JSON.parse(readFileSync(new URL('./blender/ground-layout.json', import.meta.url), 'utf8')).court;
+const paths = {
+  main: [...coastRoads.map(line => ({ line, w: 1.72 })), { line: [[court.west, court.z], [court.east, court.z]], w: court.width }],
+  ...Object.fromEntries(isles.map(({ id, at }) => [id, JSON.parse(readFileSync(new URL(`./blender/${id}-layout.json`, import.meta.url), 'utf8')).roads.map(({ line, w }) => ({ w, line: line.map(([x, z]) => [x + at.x, z + at.z]) }))]))
+};
+const gapTo = (line, x, z) => {
+  let least = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const [[ax, az], [bx, bz]] = [line[i - 1], line[i]], dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+    least = Math.min(least, Math.hypot(ax + dx * t - x, az + dz * t - z));
+  }
+  return least;
+};
+// 다리 어귀의 둥근 모퉁이: 둘레길과 어귀 길 사이를 반지름 1.35로 돌려 깎은 자리
+const corner = (x, z) => seaRoads.some(({ ends }) => ends.some(({ isle, at, out }) => {
+  if (isle === 'main') return false;
+  const dx = x - at[0], dz = z - at[1], n = dx * out[0] + dz * out[1] - .85, t = Math.abs(dz * out[0] - dx * out[1]) - .85, R = 1.35;
+  return n > -.85 && t > -.85 && n < R && t < R && (n < 0 || t < 0 || Math.hypot(R - n, R - t) > R);
+}));
+const paved = (isle, x, z) => corner(x, z) || Boolean(bridgeAt(x, z, .86)) || paths[isle].some(({ line, w }) => gapTo(line, x, z) < w / 2);
+// 길을 잘게 나눈 마디 사이의 가장 짧은 길
+function wayAcross(isle, from, to) {
+  const spots = paths[isle].flatMap(({ line }) => line.slice(1).flatMap(([bx, bz], i) => { const [ax, az] = line[i], n = Math.ceil(Math.hypot(bx - ax, bz - az) / .3) || 1; return Array.from({ length: n + 1 }, (_, k) => [ax + (bx - ax) * k / n, az + (bz - az) * k / n]); }));
+  const near = ([x, z]) => spots.reduce((best, p, i) => Math.hypot(p[0] - x, p[1] - z) < Math.hypot(spots[best][0] - x, spots[best][1] - z) ? i : best, 0);
+  const start = near(from), goal = near(to), cost = spots.map(() => Infinity), came = [], open = new Set([start]); cost[start] = 0;
+  while (open.size) {
+    let i = -1; for (const j of open) if (i < 0 || cost[j] < cost[i]) i = j;
+    open.delete(i); if (i === goal) break;
+    spots.forEach((p, j) => { const d = Math.hypot(p[0] - spots[i][0], p[1] - spots[i][1]); if (d < .45 && cost[i] + d < cost[j] - 1e-9) { cost[j] = cost[i] + d; came[j] = i; open.add(j); } });
+  }
+  assert.ok(cost[goal] < Infinity, `${isle}의 두 다리 사이 길이 끊겼다`);
+  const way = []; for (let i = goal; i !== undefined; i = came[i]) way.unshift(spots[i]);
+  return way;
+}
+
+test('대법원 앞에서 나선 차가 날지 않고 포장된 길로만 네 섬을 돌아온다', () => {
+  for (const { line, w } of Object.values(paths).flat()) assert.ok(w >= 1.2 && line.length > 1, '차보다 넉넉한 길');
+  const home = [3, court.z], { world } = setting(), legs = [];
+  let isle = 'main', at = home;
+  for (const road of seaRoads) {
+    legs.push(...wayAcross(isle, at, road.ends[0].at).map(p => ({ p, isle })), ...road.points.map(({ x, z }) => ({ p: [x, z], isle })));
+    [, { isle, at }] = road.ends;
+  }
+  legs.push(...wayAcross(isle, at, home).map(p => ({ p, isle })));
+  const van = createVan(...home, -Math.PI / 2);
+  let k = 0, time = 0;
+  while (k < legs.length - 1 && time < 400) {
+    while (k < legs.length - 1 && Math.hypot(legs[k].p[0] - van.x, legs[k].p[1] - van.z) < 1.8) k++;
+    const [x, z] = legs[k].p, want = Math.atan2(x - van.x, z - van.z), off = Math.atan2(Math.sin(want - van.yaw), Math.cos(want - van.yaw));
+    const [a, b] = [legs[Math.min(k + 6, legs.length - 1)].p, legs[Math.min(k + 14, legs.length - 1)].p], turn = Math.atan2(b[0] - a[0], b[1] - a[1]) - van.yaw;
+    const bends = Math.abs(off) > .3 || Math.hypot(b[0] - a[0], b[1] - a[1]) > .5 && Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) > .4;
+    driveVan(van, world, { throttle: van.speed > (bends ? 1.8 : 5) ? van.speed > 2.6 && bends ? -1 : 0 : 1, turn: Math.max(-1, Math.min(1, -off * 2.6)) }, 1 / 60); time += 1 / 60;
+    const where = `${legs[k].isle} (${van.x.toFixed(1)}, ${van.z.toFixed(1)})`;
+    assert.equal(van.mode, 'land', where);
+    for (const [px, pz] of [[-.28, -.6], [.28, -.6], [-.28, .55], [.28, .55]]) assert.ok(paved(legs[k].isle, van.x + px * Math.cos(van.yaw) + pz * Math.sin(van.yaw), van.z - px * Math.sin(van.yaw) + pz * Math.cos(van.yaw)), `바퀴가 길을 벗어났다 ${where}`);
+  }
+  assert.ok(Math.hypot(van.x - home[0], van.z - home[1]) < 2 && time > 60, `돌아오지 못했다 ${time}`);
 });

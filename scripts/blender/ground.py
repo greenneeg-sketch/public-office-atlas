@@ -76,9 +76,20 @@ def rounded(corners):
     return np.array(out)
 
 
-ROAD = rounded([(-6.72, 8.535, .75), (-4.9, 8.535, .15), (-4.6, 8.74, .15), (8.7, 8.74, .15), (8.95, 8.535, .15), (10.47, 8.535, .75),
-                (10.47, 10.665, .75), (8.95, 10.665, .15), (8.7, 10.46, .15), (7.0, 10.46, .1), (6.76, 10.895, .15), (4.02, 10.895, .15),
-                (3.78, 10.46, .1), (-4.6, 10.46, .15), (-4.9, 10.665, .15), (-6.72, 10.665, .75)])
+# 양 끝에서 바다 다리 어귀까지 이어지는 길(src/bridge-plan.js의 coastRoads). 옆으로 half만큼 비킨 선
+def aside(line, half):
+    p = np.array(line); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]
+    return [(x, z, .02) for x, z in p + np.stack([-d[:, 1], d[:, 0]], 1) * half]
+
+
+WEST, EAST = json.load(open(os.path.join(HERE, 'coast-roads.json')))
+HALF = .86
+clip = lambda line, x0: [q for q in line if abs(q[0]) > x0]
+TREES_OFF = lambda x, z, room=.55: all(np.linalg.norm(np.array(c) - (x, z), axis=1).min() > HALF + room for c in (WEST, EAST))
+L['trees'] = [t for t in L['trees'] if TREES_OFF(t[0], t[1])]
+ROAD = rounded([*clip(aside(WEST, HALF), 7.1)[::-1], (-6.6, 8.535, .3), (-4.9, 8.535, .15), (-4.6, 8.74, .15), (8.7, 8.74, .15), (8.95, 8.535, .15), (10.2, 8.535, .3), *clip(aside(EAST, -HALF), 10.8),
+                *clip(aside(EAST, HALF), 10.8)[::-1], (10.2, 10.665, .3), (8.95, 10.665, .15), (8.7, 10.46, .15), (7.0, 10.46, .1), (6.76, 10.895, .15), (4.02, 10.895, .15),
+                (3.78, 10.46, .1), (-4.6, 10.46, .15), (-4.9, 10.665, .15), (-6.6, 10.665, .3), *clip(aside(WEST, -HALF), 7.1)])
 
 
 def within(poly, q):
@@ -210,6 +221,20 @@ CITY = ('#cbbfa8', '#c0b39b', '#d5cab6')
 SEA = ('#c9c2b1', '#bdb6a5', '#d3cdbf')
 
 
+def off_way(c):
+    """국회 앞에서 새 길을 건너는 자리: 판석을 차도 가장자리에서 자른다. 온통 차도 안이면 놓지 않는다"""
+    if c[0][0] > -5 or not any(on_road(p) for p in c):
+        return c
+    if all(on_road(p) for p in c):
+        return None
+    a, d = ROAD, np.roll(ROAD, -1, 0) - ROAD
+    def pull(q):
+        t = np.clip(((q - a) * d).sum(1) / np.maximum((d * d).sum(1), 1e-9), 0, 1)
+        near = a + d * t[:, None]
+        return near[np.linalg.norm(near - q, axis=1).argmin()]
+    return [pull(p) if on_road(p) else p for p in c]
+
+
 def pave(line, y, colors, border, earlier, lanes, band=None, row=.27):
     n = max(2, round(line.long / row))
     h = line.half - .07
@@ -222,12 +247,17 @@ def pave(line, y, colors, border, earlier, lanes, band=None, row=.27):
             c = [line.at(s0) + line.side(s0) * (u + .006), line.at(s0) + line.side(s0) * (v - .006), line.at(s1) + line.side(s1) * (v - .006), line.at(s1) + line.side(s1) * (u + .006)]
             if any(all(e.holds(p, .05) for p in c) for e in earlier) or all(in_yard(p) for p in c):   # 앞마당 안은 앞마당 판석이 잇는다
                 continue
+            c = off_way(c)
+            if c is None:
+                continue
             stripe = band and r % band == 0
             quad(c, y, tone('#a08d78' if stripe else colors[(r * 2 + q) % 3]))
         a, b_, sa, sb = line.at(s0 - .006), line.at(s1 + .006), line.side(s0), line.side(s1)
         base = [a - sa * line.half, a + sa * line.half, b_ + sb * line.half, b_ - sb * line.half]
         if not any(all(e.holds(p) for p in base) for e in earlier) and not all(in_yard(p) for p in base):
-            quad(base, y - .010, rgb('#978d7a'))
+            base = off_way(base)
+            if base is not None:
+                quad(base, y - .010, rgb('#978d7a'))
     others = [w for w in walks if w is not line]
     for sign in (-1, 1):
         edge = np.array([line.at(s) + line.side(s) * sign * (line.half - .033) for s in np.linspace(0, line.long, n * 2)])
@@ -255,12 +285,16 @@ bed = Batch()
 top = .0375
 bed.add([(p[0], top, p[1]) for p in ROAD], [tuple(range(len(ROAD)))], '#ffffff', up=True)
 bed.emit('road', 'bed')
-CROSS = 7.45
-boulevard = lambda q, grow=0: -.95 - grow < q[0] < .35 + grow and q[1] < 9.2
+CROSS, WALK = 7.45, -6.95                                                     # 횡단보도 두 곳
+boulevard = lambda q, grow=0: -1.15 - grow < q[0] < .55 + grow and q[1] < 9.2
 
 
 def road_kerb(q):
-    if boulevard(q, .03) or in_base(q) or any(w.holds(q, .04) for w in (*paths[:2], paths[3], link) if abs(q[0] - CROSS) > .7):
+    if q[0] < WEST[-1][0] + .05 or q[0] > EAST[-1][0] - .05:                      # 다리 어귀와 맞닿는 끝
+        return True
+    if abs(q[0] - WALK) < .56:
+        return .046
+    if boulevard(q, .03) or in_base(q) or any(w.holds(q, .04) for w in (*paths[:2], paths[3], link) if abs(q[0] - CROSS) > .7 and q[0] > -5):
         return True
     return .046 if abs(q[0] - CROSS) < .56 and abs(q[1] - 9.6) < 1 else False
 
@@ -292,8 +326,17 @@ line = lambda w, d, x, z, c='#f0ecdd', y=.0412: quad([(x - w / 2, z - d / 2), (x
 for x in np.arange(-5.12, 8.9, 1.05):
     if abs(x - CROSS) > .95 and abs(x + .3) > .75:
         line(.57, .034, x, 9.6, '#e5bb55')
+for c in (WEST, EAST):                                                       # 새 길의 노란 가운데 선과 흰 가장자리 선
+    way = Line(c, HALF)
+    for s in np.arange(1.9 if c is WEST else 2.2, way.long - .05, .3):
+        e = min(s + .3, way.long)
+        a, b_, u, v = way.at(s), way.at(e), way.side(s), way.side(e)
+        if abs(a[0] - WALK) < 1.1: continue
+        for m in (-.022, .022): quad([a + u * (m - .008), b_ + v * (m - .008), b_ + v * (m + .008), a + u * (m + .008)], .0412, rgb('#e5bb55'))
+        for m in (-.76, .76): quad([a + u * (m - .011), b_ + v * (m - .011), b_ + v * (m + .011), a + u * (m + .011)], .0412, rgb('#efece0'))
 for i in range(9):
     line(.074, 1.42, CROSS - .52 + i * .13, 9.6)
+    line(.074, 1.42, WALK - .52 + i * .13, 9.8)
 for x, z0, z1 in ((CROSS - .74, 9.64, 10.36), (CROSS + .74, 8.84, 9.56)):
     line(.055, z1 - z0, x, (z0 + z1) / 2)
 line(2.44, .035, 5.39, 10.78)                                                 # 중계차 자리

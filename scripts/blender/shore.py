@@ -38,6 +38,7 @@ def rocky(a):
     return r * smooth(turn(a, PIER_AT), .13, .24)
 
 
+ramp = lambda a: smooth(turn(a, 2.764), .085, .13)                     # 광안대교로 가는 길이 지나는 자리에는 갯바위를 두지 않는다
 COUNT, ROWS = 1500, 30
 A, W = np.meshgrid(np.arange(COUNT) / COUNT * math.tau, np.linspace(.972, 1.088, ROWS))
 X, Z = outline(A)
@@ -46,7 +47,7 @@ f = A / math.tau * 112
 i0 = np.floor(f).astype(int) % 112
 X, Z = (ring[i0, k] * (1 - f % 1) + ring[(i0 + 1) % 112, k] * (f % 1) for k in (0, 1))
 P = np.stack([X * W, 0 * X, Z * W], -1)
-ROCK = rocky(A)
+ROCK = rocky(A) * ramp(A)
 wander = .006 * noise(P, 1.6, 3, 2) + .004 * noise(P, .5, 9)
 w = W + wander * smooth(W, .985, 1.0)
 
@@ -89,7 +90,7 @@ def shore_color(p, n):
     s = mix(s, rgb('#6c5f45'), np.exp(-((p[:, 1] + .185 + .02 * noise(p, .7, 23)) / .014) ** 2) * smooth(noise(p, .16, 29), -.1, .4) * .6)   # 해초 띠
     grass = smooth(noise(p, .45, 37, 2) + 2.2 * (1.0 - np.hypot(p[:, 0], p[:, 2]) / np.hypot(*outline(a))) * 25, .0, .5)
     c = mix(s, np.zeros((len(p), 3)), 0 * a)
-    c = c + (strata(p) - c) * smooth(rocky(a) + .25 * noise(p, .3, 43), .30, .55)[:, None]
+    c = c + (strata(p) - c) * smooth(rocky(a) * ramp(a) + .25 * noise(p, .3, 43), .30, .55)[:, None]
     return mix(c, rgb('#7c9455'), grass * smooth(n[:, 1], .55, .9) * .8)
 
 
@@ -158,7 +159,7 @@ for k0, gap, wide, top0, top1, chance in ((1.012, .66, 1.12, .10, .42, 1), (1.03
         a = a + rng.uniform(-.25, .25) * step_
         x, z = outline(a)
         strong = float(rocky(np.array(a)))
-        if estuary(x, z) or strong < .35 or rng.uniform() > chance * min(1, strong * 1.4):
+        if estuary(x, z) or strong < .35 or rng.uniform() > chance * min(1, strong * 1.4) or ramp(np.array(a)) < .9:
             continue
         k = k0 + rng.uniform(-.006, .007)
         top_ = rng.uniform(top0, top1) * (.4 + .6 * strong if top1 > 0 else 1)
