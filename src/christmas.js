@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import { isSantaSeason } from './santa-season.js?v=2027';
 
-// 12월 한 달(서울 시간)만 눈이 쌓이고 장식이 걸린다. 새해가 되면 저절로 걷힌다.
+// 산타가 오는 동안(서울 시간 12월 1~28일)만 눈이 쌓이고 장식이 걸린다. 2026년은 사용자 요청으로 30일에 끝냈다.
 export const seoulMonth = now => new Date(now + 9 * 3600_000).getUTCMonth() + 1;
-export const isChristmasSeason = now => seoulMonth(now) === 12;
+export const isChristmasSeason = isSantaSeason;
 export const christmas = isChristmasSeason(Date.now());
 
 // 눈이 쌓이는 정도(0~1). 표에 없는 모형에는 쌓이지 않는다.

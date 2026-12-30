@@ -4,13 +4,11 @@ import { readFile } from 'node:fs/promises';
 import { isSantaSeason } from '../src/santa-season.js';
 
 const source = await readFile(new URL('../src/christmas.js', import.meta.url), 'utf8');
-const isChristmasSeason = new Function(`const seoulMonth = ${source.match(/seoulMonth = (.*);/)[1]}; return ${source.match(/isChristmasSeason = (.*);/)[1]}`)();
 
-test('크리스마스 장식은 서울 시간 12월 한 달만 걸린다', () => {
-  assert.equal(isChristmasSeason(Date.parse('2026-11-30T23:59:59+09:00')), false);
-  assert.equal(isChristmasSeason(Date.parse('2026-12-01T00:00:00+09:00')), true);
-  assert.equal(isChristmasSeason(Date.parse('2026-12-31T23:59:59+09:00')), true);
-  assert.equal(isChristmasSeason(Date.parse('2027-01-01T00:00:00+09:00')), false);
+test('눈과 크리스마스 장식, 캐럴은 산타와 같은 기간에만 나온다', () => {
+  assert.match(source, /export const isChristmasSeason = isSantaSeason;/);
+  assert.match(source, /export const christmas = isChristmasSeason\(Date\.now\(\)\);/);
+  assert.equal(isSantaSeason(Date.parse('2026-12-30T12:00:00+09:00')), false, '2026년은 사용자 요청으로 걷었다');
 });
 
 test('산타는 해마다 서울 시간 12월 1일부터 28일까지만 온다', async () => {

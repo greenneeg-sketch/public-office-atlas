@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { christmas } from './christmas.js?v=new-year';
 
-// 남쪽 잔디밭의 광장·분수·연못·정자(scripts/blender/park.py). 12월에는 분수를 끄고 그 자리에 트리를 세운다.
+// 남쪽 잔디밭의 광장·분수·연못·정자(scripts/blender/park.py). 크리스마스 철에는 분수를 끄고 그 자리에 트리를 세운다.
 export function createPark(parent, loadScenery, reducedMotion) {
   const flow = { value: 0 };
   loadScenery('park.glb', pieces => {
