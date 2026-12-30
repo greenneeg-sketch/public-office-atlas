@@ -504,7 +504,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"6588ae18","bridge-gwangan.glb":"4d68c61a","bridge-harbour.glb":"bdbaae8d","bridge-tower.glb":"bf1fd16c","bridges.glb":"32c23427","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","giant-gear.glb":"8cecabc9","ground-extras.glb":"8a70efc5","ground-warm.glb":"2ea1e6ba","ground.glb":"68fd9372","gwacheon-far.glb":"3a4d9588","gwacheon-island.glb":"f231c729","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","rides.glb":"8961cab4","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"fa6edf93","sejong-far.glb":"48222a48","sejong-island.glb":"e11278f0","seoul-far.glb":"06b8baac","seoul-island.glb":"6963654a","shore.glb":"94eeba88","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","statues.glb":"b8946c07","street.glb":"084915cd","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"6588ae18","bridge-gwangan.glb":"4d68c61a","bridge-harbour.glb":"bdbaae8d","bridge-tower.glb":"bf1fd16c","bridges.glb":"32c23427","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","giant-gear.glb":"8cecabc9","ground-extras.glb":"8a70efc5","ground-warm.glb":"2ea1e6ba","ground.glb":"68fd9372","gwacheon-far.glb":"3a4d9588","gwacheon-island.glb":"f231c729","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","rides.glb":"8961cab4","riverside.glb":"c6459f7c","robot.glb":"63b8acde","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"fa6edf93","sejong-far.glb":"48222a48","sejong-island.glb":"e11278f0","seoul-far.glb":"06b8baac","seoul-island.glb":"6963654a","shore.glb":"94eeba88","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","statues.glb":"b8946c07","street.glb":"084915cd","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -659,7 +659,7 @@ import { createStreetPlay } from './src/street-play.js?v=rides';
 import { createLeapGear } from './src/leap-gear.js';
 import { cameraNear, lensHigh, lowest, pushRobot, tallest } from './src/control-plan.js?v=hand';
 import { createVanWorld } from './src/van-world.js?v=ramp';
-import { createSkyIsland } from './src/sky-island.js?v=rides';
+import { createSkyIsland } from './src/sky-island.js?v=pace';
 import { createGovIsland, shadeIsles } from './src/gov-island.js?v=statue';
 import { addBridges, atPoint, bridgeAt, coastRoads, offCoastRoad, pierBridges, roadHalf, seaRoads } from './src/bridge-plan.js?v=wide';
 import { createSeaBridges } from './src/sea-bridges.js?v=wide';
@@ -685,8 +685,8 @@ import { createBattle } from './src/sea-battle.js';
 import { createShipBattle } from './src/ship-battle.js?v=new-year';
 import { createWaterways } from './src/waterways.js?v=survey';
 import { createLiveBillboard } from './src/live-billboard.js?v=shots';
-import { createPace } from './src/frame-pace.js?v=light';
-import { TINY_LAYER, createTinyCuller, drawnByCpu, recall, remember } from './src/light-view.js';
+import { createPace } from './src/frame-pace.js?v=pace';
+import { TINY_LAYER, createTinyCuller, FAINT, drawnByCpu, recall, remember } from './src/light-view.js?v=pace';
 import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
 import { createIslandTurtle } from './src/island-turtle.js?v=tail';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
@@ -793,6 +793,8 @@ pixelRatio = pace.ratio;
 if (cpuDrawn) tellMap('이 브라우저는 그래픽 가속이 꺼져 있어 지도가 아주 느려요. 브라우저 설정에서 ‘가속’을 검색해 그래픽 가속을 켜고 다시 시작하면 빨라져요.');
 renderer.setPixelRatio(pixelRatio);
 renderer.setClearColor(0x183954);
+// 재질 오류를 확인하는 동안 화면이 멈춘다. 고칠 때만 주소에 ?shader-check를 붙여 켠다
+renderer.debug.checkShaderErrors = location.search.includes('shader-check');
 renderer.shadowMap.enabled = true;
 // 그림자 맵은 두 프레임에 한 번(느린 기기는 네 번에 한 번)만 다시 그린다.
 // 태양·건물 움직임이 느려 30Hz 그림자로도 체감 차이가 없다.
@@ -2208,7 +2210,17 @@ riverShape.bezierCurveTo(-9, -.4, -18, 2.2, -29, .8);
 riverShape.closePath();
 // 강의 윤곽으로 각 교량의 길이와 괴수의 물길을 맞춘다.
 const riverOutline = riverShape.getPoints(32);
+// 땅을 잴 때 같은 세로줄을 수백 번 묻는다. 한 번 구한 것은 적어 둔다
+const knownBanks = new Map();
 function riverBanks(x) {
+  const known = knownBanks.get(x);
+  if (known) return known;
+  if (knownBanks.size > 3000) knownBanks.clear();
+  const banks = Object.freeze(banksAt(x));
+  knownBanks.set(x, banks);
+  return banks;
+}
+function banksAt(x) {
   const crossings = [];
   for (let i = 1; i < riverOutline.length; i++) {
     const a = riverOutline[i - 1], b = riverOutline[i];
@@ -3207,7 +3219,7 @@ const updateChristmas = createChristmas({
   }, buildShell),
   trees: kaijuTrees.map(({ x, z, group }, i) => ({ x, z, scale: group.scale.x, kind: species[i % species.length] }))
 });
-const skyIsland = createSkyIsland({ parent: islandStage, sky, reducedMotion });
+const skyIsland = createSkyIsland({ parent: islandStage, sky, reducedMotion, warm: group => renderer.compileAsync(group, camera, scene), upload: map => renderer.initTexture(map) });
 // 본섬은 거북이 등에 실려 떠오르거나 헤엄친다. 청사 섬들은 바다에 따로 서 있어 함께 들리지 않는다.
 const govIslands = isles.map(isle => createGovIsland({ isle, parent: scene, drawFlag: drawTaegeukgi, scene, camera, renderer, sky, reducedMotion, coarse: smallScreen, onPlan: plan => openGovDoors(isle, plan) }));
 // 섬끼리 잇는 다리 넷. 본섬이 헤엄치러 나가면 본섬에 닿은 두 다리는 물속으로 내려간다
@@ -5181,7 +5193,7 @@ function followTurtle() {
   followCharacter(turtleCameraOffset, false);
 }
 // 기자를 눌러 거리를 걷고, 취재차량을 몰고, 건물에 들어간다.
-const movingOnStage = /^(leap-|ride-|robot-|rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|drone-relay)/;
+const movingOnStage = /^(leap-|ride-|robot-|field-video-editor|stair-|rotating-press-team|satellite-press-van|fictional-briefing-speaker|briefing-tripod|court-press-tripod|blue-dragon|atlas-press-drone|river-water|old-mound|sky-island|assembly-hangar|magic-portal|press-drones|drone-relay)/;
 const streetStage = new Map();
 function streetKind(mesh) {
   if (mesh.userData.land) return 'land';
@@ -5285,7 +5297,8 @@ function tendSurveys() {
   if (!characterView && frameCount % 40 === 0 && skyIsland.ready) { streetStage.clear(); surveys[frameCount / 40 % surveys.length].check(true); }
   const due = surveys.find(survey => survey.pending);
   if (!due || characterView && !playing) return;
-  if (playing && !skyIsland.near(streetPlay.body)) surveys.slice(0, streetPlay.car || streetPlay.leap || streetPlay.mount ? 2 : 1).forEach(survey => survey.pending && survey.finish());
+  // 본섬 가까이에서만 그 자리에서 마저 잰다. 다른 섬과 먼바다에서는 본섬 땅이 급하지 않아 조금씩 잰다
+  if (playing && !skyIsland.near(streetPlay.body) && (Math.hypot(streetPlay.body.x, streetPlay.body.z) < 40 || !due.ready)) surveys.slice(0, streetPlay.car || streetPlay.leap || streetPlay.mount ? 2 : 1).forEach(survey => survey.pending && survey.finish());
   if (due.pending && !due.work(playing ? 6 : 4)) return;
   if (playing) streetPlay.findDoors();
 }
@@ -6134,7 +6147,8 @@ const visibleLabels = [];
 const clock = new THREE.Clock();
 const tinyCuller = createTinyCuller(THREE, scene);
 const lightButton = document.querySelector('#light-view');
-let wasLight = 0, mapHeld = false;
+let wasLight = 0, wasFaint = false, mapHeld = false;
+const handheld = smallScreen || coarsePointer;
 renderer.domElement.addEventListener('pointerdown', () => { mapHeld = true; });
 for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { mapHeld = false; });
 function applyPace() {
@@ -6288,8 +6302,11 @@ if (pace.light) applyPace();
   skyIsland.look(renderCamera);
   ocean.light.shoreAt.value.set(islandVoyage.position.x, islandVoyage.position.z);
   undersea.look(renderCamera, onStreet && streetPlay.driving && !streetPlay.flying && !streetPlay.mount ? streetPlay.car : onStreet ? streetPlay.diver : null, t, Math.min(.05, frameMs / 1000), reducedMotion.matches, pixelRatio <= 1);
-  if (pace.light && frameCount % 12 === 1) tinyCuller.cull(renderCamera, sceneW, sceneH);
-  if (frameCount % pace.shadowEvery === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
+  const faint = !pace.light && handheld && !dronePiloted && !filmMode.on;
+  if (wasFaint && !faint && !pace.light) tinyCuller.restore();            // 사진에는 작은 것도 다 나온다
+  wasFaint = faint;
+  if ((pace.light || faint) && frameCount % 12 === 1) tinyCuller.cull(renderCamera, sceneW, sceneH, faint ? FAINT : undefined);
+  if (frameCount % (handheld ? Math.max(3, pace.shadowEvery) : pace.shadowEvery) === 0 && !undersea.under) renderer.shadowMap.needsUpdate = true;
   if (filmMode.on) filmMode.render();
   else renderer.render(scene, renderCamera);
   undersea.after();

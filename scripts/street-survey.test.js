@@ -39,3 +39,14 @@ test('한가할 때는 모형을 다 받아 두 번 이어 같을 때 시작한�
   log.mark.push(4); survey.check(true); assert.equal(survey.pending, false);
   survey.check(true); assert.equal(survey.pending, true);
 });
+
+test('돌아다니는 사람과 소품은 땅을 잴 때 빼 둔다', async () => {
+  // 하나라도 빠지면 움직일 때마다 땅을 처음부터 다시 재느라 화면이 0.5초씩 멈춘다
+  const { readFile } = await import('node:fs/promises');
+  const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const moving = new RegExp(page.match(/const movingOnStage = \/(.+)\/;/)[1]);
+  for (const file of ['field-editor', 'stair-editor', 'rides', 'press-drones', 'drone-relay']) {
+    const names = [...(await readFile(new URL(`../src/${file}.js`, import.meta.url), 'utf8')).matchAll(/(?:root|group|desk|person|seat)\.name = '([^']+)'/g)].map(([, name]) => name);
+    for (const name of names) assert.match(name, moving, `${file}.js의 ${name}`);
+  }
+});

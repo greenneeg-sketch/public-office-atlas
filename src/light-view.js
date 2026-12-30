@@ -1,5 +1,6 @@
 // 느린 기기를 위한 가벼운 화면: 몇 픽셀로만 보이는 부품은 그리지 않고, 고른 상태를 기억한다.
 const KEY = 'atlas-light-view', TINY = 18 / 730;            // 화면 짧은 변의 이 비율보다 작게 보이는 부품은 건너뛴다(노트북에서 18픽셀)
+export const FAINT = 5 / 730;                               // 휴대폰은 평소에도 점으로만 보이는 부품을 건너뛴다(화면에서 3픽셀쯤)
 export const TINY_LAYER = 5;                               // 건너뛴 부품을 모아 두는 층. 누르기 판정에는 넣는다
 
 export function recall(storage = () => localStorage) {
@@ -27,8 +28,8 @@ export function createTinyCuller(THREE, scene) {
   }
   const eye = new THREE.Vector3();
   return {
-    cull(camera, width, height) {
-      visit(scene, eye.setFromMatrixPosition(camera.matrixWorld), height / 2 / Math.tan(camera.fov * Math.PI / 360) * camera.zoom, TINY * Math.min(width, height, 730));
+    cull(camera, width, height, share = TINY) {
+      visit(scene, eye.setFromMatrixPosition(camera.matrixWorld), height / 2 / Math.tan(camera.fov * Math.PI / 360) * camera.zoom, share * Math.min(width, height, 730));
     },
     restore() { scene.traverse(part => { if (part.layers.mask === tiny) part.layers.mask = 1; }); }
   };

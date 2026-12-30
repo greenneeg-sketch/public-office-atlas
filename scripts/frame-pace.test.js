@@ -86,3 +86,18 @@ test('촘촘한 휴대폰 화면은 뭉개지지 않을 만큼만 화소를 낮�
   const pace = createPace(1.75, { light: 1 });
   assert.equal(pace.ratio, 1);
 });
+
+test('한 번 멈칫한 것으로는 화소를 낮추지 않는다', () => {
+  const pace = createPace(1.75);
+  run(pace, 16.7, 12);
+  for (let i = 0; i < 10; i++) { pace.tick(540); assert.equal(pace.ratio, 1.75); run(pace, 16.7, 3); assert.equal(pace.ratio, 1.75); }
+});
+
+test('한때 무거워서 낮춘 화소도 한참 부드러우면 다시 올려 본다', () => {
+  const pace = createPace(1.75);
+  run(pace, 16.7, 12); run(pace, 28, 6);             // 무거운 구간
+  run(pace, 16.7, 6.5); run(pace, 28, 4);            // 올리자마자 또 무거운 구간
+  assert.ok(pace.ratio < 1.75);
+  run(pace, 16.7, 120);
+  assert.equal(pace.ratio, 1.75);
+});

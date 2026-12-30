@@ -9,7 +9,8 @@ const { damp, lerp } = THREE.MathUtils;
 const signature = new URL('../assets/sbs-signature.svg', import.meta.url).href;
 
 // 본섬에서 떨어진 하늘에 떠 있는 섬과 SBS 사옥. 벽과 바닥 계산은 sky-plan.js, 모형은 scripts/blender/sky_island.py·sky_lobby.py.
-export function createSkyIsland({ parent, sky, reducedMotion }) {
+// warm(group)은 화면에 내놓기 전에 그래픽 칩이 재질을 미리 준비하게 하고, upload(texture)는 그림을 미리 올린다.
+export function createSkyIsland({ parent, sky, reducedMotion, warm = async () => {}, upload = () => {} }) {
   const root = new THREE.Group();
   root.name = 'sky-island';
   root.position.set(skyAt.x, skyAt.y, skyAt.z);
@@ -144,8 +145,11 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       leaf: material({ ...plain, ...both }), metal: material({ roughness: .42, metalness: .25, lit, skin: metal }), floor: material({ roughness: .3, lit, skin: { layer: 1, size: .8, tone: 1, bump: .04, gloss: .09, blur: .8, rim: .62 } }),
       glass: material({ roughness: .2, lit: false }, 'glass'), glow: material({ ...both, lit: false }, 'glow'), clear: material({ roughness: .1, transparent: true, depthWrite: false, lit: false, ...both }, 'clear') };
   };
-  const settle = (scene, looks, shade) => {
-    const joints = {};
+  // 모형이 한꺼번에 와도 하나씩 준비해 한 장면에 하나만 내놓는다. 몰아서 내놓으면 화면이 1초 넘게 멈춘다.
+  let line = Promise.resolve();
+  const inTurn = task => { const turn = line.then(task); line = turn.catch(() => {}).then(() => new Promise(next => setTimeout(next, 40))); return turn; };
+  const settle = async (scene, looks, shade, more = null) => {
+    const joints = {}, waiting = new THREE.Group();
     for (const joint of [...scene.children]) {
       joints[joint.name] = joint;
       joint.traverse(mesh => {
@@ -158,8 +162,11 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
         mesh.receiveShadow = !['clear', 'glow', 'glass'].includes(look);
         if (look === 'clear') mesh.renderOrder = 6;
       });
-      root.add(joint);
+      waiting.add(joint);
     }
+    await warm(waiting);
+    if (more) await warm(more);
+    if (waiting.children.length) root.add(...waiting.children);
     return joints;
   };
 
@@ -300,30 +307,32 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       const ink = canvas.getContext('2d', { willReadFrequently: true }); ink.drawImage(roll, 0, 0);
       const map = new THREE.DataArrayTexture(new Uint8Array(ink.getImageData(0, 0, 512, roll.height).data.buffer), 512, 512, roll.height / 512);
       Object.assign(map, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 4, needsUpdate: true });
-      shared.skins.value = map;
+      upload(map); shared.skins.value = map;
     };
     roll.onerror = () => console.warn('하늘섬 소재 무늬를 불러오지 못했습니다.');
     roll.src = new URL('../assets/sky-surfaces.webp', import.meta.url).href;
     new THREE.TextureLoader().load(new URL('../assets/sky-rooms.webp', import.meta.url).href, map => {
       Object.assign(map, { colorSpace: THREE.SRGBColorSpace, wrapS: THREE.RepeatWrapping }); map.needsUpdate = true;
-      shared.rooms.value = map;
+      upload(map); shared.rooms.value = map;
     }, undefined, () => console.warn('하늘섬 둘레 그림을 불러오지 못했습니다.'));
-    loadModel('sky-suite.glb').then(scene => {
-      const joints = settle(scene, wardrobe(true), false);
-      rooms = createSkySuites(joints);
+    loadModel('sky-suite.glb').then(scene => inTurn(async () => {
+      const joints = await settle(scene, wardrobe(true), false), built = createSkySuites(joints);
       for (const joint of Object.values(joints)) if (joint.parent === root) root.remove(joint);
+      await warm(built.group);
+      rooms = built;
       root.add(rooms.group);
-    }).catch(error => console.warn('하늘섬 편집실 모형을 불러오지 못했습니다.', error));
-    loadModel('sky-fine.glb').then(scene => { const parts = settle(scene, outside, false); fine = parts.fine; fine.add(parts.topfine);
-      parts.garden.traverse(mesh => { if (mesh.isMesh) mesh.castShadow = mesh.material !== outside.glow; }); fine.add(parts.garden); }).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
-    loadModel('sky-studio.glb').then(scene => {
+    })).catch(error => console.warn('하늘섬 편집실 모형을 불러오지 못했습니다.', error));
+    loadModel('sky-fine.glb').then(scene => inTurn(async () => { const parts = await settle(scene, outside, false); fine = parts.fine; fine.add(parts.topfine);
+      parts.garden.traverse(mesh => { if (mesh.isMesh) mesh.castShadow = mesh.material !== outside.glow; }); fine.add(parts.garden); })).catch(error => console.warn('하늘섬 잔손질 모형을 불러오지 못했습니다.', error));
+    loadModel('sky-studio.glb').then(scene => inTurn(async () => {
       const paint = material({ roughness: .7, lit: 'studio', side: THREE.DoubleSide }), metal = material({ roughness: .42, metalness: .2, lit: 'studio' });
-      set = settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false);
-      newsroom.control.settle(set.robot, set.robothead);                 // 로봇 카메라 세 대
-      set = set.studio;
-    }).catch(error => console.warn('하늘섬 스튜디오 모형을 불러오지 못했습니다.', error));
-    loadModel('sky-lobby.glb').then(scene => {
-      lobby = settle(scene, wardrobe(true), false);
+      const parts = await settle(scene, { paint, metal, stage: material({ roughness: .3, lit: 'studio' }, 'stage'), glow: material({ lit: false }, 'glow'), lamp: newsroom.lamp }, false, newsroom.group);
+      newsroom.control.settle(parts.robot, parts.robothead);             // 로봇 카메라 세 대
+      set = parts.studio;
+    })).catch(error => console.warn('하늘섬 스튜디오 모형을 불러오지 못했습니다.', error));
+    loadModel('sky-lobby.glb').then(scene => inTurn(async () => {
+      const parts = await settle(scene, wardrobe(true), false);
+      lobby = parts;
       board = createNewsWall();
       lobby.hall.add(createDeskScreens(), board.wall);
       const other = lobby.door.clone();
@@ -336,21 +345,24 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       plate(menu, 3.6, .9, -14.17, 1.75, 3.1, Math.PI / 2);
       plate(wallScreen, 5.3, 2.82, .66, 4.0, 2.4, -Math.PI / 2);
       faces.forEach(paint => signs.complete && paint());
-    }).catch(error => { asked = false; console.warn('하늘섬 로비 모형을 불러오지 못했습니다.', error); });
+    })).catch(error => { asked = false; console.warn('하늘섬 로비 모형을 불러오지 못했습니다.', error); });
   };
   let detailed = false, fetched = false;
-  const change = (scene, shade) => {
+  const change = async (scene, shade) => {
+    const next = await settle(scene, outside, shade);
+    if (detailed) { for (const joint of Object.values(next)) { joint.removeFromParent(); joint.traverse(mesh => mesh.geometry?.dispose()); } return; }
+    detailed = shade;
     for (const joint of Object.values(joints)) { joint.removeFromParent(); joint.traverse(mesh => mesh.geometry?.dispose()); }
-    joints = settle(scene, outside, shade); ready = true;
+    joints = next; ready = true;
   };
   const detail = () => {
     if (fetched) return;
     fetched = true;
-    loadModel('sky-island.glb').then(scene => { detailed = true; change(scene, true); })
+    loadModel('sky-island.glb').then(scene => inTurn(() => change(scene, true)))
       .catch(error => { console.warn('하늘섬 모형을 불러오지 못했습니다.', error); });
   };
   setTimeout(() => {
-    if (!fetched) loadModel('sky-far.glb').then(scene => { if (!detailed) change(scene, false); })
+    if (!fetched) loadModel('sky-far.glb').then(scene => inTurn(() => change(scene, false)))
       .catch(error => { console.warn('먼 하늘섬 모형을 불러오지 못했습니다.', error); detail(); });
   }, 2500);
 
