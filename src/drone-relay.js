@@ -1,3 +1,4 @@
+import { footage } from './seasons.js?v=1';
 import * as THREE from 'three';
 import { relayGoal, relayState } from './relay-plan.js';
 
@@ -66,7 +67,7 @@ export function createDroneRelay({ parent, sites, station, island }) {
       const file = new Image();
       file.onload = () => { sheet = file; };
       file.onerror = () => console.warn('드론 중계 화면을 불러오지 못했습니다.');
-      file.src = new URL('../assets/relay-footage.webp', import.meta.url).href;
+      file.src = new URL(footage('relay'), import.meta.url).href;
     },
     loadStills() {
       if (askedStills) return;
@@ -74,7 +75,7 @@ export function createDroneRelay({ parent, sites, station, island }) {
       const file = new Image();
       file.onload = () => { stills = file; };
       file.onerror = () => { missing = true; console.warn('건물 촬영본을 불러오지 못했습니다.'); };
-      file.src = new URL('../assets/building-footage.webp', import.meta.url).href;
+      file.src = new URL(footage('building'), import.meta.url).href;
     },
     // 현장 편집석에서 전광판으로 가는 빛줄기. 보내는 자리가 바뀌면 다시 만든다
     send(from, amount) {

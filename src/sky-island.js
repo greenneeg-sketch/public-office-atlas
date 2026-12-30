@@ -1,3 +1,4 @@
+import { wither } from './seasons.js?v=1';
 import * as THREE from 'three';
 import { loadModel } from './figures.js?v=year';
 import { doorLine, fallAngle, guests, levels, lift, liftDoor, liftGate, liftWays, nearSky, pond, rimAt, sideDoors, skyAt, studio, suites, swingDoors, terraceAt, toPlan, toStage, turnDrum, usher, wallAt } from './sky-plan.js?v=relay';
@@ -150,6 +151,7 @@ export function createSkyIsland({ parent, sky, reducedMotion }) {
       joint.traverse(mesh => {
         if (!mesh.isMesh) return;
         const look = mesh.material.name;
+        if (joint.name === 'land') wither(mesh.geometry, { blooms: false });      // 겨울 잔디
         mesh.material.dispose();
         mesh.material = looks[look] ?? looks.paint;
         mesh.castShadow = shade && !['clear', 'glow'].includes(look);

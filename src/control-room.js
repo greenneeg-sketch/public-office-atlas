@@ -3,6 +3,7 @@ import { createRobots, directorState, driveRobot, robotGoal, sources } from './c
 import { checkState } from './interpret-plan.js';
 import { weatherLine } from './hologram-plan.js?v=relay';
 import { box, font } from './screen-paint.js';
+import { footage } from './seasons.js?v=1';
 
 // 뉴스 스튜디오의 로봇 카메라 세 대와 뒤쪽의 무인 부조정실. 차례와 자리는 control-plan.js, 모형은 scripts/blender/sky_studio.py.
 // 카메라 화면은 이 스튜디오를 미리 찍어 둔 그림(studio-footage.webp: 가로 카메라 셋, 세로 장면 셋)이다. 지금 비치는 영상이 아니다.
@@ -111,9 +112,9 @@ export function createControlRoom({ lampOn, lampOff }) {
       const { still, guest, eye } = scene, live = scene.relay?.state.live ?? null, pick = directorState(now, { air: scene.air, relay: live });
       if (!asked) {
         asked = true;
-        for (const [name, set] of [['studio-footage', file => { studio = file; }], ['suite-footage', file => { field = file; }]]) {
+        for (const [name, set] of [['../assets/studio-footage.webp', file => { studio = file; }], [footage('suite'), file => { field = file; }]]) {
           const file = new Image(); file.onload = () => { set(file); beat = -1; }; file.onerror = () => console.warn('부조정실 화면 그림을 불러오지 못했습니다.', name);
-          file.src = new URL(`../assets/${name}.webp`, import.meta.url).href;
+          file.src = new URL(name, import.meta.url).href;
         }
       }
       robots.forEach((robot, i) => {

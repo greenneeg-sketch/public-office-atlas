@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { seoulMonth } from './christmas.js?v=new-year';
+import { wither } from './seasons.js?v=1';
 
 // 계절마다 놓이는 것. 월은 서울 시간이다. 적지 않은 것은 늘 있다.
 const seasons = [
@@ -19,6 +20,7 @@ export function createGround({ parent, loadScenery, roadMaterial, mounds, oldPar
       const mound = /^mound-(\w+)-/.exec(name)?.[1];
       const mesh = new THREE.Mesh(geometry, name === 'road-bed' ? roadMaterial : material);
       if (name === 'road-bed') layAsphalt(geometry);
+      if (/^(meadow|mound-.*-leaf)/.test(name)) wither(geometry);                 // 겨울 풀은 누렇다
       if (/^(meadow|flowers|fallen)/.test(name)) faceUp(geometry, material);
       mesh.name = `ground-${name}`;
       mesh.castShadow = /^(beach|summer|mound)/.test(name);

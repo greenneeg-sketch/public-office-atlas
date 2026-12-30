@@ -1,20 +1,20 @@
 import * as THREE from 'three';
 import { isSantaSeason } from './santa-season.js?v=2027';
+import { monthOf, snowLevel, snowShine, snowy } from './seasons.js?v=1';
 
-// 산타가 오는 동안(서울 시간 12월 1~28일)만 눈이 쌓이고 장식이 걸린다. 2026년은 사용자 요청으로 30일에 끝냈다.
-export const seoulMonth = now => new Date(now + 9 * 3600_000).getUTCMonth() + 1;
+// 산타가 오는 동안(서울 시간 12월 1~28일)만 장식이 걸린다. 2026년은 사용자 요청으로 30일에 끝냈다.
+// 눈은 장식과 상관없이 서울 예보대로 쌓이고 녹는다(src/seasons.js).
+export const seoulMonth = monthOf;
 export const isChristmasSeason = isSantaSeason;
 export const christmas = isChristmasSeason(Date.now());
 
 // 눈이 쌓이는 정도(0~1). 표에 없는 모형에는 쌓이지 않는다.
 const snowCover = {
-  'mountains.glb': .95, 'trees.glb': .62, 'riverside.glb': .8, 'street.glb': .72, 'shore.glb': .55, 'bridges.glb': .3,
+  'mountains.glb': .95, 'trees.glb': .62, 'riverside.glb': .8, 'street.glb': .72, 'winter.glb': .72, 'shore.glb': .55, 'bridges.glb': .3,
   'props.glb': .8, 'park.glb': .45, 'ground.glb': .10, 'ground-extras.glb': .5, 'entrances.glb': .6, 'christmas.glb': .34, 'bosingak.glb': .6, 'rushmore.glb': .85, building: .7
 };
 const noSnow = /water|jet|glow|pane|^lake|^fall|snowman|^star|^hall$|^bell$|^log$|^ringer$|^lantern$/;
 export const snowOrigin = { value: new THREE.Vector3() };
-// 흐린 낮에도 눈이 잿빛으로 보이지 않게 낮에만 밝힌다. 밤에는 1이다.
-const snowShine = { value: 1 };
 
 const noise = `
   float snowHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -41,14 +41,15 @@ const canopy = `
   }`;
 
 export function dressSurface(material, amount, woodland = false, scale = 1) {
-  const snowy = christmas && amount > 0;
-  if (!snowy && !woodland || material.userData.dressed || !material.isMeshStandardMaterial) return material;
+  const catches = snowy && amount > 0;
+  if (!catches && !woodland || material.userData.dressed || !material.isMeshStandardMaterial) return material;
   material.userData.dressed = true;
   const before = material.onBeforeCompile, key = material.customProgramCacheKey();
   material.onBeforeCompile = (shader, renderer) => {
     before.call(material, shader, renderer);
     shader.uniforms.snowOrigin = snowOrigin;
     shader.uniforms.snowShine = snowShine;
+    shader.uniforms.snowLevel = snowLevel;
     shader.uniforms.snowAmount = { value: amount };
     shader.uniforms.snowScale = { value: scale };
     shader.vertexShader = 'uniform vec3 snowOrigin;\nvarying vec3 surfacePoint;\nvarying float surfaceUp;\n' + shader.vertexShader.replace(
@@ -61,18 +62,19 @@ export function dressSurface(material, amount, woodland = false, scale = 1) {
       #endif
       surfacePoint = (modelMatrix * surfaceAt).xyz - snowOrigin;
       surfaceUp = normalize(mat3(modelMatrix) * surfaceNormal).y;`);
-    shader.fragmentShader = `varying vec3 surfacePoint;\nvarying float surfaceUp;\nuniform float snowAmount, snowScale, snowShine;\n${noise}\n` + shader.fragmentShader.replace(
+    shader.fragmentShader = `varying vec3 surfacePoint;\nvarying float surfaceUp;\nuniform float snowAmount, snowScale, snowShine, snowLevel;\n${noise}\n` + shader.fragmentShader.replace(
       '#include <color_fragment>', `#include <color_fragment>
       ${woodland ? canopy : ''}
-      ${snowy ? `{
+      ${catches ? `if (snowLevel > 0.0) {
         vec2 lay = vec2(surfacePoint.x, surfacePoint.z - surfacePoint.y * .7) * snowScale;
         float patches = .46 * snowNoise(lay * 1.15) + .32 * snowNoise(lay * 4.7) + .22 * snowNoise(lay * 13.0);
+        float laid = snowAmount * (.35 + .65 * snowLevel);           // 적게 오면 군데군데만 덮인다
         float settled = smoothstep(.40, .78, surfaceUp + (patches - .5) * .62);
-        float thin = smoothstep(1.02 - snowAmount * 1.05, 1.24 - snowAmount * .85, patches + .28);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.92, .97, 1.04) * snowShine, settled * thin * min(1.0, .35 + snowAmount * .62));
+        float thin = smoothstep(1.02 - laid * 1.05, 1.24 - laid * .85, patches + .28);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.92, .97, 1.04) * snowShine, settled * thin * min(1.0, .35 + snowAmount * .62) * smoothstep(0.0, .22, snowLevel));
       }` : ''}`);
   };
-  material.customProgramCacheKey = () => `${key}|dress${+snowy}${+woodland}`;
+  material.customProgramCacheKey = () => `${key}|dress${+catches}${+woodland}`;
   return material;
 }
 
@@ -219,7 +221,6 @@ export function createChristmas({ parent, loadScenery, trees, lamps, reducedMoti
   }, () => []);
 
   return (time, night) => {
-    snowShine.value = 1 + .75 * (1 - night);
     bulbs.update(reducedMotion.matches ? 0 : time, night);
     if (star) star.emissiveIntensity = .25 + night * 1.5;
     if (needles) needles.emissiveIntensity = night * .42;

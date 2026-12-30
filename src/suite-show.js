@@ -1,10 +1,11 @@
+import { footage } from './seasons.js?v=1';
 import * as THREE from 'three';
 import { cutAt, cuts, editState, gradeState, length, shots, steps, titles } from './edit-plan.js';
 import { box, dice, font, shot } from './screen-paint.js';
 
 // 편집실 화면: 컴퓨터가 혼자 편집하고 색보정하는 모습. 여섯 방이 그림 네 장을 함께 쓰고, 들여다보는 방이 있을 때만 새로 그린다.
 // 취재 영상은 이 지도의 장면을 찍은 그림(suite-footage.webp)이다. 실제 방송 화면이나 실제 편집 프로그램이 아니다.
-const lines = ['눈 덮인 보신각', '하늘섬 위로 지는 해', '불 켜진 저녁 광장', '청와대 앞 취재 현장'];
+const lines = ['해 질 녘 보신각', '하늘섬 위로 지는 해', '불 켜진 저녁 광장', '청와대 앞 취재 현장'];
 const ink1 = '#e8edf0', ink2 = '#9aa5ad', blue = '#57a0ff', green = '#5fc28a', amber = '#e0a040', red = '#ff5a4a';
 const { clamp } = THREE.MathUtils;
 const stamp = seconds => `00:00:${String(Math.floor(seconds)).padStart(2, '0')}:${String(Math.floor(seconds % 1 * 30)).padStart(2, '0')}`;
@@ -169,7 +170,7 @@ export function createSuiteShow() {
         const picture = new Image();
         picture.onload = () => { sheet = picture; drawn = null; };
         picture.onerror = () => console.warn('편집실 취재 영상을 불러오지 못해 기본 그림을 보여줍니다.');
-        picture.src = new URL('../assets/suite-footage.webp', import.meta.url).href;
+        picture.src = new URL(footage('suite'), import.meta.url).href;
       }
       if (index < 0) return;
       // 한 번에 한 장씩 돌아가며 그린다: 큰 화면 둘은 1초에 8번쯤, 작은 화면 둘은 4번쯤

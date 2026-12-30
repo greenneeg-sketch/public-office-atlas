@@ -1,3 +1,5 @@
+import { snowDepth } from './seasons.js?v=1';
+
 const latitude = 37.5665;
 const longitude = 126.978;
 const timeZone = 'Asia/Seoul';
@@ -10,7 +12,8 @@ const noWeather = { cover: .3, haze: 0, rain: 0, snow: 0, fog: 0, storm: false, 
 
 export const seoulWeatherUrl = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
   latitude, longitude, timezone: timeZone, timeformat: 'unixtime',
-  current: 'weather_code,cloud_cover,temperature_2m,visibility,wind_speed_10m,wind_direction_10m', daily: 'sunrise,sunset', forecast_days: '2'
+  current: 'weather_code,cloud_cover,temperature_2m,visibility,wind_speed_10m,wind_direction_10m', daily: 'sunrise,sunset',
+  hourly: 'snowfall,temperature_2m', past_days: '5', forecast_days: '2'      // 지난 닷새의 눈까지 세어 아직 남은 눈을 안다
 });
 
 const precipitation = new Map([
@@ -29,7 +32,7 @@ const words = new Map([
   [85, '소낙눈'], [86, '강한 소낙눈'], [95, '천둥번개'], [96, '천둥번개와 우박'], [99, '천둥번개와 우박']
 ]);
 
-export function parseSeoulWeather({ current, daily } = {}) {
+export function parseSeoulWeather({ current, daily, hourly } = {}) {
   if (!Number.isFinite(current?.time) || !Number.isInteger(current.weather_code)
       || !Number.isFinite(current.cloud_cover) || current.cloud_cover < 0 || current.cloud_cover > 100) {
     throw new TypeError('Invalid Seoul weather response');
@@ -43,7 +46,7 @@ export function parseSeoulWeather({ current, daily } = {}) {
   const fog = code === 45 || code === 48 ? Math.max(.7, thin) : thin * .8;
   const [rain, snow] = precipitation.get(code) ?? [0, 0];
   return {
-    observedAt: current.time * 1000, forecast,
+    observedAt: current.time * 1000, forecast, hourly,
     weather: {
       rain, snow, fog, storm: code >= 95, cover: Math.max(cloud / 100, rain || snow ? .75 : 0),
       haze: Math.max(fog, .65 * (cloud / 100) ** 1.6, rain * .95, snow * .78),
@@ -187,6 +190,7 @@ export function connectSeoulWeather() {
     const night = seoulIsNight(now, latest?.forecast);
     const recent = latest && now - latest.observedAt <= 45 * minute;
     const weather = recent ? latest.weather : noWeather;
-    return { night, weather, info: recent ? latest.info : null, sun: seoulSunPosition(now), moon: seoulMoon(now) };
+    // 예보가 잠시 끊겨도 받아 둔 시간별 예보로 눈을 이어 센다
+    return { night, weather, snowOnGround: snowDepth(latest?.hourly, now), info: recent ? latest.info : null, sun: seoulSunPosition(now), moon: seoulMoon(now) };
   };
 }

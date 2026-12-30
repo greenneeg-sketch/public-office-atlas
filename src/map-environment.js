@@ -1,5 +1,6 @@
 import { createSkyClouds } from './sky-clouds.js?v=air';
 import * as THREE from 'three';
+import { settleSnow } from './seasons.js?v=1';
 import { connectSeoulWeather, onStage, sunlightAt } from './seoul-weather.js?v=moon-tilt';
 
 const blend = THREE.MathUtils.lerp;
@@ -399,6 +400,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
     lampGlow.opacity = power * .66;
     for (const material of nightMaterials) material.emissiveIntensity = power * material.userData.nightGlow;
 
+    settleSnow(reading.snowOnGround ?? 0, night, reduce ? 1 : rate * .4);
     rain(reduce ? 0 : time, rainOpacity * (reduce ? .42 : 1), reduce ? 0 : blown * 1.6, gust * .0171);
     snow(reduce ? 0 : time, snowOpacity * (reduce ? .48 : 1), reduce ? 0 : blown);
   }, {

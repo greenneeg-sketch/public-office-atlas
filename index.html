@@ -192,6 +192,8 @@
   #edit-desk li button:disabled[aria-pressed="false"] { opacity: .45; }
   #edit-desk li[hidden] { display: none; }
   #edit-desk li i.building { background: url('./assets/building-footage.webp') 0 0 / 600% 400%; }
+  .dry-season #edit-desk li i { background-image: url('./assets/relay-footage-winter.webp'); }
+  .dry-season #edit-desk li i.building { background-image: url('./assets/building-footage-winter.webp'); }
   #edit-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, auto); gap: 6px; }
   #edit-tabs button { min-height: 40px; border: 0; border-radius: 8px; background: #2a3239; color: #b9c4cc; padding: 0 4px; font-size: 14px; font-weight: 700; white-space: nowrap; }
   #edit-tabs button[aria-pressed="true"] { background: #e8edf0; color: #171b1f; }
@@ -494,7 +496,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridges.glb":"211f10ca","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","ground-extras.glb":"93a8777f","ground-warm.glb":"8ce3d765","ground.glb":"85def567","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","riverside.glb":"c6459f7c","robot.glb":"6be2e5ea","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","shore.glb":"9f47b049","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","street.glb":"651350ab","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -625,6 +627,7 @@ import { createRooftopDuel } from './src/rooftop-duel.js?v=light';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
 import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
+import { dry, lawnTint, wither } from './src/seasons.js?v=1';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { isSantaSeason } from './src/santa-season.js?v=2027';
 import { createSkyNow } from './src/sky-now.js?v=santa';
@@ -2170,7 +2173,7 @@ function riverLampShell() {
   return lamp;
 }
 const island = createIsland(islandStage,
-  dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, roughness: .95 }), .74), islandVoyage);
+  dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, color: new THREE.Color(...lawnTint), roughness: .95 }), .74), islandVoyage);
 const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock, sky.material.uniforms.top);
 // 한강
 const riverShape = new THREE.Shape();
@@ -2653,7 +2656,7 @@ loadScenery('riverside.glb', pieces => {
       const uv = new Float32Array(position.count * 2);
       for (let i = 0; i < position.count; i++) uv.set([position.getX(i), -position.getZ(i)], i * 2);
       geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      Object.assign(material, { map: texGrass });
+      Object.assign(material, { map: texGrass }).color.setRGB(...lawnTint);
     }
     const mesh = new THREE.Mesh(geometry, material);
     mesh.userData.bank = true;                                 // 취재차량이 밟고 강으로 드나든다
@@ -2674,10 +2677,11 @@ const streetSpots = {
   signal: [[-1.21, .06, 8.45, Math.PI], [8.28, 0, 10.62, -Math.PI / 2]],
   car: [[.61, .037, 5.46, Math.PI, 0xb9c3c9], [.61, .037, 6.50, Math.PI, 0x2f5d8c], [.61, .037, 7.53, Math.PI, 0x9c3b33]]
 };
-loadScenery('street.glb', pieces => {
+const layStreet = pieces => {
   const spot = new THREE.Object3D(), tint = new THREE.Color();
   for (const [name, { geometry, material }] of Object.entries(pieces)) {
     const [kind, look] = name.split('-');
+    if (dry && look === 'leaf') continue;                       // 겨울에는 꽃을 걷고 winter.glb의 흙과 짚을 놓는다
     const spots = streetSpots[kind];
     if (!['boulevard', 'flowerbed'].includes(kind)) geometry.userData.loose = kind;
     const mesh = new THREE.InstancedMesh(geometry, material, spots.length);
@@ -2690,7 +2694,10 @@ loadScenery('street.glb', pieces => {
     mesh.castShadow = kind !== 'boulevard'; mesh.receiveShadow = true;
     islandStage.add(mesh);
   }
-}, () => []);
+};
+document.documentElement.classList.toggle('dry-season', dry);          // 편집 화면의 촬영본도 마른 철의 것으로 바꾼다
+loadScenery('street.glb', layStreet, () => []);
+if (dry) loadScenery('winter.glb', layStreet, () => []);
 const courtRoad = new THREE.Group();
 courtRoad.name = 'court-access-road';
 function courtPavement(width, depth, x, z) {
@@ -3137,7 +3144,7 @@ loadScenery('props.glb', pieces => {
 });
 const species = ['zelkova', 'pine', 'fir', 'zelkova', 'pine'];
 loadScenery('trees.glb', pieces => {
-  dressHedges(pieces.hedge.geometry, pieces.hedge.material);
+  dressHedges(wither(pieces.hedge.geometry, { lawn: false }), pieces.hedge.material);   // 상록 울타리는 두고 꽃만 진다
   const spin = new THREE.Object3D(), tint = new THREE.Color();
   for (const kind of new Set(species)) {
     const grove = kaijuTrees.filter((_, i) => species[i % species.length] === kind);

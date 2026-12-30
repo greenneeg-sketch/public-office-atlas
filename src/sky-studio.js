@@ -1,3 +1,4 @@
+import { footage } from './seasons.js?v=1';
 import * as THREE from 'three';
 import { createHologramShow } from './hologram-show.js?v=shots';
 import { createControlRoom } from './control-room.js';
@@ -107,7 +108,7 @@ export function createSkyStudio({ sheet, plate, toPlan }) {
     filmed = true;
     const file = new Image();
     file.onload = () => { picture = file; const { image } = link; field(image.getContext('2d'), image.width, image.height, picture); link.needsUpdate = true; };
-    file.src = new URL('../assets/suite-footage.webp', import.meta.url).href;
+    file.src = new URL(footage('suite'), import.meta.url).href;
   };
   stageUniforms.ledFrom.value = scenes[0]; stageUniforms.ledTo.value = scenes[0];
   const group = new THREE.Group();
