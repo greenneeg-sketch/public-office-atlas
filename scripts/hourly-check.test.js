@@ -88,4 +88,6 @@ test('국회의원 명부는 3시간마다 부르고, 전체 직책 점검은 �
   assert.deepEqual(await check([179], '03'), ['started', [{ ref: 'main', inputs: { coverage: false } }]]);
   assert.deepEqual(await check([179], '00'), ['started', [{ ref: 'main', inputs: { coverage: true } }]]);
   assert.deepEqual(await check([50], '03'), ['recent_run', []]);
+  // 전체 직책 점검은 앞서 명부만 대조한 실행이 있어도 거르지 않는다.
+  assert.deepEqual(await check([45], '00'), ['started', [{ ref: 'main', inputs: { coverage: true } }]]);
 });

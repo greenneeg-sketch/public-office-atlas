@@ -21,13 +21,17 @@ export function alreadyChecked(runs, now, recent = RECENT_MS) {
 // request(path, init)는 GitHub API를 부른다. 결과는 { at, result }로 남긴다.
 export const hourlyCheck = (request, repo, now, wait) => startWorkflow(request, repo, WORKFLOW, { ref: 'main', inputs: { scan: 'regular' } }, RECENT_MS, now, wait);
 // 국회의원 명부는 3시간마다 대조하고, 오래 걸리는 전체 직책 점검은 그중 하루 한 번(한국 시간 오전 9시대)만 함께 돌린다.
-export const dailyCheck = (request, repo, workflow, now = Date.now(), wait) => workflow === ASSEMBLY
-  ? startWorkflow(request, repo, workflow, { ref: 'main', inputs: { coverage: new Date(now).getUTCHours() === 0 } }, ASSEMBLY_RECENT_MS, now, wait)
-  : startWorkflow(request, repo, workflow, { ref: 'main' }, DAILY_RECENT_MS, now, wait);
+// 그 한 번은 앞서 명부만 대조한 실행이 있어도 거르지 않는다. 도는 중이면 GitHub가 끝난 뒤에 이어서 돌린다.
+export function dailyCheck(request, repo, workflow, now = Date.now(), wait) {
+  if (workflow !== ASSEMBLY) return startWorkflow(request, repo, workflow, { ref: 'main' }, DAILY_RECENT_MS, now, wait);
+  const coverage = new Date(now).getUTCHours() === 0;
+  return startWorkflow(request, repo, workflow, { ref: 'main', inputs: { coverage } }, coverage ? null : ASSEMBLY_RECENT_MS, now, wait);
+}
 
 async function startWorkflow(request, repo, workflow, body, fresh, now = Date.now(), wait = ms => new Promise(r => setTimeout(r, ms))) {
   const base = `/repos/${repo}/actions/workflows/${workflow}`;
-  const recent = await request(`${base}/runs?per_page=5`).catch(() => null);
+  // fresh가 null이면 앞선 실행을 보지 않고 부른다.
+  const recent = fresh === null ? null : await request(`${base}/runs?per_page=5`).catch(() => null);
   if (recent?.ok && alreadyChecked((await recent.json()).workflow_runs, now, fresh)) return { at: now, result: 'recent_run' };
   let result = 'dispatch_unavailable';
   for (let attempt = 1; attempt <= 3; attempt++) {
