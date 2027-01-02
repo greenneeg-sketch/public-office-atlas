@@ -23,7 +23,7 @@ const paints = {
   road: 'diffuseColor.rgb *= mix(vec3(.24, .23, .205), vec3(1.0), smoothstep(25.5, 46.0, length(spot.xz))); float near = 1.0 - smoothstep(6.0, 30.0, length(vViewPosition)); diffuseColor.rgb *= (.90 + .16 * drift1(spot.xz * 1.6)) * (1.0 + .34 * near * (dot1(floor(spot.xz * 46.0)) - .5));'
 };
 const bounce = 'vec3 face = normalize(vViewPosition), ray = inverseTransformDirection(reflect(-face, normal), viewMatrix); float rim = pow(1.0 - clamp(dot(face, normal), 0.0, 1.0), 3.0); vec3 seen = mix(horizon, zenith, smoothstep(-.02, .55, ray.y));';
-const lit = 'outgoingLight += diffuseColor.rgb * vec3(1.0, .78, .50) * night * (.05 + .24 * smoothstep(14.0, 2.0, abs(spot.y - 3.5)));';
+const lit = 'outgoingLight += diffuseColor.rgb * vec3(1.0, .78, .50) * night * (.14 + .62 * smoothstep(13.0, 1.0, abs(spot.y - 3.0)));';
 const looks = {
   steel: `{ ${bounce} outgoingLight += seen * diffuseColor.rgb * (.10 + .5 * rim); } ${lit}`, concrete: lit, ashlar: lit,
   // 가로등 밑이 밝은 밤길

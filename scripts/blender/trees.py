@@ -2,6 +2,7 @@
 
 나무는 원점에 서고 반지름 .44, 높이 1.6 안에 든다(index.html의 kaijuTrees가 이 크기로 불길을 붙인다).
 산울타리는 길이 3으로 만들고 화면에서 늘이거나 줄인다. 좌표는 x 오른쪽, y 위, z 정면.
+인자로 grove를 주면 같은 모양을 잎 수만 줄여 gov-trees.glb로 내보낸다(청사 섬에는 수백 그루를 심는다).
 """
 import math
 import os
@@ -14,6 +15,7 @@ from mathutils import Vector, noise
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import ROOT, linear
 
+GROVE = sys.argv[-1] == 'grove'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
@@ -37,6 +39,8 @@ def obj(name, verts, faces, smooth=True):
 
 
 def limb(points, radii, n=7):
+    if GROVE:
+        points, radii, n = [points[0], points[len(points) // 2], points[-1]], [radii[0], radii[len(radii) // 2], radii[-1]], 4
     v, f = [], []
     for i, p in enumerate(points):
         t = (Vector(points[min(i + 1, len(points) - 1)]) - Vector(points[max(i - 1, 0)])).normalized()
@@ -49,7 +53,7 @@ def limb(points, radii, n=7):
     return obj('limb', v, f)
 
 
-def leafy(name, wood, clumps, count, size, bark, greens, seed, needle=False, core='#2f4a32'):
+def leafy(name, wood, clumps, count, size, bark, greens, seed, needle=False, core='#2f4a32', hearts=None):
     """줄기와 가지 위에 잎(needle이면 솔잎 다발)을 한 장씩 붙인다. clumps는 잎 뭉치 타원체 (x, y, z, rx, ry, rz)."""
     rng = random.Random(seed)
     v, f, c = [], [], []
@@ -62,13 +66,13 @@ def leafy(name, wood, clumps, count, size, bark, greens, seed, needle=False, cor
     wooden = len(f)
     low = min(y - ry for _, y, _, _, ry, _ in clumps)
     high = max(y + ry for _, y, _, _, ry, _ in clumps)
-    for x, y, z, rx, ry, rz in clumps:                       # 비쳐 보이지 않게 어두운 속을 채운다
+    for x, y, z, rx, ry, rz in hearts or clumps:             # 비쳐 보이지 않게 어두운 속을 채운다
         k = len(v)
-        rings = [(0, -1), (.75, -.62), (1, 0), (.75, .62), (0, 1)]
+        rings = [(0, -1), (1, -.1), (.62, .66), (0, 1)] if GROVE else [(0, -1), (.75, -.62), (1, 0), (.75, .62), (0, 1)]
         for r, h in rings:
             v += [(x + .74 * rx * r * math.cos(a), y + .70 * ry * h, z + .74 * rz * r * math.sin(a)) for a in np.arange(7) / 7 * math.tau]
-        f += [(k + 7 * j + i, k + 7 * j + 7 + i, k + 7 * j + 7 + (i + 1) % 7, k + 7 * j + (i + 1) % 7) for j in range(4) for i in range(7)]
-        c += [np.array(linear(core)[:3])] * 28
+        f += [(k + 7 * j + i, k + 7 * j + 7 + i, k + 7 * j + 7 + (i + 1) % 7, k + 7 * j + (i + 1) % 7) for j in range(len(rings) - 1) for i in range(7)]
+        c += [np.array(linear(core)[:3])] * 7 * (len(rings) - 1)
     weight = [rx * rz + rx * ry + ry * rz for _, _, _, rx, ry, rz in clumps]
     for _ in range(count):
         x, y, z, rx, ry, rz = rng.choices(clumps, weight)[0]
@@ -121,7 +125,7 @@ wood = [limb([(0, -.05, 0), (.03, .2, .01), (-.03, .45, .02), (.05, .75, 0), (.0
         limb([(.03, .62, .01), (.08, .74, .12), (.1, .8, .22)], [.022, .016, .01], 5)]
 clumps = [(-.23, .80, .08, .17, .065, .155), (.22, .98, -.08, .175, .07, .165), (.10, .87, .21, .145, .06, .13),
           (-.09, 1.13, -.06, .19, .075, .18), (.06, 1.17, .08, .17, .07, .155), (.05, 1.38, 0, .16, .09, .15)]
-leafy('pine', wood, clumps, 1500, .050, '#a0644a', ('#3f6b4b', '#4d7a52', '#5d8a5a', '#36594a'), 1, needle=True, core='#2b4634')
+leafy('pine', wood, clumps, 200 if GROVE else 1500, .098 if GROVE else .050, '#a0644a', ('#3f6b4b', '#4d7a52', '#5d8a5a', '#36594a'), 1, needle=True, core='#2b4634')
 
 # 느티나무: 갈라진 가지 위의 둥글고 넓은 수관
 wood = [limb([(0, -.05, 0), (.01, .22, 0), (0, .5, 0), (.02, .8, 0)], [.075, .052, .046, .03]),
@@ -135,7 +139,7 @@ for i in range(8):
 for i in range(5):
     a = i / 5 * math.tau + .4
     blobs.append((.17 * math.cos(a), 1.20, .17 * math.sin(a), .14, .145, .14))
-leafy('zelkova', wood, blobs, 1700, .047, '#7d6650', ('#54804d', '#648f55', '#76a05f', '#486f45'), 8)
+leafy('zelkova', wood, blobs, 215 if GROVE else 1700, .098 if GROVE else .047, '#7d6650', ('#54804d', '#648f55', '#76a05f', '#486f45'), 8, hearts=[(0, 1.02, 0, .40, .36, .40)] if GROVE else None)
 
 # 전나무: 처진 가지마다 솔잎이 촘촘한 층층 원뿔
 rng = random.Random(3)
@@ -152,21 +156,21 @@ c += [np.array(linear('#243f30')[:3])] * 10
 y, layer_no = .24, 0
 while y < 1.5:
     reach = .43 * (1 - (y - .24) / 1.36) ** .9
-    n = max(4, round(reach * 34))
+    n = max(4, round(reach * (19 if GROVE else 34)))
     for i in range(n):
         a = (i + .5 * (layer_no % 2) + rng.uniform(-.2, .2)) / n * math.tau
         d = Vector((math.cos(a), 0, math.sin(a))); side = Vector((-d.z, 0, d.x))
         r = reach * rng.uniform(.85, 1.08)
         tone = np.array(linear(rng.choice(('#35604a', '#417052', '#4d7e58', '#2f5642')))[:3]) * rng.uniform(.85, 1.15)
-        for t0, t1, w0, w1 in ((.30, .72, .052, .062), (.62, 1.0, .058, .004)):
+        for t0, t1, w0, w1 in (((.30, 1.0, .082, .012),) if GROVE else ((.30, .72, .052, .062), (.62, 1.0, .058, .004))):
             q = len(v)
             for t, w in ((t0, w0), (t1, w1)):
                 drop = -.10 * reach / .43 * t * t * 1.3 + .05 * t
                 centre = d * r * t + Vector((0, y + drop, 0))
                 v += [tuple(centre - side * w - Vector((0, .018, 0))), tuple(centre), tuple(centre + side * w - Vector((0, .018, 0)))]
             f += [(q, q + 1, q + 4, q + 3), (q + 1, q + 2, q + 5, q + 4)]
-            c += [tone * (.62 if t0 < .5 else 1.12)] * 2
-    y += .058 + .018 * (1.5 - y)
+            c += [tone * (.9 if GROVE else .62 if t0 < .5 else 1.12)] * 2
+    y += (.058 + .018 * (1.5 - y)) * (1.9 if GROVE else 1)
     layer_no += 1
 fixed = []
 for i, face in enumerate(f):                                 # 가지는 모두 위를 본다
@@ -234,9 +238,10 @@ def leafy_hedge():
     print('hedge tris', sum(len(q.vertices) - 2 for q in mesh.polygons))
 
 
-leafy_hedge()
+if not GROVE:
+    leafy_hedge()
 
-out = os.path.join(ROOT, 'assets/models/trees.glb')
+out = os.path.join(ROOT, 'assets/models', 'gov-trees.glb' if GROVE else 'trees.glb')
 bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True, export_vertex_color='ACTIVE', export_animations=False,
                           export_meshopt_compression_enable=True)
 print(os.path.getsize(out))

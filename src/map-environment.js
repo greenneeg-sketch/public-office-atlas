@@ -1,6 +1,6 @@
 import { createSkyClouds } from './sky-clouds.js?v=air';
 import * as THREE from 'three';
-import { settleSnow } from './seasons.js?v=1';
+import { dry, settleSnow } from './seasons.js?v=1';
 import { connectSeoulWeather, onStage, sunlightAt } from './seoul-weather.js?v=moon-tilt';
 
 const blend = THREE.MathUtils.lerp;
@@ -225,7 +225,7 @@ export function createMapEnvironment({ scene, sky, ocean, island, sun, ambient, 
   const daylight = sun.color.clone();
   const lowSun = color(0xff9a4d);          // sunrise / sunset warmth
   const skyDay = color(0xffffff), skyDusk = color(0xffd9b0), skyNight = color(0xa9c0e4);
-  const groundDay = color(0x9fc6ba), groundNight = color(0x46626e);
+  const groundDay = color(dry ? 0xd0cbbb : 0x9fc6ba), groundNight = color(0x46626e);
   const glintDusk = color(0xffc98a), sunShine = color(0xfff3da), haloNoon = color(0xfff1cf), haloDusk = color(0xff7a30), sunEmber = color(0xffa55c), moonShine = color(0xbfd2ff);
   const sunDirection = new THREE.Vector3(0, 1, 0);
   // moonStage는 산타가 가로지르는 보름달의 자리다. 평소의 달은 서울 하늘의 실제 자리를 따르고,

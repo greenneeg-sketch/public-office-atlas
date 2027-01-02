@@ -504,7 +504,7 @@
   }
 </style>
 <link rel="stylesheet" href="./src/atlas.css?v=assembly-region-fit" media="print">
-<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"6588ae18","bridge-gwangan.glb":"4d68c61a","bridge-harbour.glb":"bdbaae8d","bridge-tower.glb":"bf1fd16c","bridges.glb":"32c23427","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","giant-gear.glb":"8cecabc9","ground-extras.glb":"8a70efc5","ground-warm.glb":"2ea1e6ba","ground.glb":"68fd9372","gwacheon-far.glb":"3a4d9588","gwacheon-island.glb":"f231c729","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","rides.glb":"8961cab4","riverside.glb":"c6459f7c","robot.glb":"63b8acde","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"fa6edf93","sejong-far.glb":"48222a48","sejong-island.glb":"e11278f0","seoul-far.glb":"06b8baac","seoul-island.glb":"6963654a","shore.glb":"94eeba88","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","statues.glb":"b8946c07","street.glb":"084915cd","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
+<script type="application/json" id="model-versions">{"aircraft.glb":"42345a1d","assembly.glb":"f766d1c7","billboard.glb":"a1aa6e35","bluehouse.glb":"37af12dc","bosingak.glb":"302da41b","bridge-golden.glb":"6588ae18","bridge-gwangan.glb":"4d68c61a","bridge-harbour.glb":"bdbaae8d","bridge-tower.glb":"bf1fd16c","bridges.glb":"32c23427","christmas.glb":"5f7183cd","constitutional.glb":"41a1a37f","dragon.glb":"1048617a","duel.glb":"15149457","entrances.glb":"fb603850","field-editor.glb":"aca619d9","giant-gear.glb":"8cecabc9","gov-trees.glb":"b0bda36e","ground-extras.glb":"8a70efc5","ground-warm.glb":"2ea1e6ba","ground.glb":"68fd9372","gwacheon-far.glb":"3a4d9588","gwacheon-island.glb":"f231c729","island_turtle.glb":"d74f5cc8","kaiju.glb":"f398b22a","mountains.glb":"14af459b","nkcabinet.glb":"8098a7ef","park.glb":"816e40a9","police.glb":"419f9d9b","press-drone.glb":"909aea1a","press-van-jet.glb":"87e8ba9a","press-van-sub.glb":"a9b4fcd9","press-van.glb":"32b74aea","props.glb":"2a55bcca","prosecution.glb":"4e7e57e0","raider.glb":"ec0dfe2b","reporters.glb":"b5ac4a1d","rides.glb":"8961cab4","riverside.glb":"c6459f7c","robot.glb":"63b8acde","rushmore.glb":"1210bb3b","santa.glb":"60f0d3d8","sea-bridges-far.glb":"fa6edf93","sejong-far.glb":"48222a48","sejong-island.glb":"e11278f0","seoul-far.glb":"06b8baac","seoul-island.glb":"6963654a","shore.glb":"94eeba88","sky-far.glb":"7a203ad2","sky-fine.glb":"a67771bc","sky-heli.glb":"364edffd","sky-island.glb":"0c4ce295","sky-lobby.glb":"6e99f841","sky-studio.glb":"beadbce3","sky-suite.glb":"fdcd6caa","stair-editor.glb":"c60e4607","statues.glb":"b8946c07","street.glb":"084915cd","supreme.glb":"85bac256","trees.glb":"e08b550d","turtleship.glb":"e321f1fd","undersea.glb":"e7498b97","whitehouse.glb":"59ecdaab","winter.glb":"302e87bc"}</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -633,12 +633,13 @@ import { setUpAssemblyPrint } from './src/research-desk.js?v=official-portraits'
 import { createBlueDragon } from './src/blue-dragon.js?v=light';
 import { loadFigure, loadModel, loadScenery, wearFigure } from './src/figures.js?v=year';
 import { christmas, createChristmas, dressModel, dressSurface, isChristmasSeason, keepDressing, snowOrigin } from './src/christmas.js?v=new-year';
-import { createGround } from './src/map-ground.js?v=new-year';
+import { addHalos, createGroundShade, dressLawn, dressRock, dressSpan, dressWall, russet, spotsOf, updateNight } from './src/surface-light.js?v=sky-light';
+import { createGround } from './src/map-ground.js?v=sky-light';
 import { createPark } from './src/map-park.js?v=new-year';
 import { createRooftopDuel } from './src/rooftop-duel.js?v=light';
 import { placeMapLabels } from './src/map-labels.js?v=building-label-rows';
 import { createRushmore } from './src/map-rushmore.js?v=granite-relief';
-import { createMapEnvironment } from './src/map-environment.js?v=far-stars';
+import { createMapEnvironment } from './src/map-environment.js?v=sky-light';
 import { dry, lawnTint, wither } from './src/seasons.js?v=1';
 import { nextMoonrise } from './src/seoul-weather.js?v=moon-tilt';
 import { isSantaSeason } from './src/santa-season.js?v=2027';
@@ -660,9 +661,9 @@ import { createLeapGear } from './src/leap-gear.js';
 import { cameraNear, lensHigh, lowest, pushRobot, tallest } from './src/control-plan.js?v=hand';
 import { createVanWorld } from './src/van-world.js?v=ramp';
 import { createSkyIsland } from './src/sky-island.js?v=pace';
-import { createGovIsland, shadeIsles } from './src/gov-island.js?v=statue';
+import { createGovIsland, shadeIsles } from './src/gov-island.js?v=sky-light';
 import { addBridges, atPoint, bridgeAt, coastRoads, offCoastRoad, pierBridges, roadHalf, seaRoads } from './src/bridge-plan.js?v=wide';
-import { createSeaBridges } from './src/sea-bridges.js?v=wide';
+import { createSeaBridges } from './src/sea-bridges.js?v=sky-light';
 import { addIsles, harborIsles, isleAt, isles, nearIsle, toStageAt } from './src/gov-plan.js?v=wide';
 import { addSky, guests, onAir, redRing, shut, skyAt, studio, toPlan, toStage } from './src/sky-plan.js?v=relay';
 import { createMagicPortal } from './src/magic-portal.js?v=relay';
@@ -676,7 +677,7 @@ import { kinds as rideKinds } from './src/ride-plan.js';
 import { createVanWreck, looseOf } from './src/van-wreck.js?v=giants';
 import { createVanJet } from './src/van-jet.js?v=door';
 import { createVanSub } from './src/van-sub.js?v=door';
-import { createUndersea } from './src/undersea.js?v=sejong';
+import { createUndersea } from './src/undersea.js?v=sky-light';
 import { createDeep } from './src/deep-sea.js?v=sejong';
 import { vanSpeed } from './src/van-motion.js?v=sejong';
 import { createRiverCruise } from './src/river-cruise.js?v=van';
@@ -687,7 +688,7 @@ import { createWaterways } from './src/waterways.js?v=survey';
 import { createLiveBillboard } from './src/live-billboard.js?v=shots';
 import { createPace } from './src/frame-pace.js?v=pace';
 import { TINY_LAYER, createTinyCuller, FAINT, drawnByCpu, recall, remember } from './src/light-view.js?v=pace';
-import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=deep';
+import { createIsland, createOcean, seaLevel, shoreline } from './src/map-island.js?v=sky-light';
 import { createIslandTurtle } from './src/island-turtle.js?v=tail';
 import { addFlagpole, dressFlagpoles, makeBuildingFlags, makeFlagDesign, updateBuildingFlags } from './src/map-flags.js?v=order';
 import { plasterWallDataUri, grassGroundDataUri, cleanAsphaltDataUri, greyRoofTilesDataUri,
@@ -1222,7 +1223,7 @@ const windowGlass = [.32, .96, 1.24].map(power =>
   enableNightLight(new THREE.MeshStandardMaterial({ map: texGlass, roughness: .18, metalness: .3 }), power));
 // 창틀 없이 돌기둥 사이로 물러난 유리. 밤에는 칸마다 밝기가 다르다.
 const deepGlass = [0, .42, .8].map(power =>
-  enableNightLight(new THREE.MeshStandardMaterial({ color: 0x34444e, roughness: .22, metalness: .35 }), power));
+  enableNightLight(new THREE.MeshStandardMaterial({ color: 0x56707f, roughness: .14, metalness: .78 }), power));
 function glassWindow(group, cols, rows, width, y0, dy, z, w = .26, h = .42, rotation = 0, x0 = 0) {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const win = new THREE.Mesh(new THREE.BoxGeometry(w, h, .05),
@@ -2197,7 +2198,7 @@ function riverLampShell() {
   return lamp;
 }
 const island = createIsland(islandStage,
-  dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, color: new THREE.Color(...lawnTint), roughness: .95 }), .74), islandVoyage);
+  dressLawn(dressSurface(new THREE.MeshStandardMaterial({ map: texGrass, color: new THREE.Color(...lawnTint), roughness: .95 }), .74)), islandVoyage);
 const ocean = createOcean(scene, sky.material.uniforms.bottom, island.clock, sky.material.uniforms.top);
 // 한강
 const riverShape = new THREE.Shape();
@@ -2287,7 +2288,11 @@ const bridges = hangangBridges.map(spec => {
   islandStage.add(bridge.group);
   return bridge;
 });
-loadScenery('bridges.glb', pieces => dressHangangBridges(bridges, pieces, lampMaterial),
+loadScenery('bridges.glb', pieces => {
+  for (const [name, { geometry, material }] of Object.entries(pieces)) if (!name.endsWith('-lamp')) dressSpan(material);
+  dressHangangBridges(bridges, pieces, lampMaterial);
+  for (const { group } of bridges) haloLamps(group, .5);
+},
   () => bridges.flatMap(bridge => bridge.buildShell()));
 const riverCenter = x => {
   const [near, far] = riverBanks(x);
@@ -2628,11 +2633,19 @@ loadScenery('shore.glb', pieces => {
     mesh.castShadow = mesh.receiveShadow = true;
     overlook.add(mesh);
   }
+  haloLamps(overlook, .55);
+  for (const name of ['boulder1', 'boulder2']) dressRock(pieces[`${name}-rock`].material, { size: 1.6 });
   layBoulders(['boulder1', 'boulder2'].map(name =>
     new THREE.InstancedMesh(pieces[`${name}-rock`].geometry, pieces[`${name}-rock`].material, shoreRocks.length / 2)));
 }, buildShoreShell);
 
 const bollards = [];
+// 등불 재질을 쓰는 모형마다 둘레에 번지는 빛을 단다.
+function haloLamps(root, size) {
+  root.updateMatrixWorld(true);
+  const lamps = []; root.traverse(part => { if (part.isMesh && !part.isInstancedMesh && part.material === lampMaterial) lamps.push(part); });
+  for (const part of lamps) addHalos(part, spotsOf(part.geometry), size);
+}
 function placeBollard(point) {
   if (!offCoastRoad(point.x, point.y, .1)) return;
   bollards.push(point.clone());
@@ -2692,7 +2705,7 @@ loadScenery('riverside.glb', pieces => {
       const uv = new Float32Array(position.count * 2);
       for (let i = 0; i < position.count; i++) uv.set([position.getX(i), -position.getZ(i)], i * 2);
       geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      Object.assign(material, { map: texGrass }).color.setRGB(...lawnTint);
+      Object.assign(dressLawn(material), { map: texGrass }).color.setRGB(...lawnTint);
     }
     const mesh = new THREE.Mesh(geometry, material);
     mesh.userData.bank = true;                                 // 취재차량이 밟고 강으로 드나든다
@@ -3004,7 +3017,7 @@ rushmoreShell.push(addPeak({ x: 0, z: -13.1, h: 3.3, r: 5.5, seed: 9.7, snowAt: 
       o.receiveShadow = true;
       o.userData.land = true;
       floodlightRushmore(o, model);
-      dressModel('rushmore.glb', o.name, o.material);
+      dressRock(dressModel('rushmore.glb', o.name, o.material), { size: 1.1, moss: .3 });
     });
     islandStage.add(model);
   }).catch(error => {
@@ -3066,7 +3079,7 @@ function loadBuildingModel(group, building, file, fixtureY) {
     model.traverse(o => {
       if (!o.isMesh) return;
       o.castShadow = shadowCasters.has(o.material.name); o.receiveShadow = true;
-      o.material = shared[o.material.name] ?? dressModel('building', o.material.name, o.material);
+      o.material = shared[o.material.name] ?? dressWall(dressModel('building', o.material.name, o.material), building.id);
     });
     for (const half of halves) {
       const copy = model.clone(true);
@@ -3155,7 +3168,8 @@ loadScenery('props.glb', pieces => {
   for (const spot of stoneLanterns) stand(spot, ['lantern-stone', 'lantern-glow']);
   stand(monumentSpot, ['monument-stone', 'monument-metal']);
   stand(courtSculpture, ['justice-stone', 'justice-metal']);
-  for (const lamp of riverLamps) stand(lamp, ['lamppost-metal', 'lamppost-glow']);
+  for (const lamp of riverLamps) { stand(lamp, ['lamppost-metal', 'lamppost-glow']); haloLamps(lamp, 1.5); }
+  for (const spot of stoneLanterns) haloLamps(spot, .7);
   const place = new THREE.Matrix4();
   for (const name of ['bollard-metal', 'bollard-glow']) {
     pieces[name].geometry.userData.loose = 'bollard';
@@ -3163,6 +3177,7 @@ loadScenery('props.glb', pieces => {
     for (const [index, point] of bollards.entries()) mesh.setMatrixAt(index, place.makeTranslation(point.x, .01, point.y));
     promenade.add(mesh);
   }
+  addHalos(promenade, bollards.map(point => [point.x, .36, point.y]), .42);
 }, () => {
   const added = [];
   const put = (parent, shape) => { parent.add(shape); added.push(shape); };
@@ -3183,6 +3198,7 @@ loadScenery('props.glb', pieces => {
 const species = ['zelkova', 'pine', 'fir', 'zelkova', 'pine'];
 loadScenery('trees.glb', pieces => {
   dressHedges(wither(pieces.hedge.geometry, { lawn: false }), pieces.hedge.material);   // 상록 울타리는 두고 꽃만 진다
+  russet(pieces.zelkova.geometry);                             // 겨울 느티나무는 바랜 갈잎
   const spin = new THREE.Object3D(), tint = new THREE.Color();
   for (const kind of new Set(species)) {
     const grove = kaijuTrees.filter((_, i) => species[i % species.length] === kind);
@@ -3207,6 +3223,16 @@ createGround({
   mounds: { prosecution: buildingOf('prosecution').group, supreme: buildingOf('supreme').group },
   onMound(mesh, id) { mesh.userData.building = buildingOf(id); mesh.userData.land = true; pickables.push(mesh); }
 });
+// 건물·나무·벤치가 땅에 닿는 자리의 그늘
+{
+  const feet = { bluehouse: [3.3, 2.0], assembly: [3.3, 2.1], supreme: [3.4, 2.1], constitutional: [2.9, 2.0], whitehouse: [3.0, 1.7], nkcabinet: [2.1, 1.1], police: [3.3, 1.7], prosecution: [2.9, 1.9] };
+  islandStage.add(createGroundShade([
+    ...BUILDINGS.filter(({ id }) => feet[id]).map(({ id, group }) => ({ x: group.position.x, y: .064, z: group.position.z, turn: group.rotation.y, half: feet[id], soft: 1.0, dark: .58 })),
+    ...kaijuTrees.map(({ x, z, radius }) => ({ x, y: .004, z, half: [.02, .02], soft: radius * 1.55, dark: .62 })),
+    ...['bench', 'planter', 'shelter'].flatMap(kind => streetSpots[kind].map(([x, y, z, turn]) => ({ x, y: y + .012, z, turn, half: kind === 'shelter' ? [.62, .22] : [.22, .07], soft: .17, dark: .5 }))),
+    ...bollards.map(({ x, y }) => ({ x, y: .012, z: y, half: [.01, .01], soft: .13, dark: .5 }))
+  ]));
+}
 const updatePark = createPark(islandStage, loadScenery, reducedMotion);
 const updateChristmas = createChristmas({
   parent: islandStage, reducedMotion, lamps: riverLamps, glow: lampGlow,
@@ -6202,6 +6228,7 @@ if (pace.light) applyPace();
   beams.update(Math.min(.05, frameMs / 1000));
   updateSkyNow(Date.now());
   updatePark(t);
+  updateNight(lampMaterial.emissiveIntensity / 1.9, Math.min(1, scene.fog.density * 60), renderer.domElement.height);
   updateChristmas(t, lampMaterial.emissiveIntensity / 1.9);
   snowOrigin.value.copy(islandVoyage.position).add(islandStage.position);
   if (frameCount % 2 === 0) updateBuildingFlags(t, reducedMotion.matches);

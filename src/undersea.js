@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { loadFigure } from './figures.js?v=year';
-import { waterTint } from './map-island.js?v=deep';
+import { waterTint } from './map-island.js?v=sky-light';
 import { besideWhale, companionCenter, companions, createShark, hash, schoolCenter, schools, seabedAt, seabedShape, shoreRatio, swimFish, swimShark, whaleAt } from './deep-sea.js?v=sejong';
 
 const { clamp, damp, lerp, smoothstep } = THREE.MathUtils;

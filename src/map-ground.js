@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { seoulMonth } from './christmas.js?v=new-year';
 import { wither } from './seasons.js?v=1';
+import { plantTufts } from './surface-light.js?v=sky-light';
 
 // 계절마다 놓이는 것. 월은 서울 시간이다. 적지 않은 것은 늘 있다.
 const seasons = [
@@ -17,11 +18,12 @@ export function createGround({ parent, loadScenery, roadMaterial, mounds, oldPar
   const lay = pieces => {
     for (const [name, { geometry, material }] of Object.entries(pieces)) {
       if (!inSeason(name, month)) continue;
+      if (name.startsWith('meadow')) { parent.add(plantTufts(geometry, innerWidth < 700)); continue; }      // 잎이 너무 가늘어 안 보이던 풀은 같은 자리의 큰 포기로 바꿔 심는다
       const mound = /^mound-(\w+)-/.exec(name)?.[1];
       const mesh = new THREE.Mesh(geometry, name === 'road-bed' ? roadMaterial : material);
       if (name === 'road-bed') layAsphalt(geometry);
-      if (/^(meadow|mound-.*-leaf)/.test(name)) wither(geometry);                 // 겨울 풀은 누렇다
-      if (/^(meadow|flowers|fallen)/.test(name)) faceUp(geometry, material);
+      if (/^mound-.*-leaf/.test(name)) wither(geometry);                 // 겨울 풀은 누렇다
+      if (/^(flowers|fallen)/.test(name)) faceUp(geometry, material);
       mesh.name = `ground-${name}`;
       mesh.castShadow = /^(beach|summer|mound)/.test(name);
       mesh.receiveShadow = true;

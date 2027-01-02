@@ -3,6 +3,7 @@ import { loadModel } from './figures.js?v=year';
 import { offBridge } from './bridge-plan.js?v=wide';
 import { createIsleGround } from './gov-plan.js?v=wide';
 import { dressSurface } from './christmas.js?v=new-year';
+import { addHalos, russet, spotsOf } from './surface-light.js?v=sky-light';
 import { dry, snowLevel, snowy } from './seasons.js?v=1';
 
 // 바다 건너의 정부청사 섬들. 건물 윤곽과 길은 OpenStreetMap(ODbL)의 실제 자리를 1/20로 줄인 것이다(scripts/blender/gov.py).
@@ -182,6 +183,20 @@ const surfaces = (renderer, coarse, breathe) => sheet ??= new THREE.ImageBitmapL
     renderer.initTexture(map); return map;
   }).catch(error => { sheet = null; console.warn('청사 섬의 소재판을 불러오지 못했습니다.', error); return null; });
 
+// 나무는 본섬과 같은 세 종류다(scripts/blender/trees.py -- grove). 수백 그루라 잎 수를 줄인 것을 세 섬이 함께 쓴다.
+let timber = null;
+const groveTrees = () => timber ??= loadModel('gov-trees.glb').then(scene => {
+  const kinds = {}; scene.updateMatrixWorld(true);
+  scene.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    const { position, normal, color } = mesh.geometry.attributes, geometry = new THREE.BufferGeometry(), p = new THREE.Vector3(), turn = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld), points = [], ups = [], tones = [];
+    for (let i = 0; i < position.count; i++) { points.push(...p.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).multiplyScalar(.82)); ups.push(...p.fromBufferAttribute(normal, i).applyMatrix3(turn).normalize()); tones.push(color.getX(i), color.getY(i), color.getZ(i)); }
+    for (const [name, list] of [['position', points], ['normal', ups], ['color', tones]]) geometry.setAttribute(name, new THREE.Float32BufferAttribute(list, 3));
+    geometry.setIndex(mesh.geometry.index.clone()); kinds[mesh.name] = geometry;
+  });
+  russet(kinds.zelkova); return kinds;
+}).catch(error => { timber = null; console.warn('나무 모형을 불러오지 못해 둥근 나무를 심습니다.', error); return null; });
+
 // 동상의 그림은 모형과 짝이 맞아야 한다. 내용으로 만든 표를 붙여 브라우저에 남은 옛 그림을 쓰지 않는다(시험이 지킨다)
 const carving = '3b63bb90';
 
@@ -266,6 +281,8 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
     pine: make('pine', { color: 0xffffff, roughness: .95, side: THREE.DoubleSide }, { nook: false, snow: .42, color: `if (vUv.x > .01) { vec3 g = wrap(${layer.grass}, .30, 1.6); if (length(vViewPosition) < 34.0 && g.r < -.10 + .16 * soft(spot.xz * 16.0)) discard; diffuseColor.rgb *= mix(vec3(.035, .10, .045), vec3(.14, .27, .11), smoothstep(.4, 1.4, vUv.x)) * (1.0 + g.r * 2.2); } else diffuseColor.rgb = vec3(.17, .11, .07);`, uv: true })
   };
   wear.shrub = wear.hedge = wear.tree;
+  // 잎마다 색이 구워져 있다. 앞에서 그늘로 읽고 나눠 둔 색을 되돌린다
+  wear.grove = make('grove', { color: 0xffffff, roughness: .92, side: THREE.DoubleSide }, { snow: .6, color: 'shade3 = vec3(1.0); diffuseColor.rgb *= max(vColor.rgb, vec3(.05));' });
   Object.assign(wear, {
     rock: make('rock', { color: 0x6d6a5c, roughness: 1 }, { color: `{ vec3 g = wrap(${layer.rock}, 3.2, 1.3); diffuseColor.rgb *= (.62 + .6 * soft(spot.xz * .8 + spot.y * .5)) * (1.0 + g.r * 2.4); }` }),
     wood: make('wood', { color: 0x9a7650, roughness: .9 }, { snow: .4, color: `{ vec3 g = skin(${layer.plank}, vec2(1.1), 1.0); diffuseColor.rgb *= 1.0 + g.r * 1.7; }` }),
@@ -441,11 +458,12 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
     pools.renderOrder = 1; groves.add(pools);
   };
   const plant = (mesh, kind, spots) => {
-    const many = new THREE.InstancedMesh(plain(mesh), wear[kind], spots.length), hue = new THREE.Color();
+    if (!spots.length) return;
+    const many = new THREE.InstancedMesh(mesh.isBufferGeometry ? mesh : plain(mesh), wear[kind], spots.length), hue = new THREE.Color();
     spots.forEach((spot, i) => {
       const [x, z, size, y] = spot, chance = chanceOf(x, z);
       if (kind === 'shrub') many.setMatrixAt(i, place.compose(at.set(x, y, z), turn.setFromAxisAngle(up, chance * 6.28), scale.setScalar(size))); else setTree(many, i, spot);
-      many.setColorAt(i, chance > .86 ? hue.setRGB(1.5, 1.05, .7) : hue.setRGB(.85 + chance * .35, .9 + chance * .25, .85));
+      if (kind === 'grove') many.setColorAt(i, hue.setHSL(.10 + .08 * chance, .16, .82 + .14 * chanceOf(z, x))); else many.setColorAt(i, chance > .86 ? hue.setRGB(1.5, 1.05, .7) : hue.setRGB(.85 + chance * .35, .9 + chance * .25, .85));
     });
     if (kind !== 'shrub') woods.push({ many, spots });
     many.castShadow = true; many.receiveShadow = true; many.frustumCulled = false; groves.add(many);
@@ -472,12 +490,16 @@ export function createGovIsland({ isle, parent, scene: stageScene, camera, rende
       const { group, samples } = dress(scene, true);
       await breathe();
       groves = new THREE.Group();
-      plant(samples.tree, 'tree', layout.trees.filter(tree => !tree[3]));
-      plant(samples.pine, 'pine', layout.trees.filter(tree => tree[3]));
+      const timbers = await groveTrees(), broad = layout.trees.filter(tree => !tree[3]), needle = layout.trees.filter(tree => tree[3]);
+      if (timbers) {
+        plant(timbers.zelkova, 'grove', broad); await breathe();
+        for (const [k, kind] of ['pine', 'fir'].entries()) plant(timbers[kind], 'grove', needle.filter(([x, z]) => +(chanceOf(z, x) > .6) === k));
+      } else { plant(samples.tree, 'tree', broad); plant(samples.pine, 'pine', needle); }
       await breathe();
       plant(samples.shrub, 'shrub', layout.shrubs);
       await breathe();
-      light(samples.lamp, 'lamp', layout.lamps); light(samples.glow, 'glow', layout.lamps); glade(layout.lamps);
+      const heads = spotsOf(plain(samples.glow));
+      light(samples.lamp, 'lamp', layout.lamps); light(samples.glow, 'glow', layout.lamps); glade(layout.lamps); addHalos(groves, layout.lamps.flatMap(([x, z, yaw]) => heads.map(([u, v, w]) => [x + u * Math.cos(yaw) + w * Math.sin(yaw), v, z - u * Math.sin(yaw) + w * Math.cos(yaw)])), 1.1);
       signs(layout.doors); hoist(layout.flags); renderer.initTexture(wear.sign.map);
       await breathe();
       renderer.initTexture(map);
